@@ -29,14 +29,14 @@ export {BODIES,FACES,HAIR,SKIN,FACIAL_HAIR,EYE_TONES};
 const cropCache=new Map(),cropLocks=new Map(),browCache=new Map();
 const hairPalette=[0x211914,0x3f281a,0x692e21,0xac8351,0xa8a6a4];
 const material=(color,roughness=.72,metalness=.0)=>new T.MeshStandardMaterial({color,roughness,metalness,side:T.DoubleSide});
-function skinSurface(color,region,brow=0x211914,facialHair='Clean-shaven',hero=false){
+function skinSurface(color,region,brow=0x211914,facialHair='Clean-shaven',hero=false,mouthWidth=.027){
  const m=new T.MeshPhysicalMaterial({color,roughness:.65,metalness:0,side:T.DoubleSide,ior:1.39,specularIntensity:.57,clearcoat:.12,clearcoatRoughness:.43});
- m.customProgramCacheKey=()=>'foundry-skin-grain-v12:'+region+':'+hero;
+ m.customProgramCacheKey=()=>'foundry-skin-grain-v13:'+region+':'+hero;
  m.onBeforeCompile=sh=>{
   const faceMap=region==='face';
-  if(faceMap){sh.uniforms.faceDetail={value:detailMap};sh.uniforms.browTint={value:new T.Color(brow)};sh.uniforms.beardStrength={value:facialHair==='Short beard'?1:facialHair==='Stubble'?.54:0};}
+  if(faceMap){sh.uniforms.mouthWidth={value:mouthWidth};sh.uniforms.faceDetail={value:detailMap};sh.uniforms.browTint={value:new T.Color(brow)};sh.uniforms.beardStrength={value:facialHair==='Short beard'?1:facialHair==='Stubble'?.54:0};}
   sh.vertexShader='varying vec3 headRest;\n'+(faceMap?'attribute vec3 headAtlas; varying vec3 faceCoord;\n':'')+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nheadRest=position;'+(faceMap?'faceCoord=headAtlas;':''));
-  sh.fragmentShader=(faceMap?'varying vec3 faceCoord;uniform sampler2D faceDetail; uniform vec3 browTint; uniform float beardStrength;\n':'')+`varying vec3 headRest;
+  sh.fragmentShader=(faceMap?'varying vec3 faceCoord;uniform sampler2D faceDetail; uniform vec3 browTint; uniform float beardStrength; uniform float mouthWidth;\n':'')+`varying vec3 headRest;
   float flHash(vec3 p){p=fract(p*.1031);p+=dot(p,p.yzx+31.32);return fract((p.x+p.y)*p.z);}
   float flNoise(vec3 p){vec3 i=floor(p), f=fract(p);f=f*f*(3.-2.*f);
    float lo=mix(mix(flHash(i),flHash(i+vec3(1,0,0)),f.x),mix(flHash(i+vec3(0,1,0)),flHash(i+vec3(1,1,0)),f.x),f.y);
@@ -109,11 +109,11 @@ function skinSurface(color,region,brow=0x211914,facialHair='Clean-shaven',hero=f
     float lipFront=smoothstep(.077,.093,h.z);
     float lipCrest=-.043+.0019*flZone(vec2(abs(h.x),0.),vec2(.007,0.),vec2(.005,1.))-.004*smoothstep(.014,.030,abs(h.x));
     float upperLip=exp(-pow((h.y-lipCrest)/.0049,2.));
-    float lowerLip=exp(-pow((h.y+.0565)/.005,2.));
-    float lipWidth=1.-smoothstep(.015,.028,abs(h.x));
+    float lowerLip=exp(-pow((h.y+.0568-.004*smoothstep(.013,mouthWidth,abs(h.x)))/.0044,2.));
+    float lipWidth=1.-smoothstep(mouthWidth*.55,mouthWidth,abs(h.x));
     float lipLines=sin(h.x*1900.+flNoise(h*317.)*4.)*.029*spotAA;
-    diffuseColor.rgb*=mix(vec3(1.),vec3(.92,.61,.66)*(1.+lipLines),upperLip*lipWidth*lipFront*.46);
-    diffuseColor.rgb*=mix(vec3(1.),vec3(1.08,.73,.72)*(1.+lipLines),lowerLip*lipWidth*lipFront*.48);
+    diffuseColor.rgb*=mix(vec3(1.),vec3(.92,.65,.70)*(1.+lipLines),upperLip*lipWidth*lipFront*.39);
+    diffuseColor.rgb*=mix(vec3(1.),vec3(1.04,.76,.75)*(1.+lipLines),lowerLip*lipWidth*lipFront*.45);
     float outerEar=ear*(1.-frontal);
     diffuseColor.rgb*=mix(vec3(1.),vec3(1.04,.86,.88),outerEar*.38);
     float eyebrowT=(abs(h.x)-.0345)/.0187;
@@ -396,7 +396,9 @@ const sculptMixes={
  Fine:[.03,.03,.08,.15,.31,.40],Angular:[.29,.06,.41,.11,.03,.10],Rounded:[.08,.11,.05,.43,.23,.10],
 };
 function formFace(p,s,f,hair,hue,preset,facialHair,eyes){
- const [w,jaw,len,nose]=f,k=len/.08,B=skinSurface(s,'face',hairPalette[hue]??hairPalette[0],facialHair,preset==='Angular'),H=material(hairPalette[hue]??hairPalette[0],.87);
+ const widthByPreset={Square:.030,Heart:.025,Long:.026,Broad:.031,Fine:.024,Angular:.027,Rounded:.029};
+ const mw=widthByPreset[preset]??.027;
+ const [w,jaw,len,nose]=f,k=len/.08,B=skinSurface(s,'face',hairPalette[hue]??hairPalette[0],facialHair,preset==='Angular',mw),H=material(hairPalette[hue]??hairPalette[0],.87);
  // The CC0 head-only topology has sculpted lids, jawline, nose and
  // ears. The template supplies connectivity, not the appearance:
  // our preset deltas remain intentionally subtle and continuous.
@@ -471,12 +473,19 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes){
   const faceFall=(d,r)=>Math.exp(-((d/r)**2));
   const frontM=smooth(z,.072,.087);
   const ax=Math.abs(x), cupidY=-.042+.0019*faceFall(ax-.007,.005)-.004*smooth(ax,.014,.030);
-  const deltaLip=.00148*faceFall(y-cupidY,.0042)*faceFall(x,.021)
-   +.00210*faceFall(y+.0569,.0051)*faceFall(x,.021)
-   -.00074*faceFall(y+.0636,.0031)*faceFall(x,.015);
+  // Blend vermilion into the muzzle; avoid a second protruding ledge
+  // under the mouth. The natural seam follows the original topology.
+  const facialLipHeight=(preset==='Heart'||preset==='Rounded')?1.16:preset==='Fine'?.76:1.;
+  const center=faceFall(x,mw*.76);
+  const joinFat=faceFall(ax-mw*.54,.014)*faceFall(y+.046,.016);
+  const deltaLip=facialLipHeight*(.00068*faceFall(y-cupidY,.0047)*center
+   +.00087*faceFall(y+.0569,.0053)*center)
+   -.00160*faceFall(y+.0617,.005)*center+.00115*joinFat;
+  const mouthRegion=faceFall(y+.050,.016)*frontM*(1.-smooth(ax,mw,mw+.015));
+  points[i]+=(mw/.027-1)*x*mouthRegion*.61;
   const taper=smooth(y,-.043,-.038)*(1-smooth(y,-.030,-.025));
   const philtrum=taper*(.0013*faceFall(ax-.0067,.0033)-.00115*faceFall(x,.0044));
-  const corner=-.00074*faceFall(ax-.027,.0043)*faceFall(y+.050,.0054);
+  const corner=-.00086*faceFall(ax-mw,.0043)*faceFall(y+.050,.0054);
   points[i+2]+=(deltaLip+philtrum+corner)*frontM;
   if(preset==='Angular'){
    // A hand-directed hero sculpt, constrained away from the lids/lip seam.
