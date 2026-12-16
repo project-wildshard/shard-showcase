@@ -1,9 +1,9 @@
 import {CATALOG,SLOTS,equip} from './catalog.mjs';
-import {BODIES,FACES,HAIR,SKIN,FACIAL_HAIR} from './appearance.mjs';
+import {BODIES,FACES,HAIR,SKIN,FACIAL_HAIR,EYE_TONES} from './appearance.mjs';
 export const LOADOUT_VERSION=1;
-export const DEFAULT_LOADOUT={body:'Orin',face:'Oval',hair:'Crop',facialHair:FACIAL_HAIR[0],tone:3,hue:0,kit:{}};
+export const DEFAULT_LOADOUT={body:'Orin',face:'Oval',hair:'Crop',facialHair:FACIAL_HAIR[0],eyes:'Natural',tone:3,hue:0,kit:{}};
 const byId=new Map(CATALOG.filter(i=>i.status==='prototype').map(i=>[i.id,i]));
-const shapes={body:Object.keys(BODIES),face:Object.keys(FACES),hair:HAIR,facialHair:FACIAL_HAIR};
+const shapes={body:Object.keys(BODIES),face:Object.keys(FACES),hair:HAIR,facialHair:FACIAL_HAIR,eyes:Object.keys(EYE_TONES)};
 export function normalizeLoadout(raw){
  const next={...DEFAULT_LOADOUT,kit:{}};
  if(!raw||typeof raw!=='object')return next;

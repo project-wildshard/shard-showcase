@@ -9,3 +9,5 @@ export const HAIR=['Shaved','Crop','Quiff','Bob','Braids','Topknot','Waves','Sid
 export const SKIN=[0x5d3527,0x8a5133,0xaf7956,0xc9946d,0xd9a985,0xe2bfa3];
 
 export const FACIAL_HAIR=['Clean-shaven','Stubble','Short beard'];
+
+export const EYE_TONES=Object.freeze({Natural:null,Brown:0x785237,Hazel:0x77804a,Green:0x526d52,Gray:0x788382,Blue:0x5a7b98});

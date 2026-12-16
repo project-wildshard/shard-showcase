@@ -10,8 +10,8 @@ import {finish} from './garment-finish.mjs';
 import {faceUv,detailMap,faceMorphs} from './reference-face.mjs';
 import {positions as referenceHead,indices as referenceIndices,upper as upperReference,male as maleMorph,female as femaleMorph,leg as legReference,bodyLower} from './reference-head.mjs';
 
-import {BODIES,FACES,HAIR,SKIN,FACIAL_HAIR} from './appearance.mjs';
-export {BODIES,FACES,HAIR,SKIN,FACIAL_HAIR};
+import {BODIES,FACES,HAIR,SKIN,FACIAL_HAIR,EYE_TONES} from './appearance.mjs';
+export {BODIES,FACES,HAIR,SKIN,FACIAL_HAIR,EYE_TONES};
 const cropCache=new Map(),cropLocks=new Map(),browCache=new Map();
 const hairPalette=[0x211914,0x3f281a,0x692e21,0xac8351,0xa8a6a4];
 const material=(color,roughness=.72,metalness=.0)=>new T.MeshStandardMaterial({color,roughness,metalness,side:T.DoubleSide});
@@ -336,7 +336,7 @@ const sculptMixes={
  Long:[.41,.07,.32,.11,.03,.06],Broad:[.14,.55,.09,.04,.16,.02],
  Fine:[.03,.03,.08,.15,.31,.40],Angular:[.29,.06,.41,.11,.03,.10],Rounded:[.08,.11,.05,.43,.23,.10],
 };
-function formFace(p,s,f,hair,hue,preset,facialHair){
+function formFace(p,s,f,hair,hue,preset,facialHair,eyes){
  const [w,jaw,len,nose]=f,k=len/.08,B=skinSurface(s,'face',hairPalette[hue]??hairPalette[0],facialHair),H=material(hairPalette[hue]??hairPalette[0],.87);
  // The CC0 head-only topology has sculpted lids, jawline, nose and
  // ears. The template supplies connectivity, not the appearance:
@@ -401,7 +401,7 @@ function formFace(p,s,f,hair,hue,preset,facialHair){
  };
  const globe=new T.MeshPhysicalMaterial({color:0xffffff,roughness:.38,clearcoat:.78,
   clearcoatRoughness:.18,ior:1.37,metalness:0});
- const irisColor=shade(({Square:0x795638,Heart:0x647980,Fine:0x756b44,Long:0x70817a})[preset]??0x56624a,1);
+ const irisColor=shade(EYE_TONES[eyes]??({Square:0x795638,Heart:0x647980,Fine:0x756b44,Long:0x70817a})[preset]??0x56624a,1);
  const gaze={value:new T.Vector2(.056,.023)};
  p.userData.gaze=gaze.value;
  globe.customProgramCacheKey=()=>'foundry-single-cornea-v2';
@@ -701,7 +701,7 @@ function anatomicalUpper(spine,mat,b,L,arms,gloveMat,covered,sleeveMat,shortSlee
  }};
 }
 export function buildAvatar(options,catalog,classes){
- const {body='Orin',face='Oval',hair='Crop',facialHair='Clean-shaven',tone=3,hue=0,kit={}}=options,b=BODIES[body]??BODIES.Orin,L=b.height/1.8;
+ const {body='Orin',face='Oval',hair='Crop',facialHair='Clean-shaven',eyes='Natural',tone=3,hue=0,kit={}}=options,b=BODIES[body]??BODIES.Orin,L=b.height/1.8;
  const root=new T.Group(), pelvis=group(root,'pelvis',0,.93*L,0), spine=group(pelvis,'spine',0,.015*L,0);
  const skinColor=SKIN[tone]??SKIN[3],SK=skinSurface(skinColor,'body'),upperSkin=skinSurface(skinColor,'torso'),linen=finish(0x454846,'cloth'),binding=finish(0x655b4e,'cloth');
  const trunk=[row(-.035*L,b.hip,.099),row(.068*L,b.waist,.091),row(.184*L,b.chest,.116*b.depth,.009),row(.269*L,b.chest*.97,.110*b.depth,.003),row(.326*L,b.shoulder*.78,.091),row(.349*L,.082,.064),row(.361*L,.049,.045),row(.367*L,.035,.038)];
@@ -711,7 +711,7 @@ export function buildAvatar(options,catalog,classes){
  if(b.feminine)loft(spine,linen,[row(.178*L,b.chest*.98,.118*b.depth,.009),row(.205*L,b.chest*1.025,.127*b.depth,.013),row(.249*L,b.chest*1.022,.119*b.depth,.003)]);
  const head=group(spine,'head',0,.489*L,.012);
  
- formFace(head,SKIN[tone]??SKIN[3],FACES[face]??FACES.Oval,hair,hue,face,facialHair);
+ formFace(head,SKIN[tone]??SKIN[3],FACES[face]??FACES.Oval,hair,hue,face,facialHair,eyes);
  const legs=[],arms=[];
  for(const s of [-1,1]){
   const upper=group(pelvis,'thigh'+s,s*b.hip*.51,-.047*L,0);
