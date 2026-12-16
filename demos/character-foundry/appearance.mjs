@@ -4,7 +4,7 @@ export const BODIES={
  Bram:{label:'Bram · broad masculine',height:1.86,shoulder:.240,chest:.223,hip:.169,waist:.153,arm:.069,leg:.103,depth:1.092},
  Sera:{label:'Sera · athletic feminine',height:1.78,shoulder:.207,chest:.192,hip:.167,waist:.136,arm:.060,leg:.093,depth:1.02,feminine:true},
 };
-export const FACES={Oval:[.079,.065,.080,.014],Square:[.087,.082,.074,.017],Heart:[.087,.054,.077,.011],Long:[.074,.061,.089,.016],Broad:[.094,.072,.077,.014],Fine:[.075,.051,.078,.010],Angular:[.085,.059,.081,.018],Rounded:[.093,.078,.072,.009]};
+export const FACES={Oval:[.079,.065,.080,.014],Square:[.087,.082,.074,.017],Heart:[.087,.054,.077,.011],Long:[.074,.061,.089,.016],Broad:[.094,.072,.077,.014],Fine:[.075,.051,.078,.010],Angular:[.085,.059,.081,.018],Rounded:[.093,.078,.072,.009],Veteran:[.086,.075,.086,.020]};
 export const HAIR=['Shaved','Crop','Quiff','Bob','Braids','Topknot','Waves','Side sweep','Twin buns','High crest','Locs','Half-up'];
 export const SKIN=[0x594038,0x81594a,0xa87963,0xbc937e,0xcba594,0xdbc0ae];
 

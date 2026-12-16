@@ -1,5 +1,5 @@
 # Character Foundry
-An early local try-on demo, not a production character creator. Input is preset-based: four bodies, eight faces, twelve hairstyles, six skin tones, five hair colors, independent eye colors and three facial-hair choices. All appearance choices are available on all four bodies. The opaque base garment is bound to the continuous lower-body mesh and stays visible when slots are empty; manual orbit, face-detail framing and a walking preview are included.
+An early local try-on demo, not a production character creator. Input is preset-based: four bodies, nine faces, twelve hairstyles, six skin tones, five hair colors, independent eye colors and three facial-hair choices. All appearance choices are available on all four bodies. The opaque base garment is bound to the continuous lower-body mesh and stays visible when slots are empty; manual orbit, face-detail framing and a walking preview are included.
 
 `avatar.mjs` is the editable source. A common skeleton/pivot convention drives all four bodies; pieces are fitted from their shared anthropometric measurements, not scaled whole-body costumes. Robe replaces torso and trousers; gloves, shoulder pairs and boots remain independently equipable. The treadmill preview uses a shared two-joint gait solver with a planted support phase and raised swing; it does not require a server backend.
 

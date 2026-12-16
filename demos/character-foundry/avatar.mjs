@@ -1,3 +1,4 @@
+import {sculptVeteran} from './veteran-face.mjs';
 import {fitBastion} from './ironward-masterwork.mjs';
 import {fitStorm} from './storm-kit.mjs';
 import {fitMirror} from './mirror-kit.mjs';
@@ -34,10 +35,10 @@ export {BODIES,FACES,HAIR,SKIN,FACIAL_HAIR,EYE_TONES};
 const cropCache=new Map(),cropLocks=new Map(),browCache=new Map();
 const hairPalette=[0x211914,0x3f281a,0x692e21,0xac8351,0xa8a6a4];
 const material=(color,roughness=.72,metalness=.0)=>new T.MeshStandardMaterial({color,roughness,metalness,side:T.DoubleSide});
-function skinSurface(color,region,brow=0x211914,facialHair='Clean-shaven',hero=false,mouthWidth=.027,browShape=[.017,.0362,.0041,0]){
+function skinSurface(color,region,brow=0x211914,facialHair='Clean-shaven',hero=false,mouthWidth=.027,browShape=[.017,.0362,.0041,0],veteran=false){
  const m=new T.MeshPhysicalMaterial({color,roughness:.65,metalness:0,side:T.DoubleSide,ior:1.39,specularIntensity:.57,clearcoat:.12,clearcoatRoughness:.43});
  m.envMapIntensity=region==='face'?.79:.92;
- m.customProgramCacheKey=()=>'foundry-skin-grain-v16:'+region+':'+hero;
+ m.customProgramCacheKey=()=>'foundry-skin-grain-v17:'+region+':'+hero+':'+veteran;
  m.onBeforeCompile=sh=>{
   const faceMap=region==='face';
   if(faceMap){sh.uniforms.browShape={value:new T.Vector4(...browShape)};sh.uniforms.mouthWidth={value:mouthWidth};sh.uniforms.faceDetail={value:detailMap};sh.uniforms.browTint={value:new T.Color(brow)};sh.uniforms.beardStrength={value:facialHair==='Short beard'?1:facialHair==='Stubble'?.54:0};}
@@ -122,6 +123,18 @@ function skinSurface(color,region,brow=0x211914,facialHair='Clean-shaven',hero=f
     float freckle=smoothstep(.70,.95,flHash(floor(h*vec3(530.,480.,371.))));
     freckle*=1.-smoothstep(.085,.21,length(freckles));
     diffuseColor.rgb*=1.-.23*freckle*spotAA*sunPatch;
+    `:''}
+    ${veteran?`
+    float templeT=clamp((abs(h.x)-.043)/.031,0.,1.);
+    float outerEye=smoothstep(.12,.35,templeT)*(1.-smoothstep(.72,1.,templeT));
+    float underFold=.005-.011*templeT+.004*templeT*templeT;
+    float fan=flZone(vec2(h.y-underFold,templeT),vec2(0.,.59),vec2(.00138,.30))
+      +.52*flZone(vec2(h.y+underFold*.62-.016,templeT),vec2(0.,.66),vec2(.00116,.24));
+    float smileArc=.019+.31*(-h.y-.020);
+    float fold=flZone(vec2(abs(h.x)-smileArc,h.y),vec2(0.,-.038),vec2(.00172,.016));
+    float browLine=flZone(h.xy,vec2(.007,.061),vec2(.040,.0016));
+    float freckles=(.54*cheek+.45*temple)*smoothstep(.54,.83,flNoise(h*vec3(192.,224.,202.)));
+    diffuseColor.rgb*=1.-(.151*fan*outerEye+.127*fold+.066*browLine)*frontal-.185*freckles;
     `:''}
     float lipFront=smoothstep(.077,.093,h.z);
     float lipCrest=-.043+.0019*flZone(vec2(abs(h.x),0.),vec2(.007,0.),vec2(.005,1.))-.004*smoothstep(.014,.030,abs(h.x));
@@ -433,19 +446,19 @@ function shade(color,f){return new T.Color(color).multiplyScalar(f);}
 const sculptMixes={
  Oval:[.15,.09,.10,.23,.23,.20],Square:[.27,.25,.30,.05,.06,.07],Heart:[.02,.04,.06,.15,.44,.29],
  Long:[.41,.07,.32,.11,.03,.06],Broad:[.14,.55,.09,.04,.16,.02],
- Fine:[.03,.03,.08,.15,.31,.40],Angular:[.29,.06,.41,.11,.03,.10],Rounded:[.08,.11,.05,.43,.23,.10],
+ Fine:[.03,.03,.08,.15,.31,.40],Angular:[.29,.06,.41,.11,.03,.10],Rounded:[.08,.11,.05,.43,.23,.10],Veteran:[.40,.14,.26,.06,.09,.05],
 };
 function formFace(p,s,f,hair,hue,preset,facialHair,eyes,bodyKind){
  const browRigKey=preset+':'+bodyKind;
  const frameMorph=({Orin:[0,0,0],Bram:[.0042,.0029,.0033],Mira:[-.0047,-.0023,-.0021],Sera:[-.0024,.0016,-.0015]})[bodyKind]??[0,0,0];
- const widthByPreset={Square:.030,Heart:.025,Long:.026,Broad:.031,Fine:.024,Angular:.027,Rounded:.029};
+ const widthByPreset={Square:.030,Heart:.025,Long:.026,Broad:.031,Fine:.024,Angular:.027,Rounded:.029,Veteran:.026};
  const mw=widthByPreset[preset]??.027;
  const browShape=({
   Oval:[.0168,.0371,.0042,0],Square:[.0158,.0389,.00265,-.0005],Heart:[.0184,.0368,.0058,.0010],
   Long:[.0174,.0349,.0033,.0013],Broad:[.0154,.0401,.0031,-.0008],Fine:[.0198,.0344,.00495,.0015],
-  Angular:[.0160,.0374,.00355,-.0009],Rounded:[.0187,.038,.0046,.0010]
+  Angular:[.0160,.0374,.00355,-.0009],Rounded:[.0187,.038,.0046,.0010],Veteran:[.0157,.0387,.0031,-.0004]
  })[preset]??[.017,.0362,.0041,0];
- const [w,jaw,len,nose]=f,k=len/.08,B=skinSurface(s,'face',hairPalette[hue]??hairPalette[0],facialHair,preset==='Angular',mw,browShape),H=material(hairPalette[hue]??hairPalette[0],.87);
+ const [w,jaw,len,nose]=f,k=len/.08,B=skinSurface(s,'face',hairPalette[hue]??hairPalette[0],facialHair,preset==='Angular',mw,browShape,preset==='Veteran'),H=material(hairPalette[hue]??hairPalette[0],.87);
  // The CC0 head-only topology has sculpted lids, jawline, nose and
  // ears. The template supplies connectivity, not the appearance:
  // our preset deltas remain intentionally subtle and continuous.
@@ -460,7 +473,8 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes,bodyKind){
   Broad:[.0065,.0012,.0042,.0026,-.0019,.0008,-.0012,.0033],
   Fine:[-.0022,.0022,-.0035,-.0014,-.0016,.0013,.0010,-.0027],
   Angular:[.0026,.0031,.0015,-.0005,.0030,-.0018,.0014,.0012],
-  Rounded:[.0068,-.0016,.0033,.0033,-.0023,.0034,-.0016,.0025]
+  Rounded:[.0068,-.0016,.0033,.0033,-.0023,.0034,-.0016,.0025],
+  Veteran:[.0043,.0027,.0041,.0014,.0020,-.0026,.0021,.0013]
  }[preset]??[0,0,0,0,0,0,0,0];
  const points=new Float32Array(referenceHead.length),smooth=(x,a,b)=>T.MathUtils.smoothstep(x,a,b);
  for(let i=0;i<referenceHead.length;i+=3){
@@ -561,6 +575,7 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes,bodyKind){
   const philtrum=taper*(.0013*faceFall(ax-.0067,.0033)-.00115*faceFall(x,.0044));
   const corner=-.00086*faceFall(ax-mw,.0043)*faceFall(y+.050,.0054);
   points[i+2]+=(deltaLip+philtrum+corner)*frontM;
+  if(preset==='Veteran')sculptVeteran(points,i,x,y,z);
   if(preset==='Angular'){
    // A hand-directed hero sculpt, constrained away from the lids/lip seam.
    // Maintain real asymmetry without changing the head or gear pivots.
