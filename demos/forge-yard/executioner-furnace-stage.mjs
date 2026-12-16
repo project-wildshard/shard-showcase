@@ -1,6 +1,29 @@
 // Opt-in encounter lighting and dressing. No authored collision changes.
 import * as T from 'three';
 
+// Repeating spatial noise, precomputed at startup. A single filtered
+// lookup replaces four lattice hashes for every procedural layer on the
+// floor, while the larger stain painting and all lighting stay independent.
+function floorNoiseTexture(){
+ const period=32, size=256, data=new Uint8Array(size*size);
+ const grid=Array.from({length:period*period},(_,i)=>{
+  let h=Math.imul(i+1879,0x45d9f3b);h=Math.imul(h^(h>>>16),0x45d9f3b);
+  return ((h^(h>>>16))>>>0)/4294967295;
+ });
+ const at=(x,y)=>grid[(y%period)*period+(x%period)];
+ const lerp=(a,b,t)=>a+(b-a)*t;
+ for(let j=0;j<size;j++)for(let i=0;i<size;i++){
+  const x=(i+.5)*period/size,y=(j+.5)*period/size,X=Math.floor(x),Y=Math.floor(y);
+  const a=x-X,b=y-Y,u=a*a*(3-2*a),v=b*b*(3-2*b);
+  data[j*size+i]=Math.round(255*lerp(lerp(at(X,Y),at(X+1,Y),u),lerp(at(X,Y+1),at(X+1,Y+1),u),v));
+ }
+ const tex=new T.DataTexture(data,size,size,T.RedFormat);
+ tex.wrapS=tex.wrapT=T.RepeatWrapping;
+ tex.magFilter=T.LinearFilter;tex.minFilter=T.LinearMipmapLinearFilter;
+ tex.generateMipmaps=true;tex.needsUpdate=true;
+ return tex;
+}
+
 export function createExecutionerFurnaceStage(scene){
  const stage=new T.Group();stage.name='Executioner foundry threshold';scene.add(stage);
  const floor=scene.getObjectByName('Foundry evening shift')?.children.find(
@@ -9,16 +32,15 @@ export function createExecutionerFurnaceStage(scene){
  const mat=floor.material.clone();
  mat.color.setHex(0xa29c8c);
  mat.roughness=.66;
+ const noise=floorNoiseTexture();
  mat.onBeforeCompile=shader=>{
+  shader.uniforms.forgeFloorNoise={value:noise};
   shader.vertexShader='varying vec3 vFurnaceWorld;\n'+shader.vertexShader.replace(
    '#include <begin_vertex>','#include <begin_vertex>\nvFurnaceWorld=(modelMatrix*vec4(position,1.)).xyz;');
   shader.fragmentShader=`
    varying vec3 vFurnaceWorld;
-   float fh(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
-   float fn(vec2 p){
-    vec2 i=floor(p),a=fract(p);a=a*a*(3.-2.*a);
-    return mix(mix(fh(i),fh(i+vec2(1,0)),a.x),mix(fh(i+vec2(0,1)),fh(i+vec2(1)),a.x),a.y);
-   }
+   uniform sampler2D forgeFloorNoise;
+   float fn(vec2 p){return texture2D(forgeFloorNoise,p*.03125).r;}
   `+shader.fragmentShader.replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
    vec2 p=vFurnaceWorld.xz;
    vec2 s=p+vec2(.11,-.14)*fn(p*1.33)+.06*fn(p*4.8);
@@ -52,7 +74,7 @@ export function createExecutionerFurnaceStage(scene){
    #include <opaque_fragment>
   `);
  };
- mat.customProgramCacheKey=()=> 'executioner-forge-floor-v1';
+ mat.customProgramCacheKey=()=> 'executioner-forge-floor-v2';
  floor.material=mat;
  const frameMat=new T.MeshStandardMaterial({color:0x2e3335,metalness:.54,roughness:.55});
  const glass=new T.MeshStandardMaterial({color:0x657b86,metalness:.08,roughness:.67,emissive:0x91bbd2,
@@ -85,5 +107,41 @@ export function createExecutionerFurnaceStage(scene){
   t.position.set(x,y,z);t.scale.set(w,h,d);t.updateMatrix();frames.setMatrixAt(i,t.matrix);
  }
  stage.add(frames);
+ // A little suspended forge dust, feathered along the actual direction
+ // from the high windows. Keep it behind the playable fight and far
+ // dimmer than the mask; no bright full-screen fog or gameplay cues.
+ const volume=new T.ShaderMaterial({
+  transparent:true,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending,
+  uniforms:{pale:{value:new T.Color(0xa2c5d6)}},
+  vertexShader:`varying vec2 vShaft; varying vec3 vShaftWorld;
+   void main(){vShaft=uv; vShaftWorld=(modelMatrix*vec4(position,1.)).xyz;
+    gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+  fragmentShader:`uniform vec3 pale; varying vec2 vShaft; varying vec3 vShaftWorld;
+   void main(){
+    float bank=1.-smoothstep(.12,.5,abs(vShaft.x-.5));
+    float fade=smoothstep(0.,.16,vShaft.y)*(1.-smoothstep(.55,1.,vShaft.y));
+    float slit=.55+.22*sin(vShaft.x*19.5+.7*sin(12.*vShaft.y));
+    float dust=.88+.12*sin(7.*vShaftWorld.x+10.*vShaftWorld.y-5.*vShaftWorld.z);
+    gl_FragColor=vec4(pale,bank*fade*slit*dust*.095);
+    #include <tonemapping_fragment>
+    #include <colorspace_fragment>
+   }`
+ });
+ const pos=[],uv=[],indices=[];
+ for(const [x,z,wx] of [[-6.15,-9.39,.85],[-2.60,-9.40,.91],[1.05,-9.44,.82]]){
+  const index=pos.length/3;
+  // Cross the strips so the fade stays readable when the camera orbits.
+  for(const sign of [-1,1]){
+   const i=pos.length/3;
+   pos.push(x-wx,4.08-sign*.21,z,x+wx,4.08+sign*.21,z,
+    x+3.22-wx*1.6,.045,-3.29-sign*.37,x+3.22+wx*1.6,.045,-3.29+sign*.37);
+   uv.push(0,0,1,0,0,1,1,1);
+   indices.push(i,i+1,i+2,i+2,i+1,i+3);
+  }
+  if(pos.length/3!==index+8)throw Error('Incomplete foundry beam');
+ }
+ const volumes=new T.BufferGeometry();
+ volumes.setAttribute('position',new T.Float32BufferAttribute(pos,3));volumes.setAttribute('uv',new T.Float32BufferAttribute(uv,2));volumes.setIndex(indices);
+ const shafts=new T.Mesh(volumes,volume);shafts.name='Clerestory light through suspended dust';stage.add(shafts);
  return {floor,stage};
 }

@@ -572,7 +572,7 @@ try{
  const first=shift?shiftRivals[0]:0;
  await Promise.all([loadRival(first),loadWeapon('014'),loadWalker(),filters]);
  start(first);
- const look=new T.Vector3(),goal=new T.Vector3(),point=new T.Vector3(),cameraRay=furnaceBody&&detailLens?[.699,.358,.620]:detailLens?DETAIL_SPAR_AXIS:spar?SPAR_CAMERA_AXIS:DUEL_CAMERA_AXIS, cameraAxis=new T.Vector3(...cameraRay);
+ const look=new T.Vector3(),goal=new T.Vector3(),point=new T.Vector3(),cameraRay=furnaceBody&&detailLens?[.623,.225,.749]:detailLens?DETAIL_SPAR_AXIS:spar?SPAR_CAMERA_AXIS:DUEL_CAMERA_AXIS, cameraAxis=new T.Vector3(...cameraRay);
  let cameraDistance=0;
  let last=0,accum=0;
  function resize(){const w=wrap.clientWidth,h=wrap.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();render.setSize(w,h,false);}
@@ -772,7 +772,7 @@ try{
      const t=enemy.bellows?bellowsPhase(enemy):0;
      const rise=clamp((t-.19)/.64,0,1), fall=clamp(1-(t-1.23)/.60,0,1);
      const open=rise*rise*(3-2*rise)*fall;
-     actor.furnaceBody.update(open,open*(.49+.51*clamp((t-.61)/.54,0,1)),down,actor.stalk?.blend??0);
+     actor.furnaceBody.update(open,open*(.49+.51*clamp((t-.61)/.54,0,1)),down,actor.stalk?.blend??0,t);
      wrap.dataset.furnaceOpen=open.toFixed(3);
     }
     actor.contact?.update();
@@ -976,8 +976,8 @@ try{
   if(sparkCount)wrap.dataset.fxAgeMs=String(Math.round(effects.age()*1000));
   // Frame both rigs without changing the world-relative stick axes.
   const a=cut?1:1-Math.exp(-dt*8),dx=enemy.x-p.x,dz=enemy.z-p.z;
-  const bias=furnaceBody?.52:.46;
-  look.lerp(goal.set(p.x+dx*bias,furnaceBody?.95:.91,p.z+dz*bias),a);
+  const bias=furnaceBody?.545:.46;
+  look.lerp(goal.set(p.x+dx*bias,furnaceBody?1.01:.91,p.z+dz*bias),a);
   const detail=splitView?.(-dx,-dz,dt,cut);
   const ray=detail?.axis??cameraRay;
   if(detail){

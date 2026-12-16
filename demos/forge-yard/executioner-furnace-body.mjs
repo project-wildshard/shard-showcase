@@ -339,8 +339,43 @@ export function buildFurnaceExecutioner(scene){
  spill.position.set(.503,1.61,.115);
  bind('upperL',spill);
  const hingeAxis=new T.Vector3(.15,.06,1).normalize(), rot=new T.Quaternion();
+ // Hot scale from the real relief valves, not a projectile or a screen
+ // overlay. Its age follows the attack timer, so reset cannot leave ghosts.
+ const sparks=new T.BufferGeometry(), count=24, sparkPositions=new Float32Array(count*3), sparkAges=new Float32Array(count);
+ const sparkPosition=new T.BufferAttribute(sparkPositions,3).setUsage(T.DynamicDrawUsage);
+ const sparkAge=new T.BufferAttribute(sparkAges,1).setUsage(T.DynamicDrawUsage);
+ sparks.setAttribute('position',sparkPosition);sparks.setAttribute('spriteAge',sparkAge);
+ const sparkMat=new T.ShaderMaterial({
+  transparent:true,blending:T.AdditiveBlending,depthWrite:false,
+  vertexShader:`attribute float spriteAge; varying float vAge;
+   void main(){vAge=spriteAge; vec4 mv=modelViewMatrix*vec4(position,1.);
+    gl_Position=projectionMatrix*mv;gl_PointSize=clamp((2.14-spriteAge)*8./-mv.z,1.,4.3);}`,
+  fragmentShader:`varying float vAge;
+   void main(){
+    float dotness=1.-smoothstep(.11,.50,distance(gl_PointCoord,vec2(.5)));
+    float fade=max(0.,1.-vAge)*smoothstep(0.,.11,vAge);
+    gl_FragColor=vec4(mix(vec3(1.,.68,.31),vec3(.9,.17,.015),vAge),dotness*fade*.81);
+    #include <tonemapping_fragment>
+    #include <colorspace_fragment>
+   }`,
+ });
+ const exhaust=new T.Points(sparks,sparkMat);exhaust.name='Released furnace scale';exhaust.frustumCulled=false;exhaust.visible=false;
+ bind('upperL',exhaust);
  return {
-  update(open,heat,settled,float=0){
+  update(open,heat,settled,float=0,phase=0){
+   let live=false;
+   for(let k=0;k<count;k++){
+    const e=(phase-.84-(k*29%count)*.015)/(.36+(k*19%17)*.012);
+    sparkAges[k]=e;
+    const u=Math.max(0,Math.min(1,e)), side=Math.sin(6.7*k), rise=.09+.19*(.5+.5*Math.sin(9.2*k));
+    sparkPositions[k*3]=.461+.024*Math.sin(k*2.1)+u*(.09+.21*Math.abs(side));
+    sparkPositions[k*3+1]=1.563-.022*(k%3)+u*rise-u*u*.15;
+    sparkPositions[k*3+2]=.038+.17*u*side+.035*Math.sin(k*11.3);
+    live=live||(e>0&&e<1);
+   }
+   exhaust.visible=!settled&&live;
+   sparkPosition.needsUpdate=exhaust.visible;
+   sparkAge.needsUpdate=exhaust.visible;
    for(const o of mantleParts)o.morphTargetInfluences[0]=settled?0:Math.min(1,.74*open+.33*float);
    for(const {hinge,q,sign} of shutters)hinge.quaternion.copy(q).multiply(rot.setFromAxisAngle(hingeAxis,-sign*open*.94));
    fire.emissiveIntensity=settled?.015:.075+1.09*heat;
