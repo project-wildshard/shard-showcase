@@ -192,7 +192,10 @@ test('the eye recess interrupts the mask and three tapered windows read above th
  const first=(x,y)=>new T.Raycaster(new T.Vector3(x,y,.7),new T.Vector3(0,0,-1)).intersectObjects(parts)[0];
  for(const vent of vents){
   const v=vent.geometry.attributes.position, sample=29*3+14;
-  assert.equal(first(v.getX(sample),v.getY(sample))?.object,vent,'each window overlays the actual iron surface');
+  assert.equal(first(v.getX(sample),v.getY(sample))?.object,vent,'a real opening must expose the recessed intake instead of solid iron');
+  const below=first(v.getX(sample),v.getY(sample)-.018);
+  assert.equal(below?.object.name,'Blackened cheek and jaw shell','a forged rib separates each window from the next');
+  assert(below.point.z-v.getZ(sample)>.012,'the dark interior must not be painted onto the face');
  }
  assert.equal(first(0,1.797)?.object.name,names[2],'vision slit is visibly distinct from the brow and jaw');
  assert(first(0,1.797).point.z<first(0,1.831).point.z-.012,'slit is actually recessed behind enamel');
@@ -231,7 +234,7 @@ test('the optional joint batches preserve the mesh budget and leave live geometr
  const originals=[],merged=[];
  scene.traverse(o=>{
   if(o.name==='Furnace rigid joint batch')merged.push(o);
-  else if(o.isMesh&&!o.visible)originals.push(o);
+  else if(o.isMesh&&!o.visible&&!o.name.startsWith('Furnace scale inside the relief cavity'))originals.push(o);
  });
  assert.equal(originals.length-merged.length,removed);
  const count=objects=>objects.reduce((n,o)=>n+o.geometry.index.count,0);
@@ -415,4 +418,27 @@ test('steam warns before release and clears without altering the native ring',()
  assert(!mist.visible);
  body.update(0,0,false,0,1.89);
  assert(!mist.visible);
+});
+
+test('the flank ribs separate from the breast during Bellows and fully close on defeat',()=>{
+ const scene=new T.Group();
+ for(const label of ['head','neck','chest','pelvis','apron','upperL','foreL','handL','thighL','shinL','footL','upperR','foreR','handR','thighR','shinR','footR']){
+  const joint=new T.Group();joint.name=label;scene.add(joint);
+ }
+ const body=buildFurnaceExecutioner(scene,{batch:true});
+ const leaves=Array.from({length:3},(_,i)=>scene.getObjectByName('Flank relief leaf '+i));
+ const scale=Array.from({length:3},(_,i)=>scene.getObjectByName('Furnace scale inside the relief cavity '+i));
+ const state=leaves.map(l=>({q:l.quaternion.clone(),p:l.position.clone()}));
+ const swing=()=>leaves.map((l,i)=>l.quaternion.angleTo(state[i].q));
+ assert(leaves.every(l=>l.parent.name==='Pressure visual pivot chest'));
+ assert(scale.every(m=>!m.visible));
+ body.update(.72,.3,false,0,.79);
+ assert(swing().every(a=>a>.37));
+ assert(scale.every(m=>m.visible));
+ body.update(1,.86,false,0,1.13);
+ assert(swing().every(a=>a>.685));
+ assert(leaves.every((l,i)=>l.position.distanceTo(state[i].p)>.025));
+ body.update(1,.86,true,0,1.13);
+ assert(swing().every(a=>a<1e-7));
+ assert(scale.every(m=>!m.visible));
 });

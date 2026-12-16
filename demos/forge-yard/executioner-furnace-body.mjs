@@ -132,7 +132,7 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
     `);
   };
  }
- const groups=new Map(), shutters=[],grips=[], rigid=[];
+ const groups=new Map(), shutters=[], reliefLeaves=[],grips=[], rigid=[];
  let coveredSleeve=null;
  // Render-only pivots leave the original mixer, contacts and gameplay
  // sockets on the existing skeleton. No additive writes to animated bones.
@@ -335,39 +335,55 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
  },36,5);
  const jaw=(u,v)=>{
   const q=2*u-1,k=Math.abs(q), chinEase=T.MathUtils.smoothstep(v,.42,1);
-  return [q*(.106-.042*chinEase)-.015*v,visorLine(q)-.036-.136*v-.008*Math.sin(Math.PI*v)*q,
+  const sill=1.806+(visorLine(q)-1.806)*(1-.74*T.MathUtils.smoothstep(v,.035,.63));
+  return [q*(.106-.042*chinEase)-.015*v,sill-.036-.136*v-.005*Math.sin(Math.PI*v)*q,
    .137+.046*(1-k**2)-.037*v+.010*Math.sin(Math.PI*v)*k];
  };
  surf('Full depth inside the visor slit','head','soot',(u,v)=>{
   const [x,y,z]=crown(u,0),[a,b,c]=jaw(u,0);
   return [T.MathUtils.lerp(x,a,v),T.MathUtils.lerp(y,b,v),Math.min(z,c)-.021*Math.sin(Math.PI*v)];
  },36,8);
- surf('Blackened cheek and jaw shell','head','charcoal',jaw,42,23);
+ // Punch three full openings through the casting. Each intervening
+ // strip is actual surface geometry; the black parts sit behind it.
+ const opening=(u,row)=>{
+  const q=2*u-1,w=.83-.113*row,m=.027+.042*row, t=(q-m)/w;
+  const taper=Math.sqrt(Math.max(0,1-t*t));
+  const center=.229+.219*row+.047*q+.028*q*q;
+  return [center-.060*taper,center+.065*taper,w,m,taper];
+ };
+ for(let row=0;row<=3;row++){
+  surf('Blackened cheek and jaw shell','head','charcoal',(u,t)=>{
+   const a=row?opening(u,row-1)[1]:0,b=row<3?opening(u,row)[0]:1;
+   const [x,y,z]=jaw(u,T.MathUtils.lerp(a,b,t));
+   const face=Math.sin(Math.PI*t)**.73;
+   return [x,y,z+.0021*face*(1-.47*Math.abs(2*u-1))];
+  },54,8);
+ }
  for(const side of [-1,1])surf('Folded side wall of the chin shell','head','casing',(u,v)=>{
   const [x,y,z]=jaw(side<0?0:1,v);
   return [x+side*.019*u,y+.013*u,z-.046*u];
  },11,19);
- // Three diagonal intake windows taper toward the chin. Black internal
- // walls follow the jaw surface; extra metal exists only along lower rims.
  for(let row=0;row<3;row++){
-  const grille=(u,v)=>{
-   const q=2*u-1, spread=.87-.12*row;
-   const taper=Math.max(0,1-q*q)**.62;
-   const [x,y,z]=jaw(.5+.5*(q*spread+.10*row),.18+.22*row+(.10+.11*v)*taper+.09*q);
-   return [x,y,z+.003+.003*v*taper];
+  const form=(u,v)=>{
+   const [, ,w,m]=opening(.5,row);
+   const t=.5+.5*(m+w*(2*u-1));
+   const [a,b,,,taper]=opening(t,row);
+   const [x,y,z]=jaw(t,T.MathUtils.lerp(a,b,v));
+   return [x,y,z-.020-.004*taper];
   };
-  surf('Deep dark swept intake window','head','soot',grille,28,6);
-  // Forged lips curl over the recess. The exposed edge separates the
-  // three dark openings at the distance where a small painted line
-  // would disappear, leaving the brow as the brightest face plane.
-  const lip=(u,v)=>{
-   const [x,y,z]=grille(.025+.95*u,1);
-   const curl=Math.sin(Math.PI*v*.89);
-   return [x,y-.013*v,z+.012*curl-.007*v*v];
-  };
-  surf('Turned intake lip '+row,'head','charcoal',lip,34,11);
-  tube('Raked polished lip '+row,'head','iron',Array.from({length:22},(_,j)=>lip(j/21,.63)),.0022);
- 
+  surf('Deep dark swept intake window','head','soot',form,28,6);
+  for(const edge of [0,1]){
+   const curl=(u,v)=>{
+    const [, ,w,m]=opening(.5,row);
+    const t=.5+.5*(m+w*(2*u-1));
+    const [a,b,,,taper]=opening(t,row),[x,y,z]=jaw(t,edge?b:a);
+    return [x+.001*(1-taper)*v,y+(edge?1:-1)*.0037*taper*v,
+     z-.023*v+Math.sin(Math.PI*v)*.0035*taper];
+   };
+   surf('Turned intake lip '+row,'head',edge?'tempered':'charcoal',curl,38,10);
+   if(edge)tube('Raked polished lip '+row,'head','charcoal',
+    Array.from({length:25},(_,j)=>curl(j/24,.063)),.0015);
+  }
  }
  for(const side of [-1,1])surf('Drawn cheek reinforcement','head','charcoal',(u,v)=>{
   const q=side<0?.07-.055*u:.93+.055*u;
@@ -436,6 +452,45 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
  const rimCurve=(v)=>Array.from({length:27},(_,i)=>keel(i/26,v));
  tube('Rolled neckline under the mail','chest','edge',rimCurve(.995),.0048);
  tube('Burnished low arc across the breast','chest','edge',rimCurve(.022),.0037);
+ // The breastplate buckles open with the shoulder at full pressure.
+ // Three leaf-shaped ribs pivot away from a recessed dark flank channel.
+ // The fixed center and the saddle harness do not move.
+ for(let i=0;i<3;i++){
+  const lower=.285+i*.168;
+  const anchor=keel(.62,lower+.126);
+  anchor[2]+=.018;
+  const hinge=new T.Group(),name='Flank relief leaf '+i;
+  hinge.name=name;hinge.position.fromArray(anchor);hinge.userData.p=anchor;
+  bind('chest',hinge,name);
+  const shell=(u,v)=>{
+   const row=lower+.148*v+.018*Math.sin(Math.PI*u);
+   const tab=.610+.275*Math.sin(u*Math.PI*.5);
+   const [x,y,z]=keel(tab,row);
+   return [x+.016*u**2,y+.028*u+.022*Math.sin(Math.PI*v)*u,
+    z+.009+.019*Math.sin(Math.PI*v)**.77+.016*u];
+  };
+  surf('Curved outer flank rib '+i,'chest','tempered',shell,27,14,name);
+  surf('Turned edge of the flank rib '+i,'chest','casing',(u,v)=>{
+   const [x,y,z]=shell(u,.03);
+   return [x-.014*v*u,y+.012*v,z-.024*v];
+  },25,5,name);
+  tube('Low burnish on the rib edge '+i,'chest','charcoal',
+   Array.from({length:14},(_,j)=>shell(j/13,.05)),.0027,name);
+  // Fuel-colored iron is *behind* the leaves. No glow is painted over
+  // the closed face, and the fixed housing does not punch outward.
+  surf('Dark bed behind the relief leaf '+i,'chest','soot',(u,v)=>{
+   const [x,y,z]=shell(.14+.83*u,.10+.80*v);
+   return [x-.007,y-.012,z-.015];
+  },17,8);
+  const emberbed=surf('Furnace scale inside the relief cavity '+i,'chest','fire',(u,v)=>{
+   const [x,y,z]=shell(.23+.63*u,.24+.50*v);
+   return [x-.006,y-.013,z-.012];
+  },17,7);
+  emberbed.visible=false;
+  const axis=new T.Vector3(-.33,.925,.19).normalize();
+  reliefLeaves.push({hinge,q:hinge.quaternion.clone(),i,axis,reveal:emberbed,
+   rest:hinge.position.clone()});
+ }
  const belly=(u,v)=>{
   const q=2*u-1, t=Math.cos(q*1.16);
   const point=Math.exp(-((q+.29)**2)/.079);
@@ -551,24 +606,24 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
  // sleeve. The front stays short near the forearm and lengthens behind
  // it so the opposite sides of the body read very differently.
  const mantle=(u,v)=>{
-  const a=-.61+4.70*u,side=Math.max(0,Math.sin(a));
+  const a=-.43+4.39*u,side=Math.max(0,Math.sin(a));
   const back=Math.max(0,-Math.cos(a)),front=Math.max(0,Math.cos(a));
   const reach=Math.sin(Math.PI*.5*v),spread=T.MathUtils.smoothstep(v,.10,.83);
-  const top=Math.exp(-((u-.39-.08*v)**2)/.017);
-  const valley=Math.exp(-((u-.51-.066*v)**2)/.018);
+  const top=Math.exp(-((u-.395-.074*v)**2)/.011);
+  const valley=Math.exp(-((u-.52-.067*v)**2)/.011);
   const tail=Math.exp(-((u-.66-.10*v)**2)/.024);
   const secondary=Math.exp(-((u-.23+.043*v)**2)/.0055);
   const inset=Math.exp(-((u-.29+.063*v)**2)/.0053);
-  const pleats=(.059*top-.057*valley+.034*tail+.036*secondary-.028*inset)*Math.sin(Math.PI*.84*v);
-  const sleeve=.143*Math.exp(-((a-1.66)**2)/.57)*
+  const pleats=(.062*top-.059*valley+.042*tail+.041*secondary-.030*inset)*Math.sin(Math.PI*.88*v);
+  const sleeve=.091*Math.exp(-((a-1.66)**2)/.47)*
       T.MathUtils.smoothstep(v,.047,.235)*(1-T.MathUtils.smoothstep(v,.62,.98));
-  const radius=.126*(1-v)+(.166+.101*side+.067*back)*reach+pleats+sleeve;
+  const radius=.121*(1-v)+(.163+.093*side+.053*back)*reach+pleats+sleeve;
   const corner=Math.exp(-((u-.17)**2)/.015);
-  const hem=(.115+.133*side+.339*back+.085*corner)*(v**1.42);
-  const irregular=(.013*Math.sin(16*u+.4)+.006*Math.sin(46*u))*v**5;
+  const hem=(.124+.154*side+.308*back+.111*corner)*(v**1.46);
+  const irregular=(.010*Math.sin(16*u+.4)+.009*Math.sin(33*u)+.005*Math.sin(51*u))*v**5;
   return [-.047-radius*Math.sin(a)-.018*back*spread,
    1.659-.033*Math.sin(a)-hem+irregular-.021*top*spread,
-   radius*Math.cos(a)-.078*back*v+.063*front*spread-.020*inset*front*spread];
+   radius*Math.cos(a)-.065*back*v+.048*front*spread-.020*inset*front*spread];
  };
  const rearTail=(u,v)=>{
   const a=2.13+u*1.80,lateral=Math.sin(a),bias=T.MathUtils.smoothstep(v,.14,.89);
@@ -585,7 +640,7 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
  const mantleParts=[surf('Crimson tapered rear waist fly','pelvis','cloth',rearTail,25,24),
   tube('Rolled rear fly binding','pelvis','belt',Array.from({length:19},(_,j)=>rearTail(j/18,.988)),.0038),
   surf('Crimson mourning mantle','chest','cloth',mantle,43,31),
-  tube('Weathered black wool binding','chest','throat',Array.from({length:27},(_,i)=>mantle(i/26,.987)),.0045)];
+  tube('Weathered black wool binding','chest','selvedge',Array.from({length:27},(_,i)=>mantle(i/26,.987)),.0030)];
  const mantleAnchor=mantle(.21,.118);mantleAnchor[2]+=.016;
  sphere('Blackened pin at the shoulder overlap','chest','belt',mantleAnchor,[.023,.013,.009]);
  const pinFace=mantleAnchor.map((x,k)=>k===2?x+.006:x);
@@ -1215,7 +1270,7 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
    h.rotation.set(.143*compress-.21*press+.064*returnDrag,-.098*present+.09*returnDrag,-.075*compress+.061*press);
    h.position.z=-.018*compress+.022*press;
    n.rotation.set(-.018*present,.055*present,-.032*compress+.045*press);
-   c.rotation.set(.081*compress-.144*press+.038*returnDrag,.17*present-.11*press,-.065*compress+.093*press);
+   c.rotation.set(.081*compress-.144*press+.038*returnDrag,.275*present-.095*press,-.065*compress+.093*press);
    c.position.set(-.025*compress+.009*press,0,-.026*compress+.038*press);
    const left=pressure.get('upperL'),right=pressure.get('upperR');
    left.rotation.set(-.072*present+.088*press,-.19*present+.074*press,.164*compress-.14*press+.077*returnDrag);
@@ -1263,6 +1318,15 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
    for(const {hinge,q,axis,index,reach} of shutters){
     const unfold=settled?0:Math.pow(Math.max(0,Math.min(1,open)),.82+index*.52);
     hinge.quaternion.copy(q).multiply(rot.setFromAxisAngle(axis,-reach*unfold));
+   }
+
+   for(const f of reliefLeaves){
+    const w=settled?0:Math.pow(Math.max(0,Math.min(1,open)),.96+.24*f.i);
+    f.hinge.quaternion.copy(f.q).multiply(rot.setFromAxisAngle(f.axis,-.78*w));
+    f.hinge.position.copy(f.rest);
+    f.hinge.position.x+=.022*w;
+    f.hinge.position.z+=.029*w;
+    f.reveal.visible=w>.37;
    }
    fire.emissiveIntensity=settled?.015:.075+1.09*heat;
    ember.emissiveIntensity=settled?.01:.03+1.72*heat;
