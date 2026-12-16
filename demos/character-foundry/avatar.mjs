@@ -653,7 +653,7 @@ export function buildAvatar(options,catalog,classes){
  const root=new T.Group(), pelvis=group(root,'pelvis',0,.93*L,0), spine=group(pelvis,'spine',0,.015*L,0);
  const SK=skinSurface(SKIN[tone]??SKIN[3],'body'),linen=finish(0x454846,'cloth'),binding=finish(0x655b4e,'cloth');
  const trunk=[row(-.035*L,b.hip,.099),row(.068*L,b.waist,.091),row(.184*L,b.chest,.116*b.depth,.009),row(.269*L,b.chest*.97,.110*b.depth,.003),row(.326*L,b.shoulder*.78,.091),row(.349*L,.082,.064),row(.361*L,.049,.045),row(.367*L,.035,.038)];
- const lowerCovered=Boolean(kit.pants||kit.robe),guardcoat=kit.robe==='ironward-robe-0';
+ const lowerCovered=Boolean(kit.pants||kit.robe),guardcoat=kit.robe==='ironward-robe-0'||kit.robe==='sun-exile-robe-0';
  if(lowerCovered&&!guardcoat)loft(spine,linen,[row(-.083*L,b.hip*.91,.084),row(-.051*L,b.hip*1.068,.105),row(-.004*L,b.hip*1.079,.110),row(.045*L,b.waist*1.045,.101)]);
  if(lowerCovered&&!guardcoat)loft(spine,binding,[row(.022*L,b.hip*1.032,.113),row(.040*L,b.hip*.987,.108),row(.053*L,b.waist*1.109,.103)]);
  if(b.feminine)loft(spine,linen,[row(.178*L,b.chest*.98,.118*b.depth,.009),row(.205*L,b.chest*1.025,.127*b.depth,.013),row(.249*L,b.chest*1.022,.119*b.depth,.003)]);
@@ -683,14 +683,14 @@ export function buildAvatar(options,catalog,classes){
  const byClass=new Map(classes.map(c=>[c.id,c]));
  const gloveStyle=byClass.get(byId.get(kit.gloves)?.classId);
  const gloveMat=gloveStyle?material(gloveStyle.family==='plate'?0x434b4c:gloveStyle.cloth,.83,gloveStyle.family==='plate'?.17:0):null;
- const shortSleeve=kit.body==='sun-exile-body-0';
+ const shortSleeve=kit.body==='sun-exile-body-0'||kit.robe==='sun-exile-robe-0';
  const sleeveMat=shortSleeve?finish(0x6a3e31,'cloth'):(kit.body==='salt-marshal-body-0'||kit.robe==='salt-marshal-robe-0')?finish(0x28394a,'cloth'):null;
  const naturalUpper=anatomicalUpper(spine,SK,b,L,arms,gloveMat,Boolean(kit.body||kit.robe),sleeveMat,shortSleeve);
  const fit=(rows,dx,dz)=>rows.map(([y,x,z,d,c])=>row(y,x+dx,z+dz,d,c));
  for(const [slot,id] of Object.entries(kit)){
   const c=byId.get(id);if(!c||c.status!=='prototype')continue;
   if(c.classId==='sun-exile'&&SUN_EXILE_READY.includes(slot)){
-   fitSunExile(slot,{spine,b,L,trunk,arms},{loft,row,fit,surface,strip,ball,material});continue;
+   fitSunExile(slot,{spine,b,L,trunk,arms,legs},{loft,row,fit,surface,strip,ball,material});continue;
   }
   const style=byClass.get(c.classId),plate=style.family==='plate',thorn=style.id==='thornrunner',oracle=style.id==='glass-oracle',marshal=style.id==='salt-marshal',smith=style.id==='ember-smith',monk=style.id==='hollow-monk',reef=style.id==='reef-weaver',moon=style.id==='moon-cantor';
   const C=finish(style.cloth,'cloth'),P=finish(plate?0x57656b:style.cloth,plate?'steel':reef?'pearl':smith?'hide':'cloth'),Tg=material(style.metal,.53,plate?.58:reef?.35:.08),D=finish(plate?0x323b40:moon?0x302738:reef?0x274e49:0x492e25,plate?'steel':'hide');
