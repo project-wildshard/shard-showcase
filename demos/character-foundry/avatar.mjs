@@ -202,7 +202,7 @@ function anatomicalLeg(parent,lower,foot,mat,underwear,b,L,side,booted,covered){
  const surface=mesh(parent,g,fittedMat),p=new T.Vector3(),sum=new T.Vector3(),shoeMatrix=new T.Matrix4();
  let prior='';
  return {surface,frame(){
-  const key=lower.rotation.x+'/'+foot.rotation.x;
+  const key=lower.rotation.x+'/'+foot.rotation.x+'/'+foot.rotation.z;
   if(key===prior||!surface.visible)return;prior=key;
   lower.updateMatrix();foot.updateMatrix();shoeMatrix.copy(lower.matrix).multiply(foot.matrix);
   for(let i=0;i<loc.length;i++){
@@ -254,7 +254,7 @@ function anatomicalLower(pelvis,spine,legs,skin,underwear,b,L,booted){
   .setAttribute('position',new T.BufferAttribute(dst,3))
   .setAttribute('shortRest',new T.BufferAttribute(restAlt,1))
   .setAttribute('shortAcross',new T.BufferAttribute(restX,1));
- const garment=skin.clone();garment.customProgramCacheKey=()=>'foundry-lower-fitted-underwear-v2';
+ const garment=skin.clone();garment.customProgramCacheKey=()=>'foundry-lower-fitted-underwear-v3';
  garment.onBeforeCompile=shader=>{
   skin.onBeforeCompile.call(garment,shader);shader.uniforms.shortDye={value:underwear.color};
   shader.vertexShader='attribute float shortAcross; attribute float shortRest; varying vec2 shortLocal;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nshortLocal=vec2(shortAcross,shortRest);');
@@ -273,10 +273,18 @@ function anatomicalLower(pelvis,spine,legs,skin,underwear,b,L,booted){
    float directionalWeave=mix(.52,.62*warp+.38*weft,aa)*.075;
    float waistbandSeam=exp(-abs(shortLocal.y-top+.017)*1200.);
    float rib=mix(.52,.5+.5*cos(shortLocal.x*1950.),aa);
+   float frontPanel=smoothstep(.029,.087,headRest.z);
+   float sidePath=.133+.014*smoothstep(hem,top,shortLocal.y)-.008*frontPanel;
+   float piping=exp(-abs(abs(shortLocal.x)-sidePath)*920.);
+   float stitchPhase=shortLocal.y*380.;
+   float stitchPulse=mix(.53,smoothstep(.38,.66,.5+.5*sin(stitchPhase*6.28318)),1.-smoothstep(.22,.93,fwidth(stitchPhase)));
+   float gusset=exp(-pow((abs(shortLocal.x)-(.023+.060*smoothstep(hem,top,shortLocal.y)))/.008,2.))*frontPanel;
+   float seamTension=exp(-pow((shortLocal.y-top+.029)/.010,2.))*.5;
    float flyFront=smoothstep(.037,.079,headRest.z)*(1.-smoothstep(top-.027,top-.016,shortLocal.y));
    float flyCurve=exp(-abs(shortLocal.x-.015+.017*smoothstep(hem,top,shortLocal.y))*585.)*flyFront;
    vec3 fabric=shortDye*(.81+.18*pattern+directionalWeave+seamA*.12+seamB*.055+
-    sideSeam*.065+waistbandSeam*.17+waistBand*(.13+rib*.09)+flyCurve*.075);
+    sideSeam*.051+waistbandSeam*.16+waistBand*(.12+rib*.09)+flyCurve*.060+
+    piping*(.076+.066*stitchPulse)-.096*gusset+.032*seamTension);
    diffuseColor.rgb=mix(diffuseColor.rgb,fabric,coverage);roughnessFactor=mix(roughnessFactor,.92,coverage);
   `);
  };
@@ -284,7 +292,7 @@ function anatomicalLower(pelvis,spine,legs,skin,underwear,b,L,booted){
  const tmp=new T.Vector3(),acc=new T.Vector3();
  let previous='';
  return {frame(){
-  const key=[spine.rotation.y,spine.rotation.z,...legs.flatMap(l=>[l.upper.rotation.x,l.lower.rotation.x,l.foot.rotation.x])].join('/');
+  const key=[spine.rotation.y,spine.rotation.z,...legs.flatMap(l=>[l.upper.rotation.x,l.upper.rotation.z,l.lower.rotation.x,l.foot.rotation.x,l.foot.rotation.z])].join('/');
   if(key===previous)return;previous=key;spine.updateMatrix();
   const matrices=legs.map(({upper,lower,foot})=>{
    upper.updateMatrix();lower.updateMatrix();foot.updateMatrix();
