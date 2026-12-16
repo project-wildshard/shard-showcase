@@ -1,3 +1,4 @@
+import {aimIris} from './eye-aim.mjs';
 import {fitTideMasterwork} from './tide-masterwork.mjs';
 import {bindExpression} from './face-expression.mjs';
 import {sculptVeteran} from './veteran-face.mjs';
@@ -646,6 +647,14 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes,bodyKind){
   rightGaze.set(gaze.x-focus,gaze.y-.002);
  };
  p.userData.focusBothEyes(2.2);
+ const viewTarget=new T.Vector3();
+ p.userData.focusViewer=world=>{
+  viewTarget.copy(world);p.worldToLocal(viewTarget);
+  const x=.0308*(1+.10*(w-.079)/.079),y=.01126*(1+.10*(k-1));
+  aimIris(viewTarget.x,viewTarget.y,viewTarget.z,-x,y,leftGaze.x,leftGaze.y,leftGaze);
+  aimIris(viewTarget.x,viewTarget.y,viewTarget.z,x,y,rightGaze.x,rightGaze.y,rightGaze);
+ };
+
  const litCornea=(localGaze)=>{
   const globe=makeCornea();
   globe.customProgramCacheKey=()=>'foundry-binocular-cornea-v5';

@@ -24,7 +24,7 @@ const floor=new T.Mesh(new T.PlaneGeometry(25,25),new T.MeshStandardMaterial({co
 const pedestal=new T.Mesh(new T.CylinderGeometry(.53,.56,.068,96),new T.MeshStandardMaterial({color:0x353e41,roughness:.72,metalness:.08}));pedestal.position.y=-.034;pedestal.receiveShadow=true;scene.add(pedestal);
 
 const contact=makeFootContact(scene);
-let avatar,framing='body';
+let avatar,framing='body',previewHead;
 const headAt=new T.Vector3(),lookupTarget=new T.Vector3(),oldTarget=new T.Vector3(),headBounds=new T.Box3(),heading=new T.Vector3();
 const framingModes=['body','gear','face'];
 function setFraming(shot,reframe=true){
@@ -66,7 +66,7 @@ function label(text,id,values,node,callback){
 }
 function refresh(){
  if(avatar){scene.remove(avatar.root);const mats=new Set();avatar.root.traverse(o=>{if(o.isMesh){o.geometry.dispose();for(const m of (Array.isArray(o.material)?o.material:[o.material]))mats.add(m);}});for(const m of mats)m.dispose();}
- avatar=buildAvatar(state,CATALOG,CLASSES);scene.add(avatar.root);contact.bind(avatar.root);setFraming(framing,false);
+ avatar=buildAvatar(state,CATALOG,CLASSES);previewHead=avatar.root.getObjectByName('head');scene.add(avatar.root);contact.bind(avatar.root);setFraming(framing,false);
  for(const k of ['body','face','hair','facialHair','eyes','tone','hue'])q('#'+k).value=String(state[k]);
  for(const slot of SLOTS)q('#slot-'+slot).value=state.kit[slot]??'';
  status.textContent='Drag to rotate · Scroll or pinch to zoom';
@@ -135,5 +135,6 @@ renderer.setAnimationLoop(now=>{
  const interval=dragging?0:state.walk?1000/48:1000/30;
  if(!needsPaint&&now-lastRender<interval)return;
  avatar.pose((now-start)*.0045,state.walk);contact.update();controls.update();
+ if(framing==='face'&&!state.walk)previewHead?.userData.focusViewer?.(camera.position);
  renderer.render(scene,camera);needsPaint=false;lastRender=now;
 });
