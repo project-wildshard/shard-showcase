@@ -1,7 +1,7 @@
 import {finish} from './garment-finish.mjs';
 
 export function fitIvory(slot,rig,draw){
- const {spine,b,L,trunk,arms}=rig,{loft,row,fit,surface,strip,ball,material}=draw;
+ const {spine,b,L,trunk,arms,legs}=rig,{loft,row,fit,surface,strip,ball,material,follow}=draw;
  const slate=finish(0x32303b,'linen'),oxblood=finish(0x56373b,'hide'),ivory=finish(0xd8c2a1,'pearl'),edge=finish(0x7e5b46,'hide'),gold=material(0xb29560,.47,.45);
  const dark=material(0x242027,.83);
  const curve=(fn,t,n=24)=>Array.from({length:n},(_,i)=>fn(i/(n-1),t));
@@ -74,6 +74,93 @@ export function fitIvory(slot,rig,draw){
     return [s*(.040+.015*v)+w*q,(.033-.148*v)*L,.083-.027*v+.005*(1-q*q)];
    };
    surface(a.arm,oxblood,gusset,12,24);strip(a.arm,gold,Array.from({length:16},(_,j)=>gusset(.22,j/15)),.00185);
+  }
+ }else if(slot==='pants'){
+  loft(spine,oxblood,[row(-.067*L,b.hip+.026,.107),row(-.026*L,b.hip+.030,.113),row(.014*L,b.waist+.035,.111)]);
+  for(const [i,l] of legs.entries()){
+   const sign=i?1:-1;
+   loft(l.upper,slate,fit(l.thigh,.012,.013));loft(l.lower,slate,fit(l.shin,.009,.012));
+   for(let layer=0;layer<3;layer++){
+    const splint=(u,v)=>{
+     const q=2*u-1,angle=q*(.92+.12*layer)+sign*.31;
+     const r=b.leg*(.64+.14*layer+.14*v);
+     return [r*Math.sin(angle),(-.350+.070*layer+.103*v-.037*q*q+.018*q*sign)*L,.024+(.093+.004*layer)*Math.cos(angle)+.006*v*(1-q*q)];
+    };
+    surface(l.upper,layer===0?edge:ivory,splint,28,15);
+    strip(l.upper,gold,curve(splint,.91),.0018);
+   }
+   const knee=(u,v)=>{
+    const q=2*u-1,angle=q*1.19;
+    return [(.046+.012*Math.sin(Math.PI*v))*Math.sin(angle),(.061-.116*v-.021*q*q)*L,.021+(.068+.015*Math.sin(Math.PI*v))*Math.cos(angle)];
+   };
+   surface(l.lower,ivory,knee,30,15);
+   strip(l.lower,edge,curve(knee,.88),.0023);
+   const [x,y,z]=knee(.51,.48);ball(l.lower,gold,x,y,z+.004,.0062,.009,.004);
+  }
+ }else if(slot==='boots'){
+  for(const l of legs){
+   loft(l.foot,dark,[row(-.071,.052,.109,.052),row(-.057,.055,.110,.053),row(-.049,.053,.108,.054)]);
+   loft(l.foot,oxblood,[row(-.057,.053,.108,.055),row(-.030,.050,.099,.053),row(.012,.043,.073,.037),row(.048,.037,.052,.008)]);
+   loft(l.lower,slate,fit(l.shin.slice(0,3),.013,.016));
+   const greave=(u,v)=>{
+    const q=2*u-1,a=q*(1.28+.14*v),flute=(1-Math.abs(q))**2;
+    const r=.043+.020*v;
+    return [r*Math.sin(a),(-.390+.235*v+.039*v*v*flute)*L,.014+(.057+.022*v+.016*flute)*Math.cos(a)];
+   };
+   surface(l.lower,ivory,greave,40,20);
+   for(const v of [.037,.912])strip(l.lower,edge,curve(greave,v),.0021);
+   for(const u of [.15,.50,.85])strip(l.lower,gold,Array.from({length:23},(_,j)=>greave(u,j/22).map((x,k)=>k===2?x+.0028:x)),.00165);
+   const hoof=(u,v)=>{
+    const q=2*u-1,a=q*1.13;
+    return [(.053-.014*v)*Math.sin(a),-.037+.064*v+.010*(1-q*q),.052+(.116-.062*v)*Math.cos(a)];
+   };
+   surface(l.foot,ivory,hoof,30,19);
+   strip(l.foot,edge,curve(hoof,.85),.0024);
+   for(const t of [.35,.64])strip(l.foot,gold,curve(hoof,t),.0018);
+  }
+ }else if(slot==='robe'){
+  // A judge's long coat with the ceremonial chest shell reserved for
+  // its separate cuirass slot. Only the divided side/rear tails move.
+  loft(spine,slate,fit(trunk.slice(0,-1),.023,.020));
+  const coat=(u,v)=>{
+   const q=2*u-1,a=q*1.58,r=b.waist+.033+.047*Math.sin(v*2.16);
+   return [r*Math.sin(a),(-.078+.403*v-.034*v*q*q)*L,.020+(.145+.009*Math.sin(Math.PI*v))*Math.cos(a)];
+  };
+  surface(spine,slate,coat,43,25);
+  const foldedCollar=(u,v)=>{
+   const a=(u-.5)*Math.PI*2,front=Math.max(0,Math.cos(a)),r=.066+.054*v;
+   return [r*Math.sin(a),(.367-.060*v-.047*front)*L,.009+(.058+.047*v)*Math.cos(a)];
+  };
+  surface(spine,oxblood,foldedCollar,45,17);
+  strip(spine,edge,curve(foldedCollar,.07,39),.0031);
+  const seal=ball(spine,gold,-.030,.212*L,.172,.013,.014,.007);
+  seal.rotation.z=.16;
+  strip(spine,gold,[[-.059,.223*L,.159],[-.031,.208*L,.180],[.009,.204*L,.174],[.045,.226*L,.161]],.0020);
+  for(const side of [-1,1]){
+   const stole=(u,v)=>{
+    const q=2*u-1,ctr=.50+side*(.108+.183*v);
+    const [x,y,z]=coat(ctr+q*.062,.18+.80*v);
+    return [x,y,z+.011+.004*Math.sin(Math.PI*u)];
+   };
+   surface(spine,ivory,stole,19,23);
+   strip(spine,gold,Array.from({length:23},(_,j)=>stole(.88,j/22)),.0021);
+   const arm=arms.find(a=>a.s===side);
+   loft(arm.arm,slate,fit(arm.bicep.slice(1),.015,.015));loft(arm.fore,slate,fit(arm.forearm.slice(0,-1),.015,.017));
+  }
+  loft(spine,oxblood,[row(-.051*L,b.hip+.036,.139),row(-.025*L,b.hip+.035,.142),row(.018*L,b.waist+.046,.141)]);
+  for(const [i,l] of legs.entries()){
+   loft(l.upper,slate,fit(l.thigh,.011,.011));loft(l.lower,slate,fit(l.shin,.008,.009));
+   const sign=i?1:-1;
+   for(const back of [false,true]){
+    const panel=follow(l.upper,sign,back);
+    const flap=(u,v)=>{
+     const q=2*u-1,a=sign*(back?.79:.77)+q*(.77+.20*v);
+     const radius=.107+.034*v+.009*Math.cos(8*a+6*v)*Math.sin(Math.PI*v);
+     return [radius*Math.sin(a)+sign*.020*v,(.060-.463*v+.078*q*q*v**3)*L,(back?-1:1)*(.139+.039*v)*Math.cos(a)];
+    };
+    surface(panel,back?slate:oxblood,flap,32,24);
+    for(const v of [.86,.967])strip(panel,v>.9?ivory:gold,curve(flap,v),v>.9?.0042:.0018);
+   }
   }
  }else if(slot==='gloves'){
   for(const a of arms){
