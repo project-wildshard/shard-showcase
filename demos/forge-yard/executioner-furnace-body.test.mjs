@@ -38,7 +38,7 @@ test('clinker trap deploys three distinct leaves and closes fully on defeat',()=
  const span=()=>leaves.map((leaf,i)=>leaf.quaternion.angleTo(bind[i]));
  body.update(.42,.2,false,0,.66);
  const early=span();
- assert(early[0]>.55&&early[2]<.14,'crest leads the smaller, slower lower leaf');
+ assert(early[0]>.55&&early[2]<.15,'crest leads the smaller, slower lower leaf');
  body.update(1,.75,false,0,1.12);
  const deployed=span();
  assert(deployed[0]>1.2&&deployed[1]>.9&&deployed[2]>.6);
@@ -155,7 +155,7 @@ test('Bellows leads with its furnace shoulder and relaxes to the original stance
  assert(original.quaternion.equals(new T.Quaternion()));
 });
 
-test('the fitted leather harness stays in front of the dished casting',()=>{
+test('the fitted diagonal wool stays in front of the dished casting',()=>{
  const scene=new T.Group();
  for(const label of ['head','neck','chest','pelvis','apron','upperL','foreL','handL','thighL','shinL','footL','upperR','foreR','handR','thighR','shinR','footR']){
   const n=new T.Group();n.name=label;scene.add(n);
@@ -282,4 +282,64 @@ test('the furnace thigh reads as three overlapping courses with leather on the o
   assert(stats[i].max.y-stats[i+1].max.y>.07,'all three hems must remain visibly separate');
  }
  assert(stats.every(s=>s.max.x<.275&&s.max.z<.145&&s.min.y>.59),'courses stay inside the moving apron envelope');
+});
+
+test('the fitted chest exposes quilted body and a peaked floating belly gusset',()=>{
+ const scene=new T.Group();
+ for(const label of ['head','neck','chest','pelvis','apron','upperL','foreL','handL','thighL','shinL','footL','upperR','foreR','handR','thighR','shinR','footR']){
+  const n=new T.Group();n.name=label;scene.add(n);
+ }
+ buildFurnaceExecutioner(scene);
+ scene.updateWorldMatrix(true,true);
+ const wool=scene.getObjectByName('Bias-quilted fitted undercoat');
+ const gusset=scene.getObjectByName('Peaked floating belly gusset');
+ const shell=scene.getObjectByName('Drawn and dished chest casting');
+ assert(wool&&gusset&&shell);
+ assert.equal(wool.parent,shell.parent);assert.equal(gusset.parent,shell.parent);
+ const upper=gusset.geometry.attributes.position;
+ const at=i=>upper.getY(i+17*35);
+ assert(at(12)-Math.max(at(0),at(34))>.055,'the flared waist divider keeps a rising point');
+ const surface=wool.geometry.attributes.position;
+ let depth=0;
+ for(let i=4;i<62;i++)depth=Math.max(depth,Math.abs(surface.getZ(29*66+i)-surface.getZ(29*66+i+1)));
+ assert(depth>.006&&depth<.026,'quilt keeps raised folds without spiking out of its envelope');
+});
+
+test('the hood falls with the head at its top and stays near the chest at its hems',()=>{
+ const scene=new T.Group();
+ for(const label of ['head','neck','chest','pelvis','apron','upperL','foreL','handL','thighL','shinL','footL','upperR','foreR','handR','thighR','shinR','footR']){
+  const n=new T.Group();n.name=label;scene.add(n);
+ }
+ const body=buildFurnaceExecutioner(scene,{batch:true});
+ const cloth=scene.getObjectByName('Hanging shaped cowl panel 1'),brow=scene.getObjectByName('head');
+ assert(cloth.visible);
+ const pick=i=>new T.Vector3().fromBufferAttribute(cloth.geometry.attributes.position,i).applyMatrix4(cloth.matrixWorld);
+ body.update(0,0,false);const top=pick(13),bottom=pick(25*27+13);
+ brow.rotation.y=.27;body.update(0,0,false);
+ assert(top.distanceTo(pick(13))>.035);
+ assert(bottom.distanceTo(pick(25*27+13))<.009);
+ assert.equal(brow.rotation.y,.27);
+ brow.rotation.y=0;body.update(0,0,true);
+ assert(bottom.distanceTo(pick(25*27+13))<1e-6);
+});
+
+test('the nested cast ribs travel with separate shutters and park on defeat',()=>{
+ const scene=new T.Group();
+ for(const label of ['head','neck','chest','pelvis','apron','upperL','foreL','handL','thighL','shinL','footL','upperR','foreR','handR','thighR','shinR','footR']){
+  const n=new T.Group();n.name=label;scene.add(n);
+ }
+ const body=buildFurnaceExecutioner(scene,{batch:true});
+ const rib=Array.from({length:3},(_,n)=>scene.getObjectByName('Nested split cast rib '+n));
+ const closed=rib.map((r,i)=>{
+  assert.equal(r.parent.name,'Furnace louver '+i);
+  assert(r.visible||r.parent.children.some(o=>o.visible&&o.userData.sourceParts?.includes(r.uuid)));
+  return r.parent.quaternion.clone();
+ });
+ const travels=()=>rib.map((r,i)=>r.parent.quaternion.angleTo(closed[i]));
+ body.update(1,.8,false,0,1.12);
+ const fan=travels();
+ assert(fan[0]>1.44&&fan[1]>1.06&&fan[2]>.70);
+ assert(fan[0]-fan[2]>.73);
+ body.update(0,0,true);
+ assert(travels().every(r=>r<1e-6));
 });

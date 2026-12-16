@@ -235,6 +235,51 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
  // The mask is a single shallow swept casting: a pale bridge over
  // continuous black vision slit, off-centre scar and a long hollow jaw.
  // The bore behind the overhang is geometry, not painted stripes.
+ // Two shaped hood panels descend to the collar instead of drawing a
+ // tight helmet ring. The crown stays with the head while their lower
+ // points follow the torso, so a look turn can twist the cloth naturally.
+ const drops=[];
+ const foldCols=26,foldRows=25;
+ const collar=pressure.get('chest');
+ for(const flank of [-1,1]){
+  const fold=(u,v)=>{
+   const q=2*u-1,w=Math.sin(Math.PI*.80*v);
+   const pleat=.032*Math.exp(-((u-.32-.087*v)**2)/.036)-
+      .017*Math.exp(-((u-.66+.041*v)**2)/.030);
+   const taper=Math.sin(Math.PI*v)**.8,mouth=.075-.013*flank;
+   return [flank*(.138+(.051+.017*flank)*v+q*(.057-.015*v)+.025*w),
+    1.748-(.211-.031*flank)*v-.032*q*(1-v)+.025*q*q*v,
+    .088+mouth*w-.043*q+.013*Math.sin(q*3.4)*taper+pleat*taper];
+  };
+  const cloth=surf('Hanging shaped cowl panel '+flank,'head','throat',fold,foldCols,foldRows);
+  cloth.frustumCulled=false;
+  cloth.updateWorldMatrix(true,false);collar.updateWorldMatrix(true,false);
+  const restToCollar=new T.Matrix4().copy(collar.matrixWorld).invert().multiply(cloth.matrixWorld);
+  drops.push({cloth,restToCollar,last:new Float64Array(16).fill(NaN),rest:cloth.geometry.attributes.position.array.slice()});
+ }
+ const collarToPanel=new T.Matrix4(),basePoint=new T.Vector3(),wornPoint=new T.Vector3();
+ function deformCowl(){
+  collar.updateWorldMatrix(true,false);
+  for(const d of drops){
+   const {cloth,rest,restToCollar}=d;cloth.updateWorldMatrix(true,false);
+   collarToPanel.copy(cloth.matrixWorld).invert().multiply(collar.matrixWorld).multiply(restToCollar);
+   const m=collarToPanel.elements;
+   if(m.every((n,j)=>Math.abs(n-d.last[j])<1e-6))continue;
+   d.last.set(m);
+   const positions=cloth.geometry.attributes.position;
+   for(let row=0;row<=foldRows;row++){
+    const drop=T.MathUtils.smoothstep(row/foldRows,.28,.97)*.91;
+    for(let i=0;i<=foldCols;i++){
+     const k=row*(foldCols+1)+i;
+     basePoint.fromArray(rest,3*k);
+     wornPoint.copy(basePoint).applyMatrix4(collarToPanel);
+     basePoint.lerp(wornPoint,drop);
+     positions.setXYZ(k,basePoint.x,basePoint.y,basePoint.z);
+    }
+   }
+   positions.needsUpdate=true;cloth.geometry.computeVertexNormals();
+  }
+ }
  const visorLine=q=>1.806-.026*q*q-.018*q+.010*Math.cos(q*2.8);
  const crown=(u,v)=>{
   const q=2*u-1;
@@ -297,18 +342,36 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
   if(normals.length)add('Woven mail throat: polished links','neck',mergeGeometries(normals),'edge');
   for(const g of [...links,...normals,ring])g.dispose();
  }
- // The chest is a single dished casting, open at the clavicles and
- // floating above three lames. Shape the contour rather than paneling it.
- rails('Quilted undercoat','chest','throat',[[1.03,0,-.012,.154,.116],[1.21,0,-.016,.178,.132],[1.40,.004,-.015,.230,.145],[1.54,0,-.018,.217,.118],[1.595,0,-.01,.139,.083]]);
- const breadth=v=>.141+.108*Math.sin(Math.PI*.72*v);
+ // The wool undercoat is patterned as a fitted single garment with
+ // diagonally compressed batting channels, where it emerges around
+ // the cuirass. Its seam direction converges toward the loaded hip.
+ const undercoat=(u,v)=>{
+  const a=u*Math.PI*2, front=Math.cos(a), side=Math.sin(a);
+  const y=1.01+.592*v, shoulder=Math.exp(-((v-.75)**2)/.047);
+  const hip=.147+.079*shoulder-.022*Math.exp(-((v-.97)**2)/.031);
+  const thick=.117+.034*shoulder-.026*Math.pow(v,3.2);
+  const bias=a+.34*(1-v)+.08*Math.sin(3*a);
+  const line1=.5+.5*Math.cos(13*bias+v*34);
+  const line2=.5+.5*Math.cos(13*bias-v*32);
+  const diamond=Math.pow(line1*line2,.7);
+  const squeeze=.014*Math.sin(a*2.2+v*7.)*Math.sin(Math.PI*v);
+  const quilt=(.002+.013*diamond)*Math.sin(Math.PI*.86*v);
+  return [(hip+quilt+squeeze)*side+.007*(1-v),y,-.021+(thick+quilt)*front];
+ };
+ surf('Bias-quilted fitted undercoat','chest','lining',undercoat,65,49);
+ const breadth=v=>.138+.105*Math.sin(Math.PI*.74*v);
  const keel=(u,v)=>{
   const q=2*u-1,k=Math.abs(q);
-  const cut=.09*Math.exp(-((q+.075)**2)/.112)*v**5;
-  const upperCut=.047*k**4*v**3;
-  const rib=.095*Math.sin(v*2.06)*(1-.81*k**2);
-  const crown=.064*(1-k**1.5);
-  return [q*breadth(v)-.013*(1-v),1.141+.430*v+.025*k*(1-v)-upperCut-cut,
-   .091+rib+crown-.022*(v-.45)**2+.008*Math.sin(3.7*q)*v];
+  const cut=.097*Math.exp(-((q+.14)**2)/.120)*v**5;
+  const upperCut=(.049+(q<0?.030:0))*k**4*v**3;
+  const rib=.083*Math.sin(v*2.08)*(1-.78*k**2);
+  const crown=.052*(1-k**1.4);
+  // The forming line picks up one reflection along the offset ridge
+  // while the far plane falls into the rough body of the casting.
+  const spine=(.021+.009*v)*Math.exp(-((q-.26+.36*v)**2)/.024)*(1-.56*k);
+  const flare=.028*Math.exp(-((q+.50-.12*v)**2)/.062)*(1-v);
+  return [q*breadth(v)-.015*(1-v),1.137+.434*v+.025*k*(1-v)-upperCut-cut+flare,
+   .089+rib+crown+spine-.019*(v-.44)**2+.012*Math.sin(3.9*q)*v];
  };
  surf('Drawn and dished chest casting','chest','iron',keel,38,28);
  for(const v of [.01,.998])surf('Turned rim of the chest casting','chest','casing',(u,d)=>{
@@ -318,6 +381,14 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
  const rimCurve=(v)=>Array.from({length:27},(_,i)=>keel(i/26,v));
  tube('Rolled neckline under the mail','chest','edge',rimCurve(.995),.0048);
  tube('Burnished low arc across the breast','chest','edge',rimCurve(.022),.0037);
+ const belly=(u,v)=>{
+  const q=2*u-1, t=Math.cos(q*1.16);
+  const point=Math.exp(-((q+.29)**2)/.079);
+  return [q*(.167+.006*v),1.051+.109*v+.072*point*v-.008*q,
+   .024+(.139+.020*Math.sin(Math.PI*v*.84))*t+.012*point*v];
+ };
+ surf('Peaked floating belly gusset','chest','casing',belly,34,17);
+ tube('Turned leather gap above the gusset','chest','iron',Array.from({length:26},(_,j)=>belly(j/25,.974)),.0037);
  // The iron curls under each arm; the cloth-side closure remains low
  // profile, leaving the covered sleeve's clearance field untouched.
  for(const side of [-1,1]){
@@ -354,7 +425,7 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
   const y=1.583-.419*v-.034*q*(1-v)+.010*Math.sin(8*u)*v;
   let lo=0,hi=1,z=0;
   for(let j=0;j<15;j++){
-   const t=(lo+hi)*.5,k=T.MathUtils.clamp(((x+.013*(1-t))/breadth(t)+1)*.5,0,1),point=keel(k,t);
+   const t=(lo+hi)*.5,k=T.MathUtils.clamp(((x+.015*(1-t))/breadth(t)+1)*.5,0,1),point=keel(k,t);
    z=point[2];
    if(point[1]>y)hi=t;else lo=t;
   }
@@ -813,8 +884,24 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
    return [px-.012*v,py+.019*v,pz-.008*v];
   },33,5,name);
   tube('Burnished shutter cut','upperL','edge',Array.from({length:17},(_,j)=>line(j/16,1)),.0056,name);
-  const axis=new T.Vector3(-.13+i*.075,-.38+i*.25,1).normalize();
-  shutters.push({hinge,q,axis,index:i,reach:[1.26,.94,.63][i]});
+  // Swept inward steel seals nest beneath each closed leaf instead
+  // of bulking up the shoulder. The undersides come into silhouette
+  // as the shells open; the three pieces should look individually
+  // articulated rather than like an emissive blob.
+  const lip=(u,v)=>{
+   const rise=Math.sin(Math.PI*u)**1.05;
+   const [px,py,pz]=line(.17+.69*u,.87+.13*v);
+   return [px-(.019+.034*v)*rise,py+(.005+.061*rise)*v,
+    pz+.016*v*(2*u-1)+.012*rise*v];
+  };
+  surf('Nested split cast rib '+i,'upperL','casing',lip,26,8,name);
+  tube('Turned edge of split cast rib '+i,'upperL','iron',
+   Array.from({length:18},(_,j)=>lip(j/17,.97)),.0042,name);
+  // Upper leaf climbs and sweeps toward the rear, the outer two peel
+  // on separate paths, exaggerating the exposed aperture only during
+  // the original Bellows window. All hinges return to the same bind.
+  const axis=new T.Vector3(-.16+i*.11,-.52+i*.32,1).normalize();
+  shutters.push({hinge,q,axis,index:i,reach:[1.48,1.10,.72][i]});
  }
  tube('Rear copper return','upperL','brass',[[.222,1.571,-.088],[.253,1.648,-.162],[.337,1.633,-.176],[.408,1.537,-.147]],.014);
  const spill=new T.PointLight(0xff793a,0,1.23,2);
@@ -849,7 +936,7 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
  // are baked, so the wear pattern does not slide over the finished plate.
  let batched=0, removed=0;
  if(batch){
-  const variable=new Set([coveredSleeve,...mantleParts,...apronPanels]);
+  const variable=new Set([coveredSleeve,...mantleParts,...apronPanels,...drops.map(o=>o.cloth)]);
   const groupsByParent=new Map(),attrs=['position','normal','color','forgeWear','forgeRest'];
   for(const o of rigid){
    const g=o.geometry;
@@ -919,6 +1006,7 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
    if(settled){clearSleeve(false);settleCloth(true);}
    else{settleCloth(false);clearSleeve(true);}
    settleApron(settled?0:Math.min(1,open+.18*float),settled);
+   deformCowl();
    for(const {hinge,q,axis,index,reach} of shutters){
     const unfold=settled?0:Math.pow(Math.max(0,Math.min(1,open)),.82+index*.52);
     hinge.quaternion.copy(q).multiply(rot.setFromAxisAngle(axis,-reach*unfold));
