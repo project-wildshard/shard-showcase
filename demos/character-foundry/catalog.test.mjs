@@ -6,7 +6,7 @@ test('twenty styles own three tiers of every equipment slot',()=>{
  assert.equal(CATALOG.length,360);
  assert.equal(new Set(CATALOG.map(x=>x.id)).size,360);
  for(const c of CLASSES)for(const s of SLOTS)assert.equal(CATALOG.filter(x=>x.classId===c.id&&x.slot===s).length,3);
- assert.equal(CATALOG.filter(x=>x.status==='prototype').length,66);
+ assert.equal(CATALOG.filter(x=>x.status==='prototype').length,69);
 });
 test('robes replace torso and leg slots and allow other pieces',()=>{
  const kit={body:'b',pants:'p',boots:'s',gloves:'g'};
@@ -31,5 +31,11 @@ test('only modeled Frost Shepherd slots can be selected',()=>{
 test('all six modeled Ivory Arbiter slots are selectable',()=>{
  const available=CATALOG.filter(i=>i.classId==='ivory-arbiter'&&i.status==='prototype');
  assert.deepEqual(available.map(i=>i.slot).sort(),[...SLOTS].sort());
+ assert(available.every(i=>i.tier===0));
+});
+
+test('Bell Keeper only exposes the three independently modeled pieces',()=>{
+ const available=CATALOG.filter(i=>i.classId==='bell-keeper'&&i.status==='prototype');
+ assert.deepEqual(available.map(i=>i.slot).sort(),['body','boots','shoulders']);
  assert(available.every(i=>i.tier===0));
 });

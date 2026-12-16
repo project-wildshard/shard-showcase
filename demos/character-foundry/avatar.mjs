@@ -1,3 +1,4 @@
+import {fitBell} from './bell-kit.mjs';
 import {addTopknot} from './knot-groom.mjs';
 import {fitIvory} from './ivory-kit.mjs';
 import {fitFrost} from './frost-kit.mjs';
@@ -5,7 +6,7 @@ import {addLocs} from './loc-groom.mjs';
 import {addWaves} from './wave-groom.mjs';
 import {matchNeckBoundary,joinNeck} from './neck-join.mjs';
 import {fitSunExile} from './sun-exile-kit.mjs';
-import {SUN_EXILE_READY,FROST_READY,IVORY_READY} from './catalog.mjs';
+import {SUN_EXILE_READY,FROST_READY,IVORY_READY,BELL_READY} from './catalog.mjs';
 import {bindLashes} from './lash-groom.mjs';
 import {fitLids} from './eye-motion.mjs';
 import {addFacialStrands} from './facial-groom.mjs';
@@ -826,6 +827,9 @@ export function buildAvatar(options,catalog,classes){
  };
  for(const [slot,id] of Object.entries(kit)){
   const c=byId.get(id);if(!c||c.status!=='prototype')continue;
+  if(c.classId==='bell-keeper'&&BELL_READY.includes(slot)){
+   fitBell(slot,{spine,b,L,trunk,arms,legs},{loft,row,fit,surface,strip,ball,material,follow});continue;
+  }
   if(c.classId==='ivory-arbiter'&&IVORY_READY.includes(slot)){
    fitIvory(slot,{spine,b,L,trunk,arms,legs},{loft,row,fit,surface,strip,ball,material,follow});continue;
   }
