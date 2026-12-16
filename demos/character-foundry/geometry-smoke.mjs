@@ -22,7 +22,7 @@ try{
   const {buildAvatar,BODIES}=await import('./avatar.mjs');
   const {CATALOG,CLASSES}=await import('./catalog.mjs');
   const candidates=CATALOG.filter(i=>i.status==='prototype');
-  const counts={items:candidates.length,checks:0,meshes:0};
+  const counts={items:candidates.length,checks:0,meshes:0,instances:0};
   for(const body of Object.keys(BODIES))for(const item of candidates){
    const c=buildAvatar({body,kit:{[item.slot]:item.id}},CATALOG,CLASSES);
    c.pose(.47,true);c.root.updateMatrixWorld(true);
@@ -33,6 +33,12 @@ try{
     const g=node.geometry,p=g.getAttribute('position');
     if(!p?.count||!p.array.every(Number.isFinite))problems.push('non-finite vector');
     if(g.index?.array.some(v=>v<0||v>=p.count))problems.push('invalid index');
+    if(node.isInstancedMesh){
+     counts.instances+=node.count;
+     const transforms=node.instanceMatrix?.array,colors=node.instanceColor?.array;
+     if(!transforms||transforms.length<node.count*16||!transforms.every(Number.isFinite))problems.push('invalid instance transform');
+     if(colors&&(colors.length<node.count*3||!colors.every(Number.isFinite)))problems.push('invalid instance tint');
+    }
     g.dispose();
     for(const m of Array.isArray(node.material)?node.material:[node.material])materials.add(m);
    });
@@ -43,7 +49,7 @@ try{
   return counts;
  });
  const modeled=CATALOG.filter(item=>item.status==='prototype').length;
- assert.equal(result.items,modeled);assert.equal(result.checks,modeled*Object.keys(BODIES).length);assert(result.meshes>0);
+ assert.equal(result.items,modeled);assert.equal(result.checks,modeled*Object.keys(BODIES).length);assert(result.meshes>0);assert(result.instances>0,'Expected at least one authored instanced repeat');
  assert.deepEqual(errors,[]);
  console.log('Indexed geometry and walking pose validation:',JSON.stringify(result));
 }finally{await b.close();}
