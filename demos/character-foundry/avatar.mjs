@@ -228,7 +228,7 @@ function anatomicalLower(pelvis,spine,legs,skin,underwear,b,L,booted){
   .setAttribute('position',new T.BufferAttribute(dst,3))
   .setAttribute('shortRest',new T.BufferAttribute(restAlt,1))
   .setAttribute('shortAcross',new T.BufferAttribute(restX,1));
- const garment=skin.clone();garment.customProgramCacheKey=()=>'foundry-lower-fitted-underwear';
+ const garment=skin.clone();garment.customProgramCacheKey=()=>'foundry-lower-fitted-underwear-v2';
  garment.onBeforeCompile=shader=>{
   skin.onBeforeCompile.call(garment,shader);shader.uniforms.shortDye={value:underwear.color};
   shader.vertexShader='attribute float shortAcross; attribute float shortRest; varying vec2 shortLocal;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nshortLocal=vec2(shortAcross,shortRest);');
@@ -236,11 +236,21 @@ function anatomicalLower(pelvis,spine,legs,skin,underwear,b,L,booted){
    float hem=-.656+.010*pow(abs(shortLocal.x)/.18,2.);
    float top=-.495+.009*smoothstep(.03,.16,abs(shortLocal.x));
    float coverage=smoothstep(hem-.002,hem+.002,shortLocal.y)*(1.-smoothstep(top-.002,top+.002,shortLocal.y));
-   float waistBand=smoothstep(top-.017,top-.015,shortLocal.y);
-   float threadLine=exp(-abs(shortLocal.y-hem-.007)*860.);
-   float sideSeam=exp(-abs(abs(shortLocal.x)-.143)*720.)*.04;
-   float directionalWeave=sin(3900.*(shortLocal.y*.92+shortLocal.x)*.90)*aa*.026;
-   vec3 fabric=shortDye*(.88+.19*pattern+directionalWeave+threadLine*.14+sideSeam+waistBand*.20);
+   float waistBand=smoothstep(top-.018,top-.016,shortLocal.y);
+   float hemWidth=abs(shortLocal.y-hem-.006);
+   float seamA=exp(-hemWidth*760.);
+   float seamB=exp(-abs(shortLocal.y-hem-.009)*900.);
+   float sideSeam=exp(-abs(abs(shortLocal.x)-.143)*690.)*
+    (1.-smoothstep(top-.033,top-.021,shortLocal.y));
+   float warp=.5+.5*sin((shortLocal.y*.91+shortLocal.x)*3500.);
+   float weft=.5+.5*cos((shortLocal.x*.74-shortLocal.y*.47)*4220.);
+   float directionalWeave=mix(.52,.62*warp+.38*weft,aa)*.075;
+   float waistbandSeam=exp(-abs(shortLocal.y-top+.017)*1200.);
+   float rib=mix(.52,.5+.5*cos(shortLocal.x*1950.),aa);
+   float flyFront=smoothstep(.037,.079,headRest.z)*(1.-smoothstep(top-.027,top-.016,shortLocal.y));
+   float flyCurve=exp(-abs(shortLocal.x-.015+.017*smoothstep(hem,top,shortLocal.y))*585.)*flyFront;
+   vec3 fabric=shortDye*(.81+.18*pattern+directionalWeave+seamA*.12+seamB*.055+
+    sideSeam*.065+waistbandSeam*.17+waistBand*(.13+rib*.09)+flyCurve*.075);
    diffuseColor.rgb=mix(diffuseColor.rgb,fabric,coverage);roughnessFactor=mix(roughnessFactor,.92,coverage);
   `);
  };

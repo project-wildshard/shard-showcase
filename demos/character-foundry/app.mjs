@@ -24,7 +24,29 @@ const floor=new T.Mesh(new T.PlaneGeometry(25,25),new T.MeshStandardMaterial({co
 const pedestal=new T.Mesh(new T.CylinderGeometry(.53,.56,.068,96),new T.MeshStandardMaterial({color:0x353e41,roughness:.72,metalness:.08}));pedestal.position.y=-.034;pedestal.receiveShadow=true;scene.add(pedestal);
 
 const contact=makeFootContact(scene);
-let avatar;
+let avatar,framing='body';
+const headAt=new T.Vector3(),lookFrom=new T.Vector3();
+function setFraming(shot,reframe=true){
+ if(!avatar)return;
+ const detail=shot==='face',head=avatar.root.getObjectByName('head');
+ if(!head)return;
+ head.getWorldPosition(headAt);
+ framing=shot;
+ if(detail){
+  controls.minDistance=.28;controls.maxDistance=2.00;
+  lookFrom.set(headAt.x,headAt.y+.008,headAt.z+.009);
+  if(reframe)camera.position.copy(lookFrom).add(new T.Vector3(.245,.045,.51));
+  else camera.position.add(lookFrom).sub(controls.target);
+ }else{
+  controls.minDistance=1.60;controls.maxDistance=8;
+  lookFrom.set(0,headAt.y*.50,0);
+  if(reframe)camera.position.set(1.35,headAt.y*.73,3.68);
+ }
+ if(reframe||detail){controls.target.copy(lookFrom);controls.update();}
+ document.body.dataset.framing=shot;
+ q('#frame-body').setAttribute('aria-pressed',String(!detail));
+ q('#frame-face').setAttribute('aria-pressed',String(detail));
+}
 const available=CATALOG.filter(x=>x.status==='prototype');
 function label(text,id,values,node,callback){
  const l=document.createElement('label'),s=document.createElement('select');const mark=document.createElement('span');mark.textContent=text;l.append(mark,s);s.id=id;
@@ -33,7 +55,7 @@ function label(text,id,values,node,callback){
 }
 function refresh(){
  if(avatar){scene.remove(avatar.root);const mats=new Set();avatar.root.traverse(o=>{if(o.isMesh){o.geometry.dispose();for(const m of (Array.isArray(o.material)?o.material:[o.material]))mats.add(m);}});for(const m of mats)m.dispose();}
- avatar=buildAvatar(state,CATALOG,CLASSES);scene.add(avatar.root);contact.bind(avatar.root);
+ avatar=buildAvatar(state,CATALOG,CLASSES);scene.add(avatar.root);contact.bind(avatar.root);setFraming(framing,false);
  for(const k of ['body','face','hair','facialHair','tone','hue'])q('#'+k).value=String(state[k]);
  for(const slot of SLOTS)q('#slot-'+slot).value=state.kit[slot]??'';
  status.textContent='Drag to rotate · Scroll or pinch to zoom';
@@ -54,6 +76,8 @@ q('#reset').onclick=()=>{state.kit={};refresh();};
 q('#save').onclick=()=>{q('#loadout').value=encodeLoadout(state);q('#loadout').focus();q('#loadout').select();q('#saveStatus').textContent='Outfit JSON is ready to copy.';};
 q('#restore').onclick=()=>{const n=decodeLoadout(q('#loadout').value);if(!n){q('#saveStatus').textContent='That is not a supported Character Foundry loadout.';return;}Object.assign(state,n);refresh();q('#saveStatus').textContent='Outfit applied.';};
 
+q('#frame-body').onclick=()=>setFraming('body');
+q('#frame-face').onclick=()=>setFraming('face');
 q('#move').onclick=()=>{state.walk=!state.walk;q('#move').textContent=state.walk?'Stop walk preview':'Preview walk';};
 const cl=q('#class');for(const c of CLASSES){const o=document.createElement('option');o.value=c.id;o.textContent=c.name;cl.append(o);}
 const line=()=>{
