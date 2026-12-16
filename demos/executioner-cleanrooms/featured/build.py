@@ -316,7 +316,7 @@ if __name__=='__main__':
  p=argparse.ArgumentParser()
  p.add_argument('output');p.add_argument('--preview',action='store_true')
  arg=p.parse_args(sys.argv[sys.argv.index('--')+1:])
- rig=finish(C,B,A,{'guard':.9,'force':1.12,'stride':.93},str(Path(arg.output).resolve()))
+ rig=finish(C,B,A,{'guard':.9,'force':1.12,'stride':.93,'weighted_stance':True},str(Path(arg.output).resolve()))
  if arg.preview:
   rig.animation_data_clear()
   for bone in rig.pose.bones:bone.matrix_basis.identity()

@@ -10,10 +10,14 @@
     "Executioner Step Turn L",
     "Executioner Step Turn R"
   ],
-  "unchangedAnimationChannels": 432,
+  "reworkedClips": [
+    "Executioner Closed Guard",
+    "Executioner Stalk"
+  ],
+  "unchangedAnimationChannels": 324,
   "bakedPbrMaterials": 4,
-  "bytes": 5551808,
-  "generatedModelSha256": "7cff9a57db3137e4857ba4cb6856a9e1cf509a4ad13cc669db69869c1ff9c26d",
+  "bytes": 5552948,
+  "generatedModelSha256": "84cb93439e2b9e19f92e484793f43e41f175ff33a3db363b796353bb23984533",
   "nativeForgeYard": [
     {
       "attempt": "featured",
@@ -23,10 +27,10 @@
         650
       ],
       "trustedChromiumTouch": false,
-      "stalkShotMeters": 0.56,
+      "stalkShotMeters": 0.592,
       "normalGuardWeight": 0.7143,
       "guardReleasedAtSpecial": true,
-      "approachMeters": 1.872,
+      "approachMeters": 1.84,
       "standingNormalStrikeHp": 102,
       "timedSpecialDodgeHp": 102,
       "defeatHeroHp": 102,
@@ -35,6 +39,20 @@
       "resetHeroHp": 120
     }
   ],
+  "nativeFlankAndTurn": {
+    "appearance": "featured",
+    "viewport": [
+      1180,
+      700
+    ],
+    "nativeKeyboard": true,
+    "gaitMetres": 1.84,
+    "startedDuringPose": "windup",
+    "completedTurnRadians": 1.5708,
+    "visibleModelPixels": 271.5,
+    "pose": "idle",
+    "errors": []
+  },
   "unitTests": 12,
-  "scope": "Local Forge Yard only. No public deployment or result from a physical iPhone."
+  "scope": "Local desktop verification for the weighted guard and stalk. No public deployment or physical-device results."
 }

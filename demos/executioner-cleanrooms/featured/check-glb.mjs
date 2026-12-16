@@ -35,8 +35,12 @@ function glb(file,featured=false){
  }
  return {joints,clips,textureMaterials:tex.length,size:b.length};
 }
-const [basePath,finalPath]=process.argv.slice(2);
+const [basePath,finalPath,...options]=process.argv.slice(2);
 const a=glb(basePath),b=glb(finalPath,true);
 assert.deepEqual(b.joints,a.joints,'Rest joints changed');
-assert.deepEqual(b.clips,a.clips,'Action key buffers changed');
-console.log(JSON.stringify({joints:b.joints.length,clips:b.clips.map(c=>c.name),unchangedAnimationChannels:432,bakedPbrMaterials:b.textureMaterials,bytes:b.size},null,2));
+const allowed=new Set(options.includes('--weighted')?['Executioner Closed Guard','Executioner Stalk']:[]);
+const changed=b.clips.filter((c,i)=>JSON.stringify(c)!==JSON.stringify(a.clips[i])).map(c=>c.name);
+assert.deepEqual(changed,[...allowed],'Only approved action key buffers may change');
+assert.deepEqual(b.clips.map(c=>c.name),a.clips.map(c=>c.name));
+console.log(JSON.stringify({joints:b.joints.length,clips:b.clips.map(c=>c.name),reworkedClips:changed,
+ unchangedAnimationChannels:(8-changed.length)*54,bakedPbrMaterials:b.textureMaterials,bytes:b.size},null,2));

@@ -110,6 +110,7 @@ def finish(collection,bindings,anchors,style,output):
             left+=Vector((.066,-.157,.192*float(style.get('guard',1))))
             right+=Vector((-.035,-.074,.104))
             feet={k:anchors['foot'+k].copy() for k in 'LR'}
+            weighted=bool(style.get('weighted_stance',False))
             if name=='Executioner Stalk':
                 lowered=.071+.012*math.cos(phase*2)
                 sway=.020*math.sin(phase)
@@ -165,6 +166,27 @@ def finish(collection,bindings,anchors,style,output):
                 lowered=.04+.008*math.sin(phase)
                 sway=.009*math.sin(phase)
                 head=2.7*math.sin(phase)
+            if weighted and name=='Executioner Closed Guard':
+                # The joint anchors themselves do not change. Set opposing planted
+                # feet, put the hips behind the lead heel, and bring the iron fists
+                # back inside the silhouette rather than flaring both elbows.
+                inhale=math.sin(phase)
+                lowered=.112+.009*inhale
+                sway=.018+.008*inhale
+                advance=.040+.006*inhale
+                tilt=10.8+1.9*inhale
+                head=-8.6+1.8*math.sin(phase+.55)
+                torsion=8.1+1.1*inhale
+                feet['L']+=Vector((.018,-.149,0))
+                feet['R']+=Vector((-.026,.101,0))
+                left=Vector((.295,-.272-.012*inhale,1.346+.012*inhale))
+                right=Vector((-.225,-.197+.010*inhale,1.282+.008*inhale))
+            elif weighted and name=='Executioner Stalk':
+                # Match the new resting guard while retaining the gait's native
+                # stride, loop period and feet. The head stays on the player.
+                tilt+=7.4;head-=5.7;lowered+=.022
+                left=Vector((.311,-.237-.046*math.sin(phase),1.272+.025*math.cos(phase)))
+                right=Vector((-.256,-.175+.051*math.sin(phase),1.231-.022*math.cos(phase)))
             if name!='Executioner Defeat':
                 translate('pelvis',(sway,-advance,-lowered))
                 rotate('chest',(1,0,0),tilt)
