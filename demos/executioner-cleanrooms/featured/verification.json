@@ -17,9 +17,9 @@
   "embeddedTextureParity": true,
   "materialOnly": false,
   "bakedPbrMaterials": 5,
-  "bytes": 5965608,
-  "comparisonParent": "f9259a653ff61b63dd85a9a3e29320b03f2ff97b",
-  "generatedModelSha256": "35d23613b1c4329de209af2ac13c9059315727b928e01e059f2e520158dc195a",
+  "bytes": 5965600,
+  "comparisonParent": "e225d10d4c2bbdb86df14111744eebcdd42cf6fb",
+  "generatedModelSha256": "aea88ba997e8e71ceabc12de13393601d3b5b6596084947ab25a6e3e5b917afd",
   "groundContact": {
     "samples": 37,
     "yMin": 0.0038944241221478895,
@@ -41,34 +41,10 @@
         650
       ],
       "trustedChromiumTouch": false,
-      "stalkShotMeters": 0.592,
+      "stalkShotMeters": 0.576,
       "normalGuardWeight": 0.7143,
       "guardReleasedAtSpecial": true,
-      "approachMeters": 1.84,
-      "standingNormalStrikeHp": 102,
-      "timedSpecialDodgeHp": 102,
-      "defeatHeroHp": 102,
-      "defeatHeadM": 0.32351,
-      "resetEnemyHp": 57,
-      "resetHeroHp": 120,
-      "mantleAtStalk": 0.4481,
-      "mantleAtBellows": 0.9642,
-      "mantleOnFloor": 0
-    }
-  ],
-  "emulatedPortraitChromium": [
-    {
-      "attempt": "featured",
-      "name": "portrait",
-      "viewport": [
-        402,
-        874
-      ],
-      "trustedChromiumTouch": true,
-      "stalkShotMeters": 0.592,
-      "normalGuardWeight": 0.7143,
-      "guardReleasedAtSpecial": true,
-      "approachMeters": 1.84,
+      "approachMeters": 1.872,
       "standingNormalStrikeHp": 102,
       "timedSpecialDodgeHp": 102,
       "defeatHeroHp": 102,
@@ -80,6 +56,5 @@
       "mantleOnFloor": 0
     }
   ],
-  "unitTests": 16,
-  "scope": "Change the pressed enamel brow, enamel cheek cuts, slit, and jaw of the existing enemy. No other meshes, baked maps, mantle morphs, or combat animation channels changed. Judge both at the unchanged playable camera. Portrait is emulated Chromium touch, not a physical device."
+  "scope": "Re-cut existing chest shell and its edging only. No other meshes, maps, motion features, or action timing changed. Verification for this exact build is native desktop."
 }

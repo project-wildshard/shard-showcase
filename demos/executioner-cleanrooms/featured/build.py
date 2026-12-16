@@ -276,12 +276,23 @@ for side in (-1,1):
  def chest(u,t,side=side):
   a=.065+u*1.31
   w=.182+.097*t+.010*sin(t*pi)
-  x=side*(.008+w*sin(a))+.012*t*t
-  y=-.019-(.154+.063*sin(pi*t*.76)+.024*sin(pi*u)*sin(pi*t))*cos(a)
-  z=1.171+.348*t+.035*u-.063*u**2*t**2+.012*sin(6*u+3*t)
+  # The breast takes an offset closed re-entrant seam, rather than two
+  # parallel bowls with an open black strip all the way to the waist.
+  seam=exp(-(u/.19)**2)
+  slant=-.020+.040*t-.020*t*t
+  clasp=.032+.008*sin(pi*t)
+  x=side*(.008+w*sin(a)-clasp*seam)+slant
+  bow=.150+.061*sin(pi*t*.76)+.018*sin(pi*u)*sin(pi*t)
+  stamp=.017*exp(-((u-(.28-.10*t))/.15)**2)*sin(pi*t)**1.3
+  turned=(.008+.018*t)*seam if side<0 else -.008*seam
+  y=-.022-bow*cos(a)-stamp-turned
+  z=1.171+.348*t+.035*u-.063*u*u*t*t+.012*sin(6*u+3*t)+.012*side*seam*sin(pi*t)
   return x,y,z
  patch('Cupped forge-iron breast | compressed edge','chest',iron,55,39,chest,.013,side<0)
- edge('Hand cut cuirass edge','chest',chest,[(0,i/31) for i in range(32)],steel_edge,.0028)
+ if side<0:
+  edge('Hand cut cuirass edge','chest',chest,[(0,i/31) for i in range(32)],steel_edge,.0026)
+ else:
+  edge('Hand cut cuirass edge','chest',chest,[(0,i/31) for i in range(32)],dull_edge,.0019)
  edge('Spalled bottom seam','chest',chest,[(i/34,0) for i in range(35)],dull_edge,.0017)
 for side,length,offset in [(-1,.581,.031),(1,.383,.025)]:
  def fall(u,t,side=side,length=length,offset=offset):
