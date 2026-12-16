@@ -11,7 +11,7 @@ test('procedural body replaces the visible asset and follows the bind joints',()
  const legacy=new T.Mesh(new T.BoxGeometry(),new T.MeshStandardMaterial()); scene.add(legacy);
  const body=buildFurnaceExecutioner(scene);
  assert.equal(legacy.visible,false);
- const brow=scene.getObjectByName('Scorched ivory forehead'), shoulder=scene.getObjectByName('Domed iron shoulder hood');
+ const brow=scene.getObjectByName('One-piece ash enamel visor with a split score'), shoulder=scene.getObjectByName('Domed iron shoulder hood');
  const shutter=scene.getObjectByName('Furnace louver 1'), hot=scene.getObjectByName('Recessed live furnace slit');
  assert.equal(brow.parent.parent.name,'head');assert.equal(shoulder.parent.parent.name,'upperL');assert.equal(shutter.parent.parent.name,'upperL');
  const closed=shutter.quaternion.clone();const headBone=scene.getObjectByName('head'),h=brow.parent;
@@ -54,9 +54,9 @@ test('the draped hood frames the brow without masking the central face',()=>{
  }
  buildFurnaceExecutioner(scene);
  scene.updateWorldMatrix(true,true);
- const only=[scene.getObjectByName('Scorched ivory forehead'),scene.getObjectByName('Continuous rolled face of the cowl'),scene.getObjectByName('Tailored swept furnace hood')];
+ const only=[scene.getObjectByName('One-piece ash enamel visor with a split score'),scene.getObjectByName('Continuous rolled face of the cowl'),scene.getObjectByName('Tailored swept furnace hood')];
  const first=(x,y)=>new T.Raycaster(new T.Vector3(x,y,.6),new T.Vector3(0,0,-1)).intersectObjects(only)[0]?.object;
- assert.equal(first(0,1.865)?.name,'Scorched ivory forehead');
+ assert.equal(first(0,1.865)?.name,'One-piece ash enamel visor with a split score');
  assert.equal(first(.12,1.852)?.name,'Continuous rolled face of the cowl');
  assert.equal(first(-.12,1.852)?.name,'Continuous rolled face of the cowl');
 });
@@ -162,34 +162,41 @@ test('the fitted leather harness stays in front of the dished casting',()=>{
  }
  buildFurnaceExecutioner(scene);
  scene.updateWorldMatrix(true,true);
- const strap=scene.getObjectByName('Fitted oxhide diagonal harness');
+ const strap=scene.getObjectByName('Wool bib fitted from the fitted shoulder to the waist');
  const casting=scene.getObjectByName('Drawn and dished chest casting');
  const vertices=strap.geometry.attributes.position;
  for(const j of [4,9,14,19,23]){
-  const n=17*j+8;
+  const n=34*j+17;
   const origin=new T.Vector3(vertices.getX(n),vertices.getY(n),.7);
   const hit=new T.Raycaster(origin,new T.Vector3(0,0,-1)).intersectObjects([strap,casting])[0];
-  assert.equal(hit?.object,strap,'strap seam must stay above the actual face of the iron');
+  assert.equal(hit?.object,strap,'the fitted diagonal wool must clear the actual face of the iron');
  }
 });
 
-test('the dark jaw keeps the four breathing slot lips visible below the enamel',()=>{
+test('the eye recess interrupts the mask and three tapered windows read above the jaw',()=>{
  const scene=new T.Group();
  for(const label of ['head','neck','chest','pelvis','apron','upperL','foreL','handL','thighL','shinL','footL','upperR','foreR','handR','thighR','shinR','footR']){
   const n=new T.Group();n.name=label;scene.add(n);
  }
  buildFurnaceExecutioner(scene);
  scene.updateWorldMatrix(true,true);
+ const names=['Deep dark swept intake window','Blackened cheek and jaw shell',
+  'Full depth inside the visor slit','One-piece ash enamel visor with a split score'];
  const parts=[];
- scene.traverse(o=>{if(o.name==='Recessed narrow breathing slot lip'||o.name==='Soot-black forged jaw beneath the enamel')parts.push(o);});
- assert.equal(parts.length,5);
- for(const h of [1.774,1.745,1.716,1.687]){
-  const [hit]=new T.Raycaster(new T.Vector3(0,h,.7),new T.Vector3(0,0,-1)).intersectObjects(parts);
-  assert.equal(hit?.object.name,'Recessed narrow breathing slot lip');
+ scene.traverse(o=>{if(names.includes(o.name))parts.push(o);});
+ const vents=parts.filter(o=>o.name===names[0]);
+ assert.equal(vents.length,3);
+ const first=(x,y)=>new T.Raycaster(new T.Vector3(x,y,.7),new T.Vector3(0,0,-1)).intersectObjects(parts)[0];
+ for(const vent of vents){
+  const v=vent.geometry.attributes.position, sample=29*3+14;
+  assert.equal(first(v.getX(sample),v.getY(sample))?.object,vent,'each window overlays the actual iron surface');
  }
+ assert.equal(first(0,1.797)?.object.name,names[2],'vision slit is visibly distinct from the brow and jaw');
+ assert(first(0,1.797).point.z<first(0,1.831).point.z-.012,'slit is actually recessed behind enamel');
+
 });
 
-test('the closed shoulder stays below the brow and retains a rounded crown',()=>{
+test('the closed shoulder remains beside the visor and has a cutout silhouette',()=>{
  const scene=new T.Group();
  for(const label of ['head','neck','chest','pelvis','apron','upperL','foreL','handL','thighL','shinL','footL','upperR','foreR','handR','thighR','shinR','footR']){
   const n=new T.Group();n.name=label;scene.add(n);
@@ -197,11 +204,14 @@ test('the closed shoulder stays below the brow and retains a rounded crown',()=>
  buildFurnaceExecutioner(scene);
  const shoulder=scene.getObjectByName('Domed iron shoulder hood').geometry;
  shoulder.computeBoundingBox();
- assert(shoulder.boundingBox.max.y<1.751);
+ assert(shoulder.boundingBox.max.y<1.835);
+ assert(shoulder.boundingBox.min.x>.21);
  assert(shoulder.boundingBox.max.y-shoulder.boundingBox.min.y>.27);
  const verts=shoulder.attributes.position;
- const ring=[...Array(31)].map((a,i)=>verts.getZ(16*31+i));
+ const ring=[...Array(45)].map((a,i)=>verts.getZ(24*45+i));
+ const height=i=>verts.getY(24*45+i);
  assert(Math.max(...ring)-Math.min(...ring)>.05,'shoulder crest should not pinch to a point');
+ assert(height(10)-height(21)>.09,'the split crest breaks the rounded outline');
 });
 
 test('the optional joint batches preserve the mesh budget and leave live geometry separate',()=>{

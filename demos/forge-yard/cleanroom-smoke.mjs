@@ -24,6 +24,8 @@ try{
   if(process.env.CLEANROOM_SKIN)url.searchParams.set('skin',process.env.CLEANROOM_SKIN);
   if(process.env.CLEANROOM_BATCH)url.searchParams.set('batch',process.env.CLEANROOM_BATCH);
   if(process.env.CLEANROOM_PORTRAIT)url.searchParams.set('portrait',process.env.CLEANROOM_PORTRAIT);
+  if(process.env.CLEANROOM_ANGLE)url.searchParams.set('angle',process.env.CLEANROOM_ANGLE);
+  if(process.env.CLEANROOM_LIGHT)url.searchParams.set('light',process.env.CLEANROOM_LIGHT);
   const root=p.locator('#yard'),read=()=>root.evaluate(e=>({...e.dataset}));
   const health=async(id)=>+await p.locator('#'+id+'-hp').textContent();
   const waitHp=n=>p.waitForFunction(x=>+document.querySelector('#enemy-hp').textContent===x,n);
@@ -75,6 +77,7 @@ try{
   if(process.env.CLEANROOM_BATCH==='forge')assert(draw.removed>=40&&draw.batches>10,JSON.stringify(draw));
   assert.equal(selected.weaponSocket,'grip_R');
   assert.equal(selected.lens,'detail');
+  if(process.env.CLEANROOM_ANGLE)assert.equal(new URL(p.url()).searchParams.get('angle'),process.env.CLEANROOM_ANGLE);
   assert.equal(await health('hero'),120);assert.equal(await health('enemy'),57);
   await p.waitForFunction(()=>+document.querySelector('#yard').dataset.gaitMeters>.55);
   const stalk=await read();
@@ -83,6 +86,7 @@ try{
   await p.screenshot({path:out+'/'+attempt+'-'+name+'-stalk.png'});
   await p.waitForFunction(()=>+document.querySelector('#yard').dataset.guardWeight>.70);
   const guard=await read();
+  if(process.env.CLEANROOM_ANGLE){console.log('camera',guard.framingYaw,stalk.framingYaw);assert(Math.abs(+stalk.framingYaw-1.0996)>.12,'camera must actually differ');}
   assert.equal(guard.pose,'windup');
   await p.screenshot({path:out+'/'+attempt+'-'+name+'-guard.png'});
   // No player movement is required; the rival closes the gap naturally.

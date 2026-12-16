@@ -22,8 +22,8 @@ export function createSparFraming({steady=false}={}){
 // The native camera only drifts when the bodies would otherwise stack.
 export const allowExecutionerReadCamera=aspect=>Number.isFinite(aspect)&&aspect>=1.18;
 
-export function createExecutionerReadCamera(){
- const aim=63*deg,pitch=15*deg;
+export function createExecutionerReadCamera({frontal=false}={}){
+ const aim=(frontal?36:63)*deg,pitch=(frontal?10.75:15)*deg;
  let yaw=aim,mode=0;
  const spread=(x,z,a,r)=>Math.abs(x*Math.cos(a)-z*Math.sin(a))/Math.max(r,.001);
  return (x,z,dt,cut=false)=>{

@@ -256,6 +256,16 @@ def finish(collection,bindings,anchors,style,output):
                         head+=2.4
                         left.x+=.012;right.x-=.008
                         left.y+=.027;right.y+=.016
+                    if style.get('open_hand_advance',False):
+                        # Distinct resting silhouettes: the covered hand leads
+                        # high and comes off line with the foot plant; the iron
+                        # hand hangs under the shoulder. Keep the stride, root
+                        # path and foot targets of the existing planted loop.
+                        torsion-=14.8
+                        head_yaw=10.1-2.1*rock
+                        sway-=.013
+                        left=Vector((.353+.011*rock,-.104-.055*stride,1.133+.028*rock))
+                        right=Vector((-.357-.012*rock,-.265+.048*stride,1.389-.036*rock))
             if weighted and style.get('staged_impact',False):
                 lead=Vector((.295,-.272,1.346))
                 rear=Vector((-.225,-.197,1.282))

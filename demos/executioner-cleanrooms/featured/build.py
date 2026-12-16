@@ -553,7 +553,7 @@ if __name__=='__main__':
  p=argparse.ArgumentParser()
  p.add_argument('output');p.add_argument('--preview',action='store_true')
  arg=p.parse_args(sys.argv[sys.argv.index('--')+1:])
- rig=finish(C,B,A,{'guard':.9,'force':1.12,'stride':.93,'weighted_stance':True,'staged_impact':True,'staged_reaction':True,'heavy_settle':True,'lead_step_turn':True,'sided_bellows':True,'bellows_settle_return':True,'settled_front_drape':True,'grounded_stalk_roll':True,'carried_furnace_guard':True,'tall_furnace_walk':True},str(Path(arg.output).resolve()))
+ rig=finish(C,B,A,{'guard':.9,'force':1.12,'stride':.93,'weighted_stance':True,'staged_impact':True,'staged_reaction':True,'heavy_settle':True,'lead_step_turn':True,'sided_bellows':True,'bellows_settle_return':True,'settled_front_drape':True,'grounded_stalk_roll':True,'carried_furnace_guard':True,'tall_furnace_walk':True,'open_hand_advance':True},str(Path(arg.output).resolve()))
  compact_tuck_normals(arg.output)
  if arg.preview:
   rig.animation_data_clear()

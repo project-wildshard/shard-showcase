@@ -85,3 +85,7 @@ node demos/forge-yard/cleanroom-smoke.mjs http://127.0.0.1:5355/demos/forge-yard
 ```
 
 The staged Three.js encounter adds clerestory lighting and weathered flooring only to the opt-in route. The linked mail, rolled knee plates, cloth and worn surface response are generated in the browser from source. The original model stays available without the skin switch; the same spar timings and round reset are used for both. Use `hero=base` for local review without optional Walker costume exports.
+
+The split crest, recessed enamel visor and exposed lead hand are part of the same replacement model. Pursuit carries the high lead hand and low furnace arm, with the same planted trajectory. Use `node demos/forge-yard/verify-open-advance.mjs previous.glb candidate.glb` to check the old plant paths and seven unchanged fight actions against the new export.
+
+For A/B review, append `&angle=crest&light=skylight` to try the lower, more frontal desktop lens and cooler clerestory lighting. Only the skylight flag affects the portrait view. To reproduce those conditions in the native smoke test, set `CLEANROOM_ANGLE=crest CLEANROOM_LIGHT=skylight` on desktop or `CLEANROOM_PORTRAIT=clear CLEANROOM_LIGHT=skylight` on touch. Omit the flags for the default view.

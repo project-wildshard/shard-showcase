@@ -101,7 +101,7 @@ function weatherYardFixtures(root,noise){
   materials.set(original,mat);o.material=mat;
  });
 }
-export function createExecutionerFurnaceStage(scene){
+export function createExecutionerFurnaceStage(scene,{skylight=false}={}){
  const stage=new T.Group();stage.name='Executioner foundry threshold';scene.add(stage);
  const oldYard=scene.getObjectByName('Foundry evening shift');
  const floor=oldYard?.children.find(
@@ -168,6 +168,11 @@ export function createExecutionerFurnaceStage(scene){
  const glass=new T.MeshStandardMaterial({color:0x657b86,metalness:.08,roughness:.67,emissive:0x91bbd2,
   emissiveIntensity:.56,side:T.DoubleSide});
  const clip=new T.MeshStandardMaterial({color:0x45525c,metalness:.10,roughness:.67,emissive:0x84a9bd,emissiveIntensity:.23,side:T.DoubleSide});
+ if(skylight){
+  glass.emissive.setHex(0xc0d8ec);glass.emissiveIntensity=1.63;
+  clip.emissive.setHex(0x829fb9);clip.emissiveIntensity=.68;
+  frameMat.color.setHex(0x3b464e);
+ }
  const sharedBox=new T.BoxGeometry(1,1,1), paneGeo=new T.PlaneGeometry(1,1);
  const pieces=[];
  const box=(x,y,z,w,h,d)=>pieces.push([x,y,z,w,h,d]);
@@ -202,17 +207,17 @@ export function createExecutionerFurnaceStage(scene){
  // dimmer than the mask; no bright full-screen fog or gameplay cues.
  const volume=new T.ShaderMaterial({
   transparent:true,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending,
-  uniforms:{pale:{value:new T.Color(0xa2c5d6)}},
+  uniforms:{pale:{value:new T.Color(0xa2c5d6)},scatter:{value:skylight?.158:.095}},
   vertexShader:`varying vec2 vShaft; varying vec3 vShaftWorld;
    void main(){vShaft=uv; vShaftWorld=(modelMatrix*vec4(position,1.)).xyz;
     gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-  fragmentShader:`uniform vec3 pale; varying vec2 vShaft; varying vec3 vShaftWorld;
+  fragmentShader:`uniform vec3 pale; uniform float scatter; varying vec2 vShaft; varying vec3 vShaftWorld;
    void main(){
     float bank=1.-smoothstep(.12,.5,abs(vShaft.x-.5));
     float fade=smoothstep(0.,.16,vShaft.y)*(1.-smoothstep(.55,1.,vShaft.y));
     float slit=.55+.22*sin(vShaft.x*19.5+.7*sin(12.*vShaft.y));
     float dust=.88+.12*sin(7.*vShaftWorld.x+10.*vShaftWorld.y-5.*vShaftWorld.z);
-    gl_FragColor=vec4(pale,bank*fade*slit*dust*.095);
+    gl_FragColor=vec4(pale,bank*fade*slit*dust*scatter);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
    }`

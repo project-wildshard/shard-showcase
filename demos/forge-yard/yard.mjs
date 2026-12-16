@@ -59,6 +59,7 @@ try{
  const spar=query.get('opponent')==='executioner';
  const cleanroom=spar?cleanroomEntry(query):null;
  const furnaceBody=cleanroom==='featured'&&query.get('skin')==='furnace';
+ const skylight=furnaceBody&&query.get('light')==='skylight';
  const heroPreset=query.get('hero')??(cleanroom&&!furnaceBody?'work-armor':'base');
  const heroArmor=['work-armor','floodline','kiln-surveyor','tidemark-salvager','estuary-courier'].includes(heroPreset)?heroPreset:null;
  const returning=spar&&query.get('recovery')==='step';
@@ -91,12 +92,12 @@ try{
  const framing=plantedTurn&&['clear','steady'].includes(query.get('frame'))?query.get('frame'):null;
  const detailLens=drapedShoulder&&!framing&&query.get('lens')==='detail';
  const splitView=framing?createSparFraming({steady:framing==='steady'}):null;
- const readCamera=furnaceBody&&detailLens&&!splitView?createExecutionerReadCamera():null;
+ const readCamera=furnaceBody&&detailLens&&!splitView?createExecutionerReadCamera({frontal:query.get('angle')==='crest'}):null;
  const coast=!spar&&query.get('arena')==='breakwater';
  const shift=!spar&&query.get('trial')==='double-shift';
- const sky=coast?0x496972:furnaceBody?0x1a272d:0x172b34;
+ const sky=coast?0x496972:furnaceBody?(skylight?0x354652:0x1a272d):0x172b34;
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(DUEL_CAMERA_FOV,1,.09,85);
- scene.background=new T.Color(sky);scene.fog=new T.FogExp2(sky,coast?.028:.036);
+ scene.background=new T.Color(sky);scene.fog=new T.FogExp2(sky,coast?.028:skylight?.058:.036);
  const pmrem=new T.PMREMGenerator(render);
  if(furnaceBody)scene.environment=executionerFoundryReflection(pmrem).texture;
  else{
@@ -104,7 +105,7 @@ try{
   scene.environment=pmrem.fromScene(env,.06).texture;env.dispose();
  }
  scene.environmentIntensity=furnaceLight?.30:.40;pmrem.dispose();
- scene.add(new T.HemisphereLight(furnaceBody?0xb3d3e0:0xa6dce7,coast?0x3b4b53:0x302822,coast?1.43:furnaceBody?.47:furnaceLight?.86:1.18));
+ scene.add(new T.HemisphereLight(furnaceBody?0xb3d3e0:0xa6dce7,coast?0x3b4b53:0x302822,coast?1.43:furnaceBody?(skylight?.92:.47):furnaceLight?.86:1.18));
  const key=new T.DirectionalLight(coast?0xffd9bd:0xffdabd,coast?2.8:2.44);key.position.set(-6,11,4);scene.add(key);
  const rim=new T.DirectionalLight(0x86cafa,furnaceBody?2.0:furnaceLight?1.66:1.28);rim.position.set(8,6,-8);scene.add(rim);
  if(furnaceBody){
@@ -120,6 +121,15 @@ try{
   scene.add(bounce,bounce.target);
   scene.environmentIntensity=.83;
   render.toneMappingExposure=1.08;
+  if(skylight){
+   // A larger overhead bounce raises the window-side planes, not every
+   // surface equally. It keeps the hearth warmer than the outside light.
+   key.color.setHex(0xe6efff);key.intensity=2.28;
+   rim.intensity=.87;
+   bounce.color.setHex(0xe0ecf4);bounce.intensity=61;
+   scene.environmentIntensity=.95;
+   render.toneMappingExposure=1.12;
+  }
   render.shadowMap.enabled=true;
   render.shadowMap.type=T.PCFShadowMap;
   key.target.position.set(0,0,-1.2);scene.add(key.target);
@@ -146,7 +156,7 @@ try{
  let gantryClock=0;
  const tideNotice=$('tide');
  const dressing=coast?createBreakwaterDressing(scene,COVER):createFoundryDressing(scene,COVER);
- if(furnaceBody)createExecutionerFurnaceStage(scene);
+ if(furnaceBody)createExecutionerFurnaceStage(scene,{skylight});
  if(furnaceLight||furnaceBody)scene.traverse(o=>{
   if(o.isMesh&&o.material&&!o.material.transparent)o.receiveShadow=true;
  });
