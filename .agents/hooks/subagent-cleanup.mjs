@@ -10,7 +10,10 @@
 //   2. every process whose cwd is inside a lane root the subagent used (its
 //      worktree <repo>/.worktrees/<slug>, <repo>/.claude/worktrees/<slug>, or
 //      <repo>/tmp/<lane>, <repo> found with git, so any repo, with or
-//      without .worktrees/; see lib/procs.mjs), that started after the subagent
+//      without .worktrees/; see lib/procs.mjs; in a clone nested in a
+//      tmp/<lane>, the clone's own .worktrees/<slug> or tmp/<x> is the root,
+//      never the outer tmp/<lane>: decided 2026-12-16 after a Nalati lane's
+//      stop killed every lane sharing tmp/king-full-7/main), that started after the subagent
 //      did and is either under this session's process or orphaned (ppid 1,
 //      no terminal), e.g. a `nohup` preview server;
 //   3. everything those processes started.

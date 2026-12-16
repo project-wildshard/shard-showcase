@@ -7,7 +7,9 @@
 // A "lane root" is a directory a lane owns outright: a plan worktree
 // (<repo>/.worktrees/<slug>, <repo>/.claude/worktrees/<slug>) or a lane's
 // scratch (<repo>/tmp/<lane>), where <repo> is a git repository's top
-// level, found with `git`. A repo with no .worktrees/ only has tmp/ roots.
+// level, found with `git`. Nested: a clone inside a tmp/<lane> whose own
+// .worktrees/<slug> or tmp/<x> holds the path gives that inner root, so
+// lanes sharing one nested main never claim each other (see laneRoot). A repo with no .worktrees/ only has tmp/ roots.
 // WS_LANE_SCOPE (or WS_GAMES_ROOT) limits roots to repos inside one
 // directory, for tests. Cleanup only ever matches processes by cwd under such a root, by
 // ancestry, or by a subagent's own background command; never by name.
@@ -65,16 +67,24 @@ const ROOT_RE = new RegExp(`/(?:\\.worktrees|\\.claude/worktrees|tmp)/(?!\\.)${N
 export function laneRoot(path, base = laneScope()) {
   if (typeof path !== 'string' || !path.startsWith('/')) return '';
   if (base && !path.startsWith(`${base}/`)) return '';
-  // The first (outermost) <repo>/(.worktrees|.claude/worktrees|tmp)/<name>
-  // whose <repo> is a git top level: everything under a lane's tmp/<lane>
-  // or worktree is that lane's, nested clones and their tmp/ included.
+  // A <repo>/(.worktrees|.claude/worktrees|tmp)/<name> whose <repo> is a git
+  // top level. The outermost one, unless a git repo nested strictly inside it
+  // has its own such root on the path; then the innermost (Jake's lane
+  // hook-fix, 2026-12-16: Nalati's shared main is a clone at
+  // shard-nalati/tmp/king-full-7/main, its lanes' worktrees are
+  // main/.worktrees/<slug>, and taking tmp/king-full-7 made one lane's stop
+  // kill every other lane's compares, builds and commits). A path in the
+  // nested clone's own tree, or in a worktree's own tmp/<x>, keeps the outer
+  // root: the clone is still that tmp/<lane>'s, the tmp/ still the worktree's.
+  let root = '';
   for (const match of path.matchAll(ROOT_RE)) {
     const repo = path.slice(0, match.index);
     if (!repo || (base && !repo.startsWith(`${base}/`)) || !existsSync(repo)) continue;
     const top = real(repo);
-    if (top && gitTop(repo) === top) return top + match[0];
+    if (!top || gitTop(repo) !== top) continue;
+    if (!root || top.startsWith(`${root}/`)) root = top + match[0];
   }
-  return '';
+  return root;
 }
 
 /** True for a process with no controlling terminal: `??` on macOS, `?` on Linux. */

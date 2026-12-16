@@ -7,6 +7,7 @@ import { spawnSync } from 'node:child_process';
 import { mkdirSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { after, test } from 'node:test';
+import { laneRoot } from '../lib/procs.mjs';
 import { plan } from '../subagent-cleanup.mjs';
 
 const repoDir = resolve(dirname(new URL(import.meta.url).pathname), '../../..');
@@ -67,4 +68,39 @@ test('07:46 on 11-27: a background main-push in a lane root survives the stop; t
   const result = plan({ cwd: lane, agent_transcript_path: transcriptOf('push', [push]) }, procs, base);
   assert.deepEqual(result.waiting, []);
   assert.deepEqual(result.kill, [6010]);
+});
+
+// 2026-12-16 06:55Z, agent a73fa6fd01c2940ed: Nalati's shared main checkout is a clone nested in
+// shard-nalati/tmp/king-full-7/main, and lanes' worktrees sit in its .worktrees/<slug>. laneRoot took the outermost
+// match, shard-nalati/tmp/king-full-7, so one lane's stop killed every other lane's compares, builds and commits.
+const GIT_ENV = Object.fromEntries(Object.entries(process.env).filter(([key]) => !key.startsWith('GIT_')));
+const git = (...args) => assert.equal(spawnSync('git', args, { env: GIT_ENV }).status, 0, `git ${args.join(' ')}`);
+const outer = join(base, 'shard-outer'), king = join(outer, 'tmp/king'), main = join(king, 'main');
+const wtA = join(main, '.worktrees/a'), wtB = join(main, '.worktrees/b');
+mkdirSync(main, { recursive: true });
+git('init', '-q', outer);
+git('init', '-q', main);
+git('-C', main, '-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-q', '--allow-empty', '-m', 'init');
+git('-C', main, 'worktree', 'add', '-q', '-b', 'a', wtA);
+git('-C', main, 'worktree', 'add', '-q', '-b', 'b', wtB);
+mkdirSync(join(main, 'src'), { recursive: true });
+
+test('12-16: a nested clone\'s own .worktrees/<slug> is the lane root, not the outer tmp/<x> holding the clone', () => {
+  assert.equal(laneRoot(join(wtA, 'src/x.ts'), base), wtA);
+  assert.equal(laneRoot(wtB, base), wtB);
+  assert.equal(laneRoot(join(main, 'src'), base), king, 'in the nested clone\'s own tree: the outer root, as before');
+});
+
+test('12-16: a lane that worked in main/.worktrees/b leaves a process in main/.worktrees/a alive', () => {
+  const procs = new Map([
+    row(SESSION, 1, 'claude', { cwd: outer, start: now - 3_600_000 }),
+    row(8001, SESSION, 'node scripts/compare.mjs', { cwd: wtA, start: now - 60_000 }),
+    row(8002, 1, 'git commit -m other lane', { cwd: wtA, start: now - 60_000 }),
+    row(8003, SESSION, 'sleep 300', { cwd: main, start: now - 60_000 }),
+    row(8010, SESSION, 'node node_modules/.bin/vite --port 5199', { cwd: wtB, start: now - 60_000 }),
+  ]);
+  Object.assign(process.env, { WS_AUTOCLEAN_SESSION_PID: String(SESSION), WS_AUTOCLEAN_MAX_WAIT_MIN: '10' });
+  const result = plan({ cwd: wtB, agent_transcript_path: transcriptOf('nested', [`cd ${wtB} && pnpm dev`]) }, procs, base);
+  assert.deepEqual(result.roots, [wtB]);
+  assert.deepEqual(result.kill, [8010]);
 });
