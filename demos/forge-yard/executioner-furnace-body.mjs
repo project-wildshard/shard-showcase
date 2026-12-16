@@ -185,8 +185,8 @@ export function buildFurnaceExecutioner(scene){
   const top=T.MathUtils.smoothstep(v,.575,1);
   const dome=Math.sqrt(Math.max(.00009,1-top*top));
   const gather=.78+.22*Math.sin(Math.PI*v*.63);
-  const w=(.178-.019*v)*dome*gather;
-  const d=(.152+.018*v)*dome;
+  const w=(.165-.021*v)*dome*gather;
+  const d=(.143+.019*v)*dome;
   const foldEnergy=Math.sin(Math.PI*v)**1.13;
   const folds=(.015*Math.sin(5*a+3.2*v)+.012*Math.cos(8*a-2.5*v))*foldEnergy;
   const front=Math.max(0,Math.cos(a)), clothEase=(1-v)*(1-v);
@@ -200,13 +200,22 @@ export function buildFurnaceExecutioner(scene){
  const cowlFacing=(u,v)=>{
   const a=(2*u-1)*2.04,k=Math.abs(a),c=Math.cos(a),t=Math.sin(a);
   const flap=Math.max(0,k-.96), lobe=.011*Math.sin(6.2*a-3.7*v)*v;
-  const x=t*(.103+.056*v+.016*flap)+lobe-.008*v;
+  const x=t*(.103+.048*v+.020*flap)+lobe-.008*v;
   const y=1.764+(.178+.021*v)*c-.040*flap+.012*Math.sin(a)*v;
   const z=.150+.034*Math.max(0,c)-(.130+.027*flap)*v-.017*flap+
     (.014*Math.sin(4.2*a+1.7*v)+.008*Math.sin(9*a))*Math.sin(Math.PI*v);
   return [x,y,z];
  };
  surf('Continuous rolled face of the cowl','head','throat',cowlFacing,47,13);
+ // Close the join over the skull. The rolls run into the rear shroud
+ // rather than leaving two isolated cloth peaks from the combat side.
+ surf('Bias-cut bridge across the crown of the cowl','head','throat',(u,v)=>{
+  const q=2*u-1,front=cowlFacing(.5+.24*q,.94),back=shroud(.50-.33*q,.925);
+  const ease=v*v*(3-2*v),fold=(.022-.013*q*q)*Math.sin(Math.PI*v);
+  return [T.MathUtils.lerp(front[0],back[0],ease)+.013*q*Math.sin(Math.PI*v),
+   T.MathUtils.lerp(front[1],back[1],ease)+fold,
+   T.MathUtils.lerp(front[2],back[2],v)-.012*Math.sin(Math.PI*v)];
+ },32,17);
  surf('Inturned face opening','head','soot',(u,v)=>{
   const [x,y,z]=cowlFacing(u,0);return [x*.96,y-.009*v,z-.027*v];
  },45,5);
@@ -221,19 +230,29 @@ export function buildFurnaceExecutioner(scene){
    .137+.055*dome-.041*v*v+worn];
  };
  surf('Scorched ivory forehead','head','ivory',crown,24,16);
- tube('Scoured lower edge of enamel','head','edge',Array.from({length:13},(_,j)=>crown(j/12,0)),.004);
- surf('Dark curved cavity behind the breathing grille','head','soot',(u,v)=>{
-  const q=2*u-1;
-  return [q*(.113-.029*v),1.818-.166*v-.022*q*q,.145+.034*(1-q*q)-.020*v];
- },22,16);
+ tube('Scoured lower enamel lip','head','edge',Array.from({length:15},(_,j)=>crown(j/14,0)),.0032);
+ // A recessed black jaw and directional vents are parts of the mask,
+ // not parallel chrome bars floating out in front of the enamel.
+ const jaw=(u,v)=>{
+  const q=2*u-1,k=Math.abs(q);
+  return [q*(.104-.033*v),1.812-.179*v-.019*q*q+.008*q,
+   .140+.039*(1-k**2)-.023*v+.006*Math.sin(Math.PI*v)*k];
+ };
+ surf('Soot-black forged jaw beneath the enamel','head','soot',jaw,34,21);
+ for(const side of [-1,1])surf('Recessed turned cheek flange','head','casing',(u,v)=>{
+  const [x,y,z]=jaw(side<0?0:1,v);
+  return [x+side*.019*u,y+.012*u,z-.025*u];
+ },9,18);
  for(let row=0;row<4;row++){
-  const w=.099-.013*row, y=1.785-.029*row;
+  const w=.082-.010*row;
   const section=(u,v)=>{
    const q=2*u-1;
-   return [q*w,y-.014*v-.024*q*q+.008*q,.157+.037*(1-q*q)-.005*row+.010*v];
+   return [q*w,1.780-.029*row-.014*v-.013*q*q+.005*q,
+    .151+.033*(1-q*q)-.003*row+.007*Math.sin(Math.PI*.75*v)];
   };
-  surf('Rounded mask breathing slat','head','iron',section,20,5);
-  tube('Flush collar of worn visor metal','head',row===1?'edge':'casing',Array.from({length:11},(_,j)=>section(j/10,0)),.0026);
+  surf('Recessed narrow breathing slot lip','head',row===0?'iron':'casing',section,24,6);
+  if(row<2)tube('Worn corner of the breathing slot','head','casing',
+   Array.from({length:12},(_,j)=>section(.13+.66*j/11,.06)),.00165);
  }
  rails('Mail hood leather backing','neck','throat',[[1.50,0,0,.155,.108],[1.59,-.005,0,.132,.125],[1.667,-.009,-.005,.122,.114]]);
  // One indexed surface per metal, not a draw per link. Thin blackened

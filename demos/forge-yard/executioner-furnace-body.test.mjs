@@ -172,3 +172,19 @@ test('the fitted leather harness stays in front of the dished casting',()=>{
   assert.equal(hit?.object,strap,'strap seam must stay above the actual face of the iron');
  }
 });
+
+test('the dark jaw keeps the four breathing slot lips visible below the enamel',()=>{
+ const scene=new T.Group();
+ for(const label of ['head','neck','chest','pelvis','apron','upperL','foreL','handL','thighL','shinL','footL','upperR','foreR','handR','thighR','shinR','footR']){
+  const n=new T.Group();n.name=label;scene.add(n);
+ }
+ buildFurnaceExecutioner(scene);
+ scene.updateWorldMatrix(true,true);
+ const parts=[];
+ scene.traverse(o=>{if(o.name==='Recessed narrow breathing slot lip'||o.name==='Soot-black forged jaw beneath the enamel')parts.push(o);});
+ assert.equal(parts.length,5);
+ for(const h of [1.774,1.745,1.716,1.687]){
+  const [hit]=new T.Raycaster(new T.Vector3(0,h,.7),new T.Vector3(0,0,-1)).intersectObjects(parts);
+  assert.equal(hit?.object.name,'Recessed narrow breathing slot lip');
+ }
+});
