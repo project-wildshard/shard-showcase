@@ -12,3 +12,5 @@
 `upper-male-morph.bin` and `upper-female-morph.bin` contain averaged, vertex-aligned deltas from the pinned CC0 adult MakeHuman macrodetails targets. The browser applies these only around the torso with a smooth falloff, preserving the common rig pivots and leaving complexion independent. The upper extractor records exact file hashes.
 
 `reference-leg.bin` is one leg from the same CC0 topology, cut at Y=1.12 and X=0.38 to exclude the center and the torso. It includes the connected foot, is mirrored for the other side, and uses two fitted joint blends for knee and ankle. Recreate with `python extract-leg-reference.py`.
+
+The optional face material uses only the masked head island of **Mindfront natural adult male skin** by **Mindfront**, explicitly listed CC0 in the [MakeHuman Skins 02 pack](https://static.makehumancommunity.org/assets/assetpacks/skins02.html). The broader skin atlas is not included; body color remains local procedural material. Derive the UV table and compressed face-only map with `python extract-face-material.py BASE_OBJ MINDFRONT_DIFFUSE_PNG`.

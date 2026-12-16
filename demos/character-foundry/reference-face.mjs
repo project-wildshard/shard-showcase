@@ -1,0 +1,13 @@
+import * as T from 'three';
+const source=new URL('./assets/reference-head-uv.bin',import.meta.url);
+const response=await fetch(source);
+if(!response.ok)throw new Error('Face material coordinates not found');
+const data=await response.arrayBuffer(),v=new DataView(data);
+if(v.getUint32(0,true)!==0x31554657)throw new Error('Invalid WFU1 face coordinates');
+const count=v.getUint32(4,true);
+if(data.byteLength!==8+6*count)throw new Error('Invalid face coordinate length');
+export const faceUv=new Float32Array(count*3);
+for(let i=0;i<faceUv.length;i++)faceUv[i]=v.getUint16(8+2*i,true)/65535;
+export const detailMap=await new T.TextureLoader().loadAsync(new URL('./assets/reference-face-albedo.webp',import.meta.url).href);
+detailMap.colorSpace=T.SRGBColorSpace;
+detailMap.anisotropy=4;

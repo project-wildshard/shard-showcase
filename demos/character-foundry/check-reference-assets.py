@@ -2,7 +2,6 @@
 """Fail before shipping if an anatomy derivative is missing, incomplete, or too large."""
 from pathlib import Path
 from struct import unpack_from
-import sys
 
 root=Path(__file__).with_name("assets")
 expected={
@@ -24,4 +23,12 @@ for name,(verts,indices) in expected.items():
         assert 0<=lo<=hi<v,name
     total+=len(data)
 assert total<262144,total
-print(f'Five licensed reference derivatives verified, {total:,} bytes loaded in total.')
+uv=(root/'reference-head-uv.bin').read_bytes()
+assert unpack_from('<4sI',uv)==(b'WFU1',4440)
+assert len(uv)==8+6*4440
+webp=(root/'reference-face-albedo.webp').read_bytes()
+assert webp[:4]==b'RIFF' and webp[8:12]==b'WEBP'
+assert unpack_from('<I',webp,4)[0]+8==len(webp)
+total+=len(uv)+len(webp)
+assert total<340000,total
+print(f'Seven licensed reference derivatives verified, {total:,} bytes loaded in total.')
