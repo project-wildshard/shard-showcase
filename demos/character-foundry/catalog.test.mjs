@@ -7,7 +7,7 @@ test('twenty styles own three tiers of every equipment slot',()=>{
  assert.equal(CATALOG.length,360);
  assert.equal(new Set(CATALOG.map(x=>x.id)).size,360);
  for(const c of CLASSES)for(const s of SLOTS)assert.equal(CATALOG.filter(x=>x.classId===c.id&&x.slot===s).length,3);
- assert.equal(CATALOG.filter(x=>x.status==='prototype').length,135);
+ assert.equal(CATALOG.filter(x=>x.status==='prototype').length,138);
 });
 test('robes replace torso and leg slots and allow other pieces',()=>{
  const kit={body:'b',pants:'p',boots:'s',gloves:'g'};
@@ -121,7 +121,7 @@ test('Tide Masterwork outfits exclude competing slots',()=>{
  assert.deepEqual(Object.keys(gradeLoadout('tide-physician',1,'robe')).sort(),['boots','gloves','robe','shoulders']);
 });
 
-test('Observatory Masterwork starts with three real slots without switching field kit',()=>{
- assert.deepEqual(Object.keys(gradeLoadout('star-archivist',1)).sort(),['body','boots','shoulders']);
+test('Observatory Masterwork has a complete armor layout without switching field kit',()=>{
+ assert.deepEqual(Object.keys(gradeLoadout('star-archivist',1)).sort(),['body','boots','gloves','pants','shoulders']);
  assert.equal(fieldLoadout('star-archivist').body,'star-archivist-body-0');
 });

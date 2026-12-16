@@ -71,6 +71,96 @@ export function fitObservatory(slot,{spine,b,L,trunk,arms,legs,kit},{surface,lof
    const [x,y,z]=crescent(.524,.53);ball(a.arm,agate,x,y,z+.007,.009,.010,.0044);
   }
  }
+ if(slot==='pants'){
+  loft(spine,ink,[row(-.065*L,b.hip+.030,.115),row(-.024*L,b.hip+.038,.123),row(.024*L,b.waist+.031,.106)]);
+  for(const [i,l] of legs.entries()){
+   const s=i?1:-1;
+   loft(l.upper,velvet,fit(l.thigh,.013,.015));
+   loft(l.lower,velvet,kit.boots==='star-archivist-boots-1'?
+    [row(-.399*L,.039,.044),row(-.317*L,.044,.050),row(-.253*L,.049,.055),row(-.202*L,.053,.060),row(.011*L,b.leg*.57,.063,.012)]:fit(l.shin,.010,.011));
+   const pleat=(u,v)=>{
+    const q=2*u-1,t=s*(.78-.151*v)+q*(.52+.19*v),r=b.leg*(.72+.31*v)+.025;
+    const scroll=.006*Math.cos(7*t+v*3)*Math.sin(v*Math.PI);
+    return [(r+scroll)*Math.sin(t),(-.365+.377*v+.025*q*q)*L,.017+(.083+.034*v+scroll)*Math.cos(t)];
+   };
+   surface(l.upper,silk,pleat,34,24);
+   for(const u of [.11,.91])strip(l.upper,ink,ray(pleat,u),.0039);
+   for(const v of [.083,.94])strip(l.upper,braid,sig(pleat,v),.0019);
+   embroider(l.upper,pleat,1,.29);
+   const knee=(u,v)=>{
+    const t=(2*u-1)*1.17,r=.055+.012*Math.sin(v*Math.PI);
+    return [r*Math.sin(t),(.035-.142*v-.018*Math.sin(t)**2)*L,.008+(r+.017)*Math.cos(t)];
+   };
+   surface(l.lower,ink,knee,28,20);
+   strip(l.lower,braid,sig(knee,.857),.0022);
+  }
+ }
+ if(slot==='gloves'){
+  for(const a of arms){
+   loft(a.fore,velvet,fit(a.forearm.slice(0,-1),.009,.012));
+   const cuff=(u,v)=>{
+    const t=(2*u-1)*1.58,r=b.arm*.58+.015+.015*v;
+    return [r*Math.sin(t),(-.219+.155*v+.013*Math.cos(t))*L,.008+(.041+.020*v)*Math.cos(t)];
+   };
+   surface(a.fore,silk,cuff,29,22);
+   for(const v of [.078,.905])strip(a.fore,ink,sig(cuff,v),.0041);
+   for(const u of [.12,.87])strip(a.fore,braid,ray(cuff,u),.0023);
+   embroider(a.fore,cuff,1,.34);
+   const [x,y,z]=cuff(.54,.63);ball(a.fore,agate,x,y,z+.006,.0088,.013,.0041);
+   const hand=(u,v)=>{
+    const q=2*u-1;
+    return [q*(.033-.009*v),(-.032-.053*v+.009*a.s*q)*L,.022+.007*(1-q*q)];
+   };
+   surface(a.hand,ink,hand,25,19);
+   strip(a.hand,velvet,sig(hand,.85),.0027);
+   for(const u of [.32,.67])strip(a.hand,braid,ray(hand,u),.00175);
+  }
+ }
+ if(slot==='robe'){
+  loft(spine,velvet,fit(trunk.slice(0,-1),.023,.027));
+  const shell=(u,v)=>{
+   const t=(u-.5)*Math.PI*2,r=b.waist+.043+.053*Math.sin(v*2.18),fold=.009*Math.sin(11*t+6*v)*Math.sin(Math.PI*v);
+   return [(r+fold)*Math.sin(t),(-.094+.435*v-.046*Math.max(0,Math.cos(t))*v**6)*L,
+    .018+(.157+.010*v+fold)*Math.cos(t)];
+  };
+  surface(spine,velvet,shell,64,30);
+  for(const side of [-1,1]){
+   const lapel=(u,v)=>{
+    const [x,y,z]=shell(.50+side*(.029+.213*v)+(u-.5)*(.098+.044*v),.22+.76*v);
+    return [x,y,z+.009+.014*Math.sin(Math.PI*u)*Math.sin(Math.PI*v)];
+   };
+   surface(spine,side>0?silk:ink,lapel,24,25);
+   for(const u of [.12,.89])strip(spine,braid,ray(lapel,u),.00255);
+   embroider(spine,lapel,1,.38);
+   const [x,y,z]=lapel(.53,.82);ball(spine,agate,x,y,z+.008,.0104,.0127,.0051);
+  }
+  const stand=(u,v)=>{
+   const t=(u-.5)*2*Math.PI,c=Math.cos(t),r=.064+.066*v;
+   return [r*Math.sin(t),(.388-.080*v-.060*Math.max(0,c)*v+.013*v*Math.sin(t))*L,.015+(.059+.067*v)*c];
+  };
+  surface(spine,ink,stand,53,18);
+  strip(spine,braid,sig(stand,.077,42),.0032);
+  for(const v of [.101,.213,.942])strip(spine,v>.92?ink:silk,sig(shell,v,48),.0035);
+  for(const [i,l] of legs.entries()){
+   const s=i?1:-1;
+   loft(l.upper,velvet,fit(l.thigh,.014,.016));
+   loft(l.lower,velvet,kit.boots==='star-archivist-boots-1'?
+    [row(-.399*L,.037,.044),row(-.316*L,.043,.050),row(-.248*L,.047,.055),row(-.202*L,.052,.060),row(.018*L,b.leg*.57,.064,.012)]:fit(l.shin,.010,.011));
+   for(const back of [false,true]){
+    const parent=follow(l.upper,s,back),dir=back?-1:1;
+    const drape=(u,v)=>{
+     const q=2*u-1,t=s*.75+q*(.89+.24*v),fold=.011*Math.cos(12*t+5*v)*Math.sin(Math.PI*v);
+     const hem=(back?.575:.418)+.065*q*s+.075*Math.cos(1.35*q);
+     return [(.129+.073*v+fold)*Math.sin(t)+s*.023*v,(.067-hem*v)*L,
+      dir*(.154+.069*v+fold)*Math.cos(t)];
+    };
+    surface(parent,back?ink:velvet,drape,48,30);
+    for(const v of [.10,.879,.979])strip(parent,v>.95?silk:braid,sig(drape,v,40),v>.95?.0039:.0026);
+    for(const u of [.079,.91])strip(parent,ink,ray(drape,u),.0033);
+    embroider(parent,drape,dir,.54);
+   }
+  }
+ }
  if(slot==='boots'){
   for(const l of legs){
    loft(l.foot,ink,[row(-.071,.052,.110,.055),row(-.062,.054,.113,.054),row(-.049,.053,.109,.050)]);
