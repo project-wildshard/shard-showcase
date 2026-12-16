@@ -7,7 +7,7 @@ test('twenty styles own three tiers of every equipment slot',()=>{
  assert.equal(CATALOG.length,360);
  assert.equal(new Set(CATALOG.map(x=>x.id)).size,360);
  for(const c of CLASSES)for(const s of SLOTS)assert.equal(CATALOG.filter(x=>x.classId===c.id&&x.slot===s).length,3);
- assert.equal(CATALOG.filter(x=>x.status==='prototype').length,126);
+ assert.equal(CATALOG.filter(x=>x.status==='prototype').length,129);
 });
 test('robes replace torso and leg slots and allow other pieces',()=>{
  const kit={body:'b',pants:'p',boots:'s',gloves:'g'};
@@ -42,7 +42,7 @@ test('all six independently modeled Bell Keeper slots are selectable',()=>{
 });
 
 test('all six independently modeled Tide Physician slots are selectable',()=>{
- const available=CATALOG.filter(i=>i.classId==='tide-physician'&&i.status==='prototype');
+ const available=CATALOG.filter(i=>i.classId==='tide-physician'&&i.tier===0&&i.status==='prototype');
  assert.deepEqual(available.map(i=>i.slot).sort(),[...SLOTS].sort());
  assert(available.every(i=>i.tier===0));
 });
@@ -103,7 +103,7 @@ test('every class ships six editable field items without counting planned grades
 });
 
 test('Masterwork Ironward has dedicated body art without replacing field defaults',()=>{
- const items=CATALOG.filter(i=>i.tier>0&&i.status==='prototype');
+ const items=CATALOG.filter(i=>i.classId==='ironward'&&i.tier>0&&i.status==='prototype');
  assert.deepEqual(items.map(i=>i.id),['ironward-body-1','ironward-pants-1','ironward-robe-1','ironward-gloves-1','ironward-shoulders-1','ironward-boots-1']);
  assert.equal(fieldLoadout('ironward').body,'ironward-body-0');
 });
@@ -114,4 +114,9 @@ test('Masterwork group equips only real pieces, preserving coat slot exclusions'
  assert.deepEqual(Object.keys(r).sort(),['boots','gloves','robe','shoulders']);
  assert([...Object.values(a),...Object.values(r)].every(id=>id.endsWith('-1')));
  assert.equal(gradeLoadout('mirror-duelist',1),null);
+});
+
+test('Tide Masterwork displays only modeled body, yoke, and boots',()=>{
+ const kit=gradeLoadout('tide-physician',1);assert.deepEqual(Object.keys(kit).sort(),['body','boots','shoulders']);
+ assert.equal(gradeLoadout('tide-physician',1,'robe'),null);
 });
