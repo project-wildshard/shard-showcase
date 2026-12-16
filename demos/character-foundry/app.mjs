@@ -9,9 +9,9 @@ renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));
 renderer.outputColorSpace=T.SRGBColorSpace;
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.17;
 mount.prepend(renderer.domElement);
-scene.background=new T.Color(0x202826);
+scene.background=new T.Color(0x202826);scene.fog=new T.Fog(0x202826,4.2,14);
 const camera=new T.PerspectiveCamera(34,1,.045,40);
-camera.position.set(1.75,1.42,4.3);
+camera.position.set(1.35,1.20,3.68);
 const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,.78,0);controls.enableDamping=true;controls.minDistance=1.60;controls.maxDistance=8;controls.maxPolarAngle=Math.PI*.57;controls.update();
 const hemi=new T.HemisphereLight(0xe8eff3,0x585046,2.1);scene.add(hemi);
 const key=new T.DirectionalLight(0xffeee0,3.5);key.position.set(2.5,4,3);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.camera.left=-2;key.shadow.camera.right=2;key.shadow.camera.top=2;key.shadow.camera.bottom=-2;key.shadow.normalBias=.015;scene.add(key);
@@ -46,7 +46,17 @@ for(const slot of SLOTS)label(slot[0].toUpperCase()+slot.slice(1),'slot-'+slot,[
 q('#reset').onclick=()=>{state.kit={};refresh();};
 q('#move').onclick=()=>{state.walk=!state.walk;q('#move').textContent=state.walk?'Stop walk preview':'Preview walk';};
 const cl=q('#class');for(const c of CLASSES){const o=document.createElement('option');o.value=c.id;o.textContent=c.name;cl.append(o);}
-const line=()=>{const c=CLASSES.find(x=>x.id===cl.value);q('#line').textContent=c.style+' · '+available.filter(x=>x.classId===c.id).length+' of 18 items have v1 geometry';};cl.onchange=line;line();
+const line=()=>{
+ const c=CLASSES.find(x=>x.id===cl.value);const catalog=CATALOG.filter(x=>x.classId===c.id);
+ q('#line').textContent=c.style+' · '+catalog.filter(x=>x.status==='prototype').length+' of '+catalog.length+' items have v1 geometry';
+ const list=q('#catalogList');list.replaceChildren();
+ for(const item of catalog){
+  const li=document.createElement('li'),name=document.createElement('span');name.textContent=item.name;li.append(name);
+  if(item.status==='prototype'){const b=document.createElement('button');b.type='button';b.textContent='Try on';b.setAttribute('aria-label','Try on '+item.name);b.onclick=()=>{state.kit=equip(state.kit,item);refresh();};li.append(b);}
+  else{const l=document.createElement('small');l.textContent='Planned';li.append(l);}
+  list.append(li);
+ }
+};cl.onchange=line;line();
 q('#count').textContent=CLASSES.length+' styles · '+CATALOG.length+' catalog entries · '+available.length+' v1 try-on pieces';
 new ResizeObserver(()=>{const w=mount.clientWidth,h=mount.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}).observe(mount);
 refresh();const start=performance.now();

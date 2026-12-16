@@ -49,13 +49,13 @@ function formFace(p,s,f,hair,hue){
  const v=[],ix=[],N=56,M=15;
  for(let j=0;j<=M;j++)for(let i=0;i<=N;i++){
   const a=2*Math.PI*i/N,t=j/M,b=(hair==='Quiff'?.041:hair==='Side sweep'?.018:.008)*Math.max(0,Math.cos(a-.55))*Math.sin(Math.PI*.77*t);
-  const r=Math.cos(t*Math.PI*.499),y=front(a)+(Math.max(.087*k,.091)-front(a))*Math.sin(t*Math.PI*.5)+b;
+  const r=Math.cos(t*Math.PI*.499),y=front(a)+(Math.max(.103*k,.110)-front(a))*Math.sin(t*Math.PI*.5)+b;
   const wave=hair==='Waves'? .009*Math.sin(a*12+t*10):.002*Math.sin(a*19+t*3);
-  v.push((w+.009+wave)*Math.sin(a)*r,y,(-.008+(.084+wave)*Math.cos(a)*r)-.010*t);
+  v.push((w+.017+wave)*Math.sin(a)*r,y,(-.008+(.097+wave)*Math.cos(a)*r)-.010*t);
  }
  for(let y=0;y<M;y++)for(let x=0;x<N;x++){const a=y*(N+1)+x,b=a+N+1;ix.push(a,a+1,b,b,a+1,b+1);}
  const g=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(v,3));g.setIndex(ix);g.computeVertexNormals();mesh(p,g,H);
- if(hair==='Topknot')ball(p,H,0,.097,-.045,.050,.036,.041);
+ if(hair==='Topknot')ball(p,H,0,.114,-.045,.046,.032,.039);
  if(hair==='Braids')for(const i of [-1,1])for(let j=0;j<9;j++)ball(p,H,i*(w*.84+.004*Math.sin(j*1.8)),.023-j*.021,-.045-j*.003,.015-.0006*j,.015,.016-.0006*j);
  if(hair==='Side sweep')strip(p,H,[[w*.80,.034,.035],[w*.51,.072,.071],[.001,.083,.081],[-w*.46,.045,.075]],.013);
 }
@@ -99,7 +99,7 @@ export function buildAvatar(options,catalog,classes){
  const fit=(rows,dx,dz)=>rows.map(([y,x,z,d,c])=>row(y,x+dx,z+dz,d,c));
  for(const [slot,id] of Object.entries(kit)){
   const c=byId.get(id);if(!c||c.status!=='prototype')continue;
-  const style=byClass.get(c.classId),plate=style.family==='plate',oracle=style.family==='robe',marshal=style.family==='coat';
+  const style=byClass.get(c.classId),plate=style.family==='plate',oracle=style.id==='glass-oracle',marshal=style.id==='salt-marshal',smith=style.id==='ember-smith',monk=style.id==='hollow-monk';
   const C=material(style.cloth,.87),P=material(plate?0x57656b:style.cloth,plate?.43:.86,plate?.64:.01),Tg=material(style.metal,.53,plate?.58:.08),D=material(plate?0x323b40:0x492e25,.85);
   if(slot==='body'){
    loft(spine,P,fit(trunk.slice(0,-1),oracle?.024:.019,oracle?.020:.015),{angle:plate?2.42:Math.PI,start:plate?-2.42:-Math.PI});
@@ -108,6 +108,11 @@ export function buildAvatar(options,catalog,classes){
    for(const side of [-1,1])strip(spine,D,[[side*b.chest*.63,.084*L,.091],[side*b.chest*.72,.177*L,.117],[side*b.chest*.72,.283*L,.101]],plate?.003:.009);
    if(oracle)for(const side of [-1,1])strip(spine,Tg,[[side*.057,.046*L,.122],[side*.093,.154*L,.133],[side*.063,.221*L,.149],[side*.035,.302*L,.122]],.006);
    if(marshal)for(let i=0;i<4;i++)for(const side of [-1,1])ball(spine,Tg,side*(.026+.007*i),(.081+.048*i)*L,.138,.008,.007,.005);
+   if(smith){
+    loft(spine,D,[row(-.042*L,.164,.137),row(.075*L,.155,.142),row(.274*L,.117,.161)],{start:-.71,angle:.71,sections:30});
+    for(const x of [-.057,.057])for(const y of [.1,.14,.18])ball(spine,Tg,x,y*L,.143,.006,.006,.004);
+   }
+   if(monk)for(let i=0;i<4;i++)strip(spine,Tg,[[-.125,(.213+.018*i)*L,.103],[-.037,(.175+.018*i)*L,.143],[.123,(.107+.018*i)*L,.104]],.0045);
   }else if(slot==='pants'){
    for(const l of legs){
     l.bareThigh.visible=l.bareShin.visible=l.bareKnee.visible=false;
@@ -116,6 +121,8 @@ export function buildAvatar(options,catalog,classes){
     else for(const x of [-1,1])strip(l.upper,Tg,[[x*.053,-.359*L,.047],[x*.070,-.17*L,.068],[x*.075,-.02*L,.068]],oracle?.0058:.0036);
     if(oracle)for(let i=0;i<3;i++)strip(l.lower,Tg,[[-.037,(-.233+.021*i)*L,.049],[0,(-.245+.021*i)*L,.059],[.037,(-.233+.021*i)*L,.049]],.004);
     if(marshal)loft(l.upper,D,[row(-.205*L,.086,.092),row(-.178*L,.089,.095)],{angle:.54,start:.8});
+    if(smith)loft(l.upper,D,[row(-.372*L,.058,.085),row(-.308*L,.084,.096),row(-.243*L,.080,.090)],{angle:1.0,start:-1});
+    if(monk)for(let j=0;j<5;j++)loft(l.lower,material(j%2?0xa38c70:0x8a755d,.94),[row((-.333+.028*j)*L,.051+.004*j,.059+.003*j),row((-.319+.028*j)*L,.052+.004*j,.060+.003*j)]);
    }
   }else if(slot==='robe'){
    loft(spine,C,fit(trunk.slice(0,-1),.022,.020));
@@ -123,8 +130,10 @@ export function buildAvatar(options,catalog,classes){
    for(const [i,l] of legs.entries()){
     l.bareThigh.visible=l.bareShin.visible=l.bareKnee.visible=false;
     loft(l.upper,D,fit(l.thigh,.005,.004));loft(l.lower,D,fit(l.shin,.005,.004));
-    const skirt=oracle?[row(-.465*L,.139,.135),row(-.252*L,.121,.125),row(.041*L,.105,.112)]:marshal?[row(-.305*L,.111,.112),row(-.170*L,.116,.118),row(.041*L,.105,.112)]:[row(-.39*L,.112,.115),row(-.20*L,.115,.122),row(.041*L,.105,.112)];
+    const skirt=monk?[row(-.490*L,.142,.143),row(-.285*L,.137,.135),row(.041*L,.105,.112)]:smith?[row(-.306*L,.102,.108),row(-.165*L,.110,.115),row(.041*L,.103,.112)]:oracle?[row(-.465*L,.139,.135),row(-.252*L,.121,.125),row(.041*L,.105,.112)]:marshal?[row(-.305*L,.111,.112),row(-.170*L,.116,.118),row(.041*L,.105,.112)]:[row(-.39*L,.112,.115),row(-.20*L,.115,.122),row(.041*L,.105,.112)];
     loft(l.upper,plate?D:C,skirt,{angle:oracle?1.52:1.32,start:i?-.19:-2.46});
+    if(smith)strip(l.upper,Tg,[[.044,-.285*L,.098],[.065,-.155*L,.109],[.074,.020*L,.101]],.006);
+    if(monk)loft(l.upper,Tg,[row(-.481*L,.142,.145),row(-.459*L,.140,.143)],{angle:1.30,start:i?-.19:-2.46});
     if(oracle)for(let band=0;band<2;band++)loft(l.upper,Tg,[row((-.447+.023*band)*L,.139-.004*band,.137),row((-.436+.023*band)*L,.137-.003*band,.136)],{angle:1.48,start:i?-.19:-2.46});
    }
    loft(spine,C,[row(-.274*L,b.hip*.38,.132,.048),row(-.130*L,b.hip*.39,.130,.033),row(-.010*L,b.hip*.31,.119,.018)],{angle:.48,start:-.48,sections:24});
@@ -138,6 +147,8 @@ export function buildAvatar(options,catalog,classes){
     loft(a.fore,Tg,[row(-.098*L,b.arm*.79,.049),row(-.084*L,b.arm*.79,.049)]);
     if(oracle)for(const y of [-.192,-.159,-.122])loft(a.fore,Tg,[row(y*L,b.arm*.76,.044),row((y+.009)*L,b.arm*.76,.044)]);
     if(marshal)for(const x of [-.015,0,.015])ball(a.fore,Tg,x,-.154*L,.048,.0045,.008,.004);
+    if(smith)for(const i of [-1,1])strip(a.fore,Tg,[[i*.028,-.199*L,.032],[i*.040,-.145*L,.042],[i*.045,-.078*L,.045]],.006);
+    if(monk)for(let j=0;j<4;j++)loft(a.fore,Tg,[row((-.195+.027*j)*L,b.arm*(.62+.055*j),.036+.003*j),row((-.185+.027*j)*L,b.arm*(.64+.055*j),.037+.003*j)]);
    }
   }else if(slot==='shoulders'){
    for(const a of arms)for(let k=0;k<3;k++){
@@ -145,6 +156,12 @@ export function buildAvatar(options,catalog,classes){
     if(oracle){
      const prism=mesh(a.arm,new T.OctahedronGeometry(1,0),k===2?Tg:P,a.s*(.015+k*.027),.045-z,.007);
      prism.scale.set(.037,.064-.009*k,.041);prism.rotation.z=-a.s*.33;
+    }else if(smith){
+     loft(a.arm,k===0?Tg:D,[row(.011-z,b.arm*1.41,.073),row(.060-z,b.arm*1.48,.076),row(.081-z,b.arm*.62,.050)],{angle:.98,start:-.91});
+     if(k===1)for(const x of [-.025,.025])ball(a.arm,Tg,x,.026,.074,.008,.008,.004);
+    }else if(monk){
+     const scarf=loft(a.arm,k===2?Tg:C,[row(-.035-z*.2,b.arm*(1.42-.04*k),.074),row(.022-z*.2,b.arm*(1.53-.04*k),.079),row(.046-z*.2,b.arm*.90,.057)],{angle:1.72,start:-1.72});
+     scarf.rotation.z=-a.s*.10*k;
     }else if(marshal){
      loft(a.arm,k===2?Tg:P,[row(.025-z,b.arm*(1.33-.08*k),.073),row(.049-z,b.arm*(1.38-.08*k),.075),row(.061-z,b.arm*.75,.049)],{angle:2.16,start:-2.16});
      if(k===1)for(const x of [-.026,0,.026])strip(a.arm,Tg,[[x,.016,.055],[x,-.027,.058],[x,-.060,.049]],.0043);
@@ -153,12 +170,17 @@ export function buildAvatar(options,catalog,classes){
   }else if(slot==='boots'){
    for(const l of legs){
     l.bareFoot.visible=false;
-    loft(l.lower,plate?P:D,fit(l.shin.slice(0,oracle?2:3),.015,.013));
+    loft(l.lower,plate?P:D,fit(l.shin.slice(0,(oracle||monk)?2:3),.015,.013));
     loft(l.foot,D,[row(-.071,.056,.108,.055),row(-.057,.057,.109,.055),row(-.026,.052,.101,.054),row(.023,.044,.060,.022),row(.050,.036,.048,.002)]);
     if(plate)loft(l.foot,P,[row(-.048,.051,.101,.056),row(-.024,.049,.096,.053),row(-.007,.041,.089,.050)],{angle:1.35,start:-1.35});
     loft(l.lower,Tg,oracle?[row(-.302*L,.053,.066),row(-.285*L,.055,.068)]:[row(-.161*L,.062,.075),row(-.145*L,.064,.076)]);
     if(marshal)for(const y of [.014,-.000,-.016])strip(l.foot,Tg,[[-.027,y,.078],[0,y+.004,.088],[.027,y,.078]],.0034);
     if(oracle)ball(l.foot,Tg,0,-.015,.128,.020,.008,.030);
+    if(smith){
+     loft(l.foot,P,[row(-.061,.055,.110,.057),row(-.038,.054,.105,.055),row(-.019,.046,.102,.050)],{angle:1.10,start:-1.10});
+     for(const x of [-.032,.032])ball(l.foot,Tg,x,-.032,.124,.006,.006,.006);
+    }
+    if(monk)for(const x of [-.031,.031])strip(l.foot,Tg,[[x,-.006,.094],[0,.011,.066],[-x,.020,.039]],.006);
    }
   }
  }
