@@ -151,21 +151,49 @@ export function buildLowerHarborBlock(){
    }
   }
  }
- for(let k=0;k<7;k++)for(let d=318+(k%3)*.28,j=0;d<447;j++){
-  const a=d,b=Math.min(d+.62+.53*r(j,k),447),w=(k-3)*.736,hw=.345;
-  const lift=(p,y)=>{p.y+=y;return p;};
-  const x=lift(spot(a+.025,w-hw),.065),y=lift(spot(b-.026,w-hw),.067),z=lift(spot(b-.026,w+hw),.058),v=lift(spot(a+.027,w+hw),.065);
-  quad(x,y,z,v,stone.clone().lerp(lime,.24+.31*r(j,18)).multiplyScalar(.83+.16*r(j+k,k)));d=b;slateFlags++;
+ // Weathered amphibolite and slate setts have a clipped perimeter,
+ // tapered cheeks and uneven crown. Only the dressed surfaces change:
+ // the playable ground heights and building-collision domains stay intact.
+ let chippedSetts=0,drainSetts=0,vergeSetts=0;
+ const paving=['#777f79','#81817b','#929080','#79746a','#858e87','#8c8e83','#707974'].map(C);
+ const dampStone=C('#526955'),edgeStone=C('#4e514b');
+ function sett(start,end,offset,width,y,tone,k,j){
+  const dw=width,dl=end-start;
+  const clip=(n)=>.084+.143*r(k+n,j+12);
+  const E=[[clip(1),0],[1-clip(2),0],[1,clip(3)*.87],[1,1-clip(4)*.96],
+   [1-clip(5),1],[clip(6),1],[0,1-clip(7)*.90],[0,clip(8)*.91]];
+  const top=E.map(([a,b],i)=>spot(start+dl*(.026+.947*a),offset+dw*(b-.5)*1.88).add(V(0,y+.010*r(i+k,j),0)));
+  const toe=E.map(([a,b])=>spot(start+dl*a,offset+dw*(b-.5)*2).add(V(0,Math.max(.009,y-.040),0)));
+  const crown=spot((start+end)*.50,offset).add(V(0,y+.018+.010*r(j,k),0));
+  for(let i=0;i<E.length;i++){
+   const t=(i+1)%E.length,shade=tone.clone().multiplyScalar(.93+.13*r(i+9,k+j));
+   f(crown,top[i],top[t],shade);
+   quad(top[i],toe[i],toe[t],top[t],shade.clone().lerp(edgeStone,.31));
+  }
+  chippedSetts++;
  }
- let vergeSetts=0;
+ for(let k=0;k<7;k++)for(let d=318+(k%3)*.28,j=0;d<447;j++){
+  const a=d,b=Math.min(d+.54+.69*r(j,k),447),w=(k-3)*.752+.035*Math.sin(j*.29+k*.82),hw=.340+.021*r(j+4,k);
+  const light=.87+.24*r(j+k,k),patch=.50+.50*Math.sin(.099*d+.29*Math.sin(w*3.1));
+  const p=paving[(k*5+j*3)%paving.length].clone().lerp(lime,.08+.23*r(j,18)).multiplyScalar(light);
+  p.lerp(dampStone,(1-patch)*(.09+.11*Math.abs(w)));
+  if(b-a>.09){sett(a+.011,b-.010,w,hw,.059+.019*r(j,k),p,k,j);slateFlags++;}
+  d=b;
+ }
+ for(const side of [-1,1])for(let a=334,i=0;a<444;a+=.79,i++){
+  const p=(s,w)=>spot(s,w).add(V(0,.028,0)),w=side*(2.88+.077*Math.sin(i*.22));
+  const stain=edgeStone.clone().lerp(dampStone,.41+.23*r(i,41));
+  quad(p(a+.006,w-.104),p(a+.773,w-.104),p(a+.776,w+.108),p(a+.004,w+.105),stain);
+  for(const s of [-1,1])sett(a+.017,a+.766,w+s*.173,.065,.063,paving[(i+s+7)%7],i,s+5);
+  drainSetts+=2;
+ }
  for(const side of [-1,1])for(let a=335,i=0;a<442;a+=1.11,i++){
   const center=3.8+.29*Math.sin(i*.062);
   for(let k=0;k<3;k++){
    const c=side*(center+k*.73),hw=.34+.046*r(k,i),d=a+.032;
    if(k===2&&i%7<2)continue;
-   const p=(x,z)=>spot(x,z).add(V(0,.066+.017*k,0));
-   const pigment=stone.clone().lerp(lime,.26+.29*r(k+7,i)).multiplyScalar(.81+.20*r(i,k));
-   quad(p(d,c-hw),p(a+1.041,c-hw+.029),p(a+1.055,c+hw),p(d+.026,c+hw),pigment);vergeSetts++;
+   const pigment=paving[(i+k)%7].clone().lerp(lime,.10+.22*r(k+7,i)).multiplyScalar(.84+.26*r(i,k));
+   sett(d,a+1.055,c,hw,.066+.016*k,pigment,k+i,side);vergeSetts++;
   }
  }
  const m=[
@@ -188,7 +216,7 @@ export function buildLowerHarborBlock(){
   const light=new T.PointLight('#ffc089',0,5.9,2);pool.add(light);return light;
  });
  root.add(pool);pool.visible=false;
- return {root,receipt:{houses:sites.length,workingBays:bays,loftWindows:liveWindows,roofPanels:panels,slateFlags,bayEnds,canopyLights,vergeSetts,draws:3},setLights(x,z){
+ return {root,receipt:{houses:sites.length,workingBays:bays,loftWindows:liveWindows,roofPanels:panels,slateFlags,bayEnds,canopyLights,vergeSetts,chippedSetts,drainSetts,draws:3},setLights(x,z){
   if(Math.hypot(lampX-x,lampZ-z)<2.2)return activeLights;
   lampX=x;lampZ=z;
   const d=lamps.map(v=>Math.hypot(v.x+o.x-x,v.z+o.z-z));

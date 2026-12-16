@@ -3433,3 +3433,11 @@ Local depth samples guide the foam over the harbor shelves. Dark damp shale, mos
 ```sh
 node demos/infinite-frontier/capture-frostglass-harbor-tide-rims-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Frostglass: worn stone underfoot
+
+Over 1,800 beveled stone setts replace the perfectly flat paving quads. Two low slate gutters follow the existing lane; porch access, path heights and clearance remain the same.
+
+```sh
+node demos/infinite-frontier/capture-frostglass-harbor-worn-setts-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
