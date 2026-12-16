@@ -1,3 +1,4 @@
+import {addTopknot} from './knot-groom.mjs';
 import {fitIvory} from './ivory-kit.mjs';
 import {fitFrost} from './frost-kit.mjs';
 import {addLocs} from './loc-groom.mjs';
@@ -496,8 +497,8 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes){
 
  }
  if(hair==='Shaved')return;
- if(hair==='Crop'||hair==='Braids'||hair==='Side sweep'||hair==='Waves'||hair==='Locs'||hair==='Bob'||hair==='Quiff'){
-  const braided=hair==='Braids',swept=hair==='Side sweep',waves=hair==='Waves',locs=hair==='Locs',bob=hair==='Bob',quiff=hair==='Quiff',id=f.join(',')+':'+hair;let cap=cropCache.get(id);
+ if(hair==='Crop'||hair==='Braids'||hair==='Side sweep'||hair==='Waves'||hair==='Locs'||hair==='Bob'||hair==='Quiff'||hair==='Topknot'){
+  const braided=hair==='Braids',swept=hair==='Side sweep',waves=hair==='Waves',locs=hair==='Locs',bob=hair==='Bob',quiff=hair==='Quiff',knot=hair==='Topknot',id=f.join(',')+':'+hair;let cap=cropCache.get(id);
   if(!cap){
    const L=40,A=64,verts=[],uv=[],tris=[],origin=new T.Vector3(0,.041,-.011),look=new T.Vector3(),start=new T.Vector3();
    for(let j=0;j<=L;j++)for(let i=0;i<=A;i++){
@@ -509,7 +510,7 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes){
     const sideburn=Math.exp(-(((sideAngle-1.12)/.104)**2));
     const breakLine=(.004+.006*face)*Math.sin(29*a+.35*Math.sin(9*a))+.003*Math.sin(47*a);
     const edge=-.20+.54*face-.38*back+.026*Math.sin(a*3)+.010*Math.sin(a*5)+.008*face*Math.sin(a*17)
-     +(braided?.095*center-.030*face+.15*back:0)-.36*fringe-(braided?.042:.168)*sideburn+breakLine+(waves?-.15*face-.08*back:bob?-.226*face-.12*back:locs?-.047*face-.015*back:0);
+     +(braided?.095*center-.030*face+.15*back:0)-.36*fringe-(braided?.042:.168)*sideburn+breakLine+(waves?-.15*face-.08*back:bob?-.226*face-.12*back:locs?-.047*face-.015*back:knot?.039*face+.10*back:0);
     const parted=Math.exp(-((Math.atan2(Math.sin(a-.73),Math.cos(a-.73))/.110)**2))*Math.sin(Math.PI*v);
     const sweep=.0102*Math.exp(-((Math.atan2(Math.sin(a-.70),Math.cos(a-.70))/.74)**2))*Math.sin(Math.PI*v)**.74;
     const el=T.MathUtils.lerp(edge,Math.PI*.499,v);
@@ -532,7 +533,7 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes){
    }
    cropCache.set(id,cap);
   }
-  const groom=H.clone();groom.roughness=locs?.84:braided||waves?.61:bob?.68:quiff?.56:swept?.65:.80;groom.alphaTest=.5;groom.alphaToCoverage=true;groom.customProgramCacheKey=()=>'character-foundry-crop-weft6:'+hair;
+  const groom=H.clone();groom.roughness=locs?.84:braided||waves?.61:bob?.68:quiff?.56:knot?.64:swept?.65:.80;groom.alphaTest=.5;groom.alphaToCoverage=true;groom.customProgramCacheKey=()=>'character-foundry-crop-weft6:'+hair;
   groom.onBeforeCompile=shader=>{
    shader.vertexShader='varying vec2 foundryScalp;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nfoundryScalp=uv;');
    shader.fragmentShader='varying vec2 foundryScalp;\n'+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
@@ -555,6 +556,7 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes){
   if(braided){addBraids(p,H,w);return;}
   if(waves||bob){addWaves(p,H,w,cap,{short:bob});return;}
   if(locs){addLocs(p,H,cap,w);return;}
+  if(knot){addTopknot(p,H,cap);return;}
   let locks=cropLocks.get(id);
   if(!locks){
    const P=cap.getAttribute('position'),N=cap.getAttribute('normal'),verts=[],indices=[],color=[];
@@ -598,7 +600,6 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes){
  }
  for(let y=0;y<M;y++)for(let x=0;x<N;x++){const a=y*(N+1)+x,b=a+N+1;ix.push(a,a+1,b,b,a+1,b+1);}
  const g=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(v,3));g.setIndex(ix);g.computeVertexNormals();mesh(p,g,H);
- if(hair==='Topknot')ball(p,H,0,.127,-.045,.046,.032,.039);
  if(hair==='Twin buns')for(const side of [-1,1]){
   ball(p,H,side*w*.89,.074,-.046,.040,.038,.045);
   strip(p,H,[[side*w*.69,.092,.005],[side*w*.96,.077,-.034],[side*w*.98,.060,-.074]],.013);
