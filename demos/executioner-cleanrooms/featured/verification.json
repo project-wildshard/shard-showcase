@@ -10,27 +10,97 @@
     "Executioner Step Turn L",
     "Executioner Step Turn R"
   ],
-  "reworkedClips": [],
-  "unchangedAnimationChannels": 432,
-  "identicalActionChannels": 432,
+  "reworkedClips": [
+    "Executioner Hit",
+    "Executioner Planted Strike and Return",
+    "Executioner Stalk"
+  ],
+  "unchangedAnimationChannels": 270,
+  "identicalActionChannels": 429,
   "mantleMorphs": 3,
-  "meshGeometryParity": true,
+  "meshGeometryParity": false,
   "embeddedTextureParity": true,
-  "materialOnly": true,
+  "materialOnly": false,
   "bakedPbrMaterials": 5,
-  "bytes": 5988988,
-  "comparisonParent": "faf970f2c117de43a1de84b962cb4599fb4c65aa",
-  "generatedModelSha256": "a4676cd59c86918c419fcf355f487a7cae5112011f8c82fef0eaf4d97e9cd1d8",
-  "materialChange": {
-    "name": "Iron-red twilled mantle",
-    "shaderExtension": "KHR_materials_sheen",
-    "linearTint": [
-      0.14,
-      0.052,
-      0.031
-    ],
-    "roughness": 0.81,
-    "otherMaterialsIdentical": true
+  "bytes": 5988996,
+  "comparisonParent": "52751dad12d8a57909102f970e0509e83cf54287",
+  "generatedModelSha256": "330f8b9ee2172bf8d9b5466f62a347045a92d30183b2d0f49b190b5b55e63620",
+  "sampledThighShinCapsules": {
+    "posesPerClip": 24,
+    "diagnosticOnly": true,
+    "before": {
+      "Executioner Closed Guard": {
+        "max": 0,
+        "mean": 0
+      },
+      "Executioner Stalk": {
+        "max": 154,
+        "mean": 58.3
+      },
+      "Executioner Planted Strike and Return": {
+        "max": 114,
+        "mean": 13.5
+      },
+      "Executioner Bellows Break": {
+        "max": 2,
+        "mean": 0.1
+      },
+      "Executioner Hit": {
+        "max": 54,
+        "mean": 21
+      },
+      "Executioner Step Turn L": {
+        "max": 0,
+        "mean": 0
+      },
+      "Executioner Step Turn R": {
+        "max": 0,
+        "mean": 0
+      }
+    },
+    "after": {
+      "Executioner Closed Guard": {
+        "max": 0,
+        "mean": 0
+      },
+      "Executioner Stalk": {
+        "max": 0,
+        "mean": 0
+      },
+      "Executioner Planted Strike and Return": {
+        "max": 0,
+        "mean": 0
+      },
+      "Executioner Bellows Break": {
+        "max": 0,
+        "mean": 0
+      },
+      "Executioner Hit": {
+        "max": 0,
+        "mean": 0
+      },
+      "Executioner Step Turn L": {
+        "max": 0,
+        "mean": 0
+      },
+      "Executioner Step Turn R": {
+        "max": 0,
+        "mean": 0
+      }
+    }
+  },
+  "stalkClothToArmourProximity": {
+    "thresholdMetres": 0.002,
+    "diagnosticOnly": true,
+    "samples": 37,
+    "before": {
+      "meanNearSurfaceSamples": 45.27,
+      "maximum": 98
+    },
+    "after": {
+      "meanNearSurfaceSamples": 2.32,
+      "maximum": 13
+    }
   },
   "nativeForgeYard": [
     {
@@ -39,10 +109,10 @@
       "forearmTuck": {
         "ordinaryMax": 1,
         "bellowsMax": 0,
-        "bellowsFrames": 40
+        "bellowsFrames": 39
       },
       "bellowsRecovery": {
-        "time": 1.8667,
+        "time": 1.8833,
         "phase": "recover",
         "heroHp": 102
       },
@@ -51,18 +121,18 @@
         650
       ],
       "trustedChromiumTouch": false,
-      "stalkShotMeters": 0.592,
+      "stalkShotMeters": 0.56,
       "normalGuardWeight": 0.7143,
       "guardReleasedAtSpecial": true,
-      "approachMeters": 1.84,
+      "approachMeters": 1.856,
       "standingNormalStrikeHp": 102,
       "timedSpecialDodgeHp": 102,
       "defeatHeroHp": 102,
       "defeatHeadM": 0.32351,
       "resetEnemyHp": 57,
       "resetHeroHp": 120,
-      "mantleAtStalk": 0.448,
-      "mantleAtBellows": 0.9642,
+      "mantleAtStalk": 0.4501,
+      "mantleAtBellows": 0.9241,
       "mantleOnFloor": 0
     }
   ],
@@ -76,7 +146,7 @@
         "bellowsFrames": 39
       },
       "bellowsRecovery": {
-        "time": 1.8833,
+        "time": 1.8667,
         "phase": "recover",
         "heroHp": 102
       },
@@ -95,10 +165,10 @@
       "defeatHeadM": 0.32351,
       "resetEnemyHp": 57,
       "resetHeroHp": 120,
-      "mantleAtStalk": 0.4484,
+      "mantleAtStalk": 0.4482,
       "mantleAtBellows": 0.9642,
       "mantleOnFloor": 0
     }
   ],
-  "scope": "Add a muted fiber response only to the existing red twill material. All baked maps, geometry and action keys match the parent. The lighter undyed-fiber highlight is kept broad and dark enough to read as cloth, not wet lacquer."
+  "scope": "Seat the split drape under the belt and recut the long pleat, with a shortened dark lining. The cloth pivot follows the knees during the stalk, planted strike return and hit response. Four cloth meshes or edges and three apron rotation channels change; the body, attack timers, other animations, meshes, maps and materials are unchanged. Confirmed in exact native desktop and emulated Chromium touch complete spar."
 }

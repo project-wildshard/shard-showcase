@@ -315,12 +315,20 @@ for side in (-1,1):
  else:
   edge('Hand cut cuirass edge','chest',chest,[(0,i/31) for i in range(32)],dull_edge,.0019)
  edge('Spalled bottom seam','chest',chest,[(i/34,0) for i in range(35)],dull_edge,.0017)
-for side,length,offset in [(-1,.581,.031),(1,.383,.025)]:
+for side,length,offset in [(-1,.581,.031),(1,.221,.021)]:
  def fall(u,t,side=side,length=length,offset=offset):
-  q=2*u-1;slip=.035*sin(1.91*t)*side
-  w=.060+.035*sin(pi*t)+.020*t
-  wr=(.014*sin(8*q+3*t)+.006*sin(12*q-9*t)+.004*sin(26*q+9*t))*t
-  return side*(.054+.063*t)+q*w+slip,-.198-.156*t+.038*q*q+wr,1.034-(length+.032*q)*t+offset*sin(2*q+1)*t*t
+  # Seat the fold under the real belt line and let it open down the
+  # leg. A broad biased pleat and a weak rolled break carry at fighting
+  # distance better than the earlier wide, flat ribbon.
+  q=2*u-1
+  w=(.066+.043*sin(pi*t)-.004*t**3) if side<0 else (.042+.014*sin(pi*t)-.006*t*t)
+  tuck=sin(pi*t*.5)**.72
+  broad=.032*exp(-((u-.33-.178*t)/.155)**2)-.014*exp(-((u-.69+.09*t)/.119)**2)
+  ripple=(.006*sin(12*q-9*t)+.003*sin(26*q+9*t))*sin(pi*t*.78)
+  x=(side*(.059+.072*t)+q*w+.026*side*sin(pi*t*.70)) if side<0 else (.018+.017*t+q*w)
+  y=-.148-.196*tuck+(.015+.021*t)*q*q+(broad+ripple)*sin(pi*t*.86)
+  z=1.034-(length+.017*q)*t+offset*sin(2.1*q+1.3)*t*t+.026*q*q*t**2
+  return x,y,z
  patch('Weighted split-front cloth, one long cut','apron',wool if side<0 else black_wool,47,53,fall,.006)
  edge('Folded skirt hem','apron',fall,[(i/31,1) for i in range(32)],dull_edge,.0022)
 # Readable equipment at 3–5 m: full-length ribbed greaves, toecaps, and
@@ -545,7 +553,7 @@ if __name__=='__main__':
  p=argparse.ArgumentParser()
  p.add_argument('output');p.add_argument('--preview',action='store_true')
  arg=p.parse_args(sys.argv[sys.argv.index('--')+1:])
- rig=finish(C,B,A,{'guard':.9,'force':1.12,'stride':.93,'weighted_stance':True,'staged_impact':True,'staged_reaction':True,'heavy_settle':True,'lead_step_turn':True,'sided_bellows':True,'bellows_settle_return':True},str(Path(arg.output).resolve()))
+ rig=finish(C,B,A,{'guard':.9,'force':1.12,'stride':.93,'weighted_stance':True,'staged_impact':True,'staged_reaction':True,'heavy_settle':True,'lead_step_turn':True,'sided_bellows':True,'bellows_settle_return':True,'settled_front_drape':True},str(Path(arg.output).resolve()))
  compact_tuck_normals(arg.output)
  if arg.preview:
   rig.animation_data_clear()

@@ -315,6 +315,18 @@ def finish(collection,bindings,anchors,style,output):
                         rotate('upperR',(1,0,0),22*release)
                         rotate('foreL',(1,0,0),48*release)
                         rotate('foreR',(1,0,0),48*release)
+            if style.get('settled_front_drape',False):
+                # As each knee comes forward, move the drape at its belt
+                # anchor, not the knee or the attack. Wrap the curve at the
+                # cycle seam so it cannot pop between loops.
+                if name=='Executioner Stalk':
+                    apron_clearance+=seq(t,[(0,19),(.08,15),(.16,5),(.27,3),(.36,18),(.42,21),(.52,15),(.61,8),(.70,2),(.75,4),(.81,18),(.88,27),(.96,22),(1,19)])
+                elif name=='Executioner Hit':
+                    apron_clearance+=10*math.sin(math.pi*t)
+                elif name=='Executioner Planted Strike and Return':
+                    # Keep the cloth clear while the rear knee returns
+                    # under the belt, after the punch and its damage window.
+                    apron_clearance+=seq(t,[(0,0),(.64,0),(.70,11),(.76,20),(.81,19),(.86,10),(.91,0),(1,0)])
             if name!='Executioner Defeat':
                 translate('pelvis',(sway,-advance,-lowered))
                 rotate('chest',(1,0,0),tilt)
