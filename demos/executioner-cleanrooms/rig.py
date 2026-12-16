@@ -63,6 +63,21 @@ def finish(collection,bindings,anchors,style,output):
             xyz=np.empty(len(obj.data.vertices)*3,dtype=np.float32)
             obj.data.vertices.foreach_get('co',xyz)
             ground_geometry.append((obj,xyz.reshape(-1,3)))
+    feet_sole={}
+    if style.get('grounded_stalk_roll',False):
+        for sd in 'LR':
+            name='foot'+sd
+            points=[]
+            for obj,binding in bindings:
+                if binding!=name:continue
+                if isinstance(obj,str):obj=collection.objects[obj]
+                if obj.type=='MESH':
+                    points.extend(obj.matrix_world@v.co for v in obj.data.vertices)
+            floor=min(v.z for v in points)
+            sole=[v for v in points if v.z<=floor+.008]
+            heel=max(sole,key=lambda v:v.y)
+            toe=min(sole,key=lambda v:v.y)
+            feet_sole[sd]=(heel-anchors[name],toe-anchors[name])
     r.animation_data_create()
     pose=r.pose.bones
     matrices={b.name:b.matrix_local.copy() for b in m.bones}
@@ -77,7 +92,7 @@ def finish(collection,bindings,anchors,style,output):
         q=rests[n]
         dq=(q@Vector((0,1,0))).rotation_difference((tip-base).normalized())
         pose[n].matrix=Matrix.Translation(base)@(dq@q).to_matrix().to_4x4()
-    def limb(up,lo,end,target,pole,plant=False):
+    def limb(up,lo,end,target,pole,plant=False,foot_pitch=0.):
         a=pose[up].head.copy();v=target-a
         if v.length<.01:return
         normal=v.normalized()
@@ -91,7 +106,9 @@ def finish(collection,bindings,anchors,style,output):
         aim(up,a,bend);update()
         aim(lo,bend,tip);update()
         if plant:
-            pose[end].matrix=Matrix.Translation(tip)@rests[end].to_matrix().to_4x4()
+            tilt=Quaternion(Vector((1,0,0)),math.radians(foot_pitch)) if foot_pitch else None
+            q=tilt@rests[end] if tilt is not None else rests[end]
+            pose[end].matrix=Matrix.Translation(tip)@q.to_matrix().to_4x4()
         else:
             aim(end,tip,tip+(tip-bend).normalized())
         update()
@@ -121,6 +138,7 @@ def finish(collection,bindings,anchors,style,output):
             left+=Vector((.066,-.157,.192*float(style.get('guard',1))))
             right+=Vector((-.035,-.074,.104))
             feet={k:anchors['foot'+k].copy() for k in 'LR'}
+            foot_pitch={k:0. for k in 'LR'}
             weighted=bool(style.get('weighted_stance',False))
             if name=='Executioner Stalk':
                 lowered=.071+.012*math.cos(phase*2)
@@ -129,11 +147,28 @@ def finish(collection,bindings,anchors,style,output):
                 left.y-=.045+.045*math.sin(phase)
                 right.y+=.08*math.sin(phase)
                 for sd,offset in [('L',.5),('R',0.)]:
-                    q=(t+offset)%1;span=.316
+                    q=(t+offset)%1
+                    grounded=bool(style.get('grounded_stalk_roll',False))
+                    # Move the planted shoe backward by the same distance
+                    # the actual Forge Yard locomotion clock advances.
+                    span=(.58*1.152*.5) if grounded else .316
                     if q<=.58:feet[sd].y+=span*(2*q/.58-1)
                     else:
                         k=(q-.58)/.42
                         feet[sd].y+=span*(1-2*smooth(k));feet[sd].z+=.106*math.sin(math.pi*k)**2
+                    if grounded:
+                        heel,toe=feet_sole[sd]
+                        if q<=.58:
+                            u=q/.58
+                            pitch=seq(u,[(0,-7),(.18,0),(.63,0),(.82,2.2),(1,8.5)])
+                            pivot=heel if pitch<=0 else toe
+                        else:
+                            u=(q-.58)/.42
+                            pitch=seq(u,[(0,8.5),(.28,2.5),(.68,-3.5),(1,-7)])
+                            pivot=toe.lerp(heel,smooth(u))
+                        foot_pitch[sd]=pitch
+                        roll=Quaternion(Vector((1,0,0)),math.radians(pitch))
+                        feet[sd]+=pivot-roll@pivot
             elif name=='Executioner Planted Strike and Return':
                 load=seq(f,[(1,0),(15,.45),(29,1),(39,.18),(61,0),(91,0)])
                 swing=seq(f,[(1,0),(28,0),(35,.18),(41,1),(51,.76),(73,.10),(91,0)])
@@ -338,7 +373,7 @@ def finish(collection,bindings,anchors,style,output):
                 rotate('apron',(1,0,0),-3*math.sin(phase)-advance*24.-apron_clearance)
                 update()
                 for sd,q in feet.items():
-                    limb('thigh'+sd,'shin'+sd,'foot'+sd,q,(-.045 if sd=='L' else .045,-.39,.01),True)
+                    limb('thigh'+sd,'shin'+sd,'foot'+sd,q,(-.045 if sd=='L' else .045,-.39,.01),True,foot_pitch[sd])
                 limb('upperL','foreL','handL',left,(-.25,.04,-.38))
                 limb('upperR','foreR','handR',right,(.31,.07,-.37))
             update()

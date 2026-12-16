@@ -11,97 +11,136 @@
     "Executioner Step Turn R"
   ],
   "reworkedClips": [
-    "Executioner Hit",
-    "Executioner Planted Strike and Return",
     "Executioner Stalk"
   ],
-  "unchangedAnimationChannels": 270,
-  "identicalActionChannels": 429,
+  "unchangedAnimationChannels": 378,
+  "identicalActionChannels": 417,
   "mantleMorphs": 3,
-  "meshGeometryParity": false,
+  "meshGeometryParity": true,
   "embeddedTextureParity": true,
   "materialOnly": false,
   "bakedPbrMaterials": 5,
   "bytes": 5988996,
-  "comparisonParent": "52751dad12d8a57909102f970e0509e83cf54287",
-  "generatedModelSha256": "330f8b9ee2172bf8d9b5466f62a347045a92d30183b2d0f49b190b5b55e63620",
-  "sampledThighShinCapsules": {
-    "posesPerClip": 24,
-    "diagnosticOnly": true,
-    "before": {
-      "Executioner Closed Guard": {
-        "max": 0,
-        "mean": 0
-      },
-      "Executioner Stalk": {
-        "max": 154,
-        "mean": 58.3
-      },
-      "Executioner Planted Strike and Return": {
-        "max": 114,
-        "mean": 13.5
-      },
-      "Executioner Bellows Break": {
-        "max": 2,
-        "mean": 0.1
-      },
-      "Executioner Hit": {
-        "max": 54,
-        "mean": 21
-      },
-      "Executioner Step Turn L": {
-        "max": 0,
-        "mean": 0
-      },
-      "Executioner Step Turn R": {
-        "max": 0,
-        "mean": 0
+  "comparisonParent": "d189b0e922bbbd1326e61105269b75ea0842fdf7",
+  "generatedModelSha256": "39458a0807e228bcfb9fcce4a9b091076e5ee10e41a7051620fb8561d70fd547",
+  "stalkBootContact": [
+    {
+      "path": "review/weighted-apron-fit/featured.glb",
+      "roomStrideMetres": 1.152,
+      "clip": "Executioner Stalk",
+      "supports": {
+        "R": {
+          "plantDriftMetres": 0.014619,
+          "soleHeightMetres": [
+            0.001182,
+            0.001495
+          ],
+          "landingPitchDeltaDegrees": 0
+        },
+        "L": {
+          "plantDriftMetres": 0.014619,
+          "soleHeightMetres": [
+            0.001182,
+            0.001496
+          ],
+          "landingPitchDeltaDegrees": 0
+        }
       }
     },
-    "after": {
-      "Executioner Closed Guard": {
-        "max": 0,
-        "mean": 0
-      },
-      "Executioner Stalk": {
-        "max": 0,
-        "mean": 0
-      },
-      "Executioner Planted Strike and Return": {
-        "max": 0,
-        "mean": 0
-      },
-      "Executioner Bellows Break": {
-        "max": 0,
-        "mean": 0
-      },
-      "Executioner Hit": {
-        "max": 0,
-        "mean": 0
-      },
-      "Executioner Step Turn L": {
-        "max": 0,
-        "mean": 0
-      },
-      "Executioner Step Turn R": {
-        "max": 0,
-        "mean": 0
+    {
+      "path": "review/weighted-heel-to-toe/featured.glb",
+      "roomStrideMetres": 1.152,
+      "clip": "Executioner Stalk",
+      "supports": {
+        "R": {
+          "plantDriftMetres": 3.9e-05,
+          "soleHeightMetres": [
+            0.001339,
+            0.004735
+          ],
+          "landingPitchDeltaDegrees": 6.74
+        },
+        "L": {
+          "plantDriftMetres": 3.9e-05,
+          "soleHeightMetres": [
+            0.00134,
+            0.004735
+          ],
+          "landingPitchDeltaDegrees": 6.74
+        }
       }
     }
-  },
-  "stalkClothToArmourProximity": {
-    "thresholdMetres": 0.002,
-    "diagnosticOnly": true,
-    "samples": 37,
-    "before": {
-      "meanNearSurfaceSamples": 45.27,
-      "maximum": 98
+  ],
+  "apronCapsuleProximity": [
+    {
+      "path": "review/weighted-apron-fit/featured.glb",
+      "proxyOnly": true,
+      "info": {
+        "Executioner Closed Guard": {
+          "max": 0,
+          "mean": 0
+        },
+        "Executioner Stalk": {
+          "max": 0,
+          "mean": 0
+        },
+        "Executioner Planted Strike and Return": {
+          "max": 0,
+          "mean": 0
+        },
+        "Executioner Bellows Break": {
+          "max": 0,
+          "mean": 0
+        },
+        "Executioner Hit": {
+          "max": 0,
+          "mean": 0
+        },
+        "Executioner Step Turn L": {
+          "max": 0,
+          "mean": 0
+        },
+        "Executioner Step Turn R": {
+          "max": 0,
+          "mean": 0
+        }
+      }
     },
-    "after": {
-      "meanNearSurfaceSamples": 2.32,
-      "maximum": 13
+    {
+      "path": "review/weighted-heel-to-toe/featured.glb",
+      "proxyOnly": true,
+      "info": {
+        "Executioner Closed Guard": {
+          "max": 0,
+          "mean": 0
+        },
+        "Executioner Stalk": {
+          "max": 0,
+          "mean": 0
+        },
+        "Executioner Planted Strike and Return": {
+          "max": 0,
+          "mean": 0
+        },
+        "Executioner Bellows Break": {
+          "max": 0,
+          "mean": 0
+        },
+        "Executioner Hit": {
+          "max": 0,
+          "mean": 0
+        },
+        "Executioner Step Turn L": {
+          "max": 0,
+          "mean": 0
+        },
+        "Executioner Step Turn R": {
+          "max": 0,
+          "mean": 0
+        }
+      }
     }
-  },
+  ],
   "nativeForgeYard": [
     {
       "attempt": "featured",
@@ -121,17 +160,17 @@
         650
       ],
       "trustedChromiumTouch": false,
-      "stalkShotMeters": 0.56,
+      "stalkShotMeters": 0.576,
       "normalGuardWeight": 0.7143,
       "guardReleasedAtSpecial": true,
-      "approachMeters": 1.856,
+      "approachMeters": 1.872,
       "standingNormalStrikeHp": 102,
       "timedSpecialDodgeHp": 102,
       "defeatHeroHp": 102,
       "defeatHeadM": 0.32351,
       "resetEnemyHp": 57,
       "resetHeroHp": 120,
-      "mantleAtStalk": 0.4501,
+      "mantleAtStalk": 0.4482,
       "mantleAtBellows": 0.9241,
       "mantleOnFloor": 0
     }
@@ -146,7 +185,7 @@
         "bellowsFrames": 39
       },
       "bellowsRecovery": {
-        "time": 1.8667,
+        "time": 1.85,
         "phase": "recover",
         "heroHp": 102
       },
@@ -170,5 +209,5 @@
       "mantleOnFloor": 0
     }
   ],
-  "scope": "Seat the split drape under the belt and recut the long pleat, with a shortened dark lining. The cloth pivot follows the knees during the stalk, planted strike return and hit response. Four cloth meshes or edges and three apron rotation channels change; the body, attack timers, other animations, meshes, maps and materials are unchanged. Confirmed in exact native desktop and emulated Chromium touch complete spar."
+  "scope": "Match the authored sole skid speed to the playable room stride and lift into a modest heel-to-toe roll around real boot geometry. Only the leg channels of Stalk change. All upper body, body root, every attack, reaction, cape and material stay as before; the robe still clears the sampled leg capsules. Native desktop and emulated Chromium touch spar passed."
 }
