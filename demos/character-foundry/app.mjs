@@ -25,27 +25,38 @@ const pedestal=new T.Mesh(new T.CylinderGeometry(.53,.56,.068,96),new T.MeshStan
 
 const contact=makeFootContact(scene);
 let avatar,framing='body';
-const headAt=new T.Vector3(),lookFrom=new T.Vector3();
+const headAt=new T.Vector3(),lookupTarget=new T.Vector3(),oldTarget=new T.Vector3(),headBounds=new T.Box3(),heading=new T.Vector3();
+const framingModes=['body','gear','face'];
 function setFraming(shot,reframe=true){
  if(!avatar)return;
- const detail=shot==='face',head=avatar.root.getObjectByName('head');
- if(!head)return;
+ const head=avatar.root.getObjectByName('head');
+ if(!head||!framingModes.includes(shot))return;
  head.getWorldPosition(headAt);
+ oldTarget.copy(controls.target);
  framing=shot;
- if(detail){
+ if(shot==='face'){
   controls.minDistance=.28;controls.maxDistance=2.00;
-  lookFrom.set(headAt.x,headAt.y+.008,headAt.z+.009);
-  if(reframe)camera.position.copy(lookFrom).add(new T.Vector3(.245,.045,.51));
-  else camera.position.add(lookFrom).sub(controls.target);
+  headBounds.setFromObject(head);
+  const top=Math.max(headAt.y+.131,headBounds.max.y);
+  const center=headAt.y+.013+.43*Math.max(0,top-headAt.y-.131);
+  lookupTarget.set(headAt.x,center,headAt.z+.009);
+  const narrow=Math.max(1,Math.min(1.35,.72/camera.aspect));
+  if(reframe)camera.position.copy(lookupTarget).add(heading.set(.245,.040,.51).multiplyScalar(narrow));
+  else camera.position.add(lookupTarget).sub(oldTarget);
+ }else if(shot==='gear'){
+  controls.minDistance=.64;controls.maxDistance=6.50;
+  lookupTarget.set(headAt.x*.35,headAt.y*.782,.035);
+  const narrow=Math.max(1,Math.min(1.55,.87/camera.aspect));
+  if(reframe)camera.position.copy(lookupTarget).add(heading.set(.52,.15,1.27).multiplyScalar(narrow));
+  else camera.position.add(lookupTarget).sub(oldTarget);
  }else{
   controls.minDistance=1.60;controls.maxDistance=8;
-  lookFrom.set(0,headAt.y*.50,0);
+  lookupTarget.set(0,headAt.y*.50,0);
   if(reframe)camera.position.set(1.35,headAt.y*.73,3.68);
  }
- if(reframe||detail){controls.target.copy(lookFrom);controls.update();}
+ if(reframe||shot!=='body'){controls.target.copy(lookupTarget);controls.update();}
  document.body.dataset.framing=shot;
- q('#frame-body').setAttribute('aria-pressed',String(!detail));
- q('#frame-face').setAttribute('aria-pressed',String(detail));
+ for(const mode of framingModes)q('#frame-'+mode).setAttribute('aria-pressed',String(shot===mode));
 }
 const available=CATALOG.filter(x=>x.status==='prototype');
 function label(text,id,values,node,callback){
@@ -79,6 +90,7 @@ q('#restore').onclick=()=>{const n=decodeLoadout(q('#loadout').value);if(!n){q('
 
 q('#frame-body').onclick=()=>setFraming('body');
 q('#frame-face').onclick=()=>setFraming('face');
+q('#frame-gear').onclick=()=>setFraming('gear');
 q('#move').onclick=()=>{state.walk=!state.walk;q('#move').textContent=state.walk?'Stop walk preview':'Preview walk';};
 const cl=q('#class');for(const c of CLASSES){const o=document.createElement('option');o.value=c.id;o.textContent=c.name;cl.append(o);}
 const line=()=>{

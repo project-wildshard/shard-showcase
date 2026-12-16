@@ -16,3 +16,5 @@ The current visual iteration uses compact CC0 head/upper-body/leg derivatives wi
 `sun-exile-kit.mjs` contains the Sun Exile lamellar panels, asymmetrical shoulders, wrapped gloves, sash trousers, split coat and lower wraps. `eye-motion.mjs` controls brief eyelid closure separate from the head and iris transforms.
 
 Run `node demos/character-foundry/geometry-smoke.mjs` for a fast all-items/all-bodies finite-position and triangle-index check. It exercises the fitted walking pose without waiting for a separate rendered screenshot of every kit. Use the regular browser smoke for visual fit and UI checks.
+
+Use Full figure for silhouette and gait, Outfit detail for torso layers, and Face detail for the selected head and hair. Close-up framing follows body or hairstyle changes without resetting the orbit.
