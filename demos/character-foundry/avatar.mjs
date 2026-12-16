@@ -418,15 +418,17 @@ function formFace(p,s,f,hair,hue,preset,facialHair){
 
  }
  if(hair==='Shaved')return;
- if(hair==='Crop'||hair==='Braids'){
-  const braided=hair==='Braids',id=f.join(',')+':'+hair;let cap=cropCache.get(id);
+ if(hair==='Crop'||hair==='Braids'||hair==='Side sweep'){
+  const braided=hair==='Braids',swept=hair==='Side sweep',id=f.join(',')+':'+hair;let cap=cropCache.get(id);
   if(!cap){
    const L=40,A=64,verts=[],uv=[],tris=[],origin=new T.Vector3(0,.041,-.011),look=new T.Vector3(),start=new T.Vector3();
    for(let j=0;j<=L;j++)for(let i=0;i<=A;i++){
     const u=i/A,v=j/L,a=2*Math.PI*u,face=Math.max(0,Math.cos(a)),back=Math.max(0,-Math.cos(a));
     const center=Math.exp(-((Math.atan2(Math.sin(a),Math.cos(a))/.13)**2));
+    const fringe=swept?Math.exp(-((Math.atan2(Math.sin(a+.48),Math.cos(a+.48))/.58)**2)):0;
     const edge=-.20+.54*face-.38*back+.026*Math.sin(a*3)+.010*Math.sin(a*5)+.008*face*Math.sin(a*17)
-     +(braided?.095*center-.030*face+.15*back:0);
+     +(braided?.095*center-.030*face+.15*back:0)-.36*fringe;
+    const parted=Math.exp(-((Math.atan2(Math.sin(a-.73),Math.cos(a-.73))/.110)**2))*Math.sin(Math.PI*v);
     const sweep=.0102*Math.exp(-((Math.atan2(Math.sin(a-.70),Math.cos(a-.70))/.74)**2))*Math.sin(Math.PI*v)**.74;
     const el=T.MathUtils.lerp(edge,Math.PI*.499,v);
     look.set(Math.sin(a)*Math.cos(el),Math.sin(el),Math.cos(a)*Math.cos(el));
@@ -434,7 +436,8 @@ function formFace(p,s,f,hair,hue,preset,facialHair){
     const hit=ray.intersectObject(sample,false)[0];
     const swell=.0044*Math.exp(-((a-.91)**2)/.46)*Math.sin(Math.PI*v)*face;
     const fibers=.0012*Math.sin(13*a+8*v)*Math.sin(Math.PI*v);
-    const lift=.0009+.0046*Math.sin(Math.PI*.5*v)+.0016*face*v+swell+fibers+(braided?.002*Math.sin(12*a-9*v)*Math.sin(Math.PI*v)-.0035*center*Math.sin(Math.PI*v):sweep);
+    const lift=Math.max(swept?.0039:.0012,.0009+.0046*Math.sin(Math.PI*.5*v)+.0016*face*v+swell+fibers+(braided?.002*Math.sin(12*a-9*v)*Math.sin(Math.PI*v)-.0035*center*Math.sin(Math.PI*v):sweep)
+     +(swept?(.019*fringe+.003*Math.cos(a-.35))*Math.sin(Math.PI*v)**.84-.0035*parted:0));
     const pt=(hit?hit.point:origin.clone().addScaledVector(look,.078)).addScaledVector(look,lift);
     verts.push(pt.x,pt.y,pt.z);uv.push(u,v);
    }
@@ -447,7 +450,7 @@ function formFace(p,s,f,hair,hue,preset,facialHair){
    }
    cropCache.set(id,cap);
   }
-  const groom=H.clone();groom.roughness=braided?.61:.80;groom.customProgramCacheKey=()=>'character-foundry-crop-weft4:'+hair;
+  const groom=H.clone();groom.roughness=braided?.61:swept?.65:.80;groom.customProgramCacheKey=()=>'character-foundry-crop-weft4:'+hair;
   groom.onBeforeCompile=shader=>{
    shader.vertexShader='varying vec2 foundryScalp;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nfoundryScalp=uv;');
    shader.fragmentShader='varying vec2 foundryScalp;\n'+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
@@ -472,10 +475,10 @@ function formFace(p,s,f,hair,hue,preset,facialHair){
     pt.copy(v0.fromBufferAttribute(P,a).lerp(v1.fromBufferAttribute(P,a+1),x-i)).lerp(v0.fromBufferAttribute(P,a+65).lerp(v1.fromBufferAttribute(P,a+66),x-i),y-j);
     n.copy(v0.fromBufferAttribute(N,a).lerp(v1.fromBufferAttribute(N,a+1),x-i)).lerp(v0.fromBufferAttribute(N,a+65).lerp(v1.fromBufferAttribute(N,a+66),x-i),y-j).normalize();
    };
-   for(let k=0;k<95;k++){
+   for(let k=0;k<(swept?108:95);k++){
     const rand=x=>((Math.sin(x*21.83)*18841.521)%1+1)%1;
     const key=k*7.191,origin=(rand(key)-.5)*.65,root=.036+rand(key+1)*.62;
-    const reach=.12+.22*rand(key+2),curl=.040+.040*rand(key+3),width=.002+.0040*rand(key+4);
+    const reach=(swept?.19:.12)+.22*rand(key+2),curl=(swept?-.10:.040)+.040*rand(key+3),width=.002+.0040*rand(key+4);
     const lift=.00075+.0019*rand(key+5),base=verts.length/3,tint=.71+.41*rand(key+6);
     for(let j=0;j<=9;j++){
      const t=j/9,center=origin+curl*t**1.34,v=root+reach*t,w=width*3.1*t*(1-t)+width*.12;
@@ -499,7 +502,7 @@ function formFace(p,s,f,hair,hue,preset,facialHair){
  const front=(a)=>.041+.015*Math.cos(a)-((long?.095:.040)*(1-Math.max(0,Math.cos(a)))+.012*Math.sin(a*3));
  const v=[],ix=[],N=56,M=15;
  for(let j=0;j<=M;j++)for(let i=0;i<=N;i++){
-  const a=2*Math.PI*i/N,t=j/M,b=(hair==='Quiff'?.041:hair==='Side sweep'?.018:.008)*Math.max(0,Math.cos(a-.55))*Math.sin(Math.PI*.77*t);
+  const a=2*Math.PI*i/N,t=j/M,b=(hair==='Quiff'?.041:.008)*Math.max(0,Math.cos(a-.55))*Math.sin(Math.PI*.77*t);
   const r=Math.cos(t*Math.PI*.499),y=front(a)+(Math.max(.110*k,.124)-front(a))*Math.sin(t*Math.PI*.5)+b;
   const wave=hair==='Waves'? .009*Math.sin(a*12+t*10):.002*Math.sin(a*19+t*3);
   v.push((w+.017+wave)*Math.sin(a)*r,y,(-.008+(.097+wave)*Math.cos(a)*r)-.010*t);
@@ -524,7 +527,6 @@ function formFace(p,s,f,hair,hue,preset,facialHair){
   for(const side of [-1,1])strip(p,H,[[side*.031,.057,-.088],[side*.062,.003,-.098],[side*.076,-.047,-.078],[side*.061,-.117,-.057]],.023);
  }
 
- if(hair==='Side sweep')strip(p,H,[[w*.80,.034,.035],[w*.51,.072,.071],[.001,.083,.081],[-w*.46,.045,.075]],.013);
 }
 // Bind the contiguous clavicle, deltoid, elbow and wrist skin to
 // our common equipment pivots. Segment remapping brings the source
@@ -615,7 +617,18 @@ function anatomicalUpper(spine,mat,b,L,arms,gloveMat,covered){
   }
   for(let i=0;i<count;i++){
    const {h,rw}=weights[i],v=locals[i];blend.fromArray(v[0]).multiplyScalar(rw[0]);
-   for(let k=1;k<4;k++)if(rw[k]>.00001){tmp.fromArray(v[k]).applyMatrix4(mats[h][k-1]);blend.addScaledVector(tmp,rw[k]);}
+   for(let k=1;k<4;k++)if(rw[k]>.00001){
+    tmp.fromArray(v[k]);
+    if(k===3&&tmp.y<-.054*L){
+     // Bend the digit side of the palm into a small resting curve.
+     // The palm heel and wrist are unaffected, keeping cuff sockets fitted.
+     const dy=tmp.y+.054*L,distal=T.MathUtils.smoothstep(-dy,0,.081*L);
+     const bend=(.13+.09*Math.abs(arms[h].hand.rotation.x))*distal;
+     const c=Math.cos(bend),s=Math.sin(bend)*(h?1:-1),x=tmp.x,y=dy;
+     tmp.x=x*c+y*s;tmp.y=-.054*L+y*c-x*s;
+    }
+    tmp.applyMatrix4(mats[h][k-1]);blend.addScaledVector(tmp,rw[k]);
+   }
    blend.toArray(vertex,i*3);
   }
   g.attributes.position.needsUpdate=true;g.computeVertexNormals();g.computeBoundingSphere();
