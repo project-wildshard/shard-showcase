@@ -23,6 +23,7 @@ try{
    requestedHero==='default'?'work-armor':requestedHero??'work-armor';
   if(process.env.CLEANROOM_SKIN)url.searchParams.set('skin',process.env.CLEANROOM_SKIN);
   if(process.env.CLEANROOM_BATCH)url.searchParams.set('batch',process.env.CLEANROOM_BATCH);
+  if(process.env.CLEANROOM_PORTRAIT)url.searchParams.set('portrait',process.env.CLEANROOM_PORTRAIT);
   const root=p.locator('#yard'),read=()=>root.evaluate(e=>({...e.dataset}));
   const health=async(id)=>+await p.locator('#'+id+'-hp').textContent();
   const waitHp=n=>p.waitForFunction(x=>+document.querySelector('#enemy-hp').textContent===x,n);

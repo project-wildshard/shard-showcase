@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {allowExecutionerReadCamera,createExecutionerReadCamera} from './spar-framing.mjs';
+import {allowExecutionerReadCamera,createExecutionerPortraitRead,createExecutionerReadCamera} from './spar-framing.mjs';
 import {DETAIL_SPAR_AXIS,duelDistance} from './duel-camera.mjs';
 
 test('the fight camera un-stacks an overlap without zooming or touching gameplay input',()=>{
@@ -30,3 +30,19 @@ test('the fight camera un-stacks an overlap without zooming or touching gameplay
   assert(!allowExecutionerReadCamera(1024/974));
   assert(!allowExecutionerReadCamera(NaN));
  });
+
+test('the optional narrow lens reveals an overlap within a conservative low drift',()=>{
+ const base=[.623,.225,.749],home=Math.atan2(base[0],base[2]),f=createExecutionerPortraitRead(base);
+ const x=1.7*Math.sin(home),z=1.7*Math.cos(home);
+ const first=f(x,z,1/60,true);
+ assert(Math.abs(first.yaw-home)<.022);
+ let edge;
+ for(let j=0;j<90;j++)edge=f(x,z,1/60);
+ const degrees=Math.abs(edge.yaw-home)*180/Math.PI;
+ assert(degrees>10&&degrees<=12.01);
+ assert(edge.axis[1]<.18,'the narrower angle remains low under overhead beams');
+ assert(Math.abs(x*Math.cos(edge.yaw)-z*Math.sin(edge.yaw))>.31);
+ let reset;
+ for(let j=0;j<90;j++)reset=f(-.08,1.62,1/60);
+ assert(Math.abs(reset.yaw-home)<.002&&reset.axis[1]>.22);
+});

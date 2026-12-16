@@ -6,7 +6,7 @@ import {executionerContact} from './executioner-contact.mjs';
 import {cleanroomEntry,CLEANROOMS} from './cleanroom-entry.mjs';
 import {temperedPlateFor} from '../executioner-look/tempered-plate.mjs';
 import {executionerProfile,guardBlendNext} from './executioner-profile.mjs';
-import {allowExecutionerReadCamera,createExecutionerReadCamera,createSparFraming} from './spar-framing.mjs';
+import {allowExecutionerReadCamera,createExecutionerPortraitRead,createExecutionerReadCamera,createSparFraming} from './spar-framing.mjs';
 import {EXECUTIONER,EXECUTIONER_RETURN,EXECUTIONER_STALK,EXECUTIONER_TURN,EXECUTIONER_BELLOWS,BELLOWS_BREAK,STALK_STEP,TURN_STEP,bellowsPhase,executionerPhase} from './executioner-spar.mjs';
 import {applyFoundryMaterial} from '../executioner-look/foundry-material.mjs';
 import {SIGNATURE_STRIKES,walkerStrike,walkerStrikePhase} from './walker-strike.mjs';
@@ -592,6 +592,7 @@ try{
  await Promise.all([loadRival(first),loadWeapon('014'),loadWalker(),filters]);
  start(first);
  const look=new T.Vector3(),goal=new T.Vector3(),point=new T.Vector3(),cameraRay=furnaceBody&&detailLens?[.623,.225,.749]:detailLens?DETAIL_SPAR_AXIS:spar?SPAR_CAMERA_AXIS:DUEL_CAMERA_AXIS, cameraAxis=new T.Vector3(...cameraRay);
+ const portraitRead=readCamera&&query.get('portrait')==='clear'?createExecutionerPortraitRead(cameraRay):null;
  let cameraDistance=0;
  let last=0,accum=0;
  function resize(){const w=wrap.clientWidth,h=wrap.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();render.setSize(w,h,false);}
@@ -1001,7 +1002,7 @@ try{
   const bias=furnaceBody?.545:.46;
   look.lerp(goal.set(p.x+dx*bias,furnaceBody?1.01:.91,p.z+dz*bias),a);
   const safeWideRead=readCamera&&allowExecutionerReadCamera(camera.aspect);
-  if(readCamera&&!safeWideRead){
+  if(readCamera&&!safeWideRead&&!portraitRead){
    // Tall frames often back the camera into the foreground roof truss
    // during Bellows. Retain the verified, fixed-angle portrait framing.
    readCamera(0,0,0,true);
@@ -1009,7 +1010,7 @@ try{
    delete wrap.dataset.framingYaw;
    delete wrap.dataset.flankView;
   }
-  const detail=(splitView??(safeWideRead?readCamera:null))?.(-dx,-dz,dt,cut);
+  const detail=(splitView??(safeWideRead?readCamera:portraitRead))?.(-dx,-dz,dt,cut);
   const ray=detail?.axis??cameraRay;
   if(detail){
    cameraAxis.fromArray(ray);
