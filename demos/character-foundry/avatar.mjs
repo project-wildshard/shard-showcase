@@ -1,3 +1,4 @@
+import {fitLids} from './eye-motion.mjs';
 import {addFacialStrands} from './facial-groom.mjs';
 import {addBraids} from './braid-groom.mjs';
 import {solveLeg,strideTarget,soleHeight,standHeight} from './gait.mjs';
@@ -338,6 +339,7 @@ function formFace(p,s,f,hair,hue,preset,facialHair){
  if(faceUv.length!==points.length)throw new Error('Face topology does not match material coordinates');
  const referenceGeo=new T.BufferGeometry().setAttribute('position',new T.BufferAttribute(points,3)).setAttribute('headAtlas',new T.BufferAttribute(faceUv,3)).setIndex(new T.BufferAttribute(referenceIndices,1));referenceGeo.computeVertexNormals();
  mesh(p,referenceGeo,B);
+ p.userData.fitLids=fitLids(referenceGeo,1+.10*(w-.079)/.079,1+.10*(k-1));
  if(facialHair==='Short beard')addFacialStrands(p,H,referenceGeo,preset);
  const neckBind=[],restHead=Float32Array.from(points),restNormals=Float32Array.from(referenceGeo.getAttribute('normal').array);
  for(let i=0;i<points.length;i+=3){
@@ -676,7 +678,7 @@ export function buildAvatar(options,catalog,classes){
  const byClass=new Map(classes.map(c=>[c.id,c]));
  const gloveStyle=byClass.get(byId.get(kit.gloves)?.classId);
  const gloveMat=gloveStyle?material(gloveStyle.family==='plate'?0x434b4c:gloveStyle.cloth,.83,gloveStyle.family==='plate'?.17:0):null;
- const sleeveMat=kit.body==='salt-marshal-body-0'?finish(0x28394a,'cloth'):null;
+ const sleeveMat=(kit.body==='salt-marshal-body-0'||kit.robe==='salt-marshal-robe-0')?finish(0x28394a,'cloth'):null;
  const naturalUpper=anatomicalUpper(spine,SK,b,L,arms,gloveMat,Boolean(kit.body||kit.robe),sleeveMat);
  const fit=(rows,dx,dz)=>rows.map(([y,x,z,d,c])=>row(y,x+dx,z+dz,d,c));
  for(const [slot,id] of Object.entries(kit)){
@@ -897,6 +899,53 @@ export function buildAvatar(options,catalog,classes){
      }
     }
     const buckle=mesh(spine,new T.TorusGeometry(.018,.0030,6,16),Tg,0,-.004*L,.146);buckle.scale.x=1.30;
+   }else if(marshal){
+    const bodyWool=finish(0x293b4b,'cloth'),roll=finish(0x526576,'cloth'),lining=finish(0x292f3b,'cloth'),gold=material(0xbba780,.55,.35);
+    loft(spine,lining,fit(trunk.slice(0,-1),.023,.019));
+    const coat=(u,v)=>{
+     const q=2*u-1,a=q*1.39,c=1-q*q;
+     const y=(-.082+.373*v+.027*v*c-.024*q*q)*L;
+     const taper=Math.sin(v*Math.PI*.69);
+     return [(b.waist+.036+.055*taper)*Math.sin(a),y,.018+(.145+.009*Math.sin(Math.PI*v)-.006*q*q)*Math.cos(a)];
+    };
+    surface(spine,bodyWool,coat,36,18);
+    for(const side of [-1,1]){
+     const lapel=(u,v)=>{
+      const t=.50+side*(.014+.29*v+(u-.5)*.117*Math.sin(v*Math.PI*.71));
+      const [x,y,z]=coat(t,.33+.65*v);
+      return [x,y,z+.009+.009*Math.sin(Math.PI*u)];
+     };
+     surface(spine,roll,lapel,19,19);
+     strip(spine,gold,Array.from({length:23},(_,j)=>lapel(.86,j/22)),.0019);
+     for(const h of [.19,.32,.47,.64]){
+      const [x,y,z]=coat(.50+side*(.075+.016*h),h);
+      ball(spine,gold,x,y,z+.0035,.006,.0065,.0038);
+     }
+    }
+    loft(spine,lining,[row(.284*L,.120,.098,.010),row(.322*L,.097,.089,.012),row(.377*L,.067,.063,.014)]);
+    loft(spine,roll,[row(.359*L,.073,.066,.013),row(.376*L,.068,.063,.014)]);
+    for(const [i,l] of legs.entries()){
+     loft(l.upper,lining,fit(l.thigh,.009,.012));loft(l.lower,lining,fit(l.shin,.009,.009));
+     const side=i?1:-1;
+     const tail=(u,v,back=false)=>{
+      const q=2*u-1,a=side*(back?.62:.51)+q*(.86+.22*v);
+      const wrinkles=.0045*Math.cos(a*10+5*v)*Math.sin(.5+2*v);
+      const radius=.123+.039*v+.012*q*q;
+      return [(radius+wrinkles)*Math.sin(a)+side*.013*v,
+       (.050-.444*v+.088*v**3*(q*side-.24))*L,(back?-1:1)*(.137+.031*v+wrinkles)*Math.cos(a)];
+     };
+     for(const back of [false,true]){
+      surface(l.upper,bodyWool,(u,v)=>tail(u,v,back),34,22);
+      strip(l.upper,roll,Array.from({length:22},(_,j)=>tail(j/21,.969,back)),.0041);
+      strip(l.upper,lining,Array.from({length:22},(_,j)=>tail(back?.08:.94,j/21,back)),.0038);
+     }
+     for(const a of arms){
+      if(a.s!==side)continue;
+      loft(a.arm,bodyWool,fit(a.bicep.slice(0,-1),.016,.016));
+      loft(a.fore,bodyWool,fit(a.forearm.slice(0,-1),.016,.015));
+      loft(a.fore,roll,[row(-.216*L,b.arm*.61,.034),row(-.163*L,b.arm*.81,.046)]);
+     }
+    }
    }else if(oracle){
     const indigo=finish(0x263550,'cloth'),cerulean=finish(0x496889,'cloth'),
      pale=finish(0x8eaaac,'cloth'),oyster=finish(0x78898c,'pearl');
@@ -1167,6 +1216,7 @@ export function buildAvatar(options,catalog,classes){
   head.rotation.x=(walk?.017*Math.cos(2*phase):.032*Math.sin(phase*.17+.8));
   head.rotation.z=walk?-.015*Math.cos(phase):-.024*Math.sin(phase*.28+.9);
   head.userData.fitNeck?.();
+  head.userData.fitLids?.(phase);
   // Eyes lead the head during a glance, then settle in the same direction.
   const follow=head.userData.gaze;
   if(follow){
