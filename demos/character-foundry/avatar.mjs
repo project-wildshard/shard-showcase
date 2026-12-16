@@ -844,10 +844,25 @@ function anatomicalUpper(spine,mat,b,L,arms,gloveMat,covered,sleeveMat,shortSlee
   const elbow=T.MathUtils.smoothstep(x,.263,.354);
   const wrist=T.MathUtils.smoothstep(x,.399,.458);
   const rw=[1-armWeight,armWeight*(1-elbow),armWeight*elbow*(1-wrist),armWeight*elbow*wrist];
-  const local=rigs[h].segments.map(s=>{
+  const local=rigs[h].segments.map((s,k)=>{
    const off=rest.clone().sub(s.origin),along=off.dot(s.axis);
-   off.addScaledVector(s.axis,-along).multiplyScalar(.96*b.arm/.058).applyQuaternion(s.q);
+   // The hand is not the same proportion as upper-arm muscle mass.
+   // Keep wrists on their anchors, ease into the hand's own proportion.
+   const bodyWidth=.96*b.arm/.058;
+   const palmWidth=.96*(1+.40*(b.arm/.058-1));
+   const palmMix=k===2?T.MathUtils.smoothstep(along,.017,.066):0;
+   const width=T.MathUtils.lerp(bodyWidth,palmWidth,palmMix);
+   off.addScaledVector(s.axis,-along).multiplyScalar(width).applyQuaternion(s.q);
    off.y-=along*s.length/s.realLength;
+   if(k<2){
+    // Rounded deltoid and triceps at the sleeve break; preserve elbow
+    // and wrist size when garments use the same geometric sockets.
+    const band=Math.exp(-(((along-(k===0?.065:.082))/(k===0?.042:.045))**2));
+    const strength=covered?.35:1.;
+    const profile=k===0?(.045-.13*Math.max(0,b.arm/.058-1)):.037;
+    off.x*=1-strength*band*(k===0?.033:.016);
+    off.z*=1+strength*profile*band;
+   }
    return off.toArray();
   });
   locals.push([anatomicalCore.toArray(),...local]);
