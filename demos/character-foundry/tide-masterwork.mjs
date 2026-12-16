@@ -22,11 +22,24 @@ export function fitTideMasterwork(slot,{spine,b,L,trunk,arms,legs,kit},{surface,
    const q=2*u-1,t=q*1.58,r=b.waist+.036+.054*Math.sin(2.28*v),d=.008*Math.cos(t*10+v*7)*Math.sin(Math.PI*v);
    const neck=.056*Math.exp(-((q/.33)**2))*v**7;
    const hem=.029*(q+.19)*(1-v)**3;
-   return [(r+d)*Math.sin(t),(-.085+.426*v-neck+hem)*L,.017+(.147+.018*v+d)*Math.cos(t)];
+   const folds=(.0032*Math.cos(17*t+v*8)+.0041*Math.sin(8*t-6*v))*Math.sin(v*Math.PI)**1.1;
+   return [(r+d+folds)*Math.sin(t),(-.085+.426*v-neck+hem)*L,.017+(.147+.018*v+d+folds)*Math.cos(t)];
   };
   surface(spine,sail,tabard,52,27);
   for(const v of [.049,.947])strip(spine,v>.9?dark:teal,around(tabard,v),.0046);
   for(const u of [.073,.89])strip(spine,tea,rise(tabard,u),.0041);
+  for(const s of [-1,1]){
+   const pleat=(u,v)=>{
+    const [x,y,z]=tabard(.50+s*(.18+.096*v)+(u-.5)*(.114-.071*v),.11+.75*v);
+    return [x,y,z+.006+.0078*Math.sin(Math.PI*u)*Math.sin(Math.PI*v)];
+   };
+   surface(spine,salt,pleat,17,21);
+   strip(spine,teal,rise(pleat,s<0?.81:.22,25),.0020);
+   for(let j=0;j<9;j++){
+    const a=.10+.089*j,[x,y,z]=pleat(.56,a);
+    strip(spine,tea,[[x-.0035,y-.004,z+.004],[x+.0025,y+.004,z+.004]],.0013);
+   }
+  }
   const sash=(u,v)=>{
    const [x,y,z]=tabard(.12+.72*v+(u-.5)*(.10+.06*v),.13+.78*v);
    return [x,y,z+.010+.011*Math.sin(Math.PI*u)];
@@ -71,12 +84,17 @@ export function fitTideMasterwork(slot,{spine,b,L,trunk,arms,legs,kit},{surface,
   for(const v of [.12,.49,.915])strip(a.arm,v>.9?dark:teal,around(fold,v),.0034);
   const bHolder=arms[1];
   const strap=(u,v)=>{
-   const q=2*u-1,t=q*.97,r=b.arm*1.36+.018;
-   return [r*Math.sin(t),(.065-.142*v+.016*q*q)*L,.006+(.065+.017*v)*Math.cos(t)];
+   const q=2*u-1,t=q*(.84-.18*v),r=b.arm*1.14+.011+.012*Math.sin(Math.PI*v);
+   const shoulderTurn=.021*q*q*(1-v)**3;
+   return [r*Math.sin(t),(.042-.138*v-shoulderTurn)*L,.004+(.062+.014*v)*Math.cos(t)];
   };
-  surface(bHolder.arm,tea,strap,26,20);
-  const [a0,b0,c0]=strap(.51,.59);
-  bottle(bHolder.arm,a0,b0,c0+.017,glaze,.10);
+  surface(bHolder.arm,teal,strap,29,23);
+  for(const u of [.09,.91])strip(bHolder.arm,tea,rise(strap,u),.0032);
+  for(const v of [.22,.74,.942])strip(bHolder.arm,tea,around(strap,v),.0034);
+  for(let j=0;j<3;j++){
+   const [x,y,z]=strap(.33+.17*j,.63-.022*j);
+   bottle(bHolder.arm,x,y,z+.015,j===1?ivory:glaze,.06*(j-1));
+  }
  }
  if(slot==='pants'){
   loft(spine,tea,[row(-.066*L,b.hip+.033,.116),row(-.022*L,b.hip+.032,.122),row(.023*L,b.waist+.037,.108)]);
@@ -173,14 +191,21 @@ export function fitTideMasterwork(slot,{spine,b,L,trunk,arms,legs,kit},{surface,
     const parent=follow(l.upper,s,back),sign=back?-1:1;
     const sailcloth=(u,v)=>{
      const q=2*u-1,t=s*.76+q*(.86+.24*v),roll=.010*Math.cos(t*12+v*8)*Math.sin(Math.PI*v);
-     const hem=(back?.574:.461)+.044*q*s+.096*Math.cos(q*1.24);
+     const hem=(back?.563:.438)+.039*q*s+.077*Math.cos(q*1.24);
      return [(.128+.071*v+roll)*Math.sin(t)+s*.031*v, (.060-hem*v)*L,sign*(.151+.069*v+roll)*Math.cos(t)];
     };
     surface(parent,back?teal:sail,sailcloth,49,28);
     for(const v of [.096,.860,.965])strip(parent,v>.93?tea:back?salt:teal,around(sailcloth,v),v>.93?.0038:.0028);
     for(const u of [.083,.45,.911])strip(parent,back?salt:tea,rise(sailcloth,u),.0021);
+    for(const u of [.18,.73]){
+     const seam=(t,v)=>{
+      const [x,y,z]=sailcloth(u+(t-.5)*(.059-.043*v),.07+.83*v);
+      return [x,y,z+sign*(.004+.007*Math.sin(Math.PI*t)*Math.sin(Math.PI*v))];
+     };
+     surface(parent,back?teal:salt,seam,12,23);
+    }
     if(!back){
-     const pocket=(u,v)=>{const [x,y,z]=sailcloth(.23+.58*u,.27+.29*v);return [x,y,z+.009+.012*Math.sin(Math.PI*u)];};
+     const pocket=(u,v)=>{const [x,y,z]=sailcloth(.21+.52*u,.25+.26*v);return [x,y,z+.007+.007*Math.sin(Math.PI*u)];};
      surface(parent,teal,pocket,23,19);
      strip(parent,tea,around(pocket,.913),.0047);
      const [x,y,z]=pocket(.51,.77);ball(parent,brass,x,y,z+.005,.0064,.0061,.0034);
