@@ -7,7 +7,7 @@ test('twenty styles own three tiers of every equipment slot',()=>{
  assert.equal(CATALOG.length,360);
  assert.equal(new Set(CATALOG.map(x=>x.id)).size,360);
  for(const c of CLASSES)for(const s of SLOTS)assert.equal(CATALOG.filter(x=>x.classId===c.id&&x.slot===s).length,3);
- assert.equal(CATALOG.filter(x=>x.status==='prototype').length,132);
+ assert.equal(CATALOG.filter(x=>x.status==='prototype').length,135);
 });
 test('robes replace torso and leg slots and allow other pieces',()=>{
  const kit={body:'b',pants:'p',boots:'s',gloves:'g'};
@@ -59,7 +59,7 @@ test('matching field gear keeps compatible pieces and ignores plans',()=>{
 });
 
 test('Star Archivist gates slots on actual field geometry',()=>{
- const available=CATALOG.filter(i=>i.classId==='star-archivist'&&i.status==='prototype');
+ const available=CATALOG.filter(i=>i.classId==='star-archivist'&&i.tier===0&&i.status==='prototype');
  assert.deepEqual(available.map(i=>i.slot).sort(),[...SLOTS].sort());
  assert(available.every(i=>i.tier===0));
 });
@@ -119,4 +119,9 @@ test('Masterwork group equips only real pieces, preserving coat slot exclusions'
 test('Tide Masterwork outfits exclude competing slots',()=>{
  const kit=gradeLoadout('tide-physician',1);assert.deepEqual(Object.keys(kit).sort(),['body','boots','gloves','pants','shoulders']);
  assert.deepEqual(Object.keys(gradeLoadout('tide-physician',1,'robe')).sort(),['boots','gloves','robe','shoulders']);
+});
+
+test('Observatory Masterwork starts with three real slots without switching field kit',()=>{
+ assert.deepEqual(Object.keys(gradeLoadout('star-archivist',1)).sort(),['body','boots','shoulders']);
+ assert.equal(fieldLoadout('star-archivist').body,'star-archivist-body-0');
 });
