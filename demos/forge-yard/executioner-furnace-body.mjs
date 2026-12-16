@@ -450,45 +450,46 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
  sphere('Cast copper waist hitch stud','chest','brass',stud,[.010,.010,.0048]);
  rails('Wide saddler belt','pelvis','belt',[[.983,0,0,.174,.14],[1.019,0,0,.182,.152],[1.089,0,.002,.16,.148]]);
  sphere('Flat copper buckle','pelvis','brass',[-.033,1.038,.155],[.042,.034,.012]);
- // The shoulder cape hangs from an overlap near the collar. Two broad
- // valleys lead from that pin through the draped side, rather than the
- // round inflated ruffle of the first cut.
+ // A single wool shoulder cape with a diagonal cut. Its pinned inner
+ // edge sits beside the cowl; taut rays broaden into folds over the
+ // sleeve. The front stays short near the forearm and lengthens behind
+ // it so the opposite sides of the body read very differently.
  const mantle=(u,v)=>{
-  const a=-.32+4.46*u, shoulder=Math.max(0,Math.sin(a));
-  const rear=Math.max(0,-Math.cos(a)),front=Math.max(0,Math.cos(a));
-  const ease=Math.sin(Math.PI*.48*v), softness=v*v*(3-2*v);
-  const pas=T.MathUtils.smoothstep(v,.17,.91);
-  const crest=Math.exp(-((a-.94-.18*v)**2)/.080);
-  const deep=Math.exp(-((a-1.22-.31*v)**2)/.072);
-  const second=Math.exp(-((a-2.48-.28*v)**2)/.134);
-  const fold=(.054*crest-.039*deep+.038*second)*(.31+.69*softness);
-  const weave=(.012*Math.sin(9.2*a+2.4*v)+.006*Math.sin(15.1*a-2.2*v))*softness;
-  const shoulderEase=.149*Math.exp(-((a-1.70)**2)/.65)*
-   T.MathUtils.smoothstep(v,.035,.235)*(1-T.MathUtils.smoothstep(v,.63,.95));
-  const sweep=(.124+.011*Math.cos(2.4*a))*(1-v)+(.191+.093*shoulder+.066*rear)*ease;
-  const r=sweep+fold+weave+shoulderEase;
-  const droop=(.149+.255*shoulder+.402*rear+.056*front)*(v**1.31);
-  const hem=(.020*Math.cos(9*u)+.011*Math.sin(20*u)+.006*Math.cos(41*u))*v**4;
-  return [-.054-r*Math.sin(a)-.018*rear*pas,1.667-.045*Math.sin(a)-droop+hem+.016*crest*pas,
-   r*Math.cos(a)-.061*rear*v+.088*front*softness];
+  const a=-.61+4.70*u,side=Math.max(0,Math.sin(a));
+  const back=Math.max(0,-Math.cos(a)),front=Math.max(0,Math.cos(a));
+  const reach=Math.sin(Math.PI*.5*v),spread=T.MathUtils.smoothstep(v,.10,.83);
+  const top=Math.exp(-((u-.39-.08*v)**2)/.017);
+  const valley=Math.exp(-((u-.51-.066*v)**2)/.018);
+  const tail=Math.exp(-((u-.66-.10*v)**2)/.024);
+  const pleats=(.075*top-.047*valley+.036*tail)*Math.sin(Math.PI*.84*v);
+  const sleeve=.143*Math.exp(-((a-1.66)**2)/.57)*
+      T.MathUtils.smoothstep(v,.047,.235)*(1-T.MathUtils.smoothstep(v,.62,.98));
+  const radius=.126*(1-v)+(.166+.101*side+.067*back)*reach+pleats+sleeve;
+  const corner=Math.exp(-((u-.19)**2)/.019);
+  const hem=(.144+.161*side+.377*back+.169*corner)*(v**1.24);
+  const irregular=(.013*Math.sin(16*u+.4)+.006*Math.sin(46*u))*v**5;
+  return [-.047-radius*Math.sin(a)-.018*back*spread,
+   1.659-.033*Math.sin(a)-hem+irregular-.021*top*spread,
+   radius*Math.cos(a)-.078*back*v+.104*front*spread];
  };
  const rearTail=(u,v)=>{
-  const a=2.38+u*1.7,lateral=Math.sin(a);
-  const deep=Math.exp(-((u-.44-.08*v)**2)/.031);
-  const crest=Math.exp(-((u-.63+.052*v)**2)/.028);
-  const sweep=.143+.215*v+.022*Math.sin(12*u+2.6*v)*v;
-  const fall=(.385+.22*Math.sin(Math.PI*u)-.065*Math.exp(-((u-.72)**2)/.013))*v**1.13;
-  return [-.043-sweep*lateral-.029*v,1.188-fall+.023*Math.sin(13.1*u)*v**4,
-   -.226-sweep*.31*v+.044*crest*v-.036*deep*v];
+  const a=2.2+u*1.85,lateral=Math.sin(a),bias=T.MathUtils.smoothstep(v,.12,.91);
+  const deep=Math.exp(-((u-.42-.09*v)**2)/.032);
+  const crest=Math.exp(-((u-.68+.073*v)**2)/.034);
+  const sweep=.131+.238*v+.017*Math.sin(12*u+2.6*v)*v;
+  const tip=Math.exp(-((u-.34)**2)/.051);
+  const fall=(.358+.290*tip+.109*Math.sin(Math.PI*u))*v**1.18;
+  return [-.048-sweep*lateral-.038*v,1.186-fall+.019*Math.sin(14*u)*v**4,
+   -.214-sweep*.40*v+.054*crest*bias-.041*deep*bias];
  };
  const mantleParts=[surf('Crimson tapered rear waist fly','pelvis','cloth',rearTail,25,24),
   tube('Rolled rear fly binding','pelvis','belt',Array.from({length:19},(_,j)=>rearTail(j/18,.988)),.0038),
   surf('Crimson mourning mantle','chest','cloth',mantle,43,31),
   tube('Weathered black wool binding','chest','throat',Array.from({length:27},(_,i)=>mantle(i/26,.987)),.0045)];
- const mantleAnchor=mantle(.19,.16);mantleAnchor[2]+=.014;
- sphere('Blackened pin at the shoulder overlap','chest','belt',mantleAnchor,[.018,.018,.009]);
+ const mantleAnchor=mantle(.21,.118);mantleAnchor[2]+=.016;
+ sphere('Blackened pin at the shoulder overlap','chest','belt',mantleAnchor,[.023,.013,.009]);
  const pinFace=mantleAnchor.map((x,k)=>k===2?x+.006:x);
- sphere('Flattened shoulder fastening','chest','brass',pinFace,[.012,.013,.005]);
+ sphere('Flattened shoulder fastening','chest','brass',pinFace,[.017,.010,.005]);
  for(const a of [.21,.40,.59]){
   mantleParts.push(tube('Gathered spine seam','chest','belt',Array.from({length:8},(_,i)=>mantle(a+.027*(i/7)**1.6,.17+.63*i/7).map((v,k)=>v+(k===2?-.004:0))),.0034));
  }
