@@ -30,3 +30,12 @@ export const CLASSES=classes.map(([id,name,style,...rest])=>({id,name,style,labe
 export const CATALOG=CLASSES.flatMap(c=>SLOTS.flatMap((slot,i)=>['Field','Masterwork','Relic'].map((grade,tier)=>({id:c.id+'-'+slot+'-'+tier,classId:c.id,style:c.style,slot,tier,name:grade+' '+c.name+' '+c.labels[i],status:tier===0&&((c.id==='sun-exile'&&SUN_EXILE_READY.includes(slot))||(c.id==='tide-physician'&&TIDE_READY.includes(slot))||(c.id==='bell-keeper'&&BELL_READY.includes(slot))||(c.id==='ivory-arbiter'&&IVORY_READY.includes(slot))||(c.id==='frost-shepherd'&&FROST_READY.includes(slot))||['ironward','thornrunner','glass-oracle','salt-marshal','ember-smith','hollow-monk','reef-weaver','moon-cantor'].includes(c.id))?'prototype':'planned'}))));
 export const CONFLICTS={robe:['body','pants'],body:['robe'],pants:['robe']};
 export function equip(kit,item){const next={...kit};for(const slot of CONFLICTS[item.slot]||[])delete next[slot];next[item.slot]=item.id;return next;}
+
+export function fieldLoadout(classId,mode='armor',catalog=CATALOG){
+ const fields=catalog.filter(item=>item.classId===classId&&item.tier===0&&item.status==='prototype');
+ if(!fields.length||(mode==='robe'&&!fields.some(item=>item.slot==='robe')))return null;
+ return fields.reduce((kit,item)=>{
+  if(mode==='robe'?(item.slot==='body'||item.slot==='pants'):item.slot==='robe')return kit;
+  return equip(kit,item);
+ },{});
+}

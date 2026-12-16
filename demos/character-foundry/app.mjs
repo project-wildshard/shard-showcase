@@ -2,7 +2,7 @@ import * as T from 'three';
 import {installStudioLight} from './studio-light.mjs';
 import {makeFootContact} from './stage-contact.mjs';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-import {CLASSES,CATALOG,SLOTS,equip} from './catalog.mjs';
+import {CLASSES,CATALOG,SLOTS,equip,fieldLoadout} from './catalog.mjs';
 import {BODIES,FACES,HAIR,SKIN,FACIAL_HAIR,EYE_TONES,buildAvatar} from './avatar.mjs';
 import {DEFAULT_LOADOUT,encodeLoadout,decodeLoadout} from './loadout.mjs';
 const q=s=>document.querySelector(s),mount=q('#view'),status=q('#status');
@@ -95,6 +95,12 @@ q('#move').onclick=()=>{state.walk=!state.walk;q('#move').textContent=state.walk
 const cl=q('#class');for(const c of CLASSES){const o=document.createElement('option');o.value=c.id;o.textContent=c.name;cl.append(o);}
 const line=()=>{
  const c=CLASSES.find(x=>x.id===cl.value);const catalog=CATALOG.filter(x=>x.classId===c.id);
+ for(const mode of ['armor','robe']){
+  const outfit=fieldLoadout(c.id,mode),button=q('#field-'+mode);
+  button.disabled=!outfit||!Object.keys(outfit).length;
+  button.onclick=()=>{if(!button.disabled){state.kit={...outfit};refresh();q('#field-status').textContent=c.name+' outfit applied.';}};
+ }
+ q('#field-status').textContent='';
  q('#line').textContent=c.style+' · '+catalog.filter(x=>x.status==='prototype').length+' of '+catalog.length+' items have v1 geometry';
  const list=q('#catalogList');list.replaceChildren();
  for(const item of catalog){

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {CLASSES,CATALOG,SLOTS,equip} from './catalog.mjs';
+import {CLASSES,CATALOG,SLOTS,equip,fieldLoadout} from './catalog.mjs';
 test('twenty styles own three tiers of every equipment slot',()=>{
  assert.equal(new Set(CLASSES.map(x=>x.style)).size,20);
  assert.equal(CATALOG.length,360);
@@ -44,4 +44,15 @@ test('all six independently modeled Tide Physician slots are selectable',()=>{
  const available=CATALOG.filter(i=>i.classId==='tide-physician'&&i.status==='prototype');
  assert.deepEqual(available.map(i=>i.slot).sort(),[...SLOTS].sort());
  assert(available.every(i=>i.tier===0));
+});
+
+test('matching field gear keeps compatible pieces and ignores plans',()=>{
+ for(const id of ['ivory-arbiter','bell-keeper','tide-physician']){
+  const gear=fieldLoadout(id,'armor'),coat=fieldLoadout(id,'robe');
+  assert.deepEqual(Object.keys(gear).sort(),['body','boots','gloves','pants','shoulders']);
+  assert.deepEqual(Object.keys(coat).sort(),['boots','gloves','robe','shoulders']);
+  assert(Object.values(gear).every(piece=>piece.startsWith(id+'-')&&piece.endsWith('-0')));
+ }
+ assert.equal(fieldLoadout('cinder-witch'),null);
+ assert.equal(fieldLoadout('tide-physician','robe',CATALOG.filter(item=>item.slot!=='robe')),null);
 });

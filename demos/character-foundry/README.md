@@ -18,3 +18,5 @@ The current visual iteration uses compact CC0 head/upper-body/leg derivatives wi
 Run `node demos/character-foundry/geometry-smoke.mjs` for a fast all-items/all-bodies finite-position and triangle-index check. It exercises the fitted walking pose without waiting for a separate rendered screenshot of every kit. Use the regular browser smoke for visual fit and UI checks.
 
 Use Full figure for silhouette and gait, Outfit detail for torso layers, and Face detail for the selected head and hair. Close-up framing follows body or hairstyle changes without resetting the orbit.
+
+For quick comparison, pick a class in the design catalog, then select Wear field gear or Wear field coat. The action loads only modeled, compatible field pieces; each slot remains individually editable.
