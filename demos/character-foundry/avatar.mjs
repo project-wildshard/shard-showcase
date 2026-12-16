@@ -593,7 +593,12 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes){
    }
    cropCache.set(id,cap);
   }
-  const groom=H.clone();groom.roughness=locs?.84:braided||waves?.61:bob?.68:quiff?.56:knot?.64:swept?.65:.80;groom.alphaTest=.5;groom.alphaToCoverage=true;groom.customProgramCacheKey=()=>'character-foundry-crop-weft6:'+hair;
+  const groom=new T.MeshPhysicalMaterial({
+   color:H.color,side:T.DoubleSide,roughness:locs?.83:braided||waves?.68:bob?.72:quiff?.64:knot?.69:swept?.66:.74,
+   ior:1.46,specularIntensity:.43,anisotropy:locs?.16:.46,anisotropyRotation:Math.PI*.5,
+   sheen:.22,sheenColor:shade(H.color.getHex(),1.28),sheenRoughness:.77
+  });
+  groom.alphaTest=.5;groom.alphaToCoverage=true;groom.customProgramCacheKey=()=>'character-foundry-crop-weft7:'+hair;
   groom.onBeforeCompile=shader=>{
    shader.vertexShader='varying vec2 foundryScalp;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nfoundryScalp=uv;');
    shader.fragmentShader='varying vec2 foundryScalp;\n'+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
@@ -607,7 +612,9 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes){
     float edge=.004+.022*slowly+.013*fineBoundary;
     float rootPx=max(.0039,.64*fwidth(foundryScalp.y));
     diffuseColor.a*=smoothstep(edge-rootPx,edge+rootPx,foundryScalp.y);
-    float density=.81+.19*rootShade+.15*mix(.5,comb,antialias);
+    float bundlePhase=foundryScalp.x*177.+1.9*sin(foundryScalp.y*6.1)+.46*sin(foundryScalp.x*45.);
+    float strandMix=mix(.5,.5+.5*cos(bundlePhase*6.283185),1.-smoothstep(.23,.98,fwidth(bundlePhase)));
+    float density=.73+.24*rootShade+.17*mix(.5,comb,antialias)+.13*strandMix;
     float work=.5+.5*sin(foundryScalp.x*194.78+foundryScalp.y*21.);
     diffuseColor.rgb*=density*(.97+.07*work);
    `);
@@ -626,16 +633,16 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes){
     pt.copy(v0.fromBufferAttribute(P,a).lerp(v1.fromBufferAttribute(P,a+1),x-i)).lerp(v0.fromBufferAttribute(P,a+65).lerp(v1.fromBufferAttribute(P,a+66),x-i),y-j);
     n.copy(v0.fromBufferAttribute(N,a).lerp(v1.fromBufferAttribute(N,a+1),x-i)).lerp(v0.fromBufferAttribute(N,a+65).lerp(v1.fromBufferAttribute(N,a+66),x-i),y-j).normalize();
    };
-   for(let k=0;k<(quiff?152:swept?108:95);k++){
+   for(let k=0;k<(quiff?155:swept?120:156);k++){
     const rand=x=>((Math.sin(x*21.83)*18841.521)%1+1)%1;
     const key=k*7.191,origin=(rand(key)-.5)*.65,root=.036+rand(key+1)*.62;
-    const reach=(quiff?.26:swept?.19:.12)+.22*rand(key+2),curl=(quiff?-.096:swept?-.10:.040)+.040*rand(key+3),width=.002+.0040*rand(key+4);
+    const reach=(quiff?.26:swept?.19:.12)+.22*rand(key+2),curl=(quiff?-.096:swept?-.10:.040)+.040*rand(key+3),width=.00135+.0031*rand(key+4);
     const lift=.00075+(quiff?.0027:.0019)*rand(key+5),base=verts.length/3,tint=.71+.41*rand(key+6);
     for(let j=0;j<=9;j++){
      const t=j/9,center=origin+curl*t**1.34,v=root+reach*t,w=width*3.1*t*(1-t)+width*.12;
      for(let i=-1;i<=1;i++){
       locate(center+i*w,v);
-      const loft=(.00028+lift*(1-i*i*.47)*Math.sin(t*Math.PI)**1.12);
+      const loft=(.00021+lift*(1-i*i*.47)*Math.sin(t*Math.PI)**1.12);
       pt.addScaledVector(n,loft);verts.push(...pt.toArray());
       const c=tint*(1-i*i*.22);color.push(c,c,c);
      }
