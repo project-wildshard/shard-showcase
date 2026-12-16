@@ -18,22 +18,26 @@ export function fitLids(geometry,widthScale,lengthScale){
   const cx=Math.sign(x)*EYE_X*widthScale,cy=EYE_Y*lengthScale;
   const a=Math.abs(x-cx)/EX;
   if(a>1.06||z<.059||z>.081||y>cy+.019||y<cy-.015)continue;
-  const corner=(1-T.MathUtils.smoothstep(a,.56,1.04))*T.MathUtils.smoothstep(Math.abs(x),.015,.023);
+  const edge=1-T.MathUtils.smoothstep(a,.68,1.055);
+  const nasal=T.MathUtils.smoothstep(Math.abs(x),.016,.023);
+  const corner=edge*nasal;
   const upper=y>=cy;
   const rim=cy+(upper?.0052:-.0044)*Math.sqrt(Math.max(.05,1-a*a));
   const fade=1-T.MathUtils.smoothstep(Math.abs(y-rim),.0018,upper?.0130:.0082);
   const restDepth=cornea(x,y,cx,cy),surface=1-T.MathUtils.smoothstep(Math.abs(z-restDepth),.0034,.0100);
   if(surface*fade*corner<.005)continue;
-  lids.push({i,cx,cy,a,upper,weight:corner*fade*surface,restDepth});
+  const lastCorner=T.MathUtils.smoothstep(a,.45,.82)*(1.-T.MathUtils.smoothstep(a,.88,1.046));
+  lids.push({i,cx,cy,a,upper,weight:corner*fade*surface,restDepth,lastCorner});
  }
  let prior=-1;
  return phase=>{
   const blink=blinkAt(phase);
   if(Math.abs(blink-prior)<.014)return;
   prior=blink;
-  for(const {i,cx,cy,a,upper,weight,restDepth} of lids){
+  for(const {i,cx,cy,a,upper,weight,restDepth,lastCorner} of lids){
    const x=original[i],y=original[i+1],z=original[i+2],len=Math.sqrt(Math.max(.05,1-a*a));
-   const drop=(upper?-.0079:.0025)*len*blink*weight;
+   const seal=T.MathUtils.smoothstep(blink,.76,1.0)*lastCorner;
+   const drop=((upper?-.0079:.0025)*blink+(upper?-.0016:.00043)*seal)*len*weight;
    const depth=T.MathUtils.clamp(cornea(x,y+drop,cx,cy)-restDepth,-.0025,.0025);
    pos.array[i+1]=y+drop;
    pos.array[i+2]=z+depth+.00034*blink*weight;
