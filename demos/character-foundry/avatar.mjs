@@ -919,7 +919,7 @@ export function buildAvatar(options,catalog,classes){
     ball(pouch,Tg,0,-.009,.032,.005,.006,.0028);
     for(const side of [-1,1])strip(pouch,Tg,[[side*.031,-.058,.016],[side*.035,-.039,.024],[side*.034,-.019,.028]],.0017);
    }else if(monk){
-    const linen=finish(0x9b8972,'cloth'),backstitch=finish(0xa8967e,'cloth'),binding=finish(0x696250,'cloth'),sash=finish(0x594747,'cloth'),cord=material(0xc8a985,.91);
+    const linen=finish(0x9b8972,'linen'),backstitch=finish(0xa8967e,'linen'),binding=finish(0x696250,'cloth'),sash=finish(0x594747,'cloth'),cord=material(0xc8a985,.91);
     loft(spine,linen,fit(trunk.slice(0,-1),.017,.018));
     const wrap=(u,v)=>{
      const a=-1.48+2.97*u;
@@ -1165,7 +1165,7 @@ export function buildAvatar(options,catalog,classes){
      }
     }
    }else if(monk){
-    const muslin=finish(0x8b7760,'cloth'),trim=finish(0x62564d,'cloth'),cotton=finish(0x9d8e78,'cloth'),
+    const muslin=finish(0x8b7760,'linen'),trim=finish(0x62564d,'cloth'),cotton=finish(0x9d8e78,'linen'),
      leather=finish(0x5d4540,'hide'),cord=material(0xbfa881,.89);
     loft(spine,trim,fit(trunk.slice(0,-1),.015,.018));
     const folds=(u,v)=>{

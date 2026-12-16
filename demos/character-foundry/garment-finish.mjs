@@ -4,8 +4,9 @@ export function finish(color,kind){
  const metal=kind==='steel'?.64:kind==='pearl'?.24:0;
  const matte=kind==='steel'?.43:kind==='pearl'?.35:kind==='hide'?.79:kind==='fur'?.92:.86;
  const common={color,roughness:matte,metalness:metal,side:T.DoubleSide};
- const m=kind==='fur'?new T.MeshPhysicalMaterial({...common,sheen:.60,sheenRoughness:.79,sheenColor:0x85776d}):new T.MeshStandardMaterial(common);
- m.customProgramCacheKey=()=> 'wardrobe-detail-v2:'+kind;
+ const soft=kind==='fur'||kind==='linen';
+ const m=soft?new T.MeshPhysicalMaterial({...common,sheen:kind==='fur'?.60:.31,sheenRoughness:.79,sheenColor:kind==='fur'?0x85776d:0xbeb3a0}):new T.MeshStandardMaterial(common);
+ m.customProgramCacheKey=()=> 'wardrobe-detail-v3:'+kind;
  m.onBeforeCompile=shader=>{
   shader.vertexShader='varying vec3 kitRest;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nkitRest=position;');
   shader.fragmentShader=`varying vec3 kitRest;
@@ -44,6 +45,24 @@ export function finish(color,kind){
     diffuseColor.rgb*=.70+.19*tuft+.14*under+.10*fleck;
     localGloss=.043*(grainShear-.5);
     heightMicro=.00095*(tuft-.5)+.00029*(fleck-.5);
+   `:kind==='linen'?`
+    // Object-space twill projected onto the local tangent plane, with a
+    // continuous blend across panels. Fade individual yarn at distance.
+    vec3 rp=normalize(cross(dFdx(p),dFdy(p))+vec3(.0000001));
+    vec3 weights=pow(abs(rp),vec3(5.));
+    weights/=max(.001,dot(weights,vec3(1.)));
+    vec2 tex=vec2(weights.x*p.z+weights.y*p.x+weights.z*p.x,weights.x*p.y+weights.y*p.z+weights.z*p.y);
+    vec2 th=tex*vec2(781.,813.)+vec2(.54*grain,.36*draw);
+    float phase=floor(th.x)-floor(th.y),over=step(.75,mod(phase,3.));
+    vec2 yarnWave=.5+.5*cos(th*6.283185);
+    vec2 blur=1.-smoothstep(vec2(.21),vec2(.94),fwidth(th));
+    float yarn=mix(mix(.5,yarnWave.y,blur.y),mix(.5,yarnWave.x,blur.x),over);
+    float flax=wfNoise(p*vec3(51.,31.,60.)),dye=wfNoise(p*vec3(6.,15.,9.));
+    float broad=wfNoise(p*vec3(34.,9.,39.));
+    diffuseColor.rgb*=.78+.27*dye+.16*flax+.16*yarn;
+    diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(1.12,1.02,.86),broad*.30);
+    localGloss=.073*(yarn-.5)+.081*(.5-flax);
+    heightMicro=.00021*yarn+.00020*flax+.00047*broad;
    `:kind==='hide'?`
     float folds=wfNoise(p*vec3(37.,13.,42.));
     float pores=mix(.5,wfNoise(p*263.),anti);
