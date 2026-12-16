@@ -464,8 +464,8 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes){
 
  }
  if(hair==='Shaved')return;
- if(hair==='Crop'||hair==='Braids'||hair==='Side sweep'||hair==='Waves'||hair==='Locs'){
-  const braided=hair==='Braids',swept=hair==='Side sweep',waves=hair==='Waves',locs=hair==='Locs',id=f.join(',')+':'+hair;let cap=cropCache.get(id);
+ if(hair==='Crop'||hair==='Braids'||hair==='Side sweep'||hair==='Waves'||hair==='Locs'||hair==='Bob'){
+  const braided=hair==='Braids',swept=hair==='Side sweep',waves=hair==='Waves',locs=hair==='Locs',bob=hair==='Bob',id=f.join(',')+':'+hair;let cap=cropCache.get(id);
   if(!cap){
    const L=40,A=64,verts=[],uv=[],tris=[],origin=new T.Vector3(0,.041,-.011),look=new T.Vector3(),start=new T.Vector3();
    for(let j=0;j<=L;j++)for(let i=0;i<=A;i++){
@@ -476,7 +476,7 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes){
     const sideburn=Math.exp(-(((sideAngle-1.12)/.104)**2));
     const breakLine=(.007+.009*face)*Math.sin(43*a+.35*Math.sin(9*a))+.005*Math.sin(69*a);
     const edge=-.20+.54*face-.38*back+.026*Math.sin(a*3)+.010*Math.sin(a*5)+.008*face*Math.sin(a*17)
-     +(braided?.095*center-.030*face+.15*back:0)-.36*fringe-(braided?.042:.168)*sideburn+breakLine+(waves?-.15*face-.08*back:locs?-.047*face-.015*back:0);
+     +(braided?.095*center-.030*face+.15*back:0)-.36*fringe-(braided?.042:.168)*sideburn+breakLine+(waves?-.15*face-.08*back:bob?-.226*face-.12*back:locs?-.047*face-.015*back:0);
     const parted=Math.exp(-((Math.atan2(Math.sin(a-.73),Math.cos(a-.73))/.110)**2))*Math.sin(Math.PI*v);
     const sweep=.0102*Math.exp(-((Math.atan2(Math.sin(a-.70),Math.cos(a-.70))/.74)**2))*Math.sin(Math.PI*v)**.74;
     const el=T.MathUtils.lerp(edge,Math.PI*.499,v);
@@ -485,7 +485,7 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes){
     const hit=ray.intersectObject(sample,false)[0];
     const swell=.0044*Math.exp(-((a-.91)**2)/.46)*Math.sin(Math.PI*v)*face;
     const fibers=.0012*Math.sin(13*a+8*v)*Math.sin(Math.PI*v);
-    const lift=Math.max(swept||waves?.0039:.0012,.0009+.0046*Math.sin(Math.PI*.5*v)+.0016*face*v+swell+fibers+(braided?.002*Math.sin(12*a-9*v)*Math.sin(Math.PI*v)-.0035*center*Math.sin(Math.PI*v):sweep)
+    const lift=Math.max(swept||waves||bob?.0039:.0012,.0009+.0046*Math.sin(Math.PI*.5*v)+.0016*face*v+swell+fibers+(braided?.002*Math.sin(12*a-9*v)*Math.sin(Math.PI*v)-.0035*center*Math.sin(Math.PI*v):bob?.0028*Math.sin(6*a+5*v)*Math.sin(Math.PI*v):sweep)
      +(swept?(.019*fringe+.003*Math.cos(a-.35))*Math.sin(Math.PI*v)**.84-.0035*parted:0));
     const pt=(hit?hit.point:origin.clone().addScaledVector(look,.078)).addScaledVector(look,lift);
     verts.push(pt.x,pt.y,pt.z);uv.push(u,v);
@@ -499,7 +499,7 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes){
    }
    cropCache.set(id,cap);
   }
-  const groom=H.clone();groom.roughness=locs?.84:braided||waves?.61:swept?.65:.80;groom.customProgramCacheKey=()=>'character-foundry-crop-weft5:'+hair;
+  const groom=H.clone();groom.roughness=locs?.84:braided||waves?.61:bob?.68:swept?.65:.80;groom.customProgramCacheKey=()=>'character-foundry-crop-weft5:'+hair;
   groom.onBeforeCompile=shader=>{
    shader.vertexShader='varying vec2 foundryScalp;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nfoundryScalp=uv;');
    shader.fragmentShader='varying vec2 foundryScalp;\n'+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
@@ -517,7 +517,7 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes){
   };
   mesh(p,cap.clone(),groom);
   if(braided){addBraids(p,H,w);return;}
-  if(waves){addWaves(p,H,w,cap);return;}
+  if(waves||bob){addWaves(p,H,w,cap,{short:bob});return;}
   if(locs){addLocs(p,H,cap,w);return;}
   let locks=cropLocks.get(id);
   if(!locks){
@@ -551,7 +551,7 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes){
   const locksMesh=mesh(p,locks.clone(),dye);locksMesh.castShadow=false;return;
 
  }
- const long=['Bob','Half-up'].includes(hair);
+ const long=hair==='Half-up';
  const front=(a)=>.041+.015*Math.cos(a)-((long?.095:.040)*(1-Math.max(0,Math.cos(a)))+.012*Math.sin(a*3));
  const v=[],ix=[],N=56,M=15;
  for(let j=0;j<=M;j++)for(let i=0;i<=N;i++){
@@ -735,7 +735,7 @@ export function buildAvatar(options,catalog,classes){
  const root=new T.Group(), pelvis=group(root,'pelvis',0,.93*L,0), spine=group(pelvis,'spine',0,.015*L,0);
  const skinColor=SKIN[tone]??SKIN[3],SK=skinSurface(skinColor,'body'),upperSkin=skinSurface(skinColor,'torso'),linen=finish(0x454846,'cloth'),binding=finish(0x655b4e,'cloth');
  const trunk=[row(-.035*L,b.hip,.099),row(.068*L,b.waist,.091),row(.184*L,b.chest,.116*b.depth,.009),row(.269*L,b.chest*.97,.110*b.depth,.003),row(.326*L,b.shoulder*.78,.091),row(.349*L,.082,.064),row(.361*L,.049,.045),row(.367*L,.035,.038)];
- const lowerCovered=Boolean(kit.pants||kit.robe),guardcoat=kit.robe==='ironward-robe-0'||kit.robe==='sun-exile-robe-0'||kit.robe==='frost-shepherd-robe-0'||kit.robe==='thornrunner-robe-0';
+ const lowerCovered=Boolean(kit.pants||kit.robe),guardcoat=kit.robe==='ironward-robe-0'||kit.robe==='sun-exile-robe-0'||kit.robe==='frost-shepherd-robe-0'||kit.robe==='thornrunner-robe-0'||kit.robe==='hollow-monk-robe-0';
  if(lowerCovered&&!guardcoat)loft(spine,linen,[row(-.083*L,b.hip*.91,.084),row(-.051*L,b.hip*1.068,.105),row(-.004*L,b.hip*1.079,.110),row(.045*L,b.waist*1.045,.101)]);
  if(lowerCovered&&!guardcoat)loft(spine,binding,[row(.022*L,b.hip*1.032,.113),row(.040*L,b.hip*.987,.108),row(.053*L,b.waist*1.109,.103)]);
  if(b.feminine)fittedBaseTop(spine,b,L,linen);
@@ -1102,6 +1102,50 @@ export function buildAvatar(options,catalog,classes){
       loft(a.arm,bodyWool,fit(a.bicep.slice(0,-1),.016,.016));
       loft(a.fore,bodyWool,fit(a.forearm.slice(0,-1),.016,.015));
       loft(a.fore,roll,[row(-.216*L,b.arm*.61,.034),row(-.163*L,b.arm*.81,.046)]);
+     }
+    }
+   }else if(monk){
+    const muslin=finish(0x8b7760,'cloth'),trim=finish(0x62564d,'cloth'),cotton=finish(0x9d8e78,'cloth'),
+     leather=finish(0x5d4540,'hide'),cord=material(0xbfa881,.89);
+    loft(spine,trim,fit(trunk.slice(0,-1),.015,.018));
+    const folds=(u,v)=>{
+     const q=2*u-1,theta=q*1.55;
+     const r=b.waist+.036+.044*Math.sin(v*Math.PI*.7);
+     const pleat=.004*(Math.cos(23*theta-4*v)+.38*Math.sin(37*theta))*Math.sin(v*Math.PI);
+     const cut=.053*Math.exp(-((theta/.39)**2))*v**4;
+     return [(r+pleat)*Math.sin(theta),(-.095+.445*v-cut+.017*q*v)*L,.022+(.149+pleat)*Math.cos(theta)];
+    };
+    surface(spine,muslin,folds,49,21);
+    for(const side of [-1,1]){
+     const cross=(u,v)=>{
+      const center=.50+side*(-.27+.56*v),k=center+(u-.5)*.204;
+      const [x,y,z]=folds(k,.099+.822*v);
+      return [x,y,z+.010+.007*Math.sin(u*Math.PI)+.002*side];
+     };
+     surface(spine,side<0?cotton:muslin,cross,29,21);
+     for(const u of [.08,.92])strip(spine,cord,Array.from({length:22},(_,j)=>cross(u,j/21)),.0021);
+     for(const a of arms){
+      if(a.s!==side)continue;
+      loft(a.arm,muslin,fit(a.bicep.slice(1,-1),.013,.014));
+      loft(a.arm,trim,[row(-.193*L,b.arm*.89,.047),row(-.174*L,b.arm*.94,.053)]);
+     }
+    }
+    loft(spine,leather,[row(-.076*L,b.hip+.043,.153),row(-.046*L,b.hip+.055,.176),row(.020*L,b.waist+.053,.171)]);
+    const rope=(u)=>{const a=2*Math.PI*u;return [(b.hip+.055)*Math.sin(a),(-.025+.014*Math.cos(a-.6))*L,.019+.157*Math.cos(a)];};
+    strip(spine,cord,Array.from({length:51},(_,j)=>rope(j/50)),.0050);
+    for(const [i,l] of legs.entries()){
+     const side=i?1:-1;
+     loft(l.upper,trim,fit(l.thigh,.010,.010));loft(l.lower,trim,fit(l.shin,.009,.009));
+     for(const back of [false,true]){
+      const hanging=follow(l.upper,side,back);
+      const hem=(u,v)=>{
+       const q=2*u-1,a=q*1.04+side*(back?.46:.41);
+       const fold=.008*Math.cos(12*a+v*4)*Math.sin(Math.PI*v)+.004*Math.sin(a*21-v*9)*Math.sin(Math.PI*v);
+       return [(.126+.047*v+fold)*Math.sin(a),(.045-.423*v-.062*v*v*(.8-.26*q*side))*L,
+        (back?-1:1)*(.131+.038*v+fold)*Math.cos(a)];
+      };
+      surface(hanging,back?trim:muslin,hem,35,23);
+      for(const h of [.87,.956])strip(hanging,h<.90?trim:cord,Array.from({length:23},(_,j)=>hem(j/22,h)),.0028);
      }
     }
    }else if(oracle){
