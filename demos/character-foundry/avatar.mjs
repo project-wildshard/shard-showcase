@@ -735,7 +735,7 @@ export function buildAvatar(options,catalog,classes){
  const root=new T.Group(), pelvis=group(root,'pelvis',0,.93*L,0), spine=group(pelvis,'spine',0,.015*L,0);
  const skinColor=SKIN[tone]??SKIN[3],SK=skinSurface(skinColor,'body'),upperSkin=skinSurface(skinColor,'torso'),linen=finish(0x454846,'cloth'),binding=finish(0x655b4e,'cloth');
  const trunk=[row(-.035*L,b.hip,.099),row(.068*L,b.waist,.091),row(.184*L,b.chest,.116*b.depth,.009),row(.269*L,b.chest*.97,.110*b.depth,.003),row(.326*L,b.shoulder*.78,.091),row(.349*L,.082,.064),row(.361*L,.049,.045),row(.367*L,.035,.038)];
- const lowerCovered=Boolean(kit.pants||kit.robe),guardcoat=kit.robe==='ironward-robe-0'||kit.robe==='sun-exile-robe-0'||kit.robe==='frost-shepherd-robe-0';
+ const lowerCovered=Boolean(kit.pants||kit.robe),guardcoat=kit.robe==='ironward-robe-0'||kit.robe==='sun-exile-robe-0'||kit.robe==='frost-shepherd-robe-0'||kit.robe==='thornrunner-robe-0';
  if(lowerCovered&&!guardcoat)loft(spine,linen,[row(-.083*L,b.hip*.91,.084),row(-.051*L,b.hip*1.068,.105),row(-.004*L,b.hip*1.079,.110),row(.045*L,b.waist*1.045,.101)]);
  if(lowerCovered&&!guardcoat)loft(spine,binding,[row(.022*L,b.hip*1.032,.113),row(.040*L,b.hip*.987,.108),row(.053*L,b.waist*1.109,.103)]);
  if(b.feminine)fittedBaseTop(spine,b,L,linen);
@@ -766,7 +766,7 @@ export function buildAvatar(options,catalog,classes){
  const gloveStyle=byClass.get(byId.get(kit.gloves)?.classId);
  const gloveMat=gloveStyle?(gloveStyle.id==='salt-marshal'?finish(0x344049,'hide'):material(gloveStyle.family==='plate'?0x434b4c:gloveStyle.cloth,.83,gloveStyle.family==='plate'?.17:0)):null;
  const shortSleeve=kit.body==='sun-exile-body-0'||kit.robe==='sun-exile-robe-0';
- const sleeveMat=shortSleeve?finish(0x6a3e31,'cloth'):(kit.body==='salt-marshal-body-0'||kit.robe==='salt-marshal-robe-0')?finish(0x28394a,'cloth'):(kit.body==='frost-shepherd-body-0'||kit.robe==='frost-shepherd-robe-0')?finish(0x394d58,'cloth'):null;
+ const sleeveMat=shortSleeve?finish(0x6a3e31,'cloth'):(kit.body==='salt-marshal-body-0'||kit.robe==='salt-marshal-robe-0')?finish(0x28394a,'cloth'):(kit.body==='frost-shepherd-body-0'||kit.robe==='frost-shepherd-robe-0')?finish(0x394d58,'cloth'):kit.robe==='thornrunner-robe-0'?finish(0x475942,'cloth'):null;
  const naturalUpper=anatomicalUpper(spine,upperSkin,b,L,arms,gloveMat,Boolean(kit.body||kit.robe),sleeveMat,shortSleeve,head);
  const fit=(rows,dx,dz)=>rows.map(([y,x,z,d,c])=>row(y,x+dx,z+dz,d,c));
  const drapes=[];
@@ -998,6 +998,64 @@ export function buildAvatar(options,catalog,classes){
      }
     }
     const buckle=mesh(spine,new T.TorusGeometry(.018,.0030,6,16),Tg,0,-.004*L,.146);buckle.scale.x=1.30;
+   }else if(thorn){
+    const olive=finish(0x475942,'cloth'),moss=finish(0x617252,'cloth'),underside=finish(0x343c2d,'cloth'),
+     binding=finish(0x6c5034,'hide'),thread=material(0xa38b5b,.91);
+    loft(spine,underside,fit(trunk.slice(0,-1),.021,.021));
+    const mantle=(u,v)=>{
+     const q=2*u-1,a=q*1.43,r=b.waist+.044+.048*Math.sin(.68*Math.PI*v);
+     const bend=.019*q*v+.005*Math.cos(a*11+v*6)*Math.sin(Math.PI*v);
+     const scoop=(q*q*.022+.052*Math.exp(-((q/.31)**2)))*v**4;
+     return [(r+bend)*Math.sin(a),(-.058+.408*v-scoop)*L,.020+(.148+bend*.19)*Math.cos(a)];
+    };
+    surface(spine,olive,mantle,43,20);
+    const overlap=(u,v)=>{
+     const path=.23+.55*v+(u-.5)*.181;
+     const [x,y,z]=mantle(path,.14+.78*v);
+     return [x,y,z+.010+.006*Math.sin(u*Math.PI)];
+    };
+    surface(spine,moss,overlap,19,31);
+    for(const edge of [.02,.95])strip(spine,thread,Array.from({length:22},(_,i)=>overlap(edge,i/21)),.0020);
+    const lapel=(u,v)=>{
+     const q=2*u-1,alpha=q*1.11;
+     return [(b.chest*.59+.047*v)*Math.sin(alpha),(.325-.102*v-.029*q*q)*L,.020+(.112+.029*v)*Math.cos(alpha)];
+    };
+    surface(spine,moss,lapel,30,18);
+    strip(spine,binding,Array.from({length:23},(_,i)=>lapel(i/22,.95)),.0041);
+    for(const f of [0,1]){
+     const [x,y,z]=lapel(f?.56:.46,.64);
+     ball(spine,Tg,x,y,z+.007,.0065,.009,.0034);
+    }
+    // Rest a folded hood against the upper back instead of suspending it.
+    const hood=(u,v)=>{
+     const q=2*u-1,r=Math.sin(Math.PI*(.2+.8*v));
+     return [(b.shoulder*.56+.025*r)*q,(.369-.171*v-.075*q*q*(1-v))*L,
+      -.050-.104*r*(1-.56*q*q)-.036*v];
+    };
+    surface(spine,moss,hood,35,22);
+    strip(spine,binding,Array.from({length:25},(_,i)=>hood(i/24,.96)),.0043);
+    for(const a of arms){
+     loft(a.arm,olive,fit(a.bicep.slice(0,-1),.015,.015));
+     loft(a.fore,olive,fit(a.forearm.slice(0,-1),.014,.016));
+    }
+    loft(spine,binding,[row(-.072*L,b.hip+.048,.153),row(-.035*L,b.hip+.051,.175),row(.012*L,b.waist+.062,.172)]);
+    for(const h of [-.04,-.009])strip(spine,thread,[[-.031,h*L,.173],[0,(h+.005)*L,.182],[.031,h*L,.173]],.0023);
+    for(const [i,l] of legs.entries()){
+     const side=i?1:-1;
+     loft(l.upper,underside,fit(l.thigh,.007,.010));loft(l.lower,underside,fit(l.shin,.007,.008));
+     for(const back of [false,true]){
+      const panel=follow(l.upper,side,back);
+      const leaf=(u,v)=>{
+       const q=2*u-1,a=side*(.52+.14*v)+q*(.99-.19*v);
+       const tuck=.005*Math.cos(a*13+2*v)*Math.sin(Math.PI*v);
+       return [(b.leg*1.28+.036*v+tuck)*Math.sin(a),
+        (.056-.438*v-.048*v*(1-q*q)+.062*v*Math.max(0,q*side))*L,
+         (back?-1:1)*(.124+.041*v+tuck)*Math.cos(a)];
+      };
+      surface(panel,back?olive:moss,leaf,36,21);
+      for(const v of [.87,.973])strip(panel,v>.9?binding:thread,Array.from({length:21},(_,j)=>leaf(j/20,v)),.0031);
+     }
+    }
    }else if(marshal){
     const bodyWool=finish(0x293b4b,'cloth'),roll=finish(0x526576,'cloth'),lining=finish(0x292f3b,'cloth'),gold=material(0xbba780,.55,.35);
     loft(spine,lining,fit(trunk.slice(0,-1),.023,.019));
@@ -1204,6 +1262,31 @@ export function buildAvatar(options,catalog,classes){
     for(let i=0;i<4;i++){
      const [x,y,z]=board(.29+i*.14,.52);ball(a.arm,edge,x,y,z+.004,.0045,.0080,.0034);
     }
+   }else if(monk){
+    const felt=finish(0x5a5346,'cloth'),dress=finish(0x887969,'cloth'),ceremony=finish(0x443933,'cloth'),thread=material(0xb49c7c,.88);
+    for(const a of arms){
+     for(let turn=0;turn<3;turn++){
+      const drape=(u,v)=>{
+       const q=2*u-1,t=q*1.72,div=Math.sin(Math.PI*v);
+       const r=b.arm*(1.17+.28*div-.05*turn);
+       return [(a.s*.008+r*Math.sin(t)),(.077-.032*turn-.092*v-.020*q*q+.023*a.s*q*div)*L,
+        (.073-.010*turn+.011*div)*Math.cos(t)+.006*Math.cos(q*8+v*4)*div];
+      };
+      surface(a.arm,turn===0?dress:felt,drape,37,15);
+      if(turn!==1)strip(a.arm,thread,Array.from({length:23},(_,j)=>drape(j/22,.96)),.0019);
+     }
+     const knot=ball(a.arm,ceremony,a.s*.031,-.012*L,.083,.021,.024,.014);
+     knot.rotation.z=a.s*.34;
+     for(let side=0;side<2;side++){
+      const ribbon=(u,v)=>{
+       const q=2*u-1,fold=Math.sin(v*Math.PI);
+       const x=a.s*(.033+.047*v+(side?.009:-.023)*fold)+q*(.014-.005*v);
+       return [x,(-.019-.145*v-.011*side)*L,.089-.039*v+.012*fold+.008*side];
+      };
+      surface(a.arm,side?ceremony:dress,ribbon,11,20);
+      strip(a.arm,thread,Array.from({length:15},(_,j)=>ribbon(.94,j/14)),.0018);
+     }
+    }
    }else if(thorn)for(const a of arms){
     const hide=finish(0x4c422b,'hide'),green=finish(0x3a5137,'hide');
     for(let leaf=0;leaf<3;leaf++){
@@ -1249,9 +1332,6 @@ export function buildAvatar(options,catalog,classes){
     }else if(smith){
      loft(a.arm,k===0?Tg:D,[row(.011-z,b.arm*1.41,.073),row(.060-z,b.arm*1.48,.076),row(.081-z,b.arm*.62,.050)],{angle:.98,start:-.91});
      if(k===1)for(const x of [-.025,.025])ball(a.arm,Tg,x,.026,.074,.008,.008,.004);
-    }else if(monk){
-     const scarf=loft(a.arm,k===2?Tg:C,[row(-.035-z*.2,b.arm*(1.42-.04*k),.074),row(.022-z*.2,b.arm*(1.53-.04*k),.079),row(.046-z*.2,b.arm*.90,.057)],{angle:1.72,start:-1.72});
-     scarf.rotation.z=-a.s*.10*k;
     }else if(marshal){
      loft(a.arm,k===2?Tg:P,[row(.025-z,b.arm*(1.33-.08*k),.073),row(.049-z,b.arm*(1.38-.08*k),.075),row(.061-z,b.arm*.75,.049)],{angle:2.16,start:-2.16});
      if(k===1)for(const x of [-.026,0,.026])strip(a.arm,Tg,[[x,.016,.055],[x,-.027,.058],[x,-.060,.049]],.0043);
