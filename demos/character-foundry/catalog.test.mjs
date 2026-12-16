@@ -6,7 +6,7 @@ test('twenty styles own three tiers of every equipment slot',()=>{
  assert.equal(CATALOG.length,360);
  assert.equal(new Set(CATALOG.map(x=>x.id)).size,360);
  for(const c of CLASSES)for(const s of SLOTS)assert.equal(CATALOG.filter(x=>x.classId===c.id&&x.slot===s).length,3);
- assert.equal(CATALOG.filter(x=>x.status==='prototype').length,84);
+ assert.equal(CATALOG.filter(x=>x.status==='prototype').length,87);
 });
 test('robes replace torso and leg slots and allow other pieces',()=>{
  const kit={body:'b',pants:'p',boots:'s',gloves:'g'};
@@ -60,5 +60,11 @@ test('matching field gear keeps compatible pieces and ignores plans',()=>{
 test('Star Archivist gates slots on actual field geometry',()=>{
  const available=CATALOG.filter(i=>i.classId==='star-archivist'&&i.status==='prototype');
  assert.deepEqual(available.map(i=>i.slot).sort(),[...SLOTS].sort());
+ assert(available.every(i=>i.tier===0));
+});
+
+test('Ink Cartographer exposes only modeled field pieces',()=>{
+ const available=CATALOG.filter(i=>i.classId==='ink-cartographer'&&i.status==='prototype');
+ assert.deepEqual(available.map(i=>i.slot).sort(),['body','boots','shoulders']);
  assert(available.every(i=>i.tier===0));
 });
