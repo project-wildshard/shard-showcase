@@ -10,36 +10,27 @@
     "Executioner Step Turn L",
     "Executioner Step Turn R"
   ],
-  "reworkedClips": [
-    "Executioner Bellows Break"
-  ],
-  "unchangedAnimationChannels": 378,
-  "identicalActionChannels": 428,
+  "reworkedClips": [],
+  "unchangedAnimationChannels": 432,
+  "identicalActionChannels": 432,
   "mantleMorphs": 3,
   "meshGeometryParity": true,
   "embeddedTextureParity": true,
-  "materialOnly": false,
+  "materialOnly": true,
   "bakedPbrMaterials": 5,
-  "bytes": 5988784,
-  "comparisonParent": "cab57622c1439bb9f7e852dde5a3a16a8c8a534a",
-  "generatedModelSha256": "5107a129a1de8928ad87ca98e195f5a10c25f04a9fc25d32c891b295afdcfa85",
-  "recoveryKinematics": {
-    "clip": "Executioner Bellows Break",
-    "duration": 1.9333332777023315,
-    "exactReleaseThrough": 1.3333333333333333,
-    "plantedBodyAndFeet": true,
-    "sameEndGuard": true,
-    "changedPeak": {
-      "leftHandMetres": 0.13074020671949452,
-      "rightHandMetres": 0,
-      "maskDegrees": 9.305440715138523
-    }
-  },
-  "clothSideCapsuleProbe": {
-    "poseSamples": 58,
-    "verticesSampled": 846,
-    "maximumProximityHits": 0,
-    "diagnosticOnly": true
+  "bytes": 5988988,
+  "comparisonParent": "faf970f2c117de43a1de84b962cb4599fb4c65aa",
+  "generatedModelSha256": "a4676cd59c86918c419fcf355f487a7cae5112011f8c82fef0eaf4d97e9cd1d8",
+  "materialChange": {
+    "name": "Iron-red twilled mantle",
+    "shaderExtension": "KHR_materials_sheen",
+    "linearTint": [
+      0.14,
+      0.052,
+      0.031
+    ],
+    "roughness": 0.81,
+    "otherMaterialsIdentical": true
   },
   "nativeForgeYard": [
     {
@@ -48,10 +39,10 @@
       "forearmTuck": {
         "ordinaryMax": 1,
         "bellowsMax": 0,
-        "bellowsFrames": 39
+        "bellowsFrames": 40
       },
       "bellowsRecovery": {
-        "time": 1.85,
+        "time": 1.8667,
         "phase": "recover",
         "heroHp": 102
       },
@@ -63,15 +54,15 @@
       "stalkShotMeters": 0.592,
       "normalGuardWeight": 0.7143,
       "guardReleasedAtSpecial": true,
-      "approachMeters": 1.856,
+      "approachMeters": 1.84,
       "standingNormalStrikeHp": 102,
       "timedSpecialDodgeHp": 102,
       "defeatHeroHp": 102,
       "defeatHeadM": 0.32351,
       "resetEnemyHp": 57,
       "resetHeroHp": 120,
-      "mantleAtStalk": 0.4485,
-      "mantleAtBellows": 0.9241,
+      "mantleAtStalk": 0.448,
+      "mantleAtBellows": 0.9642,
       "mantleOnFloor": 0
     }
   ],
@@ -82,10 +73,10 @@
       "forearmTuck": {
         "ordinaryMax": 1,
         "bellowsMax": 0,
-        "bellowsFrames": 40
+        "bellowsFrames": 39
       },
       "bellowsRecovery": {
-        "time": 1.85,
+        "time": 1.8833,
         "phase": "recover",
         "heroHp": 102
       },
@@ -109,5 +100,5 @@
       "mantleOnFloor": 0
     }
   ],
-  "scope": "Re-time the already-authored post-impact Bellows upper-body recovery only. Identical pose through release, unchanged root, chest, legs, apron, cloth-side glove and end guard. Only the mask and iron-side arm sell the weight after the attack. This does not change combat hit, danger, dodge, movement, or reset logic."
+  "scope": "Add a muted fiber response only to the existing red twill material. All baked maps, geometry and action keys match the parent. The lighter undyed-fiber highlight is kept broad and dark enough to read as cloth, not wet lacquer."
 }

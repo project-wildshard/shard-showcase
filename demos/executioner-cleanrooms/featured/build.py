@@ -91,6 +91,12 @@ def physical(name,family):
   rough=np.clip(.88-.13*cell+.08*tiny,.73,.97);metal=np.zeros_like(rough);k=.52
  else:
   red=family=='wool'
+  if red:
+   # A warm, broad grazing response from the spun wool, not a wet
+   # highlight. Exported as glTF sheen on the actual encounter material.
+   surf.inputs['Sheen Weight'].default_value=1.0
+   surf.inputs['Sheen Roughness'].default_value=.81
+   surf.inputs['Sheen Tint'].default_value=(.140,.052,.031,1)
   twill=.5+.5*np.sin((U*111+V*124)*2*pi)
   yarn=.5+.5*np.sin((V*101-U*18)*2*pi)
   fleck=(grain>.983)*.075
