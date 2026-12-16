@@ -1001,6 +1001,13 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
  // ball. A hollow V cuts down across the top; the outer rim turns over
  // into black forged thickness. The three moving leaves retain their
  // own pivots and do not depend on the fixed hood for timing.
+ // Fit the mechanism in a real shoulder envelope, with the same
+ // hinge span and dark notch. Bend the plate into the arm rather than
+ // leaving a large air gap between the casting and the sleeve.
+ const fitValve=(x,y,z)=>[
+  .265+(x-.265)*.865-.014*T.MathUtils.smoothstep(y,1.46,1.72),
+  y, -.027+(z+.027)*.923,
+ ];
  const shell=(u,v)=>{
   const a=-1.57+3.14*u,c=Math.cos(a),t=Math.sin(a);
   const roll=Math.sqrt(Math.max(.065,1-Math.pow(.972*v,2.35)));
@@ -1011,7 +1018,7 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
   const x=.259+.194*roll*c-.034*v+.034*tail*lip-.018*split;
   const y=1.415+.262*v+.046*c+.018*t*Math.sin(Math.PI*v)+crest;
   const z=-.051+.185*roll*t-.023*v*v-.015*tail*lip+.014*split;
-  return [x,y,z];
+  return fitValve(x,y,z);
  };
  surf('Domed iron shoulder hood','upperL','casing',shell,44,24);
  surf('Hand-drawn outer heat shield', 'upperL','tempered',(u,v)=>{
@@ -1032,9 +1039,9 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
  const housing=(u,v)=>{
   const a=-1.46+2.89*u;
   const swell=Math.sin(Math.PI*v)**.76;
-  return [.304+.048*v+(.104+.038*swell-.012*v)*Math.cos(a),
+  return fitValve(.304+.048*v+(.104+.038*swell-.012*v)*Math.cos(a),
    1.692-.290*v+.027*Math.cos(a)-.012*Math.sin(3*a)*v,
-   -.016+(.128+.018*swell-.017*v)*Math.sin(a)];
+   -.016+(.128+.018*swell-.017*v)*Math.sin(a));
  };
  surf('Curved cast foundation beneath the furnace leaves','upperL','tempered',housing,38,25);
  for(const u of [.055,.94])tube('Wrapped load ribs on the furnace foundation','upperL','charcoal',
@@ -1042,16 +1049,16 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
  for(let i=0;i<3;i++){
   const x=.300+i*.017,y=1.655-i*.083,z=.021;
   const hinge=new T.Group();
-  hinge.position.set(x-.041,y-.009,z-.056);hinge.userData.p=hinge.position.toArray();
+  hinge.position.set(...fitValve(x-.041,y-.009,z-.056));hinge.userData.p=hinge.position.toArray();
   const name='Furnace louver '+i;hinge.name=name;bind('upperL',hinge,name);const q=hinge.quaternion.clone();
   const line=(u,v)=>{
    const a=-1.36+2.65*u,c=Math.cos(a),t=Math.sin(a);
    const keel=Math.exp(-((u-.69)**2)/.031);
    const sweep=Math.pow(v,.78),tail=Math.max(0,(u-.60)/.40);
    const broken=Math.exp(-((u-.42-.09*i)**2)/.012)*sweep;
-   return [x+(.150+.035*sweep-.014*i)*c+.019*keel*sweep+.010*tail,
+   return fitValve(x+(.150+.035*sweep-.014*i)*c+.019*keel*sweep+.010*tail,
     y-.090*v-.049*Math.abs(t)**1.6+.025*c-.049*keel*v+.048*tail*v+.027*broken,
-    z+(.143-.008*i+.027*v)*t+.028*keel*v+.011*tail];
+    z+(.143-.008*i+.027*v)*t+.028*keel*v+.011*tail);
   };
   surf('Black sunken gasket','upperL','soot',(u,v)=>{
    const [px,py,pz]=line(u,v);
@@ -1090,9 +1097,9 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
   const axis=new T.Vector3(-.16+i*.11,-.52+i*.32,1).normalize();
   shutters.push({hinge,q,axis,index:i,reach:[1.48,1.10,.72][i]});
  }
- tube('Rear copper return','upperL','brass',[[.222,1.571,-.088],[.253,1.648,-.162],[.337,1.633,-.176],[.408,1.537,-.147]],.014);
+ tube('Rear copper return','upperL','brass',[[.222,1.571,-.088],[.253,1.648,-.162],[.337,1.633,-.176],[.408,1.537,-.147]].map(p=>fitValve(...p)),.014);
  const spill=new T.PointLight(0xff793a,0,1.23,2);
- spill.position.set(.503,1.61,.115);
+ spill.position.set(...fitValve(.503,1.61,.115));
  bind('upperL',spill);
  const rot=new T.Quaternion();
  // Hot scale from the real relief valves, not a projectile or a screen
@@ -1224,7 +1231,7 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
     const e=(phase-.84-(k*29%count)*.015)/(.36+(k*19%17)*.012);
     sparkAges[k]=e;
     const u=Math.max(0,Math.min(1,e)), side=Math.sin(6.7*k), rise=.09+.19*(.5+.5*Math.sin(9.2*k));
-    sparkPositions[k*3]=.461+.024*Math.sin(k*2.1)+u*(.09+.21*Math.abs(side));
+    sparkPositions[k*3]=.437+.024*Math.sin(k*2.1)+u*(.09+.21*Math.abs(side));
     sparkPositions[k*3+1]=1.563-.022*(k%3)+u*rise-u*u*.15;
     sparkPositions[k*3+2]=.038+.17*u*side+.035*Math.sin(k*11.3);
     live=live||(e>0&&e<1);
@@ -1240,7 +1247,7 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
     const age=Math.max(0,Math.min(1,a));
     airing=airing||(a>0&&a<1);
     const shift=Math.sin(3.8*age+11.2*j);
-    vaporXYZ[j*3]=.489+.021*lane+age*(.084+curl*.076)+shift*.025*age;
+    vaporXYZ[j*3]=.454+.021*lane+age*(.084+curl*.076)+shift*.025*age;
     vaporXYZ[j*3+1]=1.589-.095*lane+age*(.427+.104*curl);
     vaporXYZ[j*3+2]=.004+lane*.025+age*(-.128+.197*curl)+shift*.026*age;
     vaporState[j*2]=age;vaporState[j*2+1]=curl;
