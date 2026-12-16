@@ -2,7 +2,7 @@ import * as T from 'three';
 import {installStudioLight} from './studio-light.mjs';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {CLASSES,CATALOG,SLOTS,equip} from './catalog.mjs';
-import {BODIES,FACES,HAIR,SKIN,buildAvatar} from './avatar.mjs';
+import {BODIES,FACES,HAIR,SKIN,FACIAL_HAIR,buildAvatar} from './avatar.mjs';
 import {DEFAULT_LOADOUT,encodeLoadout,decodeLoadout} from './loadout.mjs';
 const q=s=>document.querySelector(s),mount=q('#view'),status=q('#status');
 const state={...DEFAULT_LOADOUT,kit:{},walk:false};
@@ -32,7 +32,7 @@ function label(text,id,values,node,callback){
 function refresh(){
  if(avatar){scene.remove(avatar.root);const mats=new Set();avatar.root.traverse(o=>{if(o.isMesh){o.geometry.dispose();for(const m of (Array.isArray(o.material)?o.material:[o.material]))mats.add(m);}});for(const m of mats)m.dispose();}
  avatar=buildAvatar(state,CATALOG,CLASSES);scene.add(avatar.root);
- for(const k of ['body','face','hair','tone','hue'])q('#'+k).value=String(state[k]);
+ for(const k of ['body','face','hair','facialHair','tone','hue'])q('#'+k).value=String(state[k]);
  for(const slot of SLOTS)q('#slot-'+slot).value=state.kit[slot]??'';
  status.textContent='Drag to rotate · Scroll or pinch to zoom';
  document.body.dataset.ready='true';document.body.dataset.body=state.body;
@@ -42,6 +42,7 @@ const char=q('#character');
 label('Body preset','body',Object.entries(BODIES).map(([id,shape])=>[id,shape.label]),char,v=>{state.body=v;refresh();});
 label('Face','face',Object.keys(FACES).map(x=>[x,x]),char,v=>{state.face=v;refresh();});
 label('Hair','hair',HAIR.map(x=>[x,x]),char,v=>{state.hair=v;refresh();}).value=state.hair;
+label('Facial hair','facialHair',FACIAL_HAIR.map(x=>[x,x]),char,v=>{state.facialHair=v;refresh();});
 label('Skin','tone',SKIN.map((_,i)=>[i,'Tone '+(i+1)]),char,v=>{state.tone=+v;refresh();}).value=String(state.tone);
 label('Hair color','hue',['Black','Brown','Copper','Blond','Silver'].map((x,i)=>[i,x]),char,v=>{state.hue=+v;refresh();});
 for(const slot of SLOTS)label(slot[0].toUpperCase()+slot.slice(1),'slot-'+slot,[['','None'],...available.filter(x=>x.slot===slot).map(x=>[x.id,x.name])],q('#slots'),v=>{

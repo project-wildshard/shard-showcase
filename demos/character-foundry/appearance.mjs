@@ -7,3 +7,5 @@ export const BODIES={
 export const FACES={Oval:[.079,.065,.080,.014],Square:[.087,.082,.074,.017],Heart:[.087,.054,.077,.011],Long:[.074,.061,.089,.016],Broad:[.094,.072,.077,.014],Fine:[.075,.051,.078,.010],Angular:[.085,.059,.081,.018],Rounded:[.093,.078,.072,.009]};
 export const HAIR=['Shaved','Crop','Quiff','Bob','Braids','Topknot','Waves','Side sweep','Twin buns','High crest','Locs','Half-up'];
 export const SKIN=[0x5d3527,0x8a5133,0xaf7956,0xc9946d,0xd9a985,0xe2bfa3];
+
+export const FACIAL_HAIR=['Clean-shaven','Stubble','Short beard'];
