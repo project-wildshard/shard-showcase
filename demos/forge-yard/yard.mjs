@@ -561,7 +561,7 @@ try{
  const first=shift?shiftRivals[0]:0;
  await Promise.all([loadRival(first),loadWeapon('014'),loadWalker(),filters]);
  start(first);
- const look=new T.Vector3(),goal=new T.Vector3(),point=new T.Vector3(),cameraRay=detailLens?DETAIL_SPAR_AXIS:spar?SPAR_CAMERA_AXIS:DUEL_CAMERA_AXIS, cameraAxis=new T.Vector3(...cameraRay);
+ const look=new T.Vector3(),goal=new T.Vector3(),point=new T.Vector3(),cameraRay=furnaceBody&&detailLens?[.699,.358,.620]:detailLens?DETAIL_SPAR_AXIS:spar?SPAR_CAMERA_AXIS:DUEL_CAMERA_AXIS, cameraAxis=new T.Vector3(...cameraRay);
  let cameraDistance=0;
  let last=0,accum=0;
  function resize(){const w=wrap.clientWidth,h=wrap.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();render.setSize(w,h,false);}
@@ -965,7 +965,8 @@ try{
   if(sparkCount)wrap.dataset.fxAgeMs=String(Math.round(effects.age()*1000));
   // Frame both rigs without changing the world-relative stick axes.
   const a=cut?1:1-Math.exp(-dt*8),dx=enemy.x-p.x,dz=enemy.z-p.z;
-  look.lerp(goal.set(p.x+dx*.46,.91,p.z+dz*.46),a);
+  const bias=furnaceBody?.52:.46;
+  look.lerp(goal.set(p.x+dx*bias,furnaceBody?.95:.91,p.z+dz*bias),a);
   const detail=splitView?.(-dx,-dz,dt,cut);
   const ray=detail?.axis??cameraRay;
   if(detail){
@@ -973,9 +974,9 @@ try{
    wrap.dataset.framingYaw=detail.yaw.toFixed(4);
    wrap.dataset.flankView=detail.onFlank?'split':'normal';
   }
-  const mark=detailLens?(enemy.bellows&&enemy.mark?enemy.mark:{x:enemy.x+enemy.face[0]*BELLOWS_BREAK.offset,z:enemy.z+enemy.face[1]*BELLOWS_BREAK.offset}):null;
+  const mark=detailLens?(furnaceBody?((enemy.bellows&&enemy.mark)||(bellowsFlash&&s.time-bellowsFlash.at<.48?bellowsFlash.mark:null)):(enemy.bellows&&enemy.mark?enemy.mark:{x:enemy.x+enemy.face[0]*BELLOWS_BREAK.offset,z:enemy.z+enemy.face[1]*BELLOWS_BREAK.offset})):null;
   const fit=duelDistance(look,camera.aspect,[{x:p.x,z:p.z,radius:.59,height:2.14},enemy],ray,
-    detailLens?{minimum:4.85,mark,radius:BELLOWS_BREAK.radius}:undefined);
+    detailLens?{minimum:furnaceBody?(mark?4.45:3.85):4.85,mark,radius:BELLOWS_BREAK.radius}:undefined);
   cameraDistance=cut?fit:Math.max(fit,cameraDistance+(fit-cameraDistance)*(1-Math.exp(-dt*4)));
   camera.position.copy(look).addScaledVector(cameraAxis,cameraDistance);
   wrap.dataset.cameraDistance=cameraDistance.toFixed(3);

@@ -159,15 +159,31 @@ export function buildFurnaceExecutioner(scene){
  sphere('Flat copper buckle','pelvis','brass',[-.033,1.038,.155],[.042,.034,.012]);
  // Two oversized folds, not random ripples. The front part is tailored to
  // the moving apron; the cloth-side shoulder drops diagonally at the back.
- surf('Crimson diagonal half cape','chest','cloth',(u,v)=>{
-  const a=-.15+4.18*u, rear=Math.max(0,-Math.cos(a));
-  const span=.100+(.258+.126*rear)*Math.sin(v*1.35)+.041*Math.sin(5.5*a+1.15*v)*v;
-  const f=Math.sin(Math.PI*u)**1.1,drop=(.12+.42*f+.38*rear)*v**1.4;
-  return [-.059-span*Math.sin(a),1.647-.056*Math.sin(a)-drop+.013*Math.sin(14*u)*v**3,span*Math.cos(a)-.123*v*rear];
- },34,24);
- surf('Scarlet divided apron','apron','cloth',(u,v)=>{
-  const q=2*u-1;return [-.055-.152*v+q*(.059+.065*v),1.028-.54*v+.068*q*q*v,.156+.245*v**.74+.035*Math.sin(4.1*u+.8*v)*v];
- },22,18);
+ const mantle=(u,v)=>{
+  const a=-.20+4.27*u, rear=Math.max(0,-Math.cos(a));
+  const fold=(.038*Math.sin(5.7*a+1.6*v)+.022*Math.cos(8.6*a-2.8*v))*v;
+  const span=.103+(.244+.117*rear)*Math.sin(v*1.35)+fold;
+  const f=Math.sin(Math.PI*u)**1.1,drop=(.075+.30*f+.37*rear)*v**1.31;
+  const hem=(.028*Math.cos(7*u)+.017*Math.sin(23*u)+.012*Math.cos(41*u))*v**4;
+  return [-.054-span*Math.sin(a),1.653-.05*Math.sin(a)-drop+hem,span*Math.cos(a)-.094*v*rear];
+ };
+ surf('Crimson mourning mantle','chest','cloth',mantle,36,26);
+ tube('Weathered black wool binding','chest','throat',Array.from({length:27},(_,i)=>mantle(i/26,.987)),.0045);
+ for(const a of [.23,.44,.59]){
+  tube('Gathered spine seam','chest','belt',Array.from({length:8},(_,i)=>mantle(a+.027*(i/7)**1.6,.17+.63*i/7).map((v,k)=>v+(k===2?-.004:0))),.0034);
+ }
+ const pocket=(u,v,s)=>{
+  const q=2*u-1, r=s<0?1:.73, off=s<0?-.073:.022;
+  const xs=off-.106*v*r+q*(.043+.027*Math.sin(v*1.45)-.009*v*v);
+  const folds=(.015*Math.cos(5.4*u-1.6*v)+.012*Math.cos(12.5*u+2.4*v))*v;
+  const cut=.049*q+.028*Math.sin(4*u+.2)-.019*Math.sin(13*u);
+  return [xs,1.031-(.49+cut)*v*r,.163+(.224+.025*q)*v**.72+folds+s*.022*v];
+ };
+ for(const side of [-1,1]){
+  const fn=(u,v)=>pocket(u,v,side);
+  surf('Split bias-cut tabard','apron',side<0?'cloth':'throat',fn,21,21);
+  tube('Cut tabard hem','apron','belt',Array.from({length:13},(_,i)=>fn(i/12,.99)),.0038);
+ }
  // The body stays lean. The armored arm gets one purposeful divergence:
  // hooked furnace shoulder, live dark apertures, and a hinged shell.
  for(const s of [-1,1]){
@@ -218,15 +234,26 @@ export function buildFurnaceExecutioner(scene){
    return [px-.001,py-.045,pz];
   },18,4);
   surf('Overlapping rolled iron shutter','upperL','iron',line,22,8,name);
+  for(const u of [.13,.84])tube('Copper pressure yoke','upperL','brass',Array.from({length:7},(_,i)=>{
+   const [x,y,z]=line(u+.015*Math.sin(i*.55),i/6);return [x+.007,y,z];
+  }),.008,name);
   tube('Burnished shutter cut','upperL','edge',Array.from({length:10},(_,j)=>line(j/9,1)),.0062,name);
   shutters.push({hinge,q,sign:1-i*.11});
  }
+ // The moving metal has a stationary copper feed tube on the opposite
+ // edge; it anchors the silhouette to the upper arm and neck.
+ tube('Rear copper return','upperL','brass',[[.232,1.584,-.084],[.215,1.686,-.144],[.262,1.758,-.208],[.363,1.683,-.181],[.396,1.607,-.125]],.018);
+ tube('Black insulated bypass','upperL','throat',[[.213,1.549,-.112],[.249,1.474,-.190],[.359,1.487,-.202],[.446,1.553,-.125]],.015);
+ const spill=new T.PointLight(0xff793a,0,1.23,2);
+ spill.position.set(.503,1.61,.115);
+ bind('upperL',spill);
  const hingeAxis=new T.Vector3(.15,.06,1).normalize(), rot=new T.Quaternion();
  return {
   update(open,heat,settled){
    for(const {hinge,q,sign} of shutters)hinge.quaternion.copy(q).multiply(rot.setFromAxisAngle(hingeAxis,-sign*open*.94));
    fire.emissiveIntensity=settled?.015:.075+1.09*heat;
    ember.emissiveIntensity=settled?.01:.03+1.72*heat;
+   spill.intensity=settled?0:heat*1.35;
   },
  };
 }
