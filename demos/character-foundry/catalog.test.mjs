@@ -7,7 +7,7 @@ test('twenty styles own three tiers of every equipment slot',()=>{
  assert.equal(CATALOG.length,360);
  assert.equal(new Set(CATALOG.map(x=>x.id)).size,360);
  for(const c of CLASSES)for(const s of SLOTS)assert.equal(CATALOG.filter(x=>x.classId===c.id&&x.slot===s).length,3);
- assert.equal(CATALOG.filter(x=>x.status==='prototype').length,129);
+ assert.equal(CATALOG.filter(x=>x.status==='prototype').length,132);
 });
 test('robes replace torso and leg slots and allow other pieces',()=>{
  const kit={body:'b',pants:'p',boots:'s',gloves:'g'};
@@ -116,7 +116,7 @@ test('Masterwork group equips only real pieces, preserving coat slot exclusions'
  assert.equal(gradeLoadout('mirror-duelist',1),null);
 });
 
-test('Tide Masterwork displays only modeled body, yoke, and boots',()=>{
- const kit=gradeLoadout('tide-physician',1);assert.deepEqual(Object.keys(kit).sort(),['body','boots','shoulders']);
- assert.equal(gradeLoadout('tide-physician',1,'robe'),null);
+test('Tide Masterwork outfits exclude competing slots',()=>{
+ const kit=gradeLoadout('tide-physician',1);assert.deepEqual(Object.keys(kit).sort(),['body','boots','gloves','pants','shoulders']);
+ assert.deepEqual(Object.keys(gradeLoadout('tide-physician',1,'robe')).sort(),['boots','gloves','robe','shoulders']);
 });
