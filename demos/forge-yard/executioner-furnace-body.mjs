@@ -258,19 +258,24 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
  // full white hockey mask. Cut the dark planes into it before adding steel.
  const shroud=(u,v)=>{
   const a=.65+u*(Math.PI*2-1.30),side=Math.sin(a),depth=Math.cos(a);
-  const cap=T.MathUtils.smoothstep(v,.58,1);
+  const back=Math.max(0,-depth);
+  const cap=T.MathUtils.smoothstep(v,.56-.10*back,1);
   const dome=Math.sqrt(Math.max(.000018,1-cap*cap));
-  const w=(.155+.026*Math.sin(Math.PI*v))*(.91+.09*v)*dome;
-  const d=(.145+.009*Math.sin(Math.PI*v))*dome;
+  const w=(.153+.024*Math.sin(Math.PI*v))*(.91+.09*v)*dome;
+  const d=(.145-.021*back+.009*Math.sin(Math.PI*v))*dome;
   const lift=Math.sin(Math.PI*v)**1.61;
   // Pull gathers down from the crown to the heavier shoulder drape.
   // The two wide folds carry the silhouette; the smaller fold ends
   // before it meets the crown rather than making a second peak.
   const fold=(.019*Math.sin(3.6*a+2.2*v)+.0065*Math.sin(7.1*a-2.0*v))*lift;
   const front=Math.max(0,depth),drop=(1-v)**2;
+  // The rear crown follows the skull rather than carrying a long
+  // rectangular roof. Keep the front opening and its fitted lining.
+  const wearSlope=.037*back*T.MathUtils.smoothstep(v,.39,.91)*(1-cap*.76);
+  const bias=(.007*Math.sin(2.8*a+.7)+.0035*Math.sin(6.9*a))*lift*back;
   return [(w+fold)*side-.017*v*v,
-   1.473+.469*v+.022*front*lift-.037*drop*side+.016*side*lift,
-   -.033-.063*v*v+(d+fold*.65)*depth+.029*front*drop];
+   1.473+.469*v+.022*front*lift-.037*drop*side+.016*side*lift-wearSlope+bias,
+   -.033-.052*v*v+(d+fold*.65)*depth+.029*front*drop];
  };
  surf('Tailored swept furnace hood','head','wool',shroud,55,34);
  // A separate turned facing brings the front of the cowl up and over
@@ -288,15 +293,19 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
  // Lap the bridge into both pieces so its tangent and light follow
  // the rounded silhouette rather than form a sharp detached ridge.
  surf('Bias-cut bridge across the crown of the cowl','head','wool',(u,v)=>{
-  const q=2*u-1,front=cowlFacing(.5+.251*q,.955),back=shroud(.50-.343*q,.906);
-  const fold=(.016-.011*q*q)*Math.sin(Math.PI*v)**1.3;
-  return [T.MathUtils.lerp(front[0],back[0],v)+.015*q*Math.sin(Math.PI*v),
-   T.MathUtils.lerp(front[1],back[1],v)+fold,
-   T.MathUtils.lerp(front[2],back[2],v)-.003*Math.sin(Math.PI*v)];
+  const q=2*u-1,front=cowlFacing(.5+.257*q,.962);
+  const back=shroud(.50-.298*q,.977-.027*q*q);
+  const breadth=Math.sin(Math.PI*v);
+  const grain=.006*(1-.42*q*q)*breadth;
+  // End high in the actual cap instead of wrapping another swollen
+  // strip around its back. Seam and wool take one line in side view.
+  return [T.MathUtils.lerp(front[0],back[0],v)+.009*q*breadth,
+   T.MathUtils.lerp(front[1],back[1],v)+grain,
+   T.MathUtils.lerp(front[2],back[2],v)-.002*breadth];
  },42,24);
  // The front roll and the rear fold sit over a thin wool lining.
  // Without it a high rear angle sees through the overlapped cut seam.
- sphere('Close inner wool lining behind the crown folds','head','wool',[-.011,1.863,-.065],[.130,.069,.121]);
+ sphere('Close inner wool lining behind the crown folds','head','wool',[-.011,1.866,-.042],[.114,.056,.097]);
  surf('Inturned face opening','head','soot',(u,v)=>{
   const [x,y,z]=cowlFacing(u,0);return [x*.96,y-.009*v,z-.027*v];
  },45,5);
