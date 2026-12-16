@@ -66,6 +66,15 @@ try{
      heroHp:+document.querySelector('#hero-hp')?.textContent};
    }).observe(document,{subtree:true,attributes:true,attributeFilter:['data-bellows-time']});
   });
+  if(process.env.CLEANROOM_SKIN==='furnace')await p.addInitScript(()=>{
+   window.executionerFurnacePeak=0;
+   new MutationObserver(()=>{
+    const state=document.querySelector('#yard')?.dataset;
+    if(!state?.bellowsPhase)return;
+    const seen=+state.furnaceOpen;
+    if(Number.isFinite(seen))window.executionerFurnacePeak=Math.max(window.executionerFurnacePeak,seen);
+   }).observe(document,{subtree:true,attributes:true,attributeFilter:['data-furnace-open']});
+  });
   await p.goto(url.href);
   await p.waitForFunction(()=>['ready','error'].includes(document.querySelector('#yard').dataset.state));
   const selected=await read();
@@ -103,7 +112,9 @@ try{
   const dodge=await read();assert.equal(dodge.bellowsCount,'1');
   const furnace=process.env.CLEANROOM_SKIN==='furnace';
   if(furnace){
-   assert(+dodge.furnaceOpen>.55,'Louver must physically open for the dodge');
+   // The dodge flag can be first observed late in recovery on a slow GPU.
+   // Read the largest *rendered* aperture instead of its post-dodge position.
+   assert(await p.evaluate(()=>window.executionerFurnacePeak)>.85,'The actual rendered louver must open before the dodge');
    const [radiusX,radiusY]=dodge.ringFraming.split(',').map(Number);
    assert(radiusX>0&&radiusX<.99&&radiusY>0&&radiusY<.99,'Heat ring fits in the rendered viewport');
    for(const d of [stalk,guard,dodge]){
@@ -119,6 +130,7 @@ try{
    assert(recovery?.time>=1.57&&recovery.phase==='recover','Native render skipped the Bellows return');
    assert.equal(recovery.heroHp,102,'The playable dodge must stay clean through recovery');
   }
+  const furnacePeak=furnace?await p.evaluate(()=>window.executionerFurnacePeak):0;
   // Subsequent attacks cause ordinary hit reactions and then a full defeat.
   for(const remaining of [19,0]){
    await attack();await waitHp(remaining);
@@ -143,7 +155,7 @@ try{
    assert(tuck.bellowsFrames>0&&tuck.bellowsMax===0,'Bellows uses no ordinary strike collar lift');
    assert.equal(+end.mantleForearmTuck,0,'The resting fall keeps the original shoulder contact');
   }
-  reports.push({attempt,name,drawGroups:draw,...(furnace?{silhouetteSeparation:+Math.abs(+dodge.enemyViewX-+dodge.playerViewX).toFixed(3),castingShutters:+dodge.furnaceOpen,guardEnemyPixels:+guard.enemyModelHeightPx,heatRingFraming:dodge.ringFraming}:{}),...(tuck?{forearmTuck:tuck}:{}),...(recovery?{bellowsRecovery:recovery}:{}),viewport:[width,height],trustedChromiumTouch:touch,stalkShotMeters:+stalk.gaitMeters,normalGuardWeight:+guard.guardWeight,guardReleasedAtSpecial:true,approachMeters:+start.gaitMeters,standingNormalStrikeHp:102,timedSpecialDodgeHp:102,defeatHeroHp:survived,defeatHeadM:+end.reactionHeadY,resetEnemyHp:57,resetHeroHp:120,...(process.env.CLEANROOM_MANTLE?{mantleAtStalk:+stalk.mantleDrag,mantleAtBellows:+dodge.mantleDrag,mantleOnFloor:+end.mantleDrag}:{})});
+  reports.push({attempt,name,drawGroups:draw,...(furnace?{silhouetteSeparation:+Math.abs(+dodge.enemyViewX-+dodge.playerViewX).toFixed(3),castingShutters:+furnacePeak.toFixed(4),guardEnemyPixels:+guard.enemyModelHeightPx,heatRingFraming:dodge.ringFraming}:{}),...(tuck?{forearmTuck:tuck}:{}),...(recovery?{bellowsRecovery:recovery}:{}),viewport:[width,height],trustedChromiumTouch:touch,stalkShotMeters:+stalk.gaitMeters,normalGuardWeight:+guard.guardWeight,guardReleasedAtSpecial:true,approachMeters:+start.gaitMeters,standingNormalStrikeHp:102,timedSpecialDodgeHp:102,defeatHeroHp:survived,defeatHeadM:+end.reactionHeadY,resetEnemyHp:57,resetHeroHp:120,...(process.env.CLEANROOM_MANTLE?{mantleAtStalk:+stalk.mantleDrag,mantleAtBellows:+dodge.mantleDrag,mantleOnFloor:+end.mantleDrag}:{})});
   writeFileSync(out+'/results.partial.json',JSON.stringify(reports,null,2)+'\n');
   await p.close();
  }

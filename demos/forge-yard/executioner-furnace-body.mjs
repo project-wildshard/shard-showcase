@@ -132,6 +132,9 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
     `);
   };
  }
+ const reliefFire=fire.clone();
+ reliefFire.onBeforeCompile=fire.onBeforeCompile;
+ reliefFire.customProgramCacheKey=fire.customProgramCacheKey;
  const groups=new Map(), shutters=[], reliefLeaves=[],grips=[], rigid=[];
  let coveredSleeve=null;
  // Render-only pivots leave the original mixer, contacts and gameplay
@@ -498,7 +501,7 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
   surf('Dark bed behind the relief leaf '+i,'chest','soot',(u,v)=>reveal(u,v,.026),30,9);
   const emberbed=surf('Furnace scale inside the relief cavity '+i,'chest','fire',(u,v)=>
    reveal(.06+.88*u,.095+.81*v,.022),30,8);
-  emberbed.visible=false;
+  emberbed.visible=false;emberbed.material=reliefFire;
   const axis=new T.Vector3(-.33,.925,.19).normalize();
   reliefLeaves.push({hinge,q:hinge.quaternion.clone(),i,axis,reveal:emberbed,
    rest:hinge.position.clone()});
@@ -1332,14 +1335,22 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
     hinge.quaternion.copy(q).multiply(rot.setFromAxisAngle(axis,-reach*unfold));
    }
 
+   let chestCharge=0;
    for(const f of reliefLeaves){
-    const w=settled?0:Math.pow(Math.max(0,Math.min(1,open)),.96+.24*f.i);
+    // The three chest vanes catch the rising visual pressure in order.
+    // The live Bellows timing and the original shoulder drive are untouched.
+    const rise=T.MathUtils.smoothstep(phase,.37+.087*f.i,.635+.091*f.i);
+    const handoff=1-T.MathUtils.smoothstep(phase,.89,1.18);
+    const stage=.67*rise*handoff;
+    const w=settled?0:Math.max(stage,Math.pow(Math.max(0,Math.min(1,open)),.96+.24*f.i));
+    chestCharge=Math.max(chestCharge,w);
     f.hinge.quaternion.copy(f.q).multiply(rot.setFromAxisAngle(f.axis,-.78*w));
     f.hinge.position.copy(f.rest);
     f.hinge.position.x+=.022*w;
     f.hinge.position.z+=.029*w;
     f.reveal.visible=w>.37;
    }
+   reliefFire.emissiveIntensity=settled?0:.094+.93*chestCharge+.55*heat;
    fire.emissiveIntensity=settled?.015:.075+1.09*heat;
    ember.emissiveIntensity=settled?.01:.03+1.72*heat;
    spill.intensity=settled?0:heat*1.35;

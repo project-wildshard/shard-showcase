@@ -441,6 +441,10 @@ test('the flank ribs separate from the breast during Bellows and fully close on 
   assert.equal(hit?.object,recess,'a real cutout puts the hot iron behind the surface of the chest');
  }
  assert(scale.every(m=>!m.visible));
+ body.update(.11,.04,false,0,.575);
+ const early=swing();
+ assert(early[0]>.40&&early[1]>.19&&early[1]<early[0]-.13&&early[2]<early[1]-.13);
+ assert(scale[0].visible&&!scale[1].visible&&!scale[2].visible,'the visible warm pressure travels one rib at a time');
  body.update(.72,.3,false,0,.79);
  assert(swing().every(a=>a>.37));
  assert(scale.every(m=>m.visible));
