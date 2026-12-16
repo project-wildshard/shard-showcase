@@ -20,8 +20,8 @@ The visible body and its finishes are defined in `demos/forge-yard/executioner-f
 
 During Bellows, the dark chest plates lift in sequence to show the recessed heat before the large shoulder shutters throw open. Both close on reset and defeat. This is a visual cue on the existing Bellows clock; it does not change the damage tick, ring, hitbox or dodge timing. Inspect it at normal fight distance and from the left flank. The smoke test samples the peak rendered opening during the attack, since the first read after a successful dodge may see the already-closed shutters on a slow GPU.
 
-### Optional rigid draw batching
-On the current Three.js route, add `&batch=forge` to test rigid pieces grouped by their immediate bone/pivot and material. The cape, apron and sleeve-clearance surface stay separate. The inner surface coordinates used for forge wear do not change. The selected route exposes the counts used by `CLEANROOM_BATCH=forge` in the smoke test. This comparison counts submitted mesh pieces; it is not a hardware frame-rate promise.
+### Rigid draw batching
+The current Three.js route groups rigid pieces by their immediate bone or pivot and material. The cape, apron, sleeve-clearance surface and live shutters remain independently animated. The inner material coordinates used for forge wear do not change. Use `&batch=none` to inspect constituent meshes, or `CLEANROOM_BATCH=forge` to explicitly assert batching in the smoke test. The group count measures submitted meshes, not hardware frame rate.
 
 ### Optional portrait clarity
 On the current Three.js route, add `&portrait=clear` for a small, low drift that separates stacked fighters during the heat-pulse windup and dodge. The desktop and normal portrait routes remain unchanged. To exercise the option with real emulated touch, set `CLEANROOM_PORTRAIT=clear CLEANROOM_DEVICE=portrait` in the smoke command above.

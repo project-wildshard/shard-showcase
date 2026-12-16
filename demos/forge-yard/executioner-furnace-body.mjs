@@ -657,22 +657,36 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
    1.659-.033*Math.sin(a)-hem+irregular-.021*top*spread,
    radius*Math.cos(a)-.065*back*v+.048*front*spread-.020*inset*front*spread];
  };
+ // The waist fly is fed through a leather keeper. The width is
+ // pinched at attachment and opens into folds before hanging against
+ // the hip and leg; two shallow notches break the sheet-like hem.
  const rearTail=(u,v)=>{
-  const a=2.13+u*1.80,lateral=Math.sin(a),bias=T.MathUtils.smoothstep(v,.14,.89);
-  const gather=Math.exp(-((u-.35-.087*v)**2)/.014);
-  const tuck=Math.exp(-((u-.54-.042*v)**2)/.019);
-  const turn=Math.exp(-((u-.74+.061*v)**2)/.017);
-  const sweep=.141+.102*v+.025*Math.sin(12*u+2.6*v)*v;
-  const tip=Math.exp(-((u-.44)**2)/.058);
-  const fall=(.369+.241*tip+.093*Math.sin(Math.PI*u))*v**1.11;
-  const fray=(.013*Math.sin(13*u)+.006*Math.sin(47*u))*v**5;
-  return [-.049-sweep*lateral-.036*v+.036*tuck*bias,1.064-fall+fray,
-   -.161-.131*v-.052*gather*bias+.033*tuck*bias-.042*turn*bias];
+  const q=2*u-1,fall=v**1.18,spread=T.MathUtils.smoothstep(v,0,.52);
+  const bias=T.MathUtils.smoothstep(v,.10,.82);
+  const pleat1=Math.exp(-((u-.29-.089*v)**2)/.012);
+  const valley=Math.exp(-((u-.46-.051*v)**2)/.013);
+  const pleat2=Math.exp(-((u-.71+.038*v)**2)/.019);
+  const cut1=Math.exp(-((u-.55)**2)/.009);
+  const cut2=Math.exp(-((u-.90)**2)/.007);
+  const longest=Math.exp(-((u-.34)**2)/.089);
+  const hitch=.103*v+.065*v*v;
+  const ragged=(.009*Math.sin(16*u)+.0033*Math.sin(61*u))*v**6;
+  const length=.339+.231*longest-.042*cut1-.027*cut2;
+  const width=.047+.056*spread-.021*v*v;
+  const pivot=-.129+.088*v+.044*v*v;
+  const depth=.016*pleat1-.026*valley+.023*pleat2;
+  return [pivot+q*width+.027*bias*valley,1.058-length*fall+ragged,
+   -.148-hitch+.026*q*spread-depth*bias-.063*T.MathUtils.smoothstep(v,.19,.88)];
  };
  const mantleParts=[surf('Crimson tapered rear waist fly','pelvis','cloth',rearTail,25,24),
-  tube('Rolled rear fly binding','pelvis','belt',Array.from({length:19},(_,j)=>rearTail(j/18,.988)),.0038),
+  tube('Rolled rear fly binding','pelvis','selvedge',Array.from({length:27},(_,j)=>rearTail(j/26,.986)),.0024),
   surf('Crimson mourning mantle','chest','cloth',mantle,43,31),
   tube('Weathered black wool binding','chest','selvedge',Array.from({length:27},(_,i)=>mantle(i/26,.987)),.0030)];
+ const keeperLeft=rearTail(.09,.039),keeperCenter=rearTail(.48,.042),keeperRight=rearTail(.91,.045);
+ const drawKeeper=(p,d)=>[p[0],p[1]+d,p[2]-.012];
+ tube('Waxed leather keeper over rear waist cloth','pelvis','belt',
+  [drawKeeper(keeperLeft,.014),drawKeeper(keeperCenter,.006),drawKeeper(keeperRight,.009)],.0072);
+ sphere('Hidden keeper latch on the rear belt','pelvis','saddle',drawKeeper(keeperLeft,.012),[.009,.013,.005]);
  const mantleAnchor=mantle(.21,.118);mantleAnchor[2]+=.016;
  sphere('Blackened pin at the shoulder overlap','chest','belt',mantleAnchor,[.023,.013,.009]);
  const pinFace=mantleAnchor.map((x,k)=>k===2?x+.006:x);
@@ -974,28 +988,38 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
    capsule('Folded thenar and lead thumb',[[hx+.026,1.036,.067],[hx+.048,1.022,.061],
     [hx+.065,1.003,.078],[hx+.075,.990,.098]],.0164,.86);
   }else{
-  sphere('Padded leather gauntlet palm',hand,'throat',[hx,1.014,.065],[.049,.064,.041]);
+  rails('Tapered leather furnace gauntlet palm',hand,'belt',[
+   [.971,hx-.005,.066,.040,.026],[.989,hx,.068,.048,.030],
+   [1.008,hx+.001,.068,.050,.033],[1.027,hx+.003,.063,.043,.035],
+   [1.050,hx+.001,.055,.035,.029],[1.068,hx-.001,.052,.031,.025],
+  ],-Math.PI,Math.PI,27);
   const knuckles=(u,v)=>{
-   const q=2*u-1;
-   return [hx+.058*q,1.036-.052*v-.013*q*q,.097+.027*(1-q*q)*Math.sin(Math.PI*.78*v)];
+   const q=2*u-1,arch=(1-q*q)*Math.sin(Math.PI*.86*v);
+   const offset=.003*Math.sin(7.8*q)*(1-v);
+   return [hx+.050*q+.008*q*v,1.046-.057*v-.013*q*q+offset,
+    .092+.025*arch+.012*(1-q*q)*v];
   };
-  surf('Raked iron gauntlet bridge',hand,'iron',knuckles,18,9);
-  tube('Copper knuckle guard bevel',hand,'brass',Array.from({length:9},(_,i)=>knuckles(i/8,.97)),.0039);
+  surf('Tapered iron back of the gauntlet',hand,'tempered',knuckles,28,14);
+  tube('Waxed copper edge below the knuckles',hand,'brass',Array.from({length:15},(_,i)=>knuckles(i/14,.94)),.0025);
+  for(const u of [.17,.83]){
+   const [x,y,z]=knuckles(u,.39);
+   sphere('Low retaining pin in the gauntlet',hand,'charcoal',[x,y,z+.001],[.0042,.0034,.0025]);
+  }
   for(let digit=0;digit<4;digit++){
-   const x=hx+s*(digit-1.5)*.023,y=.987-.005*Math.abs(digit-1.15),z=.088-.008*(digit%3);
+   const x=hx+s*(digit-1.5)*.022,y=.991-.006*Math.abs(digit-1.23),z=.084-.004*(digit%3);
    const name='Gauntlet digit '+side+digit, hinge=new T.Group();
    hinge.name=name;hinge.position.set(x,y,z);hinge.userData.p=hinge.position.toArray();
    bind(hand,hinge,name);
-   const q=hinge.quaternion.clone(), arc=.044-.005*Math.abs(digit-1);
-   tube('Lapped leather finger',hand,'throat',[[x,y+.010,z],[x+s*.003,y-.027,z+.009],[x+s*.002,y-arc,z-.009],[x-s*.001,y-.032,z-.030]],.0131,name);
+   const q=hinge.quaternion.clone(), arc=.051-.006*Math.abs(digit-1);
+   tube('Bent leather glove finger',hand,'belt',[[x,y+.010,z],[x+s*.002,y-.022,z+.006],[x+s*.002,y-arc,z-.007],[x-s*.001,y-.030,z-.031]],.0118-digit*.00047,name);
    const nail=(u,v)=>{
     const g=2*u-1;
-    return [x+.0137*g,y-.007-.026*v-.008*g*g,z+.016+.004*Math.sin(Math.PI*v)*(1-g*g)];
+    return [x+.0120*g,y-.006-.025*v-.006*g*g,z+.015+.0036*Math.sin(Math.PI*v)*(1-g*g)];
    };
    surf('Forged finger articulation cap',hand,s>0?'iron':'edge',nail,9,6,name);
    if(s>0){const spread=(digit-1.5)*.12;grips.push({hinge,q,axis:new T.Vector3(1,spread,spread*.57).normalize(),reach:.49+.074*(3-digit)});}
   }
-  tube('Two-piece wrapped thumb',hand,'belt',[[hx-s*.037,1.028,.065],[hx-s*.065,1.001,.075],[hx-s*.060,.978,.064],[hx-s*.038,.971,.055]],.016);
+  tube('Two-piece wrapped thumb',hand,'saddle',[[hx-s*.037,1.028,.065],[hx-s*.065,1.001,.075],[hx-s*.060,.978,.064],[hx-s*.038,.971,.055]],.016);
   }
   // Fitted breeches, with an angled rear seam and fabric gathering
   // over the knee. Keep the original padded collision envelope.
