@@ -1,0 +1,27 @@
+export const SLOTS=['body','pants','robe','gloves','shoulders','boots'];
+const classes=[
+ ['ironward','Ironward','Bastion plate','Cuirass','Chausses','Guardcoat','Gauntlets','Pauldrons','Sabatons','plate',0xa78652,0x3b464b],
+ ['thornrunner','Thornrunner','Briar leathers','Jack','Leggings','Mantlecoat','Bracers','Leaf guards','Trail boots','leather',0x9a8757,0x384832],
+ ['glass-oracle','Glass Oracle','Prism ordination','Vest','Pleated legs','Oracle robe','Cuffs','Prism yoke','Silk tread','robe',0xa4c4d3,0x405570],
+ ['salt-marshal','Salt Marshal','Brine officer','Jacket','Trousers','Watch coat','Gloves','Epaulettes','Deck boots','coat',0xa89d85,0x364e5a],
+ ['ember-smith','Ember Smith','Foundry harness','Apron vest','Work pants','Forge coat','Smith gloves','Heat shields','Forge boots','leather',0xd0874a,0x613830],
+ ['hollow-monk','Hollow Monk','Pilgrim wraps','Wrap top','Bandaged shins','Pilgrim robe','Hand wraps','Prayer scarf','Soft shoes','robe',0xd0bb9f,0x58534b],
+ ['reef-weaver','Reef Weaver','Mother-of-pearl scales','Scale shirt','Scale legs','Reef kimono','Shell cuffs','Coral shoulders','Reef boots','scale',0xadc0ad,0x426f6b],
+ ['moon-cantor','Moon Cantor','Nocturne vestments','Corslet','Tights','Cantor robes','Moonsilver cuffs','Crescent pads','Velvet boots','robe',0xb4b0d1,0x44405f],
+ ['storm-lancer','Storm Lancer','Lightning harness','Brigandine','Leg guards','Riding coat','Riding gauntlets','Wind flanges','Spurred boots','plate',0x9daec5,0x33455e],
+ ['cinder-witch','Cinder Witch','Ash-garden robes','Laced bodice','Split leggings','Witch robe','Ember cuffs','Feather mantle','Ash boots','robe',0xd69a73,0x513a3d],
+ ['mire-stalker','Mire Stalker','Moss wraps','Hide tunic','Waders','Mire cloakcoat','Hide gloves','Reed shoulders','Marsh boots','leather',0x9b9b57,0x494834],
+ ['ivory-arbiter','Ivory Arbiter','Carved bone plate','Breast shell','Bone guards','Judicial coat','Ivory gloves','Arbiter shoulders','Bone greaves','plate',0xd9c5a6,0x504755],
+ ['bell-keeper','Bell Keeper','Carillon mail','Mail shirt','Linked leggings','Bellcoat','Mail mitts','Bell guards','Mail boots','scale',0xb69863,0x575040],
+ ['frost-shepherd','Frost Shepherd','Alpine wool','Fur-lined tunic','Wool trousers','Alpine coat','Fur mitts','Pelt yoke','Snow boots','coat',0xc1b0a0,0x4c6471],
+ ['sun-exile','Sun Exile','Dune lamellar','Sun cuirass','Sash trousers','Exile coat','Sash gloves','Lamellar pauldrons','Dune boots','scale',0xe0aa54,0x775447],
+ ['ink-cartographer','Ink Cartographer','Surveyor tailoring','Pocket vest','Field pants','Survey coat','Drawing gloves','Map case straps','Travel boots','coat',0xa6b6aa,0x384744],
+ ['bone-gardener','Bone Gardener','Ossuary workwear','Laced vest','Patchwork pants','Garden robe','Pruning wraps','Knotwood shoulders','Field clogs','leather',0xbea580,0x61594d],
+ ['mirror-duelist','Mirror Duelist','Tournament finesse','Duelist jacket','Fitted hosiery','Trial coat','Fencing gloves','Mirror guards','Court boots','plate',0xbac6d1,0x512f48],
+ ['tide-physician','Tide Physician','Open-water medic','Medic bib','Deck trousers','Physician gown','Sterile gloves','Medic yoke','Deck shoes','coat',0xd2c3a7,0x42615f],
+ ['star-archivist','Star Archivist','Astral brocade','Brocade vest','Gathered trousers','Archive robe','Star cuffs','Astral mantle','Archive shoes','robe',0xc3a86d,0x393752],
+];
+export const CLASSES=classes.map(([id,name,style,...rest])=>({id,name,style,labels:rest.slice(0,6),family:rest[6],metal:rest[7],cloth:rest[8]}));
+export const CATALOG=CLASSES.flatMap(c=>SLOTS.flatMap((slot,i)=>['Field','Masterwork','Relic'].map((grade,tier)=>({id:c.id+'-'+slot+'-'+tier,classId:c.id,style:c.style,slot,tier,name:grade+' '+c.name+' '+c.labels[i],status:tier===0&&(c.id==='ironward'||c.id==='thornrunner')?'prototype':'planned'}))));
+export const CONFLICTS={robe:['body','pants'],body:['robe'],pants:['robe']};
+export function equip(kit,item){const next={...kit};for(const slot of CONFLICTS[item.slot]||[])delete next[slot];next[item.slot]=item.id;return next;}

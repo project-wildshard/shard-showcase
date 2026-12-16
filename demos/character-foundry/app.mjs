@@ -1,0 +1,53 @@
+import * as T from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {CLASSES,CATALOG,SLOTS,equip} from './catalog.mjs';
+import {BODIES,FACES,HAIR,SKIN,buildAvatar} from './avatar.mjs';
+const q=s=>document.querySelector(s),mount=q('#view'),status=q('#status');
+const state={body:'Orin',face:'Oval',hair:'Crop',tone:3,hue:0,kit:{},walk:false};
+const scene=new T.Scene(),renderer=new T.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));
+renderer.outputColorSpace=T.SRGBColorSpace;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.17;
+mount.prepend(renderer.domElement);
+scene.background=new T.Color(0x202826);
+const camera=new T.PerspectiveCamera(34,1,.045,40);
+camera.position.set(1.75,1.42,4.3);
+const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,.78,0);controls.enableDamping=true;controls.minDistance=1.60;controls.maxDistance=8;controls.maxPolarAngle=Math.PI*.57;controls.update();
+const hemi=new T.HemisphereLight(0xe8eff3,0x585046,2.1);scene.add(hemi);
+const key=new T.DirectionalLight(0xffeee0,3.5);key.position.set(2.5,4,3);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.camera.left=-2;key.shadow.camera.right=2;key.shadow.camera.top=2;key.shadow.camera.bottom=-2;key.shadow.normalBias=.015;scene.add(key);
+const rim=new T.DirectionalLight(0xb9d5dc,2.4);rim.position.set(-2.7,2.8,-3.7);scene.add(rim);
+const floor=new T.Mesh(new T.PlaneGeometry(25,25),new T.MeshStandardMaterial({color:0x1c2422,roughness:.92}));floor.rotation.x=-Math.PI/2;floor.position.y=-.02;floor.receiveShadow=true;scene.add(floor);
+const pedestal=new T.Mesh(new T.CylinderGeometry(.53,.56,.068,96),new T.MeshStandardMaterial({color:0x3f4945,roughness:.66,metalness:.17}));pedestal.position.y=-.034;pedestal.receiveShadow=true;scene.add(pedestal);
+const grid=new T.GridHelper(10,40,0x354944,0x2c3532);grid.position.y=-.018;scene.add(grid);
+let avatar;
+const available=CATALOG.filter(x=>x.status==='prototype');
+function label(text,id,values,node,callback){
+ const l=document.createElement('label'),s=document.createElement('select');const mark=document.createElement('span');mark.textContent=text;l.append(mark,s);s.id=id;
+ for(const [value,display] of values){const o=document.createElement('option');o.value=value;o.textContent=display;s.append(o);}
+ s.addEventListener('change',()=>callback(s.value));node.append(l);return s;
+}
+function refresh(){
+ if(avatar){scene.remove(avatar.root);const mats=new Set();avatar.root.traverse(o=>{if(o.isMesh){o.geometry.dispose();mats.add(o.material);}});for(const m of mats)m.dispose();}
+ avatar=buildAvatar(state,CATALOG,CLASSES);scene.add(avatar.root);
+ for(const slot of SLOTS)q('#slot-'+slot).value=state.kit[slot]??'';
+ status.textContent='Drag to rotate · Scroll or pinch to zoom';
+ document.body.dataset.ready='true';document.body.dataset.body=state.body;
+ document.body.dataset.kit=JSON.stringify(state.kit);
+}
+const char=q('#character');
+label('Body preset','body',Object.keys(BODIES).map(x=>[x,x==='Orin'?'Orin · masculine':'Mira · feminine']),char,v=>{state.body=v;refresh();});
+label('Face','face',Object.keys(FACES).map(x=>[x,x]),char,v=>{state.face=v;refresh();});
+label('Hair','hair',HAIR.map(x=>[x,x]),char,v=>{state.hair=v;refresh();}).value=state.hair;
+label('Skin','tone',SKIN.map((_,i)=>[i,'Tone '+(i+1)]),char,v=>{state.tone=+v;refresh();}).value=String(state.tone);
+label('Hair color','hue',['Black','Brown','Copper','Blond','Silver'].map((x,i)=>[i,x]),char,v=>{state.hue=+v;refresh();});
+for(const slot of SLOTS)label(slot[0].toUpperCase()+slot.slice(1),'slot-'+slot,[['','None'],...available.filter(x=>x.slot===slot).map(x=>[x.id,x.name])],q('#slots'),v=>{
+ if(v)state.kit=equip(state.kit,available.find(x=>x.id===v));else delete state.kit[slot];refresh();
+});
+q('#reset').onclick=()=>{state.kit={};refresh();};
+q('#move').onclick=()=>{state.walk=!state.walk;q('#move').textContent=state.walk?'Stop walk preview':'Preview walk';};
+const cl=q('#class');for(const c of CLASSES){const o=document.createElement('option');o.value=c.id;o.textContent=c.name;cl.append(o);}
+const line=()=>{const c=CLASSES.find(x=>x.id===cl.value);q('#line').textContent=c.style+' · '+available.filter(x=>x.classId===c.id).length+' of 18 items have v1 geometry';};cl.onchange=line;line();
+q('#count').textContent=CLASSES.length+' styles · '+CATALOG.length+' catalog entries · '+available.length+' v1 try-on pieces';
+new ResizeObserver(()=>{const w=mount.clientWidth,h=mount.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}).observe(mount);
+refresh();const start=performance.now();
+renderer.setAnimationLoop(now=>{avatar.pose((now-start)*.0045,state.walk);controls.update();renderer.render(scene,camera);});
