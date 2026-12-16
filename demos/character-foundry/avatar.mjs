@@ -422,7 +422,9 @@ const sculptMixes={
  Long:[.41,.07,.32,.11,.03,.06],Broad:[.14,.55,.09,.04,.16,.02],
  Fine:[.03,.03,.08,.15,.31,.40],Angular:[.29,.06,.41,.11,.03,.10],Rounded:[.08,.11,.05,.43,.23,.10],
 };
-function formFace(p,s,f,hair,hue,preset,facialHair,eyes){
+function formFace(p,s,f,hair,hue,preset,facialHair,eyes,bodyKind){
+ const browRigKey=preset+':'+bodyKind;
+ const frameMorph=({Orin:[0,0,0],Bram:[.0042,.0029,.0033],Mira:[-.0047,-.0023,-.0021],Sera:[-.0024,.0016,-.0015]})[bodyKind]??[0,0,0];
  const widthByPreset={Square:.030,Heart:.025,Long:.026,Broad:.031,Fine:.024,Angular:.027,Rounded:.029};
  const mw=widthByPreset[preset]??.027;
  const browShape=({
@@ -477,6 +479,18 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes){
   points[i]+=mirrored*(form[0]*cheekBow+form[2]*jawHinge+form[3]*chinForm*smooth(xa,0,.018)+form[7]*alar);
   points[i+1]+=form[1]*cheekBow+form[5]*chinForm;
   points[i+2]+=form[4]*chinForm+form[6]*tipForm+.60*form[1]*cheekBow;
+  // Family resemblance across presets, distinct craniofacial proportions
+  // per body. The brow/hair are refit to this surface; the eyeball seat,
+  // mouth aperture and matched neck boundary do not move.
+  const zygoma=local(xa,.065,.031)*local(y,-.026,.025)*smooth(z,.019,.065);
+  const mandible=local(xa,.063,.025)*local(y,-.062,.029)*smooth(z,.014,.059);
+  const mental=local(xa,.014,.031)*local(y,-.077,.014)*smooth(z,.045,.080);
+  const cheekSlope=local(xa,.062,.031)*local(y,-.045,.022)*smooth(z,.023,.066);
+  const chinFade=smooth(y,-.096,-.074);
+  points[i]+=mirrored*chinFade*(frameMorph[0]*mandible+.66*frameMorph[1]*zygoma);
+  points[i+1]+=chinFade*(.40*frameMorph[2]*mental+.62*frameMorph[1]*zygoma);
+  points[i+2]+=chinFade*(frameMorph[2]*mental+.60*frameMorph[1]*zygoma-.48*frameMorph[0]*cheekSlope);
+
   // Shape the bony orbital rim and the underlying fat pads separately.
   // Keep vertices on the cornea aperture fixed so the lids and tear
   // line still seal, even after changing head preset or blinking.
@@ -558,14 +572,14 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes){
  p.userData.neckSurface=referenceGeo;
  const eyeWidth=1+.10*(w-.079)/.079,eyeLength=1+.10*(k-1);
  const animateLids=fitLids(referenceGeo,eyeWidth,eyeLength);
- const lashes=bindLashes(p,referenceGeo,H,.0308*eyeWidth,.01126*eyeLength,preset);
+ const lashes=bindLashes(p,referenceGeo,H,.0308*eyeWidth,.01126*eyeLength,browRigKey);
  let lastLashPositionVersion=-1;
  p.userData.fitLids=(phase)=>{
   animateLids(phase);
   const revision=referenceGeo.attributes.position.version;
   if(lashes&&revision!==lastLashPositionVersion){lastLashPositionVersion=revision;lashes();}
  };
- if(facialHair==='Short beard')addFacialStrands(p,H,referenceGeo,preset);
+ if(facialHair==='Short beard')addFacialStrands(p,H,referenceGeo,browRigKey);
  const neckBind=[],restHead=Float32Array.from(points),restNormals=Float32Array.from(referenceGeo.getAttribute('normal').array);
  for(let i=0;i<points.length;i+=3){
   const weight=1-T.MathUtils.smoothstep(points[i+1],-.109,-.067);
@@ -643,7 +657,7 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes){
   // Project hair centers and both edges to this precise head, rather
   // than laying a black arc on top. Hair turns from vertical at the
   // nose to nearly horizontal at each temple, with softer ends.
-  const browId=preset+':'+side;
+  const browId=browRigKey+':'+side;
   let browGeo=browCache.get(browId);
   if(!browGeo){
    const [browStart,browSpan,peak,browRaise]=browShape;
@@ -686,7 +700,7 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes){
  }
  if(hair==='Shaved')return;
  if(hair==='Crop'||hair==='Braids'||hair==='Side sweep'||hair==='Waves'||hair==='Locs'||hair==='Bob'||hair==='Quiff'||hair==='Topknot'||hair==='Half-up'||hair==='Twin buns'||hair==='High crest'){
-  const crop=hair==='Crop',braided=hair==='Braids',swept=hair==='Side sweep',waves=hair==='Waves',locs=hair==='Locs',bob=hair==='Bob',quiff=hair==='Quiff',knot=hair==='Topknot',half=hair==='Half-up',twin=hair==='Twin buns',crest=hair==='High crest',id=f.join(',')+':'+hair;let cap=cropCache.get(id);
+  const crop=hair==='Crop',braided=hair==='Braids',swept=hair==='Side sweep',waves=hair==='Waves',locs=hair==='Locs',bob=hair==='Bob',quiff=hair==='Quiff',knot=hair==='Topknot',half=hair==='Half-up',twin=hair==='Twin buns',crest=hair==='High crest',id=browRigKey+':'+hair;let cap=cropCache.get(id);
   if(!cap){
    const L=40,A=64,verts=[],uv=[],tris=[],origin=new T.Vector3(0,.041,-.011),look=new T.Vector3(),start=new T.Vector3();
    for(let j=0;j<=L;j++)for(let i=0;i<=A;i++){
@@ -1027,8 +1041,9 @@ export function buildAvatar(options,catalog,classes){
  if(lowerCovered&&!guardcoat)loft(spine,binding,[row(.022*L,b.hip*1.032,.113),row(.040*L,b.hip*.987,.108),row(.053*L,b.waist*1.109,.103)]);
  if(b.feminine&&kit.body!=='hollow-monk-body-0')fittedBaseTop(spine,b,L,linen);
  const head=group(spine,'head',0,.489*L,.012);
+ head.scale.setScalar(({Bram:1.027,Mira:.972,Sera:.991})[body]??1.);
  
- formFace(head,SKIN[tone]??SKIN[3],FACES[face]??FACES.Oval,hair,hue,face,facialHair,eyes);
+ formFace(head,SKIN[tone]??SKIN[3],FACES[face]??FACES.Oval,hair,hue,face,facialHair,eyes,body);
  const legs=[],arms=[];
  for(const s of [-1,1]){
   const upper=group(pelvis,'thigh'+s,s*b.hip*.51,-.047*L,0);
