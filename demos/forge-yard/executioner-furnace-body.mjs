@@ -674,7 +674,36 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
   tube('Two-piece wrapped thumb',hand,'belt',[[hx-s*.037,1.028,.065],[hx-s*.065,1.001,.075],[hx-s*.060,.978,.064],[hx-s*.038,.971,.055]],.016);
   }
   limb('Heavy diagonal breeches','thigh','throat',[[.53,.17,.025,.065,.077],[.66,.158,.004,.070,.088],[.83,.136,0,.104,.119],[1.008,.116,-.002,.108,.114]]);
-  limb('Cased thigh cop','thigh','iron',[[.63,.167,.008,.059,.088],[.73,.146,.017,.095,.103],[.89,.132,.027,.101,.113],[.947,.107,.011,.075,.076]],-1.35,1.35);
+  if(s>0){
+   // A single cuisse made from three nested courses. The profiles sweep
+   // outside over the thigh and meet the knee, leaving an inner leather
+   // return for the fitted apron. Each course has actual turned thickness.
+   for(let row=0;row<3;row++){
+    const fall=.934-.095*row,waist=.102-.009*row, x0=.116+.018*row;
+    const course=(u,v)=>{
+     const a=-.76+2.36*u,c=Math.cos(a),q=Math.sin(a);
+     const rise=Math.sin(Math.PI*v);
+     const shoulder=.018*Math.exp(-((u-.72)**2)/.069);
+     return [x0+(waist+.012*rise+.012*v)*q+.012*v+shoulder*v,
+      fall-.110*v-.018*q+.020*(1-c)*v-.010*Math.sin(5.1*u)*v,
+      .021+(.095-.005*row+.020*rise+.012*v)*c-.013*q*v];
+    };
+    surf('Drawn and overlapping cuisse course '+row,'thighL',row%2?'casing':'iron',course,34,17);
+    surf('Dark inward return at the cuisse rim '+row,'thighL','casing',(u,v)=>{
+     const [x,y,z]=course(u,1);
+     return [x-.012*v,y+.009*v,z-.015*v];
+    },28,5);
+    tube('Hammer-polished cuisse hem '+row,'thighL','edge',
+     Array.from({length:20},(_,i)=>course(.04+.92*i/19,.991)),.0034);
+    for(const u of [.14,.76]){
+     const q=course(u,.25);q[2]+=.002;
+     sphere('Field rivet in cuisse course','thighL','casing',q,[.0057,.0057,.0041]);
+    }
+   }
+  }else{
+   limb('Leather buckled thigh coat','thigh','belt',[[.65,.167,.011,.065,.084],[.77,.148,.020,.090,.104],[.926,.122,.026,.108,.110]],-.90,1.20);
+   limb('Tapered steel facing behind the cloth','thigh','casing',[[.64,.168,.018,.066,.088],[.72,.155,.027,.082,.103],[.883,.136,.038,.093,.109],[.921,.109,.020,.069,.091]],-.91,.88);
+  }
   limb('Tapered roughout gaiter','shin','throat',[[.076,.205,-.004,.064,.057],[.167,.195,-.008,.064,.066],[.386,.177,.003,.082,.087],[.548,.167,.024,.064,.074]]);
   for(const [h,x,r,depth] of [[.235,.198,.070,.076],[.421,.179,.092,.094]]){
    limb('Visible leather greave retaining belt','shin','belt',[[h-.019,x,0,r,depth],[h+.010,x,0,r+.005,depth+.005],[h+.021,x,0,r,depth]],1.01,5.27);
@@ -685,15 +714,18 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
    const lean=.204-.028*v+.009*Math.sin(Math.PI*v);
    const r=.059+.039*rise;
    const wing=(.049-.030*v)*(1-k);
-   const center=Math.exp(-((q-.07*s)**2)/.057);
+   const center=Math.exp(-((q-.11*s+.045*v)**2)/.032);
+   const returned=.018*Math.pow(Math.abs(q),2.6)*rise;
    return [s*lean+r*Math.sin(a),.149+.342*v+wing+.006*Math.sin(q*6.4),
-    .006+(.068+.047*rise)*k+.018*center*rise];
+    .006+(.064+.050*rise)*k+.036*center*rise-returned];
   };
   surf('Single drawn shin plate with swept sidewalls','shin'+side,'iron',forgedShin,34,27);
   for(const u of [0,1])surf('Greave side rolled into leather','shin'+side,'casing',(v,t)=>{
    const [x,y,z]=forgedShin(u,v);
    return [x+(u<.5?1:-1)*.013*t,y+.008*t,z-.022*t];
   },24,5);
+  if(s>0)tube('Hand-drawn raised greave ridge','shinL','iron',
+   Array.from({length:22},(_,j)=>forgedShin(.55,.13+.78*j/21)),.0039);
   tube('Worn greave ankle edge','shin'+side,'edge',Array.from({length:18},(_,j)=>forgedShin(j/17,.015)),.0034);
   const cop=(u,v)=>{
    const q=2*u-1,a=q*1.48;

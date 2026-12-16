@@ -261,3 +261,25 @@ test('the optional joint batches preserve the mesh budget and leave live geometr
  assert(cape.morphTargetInfluences[0]>.7);
  assert(scene.getObjectByName('Furnace louver 0').children.some(m=>m.name==='Furnace rigid joint batch'||m.visible));
 });
+
+test('the furnace thigh reads as three overlapping courses with leather on the other side',()=>{
+ const scene=new T.Group();
+ for(const label of ['head','neck','chest','pelvis','apron','upperL','foreL','handL','thighL','shinL','footL','upperR','foreR','handR','thighR','shinR','footR']){
+  const node=new T.Group();node.name=label;scene.add(node);
+ }
+ buildFurnaceExecutioner(scene);
+ const thigh=scene.getObjectByName('thighL'), other=scene.getObjectByName('thighR');
+ const pieces=Array.from({length:3},(_,i)=>scene.getObjectByName('Drawn and overlapping cuisse course '+i));
+ const stats=pieces.map((part,i)=>{
+  assert.equal(part.parent,thigh);
+  assert.equal(scene.getObjectByName('Dark inward return at the cuisse rim '+i).parent,thigh);
+  part.geometry.computeBoundingBox();
+  return part.geometry.boundingBox;
+ });
+ assert.equal(scene.getObjectByName('Leather buckled thigh coat').parent,other);
+ for(let i=0;i<stats.length-1;i++){
+  assert(stats[i].min.y<stats[i+1].max.y-.01,'each course must tuck under its neighbor');
+  assert(stats[i].max.y-stats[i+1].max.y>.07,'all three hems must remain visibly separate');
+ }
+ assert(stats.every(s=>s.max.x<.275&&s.max.z<.145&&s.min.y>.59),'courses stay inside the moving apron envelope');
+});
