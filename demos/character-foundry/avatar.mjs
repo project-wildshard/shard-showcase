@@ -809,6 +809,13 @@ function anatomicalUpper(spine,mat,b,L,arms,gloveMat,covered,sleeveMat,shortSlee
   const hips=1-T.MathUtils.smoothstep(hy,.031,.13),chest=T.MathUtils.smoothstep(hy,.12,.22);
   const ratio=hips*(b.hip/.155)+(1-hips)*(b.waist/.137)*(.86-.44*chest)+(1-hips)*(b.chest/.202)*(.14+.44*chest);
   const ax=Math.abs(x);
+  // Blend the waist into the side of the rib cage. The widest-to-
+  // narrowest transition is distributed up the torso instead of
+  // pinching it in one band, and returns to zero at the pelvis seam.
+  const waistCrest=T.MathUtils.smoothstep(hy,.047,.098)*(1-T.MathUtils.smoothstep(hy,.139,.226));
+  const flankGate=T.MathUtils.smoothstep(ax,.048,.140);
+  const torsoMass=waistCrest*flankGate*(b.feminine?.0020:b.arm>.063?.0108:.0062);
+
   const bell=(v,c,w)=>Math.exp(-(((v-c)/w)**2));
   const upperChest=bell(hy,.219,.06)*bell(ax,.084,.079);
   const lowChest=bell(hy,.180,.047)*bell(ax,.088,.059);
@@ -817,6 +824,8 @@ function anatomicalUpper(spine,mat,b,L,arms,gloveMat,covered,sleeveMat,shortSlee
   const front=T.MathUtils.smoothstep(z,.023,.072),deltoid=bell(ax,.159,.042)*bell(hy,.318,.052);
   const clavicle=bell(ax,.083,.073)*bell(hy,.308+.035*ax,.024)*front;
   const shoulderSlope=(b.feminine?.004:.008)*deltoid;
+  const teresRise=bell(ax,.136,.043)*bell(hy,.249,.060);
+  const serratusLine=bell(ax,.132,.043)*bell(hy,.178+.18*(ax-.105),.046);
   const tendonAt=.027+.055*T.MathUtils.smoothstep(hy,.318,.399);
   const tendon=bell(ax,tendonAt,.009)*bell(hy,.346,.047)*front;
   const clavDip=bell(ax,.071,.062)*bell(hy,.322+.16*ax,.015)*front;
@@ -837,7 +846,7 @@ function anatomicalUpper(spine,mat,b,L,arms,gloveMat,covered,sleeveMat,shortSlee
   const oblique=torsoFade*bell(ax,.150,.029)*bell(hy,.152,.056);
 
   const relief=(b.feminine?.003*upperChest:.015*upperChest-.018*lowChest+.005*sternum)*front
-   -.004*flank*front+.0037*clavicle+.0028*tendon-.0018*clavDip
+   -.0031*flank*front+.0028*serratusLine*front+.0037*clavicle+.0028*tendon-.0018*clavDip
    +(b.feminine?.0019:.0045)*pectoralShelf-.0015*lowerSternum+absSculpt;
   const back=1-T.MathUtils.smoothstep(z,-.067,-.032);
   const medialBlade=bell(ax,.087,.051)*bell(hy,.267-.31*(ax-.07),.067);
@@ -845,9 +854,9 @@ function anatomicalUpper(spine,mat,b,L,arms,gloveMat,covered,sleeveMat,shortSlee
   const spineWay=bell(ax,0,.014)*bell(hy,.211,.102);
   const lowerTrap=bell(ax,.044+.16*(hy-.169),.033)*bell(hy,.251,.076);
   const lat=bell(ax,.129,.071)*bell(hy,.181,.057);
-  const dorsal=back*((b.feminine?.0045:.0075)*medialBlade+.0035*lumbar-.0026*spineWay+.0034*lowerTrap+.0048*lat*tone);
+  const dorsal=back*((b.feminine?.0045:.0075)*medialBlade+.0035*lumbar-.0026*spineWay+.0034*lowerTrap+.0048*lat*tone+.0029*teresRise);
 
-  return new T.Vector3(x*(1+f*(ratio-1))*(1-deltoid*.019)+Math.sign(x)*.0029*oblique*tone,.489*L+y*(1+f*(L-1))-shoulderSlope,
+  return new T.Vector3(x*(1+f*(ratio-1))*(1-deltoid*.019)+Math.sign(x)*(.0029*oblique*tone+torsoMass),.489*L+y*(1+f*(L-1))-shoulderSlope,
    .012+z*(1+f*(b.depth-.985))+relief-dorsal);
  };
  const convert=(x,y,z)=>new T.Vector3(x*.100,(y-7.15)*.084,(z-.61)*.092);
