@@ -11,73 +11,28 @@
     "Executioner Step Turn R"
   ],
   "reworkedClips": [
-    "Executioner Step Turn L",
-    "Executioner Step Turn R"
+    "Executioner Defeat"
   ],
-  "unchangedAnimationChannels": 324,
+  "unchangedAnimationChannels": 378,
   "mantleMorphs": 39,
-  "meshGeometryParity": true,
+  "meshGeometryParity": false,
   "embeddedTextureParity": true,
   "materialOnly": false,
   "bakedPbrMaterials": 4,
-  "bytes": 5899952,
-  "comparisonParent": "0a5f3c905bd62be598bc6c7dc83906ab29352968",
-  "generatedModelSha256": "26d9e0b3eb96b187066b7e45945534f118561928d7fb7239f66d72b36c2cdce2",
+  "bytes": 5897440,
+  "comparisonParent": "a0d31c83cef3f54932b8a2e8a45e79c6d1bcdef6",
+  "generatedModelSha256": "e85bbbeab4a8d4bb6688244e8b7bbd7a0c3905d8111def8d758f2e6e80ce9f32",
   "groundContact": {
     "samples": 37,
-    "yMin": 0.003820629446506907,
-    "yMax": 0.0068670468392941775,
+    "yMin": 0.0038944241221478895,
+    "yMax": 0.009106112035579428,
     "endHeadY": 0.3235055874174482,
     "endChestY": 0.3960792134554544,
     "contacts": [
       "Layered_welt_and_low_heel001",
       "Layered_welt_and_low_heel",
-      "Tucked_rolled_wool_hem",
       "Russet_mantle_|_wrapped_weighted_diagonal_cape"
     ]
-  },
-  "authoredLead": {
-    "phases": [
-      0.13,
-      0.31,
-      0.53,
-      0.81,
-      0.99
-    ],
-    "headLeadRelativeToHipsDeg": {
-      "before": {
-        "Executioner Step Turn L": [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        "Executioner Step Turn R": [
-          0,
-          0,
-          0,
-          0,
-          0
-        ]
-      },
-      "after": {
-        "Executioner Step Turn L": [
-          -11.94,
-          -23.13,
-          -18.07,
-          -5.5,
-          -0.19
-        ],
-        "Executioner Step Turn R": [
-          11.94,
-          23.13,
-          18.07,
-          5.5,
-          0.19
-        ]
-      }
-    }
   },
   "nativeForgeYard": [
     {
@@ -91,15 +46,15 @@
       "stalkShotMeters": 0.576,
       "normalGuardWeight": 0.7143,
       "guardReleasedAtSpecial": true,
-      "approachMeters": 1.872,
+      "approachMeters": 1.856,
       "standingNormalStrikeHp": 102,
       "timedSpecialDodgeHp": 102,
       "defeatHeroHp": 102,
       "defeatHeadM": 0.32351,
       "resetEnemyHp": 57,
       "resetHeroHp": 120,
-      "mantleAtStalk": 0.4483,
-      "mantleAtBellows": 0.9241,
+      "mantleAtStalk": 0.4488,
+      "mantleAtBellows": 0.9642,
       "mantleOnFloor": 0
     }
   ],
@@ -112,22 +67,22 @@
         874
       ],
       "trustedChromiumTouch": true,
-      "stalkShotMeters": 0.576,
+      "stalkShotMeters": 0.592,
       "normalGuardWeight": 0.7143,
       "guardReleasedAtSpecial": true,
-      "approachMeters": 1.872,
+      "approachMeters": 1.84,
       "standingNormalStrikeHp": 102,
       "timedSpecialDodgeHp": 102,
       "defeatHeroHp": 102,
       "defeatHeadM": 0.32351,
       "resetEnemyHp": 57,
       "resetHeroHp": 120,
-      "mantleAtStalk": 0.4484,
+      "mantleAtStalk": 0.4485,
       "mantleAtBellows": 0.9642,
       "mantleOnFloor": 0
     }
   ],
-  "nativeFlank": {
+  "nativeLeftFlank": {
     "appearance": "featured",
     "viewport": [
       1180,
@@ -136,12 +91,20 @@
     "nativeKeyboard": true,
     "gaitMetres": 1.904,
     "startedDuringPose": "windup",
-    "completedTurnRadians": 1.5708,
-    "visibleModelPixels": 272.44,
+    "completedTurnRadians": -1.5708,
+    "visibleModelPixels": 269.12,
     "pose": "move",
     "mantleAfterTurn": 0.5667,
     "errors": []
   },
+  "armClearanceCapsuleMax": {
+    "Executioner Closed Guard": 3,
+    "Executioner Stalk": 3,
+    "Executioner Planted Strike and Return": 43,
+    "Executioner Bellows Break": 49,
+    "Executioner Step Turn L": 3,
+    "Executioner Step Turn R": 3
+  },
   "unitTests": 16,
-  "scope": "The visor looks into the turn before the armor catches up. The existing hip, foot and 90-degree body turn keyframes are identical; rest skeleton, cloth morphs, geometry and baked maps are identical. Both authored directions have the same mirrored lead. Native keyboard flank and both playable layouts passed; portrait is Chromium touch emulation, not a physical phone."
+  "scope": "The rear mantle tapers to one diagonal tail with a shorter edge on the steel side. The shoulder opening and arm-clearance capsule maxima are unchanged. Only 18 fitted wool/hem/stitch meshes and the grounded defeat root offset change; the other attacks, turns, rig, materials and cloth-drive behaviour remain intact. Passed native left keyboard flank, normal desktop combat and emulated Chromium portrait touch."
 }

@@ -202,7 +202,17 @@ def mantle(u,t):
  r=.111+(.205+.051*back)*depth+.068*t*t*waist+fold+.168*armhole*sin(pi*t*.82)
  fall=(.249+.268*waist+.248*back-.280*armhole)*t**1.31
  hem=(.024*sin(6*a-.3)+.013*sin(14*a)+.008*sin(34*a))*(1.-.62*armhole)*t**3
- return -.060-r*sin(a),.006-(r*.86+fold)*cos(a)-.048*(1-t),1.655-.047*sin(a)-fall+hem
+ # Behind the arm opening, gather the hanging panel into a diagonal
+ # tail: one long weight-bearing fold and a shorter edge by the steel.
+ rear=max(0.,min(1.,(a-2.22)/.71))
+ rear=rear*rear*(3.-2.*rear)
+ drape=(.083*exp(-((a-2.85)/.42)**2)-.162*exp(-((a-3.98)/.54)**2))*rear*t**1.27
+ fluting=(.028*exp(-((a-2.90-.21*t)/.19)**2)
+   -.026*exp(-((a-3.28+.15*t)/.17)**2)
+   +.015*exp(-((a-3.70-.10*t)/.25)**2))*rear*t**1.55
+ return (-.060-r*sin(a)*(1-.25*rear*t*t)-.024*rear*t*t,
+         .006-(r*.86+fold)*cos(a)-.048*(1-t)+fluting,
+         1.655-.047*sin(a)-fall-drape+hem)
 patch('Russet mantle | wrapped weighted diagonal cape','chest',wool,94,64,mantle,.009)
 edge('Tucked rolled wool hem','chest',mantle,[(i/57,.994) for i in range(58)],dull_edge,.0031)
 for j in range(37):
