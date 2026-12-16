@@ -58,7 +58,19 @@ try{
  await sel('slot-robe','hollow-monk-robe-0');
  for(const slot of ['shoulders','gloves','boots'])await sel('slot-'+slot,'hollow-monk-'+slot+'-0');
  await p.locator('aside').evaluate(e=>{e.scrollTop=0;});await p.screenshot({path:resolve(out,'character-foundry-monk.png')});
+ await p.click('#reset');await sel('body','Orin');await sel('face','Long');await sel('hair','Braids');await sel('tone','1');
+ for(const slot of ['body','pants','gloves','shoulders','boots'])await sel('slot-'+slot,'reef-weaver-'+slot+'-0');
+ await p.locator('aside').evaluate(e=>{e.scrollTop=0;});
+ await p.screenshot({path:resolve(out,'character-foundry-reef.png')});
+ const full=await kit();await p.click('#save');const exported=await p.locator('#loadout').inputValue();
+ assert.equal(JSON.parse(exported).version,1);await p.click('#reset');await sel('body','Mira');
+ await p.locator('#loadout').fill(exported);await p.click('#restore');assert.deepEqual(await kit(),full);assert.equal(await p.locator('#body').inputValue(),'Orin');
+ await p.click('#reset');await sel('body','Mira');await sel('face','Fine');await sel('hair','Bob');await sel('tone','4');await sel('hue','4');
+ for(const slot of ['robe','gloves','shoulders','boots'])await sel('slot-'+slot,'moon-cantor-'+slot+'-0');
+ await p.locator('aside').evaluate(e=>{e.scrollTop=0;});
+ await p.screenshot({path:resolve(out,'character-foundry-cantor.png')});
  assert.deepEqual(errors,[]);
+
  console.log(entries.length+' selectable pieces × 2 body presets = '+(2*entries.length)+' real WebGL try-ons; verified mixed outfits and catalog actions');
  console.log('Verified: native WebGL; both body presets; face and braid swap; five-slot mix; robe conflicts; walk; reset; no page errors');
 }finally{await b.close();}

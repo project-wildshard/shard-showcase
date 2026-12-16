@@ -2,8 +2,9 @@ import * as T from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {CLASSES,CATALOG,SLOTS,equip} from './catalog.mjs';
 import {BODIES,FACES,HAIR,SKIN,buildAvatar} from './avatar.mjs';
+import {DEFAULT_LOADOUT,encodeLoadout,decodeLoadout} from './loadout.mjs';
 const q=s=>document.querySelector(s),mount=q('#view'),status=q('#status');
-const state={body:'Orin',face:'Oval',hair:'Crop',tone:3,hue:0,kit:{},walk:false};
+const state={...DEFAULT_LOADOUT,kit:{},walk:false};
 const scene=new T.Scene(),renderer=new T.WebGLRenderer({antialias:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));
 renderer.outputColorSpace=T.SRGBColorSpace;
@@ -29,6 +30,7 @@ function label(text,id,values,node,callback){
 function refresh(){
  if(avatar){scene.remove(avatar.root);const mats=new Set();avatar.root.traverse(o=>{if(o.isMesh){o.geometry.dispose();mats.add(o.material);}});for(const m of mats)m.dispose();}
  avatar=buildAvatar(state,CATALOG,CLASSES);scene.add(avatar.root);
+ for(const k of ['body','face','hair','tone','hue'])q('#'+k).value=String(state[k]);
  for(const slot of SLOTS)q('#slot-'+slot).value=state.kit[slot]??'';
  status.textContent='Drag to rotate · Scroll or pinch to zoom';
  document.body.dataset.ready='true';document.body.dataset.body=state.body;
@@ -44,6 +46,9 @@ for(const slot of SLOTS)label(slot[0].toUpperCase()+slot.slice(1),'slot-'+slot,[
  if(v)state.kit=equip(state.kit,available.find(x=>x.id===v));else delete state.kit[slot];refresh();
 });
 q('#reset').onclick=()=>{state.kit={};refresh();};
+q('#save').onclick=()=>{q('#loadout').value=encodeLoadout(state);q('#loadout').focus();q('#loadout').select();q('#saveStatus').textContent='Outfit JSON is ready to copy.';};
+q('#restore').onclick=()=>{const n=decodeLoadout(q('#loadout').value);if(!n){q('#saveStatus').textContent='That is not a supported Character Foundry loadout.';return;}Object.assign(state,n);refresh();q('#saveStatus').textContent='Outfit applied.';};
+
 q('#move').onclick=()=>{state.walk=!state.walk;q('#move').textContent=state.walk?'Stop walk preview':'Preview walk';};
 const cl=q('#class');for(const c of CLASSES){const o=document.createElement('option');o.value=c.id;o.textContent=c.name;cl.append(o);}
 const line=()=>{

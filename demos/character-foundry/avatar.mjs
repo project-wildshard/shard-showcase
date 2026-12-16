@@ -99,8 +99,10 @@ export function buildAvatar(options,catalog,classes){
  const fit=(rows,dx,dz)=>rows.map(([y,x,z,d,c])=>row(y,x+dx,z+dz,d,c));
  for(const [slot,id] of Object.entries(kit)){
   const c=byId.get(id);if(!c||c.status!=='prototype')continue;
-  const style=byClass.get(c.classId),plate=style.family==='plate',oracle=style.id==='glass-oracle',marshal=style.id==='salt-marshal',smith=style.id==='ember-smith',monk=style.id==='hollow-monk';
-  const C=material(style.cloth,.87),P=material(plate?0x57656b:style.cloth,plate?.43:.86,plate?.64:.01),Tg=material(style.metal,.53,plate?.58:.08),D=material(plate?0x323b40:0x492e25,.85);
+  const style=byClass.get(c.classId),plate=style.family==='plate',oracle=style.id==='glass-oracle',marshal=style.id==='salt-marshal',smith=style.id==='ember-smith',monk=style.id==='hollow-monk',reef=style.id==='reef-weaver',moon=style.id==='moon-cantor';
+  const C=material(style.cloth,.87),P=material(plate?0x57656b:style.cloth,plate?.43:reef?.33:.86,plate?.64:reef?.25:.01),Tg=material(style.metal,.53,plate?.58:reef?.35:.08),D=material(plate?0x323b40:moon?0x302738:reef?0x274e49:0x492e25,.85);
+  const scalelet=(p,x,y,z,sx,sy)=>{const v=ball(p,Tg,x,y,z,sx,sy,.007);v.rotation.z=-x*.8;return v;};
+  const crescent=(p,x,y,z,r)=>strip(p,Tg,Array.from({length:13},(_,j)=>{const a=-.42+j*3.98/12;return [x+r*Math.cos(a),y+r*Math.sin(a),z+.002*Math.sin(a)];}),r*.105);
   if(slot==='body'){
    loft(spine,P,fit(trunk.slice(0,-1),oracle?.024:.019,oracle?.020:.015),{angle:plate?2.42:Math.PI,start:plate?-2.42:-Math.PI});
    loft(spine,D,[row(-.009*L,b.hip+.017,.119),row(.035*L,b.waist+.032,.116)]);
@@ -113,6 +115,9 @@ export function buildAvatar(options,catalog,classes){
     for(const x of [-.057,.057])for(const y of [.1,.14,.18])ball(spine,Tg,x,y*L,.143,.006,.006,.004);
    }
    if(monk)for(let i=0;i<4;i++)strip(spine,Tg,[[-.125,(.213+.018*i)*L,.103],[-.037,(.175+.018*i)*L,.143],[.123,(.107+.018*i)*L,.104]],.0045);
+   if(reef)for(let i=0;i<5;i++)for(let j=-2;j<=2;j++)scalelet(spine,j*.038+(i%2?.012:0),(.075+i*.036)*L,.135+.013*Math.cos(j*.65),.019,.022);
+   if(moon){crescent(spine,-.023,.208*L,.151,.046);for(const i of [-1,1])strip(spine,Tg,[[i*.135,.054*L,.116],[i*.112,.151*L,.137],[i*.076,.277*L,.111]],.0038);}
+
   }else if(slot==='pants'){
    for(const l of legs){
     l.bareThigh.visible=l.bareShin.visible=l.bareKnee.visible=false;
@@ -123,6 +128,9 @@ export function buildAvatar(options,catalog,classes){
     if(marshal)loft(l.upper,D,[row(-.205*L,.086,.092),row(-.178*L,.089,.095)],{angle:.54,start:.8});
     if(smith)loft(l.upper,D,[row(-.372*L,.058,.085),row(-.308*L,.084,.096),row(-.243*L,.080,.090)],{angle:1.0,start:-1});
     if(monk)for(let j=0;j<5;j++)loft(l.lower,material(j%2?0xa38c70:0x8a755d,.94),[row((-.333+.028*j)*L,.051+.004*j,.059+.003*j),row((-.319+.028*j)*L,.052+.004*j,.060+.003*j)]);
+    if(reef)for(let j=0;j<5;j++)for(const x of [-.025,.026])scalelet(l.upper,x,(-.285+.046*j)*L,.083+.003*j,.017,.026);
+    if(moon)for(const x of [-1,1])strip(l.upper,Tg,[[x*.047,-.345*L,.050],[x*.067,-.194*L,.071],[x*.065,-.058*L,.090]],.0049);
+
    }
   }else if(slot==='robe'){
    loft(spine,C,fit(trunk.slice(0,-1),.022,.020));
@@ -130,10 +138,12 @@ export function buildAvatar(options,catalog,classes){
    for(const [i,l] of legs.entries()){
     l.bareThigh.visible=l.bareShin.visible=l.bareKnee.visible=false;
     loft(l.upper,D,fit(l.thigh,.005,.004));loft(l.lower,D,fit(l.shin,.005,.004));
-    const skirt=monk?[row(-.490*L,.142,.143),row(-.285*L,.137,.135),row(.041*L,.105,.112)]:smith?[row(-.306*L,.102,.108),row(-.165*L,.110,.115),row(.041*L,.103,.112)]:oracle?[row(-.465*L,.139,.135),row(-.252*L,.121,.125),row(.041*L,.105,.112)]:marshal?[row(-.305*L,.111,.112),row(-.170*L,.116,.118),row(.041*L,.105,.112)]:[row(-.39*L,.112,.115),row(-.20*L,.115,.122),row(.041*L,.105,.112)];
+    const skirt=moon?[row(-.471*L,.152,.146),row(-.25*L,.128,.130),row(.041*L,.105,.112)]:reef?[row(-.361*L,.131,.119),row(-.178*L,.122,.122),row(.041*L,.106,.114)]:monk?[row(-.490*L,.142,.143),row(-.285*L,.137,.135),row(.041*L,.105,.112)]:smith?[row(-.306*L,.102,.108),row(-.165*L,.110,.115),row(.041*L,.103,.112)]:oracle?[row(-.465*L,.139,.135),row(-.252*L,.121,.125),row(.041*L,.105,.112)]:marshal?[row(-.305*L,.111,.112),row(-.170*L,.116,.118),row(.041*L,.105,.112)]:[row(-.39*L,.112,.115),row(-.20*L,.115,.122),row(.041*L,.105,.112)];
     loft(l.upper,plate?D:C,skirt,{angle:oracle?1.52:1.32,start:i?-.19:-2.46});
     if(smith)strip(l.upper,Tg,[[.044,-.285*L,.098],[.065,-.155*L,.109],[.074,.020*L,.101]],.006);
     if(monk)loft(l.upper,Tg,[row(-.481*L,.142,.145),row(-.459*L,.140,.143)],{angle:1.30,start:i?-.19:-2.46});
+    if(moon){loft(l.upper,Tg,[row(-.454*L,.149,.146),row(-.444*L,.148,.145)],{angle:1.3,start:i?-.19:-2.46});crescent(l.upper,0,-.30*L,.137,.033);}
+    if(reef)for(let n=0;n<4;n++)scalelet(l.upper,-.052+.035*n,-.294*L,.113,.014,.022);
     if(oracle)for(let band=0;band<2;band++)loft(l.upper,Tg,[row((-.447+.023*band)*L,.139-.004*band,.137),row((-.436+.023*band)*L,.137-.003*band,.136)],{angle:1.48,start:i?-.19:-2.46});
    }
    loft(spine,C,[row(-.274*L,b.hip*.38,.132,.048),row(-.130*L,b.hip*.39,.130,.033),row(-.010*L,b.hip*.31,.119,.018)],{angle:.48,start:-.48,sections:24});
@@ -149,6 +159,9 @@ export function buildAvatar(options,catalog,classes){
     if(marshal)for(const x of [-.015,0,.015])ball(a.fore,Tg,x,-.154*L,.048,.0045,.008,.004);
     if(smith)for(const i of [-1,1])strip(a.fore,Tg,[[i*.028,-.199*L,.032],[i*.040,-.145*L,.042],[i*.045,-.078*L,.045]],.006);
     if(monk)for(let j=0;j<4;j++)loft(a.fore,Tg,[row((-.195+.027*j)*L,b.arm*(.62+.055*j),.036+.003*j),row((-.185+.027*j)*L,b.arm*(.64+.055*j),.037+.003*j)]);
+    if(reef)for(let j=0;j<4;j++)scalelet(a.fore,0,(-.186+.029*j)*L,.041+.003*j,.016,.019);
+    if(moon)crescent(a.fore,0,-.163*L,.043,.023);
+
    }
   }else if(slot==='shoulders'){
    for(const a of arms)for(let k=0;k<3;k++){
@@ -156,6 +169,13 @@ export function buildAvatar(options,catalog,classes){
     if(oracle){
      const prism=mesh(a.arm,new T.OctahedronGeometry(1,0),k===2?Tg:P,a.s*(.015+k*.027),.045-z,.007);
      prism.scale.set(.037,.064-.009*k,.041);prism.rotation.z=-a.s*.33;
+    }else if(reef){
+     const shell=ball(a.arm,Tg,a.s*(.017+k*.016),.042-z,.039,.052-.008*k,.025,.049-.006*k);
+     shell.rotation.z=-a.s*(.22+.19*k);
+     for(let n=0;n<3;n++)strip(a.arm,P,[[-.032+.025*n,.050-z,.073],[.002+.024*n,.064-z,.081],[.018+.021*n,.043-z,.072]],.002);
+    }else if(moon){
+     loft(a.arm,k===2?Tg:C,[row(.019-z,b.arm*1.46,.074),row(.054-z,b.arm*1.54,.077),row(.081-z,b.arm*.85,.051)],{angle:1.68,start:-1.68});
+     if(k===0)crescent(a.arm,a.s*.016,.047,.079,.042);
     }else if(smith){
      loft(a.arm,k===0?Tg:D,[row(.011-z,b.arm*1.41,.073),row(.060-z,b.arm*1.48,.076),row(.081-z,b.arm*.62,.050)],{angle:.98,start:-.91});
      if(k===1)for(const x of [-.025,.025])ball(a.arm,Tg,x,.026,.074,.008,.008,.004);
@@ -181,6 +201,9 @@ export function buildAvatar(options,catalog,classes){
      for(const x of [-.032,.032])ball(l.foot,Tg,x,-.032,.124,.006,.006,.006);
     }
     if(monk)for(const x of [-.031,.031])strip(l.foot,Tg,[[x,-.006,.094],[0,.011,.066],[-x,.020,.039]],.006);
+    if(reef)for(let j=0;j<4;j++)scalelet(l.lower,0,(-.305+.045*j)*L,.068+.003*j,.020,.023);
+    if(moon){crescent(l.foot,0,-.014,.113,.025);loft(l.lower,Tg,[row(-.198*L,.059,.072),row(-.190*L,.061,.074)]);}
+
    }
   }
  }
