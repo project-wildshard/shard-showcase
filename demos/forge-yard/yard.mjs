@@ -337,7 +337,11 @@ try{
     });
     if(!cleanroom&&settledApron&&tempered)wrap.dataset.finishPlates=String(finishedPlates);
     if(!cleanroom&&authoredRim)wrap.dataset.authoredRims=String(authoredRims);
-    if(furnaceBody){model.furnaceBody=buildFurnaceExecutioner(model.scene);wrap.dataset.executionerSkin='furnace';}
+    if(furnaceBody){
+     model.furnaceBody=buildFurnaceExecutioner(model.scene,{batch:query.get('batch')==='forge'});
+     wrap.dataset.executionerSkin='furnace';
+     wrap.dataset.executionerDrawGroups=JSON.stringify(model.furnaceBody.drawGroups);
+    }
     artists.set(n,model);return model;
    })
    .finally(()=>loadingModels.delete(n));

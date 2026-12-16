@@ -22,6 +22,7 @@ try{
   const expectedHero=requestedHero==='default'&&process.env.CLEANROOM_SKIN==='furnace'?'base':
    requestedHero==='default'?'work-armor':requestedHero??'work-armor';
   if(process.env.CLEANROOM_SKIN)url.searchParams.set('skin',process.env.CLEANROOM_SKIN);
+  if(process.env.CLEANROOM_BATCH)url.searchParams.set('batch',process.env.CLEANROOM_BATCH);
   const root=p.locator('#yard'),read=()=>root.evaluate(e=>({...e.dataset}));
   const health=async(id)=>+await p.locator('#'+id+'-hp').textContent();
   const waitHp=n=>p.waitForFunction(x=>+document.querySelector('#enemy-hp').textContent===x,n);
@@ -69,6 +70,8 @@ try{
   assert.equal(selected.cleanroom,attempt);
   if(process.env.CLEANROOM_SKIN==='furnace')assert.equal(selected.executionerSkin,'furnace');
   assert.equal(selected.heroArmor,expectedHero==='base'?undefined:expectedHero);
+  const draw=JSON.parse(selected.executionerDrawGroups??'{}');
+  if(process.env.CLEANROOM_BATCH==='forge')assert(draw.removed>=40&&draw.batches>10,JSON.stringify(draw));
   assert.equal(selected.weaponSocket,'grip_R');
   assert.equal(selected.lens,'detail');
   assert.equal(await health('hero'),120);assert.equal(await health('enemy'),57);
@@ -135,7 +138,7 @@ try{
    assert(tuck.bellowsFrames>0&&tuck.bellowsMax===0,'Bellows uses no ordinary strike collar lift');
    assert.equal(+end.mantleForearmTuck,0,'The resting fall keeps the original shoulder contact');
   }
-  reports.push({attempt,name,...(furnace?{castingShutters:+dodge.furnaceOpen,guardEnemyPixels:+guard.enemyModelHeightPx,heatRingFraming:dodge.ringFraming}:{}),...(tuck?{forearmTuck:tuck}:{}),...(recovery?{bellowsRecovery:recovery}:{}),viewport:[width,height],trustedChromiumTouch:touch,stalkShotMeters:+stalk.gaitMeters,normalGuardWeight:+guard.guardWeight,guardReleasedAtSpecial:true,approachMeters:+start.gaitMeters,standingNormalStrikeHp:102,timedSpecialDodgeHp:102,defeatHeroHp:survived,defeatHeadM:+end.reactionHeadY,resetEnemyHp:57,resetHeroHp:120,...(process.env.CLEANROOM_MANTLE?{mantleAtStalk:+stalk.mantleDrag,mantleAtBellows:+dodge.mantleDrag,mantleOnFloor:+end.mantleDrag}:{})});
+  reports.push({attempt,name,drawGroups:draw,...(furnace?{silhouetteSeparation:+Math.abs(+dodge.enemyViewX-+dodge.playerViewX).toFixed(3),castingShutters:+dodge.furnaceOpen,guardEnemyPixels:+guard.enemyModelHeightPx,heatRingFraming:dodge.ringFraming}:{}),...(tuck?{forearmTuck:tuck}:{}),...(recovery?{bellowsRecovery:recovery}:{}),viewport:[width,height],trustedChromiumTouch:touch,stalkShotMeters:+stalk.gaitMeters,normalGuardWeight:+guard.guardWeight,guardReleasedAtSpecial:true,approachMeters:+start.gaitMeters,standingNormalStrikeHp:102,timedSpecialDodgeHp:102,defeatHeroHp:survived,defeatHeadM:+end.reactionHeadY,resetEnemyHp:57,resetHeroHp:120,...(process.env.CLEANROOM_MANTLE?{mantleAtStalk:+stalk.mantleDrag,mantleAtBellows:+dodge.mantleDrag,mantleOnFloor:+end.mantleDrag}:{})});
   writeFileSync(out+'/results.partial.json',JSON.stringify(reports,null,2)+'\n');
   await p.close();
  }

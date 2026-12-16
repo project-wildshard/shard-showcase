@@ -203,3 +203,51 @@ test('the closed shoulder stays below the brow and retains a rounded crown',()=>
  const ring=[...Array(31)].map((a,i)=>verts.getZ(16*31+i));
  assert(Math.max(...ring)-Math.min(...ring)>.05,'shoulder crest should not pinch to a point');
 });
+
+test('the optional joint batches preserve the mesh budget and leave live geometry separate',()=>{
+ const scene=new T.Group();
+ for(const label of ['head','neck','chest','pelvis','apron','upperL','foreL','handL','thighL','shinL','footL','upperR','foreR','handR','thighR','shinR','footR']){
+  const n=new T.Group();n.name=label;
+  n.position.set(Math.sin(label.length)*.14,Math.cos(label.length)*.07,-.09);
+  n.rotation.y=label.length*.078;scene.add(n);
+ }
+ const body=buildFurnaceExecutioner(scene,{batch:true});
+ const {removed,batches}=body.drawGroups;
+ assert(removed>35&&batches>9,JSON.stringify(body.drawGroups));
+ scene.updateWorldMatrix(true,true);
+ const originals=[],merged=[];
+ scene.traverse(o=>{
+  if(o.name==='Furnace rigid joint batch')merged.push(o);
+  else if(o.isMesh&&!o.visible)originals.push(o);
+ });
+ assert.equal(originals.length-merged.length,removed);
+ const count=objects=>objects.reduce((n,o)=>n+o.geometry.index.count,0);
+ assert.equal(count(merged),count(originals),'triangle and contact silhouettes are retained');
+ const byId=new Map(originals.map(o=>[o.uuid,o]));
+ const x=new T.Vector3(),y=new T.Vector3(),nx=new T.Vector3(),ny=new T.Vector3();
+ const normalA=new T.Matrix3(),normalB=new T.Matrix3();let positionError=0,normalError=0;
+ for(const batch of merged){
+  const bg=batch.geometry.attributes;
+  let at=0;normalA.getNormalMatrix(batch.matrixWorld);
+  for(const uuid of batch.userData.sourceParts){
+   const input=byId.get(uuid),ig=input.geometry.attributes;normalB.getNormalMatrix(input.matrixWorld);
+   for(let i=0;i<ig.position.count;i++,at++){
+    x.fromBufferAttribute(bg.position,at).applyMatrix4(batch.matrixWorld);
+    y.fromBufferAttribute(ig.position,i).applyMatrix4(input.matrixWorld);
+    nx.fromBufferAttribute(bg.normal,at).applyNormalMatrix(normalA);
+    ny.fromBufferAttribute(ig.normal,i).applyNormalMatrix(normalB);
+    positionError=Math.max(positionError,x.distanceTo(y));normalError=Math.max(normalError,nx.distanceTo(ny));
+    assert(x.fromBufferAttribute(bg.forgeRest,at).equals(y.fromBufferAttribute(ig.forgeRest,i)),'rest shade must be exactly preserved');
+   }
+  }
+  assert.equal(at,bg.position.count);
+ }
+ assert(positionError<2e-6,'render surfaces align within two micrometers: '+positionError);
+ assert(normalError<2e-6,'render normals stay aligned: '+normalError);
+ const cape=scene.getObjectByName('Crimson mourning mantle'),apron=scene.getObjectByName('Oxblood single cut front apron');
+ assert(cape.visible&&apron.visible);
+ assert.equal(cape.morphTargetInfluences[0],0);
+ body.update(1,1,false,0,.9);
+ assert(cape.morphTargetInfluences[0]>.7);
+ assert(scene.getObjectByName('Furnace louver 0').children.some(m=>m.name==='Furnace rigid joint batch'||m.visible));
+});

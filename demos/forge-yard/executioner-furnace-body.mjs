@@ -12,7 +12,7 @@ const materials={
 };
 const noise=(x,y,z)=>.5+.5*Math.sin(67*x+48*y+83*z+6*Math.cos(29*y-34*z));
 
-export function buildFurnaceExecutioner(scene){
+export function buildFurnaceExecutioner(scene,{batch=false}={}){
  const joints=new Map();
  const meshes=[];
  scene.traverse(o=>{if(o.isMesh)meshes.push(o);else joints.set(o.name,o);});
@@ -25,7 +25,7 @@ export function buildFurnaceExecutioner(scene){
   if(['iron','edge','casing','ivory','cloth'].includes(id)){
    material.customProgramCacheKey=()=>`executioner-surface:${id}`;
    material.onBeforeCompile=shader=>{
-    shader.vertexShader='attribute float forgeWear; varying vec3 vFoundryRest; varying float vForgeWear;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvFoundryRest=position;vForgeWear=forgeWear;');
+    shader.vertexShader='attribute vec3 forgeRest; attribute float forgeWear; varying vec3 vFoundryRest; varying float vForgeWear;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvFoundryRest=forgeRest;vForgeWear=forgeWear;');
     shader.fragmentShader=`
      varying vec3 vFoundryRest; varying float vForgeWear;
      float forgeHash(vec3 p) {
@@ -103,7 +103,7 @@ export function buildFurnaceExecutioner(scene){
     `);
   };
  }
- const groups=new Map(), shutters=[],grips=[];
+ const groups=new Map(), shutters=[],grips=[], rigid=[];
  let coveredSleeve=null;
  // Render-only pivots leave the original mixer, contacts and gameplay
  // sockets on the existing skeleton. No additive writes to animated bones.
@@ -137,6 +137,10 @@ export function buildFurnaceExecutioner(scene){
   const o=new T.Mesh(g,mat);o.name=name;o.castShadow=true;o.receiveShadow=true;
   if(hinge){const p=groups.get(hinge);g.translate(-p.userData.p[0],-p.userData.p[1],-p.userData.p[2]);p.add(o);}
   else bind(bone,o);
+  if(swatch){
+   g.setAttribute('forgeRest',g.attributes.position.clone());
+   rigid.push(o);
+  }
   return o;
  };
  const surf=(name,bone,finish,fn,n=20,m=12,hinge)=>{
@@ -709,7 +713,42 @@ export function buildFurnaceExecutioner(scene){
  });
  const exhaust=new T.Points(sparks,sparkMat);exhaust.name='Released furnace scale';exhaust.frustumCulled=false;exhaust.visible=false;
  bind('upperL',exhaust);
- return {
+ // Batch rigid geometry with the same material and immediate joint.
+ // The drape, collision envelopes, and driven joints remain separate.
+ // Metal uses the original rest coordinate even after the local matrices
+ // are baked, so the wear pattern does not slide over the finished plate.
+ let batched=0, removed=0;
+ if(batch){
+  const variable=new Set([coveredSleeve,...mantleParts,...apronPanels]);
+  const groupsByParent=new Map(),attrs=['position','normal','color','forgeWear','forgeRest'];
+  for(const o of rigid){
+   const g=o.geometry;
+   if(variable.has(o)||Object.keys(g.morphAttributes).length||!g.index||!attrs.every(a=>g.hasAttribute(a)))continue;
+   if(o.parent.matrixWorld.determinant()<0)continue;
+   const by=groupsByParent.get(o.parent)??new Map();
+   groupsByParent.set(o.parent,by);
+   const gset=by.get(o.material)??[];gset.push(o);by.set(o.material,gset);
+  }
+  for(const [parent,by] of groupsByParent)for(const [mat,parts] of by){
+   if(parts.length<2)continue;
+   const copies=parts.map(o=>{
+    const g=o.geometry.clone();
+    for(const x of Object.keys(g.attributes))if(!attrs.includes(x))g.deleteAttribute(x);
+    o.updateMatrix();g.applyMatrix4(o.matrix);
+    return g;
+   });
+   const merged=mergeGeometries(copies,false);
+   for(const copy of copies)copy.dispose();
+   if(!merged)continue;
+   // Preserve named source surfaces for review and for ray queries.
+   const batch=new T.Mesh(merged,mat);batch.name='Furnace rigid joint batch';
+   batch.castShadow=true;batch.receiveShadow=true;
+   batch.userData.sourceParts=parts.map(o=>o.uuid);parent.add(batch);
+   for(const o of parts)o.visible=false;
+   batched++;removed+=parts.length-1;
+  }
+ }
+ return {drawGroups:{original:rigid.length,removed,batches:batched},
   update(open,heat,settled,float=0,phase=0){
    const compress=settled?0:T.MathUtils.smoothstep(phase,.17,.86)*(1-T.MathUtils.smoothstep(phase,.89,1.17));
    const press=settled?0:T.MathUtils.smoothstep(phase,.93,1.19)*(1-T.MathUtils.smoothstep(phase,1.31,1.69));
