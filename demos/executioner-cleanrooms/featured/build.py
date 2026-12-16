@@ -139,7 +139,7 @@ def crown(u,t):
  q=2*u-1;fall=abs(q)
  x=q*(.124-.054*t**1.55)
  y=-.180+(.098-.023*t)*fall**1.86+.093*t*t+.009*t*sin(5*q)
- z=1.821+t*.112-.020*fall*(1-t)-.037*fall**5*t*t+.004*sin(6*q+t*1.5)
+ z=1.832+t*.102-.020*fall*(1-t)-.037*fall**5*t*t+.004*sin(6*q+t*1.5)
  return x,y,z
 patch('Pale split enamel brow with overhanging ridge','head',enamel,52,28,crown,.011)
 edge('Scuffed lower visor lip','head',crown,[(i/43,.005) for i in range(44)],steel_edge,.0028)
@@ -160,8 +160,8 @@ for k in (-1,1):
   base.tube('Recessed flange fastening',[(x,y,z),(x,y-.0026,z)],.0043,copper,'head')
  def sight(u,t,k=k):
   q=.019+.067*u
-  return k*q,-.160+.062*(q/.124)**2,1.791+.014*u+.0068*t-.008*u*u
- patch('Smoke-tinted lens deep behind each eye opening','head',base.mat('Smoked amber visor glass',(.099,.050,.022),.65,.34),24,9,sight,.004,k<0)
+  return k*q,-.170+.062*(q/.124)**2,1.797+.012*u+.018*t-.012*u*u
+ patch('Smoke-tinted lens deep behind each eye opening','head',base.mat('Smoked visor glass',(.044,.023,.014),.38,.47),24,9,sight,.004,k<0)
 # Raised central baffle leaves the two actual eye apertures open. The narrow
 # enamel bridge is structural, not a decal over the hollow charcoal well.
 def nose(u,t):
@@ -195,9 +195,12 @@ def mantle(u,t):
  back=max(0.,-cos(a))
  depth=sin(pi*t*.61)
  fold=(.030*sin(5.2*a+.8*t)+.017*sin(9.1*a-1.8*t)+.006*sin(17*a+3*t))*(.21+.79*t)
- r=.111+(.205+.051*back)*depth+.068*t*t*waist+fold
- fall=(.249+.268*waist+.248*back)*t**1.31
- hem=(.024*sin(6*a-.3)+.013*sin(14*a)+.008*sin(34*a))*t**3
+ # Cut a curved opening around the free arm, and pull the upper drape
+ # away from the shoulder/forearm sweep. Keep the long fold at the back.
+ armhole=exp(-((a-1.35)/1.05)**4)
+ r=.111+(.205+.051*back)*depth+.068*t*t*waist+fold+.168*armhole*sin(pi*t*.82)
+ fall=(.249+.268*waist+.248*back-.280*armhole)*t**1.31
+ hem=(.024*sin(6*a-.3)+.013*sin(14*a)+.008*sin(34*a))*(1.-.62*armhole)*t**3
  return -.060-r*sin(a),.006-(r*.86+fold)*cos(a)-.048*(1-t),1.655-.047*sin(a)-fall+hem
 patch('Russet mantle | wrapped weighted diagonal cape','chest',wool,94,64,mantle,.009)
 edge('Tucked rolled wool hem','chest',mantle,[(i/57,.994) for i in range(58)],dull_edge,.0031)
@@ -213,12 +216,26 @@ patch('Gaiter fold pressed under mantle','neck',wool,52,18,collar,.009)
 # and swept profile. Avoid a stack of identical shoulder pads.
 def pauldron(u,t,k):
  a=-1.27+u*2.58
- r=.088+.064*t-.009*k
- return .273+.046*k+(r+.042*sin(pi*t))*cos(a)-.048*(1-t),-.022+r*1.08*sin(a),1.672-.062*k-.103*t-.090*abs(sin(a))**2+.016*t*sin(a*3)
+ if not k:
+  # A single drawn, tapered cap with a reinforced spine over the shoulder.
+  spread=.087+.061*sin(t*pi*.66)+.021*t
+  spine=.029*exp(-((a+.52-.71*t)/.19)**2)*sin(pi*t)
+  return (
+   .243+(.053+.038*cos(a))*sin(pi*t*.74)+(spread*.85+spine)*cos(a)-.040*(1-t),
+   -.016+spread*(1.04+.12*t)*sin(a)+.019*sin(a)*t,
+   1.710-.131*t-.093*abs(sin(a))**1.58+.037*sin(pi*t)*cos(a)-.018*sin(a)*t,
+  )
+ a*=1-.075*k
+ width=.109-.013*k+.027*sin(pi*t*.84)
+ return (
+  .285+.034*k+(width*.78+.023*sin(pi*t))*cos(a)-.031*(1-t),
+  -.016+width*1.24*sin(a)+.024*k*t,
+  1.599-.062*k-.079*t-.063*abs(sin(a))**1.45-.022*sin(a)*t,
+ )
 for k in range(3):
  fn=lambda u,t,k=k:pauldron(u,t,k)
- patch('Asymmetrical forged shoulder, tier %d'%k,'upperL',iron,59,22,fn,.014)
- edge('Bright edge only where lames wear','upperL',fn,[(i/43,1) for i in range(44)],steel_edge,.0028)
+ patch('Asymmetrical forged shoulder, tier %d'%k,'upperL',iron,59,22,fn,.013 if k else .017)
+ edge('Bright edge only where lames wear','upperL',fn,[(i/43,1) for i in range(44)],steel_edge,.0021 if k else .0032)
 # Cuirass remains mobile at the belly; broad iron gets contrast from curved
 # planes and forged edges, not rows of identical studs.
 for side in (-1,1):
