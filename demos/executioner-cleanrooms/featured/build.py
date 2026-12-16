@@ -42,26 +42,27 @@ def physical(name,family):
  mat=bpy.data.materials.new(name);mat.use_nodes=True;n=mat.node_tree.nodes;l=mat.node_tree.links
  surf=n.get("Principled BSDF")
  if family=='iron':
-  # Texture RGB is exported as sRGB bytes, not linear reflectance. Upper
-  # ridges carry cooler burnished iron, the runoff recesses keep blue oxide,
-  # and contact edges give back a narrow band of bright worn metal.
+  # Wide rubbed faces, ash-dark recesses and a short warm scale transition.
+  # Leave the blue to the foundry light rather than tinting the steel itself.
   mid=value(17,41)
   pin=value(104,18)
-  hammer=.5*broad+.29*mid+.21*tiny
-  oxide=np.clip((.62*broad+.24*medium+.14*tiny-.54)*3.10,0,.86)
-  oxide=np.clip(.72*oxide+.28*np.exp(-8*np.abs(V-.17))*medium,0,.91)
-  lip=np.exp(-np.minimum.reduce([U,1-U,V,1-V])*29.)*(.37+.63*mid)
-  score=.5+.5*np.sin(U*2*pi*57+V*.72*2*pi+mid*1.87)
-  scratch=(pin>.765)*score**11
-  glint=np.clip(.54*lip+.25*scratch,0,.70)
-  cool=np.array([.286,.333,.372])[None,None,:]
-  warm=np.array([.231,.224,.208])[None,None,:]
-  exposed=np.array([.565,.594,.624])[None,None,:]
-  albedo=cool*(.79+.33*hammer)[:,:,None]*(1-.61*oxide[:,:,None])+warm*(.61*oxide[:,:,None])
-  albedo=albedo*(1-glint[:,:,None])+exposed*glint[:,:,None]
-  h=.21*mid+.12*medium+.19*tiny+.05*score-.15*oxide-.44*scratch
-  rough=np.clip(.44+.29*oxide+.11*(1-hammer)+.032*grain-.21*glint,.30,.76)
-  metal=np.clip(.91-.49*oxide+.16*glint,.49,.94);k=.64
+  hammer=.51*broad+.29*mid+.20*tiny
+  rolled=.5+.5*np.sin(2*pi*(5.1*U+1.8*V)+1.4*medium)
+  oxide=np.clip((.57*broad+.20*medium+.16*rolled+.07*tiny-.45)*3.2,0,.86)
+  runoff=np.exp(-11*np.abs(V-(.154+.084*broad)))*(.4+.6*mid)
+  oxide=np.clip(.80*oxide+.20*runoff,0,.92)
+  lip=np.exp(-np.minimum.reduce([U,1-U,V,1-V])*29.)*(.46+.54*mid)
+  score=.5+.5*np.sin(2*pi*(U*63+V*.81)+mid*2.04)
+  scratch=(pin>.77)*score**12
+  polish=np.clip(.58*lip+.29*scratch+.20*(1-oxide)*rolled,0,.78)
+  steel=np.array([.370,.380,.385])[None,None,:]
+  scale=np.array([.230,.199,.172])[None,None,:]
+  exposed=np.array([.585,.598,.603])[None,None,:]
+  albedo=steel*(.82+.31*hammer)[:,:,None]*(1-.70*oxide[:,:,None])+scale*(.70*oxide[:,:,None])
+  albedo=albedo*(1-polish[:,:,None])+exposed*polish[:,:,None]
+  h=.24*mid+.14*medium+.16*tiny+.06*rolled-.21*oxide-.37*scratch
+  rough=np.clip(.46+.27*oxide+.064*(1-hammer)+.023*grain-.29*polish,.29,.77)
+  metal=np.clip(.90-.47*oxide+.16*polish,.48,.94);k=.66
  elif family=='enamel':
   chips=np.clip((.53*broad+.30*tiny+.17*medium-.68)*5.2,0,.90)
   ivory=.62+.14*broad+.093*medium-.04*tiny

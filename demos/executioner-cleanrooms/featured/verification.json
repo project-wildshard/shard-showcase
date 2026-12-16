@@ -12,13 +12,18 @@
   ],
   "reworkedClips": [],
   "unchangedAnimationChannels": 432,
-  "meshGeometryParity": false,
-  "embeddedTextureParity": true,
-  "materialOnly": false,
+  "meshGeometryParity": true,
+  "embeddedTextureParity": false,
+  "materialOnly": true,
   "bakedPbrMaterials": 4,
-  "bytes": 5665672,
-  "comparisonParent": "626506cb56840b4648db023c8437d6ab6ea7bc1c",
-  "generatedModelSha256": "2b9e1e4fec4bf4185819c3a006d8c1fe528085d9ed35319426a8f5a1748e2706",
+  "bytes": 5657316,
+  "comparisonParent": "a2942154d63f2c2dba6a9809c032882f8cfdacc0",
+  "generatedModelSha256": "338fe2e6d43e8a0a21785c6d7be8dad50654bc67c81ad3c252c50c08589d0b1b",
+  "changedTextures": [
+    "Hardened furnace iron Base color",
+    "Hardened furnace iron Packed roughness and metallic",
+    "Hardened furnace iron Tangent normals"
+  ],
   "groundContact": {
     "samples": 37,
     "yMin": 0.003820629446506907,
@@ -41,10 +46,10 @@
         650
       ],
       "trustedChromiumTouch": false,
-      "stalkShotMeters": 0.56,
+      "stalkShotMeters": 0.576,
       "normalGuardWeight": 0.7143,
       "guardReleasedAtSpecial": true,
-      "approachMeters": 1.856,
+      "approachMeters": 1.872,
       "standingNormalStrikeHp": 102,
       "timedSpecialDodgeHp": 102,
       "defeatHeroHp": 102,
@@ -74,20 +79,5 @@
       "resetHeroHp": 120
     }
   ],
-  "nativeFlank": {
-    "appearance": "featured",
-    "viewport": [
-      1180,
-      700
-    ],
-    "nativeKeyboard": true,
-    "gaitMetres": 1.856,
-    "startedDuringPose": "windup",
-    "completedTurnRadians": 1.5708,
-    "visibleModelPixels": 271.5,
-    "pose": "idle",
-    "errors": []
-  },
-  "unitTests": 14,
-  "scope": "A single sculpted steel thigh plate and rolled edge on the bare side. The red side remains clear. Rest rig, all 8 clips, existing geometry and embedded maps are unchanged. Injury reactions and the full 90-degree native turn passed. Tested keyboard and emulated Chromium portrait touch, not a physical device."
+  "scope": "A material-only change to the iron. Neutral rubbed flats, brown iron scale near recesses, and a brighter polished edge replace blue-dyed armor without changing the camera or the lights. Rest joints, the eight action clips, geometry, and other texture channels are unchanged. Both playable layouts were completed; no physical-phone claim."
 }
