@@ -1084,10 +1084,12 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
   const tail=Math.exp(-((u-.24)**2)/.038);
   const lip=Math.pow(v,3.4);
   const split=Math.exp(-((u-.56+.11*v)**2)/.011)*lip;
-  const crest=.046*tail*lip-.088*split+.012*lip;
-  const x=.259+.194*roll*c-.034*v+.034*tail*lip-.018*split;
+  const prongA=Math.exp(-((u-.233)**2)/.009)*lip;
+  const prongB=Math.exp(-((u-.781)**2)/.014)*lip;
+  const crest=.049*tail*lip-.101*split+.009*lip+.031*prongA+.018*prongB;
+  const x=.259+.194*roll*c-.034*v+.033*tail*lip-.023*split+.014*prongB;
   const y=1.415+.262*v+.046*c+.018*t*Math.sin(Math.PI*v)+crest;
-  const z=-.051+.185*roll*t-.023*v*v-.015*tail*lip+.014*split;
+  const z=-.051+.185*roll*t-.023*v*v-.019*prongA+.017*prongB+.014*split;
   return fitValve(x,y,z);
  };
  surf('Domed iron shoulder hood','upperL','casing',shell,44,24);
@@ -1165,7 +1167,15 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
   // on separate paths, exaggerating the exposed aperture only during
   // the original Bellows window. All hinges return to the same bind.
   const axis=new T.Vector3(-.16+i*.11,-.52+i*.32,1).normalize();
-  shutters.push({hinge,q,axis,index:i,reach:[1.48,1.10,.72][i]});
+  // Each suspended leaf rides its own short guide. Moving their
+  // centers apart makes two dark breaks legible even with effects off.
+  const spread=[
+   [.040,.057,-.033],[.029,.002,.020],[.013,-.038,.010],
+  ][i];
+  const parentInverse=new T.Matrix3().setFromMatrix4(hinge.parent.matrixWorld).invert();
+  const extension=new T.Vector3(...spread).applyMatrix3(parentInverse);
+  shutters.push({hinge,q,axis,index:i,reach:[1.52,1.09,.72][i],
+   rest:hinge.position.clone(),extension});
  }
  tube('Rear copper return','upperL','brass',[[.222,1.571,-.088],[.253,1.648,-.162],[.337,1.633,-.176],[.408,1.537,-.147]].map(p=>fitValve(...p)),.014);
  const spill=new T.PointLight(0xff793a,0,1.23,2);
@@ -1330,9 +1340,10 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
    else{settleCloth(false);clearSleeve(true);}
    settleApron(settled?0:Math.min(1,open+.18*float),settled);
    deformCowl();
-   for(const {hinge,q,axis,index,reach} of shutters){
+   for(const {hinge,q,axis,index,reach,rest,extension} of shutters){
     const unfold=settled?0:Math.pow(Math.max(0,Math.min(1,open)),.82+index*.52);
     hinge.quaternion.copy(q).multiply(rot.setFromAxisAngle(axis,-reach*unfold));
+    hinge.position.copy(rest).addScaledVector(extension,unfold*unfold);
    }
 
    let chestCharge=0;

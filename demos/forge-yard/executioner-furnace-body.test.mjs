@@ -336,6 +336,7 @@ test('the nested cast ribs travel with separate shutters and park on defeat',()=
  }
  const body=buildFurnaceExecutioner(scene,{batch:true});
  const rib=Array.from({length:3},(_,n)=>scene.getObjectByName('Nested split cast rib '+n));
+ const closedCenters=rib.map(r=>r.parent.position.clone());
  const closed=rib.map((r,i)=>{
   assert.equal(r.parent.name,'Furnace louver '+i);
   assert(r.visible||r.parent.children.some(o=>o.visible&&o.userData.sourceParts?.includes(r.uuid)));
@@ -346,8 +347,11 @@ test('the nested cast ribs travel with separate shutters and park on defeat',()=
  const fan=travels();
  assert(fan[0]>1.44&&fan[1]>1.06&&fan[2]>.70);
  assert(fan[0]-fan[2]>.73);
+ const extension=rib.map((r,i)=>r.parent.position.clone().sub(closedCenters[i]));
+ assert(extension[0].y-extension[1].y>.048&&extension[1].y-extension[2].y>.032,'The top, middle, and lower leaves spread to make gaps without relying on glow');
  body.update(0,0,true);
  assert(travels().every(r=>r<1e-6));
+ assert(rib.every((r,i)=>r.parent.position.distanceTo(closedCenters[i])<1e-7));
 });
 
 test('the lasted boot remains at the plant height with a broad toe box and narrow heel',()=>{
