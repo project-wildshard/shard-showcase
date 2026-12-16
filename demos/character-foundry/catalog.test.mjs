@@ -6,7 +6,7 @@ test('twenty styles own three tiers of every equipment slot',()=>{
  assert.equal(CATALOG.length,360);
  assert.equal(new Set(CATALOG.map(x=>x.id)).size,360);
  for(const c of CLASSES)for(const s of SLOTS)assert.equal(CATALOG.filter(x=>x.classId===c.id&&x.slot===s).length,3);
- assert.equal(CATALOG.filter(x=>x.status==='prototype').length,105);
+ assert.equal(CATALOG.filter(x=>x.status==='prototype').length,108);
 });
 test('robes replace torso and leg slots and allow other pieces',()=>{
  const kit={body:'b',pants:'p',boots:'s',gloves:'g'};
@@ -79,7 +79,7 @@ test('Cinder Witch gates slots on tested mesh availability',()=>{
  assert.deepEqual(items.map(item=>item.slot),['body','pants','robe','gloves','shoulders','boots']);
 });
 
-test('Bone Gardener has original vest, knotwood mantle and clogs',()=>{
+test('Bone Gardener has six distinct field pieces',()=>{
  const items=CATALOG.filter(item=>item.classId==='bone-gardener'&&item.status==='prototype');
- assert.deepEqual(items.map(item=>item.slot),['body','shoulders','boots']);
+ assert.deepEqual(items.map(item=>item.slot),['body','pants','robe','gloves','shoulders','boots']);
 });
