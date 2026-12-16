@@ -4,6 +4,7 @@ import {addWaves} from './wave-groom.mjs';
 import {matchNeckBoundary,joinNeck} from './neck-join.mjs';
 import {fitSunExile} from './sun-exile-kit.mjs';
 import {SUN_EXILE_READY,FROST_READY} from './catalog.mjs';
+import {bindLashes} from './lash-groom.mjs';
 import {fitLids} from './eye-motion.mjs';
 import {addFacialStrands} from './facial-groom.mjs';
 import {addBraids} from './braid-groom.mjs';
@@ -401,7 +402,15 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes){
  const referenceGeo=new T.BufferGeometry().setAttribute('position',new T.BufferAttribute(points,3)).setAttribute('headAtlas',new T.BufferAttribute(faceUv,3)).setIndex(new T.BufferAttribute(referenceIndices,1));referenceGeo.computeVertexNormals();
  mesh(p,referenceGeo,B);
  p.userData.neckSurface=referenceGeo;
- p.userData.fitLids=fitLids(referenceGeo,1+.10*(w-.079)/.079,1+.10*(k-1));
+ const eyeWidth=1+.10*(w-.079)/.079,eyeLength=1+.10*(k-1);
+ const animateLids=fitLids(referenceGeo,eyeWidth,eyeLength);
+ const lashes=bindLashes(p,referenceGeo,H,.0308*eyeWidth,.01126*eyeLength,preset);
+ let lastLashPositionVersion=-1;
+ p.userData.fitLids=(phase)=>{
+  animateLids(phase);
+  const revision=referenceGeo.attributes.position.version;
+  if(lashes&&revision!==lastLashPositionVersion){lastLashPositionVersion=revision;lashes();}
+ };
  if(facialHair==='Short beard')addFacialStrands(p,H,referenceGeo,preset);
  const neckBind=[],restHead=Float32Array.from(points),restNormals=Float32Array.from(referenceGeo.getAttribute('normal').array);
  for(let i=0;i<points.length;i+=3){
