@@ -5,6 +5,7 @@ import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 
 const color=(hex)=>new T.Color(hex);
 const materials={
+ tempered:[0x484f54,0x969a96,.74,.38],
  iron:[0x424749,0x9d9b92,.66,.39], edge:[0x777b7c,0xc8c5b6,.71,.33], casing:[0x293033,0x65625f,.62,.56],
  ivory:[0xb79c71,0xffefd5,.22,.41], throat:[0x1c1a19,0x45403a,.25,.77],
  saddle:[0x44291b,0xb17e50,.05,.78], thread:[0x74553c,0xc49c71,.01,.94],
@@ -24,7 +25,7 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
  scene.updateMatrixWorld(true);
  const mats=Object.fromEntries(Object.entries(materials).map(([id,[a,b,metalness,roughness]])=>{
   const material=new T.MeshStandardMaterial({vertexColors:true,metalness,roughness,side:T.DoubleSide});
-  if(['iron','edge','casing','ivory','cloth','lining','saddle','wool','selvedge'].includes(id)){
+  if(['iron','edge','casing','ivory','cloth','lining','saddle','wool','selvedge','tempered'].includes(id)){
    material.customProgramCacheKey=()=>`executioner-surface:${id}`;
    material.onBeforeCompile=shader=>{
     shader.vertexShader='attribute vec3 forgeRest; attribute float forgeWear; varying vec3 vFoundryRest; varying float vForgeWear;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvFoundryRest=forgeRest;vForgeWear=forgeWear;');
@@ -85,6 +86,18 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
       diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.38,.39,.375),lip*.43);
       roughnessFactor=clamp(roughnessFactor+.20*scale-.125*rubbed-.14*lip,.235,.79);
       float surfaceHeight=.00095*mottles+.00034*detail+.00062*peen-.00043*scale-.00035*gritMask;
+      ${id==='tempered'?`
+       // Blue-black oxide collects in the interior of the worked
+       // cap; a polished rim and flashes of bronze survive along the edge.
+       float patina=clamp((.49+.39*broad-.24*lip)*(1.-.23*peen),0.,1.);
+       float edgeWave=smoothstep(.24,.72,lip+.13*mottles);
+       float straw=smoothstep(.43,.78,.68*mottles+.32*draw)*(1.-.73*edgeWave);
+       vec3 coat=mix(vec3(.093,.123,.163),vec3(.187,.130,.086),straw);
+       diffuseColor.rgb=mix(diffuseColor.rgb,coat,.34*patina);
+       diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.39,.42,.425),edgeWave*.26);
+       roughnessFactor=clamp(roughnessFactor+.045*patina-.062*edgeWave,.225,.69);
+       surfaceHeight*=.83;
+      `:""}
      `}
     `).replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
      vec3 px=dFdx(-vViewPosition),py=dFdy(-vViewPosition);
@@ -201,41 +214,46 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
  // The approved target has a draped hood and a narrow pale brow, not a
  // full white hockey mask. Cut the dark planes into it before adding steel.
  const shroud=(u,v)=>{
-  const a=.68+u*(Math.PI*2-1.36);
-  const top=T.MathUtils.smoothstep(v,.575,1);
-  const dome=Math.sqrt(Math.max(.00009,1-top*top));
-  const gather=.78+.22*Math.sin(Math.PI*v*.63);
-  const w=(.165-.021*v)*dome*gather;
-  const d=(.143+.019*v)*dome;
-  const foldEnergy=Math.sin(Math.PI*v)**1.13;
-  const folds=(.027*Math.sin(4*a+3.2*v)+.009*Math.cos(9*a-3.6*v))*foldEnergy;
-  const front=Math.max(0,Math.cos(a)), clothEase=(1-v)*(1-v);
-  return [(w+folds)*Math.sin(a)-.029*v*v,
-   1.473+.472*v+.030*front*Math.sin(Math.PI*v)-.055*clothEase*Math.sin(a)+.035*v*v*Math.sin(a),
-   -.037-.063*v*v+(d+folds*.90)*Math.cos(a)+.037*front*clothEase];
+  const a=.65+u*(Math.PI*2-1.30),side=Math.sin(a),depth=Math.cos(a);
+  const cap=T.MathUtils.smoothstep(v,.58,1);
+  const dome=Math.sqrt(Math.max(.000018,1-cap*cap));
+  const w=(.155+.026*Math.sin(Math.PI*v))*(.91+.09*v)*dome;
+  const d=(.145+.009*Math.sin(Math.PI*v))*dome;
+  const lift=Math.sin(Math.PI*v)**1.61;
+  // Pull gathers down from the crown to the heavier shoulder drape.
+  // The two wide folds carry the silhouette; the smaller fold ends
+  // before it meets the crown rather than making a second peak.
+  const fold=(.019*Math.sin(3.6*a+2.2*v)+.0065*Math.sin(7.1*a-2.0*v))*lift;
+  const front=Math.max(0,depth),drop=(1-v)**2;
+  return [(w+fold)*side-.017*v*v,
+   1.473+.469*v+.022*front*lift-.037*drop*side+.016*side*lift,
+   -.033-.063*v*v+(d+fold*.65)*depth+.029*front*drop];
  };
- surf('Tailored swept furnace hood','head','wool',shroud,43,26);
+ surf('Tailored swept furnace hood','head','wool',shroud,55,34);
  // A separate turned facing brings the front of the cowl up and over
  // the enamel. Its round opening hugs the mask; the rest hangs at the jaw.
  const cowlFacing=(u,v)=>{
   const a=(2*u-1)*2.04,k=Math.abs(a),c=Math.cos(a),t=Math.sin(a);
-  const flap=Math.max(0,k-.96), lobe=.011*Math.sin(6.2*a-3.7*v)*v;
-  const x=t*(.103+.048*v+.020*flap)+lobe-.008*v;
-  const y=1.764+(.178+.021*v)*c-.051*flap+.021*Math.sin(a)*v;
-  const z=.150+.034*Math.max(0,c)-(.130+.027*flap)*v-.017*flap+
-    (.014*Math.sin(4.2*a+1.7*v)+.008*Math.sin(9*a))*Math.sin(Math.PI*v);
+  const flap=Math.max(0,k-.96), lobe=.0075*Math.sin(4.2*a-2.9*v)*v;
+  const x=t*(.103+.044*v+.023*flap)+lobe-.009*v;
+  const y=1.764+(.178+.017*v)*c-.051*flap+.016*Math.sin(a)*v;
+  const z=.150+.034*Math.max(0,c)-(.145+.020*flap)*v-.017*flap+
+    .010*Math.sin(3.1*a+1.9*v)*Math.sin(Math.PI*v);
   return [x,y,z];
  };
- surf('Continuous rolled face of the cowl','head','wool',cowlFacing,47,13);
- // Close the join over the skull. The rolls run into the rear shroud
- // rather than leaving two isolated cloth peaks from the combat side.
+ surf('Continuous rolled face of the cowl','head','wool',cowlFacing,55,18);
+ // Lap the bridge into both pieces so its tangent and light follow
+ // the rounded silhouette rather than form a sharp detached ridge.
  surf('Bias-cut bridge across the crown of the cowl','head','wool',(u,v)=>{
-  const q=2*u-1,front=cowlFacing(.5+.24*q,.94),back=shroud(.50-.33*q,.925);
-  const ease=v*v*(3-2*v),fold=(.022-.013*q*q)*Math.sin(Math.PI*v);
-  return [T.MathUtils.lerp(front[0],back[0],ease)+.013*q*Math.sin(Math.PI*v),
-   T.MathUtils.lerp(front[1],back[1],ease)+fold,
-   T.MathUtils.lerp(front[2],back[2],v)-.012*Math.sin(Math.PI*v)];
- },32,17);
+  const q=2*u-1,front=cowlFacing(.5+.251*q,.955),back=shroud(.50-.343*q,.906);
+  const fold=(.016-.011*q*q)*Math.sin(Math.PI*v)**1.3;
+  return [T.MathUtils.lerp(front[0],back[0],v)+.015*q*Math.sin(Math.PI*v),
+   T.MathUtils.lerp(front[1],back[1],v)+fold,
+   T.MathUtils.lerp(front[2],back[2],v)-.003*Math.sin(Math.PI*v)];
+ },42,24);
+ // The front roll and the rear fold sit over a thin wool lining.
+ // Without it a high rear angle sees through the overlapped cut seam.
+ sphere('Close inner wool lining behind the crown folds','head','wool',[-.011,1.863,-.065],[.130,.069,.121]);
  surf('Inturned face opening','head','soot',(u,v)=>{
   const [x,y,z]=cowlFacing(u,0);return [x*.96,y-.009*v,z-.027*v];
  },45,5);
@@ -261,13 +279,13 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
       .012*Math.exp(-((u-.67+.051*v)**2)/.035);
    const width=Math.sin(Math.PI*u), reach=Math.sin(Math.PI*v)**.8;
    const fall=[
-    flank*(.164+.033*flank+(.078-.014*flank)*u),
-    1.505+.035*flank+.029*u+.024*u*u,
+    flank*(.161+.024*flank+(.055-.010*flank)*u),
+    1.514+.031*flank+.024*u+.017*u*u,
     .103-.099*u+.017*Math.sin(Math.PI*u),
    ];
    const ease=v*v*(3-2*v);
    return [
-    T.MathUtils.lerp(top[0],fall[0],ease)+flank*(.018*reach+pleat*reach),
+    T.MathUtils.lerp(top[0],fall[0],ease)+flank*(.014*reach+pleat*reach),
     T.MathUtils.lerp(top[1]-.004,fall[1],v)+.010*width*reach,
     T.MathUtils.lerp(top[2]-.006,fall[2],ease)+.026*width*reach+pleat*reach,
    ];
@@ -996,7 +1014,7 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
   return [x,y,z];
  };
  surf('Domed iron shoulder hood','upperL','casing',shell,44,24);
- surf('Hand-drawn outer heat shield', 'upperL','iron',(u,v)=>{
+ surf('Hand-drawn outer heat shield', 'upperL','tempered',(u,v)=>{
   const [x,y,z]=shell(u,.51+.49*v);
   const rim=Math.sin(Math.PI*u)**.6;
   return [x+.008+.008*rim,y+.007*v,z+.010*(2*u-1)];
@@ -1018,7 +1036,7 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
    1.692-.290*v+.027*Math.cos(a)-.012*Math.sin(3*a)*v,
    -.016+(.128+.018*swell-.017*v)*Math.sin(a)];
  };
- surf('Curved cast foundation beneath the furnace leaves','upperL','casing',housing,38,25);
+ surf('Curved cast foundation beneath the furnace leaves','upperL','tempered',housing,38,25);
  for(const u of [.055,.94])tube('Wrapped load ribs on the furnace foundation','upperL','charcoal',
   Array.from({length:15},(_,j)=>housing(u,.075+.85*j/14)),.0068);
  for(let i=0;i<3;i++){
@@ -1043,7 +1061,7 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
    const [px,py,pz]=line(.15+.76*u,.21+.67*v);
    return [px-.027,py-.039,pz-.015];
   },24,5);
-  surf('Overlapping rolled iron shutter','upperL','iron',line,38,13,name);
+  surf('Overlapping rolled iron shutter','upperL','tempered',line,38,13,name);
   surf('Turned underside of shoulder seam','upperL','casing',(u,v)=>{
    const [px,py,pz]=line(u,1);
    return [px-.018*v,py+.017*v,pz-.013*v];
@@ -1131,8 +1149,8 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
     float shape=1.-smoothstep(.10,.50,length(q+warp*.18));
     float layers=.44+.46*billow(p*1.47)+.10*billow(p*2.69);
     float a=smoothstep(0.,.13,vPuff.x)*(1.-smoothstep(.23,1.,vPuff.x));
-    vec3 coal=mix(vec3(.31,.32,.31),vec3(.56,.49,.40),vPuff.y);
-    gl_FragColor=vec4(coal,shape*layers*a*.097);
+    vec3 coal=mix(vec3(.33,.37,.40),vec3(.65,.62,.54),vPuff.y);
+    gl_FragColor=vec4(coal,shape*layers*a*.151);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
    }`,
@@ -1217,7 +1235,7 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
    let airing=false;
    for(let j=0;j<puffCount;j++){
     const lane=j%3,run=Math.floor(j/3),curl=.5+.5*Math.sin(23.41*j);
-    const begin=.54+.064*lane+.066*run;
+    const begin=.49+.059*lane+.066*run;
     const a=(phase-begin)/(.67+.14*curl);
     const age=Math.max(0,Math.min(1,a));
     airing=airing||(a>0&&a<1);
