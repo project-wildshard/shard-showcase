@@ -107,3 +107,31 @@ test('the moving covered sleeve clears the cape without rewriting a bone or losi
  body.update(0,0,false);
  assert(attr.array.every((n,i)=>Math.abs(n-neutral[i])<1e-6));
 });
+
+test('the closer-cut apron follows an advancing knee and rests off the floor',()=>{
+ const scene=new T.Group();
+ for(const label of ['head','neck','chest','pelvis','apron','upperL','foreL','handL','thighL','shinL','footL','upperR','foreR','handR','thighR','shinR','footR']){
+  const n=new T.Group();n.name=label;scene.add(n);
+ }
+ const body=buildFurnaceExecutioner(scene), apron=scene.getObjectByName('Oxblood single cut front apron');
+ const shin=scene.getObjectByName('shinR'), knee=shin.position;
+ const geom=apron.geometry.attributes.position;
+ body.update(0,0,false);
+ const rest=geom.array.slice();
+ knee.z=.194;
+ body.update(0,0,false);
+ const advance=geom.array.some((value,i)=>i%3===2&&value-rest[i]>.025);
+ assert(advance,'the cloth gives way ahead of the fitted moving knee');
+ assert(Math.abs(knee.z-.194)<1e-8);
+ knee.z=0;
+ body.update(0,0,false);
+ assert(geom.array.every((v,i)=>Math.abs(v-rest[i])<1e-7));
+ scene.getObjectByName('apron').position.y=-.64;
+ body.update(0,0,true);
+ const world=new T.Vector3();
+ apron.updateWorldMatrix(true,false);
+ for(let i=0;i<geom.count;i++){
+  world.fromBufferAttribute(geom,i).applyMatrix4(apron.matrixWorld);
+  assert(world.y>=.00897,'fallen apron has no cloth vertices underground');
+ }
+});

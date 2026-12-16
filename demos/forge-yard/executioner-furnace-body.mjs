@@ -438,17 +438,95 @@ export function buildFurnaceExecutioner(scene){
    d.sleeveMoved=moved;
   }
  };
- const pocket=(u,v,s)=>{
-  const q=2*u-1, r=s<0?1:.73, off=s<0?-.073:.022;
-  const xs=off-.088*v*r+q*(.050+.036*Math.sin(v*1.45)-.009*v*v);
-  const folds=(.026*Math.cos(5.4*u-1.6*v)+.016*Math.cos(12.5*u+2.4*v))*v;
-  const cut=.049*q+.028*Math.sin(4*u+.2)-.019*Math.sin(13*u);
-  return [xs,1.031-(.49+cut)*v*r,.163+(.224+.025*q)*v**.72+folds+s*.022*v];
+ // A single swept front apron with a staggered side return. Its hem is
+ // cut on the bias; the trailing apex belongs to the same draped surface.
+ const frontApron=(u,v)=>{
+  const q=2*u-1;
+  const sweep=-.058-.044*v-.043*v*v;
+  const width=.101-.017*v+.021*Math.sin(Math.PI*v);
+  const foldA=Math.exp(-((u-.39-.10*v)**2)/.019);
+  const foldB=Math.exp(-((u-.71+.055*v)**2)/.009);
+  const fold=v*(.044*foldA-.028*foldB+.011*Math.sin(13.1*u+1.6*v));
+  const hem=(.49+.098*(1-u)**1.5+.008*Math.sin(8*u))*v;
+  return [sweep+width*q,1.039-hem+.012*q,
+   .160+(.164-.021*q)*Math.pow(v,.87)+fold+.012*Math.sin(Math.PI*v)*q];
  };
- for(const side of [-1,1]){
-  const fn=(u,v)=>pocket(u,v,side);
-  surf('Split bias-cut tabard','apron',side<0?'cloth':'throat',fn,21,21);
-  tube('Cut tabard hem','apron','belt',Array.from({length:13},(_,i)=>fn(i/12,.99)),.0038);
+ const sideTuck=(u,v)=>{
+  const q=2*u-1;
+  return [.011+.142*u-.043*v,1.027-(.31+.093*(1-u))*v,
+   .149+(.173+.052*(1-u))*v**.80+.033*Math.sin(q*2.4+1.6*v)*v];
+ };
+ const apronPanels=[surf('Oxblood single cut front apron','apron','cloth',frontApron,35,29),
+  surf('Short turned waist fold','apron','throat',sideTuck,20,19),
+  surf('Turned edge of the apron','apron','throat',(u,v)=>{
+   const [x,y,z]=frontApron(u,1);
+   return [x,y+.009*v,z-.008*v];
+  },32,4)];
+ for(const u of [.024,.973])apronPanels.push(tube('Hand sewn apron edge','apron','belt',
+  Array.from({length:21},(_,i)=>frontApron(u,.11+.87*i/20)),.0018));
+ // Approximate the actual fitted thigh and knee envelopes in their live
+ // bone frames. This allows a hanging apron instead of pre-bending its
+ // entire top half forward to clear a pose that only happens mid-stride.
+ const contactLegs=[];
+ for(const [kind,profile] of [
+  ['thigh',[[.522,.170,.019,.076,.100],[.66,.158,.010,.086,.104],[.81,.139,.019,.112,.127],[.96,.118,.003,.116,.136],[1.038,.116,-.004,.111,.125]]],
+  ['shin',[[.425,.176,.016,.101,.114],[.490,.173,.035,.107,.134],[.553,.168,.025,.108,.150],[.614,.167,.018,.077,.112]]],
+ ])for(const [side,sign] of [['L',1],['R',-1]]){
+  const anchor=bind(kind+side,new T.Group());
+  contactLegs.push({anchor,profile,sign,local:new T.Matrix4(),reverse:new T.Matrix3()});
+ }
+ const apronRest=apronPanels.map(o=>({o,rest:o.geometry.attributes.position.array.slice(),moved:false}));
+ const apronInv=new T.Matrix4(), apronPoint=new T.Vector3(), probe=new T.Vector3(), shove=new T.Vector3();
+ const dressSnapshot=new Float64Array(80);let previousWake=-1, previousSettle=null;
+ function settleApron(wake,settled){
+  scene.updateWorldMatrix(true,true);
+  const current=[apronPanels[0].matrixWorld.elements,...contactLegs.map(leg=>leg.anchor.matrixWorld.elements)];
+  if(wake===previousWake&&settled===previousSettle&&current.every((mat,i)=>mat.every((n,j)=>Math.abs(n-dressSnapshot[16*i+j])<1e-6)))return;
+  previousWake=wake;previousSettle=settled;
+  for(let i=0;i<current.length;i++)dressSnapshot.set(current[i],i*16);
+  for(const a of apronRest){
+   const attr=a.o.geometry.attributes.position,m=a.o.matrixWorld.elements;
+   for(const leg of contactLegs){
+    leg.local.copy(leg.anchor.matrixWorld).invert().multiply(a.o.matrixWorld);
+    leg.reverse.setFromMatrix4(leg.local).invert();
+   }
+   apronInv.copy(a.o.matrixWorld).invert();
+   let moved=false;
+   for(let i=0;i<attr.count;i++){
+    const j=3*i,x=a.rest[j],y=a.rest[j+1],z=a.rest[j+2];
+    const free=T.MathUtils.smoothstep(1.04-y,.075,.54);
+    apronPoint.set(x+.025*free*free*wake,y+.032*free*free*wake,z+.038*free*free*wake);
+    for(const {profile,local,reverse,sign} of contactLegs){
+     probe.copy(apronPoint).applyMatrix4(local);
+     if(probe.y<profile[0][0]||probe.y>profile[profile.length-1][0])continue;
+     let k=0;
+     while(k<profile.length-2&&probe.y>profile[k+1][0])k++;
+     const l=profile[k],r=profile[k+1],t=(probe.y-l[0])/(r[0]-l[0]);
+     const cx=sign*T.MathUtils.lerp(l[1],r[1],t),cz=T.MathUtils.lerp(l[2],r[2],t);
+     const dx=Math.abs(probe.x-cx)/(T.MathUtils.lerp(l[3],r[3],t)+.045);
+     if(dx>=1.08||probe.z<cz-.057)continue;
+     const reach=T.MathUtils.lerp(l[4],r[4],t)*Math.sqrt(Math.max(0,1-(dx/1.08)**2));
+     const bound=.016+cz+reach;
+     if(probe.z>=bound)continue;
+     const carry=T.MathUtils.smoothstep(probe.y,profile[0][0],profile[0][0]+.04)*
+      (1-T.MathUtils.smoothstep(probe.y,profile[profile.length-1][0]-.06,profile[profile.length-1][0]));
+     shove.set(0,0,carry*Math.min(.17,bound-probe.z)*(1-T.MathUtils.smoothstep(dx,.82,1.08)));
+     apronPoint.add(shove.applyMatrix3(reverse));
+    }
+    if(settled){
+     const floor=m[1]*apronPoint.x+m[5]*apronPoint.y+m[9]*apronPoint.z+m[13];
+     if(floor<.009){
+      shove.copy(apronPoint).applyMatrix4(a.o.matrixWorld);
+      shove.y=.009;
+      apronPoint.copy(shove.applyMatrix4(apronInv));
+     }
+    }
+    if(Math.abs(apronPoint.x-x)+Math.abs(apronPoint.y-y)+Math.abs(apronPoint.z-z)>.00003)moved=true;
+    attr.setXYZ(i,apronPoint.x,apronPoint.y,apronPoint.z);
+   }
+   if(moved||a.moved){attr.needsUpdate=true;a.o.geometry.computeVertexNormals();}
+   a.moved=moved;
+  }
  }
  // The body stays lean. The armored arm gets one purposeful divergence:
  // hooked furnace shoulder, live dark apertures, and a hinged shell.
@@ -620,6 +698,7 @@ export function buildFurnaceExecutioner(scene){
    for(const o of mantleParts)o.morphTargetInfluences[0]=settled?0:Math.min(1,.74*open+.33*float);
    if(settled){clearSleeve(false);settleCloth(true);}
    else{settleCloth(false);clearSleeve(true);}
+   settleApron(settled?0:Math.min(1,open+.18*float),settled);
    for(const {hinge,q,axis,index,reach} of shutters){
     const unfold=settled?0:Math.pow(Math.max(0,Math.min(1,open)),.82+index*.52);
     hinge.quaternion.copy(q).multiply(rot.setFromAxisAngle(axis,-reach*unfold));
