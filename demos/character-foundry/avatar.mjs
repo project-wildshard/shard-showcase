@@ -442,6 +442,21 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes){
   points[i]+=mirrored*(form[0]*cheekBow+form[2]*jawHinge+form[3]*chinForm*smooth(xa,0,.018)+form[7]*alar);
   points[i+1]+=form[1]*cheekBow+form[5]*chinForm;
   points[i+2]+=form[4]*chinForm+form[6]*tipForm+.60*form[1]*cheekBow;
+  // Shape the bony orbital rim and the underlying fat pads separately.
+  // Keep vertices on the cornea aperture fixed so the lids and tear
+  // line still seal, even after changing head preset or blinking.
+  const orbitalX=xa-.0308*(1+.10*wDelta);
+  const orbitalY=y-.01126*(1+.10*(k-1));
+  const orbitRad=Math.hypot(orbitalX/.0140,orbitalY/.0082);
+  const exposed=smooth(z,.043,.063)*smooth(orbitRad,1.02,1.85);
+  const orbitalRidge=local(orbitalX,.001,.021)*local(orbitalY,.019,.008);
+  const templeDrop=local(orbitalX,.025,.014)*local(orbitalY,.008,.018);
+  const socket=local(orbitalX,.004,.016)*local(orbitalY,.0095,.0047);
+  const malar=local(orbitalX,.011,.019)*local(orbitalY,-.015,.008);
+  const tearT=local(orbitalX+.007+.45*orbitalY,0,.0046)*local(orbitalY,-.011,.007);
+  const strong=preset==='Angular'?1.29:preset==='Heart'?.75:1.;
+  points[i+2]+=exposed*strong*(.0061*orbitalRidge-.0047*socket-.0041*templeDrop+.0044*malar-.0021*tearT);
+  points[i+1]+=exposed*(.0010*orbitalRidge+.0015*malar);
   // Paired neck tendons run from the lateral jaw towards the lower
   // throat. Lift only the front plane, fade before entering the chin,
   // and leave the vertex count (including the neck bind) unchanged.
