@@ -22,8 +22,8 @@ const cropCache=new Map(),cropLocks=new Map(),browCache=new Map();
 const hairPalette=[0x211914,0x3f281a,0x692e21,0xac8351,0xa8a6a4];
 const material=(color,roughness=.72,metalness=.0)=>new T.MeshStandardMaterial({color,roughness,metalness,side:T.DoubleSide});
 function skinSurface(color,region,brow=0x211914,facialHair='Clean-shaven'){
- const m=material(color,.69);
- m.customProgramCacheKey=()=>'foundry-skin-grain-v8:'+region;
+ const m=new T.MeshPhysicalMaterial({color,roughness:.65,metalness:0,side:T.DoubleSide,ior:1.39,specularIntensity:.57,clearcoat:.12,clearcoatRoughness:.43});
+ m.customProgramCacheKey=()=>'foundry-skin-grain-v9:'+region;
  m.onBeforeCompile=sh=>{
   const faceMap=region==='face';
   if(faceMap){sh.uniforms.faceDetail={value:detailMap};sh.uniforms.browTint={value:new T.Color(brow)};sh.uniforms.beardStrength={value:facialHair==='Short beard'?1:facialHair==='Stubble'?.54:0};}
@@ -47,8 +47,8 @@ function skinSurface(color,region,brow=0x211914,facialHair='Clean-shaven'){
    float pattern=flNoise(h*61.);
    float aa=1.-smoothstep(.24,.90,length(fwidth(h))*580.);
    float grain=mix(.5,flNoise(h*580.),aa);
-   float warm=${region==='face'?'frontal*(.13*cheek+.10*nose+.22*lip)+ear*.14':'.0'};
-   diffuseColor.rgb*=mix(vec3(1.),vec3(1.11,.77,.72),warm);
+   float warm=${region==='face'?'frontal*(.10*cheek+.08*nose+.12*lip)+ear*.11':'.0'};
+   diffuseColor.rgb*=mix(vec3(1.),vec3(1.105,.79,.81),warm);
    diffuseColor.rgb*=.91+.14*pattern+.038*grain;
    ${region==='torso'?`
     float bareChest=smoothstep(.042,.085,h.z)*smoothstep(.125,.22,h.y)*(1.-smoothstep(.295,.370,h.y));
@@ -66,7 +66,15 @@ function skinSurface(color,region,brow=0x211914,facialHair='Clean-shaven'){
     float contrast=clamp(pow(max(.016,texLuma)/.080,.53),.54,1.46);
     vec3 tint=clamp(texel/max(.021,texLuma),vec3(.62,.61,.60),vec3(1.49,1.16,1.12));
     float blend=clamp(faceCoord.z,0.,1.)*smoothstep(.034,.063,h.z)*(1.-smoothstep(.069,.100,h.y))*.80;
-    diffuseColor.rgb*=mix(vec3(1.),contrast*mix(vec3(1.),tint,.51),blend);
+    // Separate broad complexion variation from pores. Olive temples,
+    // pink cheeks, and blue-violet beard zones have different hue shifts.
+    float temple=flZone(vec2(abs(h.x),h.y),vec2(.061,.036),vec2(.024,.026));
+    float chinZone=flZone(h.xy,vec2(0.,-.077),vec2(.053,.023))*frontal;
+    float nasolabial=flZone(vec2(abs(h.x),h.y),vec2(.026,-.037),vec2(.012,.022))*frontal;
+    float sun=flNoise(h*vec3(48.,68.,41.));
+    vec3 complexion=mix(vec3(1.),vec3(.91,1.025,1.035),.38*temple+.41*chinZone);
+    complexion=mix(complexion,vec3(1.08,.906,.927),frontal*(.28+.35*sun)*cheek+.23*nasolabial);
+    diffuseColor.rgb*=complexion*mix(vec3(1.),contrast*mix(vec3(1.),tint,.33),blend);
     diffuseColor.rgb*=mix(vec3(1.),vec3(.91,.78,.77),frontal*(.31*lowerOrbital+.22*upperOrbital));
     float sunPatch=(.48*cheek+.52*nose)*frontal;
     float spot=smoothstep(.69,.91,flNoise(h*vec3(405.,486.,424.)))*sunPatch;
@@ -100,7 +108,11 @@ function skinSurface(color,region,brow=0x211914,facialHair='Clean-shaven'){
    `:''}
 
   `).replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
-   roughnessFactor=clamp(roughnessFactor+.09*(pattern-.5)-${region==='face'?'.092*nose*frontal+.055*lip*frontal':'.0'},.52,.81);
+   // Oil sits around the bridge, forehead and vermilion, not across
+   // the entire face. Filter pore variation before deriving highlights.
+   float forehead=flZone(h.xy,vec2(0.,.056),vec2(.046,.032))*frontal;
+   roughnessFactor=clamp(roughnessFactor+.13*(pattern-.5)+.12*(grain-.5)
+    -${region==='face'?'(.112*nose*frontal+.074*lip*frontal+.102*forehead)+.050*cheek':'.0'},.37,.82);
   `).replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
    vec3 dpdx=dFdx(-vViewPosition),dpdy=dFdy(-vViewPosition);
    float detailMask=${region==='face'?'(.16+.77*max(cheek,nose))*frontal*(1.-.70*lip)':'0.21'};
@@ -108,7 +120,7 @@ function skinSurface(color,region,brow=0x211914,facialHair='Clean-shaven'){
     +.00010*(flNoise(h*208.)-.5)*(1.-smoothstep(.40,1.4,length(fwidth(h))*208.)));
    vec3 tx=cross(dpdy,normal),ty=cross(normal,dpdx);
    float det=dot(dpdx,tx);
-   vec3 dSurface=sign(det)*(dFdx(detailHeight)*tx+dFdy(detailHeight)*ty);
+   vec3 dSurface=sign(det)*(dFdx(detailHeight)*tx+dFdy(detailHeight)*ty)*1.14;
    normal=normalize(max(abs(det),1.e-9)*normal-dSurface);
   `);
  };
