@@ -6,7 +6,7 @@ import {executionerContact} from './executioner-contact.mjs';
 import {cleanroomEntry,CLEANROOMS} from './cleanroom-entry.mjs';
 import {temperedPlateFor} from '../executioner-look/tempered-plate.mjs';
 import {executionerProfile,guardBlendNext} from './executioner-profile.mjs';
-import {createSparFraming} from './spar-framing.mjs';
+import {allowExecutionerReadCamera,createExecutionerReadCamera,createSparFraming} from './spar-framing.mjs';
 import {EXECUTIONER,EXECUTIONER_RETURN,EXECUTIONER_STALK,EXECUTIONER_TURN,EXECUTIONER_BELLOWS,BELLOWS_BREAK,STALK_STEP,TURN_STEP,bellowsPhase,executionerPhase} from './executioner-spar.mjs';
 import {applyFoundryMaterial} from '../executioner-look/foundry-material.mjs';
 import {SIGNATURE_STRIKES,walkerStrike,walkerStrikePhase} from './walker-strike.mjs';
@@ -91,6 +91,7 @@ try{
  const framing=plantedTurn&&['clear','steady'].includes(query.get('frame'))?query.get('frame'):null;
  const detailLens=drapedShoulder&&!framing&&query.get('lens')==='detail';
  const splitView=framing?createSparFraming({steady:framing==='steady'}):null;
+ const readCamera=furnaceBody&&detailLens&&!splitView?createExecutionerReadCamera():null;
  const coast=!spar&&query.get('arena')==='breakwater';
  const shift=!spar&&query.get('trial')==='double-shift';
  const sky=coast?0x496972:furnaceBody?0x1a272d:0x172b34;
@@ -995,7 +996,16 @@ try{
   const a=cut?1:1-Math.exp(-dt*8),dx=enemy.x-p.x,dz=enemy.z-p.z;
   const bias=furnaceBody?.545:.46;
   look.lerp(goal.set(p.x+dx*bias,furnaceBody?1.01:.91,p.z+dz*bias),a);
-  const detail=splitView?.(-dx,-dz,dt,cut);
+  const safeWideRead=readCamera&&allowExecutionerReadCamera(camera.aspect);
+  if(readCamera&&!safeWideRead){
+   // Tall frames often back the camera into the foreground roof truss
+   // during Bellows. Retain the verified, fixed-angle portrait framing.
+   readCamera(0,0,0,true);
+   cameraAxis.fromArray(cameraRay);
+   delete wrap.dataset.framingYaw;
+   delete wrap.dataset.flankView;
+  }
+  const detail=(splitView??(safeWideRead?readCamera:null))?.(-dx,-dz,dt,cut);
   const ray=detail?.axis??cameraRay;
   if(detail){
    cameraAxis.fromArray(ray);
