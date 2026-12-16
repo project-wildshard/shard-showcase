@@ -1,3 +1,4 @@
+import {fitMire} from './mire-kit.mjs';
 import {fitInk} from './ink-kit.mjs';
 import {fitReefCoast,REEF_TAILORED} from './reef-tailor.mjs';
 import {fitStar} from './star-kit.mjs';
@@ -12,7 +13,7 @@ import {addLocs} from './loc-groom.mjs';
 import {addWaves} from './wave-groom.mjs';
 import {matchNeckBoundary,joinNeck} from './neck-join.mjs';
 import {fitSunExile} from './sun-exile-kit.mjs';
-import {SUN_EXILE_READY,FROST_READY,IVORY_READY,BELL_READY,TIDE_READY,STAR_READY,INK_READY} from './catalog.mjs';
+import {SUN_EXILE_READY,FROST_READY,IVORY_READY,BELL_READY,TIDE_READY,STAR_READY,INK_READY,MIRE_READY} from './catalog.mjs';
 import {bindLashes} from './lash-groom.mjs';
 import {fitLids} from './eye-motion.mjs';
 import {addFacialStrands} from './facial-groom.mjs';
@@ -949,6 +950,9 @@ export function buildAvatar(options,catalog,classes){
   const c=byId.get(id);if(!c||c.status!=='prototype')continue;
   if(c.classId==='reef-weaver'&&REEF_TAILORED.includes(slot)){
    fitReefCoast(slot,{spine,b,L,trunk,arms,legs,kit},{loft,row,fit,surface,strip,ball,material,follow});continue;
+  }
+  if(c.classId==='mire-stalker'&&MIRE_READY.includes(slot)){
+   fitMire(slot,{spine,b,L,trunk,arms,legs},{loft,row,fit,surface,strip,ball,material});continue;
   }
   if(c.classId==='ink-cartographer'&&INK_READY.includes(slot)){
    fitInk(slot,{spine,b,L,trunk,arms,legs,kit},{loft,row,fit,surface,strip,ball,material,follow});continue;

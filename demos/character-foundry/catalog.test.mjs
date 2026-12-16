@@ -6,7 +6,7 @@ test('twenty styles own three tiers of every equipment slot',()=>{
  assert.equal(CATALOG.length,360);
  assert.equal(new Set(CATALOG.map(x=>x.id)).size,360);
  for(const c of CLASSES)for(const s of SLOTS)assert.equal(CATALOG.filter(x=>x.classId===c.id&&x.slot===s).length,3);
- assert.equal(CATALOG.filter(x=>x.status==='prototype').length,90);
+ assert.equal(CATALOG.filter(x=>x.status==='prototype').length,93);
 });
 test('robes replace torso and leg slots and allow other pieces',()=>{
  const kit={body:'b',pants:'p',boots:'s',gloves:'g'};
@@ -67,4 +67,9 @@ test('all six independently modeled Ink Cartographer field slots are enabled',()
  const available=CATALOG.filter(i=>i.classId==='ink-cartographer'&&i.status==='prototype');
  assert.deepEqual(available.map(i=>i.slot).sort(),[...SLOTS].sort());
  assert(available.every(i=>i.tier===0));
+});
+
+test('Mire Stalker exposes only its original hide, reed, and gaiter geometry',()=>{
+ const items=CATALOG.filter(item=>item.classId==='mire-stalker'&&item.status==='prototype');
+ assert.deepEqual(items.map(item=>item.slot),['body','shoulders','boots']);
 });
