@@ -76,7 +76,7 @@ export function buildFurnaceExecutioner(scene){
  }));
  const fire=new T.MeshStandardMaterial({color:0x28110a,emissive:0xff6325,emissiveIntensity:.08,roughness:.77});
  const ember=new T.MeshStandardMaterial({color:0x5b1c0e,emissive:0xffae64,emissiveIntensity:.05,roughness:.69});
- const groups=new Map(), shutters=[];
+ const groups=new Map(), shutters=[],grips=[];
  const vertex=new T.Vector3(), paint=new T.Color();
  const bind=(bone,o,pivot)=>{
   scene.add(o);
@@ -280,8 +280,31 @@ export function buildFurnaceExecutioner(scene){
   limb('Worn upper sleeve','upper','throat',[[1.25,.36,.006,.057,.057],[1.38,.32,.005,.079,.071],[1.48,.284,.006,.094,.082],[1.57,.269,.004,.070,.070]]);
   limb('Bound forearm','fore','belt',[[1.046,.43,.053,.048,.057],[1.103,.407,.040,.066,.077],[1.229,.367,.019,.068,.076],[1.289,.355,.013,.066,.061]]);
   limb('Rolled articulated vambrace','fore','iron',[[1.065,.432,.059,.056,.067],[1.117,.408,.047,.079,.088],[1.207,.37,.036,.080,.097],[1.269,.356,.041,.068,.071]],-1.81,1.81);
-  sphere('Closed leather hand','hand'+side,'throat',[s*.444,1.008,.073],[.056,.068,.050]);
-  sphere('Raked striking knuckles','hand'+side,'edge',[s*.457,1.013,.105],[.048,.047,.026]);
+  // Separate articulated fingers on the existing wrist socket. The hot
+  // gauntlet snaps open during its tell, then closes as the valve falls.
+  const hand='hand'+side, hx=s*.444;
+  sphere('Padded leather gauntlet palm',hand,'throat',[hx,1.014,.065],[.049,.064,.041]);
+  const knuckles=(u,v)=>{
+   const q=2*u-1;
+   return [hx+.058*q,1.036-.052*v-.013*q*q,.097+.027*(1-q*q)*Math.sin(Math.PI*.78*v)];
+  };
+  surf('Raked iron gauntlet bridge',hand,'iron',knuckles,18,9);
+  tube('Copper knuckle guard bevel',hand,'brass',Array.from({length:9},(_,i)=>knuckles(i/8,.97)),.0039);
+  for(let digit=0;digit<4;digit++){
+   const x=hx+s*(digit-1.5)*.023,y=.987-.005*Math.abs(digit-1.15),z=.088-.008*(digit%3);
+   const name='Gauntlet digit '+side+digit, hinge=new T.Group();
+   hinge.name=name;hinge.position.set(x,y,z);hinge.userData.p=hinge.position.toArray();
+   bind(hand,hinge,name);
+   const q=hinge.quaternion.clone(), arc=.044-.005*Math.abs(digit-1);
+   tube('Lapped leather finger',hand,'throat',[[x,y+.010,z],[x+s*.003,y-.027,z+.009],[x+s*.002,y-arc,z-.009],[x-s*.001,y-.032,z-.030]],.0131,name);
+   const nail=(u,v)=>{
+    const g=2*u-1;
+    return [x+.0137*g,y-.007-.026*v-.008*g*g,z+.016+.004*Math.sin(Math.PI*v)*(1-g*g)];
+   };
+   surf('Forged finger articulation cap',hand,s>0?'iron':'edge',nail,9,6,name);
+   if(s>0){const spread=(digit-1.5)*.12;grips.push({hinge,q,axis:new T.Vector3(1,spread,spread*.57).normalize(),reach:.49+.074*(3-digit)});}
+  }
+  tube('Two-piece wrapped thumb',hand,'belt',[[hx-s*.037,1.028,.065],[hx-s*.065,1.001,.075],[hx-s*.060,.978,.064],[hx-s*.038,.971,.055]],.016);
   limb('Heavy diagonal breeches','thigh','throat',[[.53,.17,.025,.065,.077],[.66,.158,.004,.070,.088],[.83,.136,0,.104,.119],[1.008,.116,-.002,.108,.114]]);
   limb('Cased thigh cop','thigh','iron',[[.63,.167,.008,.059,.088],[.73,.146,.017,.095,.103],[.89,.132,.027,.101,.113],[.947,.107,.011,.075,.076]],-1.35,1.35);
   limb('Tapered roughout gaiter','shin','belt',[[.076,.205,-.004,.064,.057],[.167,.195,-.008,.064,.063],[.386,.177,.003,.082,.087],[.548,.167,.024,.064,.074]]);
@@ -363,6 +386,10 @@ export function buildFurnaceExecutioner(scene){
  bind('upperL',exhaust);
  return {
   update(open,heat,settled,float=0,phase=0){
+   const fingers=settled?0:Math.min(1,open*1.24);
+   for(const {hinge,q,axis,reach} of grips){
+    hinge.quaternion.copy(q).multiply(rot.setFromAxisAngle(axis,-fingers*reach));
+   }
    let live=false;
    for(let k=0;k<count;k++){
     const e=(phase-.84-(k*29%count)*.015)/(.36+(k*19%17)*.012);
