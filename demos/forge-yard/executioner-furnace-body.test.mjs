@@ -431,6 +431,15 @@ test('the flank ribs separate from the breast during Bellows and fully close on 
  const state=leaves.map(l=>({q:l.quaternion.clone(),p:l.position.clone()}));
  const swing=()=>leaves.map((l,i)=>l.quaternion.angleTo(state[i].q));
  assert(leaves.every(l=>l.parent.name==='Pressure visual pivot chest'));
+ scene.updateMatrixWorld(true,true);
+ const casting=scene.getObjectByName('Drawn and dished chest casting');
+ for(let i=0;i<3;i++){
+  const recess=scene.getObjectByName('Dark bed behind the relief leaf '+i);
+  const pos=recess.geometry.attributes.position, center=31*4+15;
+  const origin=new T.Vector3(pos.getX(center),pos.getY(center),.7);
+  const hit=new T.Raycaster(origin,new T.Vector3(0,0,-1)).intersectObjects([casting,recess])[0];
+  assert.equal(hit?.object,recess,'a real cutout puts the hot iron behind the surface of the chest');
+ }
  assert(scale.every(m=>!m.visible));
  body.update(.72,.3,false,0,.79);
  assert(swing().every(a=>a>.37));

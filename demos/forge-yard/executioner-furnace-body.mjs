@@ -172,7 +172,7 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
   }
   return o;
  };
- const surf=(name,bone,finish,fn,n=20,m=12,hinge)=>{
+ const surfaceGrid=(fn,n=20,m=12)=>{
   const p=[],ind=[],wear=[];
   for(let j=0;j<=m;j++)for(let i=0;i<=n;i++){
    const u=i/n,v=j/m;
@@ -181,8 +181,9 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
   }
   for(let j=0;j<m;j++)for(let i=0;i<n;i++){const a=j*(n+1)+i;ind.push(a,a+1,a+n+2,a,a+n+2,a+n+1);}
   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('forgeWear',new T.Float32BufferAttribute(wear,1));g.setIndex(ind);g.computeVertexNormals();
-  return add(name,bone,g,finish,hinge);
+  return g;
  };
+ const surf=(name,bone,finish,fn,n=20,m=12,hinge)=>add(name,bone,surfaceGrid(fn,n,m),finish,hinge);
  // Cross-section rows: height, x, center z, half width, half depth.
  const rails=(name,bone,finish,rows,a=-Math.PI,b=Math.PI,n=21,hinge)=>{
   const g=surf(name,bone,finish,(u,v)=>{
@@ -444,7 +445,18 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
   return [q*breadth(v)-.015*(1-v),1.137+.434*v+.025*k*(1-v)-upperCut-cut+flare,
    .089+rib+crown+spine-.019*(v-.44)**2+.012*Math.sin(3.9*q)*v];
  };
- surf('Drawn and dished chest casting','chest','iron',keel,38,28);
+ const flankVent=(u,i)=>{
+  const x=(u-.752)/.133,wide=Math.sqrt(Math.max(0,1-x*x));
+  const mid=.354+i*.168+.016*Math.sin(Math.PI*.5*x);
+  return [mid-.048*wide,mid+.052*wide,wide];
+ };
+ const bodyBands=[];
+ for(let i=0;i<4;i++)bodyBands.push(surfaceGrid((u,t)=>{
+  const a=i?flankVent(u,i-1)[1]:0,b=i<3?flankVent(u,i)[0]:1;
+  return keel(u,T.MathUtils.lerp(a,b,t));
+ },76,10));
+ add('Drawn and dished chest casting','chest',mergeGeometries(bodyBands),'iron');
+ for(const g of bodyBands)g.dispose();
  for(const v of [.01,.998])surf('Turned rim of the chest casting','chest','casing',(u,d)=>{
   const [x,y,z]=keel(u,v);
   return [x*(1-.034*d),y+(v<.5?.014:-.016)*d,z-.030*d];
@@ -462,30 +474,30 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
   const hinge=new T.Group(),name='Flank relief leaf '+i;
   hinge.name=name;hinge.position.fromArray(anchor);hinge.userData.p=anchor;
   bind('chest',hinge,name);
-  const shell=(u,v)=>{
-   const row=lower+.148*v+.018*Math.sin(Math.PI*u);
-   const tab=.610+.275*Math.sin(u*Math.PI*.5);
-   const [x,y,z]=keel(tab,row);
-   return [x+.016*u**2,y+.028*u+.022*Math.sin(Math.PI*v)*u,
-    z+.009+.019*Math.sin(Math.PI*v)**.77+.016*u];
+  const reveal=(u,v,depth=0)=>{
+   const t=.619+.266*u,[a,b]=flankVent(t,i);
+   const [x,y,z]=keel(t,T.MathUtils.lerp(a,b,v));
+   return [x,y,z-depth];
   };
-  surf('Curved outer flank rib '+i,'chest','tempered',shell,27,14,name);
+  const shell=(u,v)=>{
+   const t=.605+.299*u,[a,b]=flankVent(t,i),round=Math.sin(Math.PI*v)**.68;
+   const [x,y,z]=keel(t,T.MathUtils.lerp(a-.018,b+.020,v));
+   return [x,y,z+.006+.010*round+.007*u];
+  };
+  surf('Curved outer flank rib '+i,'chest','tempered',shell,33,14,name);
   surf('Turned edge of the flank rib '+i,'chest','casing',(u,v)=>{
    const [x,y,z]=shell(u,.03);
-   return [x-.014*v*u,y+.012*v,z-.024*v];
-  },25,5,name);
+   return [x-.006*v*u,y+.005*v,z-.011*v];
+  },29,6,name);
   tube('Low burnish on the rib edge '+i,'chest','charcoal',
-   Array.from({length:14},(_,j)=>shell(j/13,.05)),.0027,name);
-  // Fuel-colored iron is *behind* the leaves. No glow is painted over
-  // the closed face, and the fixed housing does not punch outward.
-  surf('Dark bed behind the relief leaf '+i,'chest','soot',(u,v)=>{
-   const [x,y,z]=shell(.14+.83*u,.10+.80*v);
-   return [x-.007,y-.012,z-.015];
-  },17,8);
-  const emberbed=surf('Furnace scale inside the relief cavity '+i,'chest','fire',(u,v)=>{
-   const [x,y,z]=shell(.23+.63*u,.24+.50*v);
-   return [x-.006,y-.013,z-.012];
-  },17,7);
+   Array.from({length:17},(_,j)=>shell(j/16,.05)),.0019,name);
+  for(const edge of [0,1])surf('Cut thickness inside the breast '+i,'chest','charcoal',(u,v)=>{
+   const [x,y,z]=reveal(u,edge);
+   return [x,y+(edge?-1:1)*.0045*v,z-.024*v];
+  },30,7);
+  surf('Dark bed behind the relief leaf '+i,'chest','soot',(u,v)=>reveal(u,v,.026),30,9);
+  const emberbed=surf('Furnace scale inside the relief cavity '+i,'chest','fire',(u,v)=>
+   reveal(.06+.88*u,.095+.81*v,.022),30,8);
   emberbed.visible=false;
   const axis=new T.Vector3(-.33,.925,.19).normalize();
   reliefLeaves.push({hinge,q:hinge.quaternion.clone(),i,axis,reveal:emberbed,
