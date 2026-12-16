@@ -1,3 +1,4 @@
+import {bindJointSurface} from './joint-surface.mjs';
 import {fitBell} from './bell-kit.mjs';
 import {addTopknot} from './knot-groom.mjs';
 import {fitIvory} from './ivory-kit.mjs';
@@ -777,6 +778,7 @@ function anatomicalUpper(spine,mat,b,L,arms,gloveMat,covered,sleeveMat,shortSlee
  mesh(spine,g,sections.map(([material])=>material));
  neckPairs??=matchNeckBoundary(referenceHead,referenceIndices,upperReference.positions,upperReference.indices);
  const neckJoin=joinNeck(head,g,neckPairs);
+ const softenJointSurface=bindJointSurface(data,index);
  const tmp=new T.Vector3(),blend=new T.Vector3(),mats=[[],[]];
  let poseKey='';
  return {frame(){
@@ -802,6 +804,7 @@ function anatomicalUpper(spine,mat,b,L,arms,gloveMat,covered,sleeveMat,shortSlee
    }
    blend.toArray(vertex,i*3);
   }
+  softenJointSurface(vertex);
   neckJoin?.seal();g.attributes.position.needsUpdate=true;g.computeVertexNormals();neckJoin?.shade();g.computeBoundingSphere();
  }};
 }
