@@ -36,7 +36,8 @@ const hairPalette=[0x211914,0x3f281a,0x692e21,0xac8351,0xa8a6a4];
 const material=(color,roughness=.72,metalness=.0)=>new T.MeshStandardMaterial({color,roughness,metalness,side:T.DoubleSide});
 function skinSurface(color,region,brow=0x211914,facialHair='Clean-shaven',hero=false,mouthWidth=.027,browShape=[.017,.0362,.0041,0]){
  const m=new T.MeshPhysicalMaterial({color,roughness:.65,metalness:0,side:T.DoubleSide,ior:1.39,specularIntensity:.57,clearcoat:.12,clearcoatRoughness:.43});
- m.customProgramCacheKey=()=>'foundry-skin-grain-v15:'+region+':'+hero;
+ m.envMapIntensity=region==='face'?.79:.92;
+ m.customProgramCacheKey=()=>'foundry-skin-grain-v16:'+region+':'+hero;
  m.onBeforeCompile=sh=>{
   const faceMap=region==='face';
   if(faceMap){sh.uniforms.browShape={value:new T.Vector4(...browShape)};sh.uniforms.mouthWidth={value:mouthWidth};sh.uniforms.faceDetail={value:detailMap};sh.uniforms.browTint={value:new T.Color(brow)};sh.uniforms.beardStrength={value:facialHair==='Short beard'?1:facialHair==='Stubble'?.54:0};}
@@ -93,6 +94,17 @@ function skinSurface(color,region,brow=0x211914,facialHair='Clean-shaven',hero=f
     complexion=mix(complexion,vec3(1.08,.906,.927),frontal*(.28+.35*sun)*cheek+.23*nasolabial);
     diffuseColor.rgb*=complexion*mix(vec3(1.),mix(vec3(photo),ratio,.14),blend);
     diffuseColor.rgb*=mix(vec3(1.),vec3(.91,.78,.77),frontal*(.31*lowerOrbital+.22*upperOrbital));
+    // Independently model washed warmth and underlying pigment. Canvas
+    // detail is not used as a substitute for the cheek and nose mesh.
+    float chinEdge=flZone(vec2(abs(h.x),h.y),vec2(.044,-.059),vec2(.032,.019))*frontal;
+    float nostril=flZone(vec2(abs(h.x),h.y),vec2(.014,-.025),vec2(.009,.006))*frontal;
+    float zygomatic=flZone(vec2(abs(h.x),h.y),vec2(.054,-.010),vec2(.024,.014))*frontal;
+    float barrier=flNoise(h*vec3(131.,109.,116.));
+    float uneven=flNoise(h*vec3(74.,82.,65.));
+    float capillary=(.196+.26*uneven)*zygomatic+.28*nostril+.14*temple*barrier;
+    vec3 localSkin=mix(vec3(1.),vec3(1.10,.870,.899),capillary);
+    localSkin=mix(localSkin,vec3(.917,1.027,1.049),chinEdge*(.21+.19*barrier));
+    diffuseColor.rgb*=localSkin;
     float sunPatch=(.48*cheek+.52*nose)*frontal;
     float spot=smoothstep(.69,.91,flNoise(h*vec3(405.,486.,424.)))*sunPatch;
     float spotAA=1.-smoothstep(.30,1.25,length(fwidth(h))*440.);
@@ -147,10 +159,10 @@ function skinSurface(color,region,brow=0x211914,facialHair='Clean-shaven',hero=f
    // the entire face. Filter pore variation before deriving highlights.
    float forehead=flZone(h.xy,vec2(0.,.056),vec2(.046,.032))*frontal;
    roughnessFactor=clamp(roughnessFactor+.13*(pattern-.5)+.12*(grain-.5)
-    -${region==='face'?'(.112*nose*frontal+.074*lip*frontal+.102*forehead)+.050*cheek':'.0'},.37,.82);
+    -${region==='face'?'(.083*nose*frontal+.062*lip*frontal+.088*forehead)+.042*cheek':'.0'},.37,.82);
   `).replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
    vec3 dpdx=dFdx(-vViewPosition),dpdy=dFdy(-vViewPosition);
-   float detailMask=${region==='face'?'(.16+.77*max(cheek,nose))*frontal*(1.-.70*lip)':'0.21'};
+   float detailMask=${region==='face'?'(.18+.79*max(cheek,nose))*frontal*(1.-.70*lip)':'0.21'};
    float detailHeight=detailMask*((grain-.50)*.00011
     +.00010*(flNoise(h*208.)-.5)*(1.-smoothstep(.40,1.4,length(fwidth(h))*208.)));
    vec3 tx=cross(dpdy,normal),ty=cross(normal,dpdx);
