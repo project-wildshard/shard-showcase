@@ -1,4 +1,5 @@
 export const SLOTS=['body','pants','robe','gloves','shoulders','boots'];
+export const SUN_EXILE_READY=Object.freeze(['body','shoulders','gloves']);
 const classes=[
  ['ironward','Ironward','Bastion plate','Cuirass','Chausses','Guardcoat','Gauntlets','Pauldrons','Sabatons','plate',0xa78652,0x3b464b],
  ['thornrunner','Thornrunner','Briar leathers','Jack','Leggings','Mantlecoat','Bracers','Leaf guards','Trail boots','leather',0x9a8757,0x384832],
@@ -22,6 +23,6 @@ const classes=[
  ['star-archivist','Star Archivist','Astral brocade','Brocade vest','Gathered trousers','Archive robe','Star cuffs','Astral mantle','Archive shoes','robe',0xc3a86d,0x393752],
 ];
 export const CLASSES=classes.map(([id,name,style,...rest])=>({id,name,style,labels:rest.slice(0,6),family:rest[6],metal:rest[7],cloth:rest[8]}));
-export const CATALOG=CLASSES.flatMap(c=>SLOTS.flatMap((slot,i)=>['Field','Masterwork','Relic'].map((grade,tier)=>({id:c.id+'-'+slot+'-'+tier,classId:c.id,style:c.style,slot,tier,name:grade+' '+c.name+' '+c.labels[i],status:tier===0&&(['ironward','thornrunner','glass-oracle','salt-marshal','ember-smith','hollow-monk','reef-weaver','moon-cantor'].includes(c.id))?'prototype':'planned'}))));
+export const CATALOG=CLASSES.flatMap(c=>SLOTS.flatMap((slot,i)=>['Field','Masterwork','Relic'].map((grade,tier)=>({id:c.id+'-'+slot+'-'+tier,classId:c.id,style:c.style,slot,tier,name:grade+' '+c.name+' '+c.labels[i],status:tier===0&&((c.id==='sun-exile'&&SUN_EXILE_READY.includes(slot))||['ironward','thornrunner','glass-oracle','salt-marshal','ember-smith','hollow-monk','reef-weaver','moon-cantor'].includes(c.id))?'prototype':'planned'}))));
 export const CONFLICTS={robe:['body','pants'],body:['robe'],pants:['robe']};
 export function equip(kit,item){const next={...kit};for(const slot of CONFLICTS[item.slot]||[])delete next[slot];next[item.slot]=item.id;return next;}

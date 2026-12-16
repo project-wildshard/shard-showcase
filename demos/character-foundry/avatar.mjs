@@ -1,3 +1,5 @@
+import {fitSunExile} from './sun-exile-kit.mjs';
+import {SUN_EXILE_READY} from './catalog.mjs';
 import {fitLids} from './eye-motion.mjs';
 import {addFacialStrands} from './facial-groom.mjs';
 import {addBraids} from './braid-groom.mjs';
@@ -533,7 +535,7 @@ function formFace(p,s,f,hair,hue,preset,facialHair){
 // Bind the contiguous clavicle, deltoid, elbow and wrist skin to
 // our common equipment pivots. Segment remapping brings the source
 // A-pose onto the same sockets as the original wardrobe rig.
-function anatomicalUpper(spine,mat,b,L,arms,gloveMat,covered,sleeveMat){
+function anatomicalUpper(spine,mat,b,L,arms,gloveMat,covered,sleeveMat,shortSleeve){
  const data=upperReference.positions,index=upperReference.indices,sculpt=(b.feminine?femaleMorph:maleMorph).positions;
  const count=data.length/3,vertex=new Float32Array(data.length),weights=[],locals=[];
  const names=['shaft','hinge','palm'];
@@ -605,7 +607,10 @@ function anatomicalUpper(spine,mat,b,L,arms,gloveMat,covered,sleeveMat){
   },0)/3;
   const sleeve=tri.reduce((sum,i)=>sum+weights[i].rw[1]+weights[i].rw[2],0)/3;
   if(gloveMat&&palm>.28)gloveIndex.push(...tri);
-  else if(sleeveMat&&sleeve>.54&&palm<.52)sleeveIndex.push(...tri);
+  else if(sleeveMat&&palm<.52){
+   const upper=tri.reduce((sum,i)=>sum+weights[i].rw[1],0)/3;
+   if(shortSleeve?upper>.63:sleeve>.54)sleeveIndex.push(...tri);else skinIndex.push(...tri);
+  }
   else skinIndex.push(...tri);
  }
  const sections=[[mat,skinIndex]];
@@ -678,11 +683,15 @@ export function buildAvatar(options,catalog,classes){
  const byClass=new Map(classes.map(c=>[c.id,c]));
  const gloveStyle=byClass.get(byId.get(kit.gloves)?.classId);
  const gloveMat=gloveStyle?material(gloveStyle.family==='plate'?0x434b4c:gloveStyle.cloth,.83,gloveStyle.family==='plate'?.17:0):null;
- const sleeveMat=(kit.body==='salt-marshal-body-0'||kit.robe==='salt-marshal-robe-0')?finish(0x28394a,'cloth'):null;
- const naturalUpper=anatomicalUpper(spine,SK,b,L,arms,gloveMat,Boolean(kit.body||kit.robe),sleeveMat);
+ const shortSleeve=kit.body==='sun-exile-body-0';
+ const sleeveMat=shortSleeve?finish(0x6a3e31,'cloth'):(kit.body==='salt-marshal-body-0'||kit.robe==='salt-marshal-robe-0')?finish(0x28394a,'cloth'):null;
+ const naturalUpper=anatomicalUpper(spine,SK,b,L,arms,gloveMat,Boolean(kit.body||kit.robe),sleeveMat,shortSleeve);
  const fit=(rows,dx,dz)=>rows.map(([y,x,z,d,c])=>row(y,x+dx,z+dz,d,c));
  for(const [slot,id] of Object.entries(kit)){
   const c=byId.get(id);if(!c||c.status!=='prototype')continue;
+  if(c.classId==='sun-exile'&&SUN_EXILE_READY.includes(slot)){
+   fitSunExile(slot,{spine,b,L,trunk,arms},{loft,row,fit,surface,strip,ball,material});continue;
+  }
   const style=byClass.get(c.classId),plate=style.family==='plate',thorn=style.id==='thornrunner',oracle=style.id==='glass-oracle',marshal=style.id==='salt-marshal',smith=style.id==='ember-smith',monk=style.id==='hollow-monk',reef=style.id==='reef-weaver',moon=style.id==='moon-cantor';
   const C=finish(style.cloth,'cloth'),P=finish(plate?0x57656b:style.cloth,plate?'steel':reef?'pearl':smith?'hide':'cloth'),Tg=material(style.metal,.53,plate?.58:reef?.35:.08),D=finish(plate?0x323b40:moon?0x302738:reef?0x274e49:0x492e25,plate?'steel':'hide');
   const scalelet=(p,x,y,z,sx,sy)=>{const v=ball(p,Tg,x,y,z,sx,sy,.007);v.rotation.z=-x*.8;return v;};
