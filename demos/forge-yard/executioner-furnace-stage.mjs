@@ -1,3 +1,4 @@
+import {addExecutionerMeltBay} from './executioner-melt-bay.mjs';
 // Opt-in encounter lighting and dressing. No authored collision changes.
 import * as T from 'three';
 
@@ -93,7 +94,7 @@ export function createExecutionerFurnaceStage(scene){
    put(paneGeo,(i+j*7)%5===1?clip:glass,-.98+.655*i,-.409+.818*j,.050,.599,.754,1);
   }
  };
- for(const x of [-6.25,-2.65,.95,4.55]){
+ for(const x of [-2.65,.95,4.55]){
   lightWindow(x,3.72,-9.63);
   box(x,2.69,-9.69,2.7,.23,.42);
   box(x+1.66,2.38,-9.69,.19,4.75,.21);
@@ -107,6 +108,7 @@ export function createExecutionerFurnaceStage(scene){
   t.position.set(x,y,z);t.scale.set(w,h,d);t.updateMatrix();frames.setMatrixAt(i,t.matrix);
  }
  stage.add(frames);
+ addExecutionerMeltBay(stage);
  // A little suspended forge dust, feathered along the actual direction
  // from the high windows. Keep it behind the playable fight and far
  // dimmer than the mask; no bright full-screen fog or gameplay cues.

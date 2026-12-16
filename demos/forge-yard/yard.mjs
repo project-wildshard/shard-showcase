@@ -59,7 +59,7 @@ try{
  const spar=query.get('opponent')==='executioner';
  const cleanroom=spar?cleanroomEntry(query):null;
  const furnaceBody=cleanroom==='featured'&&query.get('skin')==='furnace';
- const heroPreset=query.get('hero')??(cleanroom?'work-armor':'base');
+ const heroPreset=query.get('hero')??(cleanroom&&!furnaceBody?'work-armor':'base');
  const heroArmor=['work-armor','floodline','kiln-surveyor','tidemark-salvager','estuary-courier'].includes(heroPreset)?heroPreset:null;
  const returning=spar&&query.get('recovery')==='step';
  const requestedCostume=query.get('costume');

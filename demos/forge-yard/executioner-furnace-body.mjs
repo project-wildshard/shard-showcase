@@ -146,13 +146,18 @@ export function buildFurnaceExecutioner(scene){
  // The approved target has a draped hood and a narrow pale brow, not a
  // full white hockey mask. Cut the dark planes into it before adding steel.
  const shroud=(u,v)=>{
-  const a=.52+u*(Math.PI*2-1.04);
-  const t=Math.sin(Math.PI*.82*v), sag=.099*v**2;
-  const w=.157-.061*v+.061*t-.125*v**8;
-  const d=.120+.045*t-.108*v**6;
-  const folds=(.014*Math.sin(5*a+3*v)+.008*Math.cos(8*a-4*v))*Math.sin(Math.PI*v)**1.14;
-  const front=Math.max(0,Math.cos(a));
-  return [(w+folds)*Math.sin(a)-.015*v*v,1.492+.478*v+.052*t*front-.032*(1-v)*Math.sin(a),-.030-sag+(d+folds*.70)*Math.cos(a)+.055*front*(1-v*v)];
+  const a=.68+u*(Math.PI*2-1.36);
+  const top=T.MathUtils.smoothstep(v,.575,1);
+  const dome=Math.sqrt(Math.max(.00009,1-top*top));
+  const gather=.78+.22*Math.sin(Math.PI*v*.63);
+  const w=(.178-.019*v)*dome*gather;
+  const d=(.152+.018*v)*dome;
+  const foldEnergy=Math.sin(Math.PI*v)**1.13;
+  const folds=(.015*Math.sin(5*a+3.2*v)+.012*Math.cos(8*a-2.5*v))*foldEnergy;
+  const front=Math.max(0,Math.cos(a)), clothEase=(1-v)*(1-v);
+  return [(w+folds)*Math.sin(a)-.011*v,
+   1.496+.453*v+.028*front*Math.sin(Math.PI*v)-.037*clothEase*Math.sin(a),
+   -.033-.038*v*v+(d+folds*.68)*Math.cos(a)+.037*front*clothEase];
  };
  surf('Tailored swept furnace hood','head','throat',shroud,43,26);
  for(const u of [0,1]){
@@ -161,13 +166,16 @@ export function buildFurnaceExecutioner(scene){
   const bias=u<.5?-1:1;
   surf('Hood temple return','head','throat',(u,v)=>{
    const [x,y,z]=shroud(bias<0?0:1,v);
-   return [x-bias*u*.043*(1-.52*v),y+.014*u,z+.009*u];
+   return [x-bias*u*.041*(1-.58*v),y+.012*u,z+.011*u];
   },8,22);
  }
  for(const u of [.32,.53,.70])tube('Long thread seam following the cowl fold','head','casing',Array.from({length:13},(_,j)=>shroud(u+.035*Math.sin(j/6),.14+.74*j/12)),.0026);
  const crown=(u,v)=>{
   const q=2*u-1,k=Math.abs(q);
-  return [q*(.103-.021*v),1.812+.101*v-.034*k-.011*q,.137+.053*(1-k)-.048*v*v];
+  const dome=Math.sqrt(Math.max(0,1-q*q));
+  const worn=.003*Math.cos(13*q+.8*v)*Math.sin(Math.PI*v);
+  return [q*(.107-.027*v),1.808+.110*v-.032*q*q-.011*q,
+   .137+.055*dome-.041*v*v+worn];
  };
  surf('Scorched ivory forehead','head','ivory',crown,24,16);
  tube('Scoured lower edge of enamel','head','edge',Array.from({length:13},(_,j)=>crown(j/12,0)),.004);
@@ -182,7 +190,7 @@ export function buildFurnaceExecutioner(scene){
    return [q*w,y-.014*v-.024*q*q+.008*q,.157+.037*(1-q*q)-.005*row+.010*v];
   };
   surf('Rounded mask breathing slat','head','iron',section,20,5);
-  tube('Flush collar of worn visor metal','head','edge',Array.from({length:11},(_,j)=>section(j/10,0)),.0026);
+  tube('Flush collar of worn visor metal','head',row===1?'edge':'casing',Array.from({length:11},(_,j)=>section(j/10,0)),.0026);
  }
  rails('Mail hood leather backing','neck','throat',[[1.50,0,0,.155,.108],[1.59,-.005,0,.132,.125],[1.667,-.009,-.005,.122,.114]]);
  // One indexed surface per metal, not a draw per link. Thin blackened
@@ -249,12 +257,19 @@ export function buildFurnaceExecutioner(scene){
  // Two oversized folds, not random ripples. The front part is tailored to
  // the moving apron; the cloth-side shoulder drops diagonally at the back.
  const mantle=(u,v)=>{
-  const a=-.20+4.27*u, rear=Math.max(0,-Math.cos(a));
-  const fold=(.038*Math.sin(5.7*a+1.6*v)+.022*Math.cos(8.6*a-2.8*v))*v;
-  const span=.103+(.244+.117*rear)*Math.sin(v*1.35)+fold;
-  const f=Math.sin(Math.PI*u)**1.1,drop=(.105+.29*f+.32*rear+.052*Math.sin(a)**2)*v**1.31;
-  const hem=(.028*Math.cos(7*u)+.017*Math.sin(23*u)+.012*Math.cos(41*u))*v**4;
-  return [-.060-span*Math.sin(a),1.659-.034*Math.sin(a)-drop+hem,span*Math.cos(a)-.094*v*rear+.046*v*Math.max(0,Math.cos(a))];
+  const a=-.32+4.46*u;
+  const shoulder=Math.max(0,Math.sin(a)),rear=Math.max(0,-Math.cos(a)),front=Math.max(0,Math.cos(a));
+  const ease=Math.sin(Math.PI*.49*v),soft=v*v*(3-2*v);
+  const tuck=Math.exp(-Math.pow((a-.78+.24*v)/.36,2));
+  const gather=Math.exp(-Math.pow((a-2.90-.32*v)/.42,2));
+  const saddle=(.124+.013*Math.cos(2.4*a))*(1-v)+(.211+.094*shoulder+.077*rear)*ease;
+  const folds=(.025*Math.sin(7.1*a+.85*v)+.013*Math.sin(11.4*a-2.4*v))*(.28+.72*soft);
+  const r=saddle+folds+.044*tuck*Math.sin(Math.PI*v)-.023*gather*v;
+  const drop=(.155+.29*shoulder+.447*rear+.055*front)*Math.pow(v,1.33);
+  const stitchPull=(.025*tuck-.035*gather)*Math.sin(Math.PI*.83*v);
+  const hem=(.018*Math.cos(8*u)+.012*Math.sin(19*u)+.008*Math.cos(43*u))*v**4;
+  return [-.054-r*Math.sin(a),1.661-.044*Math.sin(a)-drop+hem+stitchPull,
+   r*Math.cos(a)-.062*rear*v+.088*front*soft];
  };
  const rearTail=(u,v)=>{
   const a=2.39+u*1.67, lateral=Math.sin(a);

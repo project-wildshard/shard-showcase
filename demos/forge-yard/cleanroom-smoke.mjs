@@ -16,7 +16,11 @@ try{
   const p=await browser.newPage({viewport:{width,height},hasTouch:touch,isMobile:touch,deviceScaleFactor:1});
   p.setDefaultTimeout(95000);
   const errors=[];p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
-  const url=new URL(origin);url.search=new URLSearchParams({study:'executioner',attempt,hero:process.env.CLEANROOM_HERO??'work-armor'});
+  const requestedHero=process.env.CLEANROOM_HERO;
+  const url=new URL(origin);url.search=new URLSearchParams({study:'executioner',attempt});
+  if(requestedHero!=='default')url.searchParams.set('hero',requestedHero??'work-armor');
+  const expectedHero=requestedHero==='default'&&process.env.CLEANROOM_SKIN==='furnace'?'base':
+   requestedHero==='default'?'work-armor':requestedHero??'work-armor';
   if(process.env.CLEANROOM_SKIN)url.searchParams.set('skin',process.env.CLEANROOM_SKIN);
   const root=p.locator('#yard'),read=()=>root.evaluate(e=>({...e.dataset}));
   const health=async(id)=>+await p.locator('#'+id+'-hp').textContent();
@@ -64,7 +68,7 @@ try{
   assert.equal(selected.state,'ready',errors.join('; '));
   assert.equal(selected.cleanroom,attempt);
   if(process.env.CLEANROOM_SKIN==='furnace')assert.equal(selected.executionerSkin,'furnace');
-  assert.equal(selected.heroArmor,process.env.CLEANROOM_HERO==='base'?undefined:'work-armor');
+  assert.equal(selected.heroArmor,expectedHero==='base'?undefined:expectedHero);
   assert.equal(selected.weaponSocket,'grip_R');
   assert.equal(selected.lens,'detail');
   assert.equal(await health('hero'),120);assert.equal(await health('enemy'),57);
