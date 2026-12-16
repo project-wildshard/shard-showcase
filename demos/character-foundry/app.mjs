@@ -113,4 +113,20 @@ const line=()=>{
 q('#count').textContent=CLASSES.length+' styles · '+CATALOG.length+' catalog entries · '+available.length+' v1 try-on pieces';
 new ResizeObserver(()=>{const w=mount.clientWidth,h=mount.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}).observe(mount);
 refresh();const start=performance.now();
-renderer.setAnimationLoop(now=>{avatar.pose((now-start)*.0045,state.walk);contact.update();controls.update();renderer.render(scene,camera);});
+let visibleFrame=true,lastRender=-Infinity,dragging=false,needsPaint=true;
+new IntersectionObserver(entries=>{
+ visibleFrame=entries.some(e=>e.isIntersecting);needsPaint=true;
+},{threshold:0}).observe(mount);
+document.addEventListener('visibilitychange',()=>{needsPaint=true;});
+controls.addEventListener('start',()=>{dragging=true;needsPaint=true;});
+controls.addEventListener('end',()=>{dragging=false;});
+controls.addEventListener('change',()=>{needsPaint=true;});
+renderer.setAnimationLoop(now=>{
+ if(!visibleFrame||document.hidden)return;
+ // The undecorated idle and cloth spring previews don't need 120Hz on
+ // a small phone. Interacting with the camera bypasses the idle cap.
+ const interval=dragging?0:state.walk?1000/48:1000/30;
+ if(!needsPaint&&now-lastRender<interval)return;
+ avatar.pose((now-start)*.0045,state.walk);contact.update();controls.update();
+ renderer.render(scene,camera);needsPaint=false;lastRender=now;
+});
