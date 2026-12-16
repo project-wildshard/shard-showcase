@@ -6,7 +6,7 @@ test('twenty styles own three tiers of every equipment slot',()=>{
  assert.equal(CATALOG.length,360);
  assert.equal(new Set(CATALOG.map(x=>x.id)).size,360);
  for(const c of CLASSES)for(const s of SLOTS)assert.equal(CATALOG.filter(x=>x.classId===c.id&&x.slot===s).length,3);
- assert.equal(CATALOG.filter(x=>x.status==='prototype').length,121);
+ assert.equal(CATALOG.filter(x=>x.status==='prototype').length,123);
 });
 test('robes replace torso and leg slots and allow other pieces',()=>{
  const kit={body:'b',pants:'p',boots:'s',gloves:'g'};
@@ -103,6 +103,6 @@ test('every class ships six editable field items without counting planned grades
 
 test('Masterwork Ironward has dedicated body art without replacing field defaults',()=>{
  const items=CATALOG.filter(i=>i.tier>0&&i.status==='prototype');
- assert.deepEqual(items.map(i=>i.id),['ironward-body-1']);
+ assert.deepEqual(items.map(i=>i.id),['ironward-body-1','ironward-pants-1','ironward-shoulders-1']);
  assert.equal(fieldLoadout('ironward').body,'ironward-body-0');
 });

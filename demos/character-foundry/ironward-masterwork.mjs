@@ -3,12 +3,80 @@ import {finish} from './garment-finish.mjs';
 // The bastion masterwork uses a fitted, bevelled rib cage with three
 // articulated waist bands. Engraving follows the curved panel in its
 // local coordinates rather than floating on the wearer.
-export function fitBastion({spine,b,L,trunk,arms},{loft,row,fit,surface,strip,ball,material}){
+export function fitBastion(slot,{spine,b,L,trunk,arms,legs,kit},{loft,row,fit,surface,strip,ball,material}){
  const steel=finish(0x565e65,'steel'),iron=finish(0x353e45,'steel'),edge=finish(0x937b56,'steel');
  const oxblood=finish(0x54392f,'linen'),suede=finish(0x3e3630,'hide');
  const brass=material(0xc39b66,.49,.56),dark=material(0x262728,.84);
  const along=(f,v,n=42)=>Array.from({length:n},(_,i)=>f(i/(n-1),v));
  const across=(f,u,n=24)=>Array.from({length:n},(_,i)=>f(u,i/(n-1)));
+ if(slot==='shoulders'){
+  for(const a of arms){
+   const lining=(u,v)=>{
+    const t=(2*u-1)*1.79;
+    const r=b.arm*1.44+.029+.012*Math.sin(v*Math.PI);
+    return [a.s*.016+r*Math.sin(t),(.083-.171*v-.023*Math.sin(t)**2)*L,(.085+.012*v)*Math.cos(t)];
+   };
+   surface(a.arm,suede,lining,38,24);
+   for(let n=0;n<4;n++){
+    const cap=(u,v)=>{
+     const q=2*u-1,t=q*1.76-.018*n,r=b.arm*1.38+.037-.006*n+.013*Math.sin(v*Math.PI);
+     const bevel=.013*Math.cos(q*Math.PI*.49)*Math.sin(Math.PI*v);
+     return [a.s*(.014+.026*v)+(r+bevel)*Math.sin(t),(.100-.047*n-.052*v-.031*q*q+.019*Math.cos(q*Math.PI*.5))*L,
+      (.091+.002*n+bevel)*Math.cos(t)];
+    };
+    surface(a.arm,n===2?iron:steel,cap,34,21);
+    strip(a.arm,edge,along(cap,.86,32),.0030);
+    // Roll the plate back toward the padding: no paper-thin silhouette.
+    surface(a.arm,iron,(u,v)=>{const [x,y,z]=cap(u,1);return [x*(1-.048*v),y+.005*v,z*(1-.096*v)];},35,7);
+    for(const u of [.23,.77]){
+     const [x,y,z]=cap(u,.61);ball(a.arm,brass,x,y,z+.005,.0046,.0052,.0030);
+    }
+   }
+   const escutcheon=(u,v)=>{
+    const [x,y,z]=lining(.47+(u-.5)*(.46-.14*v),.24+.49*v);
+    return [x,y+.019,z+.041+.008*Math.sin(Math.PI*u)];
+   };
+   surface(a.arm,iron,escutcheon,26,20);
+   strip(a.arm,edge,along(escutcheon,.88,28),.0022);
+   for(const u of [.16,.84])strip(a.arm,brass,across(escutcheon,u),.0023);
+  }
+  return;
+ }
+ if(slot==='pants'){
+  loft(spine,oxblood,[row(-.062*L,b.hip+.031,.120),row(-.029*L,b.hip+.037,.126),row(.024*L,b.waist+.039,.113)]);
+  for(const [i,l] of legs.entries()){
+   const s=i?1:-1;
+   loft(l.upper,suede,fit(l.thigh,.014,.016));
+   loft(l.lower,oxblood,kit.boots?.startsWith('ironward-boots')?
+    [row(-.397*L,.035,.043),row(-.282*L,.047,.051),row(-.188*L,.050,.055),row(.016*L,b.leg*.58,.061,.011)]:fit(l.shin,.012,.012));
+   const cuisse=(u,v)=>{
+    const q=2*u-1,t=s*.37+q*(.89+.076*v),r=b.leg*(.72+.320*v)+.031;
+    const ridge=.011*Math.cos(q*Math.PI*.5)*Math.sin(Math.PI*v);
+    return [(r+ridge)*Math.sin(t),(-.345+.370*v+.041*q*q+(narrow(t)*.022))*L,
+     .019+(.085+.045*v+ridge)*Math.cos(t)];
+   };
+   surface(l.upper,steel,cuisse,37,25);
+   for(const u of [.074,.917])strip(l.upper,edge,across(cuisse,u),.0045);
+   for(const v of [.076,.879])strip(l.upper,iron,along(cuisse,v,34),.0050);
+   const flank=(u,v)=>{
+    const q=2*u-1,t=s*(.79+.12*v)+q*.47,r=b.leg*(.78+.285*v)+.036;
+    return [r*Math.sin(t),(-.275+.312*v+.033*q*q)*L,.009+(.106+.027*v)*Math.cos(t)];
+   };
+   surface(l.upper,iron,flank,28,19);
+   for(const v of [.173,.756]){
+    const [x,y,z]=flank(.50,v);ball(l.upper,brass,x,y,z+.006,.0060,.0054,.0036);
+   }
+   const cup=(u,v)=>{
+    const q=2*u-1,t=q*1.45,r=.061+.020*Math.sin(Math.PI*v);
+    return [r*Math.sin(t),(.049-.156*v-.027*q*q)*L,.012+(r+.025*Math.sin(Math.PI*v)+.012)*Math.cos(t)];
+   };
+   surface(l.lower,steel,cup,31,24);
+   for(const v of [.094,.899])strip(l.lower,edge,along(cup,v,36),.0038);
+   strip(l.lower,iron,across(cup,.50),.0048);
+  }
+  return;
+ }
+ function narrow(t){return Math.sin(t)**2;}
  loft(spine,suede,fit(trunk.slice(0,-1),.017,.023));
  const breast=(u,v)=>{
   const q=2*u-1,t=q*1.40,d=Math.abs(q);

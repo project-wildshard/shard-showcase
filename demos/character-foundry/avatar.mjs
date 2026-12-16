@@ -1086,8 +1086,8 @@ export function buildAvatar(options,catalog,classes){
   if(c.classId==='reef-weaver'&&REEF_TAILORED.includes(slot)){
    fitReefCoast(slot,{spine,b,L,trunk,arms,legs,kit},{loft,row,fit,surface,strip,ball,material,follow});continue;
   }
-  if(c.id==='ironward-body-1'){
-   fitBastion({spine,b,L,trunk,arms},{loft,row,fit,surface,strip,ball,material});continue;
+  if(c.classId==='ironward'&&c.tier===1){
+   fitBastion(slot,{spine,b,L,trunk,arms,legs,kit},{loft,row,fit,surface,strip,ball,material});continue;
   }
   if(c.classId==='storm-lancer'&&STORM_READY.includes(slot)){
    fitStorm(slot,{spine,b,L,trunk,arms,legs,kit},{loft,row,fit,surface,strip,ball,material,follow});continue;
