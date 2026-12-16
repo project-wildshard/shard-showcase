@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {advanceMantle,bindExecutionerMantle} from './executioner-mantle-motion.mjs';
+import {forearmTuckWeight,advanceMantle,bindExecutionerMantle} from './executioner-mantle-motion.mjs';
 
 test('the mantle rises into Bellows and trails the return instead of snapping',()=>{
  let shape=0;
@@ -28,4 +28,16 @@ test('a complete knockdown clears the display-only morph on all garment pieces',
  assert.equal(second.morphTargetInfluences[0],0);
  assert.equal(unrelated.morphTargetInfluences[0],.5);
  assert.equal(bindExecutionerMantle({traverse(f){f(unrelated)}}),null);
+});
+
+test('only the ordinary crossing forearm lifts the authored collar',()=>{
+ const key={strikeTime:.915};
+ assert.equal(forearmTuckWeight('active',key),1);
+ assert.equal(forearmTuckWeight('active',{...key,strikeWeight:.45}),.45);
+ assert.equal(forearmTuckWeight('active',{...key,bellows:true}),0);
+ assert.equal(forearmTuckWeight('defeat',key),0);
+ assert.equal(forearmTuckWeight('windup',{strikeTime:.1}),0);
+ assert.equal(forearmTuckWeight('recover',{strikeTime:1.55}),0);
+ assert(forearmTuckWeight('windup',{strikeTime:.60})>0);
+ assert(forearmTuckWeight('recover',{strikeTime:1.25})<1);
 });

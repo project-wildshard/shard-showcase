@@ -34,6 +34,18 @@ try{
    await p.route('**/executioner-cleanrooms/'+attempt+'/attempt.glb',route=>
     route.fulfill({path:resolve(baseline,attempt+'.glb'),contentType:'model/gltf-binary'}));
   }
+  if(process.env.CLEANROOM_TUCK)await p.addInitScript(()=>{
+   window.cleanroomTuck={ordinaryMax:0,bellowsMax:0,bellowsFrames:0};
+   new MutationObserver(()=>{
+    const state=document.querySelector('#yard')?.dataset;
+    if(!state||state.mantleForearmTuck===undefined)return;
+    const value=+state.mantleForearmTuck;
+    if(state.bellowsPhase){
+     window.cleanroomTuck.bellowsFrames++;
+     window.cleanroomTuck.bellowsMax=Math.max(window.cleanroomTuck.bellowsMax,value);
+    }else window.cleanroomTuck.ordinaryMax=Math.max(window.cleanroomTuck.ordinaryMax,value);
+   }).observe(document,{subtree:true,attributes:true,attributeFilter:['data-mantle-forearm-tuck']});
+  });
   await p.goto(url.href);
   await p.waitForFunction(()=>['ready','error'].includes(document.querySelector('#yard').dataset.state));
   const selected=await read();
@@ -85,7 +97,13 @@ try{
   await waitHp(57);assert.equal(await health('hero'),120);
   const reset=await read();assert.equal(reset.bellowsCount,'0');
   assert(await p.locator('#win').evaluate(o=>o.hidden));assert.deepEqual(errors,[]);
-  reports.push({attempt,name,viewport:[width,height],trustedChromiumTouch:touch,stalkShotMeters:+stalk.gaitMeters,normalGuardWeight:+guard.guardWeight,guardReleasedAtSpecial:true,approachMeters:+start.gaitMeters,standingNormalStrikeHp:102,timedSpecialDodgeHp:102,defeatHeroHp:survived,defeatHeadM:+end.reactionHeadY,resetEnemyHp:57,resetHeroHp:120,...(process.env.CLEANROOM_MANTLE?{mantleAtStalk:+stalk.mantleDrag,mantleAtBellows:+dodge.mantleDrag,mantleOnFloor:+end.mantleDrag}:{})});
+  const tuck=process.env.CLEANROOM_TUCK?await p.evaluate(()=>window.cleanroomTuck):null;
+  if(tuck){
+   assert(tuck.ordinaryMax>.85,'Actual ordinary strike must use the fold relief');
+   assert(tuck.bellowsFrames>0&&tuck.bellowsMax===0,'Bellows uses no ordinary strike collar lift');
+   assert.equal(+end.mantleForearmTuck,0,'The resting fall keeps the original shoulder contact');
+  }
+  reports.push({attempt,name,...(tuck?{forearmTuck:tuck}:{}),viewport:[width,height],trustedChromiumTouch:touch,stalkShotMeters:+stalk.gaitMeters,normalGuardWeight:+guard.guardWeight,guardReleasedAtSpecial:true,approachMeters:+start.gaitMeters,standingNormalStrikeHp:102,timedSpecialDodgeHp:102,defeatHeroHp:survived,defeatHeadM:+end.reactionHeadY,resetEnemyHp:57,resetHeroHp:120,...(process.env.CLEANROOM_MANTLE?{mantleAtStalk:+stalk.mantleDrag,mantleAtBellows:+dodge.mantleDrag,mantleOnFloor:+end.mantleDrag}:{})});
   writeFileSync(out+'/results.partial.json',JSON.stringify(reports,null,2)+'\n');
   await p.close();
  }

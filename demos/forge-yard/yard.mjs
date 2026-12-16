@@ -396,6 +396,7 @@ try{
   if(!contact)shadow(group,enemy.radius*.95);
   const mantle=cleanroom==='featured'?bindExecutionerMantle(g.scene):null;
   delete wrap.dataset.mantleDrag;
+  delete wrap.dataset.mantleForearmTuck;
   const armor=kit(enemy,group);
   if(armor)g.scene.getObjectByName('body')?.attach(armor);
   const mixer=new T.AnimationMixer(g.scene);
@@ -771,8 +772,10 @@ try{
    const drag=actor.mantle.step(dt,enemy.state,{
     bellows:!!enemy.bellows,stride:actor.stalk?.blend??0,
     phase:(actor.stalk?.meters??0)/1.04,
+    strikeTime:actor.sparAction.time,strikeWeight:actor.sparAction.getEffectiveWeight(),
    });
    wrap.dataset.mantleDrag=drag.toFixed(4);
+   wrap.dataset.mantleForearmTuck=actor.mantle.forearmTuck.toFixed(4);
   }
   if(actor.kiln){
    const open=wardenOpen(enemy),k=actor.kiln;

@@ -1,6 +1,7 @@
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {readFileSync} from 'node:fs';
+import {forearmTuckWeight} from './executioner-mantle-motion.mjs';
 // Diagnostic only: decode geometry/animation, not the material images.
 globalThis.self=globalThis;
 globalThis.createImageBitmap=async()=>({width:1,height:1,close(){}});
@@ -29,7 +30,13 @@ for(const path of posePaths){
   const clip=animations.find(c=>c.name===name);
   const action=mix.clipAction(clip).reset().play(), samples=[];
   for(let j=0;j<18;j++){
-   mix.setTime((1/30)+(clip.duration-(1/30)-.001)*j/17);
+   const sampleTime=(1/30)+(clip.duration-(1/30)-.001)*j/17;
+   mix.setTime(sampleTime);
+   const tuck=mantle.morphTargetDictionary?.ForearmTuck;
+   if(Number.isInteger(tuck)){
+    mantle.morphTargetInfluences[tuck]=name==='Executioner Planted Strike and Return'
+     ?forearmTuckWeight('active',{strikeTime:sampleTime}):0;
+   }
    scene.updateMatrixWorld(true);
    const ends=skeleton.map(o=>o.getWorldPosition(new T.Vector3()));
    let inside=0;

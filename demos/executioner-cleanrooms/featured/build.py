@@ -8,7 +8,9 @@ from math import sin,cos,exp,pi,sqrt
 
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE.parent))
+sys.path.insert(0,str(HERE))
 from rig import finish
+from pack_tuck_normals import compact_tuck_normals
 
 spec=importlib.util.spec_from_file_location('visual_hull_plate',HERE.parent/'visual-hull'/'build.py')
 base=importlib.util.module_from_spec(spec);spec.loader.exec_module(base)
@@ -215,6 +217,16 @@ def mantle(u,t):
  # A cut, biased wool pattern: short on the forward chest/strike side, broad
  # across the load-bearing shoulder and hanging into two long folds off the back.
  a=-.27+u*4.65
+ # Shorten the wool cut directly above the arm rather than carrying a large
+ # unsupported canopy over the forearm. Maintain the posterior tail pattern.
+ shoulder=exp(-((a-1.40)/.82)**4)
+ rise=.083*exp(-((a-1.72)/.37)**4)*sin(pi*t*.89)**1.4*exp(-((t-.36)/.32)**2)
+ ease=exp(-((a-.89)/.64)**4)*sin(pi*t*.88)**1.25
+ # A narrow raised tuck behind the collar leaves the crossing forearm
+ # room during the ordinary strike without inflating the shoulder width.
+ root_cut=min(1.,t/.16);root_cut*=root_cut*(3-2*root_cut)
+ tuck=.071*exp(-((a-.89)/.49)**4)*exp(-((t-.24)/.23)**4)*root_cut
+ t=t*(1-.47*shoulder)
  waist=sin(pi*u)**.77
  back=max(0.,-cos(a))
  depth=sin(pi*t*.61)
@@ -222,7 +234,7 @@ def mantle(u,t):
  # Cut a curved opening around the free arm, and pull the upper drape
  # away from the shoulder/forearm sweep. Keep the long fold at the back.
  armhole=exp(-((a-1.35)/1.05)**4)
- r=.111+(.205+.051*back)*depth+.068*t*t*waist+fold+.168*armhole*sin(pi*t*.82)
+ r=.111+(.205+.051*back)*depth+.068*t*t*waist+fold+(.168-.090*shoulder)*armhole*sin(pi*t*.82)
  fall=(.249+.268*waist+.248*back-.280*armhole)*t**1.31
  hem=(.024*sin(6*a-.3)+.013*sin(14*a)+.008*sin(34*a))*(1.-.62*armhole)*t**3
  # Behind the arm opening, gather the hanging panel into a diagonal
@@ -234,8 +246,8 @@ def mantle(u,t):
    -.026*exp(-((a-3.28+.15*t)/.17)**2)
    +.015*exp(-((a-3.70-.10*t)/.25)**2))*rear*t**1.55
  return (-.060-r*sin(a)*(1-.25*rear*t*t)-.024*rear*t*t,
-         .006-(r*.86+fold)*cos(a)-.048*(1-t)+fluting,
-         1.655-.047*sin(a)-fall-drape+hem)
+         .006-(r*.86+fold)*cos(a)-.048*(1-t)+fluting+.179*shoulder*t**1.34+.055*ease,
+         1.655-.047*sin(a)-fall-drape+hem+rise+.041*ease+tuck)
 patch('Russet mantle | wrapped weighted diagonal cape','chest',wool,94,64,mantle,.009)
 edge('Tucked rolled wool hem','chest',mantle,[(i/57,.994) for i in range(58)],dull_edge,.0031)
 for j in range(37):
@@ -459,12 +471,32 @@ def rig_mantle_drag():
        y+knot*(.053+.053*aft),
        z+knot*(.038+.023*aft))
 rig_mantle_drag()
+def fit_moving_collar():
+ # Concentrate the second shape on the folded collar only. The loose rear
+ # hem and copper stitches continue sharing the original drag.
+ obj=next(o for o,_ in B if o.name.startswith('Russet mantle |'))
+ key=obj.shape_key_add(name='ForearmTuck')
+ pattern=obj.data.uv_layers.active
+ uv=[None]*len(obj.data.vertices)
+ for loop in obj.data.loops:uv[loop.vertex_index]=pattern.data[loop.index].uv
+ for i,v in enumerate(obj.data.vertices):
+  if uv[i] is None:continue
+  u,t=uv[i]
+  a=-.27+u*4.65
+  if not (.36<a<1.54 and .028<t<.55):continue
+  width=max(0,1-((a-.90)/.54)**4)**2
+  lenwin=max(0,1-((t-.21)/(.182 if t<.21 else .34))**4)**2
+  d=width*lenwin
+  x,y,z=v.co
+  key.data[i].co=(x+.012*d,y+.010*d,z+.066*d)
+fit_moving_collar()
 
 if __name__=='__main__':
  p=argparse.ArgumentParser()
  p.add_argument('output');p.add_argument('--preview',action='store_true')
  arg=p.parse_args(sys.argv[sys.argv.index('--')+1:])
  rig=finish(C,B,A,{'guard':.9,'force':1.12,'stride':.93,'weighted_stance':True,'staged_impact':True,'staged_reaction':True,'heavy_settle':True,'lead_step_turn':True,'sided_bellows':True},str(Path(arg.output).resolve()))
+ compact_tuck_normals(arg.output)
  if arg.preview:
   rig.animation_data_clear()
   for bone in rig.pose.bones:bone.matrix_basis.identity()

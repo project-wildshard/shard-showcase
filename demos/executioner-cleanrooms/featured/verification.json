@@ -10,16 +10,19 @@
     "Executioner Step Turn L",
     "Executioner Step Turn R"
   ],
-  "reworkedClips": [],
-  "unchangedAnimationChannels": 432,
+  "reworkedClips": [
+    "Executioner Defeat"
+  ],
+  "unchangedAnimationChannels": 378,
+  "identicalActionChannels": 431,
   "mantleMorphs": 3,
   "meshGeometryParity": false,
   "embeddedTextureParity": true,
   "materialOnly": false,
   "bakedPbrMaterials": 5,
-  "bytes": 5965600,
-  "comparisonParent": "e225d10d4c2bbdb86df14111744eebcdd42cf6fb",
-  "generatedModelSha256": "aea88ba997e8e71ceabc12de13393601d3b5b6596084947ab25a6e3e5b917afd",
+  "bytes": 5979408,
+  "comparisonParent": "2426c6349573d2cead7f879d1aab70c33a9c392b",
+  "generatedModelSha256": "4e0685d12b67925f375e164ea961be2a1b1ff34c8890403f7df4160bced14c78",
   "groundContact": {
     "samples": 37,
     "yMin": 0.0038944241221478895,
@@ -29,13 +32,93 @@
     "contacts": [
       "Layered_welt_and_low_heel001",
       "Layered_welt_and_low_heel",
+      "Tucked_rolled_wool_hem",
       "Russet_mantle_|_wrapped_weighted_diagonal_cape"
     ]
   },
+  "mantleAgainstArmProxyOnly": [
+    {
+      "proxyOnly": true,
+      "vertexSampleCount": 846,
+      "rollup": {
+        "Executioner Closed Guard": {
+          "n": 18,
+          "max": 3,
+          "mean": 3
+        },
+        "Executioner Stalk": {
+          "n": 18,
+          "max": 3,
+          "mean": 3
+        },
+        "Executioner Planted Strike and Return": {
+          "n": 18,
+          "max": 43,
+          "mean": 9.9
+        },
+        "Executioner Bellows Break": {
+          "n": 18,
+          "max": 3,
+          "mean": 3
+        },
+        "Executioner Step Turn L": {
+          "n": 18,
+          "max": 3,
+          "mean": 3
+        },
+        "Executioner Step Turn R": {
+          "n": 18,
+          "max": 3,
+          "mean": 3
+        }
+      }
+    },
+    {
+      "proxyOnly": true,
+      "vertexSampleCount": 846,
+      "rollup": {
+        "Executioner Closed Guard": {
+          "n": 18,
+          "max": 0,
+          "mean": 0
+        },
+        "Executioner Stalk": {
+          "n": 18,
+          "max": 0,
+          "mean": 0
+        },
+        "Executioner Planted Strike and Return": {
+          "n": 18,
+          "max": 43,
+          "mean": 5
+        },
+        "Executioner Bellows Break": {
+          "n": 18,
+          "max": 0,
+          "mean": 0
+        },
+        "Executioner Step Turn L": {
+          "n": 18,
+          "max": 0,
+          "mean": 0
+        },
+        "Executioner Step Turn R": {
+          "n": 18,
+          "max": 0,
+          "mean": 0
+        }
+      }
+    }
+  ],
   "nativeForgeYard": [
     {
       "attempt": "featured",
       "name": "desktop",
+      "forearmTuck": {
+        "ordinaryMax": 1,
+        "bellowsMax": 0,
+        "bellowsFrames": 39
+      },
       "viewport": [
         1024,
         650
@@ -51,10 +134,43 @@
       "defeatHeadM": 0.32351,
       "resetEnemyHp": 57,
       "resetHeroHp": 120,
-      "mantleAtStalk": 0.4485,
+      "mantleAtStalk": 0.4483,
       "mantleAtBellows": 0.9642,
       "mantleOnFloor": 0
     }
   ],
-  "scope": "Re-cut existing chest shell and its edging only. No other meshes, maps, motion features, or action timing changed. Verification for this exact build is native desktop."
+  "emulatedPortraitChromium": [
+    {
+      "attempt": "featured",
+      "name": "portrait",
+      "forearmTuck": {
+        "ordinaryMax": 1,
+        "bellowsMax": 0,
+        "bellowsFrames": 39
+      },
+      "viewport": [
+        402,
+        874
+      ],
+      "trustedChromiumTouch": true,
+      "stalkShotMeters": 0.56,
+      "normalGuardWeight": 0.7143,
+      "guardReleasedAtSpecial": true,
+      "approachMeters": 1.856,
+      "standingNormalStrikeHp": 102,
+      "timedSpecialDodgeHp": 102,
+      "defeatHeroHp": 102,
+      "defeatHeadM": 0.32351,
+      "resetEnemyHp": 57,
+      "resetHeroHp": 120,
+      "mantleAtStalk": 0.4526,
+      "mantleAtBellows": 0.9642,
+      "mantleOnFloor": 0
+    }
+  ],
+  "unitTests": {
+    "javascript": 17,
+    "python": 1
+  },
+  "scope": "Narrow the forward shoulder of the existing mantle and fit it for the ordinary crossing arm, without altering attack timings or any combat rule. Ordinary turn and Bellows retain the previous trailing wool. Floor re-fit touches only the defeat root translation. The comparison counts sampled vertices near arm capsules, not authoritative mesh collisions; full fight also verified in desktop Chromium and emulated touch. Sparse collar mesh normals discard only components at or below 0.0001."
 }

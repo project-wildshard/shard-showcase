@@ -23,20 +23,35 @@ export function advanceMantle(weight,dt,state,options){
  return Math.abs(next)<.0001?0:clamp01(next);
 }
 
+const smooth = v => {const t=clamp01(v);return t*t*(3-2*t);};
+
+// The forearm folds the short shoulder tuck during its crossing only.
+// This cut is cosmetic: combat timing and hit resolution never read it.
+export function forearmTuckWeight(state,{bellows=false,strikeTime=0,strikeWeight=1}={}){
+ if(bellows||!['windup','active','recover'].includes(state))return 0;
+ const lift=smooth((strikeTime-.54)/.17)*smooth((1.36-strikeTime)/.22);
+ return lift*clamp01(strikeWeight);
+}
+
 export function bindExecutionerMantle(root){
- const bindings=[];
+ const bindings=[],tucks=[];
  root.traverse(node=>{
   const slot=node.morphTargetDictionary?.MantleDrag;
   if(Number.isInteger(slot)&&node.morphTargetInfluences)bindings.push([node.morphTargetInfluences,slot]);
+  const tuck=node.morphTargetDictionary?.ForearmTuck;
+  if(Number.isInteger(tuck)&&node.morphTargetInfluences)tucks.push([node.morphTargetInfluences,tuck]);
  });
  if(!bindings.length)return null;
- let weight=0;
- for(const [influences,index] of bindings)influences[index]=0;
+ let weight=0,forearmTuck=0;
+ for(const [influences,index] of [...bindings,...tucks])influences[index]=0;
  return {
   pieces:bindings.length,
+  get forearmTuck() {return forearmTuck;},
   step(dt,state,options){
    weight=advanceMantle(weight,dt,state,options);
    for(const [influences,index] of bindings)influences[index]=weight;
+   forearmTuck=tucks.length?forearmTuckWeight(state,options):0;
+   for(const [influences,index] of tucks)influences[index]=forearmTuck;
    return weight;
   },
  };
