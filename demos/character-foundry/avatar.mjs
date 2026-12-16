@@ -1,3 +1,4 @@
+import {curlDigit} from './hand-shape.mjs';
 import {aimIris} from './eye-aim.mjs';
 import {fitTideMasterwork} from './tide-masterwork.mjs';
 import {bindExpression} from './face-expression.mjs';
@@ -1045,14 +1046,7 @@ function anatomicalUpper(spine,mat,b,L,arms,gloveMat,covered,sleeveMat,shortSlee
    const {h,rw}=weights[i],v=locals[i];blend.fromArray(v[0]).multiplyScalar(rw[0]);
    for(let k=1;k<4;k++)if(rw[k]>.00001){
     tmp.fromArray(v[k]);
-    if(k===3&&tmp.y<-.054*L){
-     // Bend the digit side of the palm into a small resting curve.
-     // The palm heel and wrist are unaffected, keeping cuff sockets fitted.
-     const dy=tmp.y+.054*L,distal=T.MathUtils.smoothstep(-dy,0,.081*L);
-     const bend=(.13+.09*Math.abs(arms[h].hand.rotation.x))*distal;
-     const c=Math.cos(bend),s=Math.sin(bend)*(h?1:-1),x=tmp.x,y=dy;
-     tmp.x=x*c+y*s;tmp.y=-.054*L+y*c-x*s;
-    }
+    if(k===3)curlDigit(tmp,L,h?1:-1,arms[h].hand.rotation.x);
     tmp.applyMatrix4(mats[h][k-1]);blend.addScaledVector(tmp,rw[k]);
    }
    blend.toArray(vertex,i*3);
