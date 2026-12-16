@@ -952,7 +952,7 @@ export function buildAvatar(options,catalog,classes){
    fitReefCoast(slot,{spine,b,L,trunk,arms,legs,kit},{loft,row,fit,surface,strip,ball,material,follow});continue;
   }
   if(c.classId==='mire-stalker'&&MIRE_READY.includes(slot)){
-   fitMire(slot,{spine,b,L,trunk,arms,legs},{loft,row,fit,surface,strip,ball,material});continue;
+   fitMire(slot,{spine,b,L,trunk,arms,legs,kit},{loft,row,fit,surface,strip,ball,material,follow});continue;
   }
   if(c.classId==='ink-cartographer'&&INK_READY.includes(slot)){
    fitInk(slot,{spine,b,L,trunk,arms,legs,kit},{loft,row,fit,surface,strip,ball,material,follow});continue;

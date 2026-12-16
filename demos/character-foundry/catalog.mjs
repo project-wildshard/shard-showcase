@@ -1,4 +1,4 @@
-export const MIRE_READY=Object.freeze(['body','shoulders','boots']);
+export const MIRE_READY=Object.freeze(['body','pants','robe','gloves','shoulders','boots']);
 export const SLOTS=['body','pants','robe','gloves','shoulders','boots'];
 export const FROST_READY=Object.freeze(['body','pants','robe','gloves','shoulders','boots']);
 export const SUN_EXILE_READY=Object.freeze(['body','pants','robe','gloves','shoulders','boots']);
