@@ -1,3 +1,4 @@
+import {bindExpression} from './face-expression.mjs';
 import {sculptVeteran} from './veteran-face.mjs';
 import {fitBastion} from './ironward-masterwork.mjs';
 import {fitStorm} from './storm-kit.mjs';
@@ -600,6 +601,9 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes,bodyKind){
  p.userData.neckSurface=referenceGeo;
  const eyeWidth=1+.10*(w-.079)/.079,eyeLength=1+.10*(k-1);
  const animateLids=fitLids(referenceGeo,eyeWidth,eyeLength);
+ const expressionBrows=[];
+ const animateExpression=bindExpression(referenceGeo,expressionBrows);
+ p.userData.fitExpression=animateExpression;
  const lashes=bindLashes(p,referenceGeo,H,.0308*eyeWidth,.01126*eyeLength,browRigKey);
  let lastLashPositionVersion=-1;
  p.userData.fitLids=(phase)=>{
@@ -723,7 +727,7 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes,bodyKind){
    browGeo.computeVertexNormals();browCache.set(browId,browGeo);
   }
   const matteBrow=H.clone();matteBrow.vertexColors=true;matteBrow.roughness=.77;
-  const hairs=mesh(p,browGeo.clone(),matteBrow);hairs.name='surface-fit eyebrows';hairs.castShadow=false;hairs.receiveShadow=false;
+  const hairs=mesh(p,browGeo.clone(),matteBrow);hairs.name='surface-fit eyebrows';expressionBrows.push(hairs.geometry);hairs.castShadow=false;hairs.receiveShadow=false;
 
  }
  if(hair==='Shaved')return;
@@ -1890,6 +1894,7 @@ export function buildAvatar(options,catalog,classes){
   head.rotation.z=walk?-.015*Math.cos(phase):-.027-.012*Math.sin(phase*.28+.9);
   head.userData.fitNeck?.();
   head.userData.fitLids?.(phase);
+  head.userData.fitExpression?.(phase,walk);
   // Eyes lead the head during a glance, then settle in the same direction.
   const follow=head.userData.gaze;
   if(follow){
