@@ -18,3 +18,5 @@ The optional face material uses only the masked head island of **Mindfront natur
 `reference-lower.bin` joins the pelvis to both legs and feet for a continuous base garment. It uses the same original CC0 body topology, clips at the torso seam and excludes off-body hand islands. Rebuild with `python extract-lower-reference.py BASE_OBJ`.
 
 `reference-face-morphs.bin` contains six compact, vertex-aligned deltas from the pinned adult macrodetails targets. Fitted face presets blend these deltas without linking head shape to complexion. Deltas near the eyelids and lips are limited to preserve socket and lip contact. Rebuild with `python extract-face-morphs.py BASE_OBJ TARGET_DIR`.
+
+The upper-body extraction now retains the complete hand and finger topology below the torso seam. Run `extract-upper-reference.py BASE_OBJ TARGETS` to regenerate all three upper-body derivatives. `--reuse-legacy-deltas` may be used once from the original pinned upper-body derivative when the six target files are not available; it preserves existing fitted torso deltas and adds unmodified original hand vertices.

@@ -359,12 +359,14 @@ function formFace(p,s,f,hair,hue,preset,facialHair){
  const globe=new T.MeshPhysicalMaterial({color:0xffffff,roughness:.38,clearcoat:.78,
   clearcoatRoughness:.18,ior:1.37,metalness:0});
  const irisColor=shade(({Square:0x795638,Heart:0x647980,Fine:0x756b44,Long:0x70817a})[preset]??0x56624a,1);
- globe.customProgramCacheKey=()=>'foundry-single-cornea';
+ const gaze={value:new T.Vector2(.056,.023)};
+ p.userData.gaze=gaze.value;
+ globe.customProgramCacheKey=()=>'foundry-single-cornea-v2';
  globe.onBeforeCompile=shader=>{
-  shader.uniforms.irisTone={value:irisColor};
+  shader.uniforms.irisTone={value:irisColor};shader.uniforms.ocularGaze=gaze;
   shader.vertexShader='varying vec3 ocularRest;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nocularRest=position;');
-  shader.fragmentShader='varying vec3 ocularRest; uniform vec3 irisTone;\n'+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
-   vec2 lens=vec2((ocularRest.x-.056)*1.09,ocularRest.y-.023);
+  shader.fragmentShader='varying vec3 ocularRest; uniform vec3 irisTone; uniform vec2 ocularGaze;\n'+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+   vec2 lens=(ocularRest.xy-ocularGaze)*vec2(1.09,1.);
    float radius=length(lens),angle=atan(lens.y,lens.x),w=max(.006,fwidth(radius));
    float fiber=.57+.17*sin(37.*angle+15.*radius)+.13*cos(69.*angle-9.*radius)+.09*sin(111.*angle+21.*radius);
    float cornealDepth=smoothstep(.15,.31,radius);
@@ -535,8 +537,18 @@ function anatomicalUpper(spine,mat,b,L,arms,gloveMat,covered){
   const hy=.489+y,f=1-T.MathUtils.smoothstep(hy,.282,.345);
   const hips=1-T.MathUtils.smoothstep(hy,.031,.13),chest=T.MathUtils.smoothstep(hy,.12,.22);
   const ratio=hips*(b.hip/.155)+(1-hips)*(b.waist/.137)*(.86-.44*chest)+(1-hips)*(b.chest/.202)*(.14+.44*chest);
-  const peck=Math.exp(-(((hy-.198)/.059)**2))*Math.exp(-(((Math.abs(x)-.085)/.060)**2));
-  return new T.Vector3(x*(1+f*(ratio-1)),.489*L+y*(1+f*(L-1)),.012+z*(1+f*(b.depth-.985))-(b.feminine?0:.034*peck*T.MathUtils.smoothstep(z,.030,.069)));
+  const ax=Math.abs(x);
+  const bell=(v,c,w)=>Math.exp(-(((v-c)/w)**2));
+  const upperChest=bell(hy,.219,.06)*bell(ax,.084,.079);
+  const lowChest=bell(hy,.180,.047)*bell(ax,.088,.059);
+  const sternum=bell(ax,.0,.027)*bell(hy,.248,.079);
+  const flank=bell(hy,.101,.052)*bell(ax,.128,.051);
+  const front=T.MathUtils.smoothstep(z,.023,.072),deltoid=bell(ax,.159,.042)*bell(hy,.318,.052);
+  const clavicle=bell(ax,.083,.073)*bell(hy,.308+.035*ax,.024)*front;
+  const shoulderSlope=(b.feminine?.004:.008)*deltoid;
+  const relief=(b.feminine?.003*upperChest:.015*upperChest-.019*lowChest+.005*sternum)*front-.004*flank*front+.0025*clavicle;
+  return new T.Vector3(x*(1+f*(ratio-1))*(1-deltoid*.019),.489*L+y*(1+f*(L-1))-shoulderSlope,
+   .012+z*(1+f*(b.depth-.985))+relief);
  };
  const convert=(x,y,z)=>new T.Vector3(x*.100,(y-7.15)*.084,(z-.61)*.092);
  const rigs=arms.map(({s,arm,fore,hand})=>{
@@ -559,7 +571,9 @@ function anatomicalUpper(spine,mat,b,L,arms,gloveMat,covered){
   const anatomicalCore=torsoPoint(rest.x+off(0,.019),rest.y+off(1,.050),rest.z+off(2,.028));
 
   const x=Math.abs(rest.x);
-  const armWeight=T.MathUtils.smoothstep(x,.131,.221)*Math.max(T.MathUtils.smoothstep(rest.y,-.42,-.27),T.MathUtils.smoothstep(x,.220,.285));
+  const shoulderSkin=T.MathUtils.smoothstep(rest.y,-.32,-.17)*(1-T.MathUtils.smoothstep(x,.209,.244));
+  const armWeight=T.MathUtils.smoothstep(x,.131+.017*shoulderSkin,.221+.015*shoulderSkin)*
+   Math.max(T.MathUtils.smoothstep(rest.y,-.42,-.27),T.MathUtils.smoothstep(x,.220,.285));
   const elbow=T.MathUtils.smoothstep(x,.263,.354);
   const wrist=T.MathUtils.smoothstep(x,.399,.458);
   const rw=[1-armWeight,armWeight*(1-elbow),armWeight*elbow*(1-wrist),armWeight*elbow*wrist];
@@ -1073,6 +1087,15 @@ export function buildAvatar(options,catalog,classes){
   head.rotation.x=(walk?.017*Math.cos(2*phase):.032*Math.sin(phase*.17+.8));
   head.rotation.z=walk?-.015*Math.cos(phase):-.024*Math.sin(phase*.28+.9);
   head.userData.fitNeck?.();
+  // Eyes lead the head during a glance, then settle in the same direction.
+  const follow=head.userData.gaze;
+  if(follow){
+   const glance=Math.sin((phase+.74)*.12);
+   const quick=.069*Math.tanh(3.8*Math.sin(.53*phase+.40));
+   follow.set(walk?.050-.086*a:.047+.125*glance+quick,
+    walk?.018+.038*Math.sin(2*phase):.024+.062*Math.sin(.21*phase+.6));
+  }
+
   legs.forEach((l,i)=>{
    if(walk){
     const target=strideTarget(phase,i,L,ankleFloor);

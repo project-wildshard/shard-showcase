@@ -6,11 +6,11 @@ from struct import unpack_from
 root=Path(__file__).with_name("assets")
 expected={
     'reference-head.bin':(4440,26484),
-    'reference-upper.bin':(5105,29970),
+    'reference-upper.bin':(5695,33888),
     'reference-leg.bin':(1701,10068),
     'reference-lower.bin':(3571,21288),
-    'upper-male-morph.bin':(5105,0),
-    'upper-female-morph.bin':(5105,0),
+    'upper-male-morph.bin':(5695,0),
+    'upper-female-morph.bin':(5695,0),
 }
 total=0
 for name,(verts,indices) in expected.items():
@@ -35,7 +35,7 @@ for name,(verts,indices) in expected.items():
             parents[y]=parents[z]=x
         assert len(set(map(root_of,range(v))))==1,'lower-body derivative includes disconnected islands'
     total+=len(data)
-assert total<328000,total
+assert total<350000,total
 uv=(root/'reference-head-uv.bin').read_bytes()
 assert unpack_from('<4sI',uv)==(b'WFU1',4440)
 assert len(uv)==8+6*4440
@@ -46,5 +46,5 @@ forms=(root/'reference-face-morphs.bin').read_bytes()
 assert unpack_from('<4sII',forms)==(b'WFM2',4440,6)
 assert len(forms)==12+18*4440
 total+=len(uv)+len(webp)+len(forms)
-assert total<481000,total
+assert total<500000,total
 print(f'Nine licensed reference derivatives verified, {total:,} bytes loaded in total.')
