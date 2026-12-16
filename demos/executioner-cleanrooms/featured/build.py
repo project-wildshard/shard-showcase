@@ -372,6 +372,16 @@ for k,side in ((1,'L'),(-1,'R')):
  patch('Tall rolled forge greave with a center crease','shin'+side,iron,42,36,greave,.011)
  for u in (.07,.93):
   edge('Oxblood darkened greave fold','shin'+side,greave,[(u,j/26) for j in range(27)],dull_edge,.0031)
+ # Bind the open rear of the cold steel to the warmer fitted gaiter.
+ # The tapered ties sit inside the shell rim rather than adding cuffs.
+ for tie,along in enumerate((.29,.66)):
+  def calf_tie(u,t,along=along):
+   a=1.44+u*(2*pi-2.88)
+   rise=(.027 if along<.4 else .022)*(t-.5)+.013*sin(a-.16)
+   r=(.082-.032*along+.005*cos(a)*cos(a)+.007*sin(pi*u))
+   return tuple(knee+rot@Vector((r*sin(a),-(r+.006)*cos(a)-.004*sin(2*a),
+       axis.length*along+rise)))
+  patch('Lapped leather greave tie','shin'+side,belt_hide,17,7,calf_tie,.004,True)
  def knee_cop(u,t):
   q=u*2-1
   crown=.030*sin(pi*t)*exp(-((q-.089*k)/.63)**2)

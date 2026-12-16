@@ -18,9 +18,9 @@
   "embeddedTextureParity": true,
   "materialOnly": false,
   "bakedPbrMaterials": 5,
-  "bytes": 5948948,
-  "comparisonParent": "6ed1cfc19b66c4ce18c8c2ae73e1b1459956c96c",
-  "generatedModelSha256": "c6eb71918e6370218055a536086b797f49c79071276df9c05f02f59966a96d15",
+  "bytes": 5988784,
+  "comparisonParent": "75dd7c0facc7374f291ff339606ef97311735614",
+  "generatedModelSha256": "1bacdb603141c184da82ffd46e8f0cf809828c122df8e3af65aaaec699d4041b",
   "groundContact": {
     "samples": 37,
     "yMin": 0.0038944241221478895,
@@ -34,63 +34,21 @@
       "Russet_mantle_|_wrapped_weighted_diagonal_cape"
     ]
   },
-  "nativeForgeYard": [
-    {
-      "attempt": "featured",
-      "name": "desktop",
-      "forearmTuck": {
-        "ordinaryMax": 1,
-        "bellowsMax": 0,
-        "bellowsFrames": 39
-      },
-      "viewport": [
-        1024,
-        650
-      ],
-      "trustedChromiumTouch": false,
-      "stalkShotMeters": 0.576,
-      "normalGuardWeight": 0.7143,
-      "guardReleasedAtSpecial": true,
-      "approachMeters": 1.872,
-      "standingNormalStrikeHp": 102,
-      "timedSpecialDodgeHp": 102,
-      "defeatHeroHp": 102,
-      "defeatHeadM": 0.32351,
-      "resetEnemyHp": 57,
-      "resetHeroHp": 120,
-      "mantleAtStalk": 0.4485,
-      "mantleAtBellows": 0.9642,
-      "mantleOnFloor": 0
-    }
-  ],
-  "emulatedPortraitChromium": [
-    {
-      "attempt": "featured",
-      "name": "portrait",
-      "forearmTuck": {
-        "ordinaryMax": 1,
-        "bellowsMax": 0,
-        "bellowsFrames": 39
-      },
-      "viewport": [
-        402,
-        874
-      ],
-      "trustedChromiumTouch": true,
-      "stalkShotMeters": 0.56,
-      "normalGuardWeight": 0.7143,
-      "guardReleasedAtSpecial": true,
-      "approachMeters": 1.856,
-      "standingNormalStrikeHp": 102,
-      "timedSpecialDodgeHp": 102,
-      "defeatHeroHp": 102,
-      "defeatHeadM": 0.32351,
-      "resetEnemyHp": 57,
-      "resetHeroHp": 120,
-      "mantleAtStalk": 0.4503,
-      "mantleAtBellows": 0.9642,
-      "mantleOnFloor": 0
-    }
-  ],
-  "scope": "Retaper the asymmetric upper steel bracer into a broad main shell and two wrist lames. Recut the knees and round the greaves around the calves with fewer triangles. Only affected iron meshes and edges change; baked maps, three mantle draw parts, all 18 joints, and 432 action channels are kept. Exact native desktop spar and emulated Chromium touch confirmed."
+  "nativeLeftFlank": {
+    "appearance": "featured",
+    "flank": "left",
+    "viewport": [
+      1180,
+      700
+    ],
+    "nativeKeyboard": true,
+    "gaitMetres": 1.872,
+    "startedDuringPose": "windup",
+    "completedTurnRadians": -1.5708,
+    "visibleModelPixels": 269.81,
+    "pose": "idle",
+    "mantleAfterTurn": 0.4938,
+    "errors": []
+  },
+  "scope": "Add four fitted leather ties to the backs of the existing curved greave shells. All preexisting meshes, baked maps, 18 joints, and 432 action channels match. Native keyboard room entry and left step-turn exact; full desktop and emulated touch tests were done on the parent."
 }
