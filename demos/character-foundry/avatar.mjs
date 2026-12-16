@@ -761,7 +761,11 @@ function anatomicalUpper(spine,mat,b,L,arms,gloveMat,covered,sleeveMat,shortSlee
   if(gloveMat&&palm>.28)gloveIndex.push(...tri);
   else if(sleeveMat&&palm<.52){
    const upper=tri.reduce((sum,i)=>sum+weights[i].rw[1],0)/3;
-   if(shortSleeve?(upper>.63||(fullShoulder&&sleeve>.15&&tri.every(i=>.489+data[i*3+1]>.25))):sleeve>.54)sleeveIndex.push(...tri);else skinIndex.push(...tri);
+   const shoulderClosure=fullShoulder&&tri.every(i=>{
+    const y=.489+data[i*3+1],x=Math.abs(data[i*3]);
+    return !shortSleeve?x>.066&&y>.257&&y<.382:sleeve>.15&&y>.25;
+   });
+   if((shortSleeve?upper>.63:sleeve>.54)||shoulderClosure)sleeveIndex.push(...tri);else skinIndex.push(...tri);
   }
   else skinIndex.push(...tri);
  }
@@ -871,7 +875,7 @@ export function buildAvatar(options,catalog,classes){
  const monkTunic=kit.body==='hollow-monk-body-0';
  const shortSleeve=kit.body==='sun-exile-body-0'||kit.robe==='sun-exile-robe-0'||monkTunic;
  const sleeveMat=(kit.body==='tide-physician-body-0'||kit.robe==='tide-physician-robe-0')?finish(0xa7a697,'linen'):kit.robe==='bell-keeper-robe-0'?finish(0x654338,'linen'):(kit.body==='ivory-arbiter-body-0'||kit.robe==='ivory-arbiter-robe-0')?finish(0x32303b,'linen'):shortSleeve?finish(monkTunic?0x938572:0x6a3e31,'cloth'):(kit.body==='salt-marshal-body-0'||kit.robe==='salt-marshal-robe-0')?finish(0x28394a,'cloth'):(kit.body==='frost-shepherd-body-0'||kit.robe==='frost-shepherd-robe-0')?finish(0x394d58,'cloth'):kit.robe==='thornrunner-robe-0'?finish(0x475942,'cloth'):null;
- const naturalUpper=anatomicalUpper(spine,upperSkin,b,L,arms,gloveMat,Boolean(kit.body||kit.robe),sleeveMat,shortSleeve,head,monkTunic);
+ const naturalUpper=anatomicalUpper(spine,upperSkin,b,L,arms,gloveMat,Boolean(kit.body||kit.robe),sleeveMat,shortSleeve,head,monkTunic||kit.robe==='tide-physician-robe-0');
  const fit=(rows,dx,dz)=>rows.map(([y,x,z,d,c])=>row(y,x+dx,z+dz,d,c));
  const drapes=[],bells=[];
  const swing=(bell,angle,strength,offset)=>bells.push({bell,angle,strength,offset});

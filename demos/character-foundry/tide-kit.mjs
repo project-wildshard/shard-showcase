@@ -104,12 +104,11 @@ export function fitTide(slot,rig,draw){
    surface(spine,facing,lapel,18,26);
    strip(spine,edge,Array.from({length:23},(_,i)=>lapel(.09,i/22)),.0024);
    const arm=arms.find(a=>a.s===s);
-   loft(arm.arm,overcoat,fit(arm.bicep.slice(1),.019,.019));loft(arm.fore,overcoat,fit(arm.forearm.slice(0,-1),.016,.016));
-   loft(arm.fore,wet,[row(-.219*L,b.arm*.60,.034),row(-.170*L,b.arm*.80,.044)]);
+   loft(arm.fore,wet,[row(-.221*L,b.arm*.60,.036),row(-.179*L,b.arm*.74,.041)]);
   }
   const collar=(u,v)=>{
    const a=(u-.5)*Math.PI*2,c=Math.cos(a),fr=Math.max(0,c);
-   return [(.072+.049*v)*Math.sin(a),(.376-.055*v-.071*fr*fr)*L,.018+(.056+.055*v)*c];
+   return [(.072+.049*v)*Math.sin(a),(.366-.048*v-.040*fr*fr)*L,.018+(.056+.055*v)*c];
   };
   surface(spine,facing,collar,45,16);seam(spine,edge,collar,.055,.0027);
   const closures=(u,v)=>{
