@@ -48,6 +48,7 @@ table.m{border-collapse:separate;border-spacing:3px;width:100%;font-variant-nume
 .zone h3{margin:0 0 4px;font-size:19px}
 .zone .meta{color:var(--muted);font-size:14px;margin:0 0 6px}
 .zone p{margin:0;max-width:72ch}
+#zones{margin-bottom:60px}
 details{margin:44px 0 60px;border-top:1px solid var(--rule);padding-top:14px}
 summary{cursor:pointer;font-size:20px;font-weight:700;min-height:44px;display:flex;align-items:center;gap:8px}
 summary::before{content:'\25B8';font-size:16px;color:var(--muted)}details[open] summary::before{content:'\25BE'}
@@ -80,19 +81,18 @@ footer{color:var(--muted);font-size:14px;padding:0 0 40px}
  <div class="pods" id="pods"></div>
 
  <h2>All nine scores</h2>
- <p class="sub">Ranked by overall, the mean of the six categories. Under a remastered room's overall is where it was before. 7 is the bar: "solid, AA or indie".</p>
+ <p class="sub">Each room at its latest review round, ranked by overall, the mean of the six categories. 7 is the bar: "solid, AA or indie".</p>
  <div class="scroll"><table class="m" id="mx"></table></div>
  <div class="legend" id="legend"></div>
+
+ <h2>All 56 criteria</h2>
+ <p class="sub">Every merged score, rooms in ranked order. Select a cell for both reviewers' scores and the notes. "?" means not scored.</p>
+ <div class="scroll"><table class="hm" id="hm"></table></div>
+ <div id="note" hidden></div>
 
  <h2>Each zone</h2>
  <div class="zones" id="zones"></div>
 
- <details id="det">
-  <summary>All 56 criteria</summary>
-  <p class="sub">Rooms in ranked order. Select a cell for that room's merged score, both reviewers' scores and the notes. "?" means not scored.</p>
-  <div class="scroll"><table class="hm" id="hm"></table></div>
-  <div id="note" hidden></div>
- </details>
 </main>
 <footer><div class="wrap">Merged blind reviews (one Opus and one Codex reviewer per room, merged by a third), 56 criteria in six categories. Latest round per room: Cratefall R3, Mossgate R3, Signal Dunes R2, Brasscap R2, Driftwood R2, Pine Hollow R2, Nalati R2; Nine Dragon and Sky Reach R1. Compiled 15 December 2026.</div></footer>
 <script>
@@ -112,7 +112,7 @@ function col(v){
 const R = DATA.rooms, C = DATA.cats;
 const SHORT = {G: 'Graphics', W: 'World', M: 'MMO', A: 'Animation', U: 'UI and HUD', P: 'Polish'};
 document.getElementById('dek').textContent =
-  `Nalati, just remastered to V2, edges up from 6.16 to 6.26 but stays seventh: its riding lifts the world to 7.17, and fights that never threaten hold the rest back. Signal Dunes leads at ${f2(R[0].overall)}, edging Cratefall; they are the two rooms over 7. Polish is the weakest category in every room.`;
+  `The nine clean rooms at their latest review round. Signal Dunes leads at ${f2(R[0].overall)}, edging Cratefall; they are the only two over 7. Polish is the weakest category in every room.`;
 
 document.getElementById('pods').innerHTML = DATA.top.map(t => `
  <div class="pod"><h3>${esc(t.name)}</h3><ol>${t.rows.map(r =>
@@ -122,7 +122,7 @@ function matrix(){
   const head = `<tr><th></th><th class="l">Room</th><th>Overall</th>${C.map(c => `<th title="${esc(c.name)}">${esc(SHORT[c.id])}</th>`).join('')}</tr>`;
   const rows = R.map((r, i) => {
     const [ob, oi] = col(r.overall);
-    const chg = r.prev != null ? `<span class="chg">was ${f2(r.prev)}</span>` : '';
+    const chg = '';
     return `<tr><td class="rk">${i + 1}</td><td class="l">${esc(r.name)}<small>${esc(r.round)}</small></td>
       <td class="ov" style="background:${ob};color:${oi}">${f2(r.overall)}${chg}</td>
       ${C.map(c => { const v = r.cat[c.id], [b, k] = col(v); return `<td style="background:${b};color:${k}">${f2(v)}</td>`; }).join('')}</tr>`;
@@ -133,7 +133,7 @@ function matrix(){
 
 document.getElementById('zones').innerHTML = R.map((r, i) => `
  <div class="zone"><h3>${i + 1}. ${esc(r.name)}</h3>
- <p class="meta">Round ${esc(r.round.slice(1))} at ${esc(r.sha)} &middot; ${f2(r.overall)} overall${r.prev != null ? ` (was ${f2(r.prev)})` : ''}</p>
+ <p class="meta">Round ${esc(r.round.slice(1))} at ${esc(r.sha)} &middot; ${f2(r.overall)} overall</p>
  <p>${esc(r.para)}</p></div>`).join('');
 
 let sel = null;
