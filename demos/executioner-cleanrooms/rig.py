@@ -253,6 +253,17 @@ def finish(collection,bindings,anchors,style,output):
                         cast=seq(f,[(1,0),(34,0),(38,1),(44,.73),(52,.14),(58,0)])
                         left=lead.lerp(Vector((.472,-.095,1.778)),wind).lerp(Vector((.396,-.486,.798)),drop)
                         right=rear.lerp(Vector((-.418,-.106,1.145)),wind).lerp(Vector((-.514,-.402,.806)),cast)
+                        if style.get('bellows_settle_return',False):
+                            # After release the heavy bracer sinks behind the
+                            # chest line. Keep the soft glove on its original return, with
+                            # the mask dipping once before it meets the guard.
+                            # The opening, release, planted feet and root stay
+                            # exactly in the previous authored motion.
+                            brake=seq(f,[(1,0),(41,0),(45,.58),(49,1),(53,.72),(58,0)])
+                            catch=seq(f,[(1,0),(42,0),(47,.55),(51,1),(55,.66),(58,0)])
+                            left+=Vector((.014,.124,-.039))*brake
+                            head-=8.4*brake
+                            head_yaw=-6.1*brake+2.7*catch
                     apron_clearance=9.0*stance+7.0*opens+21.0*drop
             if weighted and style.get('staged_reaction',False):
                 if name=='Executioner Hit':

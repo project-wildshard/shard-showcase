@@ -46,6 +46,17 @@ try{
     }else window.cleanroomTuck.ordinaryMax=Math.max(window.cleanroomTuck.ordinaryMax,value);
    }).observe(document,{subtree:true,attributes:true,attributeFilter:['data-mantle-forearm-tuck']});
   });
+  if(process.env.CLEANROOM_BELLOWS_RECOVERY)await p.addInitScript(()=>{
+   window.cleanroomBellowsRecovery=null;
+   new MutationObserver(()=>{
+    const state=document.querySelector('#yard')?.dataset;
+    if(state?.bellowsPhase!=='recover')return;
+    const time=+state.bellowsTime;
+    if(!Number.isFinite(time)||time<(window.cleanroomBellowsRecovery?.time??0))return;
+    window.cleanroomBellowsRecovery={time,phase:state.bellowsPhase,
+     heroHp:+document.querySelector('#hero-hp')?.textContent};
+   }).observe(document,{subtree:true,attributes:true,attributeFilter:['data-bellows-time']});
+  });
   await p.goto(url.href);
   await p.waitForFunction(()=>['ready','error'].includes(document.querySelector('#yard').dataset.state));
   const selected=await read();
@@ -79,6 +90,12 @@ try{
   if(process.env.CLEANROOM_MANTLE)assert(+dodge.mantleDrag>.24,'The Bellows release must visibly pull the wool');
   if(attempt==='featured')await p.screenshot({path:out+'/'+attempt+'-'+name+'-bellows.png'});
   await phase('');
+  const recovery=process.env.CLEANROOM_BELLOWS_RECOVERY
+   ?await p.evaluate(()=>window.cleanroomBellowsRecovery):null;
+  if(process.env.CLEANROOM_BELLOWS_RECOVERY){
+   assert(recovery?.time>=1.57&&recovery.phase==='recover','Native render skipped the Bellows return');
+   assert.equal(recovery.heroHp,102,'The playable dodge must stay clean through recovery');
+  }
   // Subsequent attacks cause ordinary hit reactions and then a full defeat.
   for(const remaining of [19,0]){
    await attack();await waitHp(remaining);
@@ -103,7 +120,7 @@ try{
    assert(tuck.bellowsFrames>0&&tuck.bellowsMax===0,'Bellows uses no ordinary strike collar lift');
    assert.equal(+end.mantleForearmTuck,0,'The resting fall keeps the original shoulder contact');
   }
-  reports.push({attempt,name,...(tuck?{forearmTuck:tuck}:{}),viewport:[width,height],trustedChromiumTouch:touch,stalkShotMeters:+stalk.gaitMeters,normalGuardWeight:+guard.guardWeight,guardReleasedAtSpecial:true,approachMeters:+start.gaitMeters,standingNormalStrikeHp:102,timedSpecialDodgeHp:102,defeatHeroHp:survived,defeatHeadM:+end.reactionHeadY,resetEnemyHp:57,resetHeroHp:120,...(process.env.CLEANROOM_MANTLE?{mantleAtStalk:+stalk.mantleDrag,mantleAtBellows:+dodge.mantleDrag,mantleOnFloor:+end.mantleDrag}:{})});
+  reports.push({attempt,name,...(tuck?{forearmTuck:tuck}:{}),...(recovery?{bellowsRecovery:recovery}:{}),viewport:[width,height],trustedChromiumTouch:touch,stalkShotMeters:+stalk.gaitMeters,normalGuardWeight:+guard.guardWeight,guardReleasedAtSpecial:true,approachMeters:+start.gaitMeters,standingNormalStrikeHp:102,timedSpecialDodgeHp:102,defeatHeroHp:survived,defeatHeadM:+end.reactionHeadY,resetEnemyHp:57,resetHeroHp:120,...(process.env.CLEANROOM_MANTLE?{mantleAtStalk:+stalk.mantleDrag,mantleAtBellows:+dodge.mantleDrag,mantleOnFloor:+end.mantleDrag}:{})});
   writeFileSync(out+'/results.partial.json',JSON.stringify(reports,null,2)+'\n');
   await p.close();
  }
