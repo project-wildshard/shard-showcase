@@ -77,5 +77,26 @@
     "errors": []
   },
   "unitTests": 12,
-  "scope": "Native local desktop verification of the reworked attacks. Mesh, all embedded PBR textures, guard, gait and turn are identical to the prior weighted release. No external deployment or physical device claim."
+  "scope": "Local native desktop and emulated 402\u00d7874 touch verification of the reworked attacks. Mesh, PBR textures, guard, gait and turn are identical to the prior weighted release. No external deployment or physical-device claim.",
+  "nativePortraitTouch": [
+    {
+      "attempt": "featured",
+      "name": "portrait",
+      "viewport": [
+        402,
+        874
+      ],
+      "trustedChromiumTouch": true,
+      "stalkShotMeters": 0.576,
+      "normalGuardWeight": 0.8336,
+      "guardReleasedAtSpecial": true,
+      "approachMeters": 1.872,
+      "standingNormalStrikeHp": 102,
+      "timedSpecialDodgeHp": 102,
+      "defeatHeroHp": 102,
+      "defeatHeadM": 0.47871,
+      "resetEnemyHp": 57,
+      "resetHeroHp": 120
+    }
+  ]
 }
