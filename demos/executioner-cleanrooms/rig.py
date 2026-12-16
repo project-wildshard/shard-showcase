@@ -266,6 +266,12 @@ def finish(collection,bindings,anchors,style,output):
                         sway-=.013
                         left=Vector((.353+.011*rock,-.104-.055*stride,1.133+.028*rock))
                         right=Vector((-.357-.012*rock,-.265+.048*stride,1.389-.036*rock))
+                        if style.get('display_leading_palm',False):
+                            # Carry the hand visibly beyond the drape and turn
+                            # the wrist up, rather than presenting end-on fingers.
+                            right.x-=.057+.009*rock
+                            right.y-=.025
+                            right.z+=.057+.014*stride
             if weighted and style.get('staged_impact',False):
                 lead=Vector((.295,-.272,1.346))
                 rear=Vector((-.225,-.197,1.282))
@@ -399,7 +405,23 @@ def finish(collection,bindings,anchors,style,output):
                 for sd,q in feet.items():
                     limb('thigh'+sd,'shin'+sd,'foot'+sd,q,(-.045 if sd=='L' else .045,-.39,.01),True,foot_pitch[sd])
                 limb('upperL','foreL','handL',left,(-.25,.04,-.38))
-                limb('upperR','foreR','handR',right,(.31,.07,-.37))
+                displayed=name=='Executioner Stalk' and style.get('display_leading_palm',False)
+                limb('upperR','foreR','handR',right,(.32,.05,-.47) if displayed else (.31,.07,-.37))
+                if displayed:
+                    palm=pose['handR']; h=palm.head.copy();fore=pose['foreR'].head.copy()
+                    fore_axis=(h-fore).normalized()
+                    lift=Vector((-.14,-.42,.895)).normalized()
+                    directed=fore_axis.lerp(lift,.73).normalized()
+                    palm_q=palm.matrix.to_quaternion()
+                    # The terminal hand bone points UP in bind space while
+                    # the sculpted fingers run DOWN from the cuff. Align
+                    # the actual digit axis, not the terminal bone's Y axis.
+                    digits=native['handR']@Vector((0.,-.39,-.92))
+                    seen=(palm_q@digits).normalized()
+                    turn=seen.rotation_difference(directed)
+                    twist=Quaternion(directed,math.radians(-14.+5.*math.sin(phase)))
+                    palm.matrix=Matrix.Translation(h)@(twist@turn@palm_q).to_matrix().to_4x4()
+                    update()
             update()
             if name=='Executioner Defeat' and ground_geometry:
                 # Rigid pieces remain in the authored pose; lower or raise the

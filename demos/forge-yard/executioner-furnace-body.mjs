@@ -571,17 +571,27 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
  // Only the visible red shoulder drape takes this clearance deformation.
  // The sleeve's own attached transform supplies its live pose; solve in
  // that local space, then send the small correction back to the cape.
- const sleeveInv=new T.Matrix4(),sleeveFromCloth=new T.Matrix4(),clothFromSleeve=new T.Matrix3();
- const sample=new T.Vector3(),raise=new T.Vector3();
+ const sample=new T.Vector3(),raise=new T.Vector3(),startDrape=new T.Vector3(),movedDrape=new T.Vector3();
+ const forearmClearance=bind('foreR',new T.Group());
  const sleeveRows=[
   [1.217,-.371,.007,.061,.057],[1.273,-.355,.008,.063,.068],
   [1.380,-.285,.005,.058,.062],[1.480,-.249,.006,.066,.068],[1.580,-.234,.004,.053,.060],
  ];
- const clearSleeve=active=>{
+ const cuffRows=[
+  [1.011,-.441,.060,.043,.061],[1.065,-.431,.045,.053,.073],
+  [1.147,-.393,.036,.069,.087],[1.238,-.363,.026,.082,.087],[1.315,-.346,.010,.061,.068],
+ ];
+ const sleeveRefs=[
+  {rows:sleeveRows,inv:new T.Matrix4(),to:new T.Matrix4(),from:new T.Matrix3(),pad:.028,bias:0},
+  {rows:cuffRows,inv:new T.Matrix4(),to:new T.Matrix4(),from:new T.Matrix3(),pad:.011,bias:.16},
+ ];
+ const drapeMatrix=new Float64Array(32);
+ function clearSleeve(active){
   if(!coveredSleeve)return;
   if(active){
    scene.updateWorldMatrix(true,true);
-   sleeveInv.copy(coveredSleeve.matrixWorld).invert();
+   sleeveRefs[0].inv.copy(coveredSleeve.matrixWorld).invert();
+   sleeveRefs[1].inv.copy(forearmClearance.matrixWorld).invert();
   }
   for(const d of drapes){
    if(d.o.parent!==pressure.get('chest'))continue;
@@ -591,42 +601,48 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
     d.sleeveMoved=false;d.sleeveMatrix=null;
     continue;
    }
-   sleeveFromCloth.multiplyMatrices(sleeveInv,d.o.matrixWorld);
-   const e=sleeveFromCloth.elements, drag=d.o.morphTargetInfluences[0];
-   if(d.sleeveMatrix&&drag===d.sleeveDrag&&e.every((v,i)=>Math.abs(v-d.sleeveMatrix[i])<1e-6))continue;
-   if(!d.sleeveMatrix)d.sleeveMatrix=new Float64Array(16);
-   d.sleeveMatrix.set(e);d.sleeveDrag=drag;
+   for(const ref of sleeveRefs){
+    ref.to=new T.Matrix4().multiplyMatrices(ref.inv,d.o.matrixWorld);
+    ref.from=new T.Matrix3().setFromMatrix4(ref.to).invert();
+   }
+   drapeMatrix.set(sleeveRefs[0].to.elements);
+   drapeMatrix.set(sleeveRefs[1].to.elements,16);
+   const m=drapeMatrix, drag=d.o.morphTargetInfluences[0];
+   if(d.sleeveMatrix&&drag===d.sleeveDrag&&m.every((v,i)=>Math.abs(v-d.sleeveMatrix[i])<1e-6))continue;
+   if(!d.sleeveMatrix)d.sleeveMatrix=new Float64Array(32);
+   d.sleeveMatrix.set(m);d.sleeveDrag=drag;
    const morph=geometry.morphAttributes.position[0].array;
-   clothFromSleeve.setFromMatrix4(sleeveFromCloth).invert();
    let moved=false;
    for(let i=0;i<p.count;i++){
     const j=3*i,x=d.rest[j],y=d.rest[j+1],z=d.rest[j+2];
-    if(x<-.10&&y>1.32&&z>-.32){
-     sample.set(x+drag*morph[j],y+drag*morph[j+1],z+drag*morph[j+2]).applyMatrix4(sleeveFromCloth);
-     if(sample.y>1.195&&sample.y<1.599){
+    movedDrape.set(0,0,0);
+    if(x<-.08&&y>1.22&&z>-.33){
+     startDrape.set(x+drag*morph[j],y+drag*morph[j+1],z+drag*morph[j+2]);
+     for(const {rows,to,from,pad,bias} of sleeveRefs){
+      sample.copy(startDrape).add(movedDrape).applyMatrix4(to);
+      if(sample.y<rows[0][0]-.021||sample.y>rows.at(-1)[0]+.019)continue;
       let k=0;
-      while(k<sleeveRows.length-2&&sample.y>sleeveRows[k+1][0])k++;
-      const a=sleeveRows[k],b=sleeveRows[k+1];
+      while(k<rows.length-2&&sample.y>rows[k+1][0])k++;
+      const a=rows[k],b=rows[k+1];
       const t=T.MathUtils.clamp((sample.y-a[0])/(b[0]-a[0]),0,1);
       const cx=T.MathUtils.lerp(a[1],b[1],t),cz=T.MathUtils.lerp(a[2],b[2],t);
-      const pad=.028+.010*T.MathUtils.smoothstep(y,1.39,1.58);
       const rx=T.MathUtils.lerp(a[3],b[3],t)+pad,rz=T.MathUtils.lerp(a[4],b[4],t)+pad;
       const dx=sample.x-cx,dz=sample.z-cz;
       const r=Math.hypot(dx/rx,dz/rz);
-      if(r<1.08){
-       const d2=Math.max(.09,r),lift=Math.min(.088,(1.08-d2)*Math.max(rx,rz));
-       raise.set(r<.09?-lift:lift*dx/(d2*rx),0,r<.09?0:lift*dz/(d2*rz)).applyMatrix3(clothFromSleeve);
-       p.setXYZ(i,x+raise.x,y+raise.y,z+raise.z);
-       moved=true;continue;
-      }
+      if(r>=1.07)continue;
+      const d2=Math.max(.09,r),lift=Math.min(.074,(1.07-d2)*Math.max(rx,rz));
+      raise.set(r<.09?-lift:lift*dx/(d2*rx),lift*bias,r<.09?0:lift*dz/(d2*rz)).applyMatrix3(from);
+      movedDrape.add(raise);
      }
     }
-    if(d.sleeveMoved)p.setXYZ(i,x,y,z);
+    if(movedDrape.lengthSq()>1e-9){
+     p.setXYZ(i,x+movedDrape.x,y+movedDrape.y,z+movedDrape.z);moved=true;
+    }else if(d.sleeveMoved)p.setXYZ(i,x,y,z);
    }
    if(moved||d.sleeveMoved){p.needsUpdate=true;geometry.computeVertexNormals();}
    d.sleeveMoved=moved;
   }
- };
+ }
  // A single swept front apron with a staggered side return. Its hem is
  // cut on the bias; the trailing apex belongs to the same draped surface.
  const frontApron=(u,v)=>{
@@ -727,16 +743,42 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
   const sleeved=limb('Made-up coat sleeve through the elbow','upper','throat',s>0?sleeve:sleeve.map(([y,x,z,a,b],i)=>
    [y,x-(i>1?.035:0),z,a*(i>1?.67:.93),b*(i>1?.80:1)]));
   if(s<0)coveredSleeve=sleeved;
-  limb('Folded elbow cover','fore','casing',[[1.213,.374,.027,.065,.070],[1.258,.361,.029,.082,.092],[1.301,.355,.012,.078,.082],[1.325,.349,.008,.060,.063]],-1.36,1.36);
+  // A shaped leather and steel arm rather than two uniform pipes.
+  // The elbow cup fades to thin sidewalls over a continuous sleeve;
+  // the bracer is a tapered plate with a peaked outer ridge.
+  limb('Kept leather around the elbow flex','fore','belt',[[1.087,.415,.041,.045,.057],[1.174,.390,.023,.064,.075],[1.241,.366,.019,.076,.079],[1.313,.350,.008,.060,.061]]);
+  const elbow=(u,v)=>{
+   const q=2*u-1,a=q*1.22,c=Math.cos(a);
+   const bump=Math.sin(Math.PI*v);
+   return [s*(.362-.018*v)+(.064+.020*bump)*Math.sin(a),
+    1.205+.115*v+.020*q*q-.010*q*v,
+    .022+(.069+.030*bump)*c-.013*v*v];
+  };
+  surf('Drawn elbow cup above the wrapped hinge','fore'+side,'casing',elbow,28,16);
   if(s>0)limb('Upper sleeve brass closing band','upper','belt',[[1.290,.355,.009,.073,.069],[1.322,.347,.006,.078,.073],[1.340,.339,.006,.072,.074]],-2.75,2.75);
-  limb('Bound forearm','fore','belt',[[1.046,.43,.053,.048,.057],[1.103,.407,.040,.066,.077],[1.229,.367,.019,.068,.076],[1.289,.355,.013,.066,.061]]);
-  limb('Rolled articulated vambrace','fore','iron',[[1.065,.432,.059,.056,.067],[1.117,.408,.047,.079,.088],[1.207,.37,.036,.080,.097],[1.269,.356,.041,.068,.071]],-1.81,1.81);
+  const bracer=(u,v)=>{
+   const q=2*u-1,a=q*(s>0?1.78:1.46),c=Math.cos(a);
+   const high=Math.sin(Math.PI*v);
+   const crease=Math.exp(-((q-.20*s+.19*v)**2)/.049);
+   const width=.046+.021*v+.013*high;
+   return [s*(.437-.078*v+.008*high)+width*Math.sin(a)+s*.005*crease*high,
+    1.061+.193*v+.026*Math.abs(q)**2*(v-.26)-.009*q*v,
+    .056-.028*v+(.058+.033*high)*c+(s>0?.023:.014)*crease*high];
+  };
+  surf('Asymmetric drawn wrist plate','fore'+side,'iron',bracer,38,23);
+  for(const edge of [.04,.958])surf('Folded thickness of the wrist plate','fore'+side,'casing',(v,u)=>{
+   const [x,y,z]=bracer(edge,v);
+   return [x+(edge<.5?.012:-.012)*u,y+.004*u,z-.018*u];
+  },22,5);
+  tube('Iron wrist edge worn in use','fore'+side,'edge',Array.from({length:20},(_,i)=>bracer(.02+.96*i/19,.028)),.0031);
+  limb('Layered leather wraps at the wrist','fore','belt',[[1.024,.439,.054,.041,.048],[1.054,.431,.049,.049,.066],[1.084,.426,.047,.049,.061],[1.097,.417,.048,.045,.056]]);
   // Separate articulated fingers on the existing wrist socket. The hot
   // gauntlet snaps open during its tell, then closes as the valve falls.
   const hand='hand'+side, hx=s*.444;
   if(s<0){
    // The exposed hand makes the red arm read distinctly against the
    // refractory left gauntlet. Long curved digits, not metal rectangles.
+   sphere('Attached exposed lead wrist',hand,'flesh',[hx+.005,1.043,.059],[.033,.036,.027]);
    sphere('Soot-stained lead palm',hand,'flesh',[hx,1.009,.067],[.049,.052,.028]);
    for(let d=0;d<4;d++){
     const spread=[.023,.006,-.009,-.025][d],reach=[.075,.090,.083,.069][d];

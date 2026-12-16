@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {AnimationMixer,Vector3} from 'three';
+import {AnimationMixer,Quaternion,Vector3} from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {STALK_STEP} from './executioner-spar.mjs';
 
@@ -10,7 +10,8 @@ const decode=path=>{
  const b=readFileSync(path);
  return new GLTFLoader().parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'');
 };
-const [baselinePath,candidatePath]=process.argv.slice(2);
+const [baselinePath,candidatePath,...flags]=process.argv.slice(2);
+const palmLift=flags.includes('--palm-lift');
 const [base,next]=await Promise.all([decode(baselinePath),decode(candidatePath)]);
 const byName=(rig,n)=>rig.animations.find(c=>c.name===n);
 const clip='Executioner Stalk';
@@ -33,10 +34,15 @@ const sample=rig=>{
  const act=mix.clipAction(byName(rig,clip)).play();act.paused=true;
  const joints=['pelvis','handR','handL','footL','footR'];
  const v=new Vector3();
+ const palm=rig.scene.getObjectByName('handR'),q=new Quaternion();
+ rig.scene.updateMatrixWorld(true);
+ const digits=new Vector3(0,-.92,.39).applyQuaternion(palm.getWorldQuaternion(q).invert()).normalize();
  return Array.from({length:41},(_,i)=>{
   act.time=STALK_STEP.firstKey+STALK_STEP.seconds*i/41;
   mix.update(0);rig.scene.updateMatrixWorld(true);
-  return Object.fromEntries(joints.map(j=>[j,rig.scene.getObjectByName(j).getWorldPosition(v).clone()]));
+  const point=Object.fromEntries(joints.map(j=>[j,rig.scene.getObjectByName(j).getWorldPosition(v).clone()]));
+  point.digitUp=digits.clone().applyQuaternion(palm.getWorldQuaternion(q)).y;
+  return point;
  });
 };
 const a=sample(base),b=sample(next),cap=(x,p)=>x.reduce((n,x)=>Math.max(n,p(x)),0);
@@ -45,5 +51,11 @@ assert(maxFootMotion.footL<.0005&&maxFootMotion.footR<.0005,'the same steps must
 const leadClearance=Math.min(...b.map(p=>p.handR.y-p.handL.y));
 assert(leadClearance>.13,'the advancing red-side hand stays distinct from the lower furnace hand');
 const mean=Math.round(1000*b.reduce((n,p,i)=>n+p.handR.y-a[i].handR.y,0)/b.length)/1000;
-assert(mean>.115);
-console.log(JSON.stringify({unchangedActions:unchanged.length,maxFootMotion,leadClearance,leadHandLiftMetres:mean},null,2));
+assert(mean>(palmLift?.025:.115));
+const digitsAbove=Math.min(...b.map(x=>x.digitUp));
+const priorDigitsUpper=Math.max(...a.map(x=>x.digitUp));
+if(palmLift){
+ assert(digitsAbove>.42,'the actual authored fingers should point upward throughout pursuit');
+ assert(digitsAbove>priorDigitsUpper+.20,'compare the digit axis, not the forearm direction');
+}
+console.log(JSON.stringify({unchangedActions:unchanged.length,maxFootMotion,leadClearance,leadHandLiftMetres:mean,...(palmLift?{digitsAbove,priorDigitsUpper}:{})},null,2));
