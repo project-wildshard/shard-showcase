@@ -360,18 +360,23 @@ for k,side in ((1,'L'),(-1,'R')):
  knee,ankle=(Vector(A[x+side]) for x in ('shin','foot'))
  axis=ankle-knee; rot=axis.to_track_quat('Z','Y')
  def greave(u,t):
-  a=(u*2-1)*1.73
-  x=(.071+.023*sin(pi*t)-.022*t)*sin(a)
-  crease=exp(-((u-.51)/.077)**2)*(.016+.007*sin(pi*t))
-  y=-(.085+.016*sin(pi*t)-.018*t+crease)*cos(a)
-  z=axis.length*(.12+.86*t)+.019*abs(sin(a))**1.7
+  a=(u*2-1)*(1.48+.49*sin(pi*t*.92))
+  calf=sin(pi*t*.90)**.76
+  r=.076+.026*calf-.028*t*t
+  x=r*sin(a)+.005*k*sin(pi*t)*cos(a)
+  crest=.022*exp(-((u-.52-.057*k*sin(pi*t))/.094)**2)*(.36+.64*calf)
+  lip=.008*exp(-((abs(a)-1.49)/.19)**2)*sin(pi*t)
+  y=-(.083+.019*calf-.023*t*t+crest-lip)*cos(a)
+  z=axis.length*(.11+.87*t)+.016*sin(a)**2-.025*abs(sin(a))**3*(1-t)
   return tuple(knee+rot@Vector((x,y,z)))
- patch('Tall rolled forge greave with a center crease','shin'+side,iron,47,40,greave,.011)
+ patch('Tall rolled forge greave with a center crease','shin'+side,iron,42,36,greave,.011)
  for u in (.07,.93):
   edge('Oxblood darkened greave fold','shin'+side,greave,[(u,j/26) for j in range(27)],dull_edge,.0031)
  def knee_cop(u,t):
   q=u*2-1
-  return knee.x+q*(.068+.024*sin(t*pi)),knee.y-.103-.037*sin(pi*t)+.051*q*q,knee.z-.075+.167*t+.031*q*q
+  crown=.030*sin(pi*t)*exp(-((q-.089*k)/.63)**2)
+  cut=.017*q*q*(.67+.33*sin(pi*t))
+  return knee.x+q*(.066+.021*sin(t*pi)),knee.y-.102-crown+.044*q*q,knee.z-.083+.170*t+cut
  patch('Beveled center-ridge kneecap','shin'+side,iron,29,19,knee_cop,.014)
  edge('Ground kneecap rim','shin'+side,knee_cop,[(j/26,.034) for j in range(27)],steel_edge,.0026)
  def boot_tip(u,t):
@@ -387,10 +392,22 @@ for k,side in ((1,'L'),(-1,'R')):
  axis=wrist-elbow;rot=axis.to_track_quat('Z','Y')
  for step in range(3 if side=='L' else 2):
   def cuff(u,t,step=step,side=side):
-   a=(u*2-1)*1.46
-   tail=(.087 if side=='L' else .065)
-   r=tail+.012*step+.019*sin(pi*t)
-   p=Vector((r*sin(a),-(r+.015*cos(a))*cos(a),axis.length*(.17+.233*step+.23*t)+.014*sin(a)**2))
+   a=(u*2-1)*(1.52 if side=='L' else 1.46)
+   if side=='L':
+    # A forged shield-like sweep protecting the broad forearm, followed by
+    # two short staggered wrist lames. Taper to the hand instead of flaring it.
+    root,end=((.115,.574),(.510,.755),(.705,.937))[step]
+    w=root+(end-root)*t
+    taper=.091-.023*w+.012*sin(pi*t)*(1-.23*step)
+    r=taper+.007*cos(a*2+.35)
+    ridge=(.024 if step==0 else .010)*exp(-((a+.33-.37*t)/.24)**2)*sin(pi*t)**.80
+    crimp=.006*sin(2.3*a+.45)*sin(pi*t)
+    p=Vector((r*sin(a)+crimp,
+      -(taper+.010+ridge)*cos(a),
+      axis.length*w+.026*abs(sin(a))**1.6-(.014 if step==0 else .005)*sin(pi*u)*t))
+   else:
+    r=.065+.012*step+.019*sin(pi*t)
+    p=Vector((r*sin(a),-(r+.015*cos(a))*cos(a),axis.length*(.17+.233*step+.23*t)+.014*sin(a)**2))
    return tuple(elbow+rot@p)
   patch('Segmented forge gauntlet cuff','fore'+side,iron,39,18,cuff,.009)
   edge('Gauntlet contact wear','fore'+side,cuff,[(j/28,.95) for j in range(29)],steel_edge,.0023)

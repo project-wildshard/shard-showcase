@@ -18,9 +18,9 @@
   "embeddedTextureParity": true,
   "materialOnly": false,
   "bakedPbrMaterials": 5,
-  "bytes": 5987548,
-  "comparisonParent": "391b391d57c15daa218849c70491f11bd947ea47",
-  "generatedModelSha256": "440056bb67a1b6db68497b892c1dacb58f9b3250520f0433d643b4b5fa527bda",
+  "bytes": 5948948,
+  "comparisonParent": "6ed1cfc19b66c4ce18c8c2ae73e1b1459956c96c",
+  "generatedModelSha256": "c6eb71918e6370218055a536086b797f49c79071276df9c05f02f59966a96d15",
   "groundContact": {
     "samples": 37,
     "yMin": 0.0038944241221478895,
@@ -58,10 +58,39 @@
       "defeatHeadM": 0.32351,
       "resetEnemyHp": 57,
       "resetHeroHp": 120,
-      "mantleAtStalk": 0.4482,
+      "mantleAtStalk": 0.4485,
       "mantleAtBellows": 0.9642,
       "mantleOnFloor": 0
     }
   ],
-  "scope": "Re-cut only the top shoulder shell and its rolled edge to expose the articulated lames. Matched native desktop guard and full fight verification. Same 18 joints, all 432 channels and baked surfaces."
+  "emulatedPortraitChromium": [
+    {
+      "attempt": "featured",
+      "name": "portrait",
+      "forearmTuck": {
+        "ordinaryMax": 1,
+        "bellowsMax": 0,
+        "bellowsFrames": 39
+      },
+      "viewport": [
+        402,
+        874
+      ],
+      "trustedChromiumTouch": true,
+      "stalkShotMeters": 0.56,
+      "normalGuardWeight": 0.7143,
+      "guardReleasedAtSpecial": true,
+      "approachMeters": 1.856,
+      "standingNormalStrikeHp": 102,
+      "timedSpecialDodgeHp": 102,
+      "defeatHeroHp": 102,
+      "defeatHeadM": 0.32351,
+      "resetEnemyHp": 57,
+      "resetHeroHp": 120,
+      "mantleAtStalk": 0.4503,
+      "mantleAtBellows": 0.9642,
+      "mantleOnFloor": 0
+    }
+  ],
+  "scope": "Retaper the asymmetric upper steel bracer into a broad main shell and two wrist lames. Recut the knees and round the greaves around the calves with fewer triangles. Only affected iron meshes and edges change; baked maps, three mantle draw parts, all 18 joints, and 432 action channels are kept. Exact native desktop spar and emulated Chromium touch confirmed."
 }
