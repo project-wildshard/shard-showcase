@@ -789,15 +789,32 @@ function anatomicalUpper(spine,mat,b,L,arms,gloveMat,covered,sleeveMat,shortSlee
   const clavDip=bell(ax,.071,.062)*bell(hy,.322+.16*ax,.015)*front;
   const pectoralShelf=bell(ax,.092,.073)*bell(hy,.168+.12*ax,.019)*front;
   const lowerSternum=bell(ax,.0,.017)*bell(hy,.210,.052)*front;
+  // The rib cage, obliques and abdomen share a continuous contour;
+  // never put discrete spheres or grooves on top of the base surface.
+  const torsoFade=T.MathUtils.smoothstep(hy,.064,.108)*(1-T.MathUtils.smoothstep(hy,.204,.249));
+  const archAt=.108+.28*ax;
+  const costalArch=bell(hy,archAt,.021)*bell(ax,.074,.063);
+  const flankSweep=bell(ax,.121-.24*(hy-.12),.040)*bell(hy,.151,.051);
+  const lowerBelly=bell(hy,.091,.044)*bell(ax,.037,.034);
+  const absAt=.035+.12*(hy-.116);
+  const innerAbs=bell(ax,absAt,.032)*bell(hy,.134,.057);
+  const linea=bell(ax,0,.0095)*bell(hy,.134,.044);
+  const tone=(b.feminine?.59:1.00)*(b.depth>1.06?1.12:.90);
+  const absSculpt=front*torsoFade*tone*(.0043*costalArch+.0041*flankSweep+.0035*lowerBelly+.0032*innerAbs-.0028*linea);
+  const oblique=torsoFade*bell(ax,.150,.029)*bell(hy,.152,.056);
+
   const relief=(b.feminine?.003*upperChest:.015*upperChest-.018*lowChest+.005*sternum)*front
    -.004*flank*front+.0037*clavicle+.0028*tendon-.0018*clavDip
-   +(b.feminine?.0019:.0045)*pectoralShelf-.0015*lowerSternum;
+   +(b.feminine?.0019:.0045)*pectoralShelf-.0015*lowerSternum+absSculpt;
   const back=1-T.MathUtils.smoothstep(z,-.067,-.032);
   const medialBlade=bell(ax,.087,.051)*bell(hy,.267-.31*(ax-.07),.067);
   const lumbar=bell(ax,.056,.041)*bell(hy,.119,.052);
   const spineWay=bell(ax,0,.014)*bell(hy,.211,.102);
-  const dorsal=back*((b.feminine?.0045:.0075)*medialBlade+.0035*lumbar-.0026*spineWay);
-  return new T.Vector3(x*(1+f*(ratio-1))*(1-deltoid*.019),.489*L+y*(1+f*(L-1))-shoulderSlope,
+  const lowerTrap=bell(ax,.044+.16*(hy-.169),.033)*bell(hy,.251,.076);
+  const lat=bell(ax,.129,.071)*bell(hy,.181,.057);
+  const dorsal=back*((b.feminine?.0045:.0075)*medialBlade+.0035*lumbar-.0026*spineWay+.0034*lowerTrap+.0048*lat*tone);
+
+  return new T.Vector3(x*(1+f*(ratio-1))*(1-deltoid*.019)+Math.sign(x)*.0029*oblique*tone,.489*L+y*(1+f*(L-1))-shoulderSlope,
    .012+z*(1+f*(b.depth-.985))+relief-dorsal);
  };
  const convert=(x,y,z)=>new T.Vector3(x*.100,(y-7.15)*.084,(z-.61)*.092);
