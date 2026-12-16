@@ -641,12 +641,11 @@ export function buildFurnaceExecutioner(scene){
  // three leaves. Set the silhouettes with the leaves themselves, not glow.
  const shell=(u,v)=>{
   const a=-1.57+3.14*u,c=Math.cos(a),t=Math.sin(a);
-  const dome=Math.sqrt(Math.max(.015,1-Math.pow(.992*v,1.67)));
-  const crease=Math.max(0,1-Math.abs(u-.64)*4.8);
-  const heel=.055*t*Math.sin(Math.PI*v);
-  return [.251+.174*dome*c-.026*v+.023*crease*Math.sin(Math.PI*v),
-   1.423+.354*v+.020*c+heel,
-   -.060+.165*dome*t-.033*v*v];
+  const roll=Math.sqrt(Math.max(.027,1-Math.pow(.997*v,2.77)));
+  const compress=.014*Math.sin(2.4*a-.7)*Math.sin(Math.PI*v);
+  return [.260+.197*roll*c-.031*v+compress,
+   1.415+.291*v+.028*c+.033*t*Math.sin(Math.PI*v),
+   -.053+.178*roll*t-.021*v*v];
  };
  surf('Domed iron shoulder hood','upperL','casing',shell,30,16);
  for(const v of [0,1])surf('Hemmed shoulder closure','upperL','iron',(u,t)=>{
@@ -660,11 +659,11 @@ export function buildFurnaceExecutioner(scene){
   const name='Furnace louver '+i;hinge.name=name;bind('upperL',hinge,name);const q=hinge.quaternion.clone();
   const line=(u,v)=>{
    const a=-1.36+2.65*u,c=Math.cos(a),t=Math.sin(a);
-   const keel=Math.max(0,1-Math.abs(u-.71)*5.1);
+   const keel=Math.exp(-((u-.69)**2)/.031);
    const sweep=Math.pow(v,.78),tail=Math.max(0,(u-.65)/.35);
-   return [x+(.150+.035*sweep-.014*i)*c+.023*keel*sweep+.012*tail,
-    y-.082*v-.038*Math.abs(t)**1.6+.025*c-.061*keel*v+.042*tail*v,
-    z+(.143-.008*i+.027*v)*t+.043*keel*v+.013*tail];
+   return [x+(.150+.035*sweep-.014*i)*c+.019*keel*sweep+.010*tail,
+    y-.082*v-.038*Math.abs(t)**1.6+.025*c-.041*keel*v+.028*tail*v,
+    z+(.143-.008*i+.027*v)*t+.028*keel*v+.011*tail];
   };
   surf('Black sunken gasket','upperL','soot',(u,v)=>{
    const [px,py,pz]=line(u,v);

@@ -188,3 +188,18 @@ test('the dark jaw keeps the four breathing slot lips visible below the enamel',
   assert.equal(hit?.object.name,'Recessed narrow breathing slot lip');
  }
 });
+
+test('the closed shoulder stays below the brow and retains a rounded crown',()=>{
+ const scene=new T.Group();
+ for(const label of ['head','neck','chest','pelvis','apron','upperL','foreL','handL','thighL','shinL','footL','upperR','foreR','handR','thighR','shinR','footR']){
+  const n=new T.Group();n.name=label;scene.add(n);
+ }
+ buildFurnaceExecutioner(scene);
+ const shoulder=scene.getObjectByName('Domed iron shoulder hood').geometry;
+ shoulder.computeBoundingBox();
+ assert(shoulder.boundingBox.max.y<1.751);
+ assert(shoulder.boundingBox.max.y-shoulder.boundingBox.min.y>.27);
+ const verts=shoulder.attributes.position;
+ const ring=[...Array(31)].map((a,i)=>verts.getZ(16*31+i));
+ assert(Math.max(...ring)-Math.min(...ring)>.05,'shoulder crest should not pinch to a point');
+});
