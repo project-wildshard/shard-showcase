@@ -741,10 +741,15 @@ export function buildAvatar(options,catalog,classes){
  const sleeveMat=shortSleeve?finish(0x6a3e31,'cloth'):(kit.body==='salt-marshal-body-0'||kit.robe==='salt-marshal-robe-0')?finish(0x28394a,'cloth'):null;
  const naturalUpper=anatomicalUpper(spine,upperSkin,b,L,arms,gloveMat,Boolean(kit.body||kit.robe),sleeveMat,shortSleeve,head);
  const fit=(rows,dx,dz)=>rows.map(([y,x,z,d,c])=>row(y,x+dx,z+dz,d,c));
+ const drapes=[];
+ const follow=(parent,side,back=false)=>{
+  const cloth=group(parent,'cloth-panel',0,0,0);
+  drapes.push({cloth,side,back});return cloth;
+ };
  for(const [slot,id] of Object.entries(kit)){
   const c=byId.get(id);if(!c||c.status!=='prototype')continue;
   if(c.classId==='sun-exile'&&SUN_EXILE_READY.includes(slot)){
-   fitSunExile(slot,{spine,b,L,trunk,arms,legs},{loft,row,fit,surface,strip,ball,material});continue;
+   fitSunExile(slot,{spine,b,L,trunk,arms,legs},{loft,row,fit,surface,strip,ball,material,follow});continue;
   }
   const style=byClass.get(c.classId),plate=style.family==='plate',thorn=style.id==='thornrunner',oracle=style.id==='glass-oracle',marshal=style.id==='salt-marshal',smith=style.id==='ember-smith',monk=style.id==='hollow-monk',reef=style.id==='reef-weaver',moon=style.id==='moon-cantor';
   const C=finish(style.cloth,'cloth'),P=finish(plate?0x57656b:style.cloth,plate?'steel':reef?'pearl':smith?'hide':'cloth'),Tg=material(style.metal,.53,plate?.58:reef?.35:.08),D=finish(plate?0x323b40:moon?0x302738:reef?0x274e49:0x492e25,plate?'steel':'hide');
@@ -998,9 +1003,10 @@ export function buildAvatar(options,catalog,classes){
        (.050-.444*v+.088*v**3*(q*side-.24))*L,(back?-1:1)*(.137+.031*v+wrinkles)*Math.cos(a)];
      };
      for(const back of [false,true]){
-      surface(l.upper,bodyWool,(u,v)=>tail(u,v,back),34,22);
-      strip(l.upper,roll,Array.from({length:22},(_,j)=>tail(j/21,.969,back)),.0041);
-      strip(l.upper,lining,Array.from({length:22},(_,j)=>tail(back?.08:.94,j/21,back)),.0038);
+      const panel=follow(l.upper,side,back);
+      surface(panel,bodyWool,(u,v)=>tail(u,v,back),34,22);
+      strip(panel,roll,Array.from({length:22},(_,j)=>tail(j/21,.969,back)),.0041);
+      strip(panel,lining,Array.from({length:22},(_,j)=>tail(back?.08:.94,j/21,back)),.0038);
      }
      for(const a of arms){
       if(a.s!==side)continue;
@@ -1327,6 +1333,11 @@ export function buildAvatar(options,catalog,classes){
    }
    if(l.legSkin?.surface.visible)l.legSkin.frame();
   });
+  for(const {cloth,side,back} of drapes){
+   const delay=phase-side*1.47+(back?.49:-.28);
+   cloth.rotation.x=walk?.067*Math.sin(delay)+.018*(back?-1:1):.010*Math.sin(phase*.32+side*.67);
+   cloth.rotation.z=walk?side*(.013+.014*Math.sin(delay*1.24)):.007*Math.sin(phase*.27+side);
+  }
   arms.forEach((j,i)=>{
    const s=i?1:-1;
    j.arm.rotation.x=-s*.28*a+(walk?0:.032*breath+.017*s);

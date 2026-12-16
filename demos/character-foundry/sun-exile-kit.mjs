@@ -1,7 +1,7 @@
 import {finish} from './garment-finish.mjs';
 
 export function fitSunExile(slot,rig,draw){
- const {spine,b,L,trunk,arms,legs}=rig,{loft,row,fit,surface,strip,ball,material}=draw;
+ const {spine,b,L,trunk,arms,legs}=rig,{loft,row,fit,surface,strip,ball,material,follow}=draw;
  const linen=finish(0x6a3e31,'cloth'),heated=finish(0x88522f,'hide'),dark=material(0x694628,.57,.44);
  const bronze=finish(0xa77c4b,'steel'),bright=material(0xc2a16d,.48,.47),cord=material(0x533521,.87);
  const scale=(p,fn,i)=>{
@@ -103,8 +103,9 @@ export function fitSunExile(slot,rig,draw){
     return [(.111+.063*v+crease)*Math.sin(a),(.042-.460*v+.047*v*v*q*side)*L,(back?-1:1)*(.127+.036*v+crease)*Math.cos(a)];
    };
    for(const back of [false,true]){
-    surface(l.upper,back?linen:warmLinen,(u,v)=>tail(u,v,back),39,20);
-    for(const v of [.78,.94])strip(l.upper,v>.9?bright:boneLinen,Array.from({length:21},(_,j)=>tail(j/20,v,back)),.0033);
+    const panel=follow(l.upper,side,back);
+    surface(panel,back?linen:warmLinen,(u,v)=>tail(u,v,back),39,20);
+    for(const v of [.78,.94])strip(panel,v>.9?bright:boneLinen,Array.from({length:21},(_,j)=>tail(j/20,v,back)),.0033);
    }
   }
  }else if(slot==='boots'){
