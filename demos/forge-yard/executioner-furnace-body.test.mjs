@@ -234,7 +234,7 @@ test('the optional joint batches preserve the mesh budget and leave live geometr
  const originals=[],merged=[];
  scene.traverse(o=>{
   if(o.name==='Furnace rigid joint batch')merged.push(o);
-  else if(o.isMesh&&!o.visible&&!o.name.startsWith('Furnace scale inside the relief cavity'))originals.push(o);
+  else if(o.isMesh&&!o.visible&&!o.name.startsWith('Furnace scale inside the relief cavity')&&o.name!=='Telescoping crest carrier')originals.push(o);
  });
  assert.equal(originals.length-merged.length,removed);
  const count=objects=>objects.reduce((n,o)=>n+o.geometry.index.count,0);
@@ -486,4 +486,52 @@ test('the cleft crown belongs to the active upper louver, not the fixed shoulder
  assert(sample().every((p,i)=>p.distanceTo(rest[i])>.125),'both tips move with the attack');
  body.update(1,.86,true,0,1.13);
  assert(sample().every((p,i)=>p.distanceTo(rest[i])<1e-6),'the leaf parks on defeat');
+});
+
+test('the lifted crown stays mechanically tied to its two fixed guide ears',()=>{
+ const scene=new T.Group();
+ for(const label of ['head','neck','chest','pelvis','apron','upperL','foreL','handL','thighL','shinL','footL','upperR','foreR','handR','thighR','shinR','footR']){
+  const o=new T.Group();o.name=label;scene.add(o);
+ }
+ const body=buildFurnaceExecutioner(scene,{batch:true});
+ const pivot=scene.getObjectByName('Pressure visual pivot upperL');
+ const top=scene.getObjectByName('Furnace louver 0');
+ const rods=pivot.children.filter(o=>o.name==='Telescoping crest carrier');
+ const ears=pivot.children.filter(o=>o.name==='Fixed shoulder hinge ear');
+ assert.equal(rods.length,2);
+ assert.equal(ears.length,2);
+ const clevises=top.children.filter(o=>o.name==='Pivot ear sunk into the moving crown');
+ assert.equal(clevises.length,2);
+ const rest=top.position.clone();
+ assert(rods.every(o=>!o.visible));
+ body.update(1,.86,false,0,1.13);
+ assert(top.position.y-rest.y>.19,'the crest rises beyond the idle silhouette');
+ for(const [i,o] of rods.entries()){
+  assert(o.visible&&o.scale.y>.08&&o.scale.y<.24);
+  const tail=new T.Vector3(0,-.5*o.scale.y,0).applyQuaternion(o.quaternion).add(o.position);
+  assert(tail.distanceTo(ears[i].position)<1e-6,'the rod sits in the fixed guide');
+  const tip=new T.Vector3(0,.5*o.scale.y,0).applyQuaternion(o.quaternion).add(o.position);
+  const grip=clevises[i].position.clone().applyQuaternion(top.quaternion).add(top.position);
+  assert(tip.distanceTo(grip)<1e-6,'the exposed end meets the clevis on the moving plate');
+ }
+ body.update(1,.86,true,0,1.13);
+ assert(rods.every(o=>!o.visible));
+ assert(top.position.distanceTo(rest)<1e-6);
+});
+
+test('the active crest rises in the actor frame even when the attack rolls the shoulder',()=>{
+ const scene=new T.Group();
+ for(const label of ['head','neck','chest','pelvis','apron','upperL','foreL','handL','thighL','shinL','footL','upperR','foreR','handR','thighR','shinR','footR']){
+  const o=new T.Group();o.name=label;scene.add(o);
+ }
+ const visual=buildFurnaceExecutioner(scene);
+ const crest=scene.getObjectByName('Furnace louver 0'),arm=scene.getObjectByName('upperL');
+ const rest=crest.position.clone();
+ for(const [armRoll,yaw] of [[.85,0],[-1.12,2.4],[.05,-1.5]]){
+  arm.rotation.z=armRoll;scene.rotation.y=yaw;
+  visual.update(1,.86,false,0,1.13);
+  const rootSpace=p=>scene.worldToLocal(crest.parent.localToWorld(p));
+  const lift=rootSpace(crest.position.clone()).sub(rootSpace(rest.clone()));
+  assert(lift.distanceTo(new T.Vector3(.097,.244,-.019))<1e-6,'body-space lift cannot turn into a downward swing');
+ }
 });

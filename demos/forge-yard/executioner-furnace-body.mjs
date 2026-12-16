@@ -149,6 +149,8 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
  reliefFire.onBeforeCompile=fire.onBeforeCompile;
  reliefFire.customProgramCacheKey=fire.customProgramCacheKey;
  const groups=new Map(), shutters=[], reliefLeaves=[],grips=[], rigid=[];
+ const crestBraces=[], braceAxis=new T.Vector3(0,1,0), braceSpan=new T.Vector3();
+ const crownLift=new T.Vector3(), crownBasis=new T.Matrix3(), crownParent=new T.Matrix3();
  let coveredSleeve=null;
  // Render-only pivots leave the original mixer, contacts and gameplay
  // sockets on the existing skeleton. No additive writes to animated bones.
@@ -1316,12 +1318,35 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
   // Each suspended leaf rides its own short guide. Moving their
   // centers apart makes two dark breaks legible even with effects off.
   const spread=[
-   [.040,.057,-.033],[.029,.002,.020],[.013,-.038,.010],
+   [.078,.224,-.018],[.029,.002,.020],[.013,-.038,.010],
   ][i];
   const parentInverse=new T.Matrix3().setFromMatrix4(hinge.parent.matrixWorld).invert();
   const extension=new T.Vector3(...spread).applyMatrix3(parentInverse);
   shutters.push({hinge,q,axis,index:i,reach:[1.52,1.09,.72][i],
    rest:hinge.position.clone(),extension});
+  if(i===0){
+   // Two exposed slide rods carry the heavy crest at full pressure.
+   // They connect the actual moving casting to load ears on the fixed
+   // hood, so the taller crown is not a detached piece of geometry.
+   const alloy=new T.MeshStandardMaterial({color:0x414148,metalness:.79,roughness:.48});
+   const pressureTube=new T.CylinderGeometry(.010,.016,1,10);
+   hinge.updateWorldMatrix(true,false);
+   for(const [seat,landing] of [[.24,.31],[.74,.69]]){
+    const [sx,sy,sz]=shell(seat,.70);
+    const base=hinge.parent.worldToLocal(new T.Vector3(sx-.009,sy-.008,sz));
+    const [tx,ty,tz]=line(landing,.27);
+    const cap=hinge.worldToLocal(new T.Vector3(tx-.006,ty-.004,tz));
+    const socket=new T.Mesh(new T.SphereGeometry(.020,10,7),alloy);
+    socket.name='Fixed shoulder hinge ear';socket.scale.set(1,1.24,.87);
+    socket.position.copy(base);socket.castShadow=true;hinge.parent.add(socket);
+    const clevis=new T.Mesh(new T.SphereGeometry(.015,10,7),alloy);
+    clevis.name='Pivot ear sunk into the moving crown';clevis.position.copy(cap);
+    clevis.castShadow=true;hinge.add(clevis);
+    const rod=new T.Mesh(pressureTube,alloy);
+    rod.name='Telescoping crest carrier';rod.visible=false;rod.castShadow=true;hinge.parent.add(rod);
+    crestBraces.push({rod,base,cap,hinge});
+   }
+  }
  }
  tube('Rear copper return','upperL','brass',[[.222,1.571,-.088],[.253,1.648,-.162],[.337,1.633,-.176],[.408,1.537,-.147]].map(p=>fitValve(...p)),.014);
  const spill=new T.PointLight(0xff793a,0,1.23,2);
@@ -1489,7 +1514,26 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
    for(const {hinge,q,axis,index,reach,rest,extension} of shutters){
     const unfold=settled?0:Math.pow(Math.max(0,Math.min(1,open)),.82+index*.52);
     hinge.quaternion.copy(q).multiply(rot.setFromAxisAngle(axis,-reach*unfold));
-    hinge.position.copy(rest).addScaledVector(extension,unfold*unfold);
+    if(index===0&&unfold>0){
+     // Art-directed lift in the character's frame, not along the
+     // arm as the attack rolls the shoulder forward. The brace ends
+     // still follow the actual hinge, with no dependency on the viewer.
+     scene.updateWorldMatrix(true,false);
+     hinge.parent.updateWorldMatrix(true,false);
+     crownBasis.setFromMatrix4(scene.matrixWorld);
+     crownParent.setFromMatrix4(hinge.parent.matrixWorld).invert();
+     crownLift.set(.097,.244,-.019).applyMatrix3(crownBasis).applyMatrix3(crownParent);
+     hinge.position.copy(rest).addScaledVector(crownLift,unfold*unfold);
+    }else hinge.position.copy(rest).addScaledVector(extension,unfold*unfold);
+   }
+   for(const {rod,base,cap,hinge} of crestBraces){
+    braceSpan.copy(cap).applyQuaternion(hinge.quaternion).add(hinge.position).sub(base);
+    const length=braceSpan.length();
+    rod.visible=!settled&&open>.20;
+    if(!rod.visible)continue;
+    rod.position.copy(base).addScaledVector(braceSpan,.5);
+    rod.scale.y=length;
+    rod.quaternion.setFromUnitVectors(braceAxis,braceSpan.multiplyScalar(1/length));
    }
 
    let chestCharge=0;
