@@ -397,3 +397,22 @@ test('the rear cuirass and harness cover the undercoat without floating into the
  assert(at(0)<1.09,'rear waist panel begins at its belt holster rather than mid-back');
  assert(Math.min(...Array.from({length:26},(_,i)=>at(24*26+i)))>.34);
 });
+
+test('steam warns before release and clears without altering the native ring',()=>{
+ const scene=new T.Group();
+ for(const label of ['head','neck','chest','pelvis','apron','upperL','foreL','handL','thighL','shinL','footL','upperR','foreR','handR','thighR','shinR','footR']){
+  const joint=new T.Group();joint.name=label;scene.add(joint);
+ }
+ const body=buildFurnaceExecutioner(scene,{batch:true});
+ const mist=scene.getObjectByName('Three seams breathing furnace steam');
+ assert.equal(mist.parent.name,'Pressure visual pivot upperL');
+ body.update(0,0,false,0,.40);
+ assert(!mist.visible);
+ body.update(.51,.23,false,0,.79);
+ assert(mist.visible);
+ assert(mist.geometry.attributes.puffState.array.some((x,i)=>i%2===0&&x>.10&&x<.65));
+ body.update(1,.8,true,0,1.13);
+ assert(!mist.visible);
+ body.update(0,0,false,0,1.89);
+ assert(!mist.visible);
+});

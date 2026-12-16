@@ -702,19 +702,21 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
  // cut on the bias; the trailing apex belongs to the same draped surface.
  const frontApron=(u,v)=>{
   const q=2*u-1;
-  const sweep=-.058-.044*v-.043*v*v;
-  const width=.114-.013*v+.041*Math.sin(Math.PI*v*.82);
+  const sweep=-.049-.018*v-.041*v*v;
+  const width=.112-.022*v+.033*Math.sin(Math.PI*v*.82);
   const foldA=Math.exp(-((u-.39-.10*v)**2)/.019);
   const foldB=Math.exp(-((u-.71+.055*v)**2)/.009);
-  const fold=v*(.061*foldA-.037*foldB+.009*Math.sin(13.1*u+1.6*v));
-  const hem=(.478+.144*(1-u)**1.33+.011*Math.sin(8*u))*v;
+  const foldC=Math.exp(-((u-.84+.064*v)**2)/.009);
+  const fold=v*(.051*foldA-.026*foldB+.020*foldC+.012*Math.sin(13.1*u+1.6*v));
+  const taper=Math.exp(-((u-.27)**2)/.062);
+  const hem=(.445+.159*taper+.026*(1-u)+.012*Math.sin(24*u)*v**3)*v;
   return [sweep+width*q,1.039-hem+.012*q,
-   .160+(.164-.021*q)*Math.pow(v,.87)+fold+.012*Math.sin(Math.PI*v)*q];
+   .156+(.085-.026*q)*Math.pow(v,.89)+fold+.012*Math.sin(Math.PI*v)*q];
  };
  const sideTuck=(u,v)=>{
   const q=2*u-1;
-  return [.017+.150*u-.049*v,1.027-(.32+.134*(1-u))*v,
-   .147+(.168+.046*(1-u))*v**.86+.037*Math.sin(q*2.4+1.6*v)*v];
+  return [.017+.137*u-.027*v,1.027-(.285+.145*(1-u))*v,
+   .147+(.093+.035*(1-u))*v**.86+.030*Math.sin(q*2.4+1.6*v)*v];
  };
  const apronPanels=[surf('Oxblood single cut front apron','apron','cloth',frontApron,35,29),
   surf('Short turned waist fold','apron','lining',sideTuck,20,19),
@@ -1097,6 +1099,49 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
  });
  const exhaust=new T.Points(sparks,sparkMat);exhaust.name='Released furnace scale';exhaust.frustumCulled=false;exhaust.visible=false;
  bind('upperL',exhaust);
+ // Wisps come from joints in the physical hood before it lets go.
+ // This is a secondary visual warning, never a replacement for the
+ // mechanical silhouette, gameplay ring, or original attack clock.
+ const vapor=new T.BufferGeometry(), puffCount=18;
+ const vaporXYZ=new Float32Array(puffCount*3), vaporState=new Float32Array(puffCount*2);
+ const vaporPoints=new T.BufferAttribute(vaporXYZ,3).setUsage(T.DynamicDrawUsage);
+ const vaporAge=new T.BufferAttribute(vaporState,2).setUsage(T.DynamicDrawUsage);
+ vapor.setAttribute('position',vaporPoints);vapor.setAttribute('puffState',vaporAge);
+ const vaporMat=new T.ShaderMaterial({
+  transparent:true,depthWrite:false,
+  uniforms:{pixelHeight:{value:700}},
+  vertexShader:`attribute vec2 puffState; uniform float pixelHeight;
+   varying vec2 vPuff;
+   void main(){
+    vPuff=puffState;vec4 mv=modelViewMatrix*vec4(position,1.);
+    float radius=mix(.071,.264,puffState.x);
+    gl_PointSize=clamp(radius*pixelHeight*projectionMatrix[1][1]/max(1e-3,-mv.z),1.,48.);
+    gl_Position=projectionMatrix*mv;
+   }`,
+  fragmentShader:`varying vec2 vPuff;
+   float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+   float billow(vec2 p){
+    vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+    return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);
+   }
+   void main(){
+    vec2 q=gl_PointCoord-.5;
+    vec2 p=q*4.7+vPuff.y*10.+vec2(-.43,1.10)*vPuff.x;
+    vec2 warp=vec2(billow(p),billow(p+vec2(5.4,6.7)))-.5;
+    float shape=1.-smoothstep(.10,.50,length(q+warp*.18));
+    float layers=.44+.46*billow(p*1.47)+.10*billow(p*2.69);
+    float a=smoothstep(0.,.13,vPuff.x)*(1.-smoothstep(.23,1.,vPuff.x));
+    vec3 coal=mix(vec3(.31,.32,.31),vec3(.56,.49,.40),vPuff.y);
+    gl_FragColor=vec4(coal,shape*layers*a*.097);
+    #include <tonemapping_fragment>
+    #include <colorspace_fragment>
+   }`,
+ });
+ const vapourVeil=new T.Points(vapor,vaporMat);
+ vapourVeil.name='Three seams breathing furnace steam';vapourVeil.frustumCulled=false;vapourVeil.visible=false;
+ const drawSize=new T.Vector2();
+ vapourVeil.onBeforeRender=renderer=>{renderer.getDrawingBufferSize(drawSize);vaporMat.uniforms.pixelHeight.value=drawSize.y;};
+ bind('upperL',vapourVeil);
  // Batch rigid geometry with the same material and immediate joint.
  // The drape, collision envelopes, and driven joints remain separate.
  // Metal uses the original rest coordinate even after the local matrices
@@ -1169,6 +1214,22 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
    exhaust.visible=!settled&&live;
    sparkPosition.needsUpdate=exhaust.visible;
    sparkAge.needsUpdate=exhaust.visible;
+   let airing=false;
+   for(let j=0;j<puffCount;j++){
+    const lane=j%3,run=Math.floor(j/3),curl=.5+.5*Math.sin(23.41*j);
+    const begin=.54+.064*lane+.066*run;
+    const a=(phase-begin)/(.67+.14*curl);
+    const age=Math.max(0,Math.min(1,a));
+    airing=airing||(a>0&&a<1);
+    const shift=Math.sin(3.8*age+11.2*j);
+    vaporXYZ[j*3]=.489+.021*lane+age*(.084+curl*.076)+shift*.025*age;
+    vaporXYZ[j*3+1]=1.589-.095*lane+age*(.427+.104*curl);
+    vaporXYZ[j*3+2]=.004+lane*.025+age*(-.128+.197*curl)+shift*.026*age;
+    vaporState[j*2]=age;vaporState[j*2+1]=curl;
+   }
+   vapourVeil.visible=!settled&&airing;
+   vaporPoints.needsUpdate=vapourVeil.visible;
+   vaporAge.needsUpdate=vapourVeil.visible;
    for(const o of mantleParts)o.morphTargetInfluences[0]=settled?0:Math.min(1,.74*open+.33*float);
    if(settled){clearSleeve(false);settleCloth(true);}
    else{settleCloth(false);clearSleeve(true);}
