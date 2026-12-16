@@ -5,7 +5,7 @@
 ZR7 of the [zone review plan](../../2026-11-30-opus-zone-review-PLAN.md):
 for each of the 56 criteria, the zone that does it best and why, from
 the newest merged review of each of the 13 zones (rebuilt by ZR14;
-superseded rounds left out: cleanroom-brasscap, cleanroom-cratefall, cleanroom-cratefall-r2, cleanroom-driftwood, cleanroom-mossgate, cleanroom-mossgate-r2, cleanroom-pine-hollow, cleanroom-signal-dunes).
+superseded rounds left out: cleanroom-brasscap, cleanroom-cratefall, cleanroom-cratefall-r2, cleanroom-driftwood, cleanroom-mossgate, cleanroom-mossgate-r2, cleanroom-nalati, cleanroom-pine-hollow, cleanroom-signal-dunes).
 The briefs borrow from here. Borrow the shape and the amount, never
 the content: a room takes how Cratefall paces its happenings, not its
 supply drop.
@@ -29,7 +29,7 @@ supply drop.
 | Brasscap R2                 | 6.82 |  7.0 |  7.4 |  6.8 |  6.6 |  6.7 |  6.3 |
 | Driftwood R2 (clean room)   | 6.68 |  7.0 |  6.9 |  7.0 |  6.5 |  7.0 |  5.7 |
 | Pine Hollow R2 (clean room) | 6.42 |  6.8 |  7.0 |  6.9 |  5.9 |  6.4 |  5.5 |
-| Nalati (clean room)         | 6.16 |  6.3 |  7.1 |  6.4 |  5.9 |  4.9 |  6.3 |
+| Nalati R2 (clean room)      | 6.26 |  6.3 |  7.2 |  6.2 |  6.0 |  6.0 |  5.8 |
 | Nine Dragon (clean room)    | 6.14 |  6.5 |  6.9 |  6.2 |  6.0 |  5.7 |  5.5 |
 | Sky Reach                   | 5.84 |  6.3 |  6.5 |  5.5 |  5.9 |  5.5 |  5.3 |
 | Driftwood (engine)          | 5.24 |  6.3 |  5.5 |  4.6 |  5.4 |  5.3 |  4.3 |
@@ -75,7 +75,7 @@ scenery and show seams up close.
 
 ### G4 Composition
 
-**No room does this well.** Best 6: Driftwood R2 (clean room), Mossgate R3, Sky Reach, Driftwood (engine), Brasscap R2, Cratefall R3, Nalati (clean room), Pine Hollow R2 (clean room), Signal Dunes R2.
+**No room does this well.** Best 6: Driftwood R2 (clean room), Mossgate R3, Sky Reach, Driftwood (engine), Brasscap R2, Cratefall R3, Pine Hollow R2 (clean room), Signal Dunes R2.
 
 **Outside bar:** Wind Waker's framing, which Jake names for a zone (*"squeeze
 all of Wind Waker into a 500 meter square"*, VN): from every road and
@@ -118,31 +118,31 @@ tops out under 7, and both new round-2 reviews name a traversal trap.
 
 ### W2 Zone depth
 
-**Best 8:** Brasscap R2, Cratefall R3, Mossgate R3, Nalati (clean room), Nine Dragon (clean room), Pine Hollow R2 (clean room), Sky Reach, Signal Dunes R2.
+**Best 8:** Brasscap R2, Cratefall R3, Mossgate R3, Nalati R2 (clean room), Nine Dragon (clean room), Pine Hollow R2 (clean room), Sky Reach, Signal Dunes R2.
 
 - *Brasscap R2:* Three stacked worlds (mesa tops, canyon, mines) with about 30 named places, 246 open-world spawns in camps across five bands, three dungeons and an endgame wyrm, used vertically: in one 15-minute sample Codex went through town, out on a ridge course, across to a separate ranch, back by hitching post and over a second bridge to the cemetery. None of what either reviewer walked was filler.
 - *Cratefall R3:* Six level bands from 1 to 20 inside one compact territory, six outposts with signal posts, a training vault and two more dungeons, a three-court gauntlet, the Titan arena, a west park of eight courses, 38 quests and a 154-entry Tally Book. Between them the two reviewers fought in all six bands and played the west courses; none of it felt like filler.
 
 ### W3 Zone quests
 
-**Best 8:** Mossgate R3, Nalati (clean room), Nine Dragon (clean room), Signal Dunes R2, Brasscap R2.
+**Best 8:** Mossgate R3, Nine Dragon (clean room), Signal Dunes R2, Brasscap R2.
 
 - *Mossgate R3:* A 13-chapter main line with multi-step chapters; First Light and The Meadow Wakes were accepted, played and handed in, paying a new ranged weapon. Granny's side quests show locked rows by level, and the Archery Green and Tuft quests give fresh reasons to leave the hub.
-- *Nalati (clean room):* Eleven main chapters of four or five steps (wolves, the bow, breaking a stallion, a courier ride, the eagle, the stones, the host, the storm, the barrow, the Khan), written with character and a reason, teach the bow, horse and eagle and then use them. Thirteen side quests and thirteen bounties sit beside them, and Sarybai's first quests pay out in real rewards.
+- *Nine Dragon (clean room):* 22 main quests through all nine levels: a jade-seal delivery becomes a copper-theft investigation with a named culprit ("Rats do not think that big. Somebody paid them."), then a tour of a failing city. Steps vary (talk, grapple, kill, rip taps, relight the seal, survive the blackout), with 27 side quests (Incense Money and Thirty Years of Broth give the same districts personal stakes) and 17 bounties.
 
 ### W4 Zone enemies
 
-**Best 8:** Brasscap R2, Cratefall R3, Mossgate R3, Nalati (clean room), Nine Dragon (clean room), Signal Dunes R2.
+**Best 8:** Brasscap R2, Cratefall R3, Mossgate R3, Nine Dragon (clean room), Signal Dunes R2.
 
 - *Brasscap R2:* Several types per band (coyotes, rattlers, rustlers; Tin Hand cutthroats, gunhands, riders, bruisers; dust wyrms, cougars, scorpions; claim jumpers, sappers, lode crawlers, tunnel wyrms, bats; tinplate guards and marksmen), a rare for every common (Rustler Pistolero, Red Wyrm, Rustler Foreman, Ghost Bat, an albino wyrmling) and named elites as soft gates (Lariat Lou, Iron Voss). Both reviewers fought in every band.
 - *Cratefall R3:* Six robot families with distinct shapes (crate mite, pallet jack, plumb drone, welder, riveter, arc sentry), night-shift and announced rare variants (Lucky Lid, Rare Crate Mite), mixed packs (the Docks forklift, mite and drone) and 11 elites holding the band gates as soft gates. Later bands change the problem with elevation, flame, fire lanes and arc pressure.
 
 ### W5 Special bosses
 
-**Best 8:** Signal Dunes R2, Cratefall R3, Mossgate R3, Nalati (clean room).
+**Best 8:** Nalati R2 (clean room), Signal Dunes R2, Cratefall R3, Mossgate R3.
 
+- *Nalati R2 (clean room):* Altyn Khan is a set piece, played by hand by both: a Golden Key opens the door, a sleeper wakes in a gold chamber with a line of verse, then bursts out and flees on a golden horse, so phase 2 is a gallop chase ending in a mounted hit. Karabas, the Captain, Kara Bek, the Storm Walker and the Guardian each come at a distinct quest beat with their own arena or posture.
 - *Signal Dunes R2:* Uzur-Tor is the brief kept: the mountain on the skyline stands up and the fight ranges over the Pilgrim Road, Wormgrave and the open sand across legs, chest and crown, with traveling leg cores (four of five manual bow shots landed on the left foreleg core). The Cantor is a four-armed choir automaton with an arena-wide baton sweep, Rusk has his own charge lane, named moves and an unseat, and Old Clatter announces its plate work.
-- *Cratefall R3:* The Crate Titan is a real set piece, taken deliberately through a portal: a foundry hall, three named phases (Stacked, Unpacked, Core exposed), a planted fist to strike, a shield broken by overloading a lit pylon, an exposed-core window and adds, then a strongbox and the Brask hand-in. It is a true skill check: a competent bot killed it in 221 s with no deaths (lowest HP 30 %), while this merge's careless attack-only bot died five times in five minutes without moving it off 100 %, every killing blow on screen with a 1.4 to 2.2 s tell. Named elites carry their own mechanic (the Gatecrasher's brood shell, Foreman Unit 7's deadline).
 
 ### W6 Combat activities
 
@@ -152,10 +152,10 @@ tops out under 7, and both new round-2 reviews name a traversal trap.
 
 ### W7 Non-combat activities
 
-**Best 8:** Driftwood R2 (clean room), Nine Dragon (clean room), Signal Dunes R2, Sky Reach, Brasscap R2, Driftwood (engine).
+**Best 8:** Driftwood R2 (clean room), Nalati R2 (clean room), Nine Dragon (clean room), Signal Dunes R2, Sky Reach, Brasscap R2, Driftwood (engine).
 
 - *Driftwood R2 (clean room):* Sailing your own boat with fittings, swimming and diving, Skimmer the manta, 6 ziplines, 11 root risers, 5 vents, a tide you change with a bell, a race, bottle notes and shells, a painter and a hermit to talk to. Codex climbed the lookout, rode the Twin Palms cable over the bay, found a bottle on the far side, swam back and took the boat out; these toys change how you reach objectives.
-- *Nine Dragon (clean room):* The brief's toys work by hand for both lanes: grapple any sign, a freefall of 45 to 108 m through level after level from The Leap, the red umbrella glide (about 2.7 m/s sink), helix stairs and the vein lift, plus a monorail, a cable car and Dragon Line fast travel. The dive is the best thing in the zone.
+- *Nalati R2 (clean room):* The heart of the zone, and it all worked: the sheep drive, wild-herd taming with a lean meter, staying on a bucking horse, naming the stallion, the 22-gate Sky Circuit race (bronze, 88.8 s), a courier ride (bronze, 51.7 s), draining the Veil basin, climbing twelve holds to a viewpoint, and pitching the yurt and resting by the fire. Each pays in story, treasure, progress or a view.
 
 ### W8 Exploring pays
 
@@ -165,14 +165,14 @@ tops out under 7, and both new round-2 reviews name a traversal trap.
 
 ### W9 Density and flow, timed over 15 min of play
 
-**Best 7:** Mossgate R3, Cratefall R3, Signal Dunes R2, Brasscap R2, Pine Hollow R2 (clean room).
+**Best 7:** Mossgate R3, Cratefall R3, Nalati R2 (clean room), Signal Dunes R2, Brasscap R2, Pine Hollow R2 (clean room).
 
 - *Mossgate R3:* Both fresh runs land in the band: Opus 24 notices in 833 s (one per ~35 s), Codex 39 in 15 min (one per ~23 s), interactions every minute or less. Set pieces at 2:12, 7:40, 11:00 and 13:04 in one run; 1:15, 2:36 and 12:20 in the other.
 - *Cratefall R3:* Both 15-minute fresh runs had real ebb and flow: two to five set pieces (opening flyover, CRATEFALL drop, summit bell, riding lap, Gatecrasher with its Gate Open cut), an interaction every one to two minutes, and the timed route ended at the next band. The west route ran a notice about every 39 s, inside the target.
 
 ### W10 Built well
 
-**No room does this well.** Best 6: Brasscap R2, Cratefall R3, Nalati (clean room).
+**No room does this well.** Best 6: Brasscap R2, Cratefall R3, Nalati R2 (clean room).
 
 **Outside bar:** Roads that lead and edges that hold. Wind Waker's rule of a
 landmark always in view, and Jake's own: no enemies near spawn and no
@@ -195,7 +195,7 @@ Closest today (Brasscap R2): Roads, telegraph lines and pennants lead to places,
 
 ### W12 Its own pillars, a signature moment, the original zone's charm
 
-**Best 8:** Brasscap R2, Cratefall R3, Driftwood R2 (clean room), Mossgate R3, Nalati (clean room), Nine Dragon (clean room), Signal Dunes R2, Sky Reach, Driftwood (engine).
+**Best 8:** Brasscap R2, Cratefall R3, Driftwood R2 (clean room), Mossgate R3, Nalati R2 (clean room), Nine Dragon (clean room), Signal Dunes R2, Sky Reach, Driftwood (engine).
 
 - *Brasscap R2:* The brief's pillars are real and played: the train that never stops, the Queen fight on its roofs, mines inside the mesa, canyon height, horses, quick-draw duels and a sunset that never ends. Both named the same signature: firing at the huge silver serpent as the train runs along the walls, then seeing her rise beside a stopped trestle. The voice ("Gone to Boot Hill: the mesa keeps what it takes") is consistent and charming.
 - *Cratefall R3:* Everything hangs on crates: a loading screen where you stack falling crates, crate-bodied robots, crates falling from the sky as the zone event, and a fifteen-metre Titan assembled from crates, closed with "Fifteen metres of crates, broken". The foundry premise also carries the work orders, races and weighted machinery.
@@ -225,7 +225,7 @@ two-attacker rule at the top of their gaps.
 
 ### M3 A hub
 
-**Best 8:** Brasscap R2, Cratefall R3, Mossgate R3, Pine Hollow R2 (clean room), Signal Dunes R2, Sky Reach, Driftwood R2 (clean room), Nalati (clean room).
+**Best 8:** Brasscap R2, Cratefall R3, Mossgate R3, Pine Hollow R2 (clean room), Signal Dunes R2, Sky Reach, Driftwood R2 (clean room).
 
 - *Brasscap R2:* Brasscap is one walkable street with a sheriff, a gunsmith, a mercantile, a doctor, a saloon, a livery, a hitching post with fast travel and a wanted board, all named on the map. From the town itself you can tell where to buy, whom to see for story work and where to collect the daily.
 - *Cratefall R3:* Brasswick has quest givers who talk (Odell, Brask and more), Voss's armoury with weapons, supplies and selling, Pim's workshop upgrades, Wren's stable, a contract board, a trophy wall and a fast-travel network; each job sits in its own named place. The eastern Tallyline post has its own clerk, vendor, board and mast and stays useful.
@@ -263,7 +263,7 @@ two-attacker rule at the top of their gaps.
 
 ### M8 Movement and mounts
 
-**Best 7:** Nine Dragon (clean room), Brasscap R2, Cratefall R3, Driftwood R2 (clean room), Mossgate R3, Sky Reach, Nalati (clean room).
+**Best 7:** Nine Dragon (clean room), Brasscap R2, Cratefall R3, Driftwood R2 (clean room), Mossgate R3, Nalati R2 (clean room), Sky Reach.
 
 - *Nine Dragon (clean room):* Sprint, double jump, dodge, grapple zip, glide, freefall and a pile of rides (monorail, cable car, vein lift, Dragon Line) make the vertical city fun to cross. Starts are clean, the jump and grapple respond, and the glide sinks at a slow, steerable 2.7 m/s.
 - *Brasscap R2:* Run 5.4 m/s, sprint 7.9 and a 6 m roll feel quick, and the gate course and fence jump use the same moves as everyday travel. The horse comes when called, mounts cleanly, gallops at 13 m/s and lets you fire in first person from the saddle; the zone adds a train, handcar, carts, cage lifts and ziplines.
@@ -281,10 +281,10 @@ two-attacker rule at the top of their gaps.
 
 ### M10 Audio
 
-**Best 8:** Pine Hollow R2 (clean room), Nalati (clean room), Cratefall R3.
+**Best 8:** Pine Hollow R2 (clean room), Cratefall R3.
 
 - *Pine Hollow R2 (clean room):* Generative calm themes by place (lodge, Stillwater, Ashridge, the east, the Hush, the Heartpine, elven, dwarven) with tension, combat, boss and victory cues; a live Web Audio trace switched into combat, dwarven and elven music. Four-layer shots with bolt and reload sounds, voices for 14 creature archetypes, wind-ups timed to the telegraph, surface impacts and footsteps, ride and mechanism cues, and ambience beds with weather and positioned loops.
-- *Nalati (clean room):* Coverage is broad: a generative score with states for title, camp, day, dusk, night, combat, boss, dungeon, storm, gallop and victory on Kazakh instruments (dombra, kobyz, jaw harp, dauyl); 113 SFX including weapons, hooves and impacts; 17 ambience loops (wind, river, waterfall, rain, crickets, stampede), with positional water, thunder and wildlife.
+- *Cratefall R3:* Coverage only (the sound itself is unheard): all synthesised in Web Audio, no samples. Music has about 17 states (title, town, wild, night, combat, dungeon, gauntlet, boss, boss phase 3, storm, victory and one per band) with explore, combat and elite layers; about 220 SFX recipes across hero, robots, world and mechanics with a tell, counter and fail cue for every elite and boss mechanic; a tells bus that ducks music; ambience beds by band, weather and time; positional fountain, lake, camp and machine sources.
 
 **Engine candidate:** an audio director: music by place and fight state, with one mix.
 
@@ -343,7 +343,7 @@ rose from 4.2 to 5.9 but its look-alike humans stay the low point.
 
 ### A5 Enemy animations
 
-**Best 7:** Cratefall R3, Signal Dunes R2, Brasscap R2, Mossgate R3, Nalati (clean room).
+**Best 7:** Cratefall R3, Signal Dunes R2, Brasscap R2, Mossgate R3.
 
 - *Cratefall R3:* Movement families read in play: the mite's gather and leap, the drone's hover and dive, the pallet jack's angular attack. Attacks wind up behind ground rings, the Gatecrasher's shell unpacks into brood with a recovery window, the Titan plants its fist and exposes its core, and deaths break apart.
 - *Signal Dunes R2:* Attacks are telegraphed and named: the skitter bite, the jackal's crouch to leap, the strider windup, Rusk's pass and the Cantor's raised hand before its beam and baton sweep each have their own anticipation, and the captions agree with the pose.
@@ -364,8 +364,9 @@ rose from 4.2 to 5.9 but its look-alike humans stay the low point.
 
 ### A8 Mounts and creatures
 
-**Best 8:** Signal Dunes R2.
+**Best 8:** Nalati R2 (clean room), Signal Dunes R2.
 
+- *Nalati R2 (clean room):* The horses are the zone's best assets: dappled coats, beaded bridles and saddle cloths, a readable walk, trot and canter, Tulpar's stride opening at full burst with the rider dropping into a gallop posture, and herds of about 100 running together. The eagle perches and follows.
 - *Signal Dunes R2:* The camel has a tasselled saddle and different walk, trot and gallop silhouettes; the Singer breaches, rolls its plates, carries the hero and lets its tail cross the frame long after the head, with distinct hook, climb, steer and leap poses (played by hand in both runs).
 
 ## U UI and HUD
@@ -378,7 +379,7 @@ reach 8 only in Cratefall and Mossgate, and a HUD that is never quiet
 
 ### U1 Title screen
 
-**Best 8:** Driftwood R2 (clean room), Mossgate R3, Nalati (clean room), Signal Dunes R2, Sky Reach, Brasscap R2, Cratefall R3.
+**Best 8:** Driftwood R2 (clean room), Mossgate R3, Signal Dunes R2, Sky Reach, Brasscap R2, Cratefall R3, Nalati R2 (clean room).
 
 - *Driftwood R2 (clean room):* A painted title and a strong wordmark over the live world, which changes with where you are (the camp for a new game, the Dry Deep for an L19 save); a save card with chapter, level, place and time played; one big Continue or Wash ashore, then the sail-in shows the setting before handing over control.
 - *Mossgate R3:* A slow drift round the sleeping Hollow pond in pencil and sepia with low light, a warm serif title and one start action; played live in portrait and landscape.
@@ -440,7 +441,7 @@ or landscape.
 
 ### U8 Character and inventory screens
 
-**Best 7:** Brasscap R2, Pine Hollow R2 (clean room), Signal Dunes R2, Sky Reach, Cratefall R3, Driftwood R2 (clean room), Mossgate R3, Nine Dragon (clean room).
+**Best 7:** Brasscap R2, Pine Hollow R2 (clean room), Signal Dunes R2, Sky Reach, Cratefall R3, Driftwood R2 (clean room), Mossgate R3, Nalati R2 (clean room), Nine Dragon (clean room).
 
 - *Brasscap R2:* Rider and Saddlebags have slots by body and weapon, item cards with flavour text and green stat deltas against what you wear, a sort button, a compare layout in the vendor and a records page that is a pleasure to read; pelt and tonic changes trace back to bag counts.
 - *Pine Hollow R2 (clean room):* A 40-slot bag with Loadout and Hunter tabs; the Hunter page shows health, rested state, XP, body and weak-spot damage per gun and time played, and the bag previews a charm's exact changes before you equip it. The crafting sheet shows owned against needed, and locked recipes say where they are.
@@ -449,7 +450,7 @@ or landscape.
 
 ### U9 Quest HUD and quest log
 
-**Best 7:** Mossgate R3, Signal Dunes R2, Brasscap R2, Nalati (clean room), Nine Dragon (clean room), Pine Hollow R2 (clean room), Sky Reach.
+**Best 7:** Mossgate R3, Signal Dunes R2, Brasscap R2, Nine Dragon (clean room), Pine Hollow R2 (clean room), Sky Reach.
 
 - *Mossgate R3:* The tracker updates as fires are lit, packs counted and rewards ready; the log orders chapters with objectives, a progress bar, tracked state and rewards.
 - *Signal Dunes R2:* The chip shows the next step with a count, the diamond names the next turn, and the Journal reads as chapters with the why of each step, gated offers, the active hunt and the live action; a followed hunt or Chart pin changed the route, and Proving progress survived a death.
@@ -517,7 +518,7 @@ Closest today (Cratefall R3): Collisions held through long sessions; debris flie
 
 ### P5 Stability
 
-**Best 7:** Cratefall R3, Signal Dunes R2, Brasscap R2, Nalati (clean room).
+**Best 7:** Cratefall R3, Signal Dunes R2, Brasscap R2.
 
 - *Cratefall R3:* No page errors across long sessions with deaths, night, supply drops, checkpoint loads, landscape and desktop reflows, mast travel, the Titan and the hand-in; no fall through the world, and this merge's bot run was clean too.
 - *Signal Dunes R2:* No page errors over about two hours; deaths respawn after 3.2 s; production saved, died, restored and loaded Continue; the earned run kept materials, quests and companion through transitions.
@@ -534,9 +535,10 @@ full feature, full graphics quality in the browser"*.
 
 ### P7 Sanity check of done
 
-**Best 8:** Nalati (clean room).
+**Best 7:** Cratefall R3, Nalati R2 (clean room), Nine Dragon (clean room), Pine Hollow R2 (clean room), Brasscap R2.
 
-- *Nalati (clean room):* Both reached the end from a fresh level-1 save with no forged state (Opus by the zone's bot on touch, Codex by hand and bot), beat Altyn Khan from the saddle at level 15 and got the "The steppe is quiet" card with level, tales, places and keepsakes. Death woke the hero by the fire, and the title's continue restored the finished save.
+- *Cratefall R3:* All three parts seen. Fresh saves played by hand to level 3, the Gatecrasher and the Docks; death returns you to Brasswick or the last lit outpost at full health with nothing lost; the Titan from the zone's own checkpoint (boosted: level 18 and 20) died in about 4 to 5 minutes of bot play and the Brask hand-in showed a Zone Complete card with time, level, kills, elites, medals, drops, Tally % and times down.
+- *Nalati R2 (clean room):* All three parts were seen across the two lanes. A fresh level-1 save reached Altyn Khan's surface phase with no skips or boosts (hand fights, the room's bot for transit); the rider died to two level-11 spearmen and woke at the fire; and the Khan was beaten by hand from a save to a real "zone complete" card ("The steppe is quiet", stats, Keep Riding).
 
 ## No room does this well, in one list
 

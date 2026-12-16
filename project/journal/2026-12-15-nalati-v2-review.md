@@ -38,3 +38,15 @@ herd, the convoy, the race). Both found the fights hidden or toothless:
 grass and rain hide attacks, and a full-heal flask means no one dies.
 Opus also flags the bow staying third person in the saddle and a slow
 first five minutes. The merge is next.
+
+The merge landed at 6.26: up a tenth from R1's 6.16, still seventh of
+nine. That is the smallest jump any room has made at V2 (Dunes went up
+1.16 today). The riding carried the world to 7.17, and the loading
+screen U2 went from 0 to 6. Combat held everything else back. Only one
+disagreement needed a ruling: U2, which went to 6 because the still is
+a stand-in with no stages or tips. Nothing needed play. The room has
+`docs/REVIEW-R2.md` (`de24d66`). Its key now names the evidence prefixes
+the merge used: `O/`, `B1` to `B3`, `X/`, `XL`, `S/`, `M/`. The
+catalogue and board are rebuilt. The scores page has a new Nalati
+paragraph and a dek that leads with it. Polish is now the weakest
+category in all nine rooms.

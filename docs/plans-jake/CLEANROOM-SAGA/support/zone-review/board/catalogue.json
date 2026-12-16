@@ -42,7 +42,6 @@
    "Cratefall R3",
    "Driftwood R2 (clean room)",
    "Mossgate R3",
-   "Nalati (clean room)",
    "Pine Hollow R2 (clean room)",
    "Signal Dunes R2",
    "Sky Reach",
@@ -94,7 +93,7 @@
    "Brasscap R2",
    "Cratefall R3",
    "Mossgate R3",
-   "Nalati (clean room)",
+   "Nalati R2 (clean room)",
    "Nine Dragon (clean room)",
    "Pine Hollow R2 (clean room)",
    "Signal Dunes R2",
@@ -109,7 +108,6 @@
   "best": [
    "Brasscap R2",
    "Mossgate R3",
-   "Nalati (clean room)",
    "Nine Dragon (clean room)",
    "Signal Dunes R2"
   ],
@@ -123,7 +121,6 @@
    "Brasscap R2",
    "Cratefall R3",
    "Mossgate R3",
-   "Nalati (clean room)",
    "Nine Dragon (clean room)",
    "Signal Dunes R2"
   ],
@@ -136,7 +133,7 @@
   "best": [
    "Cratefall R3",
    "Mossgate R3",
-   "Nalati (clean room)",
+   "Nalati R2 (clean room)",
    "Signal Dunes R2"
   ],
   "max": 8,
@@ -157,6 +154,7 @@
   "best": [
    "Brasscap R2",
    "Driftwood R2 (clean room)",
+   "Nalati R2 (clean room)",
    "Nine Dragon (clean room)",
    "Signal Dunes R2",
    "Sky Reach",
@@ -181,6 +179,7 @@
    "Brasscap R2",
    "Cratefall R3",
    "Mossgate R3",
+   "Nalati R2 (clean room)",
    "Pine Hollow R2 (clean room)",
    "Signal Dunes R2"
   ],
@@ -193,7 +192,7 @@
   "best": [
    "Brasscap R2",
    "Cratefall R3",
-   "Nalati (clean room)"
+   "Nalati R2 (clean room)"
   ],
   "max": 6,
   "nobody": true,
@@ -218,7 +217,7 @@
    "Cratefall R3",
    "Driftwood R2 (clean room)",
    "Mossgate R3",
-   "Nalati (clean room)",
+   "Nalati R2 (clean room)",
    "Nine Dragon (clean room)",
    "Signal Dunes R2",
    "Sky Reach",
@@ -256,7 +255,6 @@
    "Cratefall R3",
    "Driftwood R2 (clean room)",
    "Mossgate R3",
-   "Nalati (clean room)",
    "Pine Hollow R2 (clean room)",
    "Signal Dunes R2",
    "Sky Reach"
@@ -317,7 +315,7 @@
    "Cratefall R3",
    "Driftwood R2 (clean room)",
    "Mossgate R3",
-   "Nalati (clean room)",
+   "Nalati R2 (clean room)",
    "Nine Dragon (clean room)",
    "Sky Reach"
   ],
@@ -341,7 +339,6 @@
  "M10": {
   "best": [
    "Cratefall R3",
-   "Nalati (clean room)",
    "Pine Hollow R2 (clean room)"
   ],
   "max": 8,
@@ -416,7 +413,6 @@
    "Brasscap R2",
    "Cratefall R3",
    "Mossgate R3",
-   "Nalati (clean room)",
    "Signal Dunes R2"
   ],
   "max": 7,
@@ -449,6 +445,7 @@
  },
  "A8": {
   "best": [
+   "Nalati R2 (clean room)",
    "Signal Dunes R2"
   ],
   "max": 8,
@@ -462,7 +459,7 @@
    "Cratefall R3",
    "Driftwood R2 (clean room)",
    "Mossgate R3",
-   "Nalati (clean room)",
+   "Nalati R2 (clean room)",
    "Signal Dunes R2",
    "Sky Reach"
   ],
@@ -539,6 +536,7 @@
    "Cratefall R3",
    "Driftwood R2 (clean room)",
    "Mossgate R3",
+   "Nalati R2 (clean room)",
    "Nine Dragon (clean room)",
    "Pine Hollow R2 (clean room)",
    "Signal Dunes R2",
@@ -553,7 +551,6 @@
   "best": [
    "Brasscap R2",
    "Mossgate R3",
-   "Nalati (clean room)",
    "Nine Dragon (clean room)",
    "Pine Hollow R2 (clean room)",
    "Signal Dunes R2",
@@ -636,7 +633,6 @@
   "best": [
    "Brasscap R2",
    "Cratefall R3",
-   "Nalati (clean room)",
    "Signal Dunes R2"
   ],
   "max": 7,
@@ -653,9 +649,13 @@
  },
  "P7": {
   "best": [
-   "Nalati (clean room)"
+   "Brasscap R2",
+   "Cratefall R3",
+   "Nalati R2 (clean room)",
+   "Nine Dragon (clean room)",
+   "Pine Hollow R2 (clean room)"
   ],
-  "max": 8,
+  "max": 7,
   "nobody": false,
   "outside": "",
   "engine": ""
