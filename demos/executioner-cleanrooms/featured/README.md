@@ -66,6 +66,10 @@ To audit stalk sole contact against the room stride, run `node demos/forge-yard/
 
 For the lowered hands and open elbows during the featured approach, compare the previous featured GLB with the new one using `node demos/executioner-cleanrooms/featured/check-glb.mjs previous.glb candidate.glb --stalk-carry-only`. This checks that the rig, geometry, textures, feet, clip timestamps and every non-pursuit action remain unchanged.
 
+For the taller approach pose, run `node demos/executioner-cleanrooms/featured/check-glb.mjs previous.glb candidate.glb --stalk-posture-only` and `node demos/forge-yard/executioner-upright-plant-proof.mjs previous.glb candidate.glb`. These verify unchanged game clip timing and flat-foot travel while the hip rises in the approach.
+
+When changing the procedural boots, pass the earlier and candidate GLBs and body module paths to `node demos/forge-yard/executioner-pursuit-surface-proof.mjs earlier.glb earlier-body.mjs candidate.glb candidate-body.mjs`. This checks the actual visible sole surfaces over each planted step, separately from the skeleton proof.
+
 Keep the generated GLB and review captures out of Git. The same builder reproduces them without proprietary dependencies other than the existing project rig and standard creative tooling.
 
 ## Procedural furnace body (opt-in)

@@ -7,7 +7,7 @@ const color=(hex)=>new T.Color(hex);
 const materials={
  iron:[0x424749,0x9d9b92,.66,.39], edge:[0x777b7c,0xc8c5b6,.71,.33], casing:[0x293033,0x65625f,.62,.56],
  ivory:[0xb79c71,0xffefd5,.22,.41], throat:[0x1c1a19,0x45403a,.25,.77],
- cloth:[0x542924,0xab654a,.03,.90], lining:[0x342522,0x714b39,.02,.92], belt:[0x30211d,0x815638,.11,.77],
+ cloth:[0x542924,0xab654a,.03,.90], lining:[0x342522,0x714b39,.02,.92], boot:[0x211914,0x654a3c,.07,.84], belt:[0x30211d,0x815638,.11,.77],
  brass:[0x6c3d1f,0xcda15f,.69,.43], soot:[0x090909,0x1c1a19,.03,.90],
 };
 const noise=(x,y,z)=>.5+.5*Math.sin(67*x+48*y+83*z+6*Math.cos(29*y-34*z));
@@ -631,21 +631,44 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
    limb('Visible leather greave retaining belt','shin','belt',[[h-.019,x,0,r,depth],[h+.010,x,0,r+.005,depth+.005],[h+.021,x,0,r,depth]],1.01,5.27);
    sphere('Hammered belt runner', 'shin'+side,'brass',[s*(x+r*.54),h,-depth*.91],[.016,.020,.005]);
   }
-  limb('Fluted greave','shin','iron',[[.157,.200,.003,.063,.064],[.249,.195,.006,.073,.090],[.394,.182,.015,.094,.092],[.486,.174,.019,.096,.096]],-1.37,1.37);
+  const forgedShin=(u,v)=>{
+   const q=2*u-1,a=1.62*q,k=Math.cos(a),rise=Math.sin(Math.PI*v*.79);
+   const lean=.204-.028*v+.009*Math.sin(Math.PI*v);
+   const r=.059+.039*rise;
+   const wing=(.049-.030*v)*(1-k);
+   const center=Math.exp(-((q-.07*s)**2)/.057);
+   return [s*lean+r*Math.sin(a),.149+.342*v+wing+.006*Math.sin(q*6.4),
+    .006+(.068+.047*rise)*k+.018*center*rise];
+  };
+  surf('Single drawn shin plate with swept sidewalls','shin'+side,'iron',forgedShin,34,27);
+  for(const u of [0,1])surf('Greave side rolled into leather','shin'+side,'casing',(v,t)=>{
+   const [x,y,z]=forgedShin(u,v);
+   return [x+(u<.5?1:-1)*.013*t,y+.008*t,z-.022*t];
+  },24,5);
+  tube('Worn greave ankle edge','shin'+side,'edge',Array.from({length:18},(_,j)=>forgedShin(j/17,.015)),.0034);
   const cop=(u,v)=>{
-   const q=2*u-1,a=q*1.40;
-   return [s*.171+(.087+.034*Math.sin(Math.PI*v))*Math.sin(a),
-    .477+.123*v+.036*q*q*(v-.45),.039+(.097+.044*Math.sin(Math.PI*v))*Math.cos(a)-.010*v];
+   const q=2*u-1,a=q*1.48;
+   const high=Math.sin(Math.PI*v);
+   const flare=.016*Math.pow(Math.abs(q),3.4)*high;
+   return [s*.171+(.085+.022*high+flare)*Math.sin(a),
+    .464+.152*v+.037*q*q*(v-.47),
+    .034+(.094+.037*high)*Math.cos(a)-.010*v];
   };
-  surf('Beaten knee cop with rolled flanges','shin'+side,'iron',cop,24,18);
-  tube('Burnished knee cop edge','shin'+side,'edge',Array.from({length:13},(_,i)=>cop(i/12,.024)),.0037);
-  const leg=(u,v)=>{
-   const q=2*u-1;
-   return [s*(.200-.022*v)+q*(.025+.02*v),.173+.296*v,.082+.024*v+.018*(1-q*q)*Math.sin(Math.PI*v)];
+  surf('Rounded kneecup with swept flange','shin'+side,'iron',cop,30,23);
+  tube('Burnished kneecup edge','shin'+side,'edge',Array.from({length:19},(_,i)=>cop(i/18,.034)),.0035);
+  // Rolled shoe last wraps the toe and the narrow counter into the same
+  // silhouette. The original sole and ankle stay on their original joints.
+  limb('Stiff leather heel collar','foot','boot',[[.054,.205,-.023,.057,.068],[.073,.206,-.011,.071,.080],[.136,.204,.005,.062,.071]],-.87,4.45);
+  limb('Worn layered shoe outsole','foot','throat',[[.014,.207,.062,.077,.144],[.038,.206,.074,.082,.147],[.048,.206,.074,.079,.142]]);
+  limb('Lasted warm leather upper','foot','boot',[[.032,.207,.069,.078,.142],[.052,.206,.073,.080,.145],[.092,.206,.057,.076,.132],[.138,.204,.005,.061,.067]]);
+  const toe=(u,v)=>{
+   const q=2*u-1, a=1.47*q,c=Math.cos(a);
+   const crown=(1-q*q)*Math.sin(Math.PI*v*.83);
+   return [s*.206+(.079-.008*v)*Math.sin(a),.057+.048*v+.013*crown,
+    .073+(.151-.059*v)*c-.009*v*v];
   };
-  surf('Drawn seam in the curved shin','shin'+side,'iron',leg,14,20);
-  limb('Lasted iron toe with low flat sole','foot','throat',[[.014,.207,.062,.077,.144],[.047,.206,.074,.082,.147],[.089,.206,.065,.079,.137],[.142,.204,.007,.063,.069]]);
-  limb('Raised toe shell','foot','iron',[[.036,.206,.076,.080,.141],[.067,.206,.077,.079,.147],[.099,.205,.062,.071,.116]],-.99,.99);
+  surf('Dished, battered safety toecap','foot'+side,'casing',toe,27,14);
+  tube('Bright scuff at the toecap lip','foot'+side,'edge',Array.from({length:17},(_,j)=>toe(j/16,.055)),.0023);
  }
  // The foundry's clinker trap: a closed, swept pauldron that peels into
  // three leaves. Set the silhouettes with the leaves themselves, not glow.

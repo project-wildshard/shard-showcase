@@ -248,6 +248,14 @@ def finish(collection,bindings,anchors,style,output):
                     stride=math.sin(phase);rock=math.cos(phase)
                     left=Vector((.345+.014*rock,-.207-.060*stride,1.221+.031*rock))
                     right=Vector((-.285-.011*rock,-.153+.081*stride,1.179-.024*rock))
+                    if style.get('tall_furnace_walk',False):
+                        # Stand taller for an unhurried approach, but keep the
+                        # live floor targets, planted foot clock and combat clips.
+                        lowered-=.042
+                        tilt-=5.5
+                        head+=2.4
+                        left.x+=.012;right.x-=.008
+                        left.y+=.027;right.y+=.016
             if weighted and style.get('staged_impact',False):
                 lead=Vector((.295,-.272,1.346))
                 rear=Vector((-.225,-.197,1.282))
