@@ -1,3 +1,4 @@
+import {addWaves} from './wave-groom.mjs';
 import {matchNeckBoundary,joinNeck} from './neck-join.mjs';
 import {fitSunExile} from './sun-exile-kit.mjs';
 import {SUN_EXILE_READY} from './catalog.mjs';
@@ -461,8 +462,8 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes){
 
  }
  if(hair==='Shaved')return;
- if(hair==='Crop'||hair==='Braids'||hair==='Side sweep'){
-  const braided=hair==='Braids',swept=hair==='Side sweep',id=f.join(',')+':'+hair;let cap=cropCache.get(id);
+ if(hair==='Crop'||hair==='Braids'||hair==='Side sweep'||hair==='Waves'){
+  const braided=hair==='Braids',swept=hair==='Side sweep',waves=hair==='Waves',id=f.join(',')+':'+hair;let cap=cropCache.get(id);
   if(!cap){
    const L=40,A=64,verts=[],uv=[],tris=[],origin=new T.Vector3(0,.041,-.011),look=new T.Vector3(),start=new T.Vector3();
    for(let j=0;j<=L;j++)for(let i=0;i<=A;i++){
@@ -473,7 +474,7 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes){
     const sideburn=Math.exp(-(((sideAngle-1.12)/.104)**2));
     const breakLine=(.007+.009*face)*Math.sin(43*a+.35*Math.sin(9*a))+.005*Math.sin(69*a);
     const edge=-.20+.54*face-.38*back+.026*Math.sin(a*3)+.010*Math.sin(a*5)+.008*face*Math.sin(a*17)
-     +(braided?.095*center-.030*face+.15*back:0)-.36*fringe-(braided?.042:.168)*sideburn+breakLine;
+     +(braided?.095*center-.030*face+.15*back:0)-.36*fringe-(braided?.042:.168)*sideburn+breakLine+(waves?-.15*face-.08*back:0);
     const parted=Math.exp(-((Math.atan2(Math.sin(a-.73),Math.cos(a-.73))/.110)**2))*Math.sin(Math.PI*v);
     const sweep=.0102*Math.exp(-((Math.atan2(Math.sin(a-.70),Math.cos(a-.70))/.74)**2))*Math.sin(Math.PI*v)**.74;
     const el=T.MathUtils.lerp(edge,Math.PI*.499,v);
@@ -482,7 +483,7 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes){
     const hit=ray.intersectObject(sample,false)[0];
     const swell=.0044*Math.exp(-((a-.91)**2)/.46)*Math.sin(Math.PI*v)*face;
     const fibers=.0012*Math.sin(13*a+8*v)*Math.sin(Math.PI*v);
-    const lift=Math.max(swept?.0039:.0012,.0009+.0046*Math.sin(Math.PI*.5*v)+.0016*face*v+swell+fibers+(braided?.002*Math.sin(12*a-9*v)*Math.sin(Math.PI*v)-.0035*center*Math.sin(Math.PI*v):sweep)
+    const lift=Math.max(swept||waves?.0039:.0012,.0009+.0046*Math.sin(Math.PI*.5*v)+.0016*face*v+swell+fibers+(braided?.002*Math.sin(12*a-9*v)*Math.sin(Math.PI*v)-.0035*center*Math.sin(Math.PI*v):sweep)
      +(swept?(.019*fringe+.003*Math.cos(a-.35))*Math.sin(Math.PI*v)**.84-.0035*parted:0));
     const pt=(hit?hit.point:origin.clone().addScaledVector(look,.078)).addScaledVector(look,lift);
     verts.push(pt.x,pt.y,pt.z);uv.push(u,v);
@@ -496,7 +497,7 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes){
    }
    cropCache.set(id,cap);
   }
-  const groom=H.clone();groom.roughness=braided?.61:swept?.65:.80;groom.customProgramCacheKey=()=>'character-foundry-crop-weft5:'+hair;
+  const groom=H.clone();groom.roughness=braided||waves?.61:swept?.65:.80;groom.customProgramCacheKey=()=>'character-foundry-crop-weft5:'+hair;
   groom.onBeforeCompile=shader=>{
    shader.vertexShader='varying vec2 foundryScalp;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nfoundryScalp=uv;');
    shader.fragmentShader='varying vec2 foundryScalp;\n'+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
@@ -514,6 +515,7 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes){
   };
   mesh(p,cap.clone(),groom);
   if(braided){addBraids(p,H,w);return;}
+  if(waves){addWaves(p,H,w,cap);return;}
   let locks=cropLocks.get(id);
   if(!locks){
    const P=cap.getAttribute('position'),N=cap.getAttribute('normal'),verts=[],indices=[],color=[];
@@ -546,13 +548,13 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes){
   const locksMesh=mesh(p,locks.clone(),dye);locksMesh.castShadow=false;return;
 
  }
- const long=['Bob','Waves','Locs','Half-up'].includes(hair);
+ const long=['Bob','Locs','Half-up'].includes(hair);
  const front=(a)=>.041+.015*Math.cos(a)-((long?.095:.040)*(1-Math.max(0,Math.cos(a)))+.012*Math.sin(a*3));
  const v=[],ix=[],N=56,M=15;
  for(let j=0;j<=M;j++)for(let i=0;i<=N;i++){
   const a=2*Math.PI*i/N,t=j/M,b=(hair==='Quiff'?.041:.008)*Math.max(0,Math.cos(a-.55))*Math.sin(Math.PI*.77*t);
   const r=Math.cos(t*Math.PI*.499),y=front(a)+(Math.max(.110*k,.124)-front(a))*Math.sin(t*Math.PI*.5)+b;
-  const wave=hair==='Waves'? .009*Math.sin(a*12+t*10):.002*Math.sin(a*19+t*3);
+  const wave=.002*Math.sin(a*19+t*3);
   v.push((w+.017+wave)*Math.sin(a)*r,y,(-.008+(.097+wave)*Math.cos(a)*r)-.010*t);
  }
  for(let y=0;y<M;y++)for(let x=0;x<N;x++){const a=y*(N+1)+x,b=a+N+1;ix.push(a,a+1,b,b,a+1,b+1);}
