@@ -491,9 +491,13 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
    return [x,y,z-depth];
   };
   const shell=(u,v)=>{
-   const t=.605+.299*u,[a,b]=flankVent(t,i),round=Math.sin(Math.PI*v)**.68;
-   const [x,y,z]=keel(t,T.MathUtils.lerp(a-.018,b+.020,v));
-   return [x,y,z+.006+.010*round+.007*u];
+   const t=.604+.302*u,[a,b]=flankVent(t,i),camber=Math.sin(Math.PI*v)**1.23;
+   const shoulder=Math.sin(Math.PI*u)**.82;
+   const swept=.024*u*(.61+.39*Math.sin(Math.PI*v));
+   const [x,y,z]=keel(t,T.MathUtils.lerp(a-.030-.008*shoulder,b+.029+.005*shoulder,v));
+   // A shallow hammered plate, with a tapered turned heel. The lip
+   // covers the aperture, but does not read as a rounded button.
+   return [x,y+swept*.39,z+.0048+.0042*camber+.0049*u-.0022*u*u];
   };
   surf('Curved outer flank rib '+i,'chest','tempered',shell,33,14,name);
   surf('Turned edge of the flank rib '+i,'chest','casing',(u,v)=>{
@@ -502,6 +506,11 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
   },29,6,name);
   tube('Low burnish on the rib edge '+i,'chest','charcoal',
    Array.from({length:17},(_,j)=>shell(j/16,.05)),.0019,name);
+  const heel=shell(.09,.68);
+  sphere('Peened hinge cap beside the chest leaf '+i,'chest','casing',
+   [heel[0]-.007,heel[1]+.002,heel[2]-.003],[.0052,.0038,.0032]);
+  tube('Folded crease along the chest leaf '+i,'chest','edge',
+   Array.from({length:19},(_,j)=>shell(.065+.86*j/18,.91)),.00145,name);
   for(const edge of [0,1])surf('Cut thickness inside the breast '+i,'chest','charcoal',(u,v)=>{
    const [x,y,z]=reveal(u,edge);
    return [x,y+(edge?-1:1)*.0045*v,z-.024*v];
@@ -931,18 +940,39 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
   if(s<0){
    // The exposed hand makes the red arm read distinctly against the
    // refractory left gauntlet. Long curved digits, not metal rectangles.
-   sphere('Attached exposed lead wrist',hand,'flesh',[hx+.005,1.043,.059],[.033,.036,.027]);
-   sphere('Soot-stained lead palm',hand,'flesh',[hx,1.009,.067],[.049,.052,.028]);
+   // Sculpt the wrist and palm as a continuous contour. The digits
+   // taper across each joint instead of looking like floating rods.
+   rails('Continuous soot stained hand and wrist',hand,'flesh',[
+    [.976,hx-.001,.075,.041,.020],[.995,hx,.067,.047,.025],
+    [1.016,hx+.002,.066,.045,.027],[1.035,hx+.004,.060,.038,.026],
+    [1.055,hx+.005,.055,.031,.025],[1.074,hx+.005,.052,.026,.022],
+   ],-Math.PI,Math.PI,29);
+   const capsule=(name,points,radius,flatten)=>{
+    const curve=new T.CatmullRomCurve3(points.map(p=>new T.Vector3(...p)));
+    const frames=curve.computeFrenetFrames(20,false);
+    const center=new T.Vector3(),q=new T.Vector3();
+    return surf(name,hand,'flesh',(u,v)=>{
+     const i=Math.round(20*v),j=2*Math.PI*u;
+     const round=Math.sqrt(Math.max(.0002,1-T.MathUtils.smoothstep(v,.83,1)**2));
+     const joint=.11*Math.exp(-((v-.29)**2)/.007)+.09*Math.exp(-((v-.58)**2)/.014);
+     const r=radius*(1-.42*v+joint)*round;
+     curve.getPointAt(v,center);
+     q.copy(center).addScaledVector(frames.normals[i],Math.cos(j)*r)
+       .addScaledVector(frames.binormals[i],Math.sin(j)*r*flatten);
+     return q.toArray();
+    },16,20);
+   };
    for(let d=0;d<4;d++){
-    const spread=[.023,.006,-.009,-.025][d],reach=[.075,.090,.083,.069][d];
-    const x=hx+.024*(d-1.5),y=.985-.006*Math.abs(d-1.3),z=.071+.002*d;
-    const finger=[[x,y+.011,z],[x+spread*.38,y-.028,z+.004],
-     [x+spread*.82,y-reach*.67,z+.020],[x+spread,y-reach,z+.039]];
-    tube('Bent lead finger',hand,'flesh',finger,.0097-d*.00053);
-    sphere('Lead nail plate',hand,'nails',[finger[3][0],finger[3][1]+.003,finger[3][2]+.007],[.0056,.008,.0035]);
+    const spread=[.019,.007,-.011,-.021][d],reach=[.071,.091,.085,.069][d];
+    const x=hx+.0225*(d-1.5),y=.985-.009*Math.abs(d-1.18),z=.072+.002*d;
+    const fold=[.036,.032,.036,.040][d];
+    const finger=[[x,y+.013,z],[x+spread*.39,y-.031,z+.006],
+     [x+spread*.84,y-reach*.70,z+.017],[x+spread,y-reach,z+fold]];
+    capsule('Tapered individual lead digit '+d,finger,.0116-d*.00052,.87);
+    sphere('Soft natural nail edge',hand,'nails',[finger[3][0],finger[3][1]+.008,finger[3][2]+.002],[.0049,.0065,.0026]);
    }
-   tube('Open lead thumb',hand,'flesh',[[hx+.034,1.031,.065],[hx+.057,1.013,.069],
-    [hx+.074,.994,.089],[hx+.077,.979,.104]],.0122);
+   capsule('Folded thenar and lead thumb',[[hx+.026,1.036,.067],[hx+.048,1.022,.061],
+    [hx+.065,1.003,.078],[hx+.075,.990,.098]],.0164,.86);
   }else{
   sphere('Padded leather gauntlet palm',hand,'throat',[hx,1.014,.065],[.049,.064,.041]);
   const knuckles=(u,v)=>{

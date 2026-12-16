@@ -443,6 +443,9 @@ test('the flank ribs separate from the breast during Bellows and fully close on 
   const origin=new T.Vector3(pos.getX(center),pos.getY(center),.7);
   const hit=new T.Raycaster(origin,new T.Vector3(0,0,-1)).intersectObjects([casting,recess])[0];
   assert.equal(hit?.object,recess,'a real cutout puts the hot iron behind the surface of the chest');
+  const lid=scene.getObjectByName('Curved outer flank rib '+i);
+  const closed=new T.Raycaster(origin,new T.Vector3(0,0,-1)).intersectObjects([lid,recess])[0];
+  assert.equal(closed?.object,lid,'the shaped idle plate covers the actual recess');
  }
  assert(scale.every(m=>!m.visible));
  body.update(.11,.04,false,0,.575);
