@@ -657,6 +657,11 @@ export function buildAvatar(options,catalog,classes){
     }
     const belt=loft(spine,welt,[row(-.033*L,b.hip+.025,.115),row(.006*L,b.hip+.024,.122),row(.030*L,b.waist+.036,.121)]);
     belt.rotation.z=-.042;
+    const pouch=group(spine,'Thornrunner travel pouch',b.hip*.84,-.014*L,.075);pouch.rotation.z=.12;pouch.rotation.y=.24;
+    loft(pouch,welt,[row(-.066,.034,.023),row(-.047,.042,.032),row(-.011,.043,.034),row(.018,.039,.023)]);
+    loft(pouch,bark,[row(.009,.043,.027),row(.020,.041,.024)]);
+    ball(pouch,Tg,0,-.009,.032,.005,.006,.0028);
+    for(const side of [-1,1])strip(pouch,Tg,[[side*.031,-.058,.016],[side*.035,-.039,.024],[side*.034,-.019,.028]],.0017);
    }else loft(spine,P,fit(trunk.slice(0,-1),oracle?.024:.019,oracle?.020:.015));
    loft(spine,D,[row(-.009*L,b.hip+.017,.119),row(.035*L,b.waist+.032,.116)]);
    if(!plate)strip(spine,Tg,[[-b.chest*.68,.253*L,.100],[0,.214*L,.143],[b.chest*.73,.252*L,.098]],.005);
@@ -696,6 +701,19 @@ export function buildAvatar(options,catalog,classes){
      loft(l.lower,padded,[row(-.080*L,.065,.061),row(.057*L,.065,.065)]);
      surface(l.lower,P,poleyn,36,11);
      strip(l.lower,Tg,Array.from({length:22},(_,j)=>poleyn(j/21,.96)),.0029);
+    }
+    else if(thorn){
+     const reinforced=finish(0x3f452e,'hide'),thread=material(0x835f3c,.89);
+     const knee=(u,v)=>{
+      const q=2*u-1,c=Math.cos(q*1.03);
+      return [(.057+.009*v)*Math.sin(q*1.03),(-.063+.136*v-.018*q*q)*L,.071*c+.016*(1-q*q)*Math.sin(v*Math.PI)];
+     };
+     surface(l.lower,reinforced,knee,24,13);
+     for(const edge of [.08,.92])strip(l.lower,thread,Array.from({length:16},(_,j)=>knee(j/15,edge)),.0025);
+     for(const seam of [-1,1])strip(l.upper,thread,[[seam*.044,-.370*L,.048],[seam*.064,-.238*L,.075],[seam*.071,-.096*L,.086],[seam*.085,.012*L,.067]],.0023);
+     for(const n of [.36,.60])strip(l.upper,reinforced,Array.from({length:19},(_,j)=>{
+      const a=-1.44+j*2.88/18;return [.091*Math.sin(a),(-.28+n*.12+.016*Math.sin(a))*L,.089*Math.cos(a)+.017];
+     }),.0060);
     }
     else for(const x of [-1,1])strip(l.upper,Tg,[[x*.053,-.359*L,.047],[x*.070,-.17*L,.068],[x*.075,-.02*L,.068]],oracle?.0058:.0036);
     if(oracle)for(let i=0;i<3;i++)strip(l.lower,Tg,[[-.037,(-.233+.021*i)*L,.049],[0,(-.245+.021*i)*L,.059],[.037,(-.233+.021*i)*L,.049]],.004);
