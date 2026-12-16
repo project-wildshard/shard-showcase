@@ -1,4 +1,4 @@
-export const CINDER_READY=Object.freeze(['body','gloves','shoulders']);
+export const CINDER_READY=Object.freeze(['body','pants','robe','gloves','shoulders','boots']);
 export const MIRE_READY=Object.freeze(['body','pants','robe','gloves','shoulders','boots']);
 export const SLOTS=['body','pants','robe','gloves','shoulders','boots'];
 export const FROST_READY=Object.freeze(['body','pants','robe','gloves','shoulders','boots']);

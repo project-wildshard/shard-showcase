@@ -6,7 +6,7 @@ test('twenty styles own three tiers of every equipment slot',()=>{
  assert.equal(CATALOG.length,360);
  assert.equal(new Set(CATALOG.map(x=>x.id)).size,360);
  for(const c of CLASSES)for(const s of SLOTS)assert.equal(CATALOG.filter(x=>x.classId===c.id&&x.slot===s).length,3);
- assert.equal(CATALOG.filter(x=>x.status==='prototype').length,99);
+ assert.equal(CATALOG.filter(x=>x.status==='prototype').length,102);
 });
 test('robes replace torso and leg slots and allow other pieces',()=>{
  const kit={body:'b',pants:'p',boots:'s',gloves:'g'};
@@ -76,5 +76,5 @@ test('Mire Stalker has an original mesh for each field slot',()=>{
 
 test('Cinder Witch gates slots on tested mesh availability',()=>{
  const items=CATALOG.filter(item=>item.classId==='cinder-witch'&&item.status==='prototype');
- assert.deepEqual(items.map(item=>item.slot),['body','gloves','shoulders']);
+ assert.deepEqual(items.map(item=>item.slot),['body','pants','robe','gloves','shoulders','boots']);
 });
