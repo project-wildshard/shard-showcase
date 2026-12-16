@@ -11,50 +11,29 @@
     "Executioner Step Turn R"
   ],
   "reworkedClips": [
-    "Executioner Bellows Break",
-    "Executioner Closed Guard",
-    "Executioner Defeat",
-    "Executioner Hit",
-    "Executioner Planted Strike and Return",
-    "Executioner Stalk"
+    "Executioner Defeat"
   ],
-  "unchangedAnimationChannels": 108,
+  "unchangedAnimationChannels": 378,
   "meshGeometryParity": false,
-  "embeddedTextureParity": false,
+  "embeddedTextureParity": true,
   "materialOnly": false,
   "bakedPbrMaterials": 4,
-  "bytes": 5534336,
-  "comparisonToPriorReforgedRelease": {
-    "joints": 18,
-    "clips": [
-      "Executioner Bellows Break",
-      "Executioner Closed Guard",
-      "Executioner Defeat",
-      "Executioner Hit",
-      "Executioner Planted Strike and Return",
-      "Executioner Stalk",
-      "Executioner Step Turn L",
-      "Executioner Step Turn R"
-    ],
-    "reworkedClips": [
-      "Executioner Defeat",
-      "Executioner Hit"
-    ],
-    "unchangedAnimationChannels": 324,
-    "meshGeometryParity": true,
-    "embeddedTextureParity": true,
-    "materialOnly": false,
-    "bakedPbrMaterials": 4,
-    "bytes": 5534336
-  },
+  "bytes": 5534316,
+  "comparisonParent": "4ca577ed02e424b393ad029860cbb4b8baf8eb91",
+  "generatedModelSha256": "f05203333f8b74889e0f56e00e67071054783536146d516f5d2f6fe171cdcd90",
   "groundContact": {
     "samples": 37,
-    "yMin": 0.0038224033720852986,
-    "yMax": 0.006958461071943367,
-    "endHeadY": 0.2278937873206397,
-    "endChestY": 0.30046755284561927
+    "yMin": 0.0037895812798663248,
+    "yMax": 0.007069058848928278,
+    "contacts": [
+      "Layered_welt_and_low_heel001",
+      "Layered_welt_and_low_heel",
+      "Russet_mantle_|_wrapped_weighted_diagonal_cape",
+      "Broken_run_of_blanket_stitches023"
+    ],
+    "endHeadY": 0.2501133694509801,
+    "endChestY": 0.32268723778914643
   },
-  "generatedModelSha256": "1468b07cc72a39b7880d2ac0e1afbdd535f43083c69bc17bd802d4c492a6dcf7",
   "nativeForgeYard": [
     {
       "attempt": "featured",
@@ -64,14 +43,14 @@
         650
       ],
       "trustedChromiumTouch": false,
-      "stalkShotMeters": 0.56,
+      "stalkShotMeters": 0.576,
       "normalGuardWeight": 0.7143,
       "guardReleasedAtSpecial": true,
-      "approachMeters": 1.856,
+      "approachMeters": 1.872,
       "standingNormalStrikeHp": 102,
       "timedSpecialDodgeHp": 102,
       "defeatHeroHp": 102,
-      "defeatHeadM": 0.22789,
+      "defeatHeadM": 0.25011,
       "resetEnemyHp": 57,
       "resetHeroHp": 120
     }
@@ -85,32 +64,18 @@
         874
       ],
       "trustedChromiumTouch": true,
-      "stalkShotMeters": 0.592,
+      "stalkShotMeters": 0.576,
       "normalGuardWeight": 0.7143,
       "guardReleasedAtSpecial": true,
       "approachMeters": 1.872,
       "standingNormalStrikeHp": 102,
       "timedSpecialDodgeHp": 102,
       "defeatHeroHp": 102,
-      "defeatHeadM": 0.22789,
+      "defeatHeadM": 0.25011,
       "resetEnemyHp": 57,
       "resetHeroHp": 120
     }
   ],
-  "priorWeightedGuardNativeFlankAndTurn": {
-    "appearance": "featured",
-    "viewport": [
-      1180,
-      700
-    ],
-    "nativeKeyboard": true,
-    "gaitMetres": 1.84,
-    "startedDuringPose": "windup",
-    "completedTurnRadians": 1.5708,
-    "visibleModelPixels": 271.5,
-    "pose": "idle",
-    "errors": []
-  },
-  "unitTests": 12,
-  "scope": "Native desktop and emulated 402x874 touch verification of the weighted hit and grounded defeat. Compared with the prior reforge, all geometry, embedded materials and the other six animation clips are byte-identical. No physical iPhone or public deployment claim."
+  "unitTests": 14,
+  "scope": "Re-cut mantle, cheeks and their seam geometry only; rest rig and seven actions are unchanged. Defeat re-fits the floor automatically for the new geometry. A one-draw featured-only shadow follows the live rig. Both layouts exercised normal hit, timed Bellows dodge, defeat and restart. No physical phone or public deployment claim."
 }

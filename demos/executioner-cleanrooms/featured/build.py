@@ -146,10 +146,12 @@ edge('Scuffed lower visor lip','head',crown,[(i/43,.005) for i in range(44)],ste
 for k in (-1,1):
  def cheek(u,t,k=k):
   inner=.056-.025*t+.011*sin(pi*t)
-  outer=.123-.055*t+.012*sin(pi*t)
+  # The lion's share of the face signal must survive the side-on duel camera.
+  # Pull the top cheek around the temple while tapering back into the jaw.
+  outer=.152-.083*t+.016*sin(pi*t)*sin(pi*t)
   x=k*(inner+(outer-inner)*u)
-  y=-.158+.063*u+.017*t-.019*sin(pi*u)*(.94-.46*t)
-  z=1.795-.116*t+.028*u*(1-.9*t)+.021*t**3*u*u
+  y=-.159+(.116-.030*t)*u**1.75+.022*t-.018*sin(pi*u)*(.94-.46*t)
+  z=1.795-.122*t+.035*u*(1-.93*t)+.018*t**3*u*u+.006*sin(8*u+2*t)*t
   return x,y,z
  patch('Enamel cheek plate | rolled diagonal return','head',enamel,38,31,cheek,.012,k<0)
  edge('Cheek folded edge','head',cheek,[(0,i/23) for i in range(24)],dull_edge,.0025)
@@ -186,12 +188,17 @@ for u in (0,1):
 # One broad, wrapped weighted mantle: it goes over a counterweight shoulder
 # and then hangs diagonally across the back. Large folds carry at fight range.
 def mantle(u,t):
- a=-.22+u*3.99
- weight=sin(pi*u)**.74
- f=(.015*sin(8.8*a+3*t)+.011*sin(15*a-4*t)+.006*sin(31*a+2*t))*(.28+.72*t)
- r=.105+.199*sin(t*pi*.63)+.060*t*t*weight+f
- fall=.465*(.37+.63*weight)*t**1.37
- return -.075-r*sin(a),-.002-(r*.79+f)*cos(a)-.048*(1-t),1.652-.044*sin(a)-fall+.043*sin(4*a-.8)*t*t
+ # A cut, biased wool pattern: short on the forward chest/strike side, broad
+ # across the load-bearing shoulder and hanging into two long folds off the back.
+ a=-.27+u*4.65
+ waist=sin(pi*u)**.77
+ back=max(0.,-cos(a))
+ depth=sin(pi*t*.61)
+ fold=(.030*sin(5.2*a+.8*t)+.017*sin(9.1*a-1.8*t)+.006*sin(17*a+3*t))*(.21+.79*t)
+ r=.111+(.205+.051*back)*depth+.068*t*t*waist+fold
+ fall=(.249+.268*waist+.248*back)*t**1.31
+ hem=(.024*sin(6*a-.3)+.013*sin(14*a)+.008*sin(34*a))*t**3
+ return -.060-r*sin(a),.006-(r*.86+fold)*cos(a)-.048*(1-t),1.655-.047*sin(a)-fall+hem
 patch('Russet mantle | wrapped weighted diagonal cape','chest',wool,94,64,mantle,.009)
 edge('Tucked rolled wool hem','chest',mantle,[(i/57,.994) for i in range(58)],dull_edge,.0031)
 for j in range(37):

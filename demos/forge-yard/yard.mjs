@@ -1,3 +1,4 @@
+import {executionerContact} from './executioner-contact.mjs';
 import {cleanroomEntry,CLEANROOMS} from './cleanroom-entry.mjs';
 import {temperedPlateFor} from '../executioner-look/tempered-plate.mjs';
 import {executionerProfile,guardBlendNext} from './executioner-profile.mjs';
@@ -369,6 +370,7 @@ try{
    actor.mixer.stopAllAction();
    actor.kiln?.gates.forEach((o,j)=>{o.position.x=actor.kiln.rests[j];});
    if(actor.kit){actor.kit.traverse(o=>o.geometry?.dispose());actor.kit.removeFromParent();}
+   actor.contact?.dispose();
    scene.remove(actor.group);
   }
   const old=s.weapon;
@@ -388,7 +390,9 @@ try{
   effects.clear();previousSlash=null;prevFxPhase='';wrap.dataset.fxPhase='idle';wrap.dataset.fxKind='';
   if(walker){walker.mixer.stopAllAction();walker.name=walker.last=null;heroPose('Idle');}
   i=n;picker.value=String(n);enemy=spawn(s,i,{x:0,z:-2.45},variant);
-  const g=artists.get(i);const group=joint(scene,enemy.x,0,enemy.z);group.add(g.scene);shadow(group,enemy.radius*.95);
+  const g=artists.get(i);const group=joint(scene,enemy.x,0,enemy.z);group.add(g.scene);
+  const contact=cleanroom==='featured'&&!furnaceLight?executionerContact(group,g.scene):null;
+  if(!contact)shadow(group,enemy.radius*.95);
   const armor=kit(enemy,group);
   if(armor)g.scene.getObjectByName('body')?.attach(armor);
   const mixer=new T.AnimationMixer(g.scene);
@@ -446,7 +450,7 @@ try{
    const a=mixer.clipAction(clip).setEffectiveWeight(0).play();a.paused=true;
    guard={a,clock:0,weight:0,seconds:clip.duration-STALK_STEP.firstKey};
   }
-  actor={group,mixer,guard,sparAction,sparClip,stalk,reaction,stepTurn,bellowsAction,weak:g.scene.getObjectByName('weak_socket'),kit:armor,kiln,clips,mode:null,last:null,yaw:face(...enemy.face),turnFor:0,turnCooldown:0};
+  actor={group,contact,mixer,guard,sparAction,sparClip,stalk,reaction,stepTurn,bellowsAction,weak:g.scene.getObjectByName('weak_socket'),kit:armor,kiln,clips,mode:null,last:null,yaw:face(...enemy.face),turnFor:0,turnCooldown:0};
   wrap.dataset.enemy=enemy.id;wrap.dataset.outcome='';wrap.dataset.variant=enemy.variant??'';wrap.dataset.variantParts=String(armor?.children.length??0);wrap.dataset.variantCue='';wrap.dataset.counterHit='';delete wrap.dataset.thrustAxes;delete wrap.dataset.thrustGap;
   updateHealth(s.player);$('win').hidden=true;set($('enemy-name'),enemy.name);say(enemy.rule??('Fight: '+enemy.name),1.4);
   if(shift){
@@ -738,8 +742,9 @@ try{
      if(down)$('win').hidden=enemy.t<fallLength;
     }
     actor.mixer.update(0);
+    actor.contact?.update();
     if(reactions){
-     actor.group.updateMatrixWorld(true);
+     if(!actor.contact)actor.group.updateMatrixWorld(true);
      wrap.dataset.reactionHeadY=actor.reaction.head.getWorldPosition(actor.reaction.vec).y.toFixed(5);
     }
     if(actor.stepTurn){
