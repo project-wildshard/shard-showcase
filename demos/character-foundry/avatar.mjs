@@ -1,8 +1,9 @@
+import {fitFrost} from './frost-kit.mjs';
 import {addLocs} from './loc-groom.mjs';
 import {addWaves} from './wave-groom.mjs';
 import {matchNeckBoundary,joinNeck} from './neck-join.mjs';
 import {fitSunExile} from './sun-exile-kit.mjs';
-import {SUN_EXILE_READY} from './catalog.mjs';
+import {SUN_EXILE_READY,FROST_READY} from './catalog.mjs';
 import {fitLids} from './eye-motion.mjs';
 import {addFacialStrands} from './facial-groom.mjs';
 import {addBraids} from './braid-groom.mjs';
@@ -715,12 +716,15 @@ function fittedBaseTop(spine,b,L,fabric){
  surface(spine,fabric,band,55,14);
  for(const h of [.05,.955])strip(spine,piping,Array.from({length:40},(_,j)=>band(j/39,h)),.0028);
  for(const side of [-1,1]){
+  const theta=.64*side;
+  const front=band(.5+theta/(2*Math.PI),.947);
+  const back=band(.5+(side*Math.PI-theta)/(2*Math.PI),.938);
   const strap=(u,v)=>{
-   const d=2*u-1,w=.014*(.87+.13*Math.sin(v*Math.PI));
-   const center=side*(b.shoulder*.54+.021*Math.sin(v*Math.PI)); 
-   const y=(.255+(v<.48?.107:.105)*Math.sin(v*Math.PI)+.009*v)*L;
-   const z=.015+(1-2*v)*(.100+.014*Math.sin(v*Math.PI));
-   return [center+d*w,y+.005*(1-d*d),z+.0018*Math.sin(v*Math.PI)*(1-d*d)];
+   const d=2*u-1,hump=Math.sin(v*Math.PI),w=.013*(.86+.14*hump);
+   const x=T.MathUtils.lerp(front[0],back[0],v)+side*.020*hump;
+   const y=T.MathUtils.lerp(front[1],back[1],v)+.075*L*hump**.85;
+   const z=T.MathUtils.lerp(front[2],back[2],v)+.013*hump;
+   return [x+d*w,y+.0023*(1-d*d),z+.0016*hump*(1-d*d)];
   };
   surface(spine,fabric,strap,10,26);
   for(const u of [.02,.98])strip(spine,piping,Array.from({length:21},(_,k)=>strap(u,k/20)),.0015);
@@ -762,7 +766,7 @@ export function buildAvatar(options,catalog,classes){
  const gloveStyle=byClass.get(byId.get(kit.gloves)?.classId);
  const gloveMat=gloveStyle?(gloveStyle.id==='salt-marshal'?finish(0x344049,'hide'):material(gloveStyle.family==='plate'?0x434b4c:gloveStyle.cloth,.83,gloveStyle.family==='plate'?.17:0)):null;
  const shortSleeve=kit.body==='sun-exile-body-0'||kit.robe==='sun-exile-robe-0';
- const sleeveMat=shortSleeve?finish(0x6a3e31,'cloth'):(kit.body==='salt-marshal-body-0'||kit.robe==='salt-marshal-robe-0')?finish(0x28394a,'cloth'):null;
+ const sleeveMat=shortSleeve?finish(0x6a3e31,'cloth'):(kit.body==='salt-marshal-body-0'||kit.robe==='salt-marshal-robe-0')?finish(0x28394a,'cloth'):kit.body==='frost-shepherd-body-0'?finish(0x394d58,'cloth'):null;
  const naturalUpper=anatomicalUpper(spine,upperSkin,b,L,arms,gloveMat,Boolean(kit.body||kit.robe),sleeveMat,shortSleeve,head);
  const fit=(rows,dx,dz)=>rows.map(([y,x,z,d,c])=>row(y,x+dx,z+dz,d,c));
  const drapes=[];
@@ -772,6 +776,9 @@ export function buildAvatar(options,catalog,classes){
  };
  for(const [slot,id] of Object.entries(kit)){
   const c=byId.get(id);if(!c||c.status!=='prototype')continue;
+  if(c.classId==='frost-shepherd'&&FROST_READY.includes(slot)){
+   fitFrost(slot,{spine,b,L,trunk,arms,legs},{loft,row,fit,surface,strip,ball,material,follow});continue;
+  }
   if(c.classId==='sun-exile'&&SUN_EXILE_READY.includes(slot)){
    fitSunExile(slot,{spine,b,L,trunk,arms,legs},{loft,row,fit,surface,strip,ball,material,follow});continue;
   }
