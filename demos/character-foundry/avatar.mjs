@@ -700,6 +700,32 @@ function anatomicalUpper(spine,mat,b,L,arms,gloveMat,covered,sleeveMat,shortSlee
   neckJoin?.seal();g.attributes.position.needsUpdate=true;g.computeVertexNormals();neckJoin?.shade();g.computeBoundingSphere();
  }};
 }
+function fittedBaseTop(spine,b,L,fabric){
+ const piping=finish(0x505350,'cloth');
+ const band=(u,v)=>{
+  const theta=(u-.5)*Math.PI*2,c=Math.cos(theta),x=Math.sin(theta);
+  const front=Math.max(0,c),back=Math.max(0,-c),side=Math.abs(x);
+  const scoop=.029*front**3+.012*back**2;
+  const y=(.165+.014*side+v*(.109-scoop+.013*side))*L;
+  const pad=.0019*Math.sin(11*theta+3*v)*Math.sin(Math.PI*v);
+  const rw=b.chest*(.895+.107*Math.sin(v*2.3))+.010;
+  const cup=.120*b.depth+.005+.009*Math.sin(v*Math.PI*.88);
+  return [x*(rw+pad),y,.010+(cup+pad)*c];
+ };
+ surface(spine,fabric,band,55,14);
+ for(const h of [.05,.955])strip(spine,piping,Array.from({length:40},(_,j)=>band(j/39,h)),.0028);
+ for(const side of [-1,1]){
+  const strap=(u,v)=>{
+   const d=2*u-1,w=.014*(.87+.13*Math.sin(v*Math.PI));
+   const center=side*(b.shoulder*.54+.021*Math.sin(v*Math.PI)); 
+   const y=(.255+(v<.48?.107:.105)*Math.sin(v*Math.PI)+.009*v)*L;
+   const z=.015+(1-2*v)*(.100+.014*Math.sin(v*Math.PI));
+   return [center+d*w,y+.005*(1-d*d),z+.0018*Math.sin(v*Math.PI)*(1-d*d)];
+  };
+  surface(spine,fabric,strap,10,26);
+  for(const u of [.02,.98])strip(spine,piping,Array.from({length:21},(_,k)=>strap(u,k/20)),.0015);
+ }
+}
 export function buildAvatar(options,catalog,classes){
  const {body='Orin',face='Oval',hair='Crop',facialHair='Clean-shaven',eyes='Natural',tone=3,hue=0,kit={}}=options,b=BODIES[body]??BODIES.Orin,L=b.height/1.8;
  const root=new T.Group(), pelvis=group(root,'pelvis',0,.93*L,0), spine=group(pelvis,'spine',0,.015*L,0);
@@ -708,7 +734,7 @@ export function buildAvatar(options,catalog,classes){
  const lowerCovered=Boolean(kit.pants||kit.robe),guardcoat=kit.robe==='ironward-robe-0'||kit.robe==='sun-exile-robe-0';
  if(lowerCovered&&!guardcoat)loft(spine,linen,[row(-.083*L,b.hip*.91,.084),row(-.051*L,b.hip*1.068,.105),row(-.004*L,b.hip*1.079,.110),row(.045*L,b.waist*1.045,.101)]);
  if(lowerCovered&&!guardcoat)loft(spine,binding,[row(.022*L,b.hip*1.032,.113),row(.040*L,b.hip*.987,.108),row(.053*L,b.waist*1.109,.103)]);
- if(b.feminine)loft(spine,linen,[row(.178*L,b.chest*.98,.118*b.depth,.009),row(.205*L,b.chest*1.025,.127*b.depth,.013),row(.249*L,b.chest*1.022,.119*b.depth,.003)]);
+ if(b.feminine)fittedBaseTop(spine,b,L,linen);
  const head=group(spine,'head',0,.489*L,.012);
  
  formFace(head,SKIN[tone]??SKIN[3],FACES[face]??FACES.Oval,hair,hue,face,facialHair,eyes);
