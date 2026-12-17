@@ -24,3 +24,8 @@ astra ( update claude & codex ) stats"*.
 - Gotcha: the MacBook's save leaves its six stats CSVs modified in its
   checkout; the guard blocks `git restore` over SSH, so they stay
   there, byte-for-byte the same as what this commit pushes.
+- On the way out: the MacBook can't fast-forward past the dirty CSVs
+  (git refused; the files hash the same as origin's). Clearing them is
+  Jake's one command, now CS4 of the stats plan, and the refresh steps
+  in cleanroom-stats.md say to commit each machine's files from that
+  machine.

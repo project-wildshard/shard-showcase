@@ -18,7 +18,10 @@
 > (`<machine>-codex-spend.csv`, `<machine>-codex-meter.csv`) and prints
 > the tables, with every other machine's saved files added in. Commit
 > the three files, then print the tables on the machine with the most
-> up-to-date clean-room checkouts and paste them in. Over SSH, run it
+> up-to-date clean-room checkouts and paste them in. Commit each
+> machine's files from that machine (the MacBook's push goes through
+> the Mac mini): copying them to the other machine and committing there
+> leaves the first checkout dirty, and agents can't `git restore` it. Over SSH, run it
 > in a login shell (`zsh -lc`): it needs Homebrew's python3 and cloc.
 > Both machines, for sharing: the Clean-room usage dashboard
 > (https://claude.ai/artifact/5rjKXDM6t8uKcQZpkGYtxQ, private to Jake),
