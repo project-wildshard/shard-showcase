@@ -2,15 +2,18 @@
 
 > Written by: Claude
 
-> **State:** in progress, 2026-12-15. The stats add up across machines
+> **State:** in progress, 2026-12-17 (both machines re-saved for Sky
+> Reach's V2, A52). The stats add up across machines
 > (A43, `cfe171d7`), Codex is measured (A48, `deb748af`), and since
 > 12-15 both machines save from their own transcripts and rollouts
 > (CS1 done: `a441f702`, `3c482997`). The Codex meter is shared once
 > over both machines' timelines, not added. CS2's dashboard is up
 > (Clean-room usage, `5rjKXDM6t8uKcQZpkGYtxQ`, private to Jake). CS3,
-> the Codex meter per model, is open.
+> the Codex meter per model, is open; Sky Reach's V2 is a second
+> gpt-6.3-astra room to fit it on ($1,747 per 100%, against Signal
+> Dunes' $1,862).
 >
-> Asks: A43, A47, A48.
+> Asks: A43, A47, A48, A52.
 
 | Row | Work | Done when | State |
 |-----|------|-----------|-------|

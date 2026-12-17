@@ -1,16 +1,16 @@
 # Clean-room stats
 
 > Written by: Claude. Two machines, added up, both read by their own
-> scripts on 2026-12-15. The **Mac mini** ran the nine one-shots (11-25
-> to 12-06); its snapshot is
-> [stats/mac-mini.csv](stats/mac-mini.csv), saved 20:04 UTC. Its Fable
-> stopped at the 12-04 hand copy's $4,273: Mossgate's run after that was
-> Codex. The **MacBook** (Jake's M5 Max) took over on 12-07: Driftwood
-> (12-07 to 12-08), Nalati's V2 (from 12-12, still going) and Signal
-> Dunes' V2 (on Codex alone, from 12-13). Its snapshot is
-> [stats/macbook.csv](stats/macbook.csv), saved 20:14 UTC. The tables
-> were printed on the MacBook, whose checkouts hold every room's whole
-> history.
+> scripts on 2026-12-17. The **Mac mini** ran the nine one-shots (11-25
+> to 12-06) and Sky Reach's V2 (on Codex alone, 12-16 to 12-17); its
+> snapshot is [stats/mac-mini.csv](stats/mac-mini.csv), saved 19:05
+> UTC. Its Fable stopped at the 12-04 hand copy's $4,273: Mossgate's
+> run after that was Codex, and so was Sky Reach's. The **MacBook**
+> (Jake's M5 Max) took over on 12-07: Driftwood (12-07 to 12-08),
+> Nalati's V2 (12-12 to 12-15) and Signal Dunes' V2 (on Codex alone,
+> from 12-13). Its snapshot is [stats/macbook.csv](stats/macbook.csv),
+> saved 19:08 UTC. The tables were printed on the MacBook, whose
+> checkouts hold every room's whole history.
 >
 > To refresh it, run `python3 -I cleanroom-stats.py --save` (it's in
 > this folder) on each machine that has run clean rooms. It rewrites
@@ -52,29 +52,30 @@ hours to be multi-machine."*
 | Machine    | Fable $ | Week % | Opus $ | Wall h | Agent h | Fable agent h |
 |------------|--------:|-------:|-------:|-------:|--------:|--------------:|
 | mac-mini   |   4,273 |   712% |  2,597 |  144.3 |   375.8 |         206.6 |
-| macbook    |   1,687 |   281% |  2,197 |   50.7 |   232.1 |          79.6 |
-| **total**  |   5,961 |   993% |  4,794 |  195.1 |   607.9 |         286.1 |
+| macbook    |   1,732 |   289% |  2,283 |   53.0 |   239.1 |          82.3 |
+| **total**  |   6,005 |  1001% |  4,880 |  197.3 |   614.9 |         288.9 |
 
 
 ## Build
 
 From the MacBook's checkouts, which hold every room's whole history.
-Shots are on-disk screenshots, so the Mac mini's 12,000+ aren't here.
+Shots are on-disk screenshots, so the Mac mini's 16,000+ (Sky Reach's
+V2 3,724 of them) aren't here.
 
 | Clean room   |    Code |  Tests |  Files |  Shots | Commits |
 |--------------|--------:|-------:|-------:|-------:|--------:|
-| nalati       | 144,413 | 24,267 |  2,891 |      0 |   1,285 |
+| nalati       | 147,291 | 26,079 |  2,924 |      0 |   1,464 |
 | showcase     | 101,606 |  1,009 |  2,022 |     14 |   1,003 |
 | brasscap     | 105,017 |      0 |  1,637 |      0 |     579 |
 | driftwood    |  71,373 | 12,514 |  3,855 |    107 |     411 |
 | mossgate     |  76,393 |      0 |  9,735 |      0 |   1,461 |
 | pine-hollow  |  60,710 |  7,737 |  1,341 |      0 |     576 |
-| signal-dunes | 139,557 |      0 |  2,183 |    679 |   1,295 |
-| sky-reach    |  52,918 | 10,956 |    735 |      0 |     176 |
-| nine-dragon  |  29,669 |  2,709 |    626 |      0 |      78 |
+| signal-dunes | 139,562 |      0 |  2,183 |    679 |   1,305 |
+| sky-reach    | 136,902 | 24,940 |  2,372 |      0 |     797 |
+| nine-dragon  |  29,669 |  2,709 |    626 |      0 |      79 |
 | nalati-horse |   8,734 |      0 |    174 |      0 |       8 |
 | nalati-rider |   5,435 |      0 |     99 |      0 |      21 |
-| **total**    | 795,825 | 59,192 | 25,298 |    800 |   6,893 |
+| **total**    | 882,692 | 74,988 | 26,968 |    800 |   7,704 |
 
 ## Spend
 
@@ -82,22 +83,22 @@ The machine columns are Fable $.
 
 | Clean room   |  mac-mini |   macbook | Fable $ | Opus $ | $ per kLOC |
 |--------------|----------:|----------:|--------:|-------:|-----------:|
-| nalati       |       301 |     1,129 |   1,430 |  1,807 |        9.9 |
+| nalati       |       301 |     1,174 |   1,475 |  1,892 |       10.0 |
 | showcase     |     1,174 |         0 |   1,174 |    587 |       11.6 |
 | brasscap     |     1,101 |         0 |   1,101 |    380 |       10.5 |
 | driftwood    |       152 |       558 |     710 |    619 |        9.9 |
 | mossgate     |       532 |         0 |     532 |    606 |        7.0 |
 | pine-hollow  |       471 |         0 |     471 |    551 |        7.8 |
 | signal-dunes |       244 |         0 |     244 |    111 |        1.8 |
-| sky-reach    |       211 |         0 |     211 |    104 |        4.0 |
+| sky-reach    |       211 |         0 |     211 |    104 |        1.5 |
 | nine-dragon  |        86 |         0 |      86 |     30 |        2.9 |
-| **total**    |     4,273 |     1,687 |   5,961 |  4,794 |        7.5 |
+| **total**    |     4,273 |     1,732 |   6,005 |  4,880 |        6.8 |
 
 ## Time
 
 | Clean room   | Wall h | Agent h | Fable agent h | Fable turns | Prompts |
 |--------------|-------:|--------:|--------------:|------------:|--------:|
-| nalati       |   53.8 |   190.1 |          64.4 |      10,517 |     209 |
+| nalati       |   56.1 |   197.0 |          67.2 |      11,014 |     214 |
 | showcase     |   26.2 |    98.1 |          57.7 |       7,862 |      55 |
 | brasscap     |   26.1 |    76.5 |          53.5 |       7,590 |      31 |
 | driftwood    |   16.1 |    75.1 |          34.2 |       5,359 |      38 |
@@ -106,13 +107,13 @@ The machine columns are Fable $.
 | signal-dunes |   15.9 |    23.9 |          17.4 |       1,566 |      28 |
 | sky-reach    |   13.3 |    19.2 |          13.3 |       1,449 |      18 |
 | nine-dragon  |    3.5 |     5.4 |           3.5 |         442 |       9 |
-| **total**    |  195.1 |   607.9 |         286.1 |      42,086 |     435 |
+| **total**    |  197.3 |   614.9 |         288.9 |      42,583 |     440 |
 
 ## Tokens
 
 | Clean room   | Fable Mtok | Fable out Mtok | Opus Mtok | Opus out Mtok |
 |--------------|-----------:|---------------:|----------:|--------------:|
-| nalati       |    2,284.3 |           13.5 |   5,322.7 |          19.0 |
+| nalati       |    2,384.0 |           13.8 |   5,604.3 |          19.9 |
 | showcase     |    1,780.5 |           11.3 |   1,811.6 |           5.8 |
 | brasscap     |    1,654.3 |           10.0 |   1,048.1 |           5.1 |
 | driftwood    |    1,187.4 |            6.7 |   1,783.5 |           7.2 |
@@ -121,7 +122,7 @@ The machine columns are Fable $.
 | signal-dunes |      355.8 |            2.3 |     209.6 |           2.2 |
 | sky-reach    |      336.2 |            1.8 |     206.6 |           1.9 |
 | nine-dragon  |       94.3 |            1.0 |      42.6 |           0.7 |
-| **total**    |    9,380.5 |           54.4 |  13,648.6 |          56.1 |
+| **total**    |    9,480.2 |           54.7 |  13,930.2 |          56.9 |
 
 Both machines, from their own transcripts.
 
@@ -129,21 +130,24 @@ Both machines, from their own transcripts.
 
 Astra and Sol at list price, and each room's share of the Codex weekly
 meter, from `codex-usage.py`, both machines. 100% of a Codex week is
-about $1,097 at list. The clean rooms' 318% is most of the meter's 419%
-since 11-25: 96% went to Codex in other repos and 5% to use neither
-machine saw (the web). Per machine, and the runs, are in
-[fable-usage.md](fable-usage.md).
+about $1,168 at list. The clean rooms' 389% is most of the meter's 507%
+since 11-25: 106% went to Codex in other repos and 12% to use neither
+machine saw (the web or a third device). Sky Reach's V2 ran on the Mac
+mini on gpt-6.3-astra with Sol helpers, 12-16 18:55 to 12-17 15:36
+UTC, and took the meter from 20% to 90%. Per machine, and the runs,
+are in [fable-usage.md](fable-usage.md).
 
 | Clean room   | Astra $ | Sol $ | Codex % | Codex Mtok | Agent h | Prompts |
 |--------------|--------:|------:|--------:|-----------:|--------:|--------:|
-| signal-dunes |   1,371 |   238 |   84.5% |    4,231.8 |    65.6 |      76 |
+| signal-dunes |   1,371 |   238 |   86.5% |    4,231.8 |    65.6 |      76 |
+| sky-reach    |     948 |   257 |   69.0% |    3,600.2 |    61.2 |      86 |
 | mossgate     |     887 |   300 |  122.6% |    4,092.1 |    73.0 |     115 |
 | showcase     |     586 |     6 |   75.4% |    1,029.4 |    31.1 |     123 |
 | pine-hollow  |     164 |     0 |   21.0% |      269.1 |     8.0 |       1 |
 | nalati       |      23 |    44 |    6.5% |      358.5 |     6.8 |      15 |
 | driftwood    |      51 |     1 |    7.5% |       57.6 |     3.7 |       0 |
 | brasscap     |       7 |     0 |    0.7% |        3.8 |     0.8 |       0 |
-| **total**    |   3,089 |   589 |  318.3% |   10,042.2 |   188.9 |     330 |
+| **total**    |   4,038 |   846 |  389.3% |   13,642.4 |   250.1 |     416 |
 
 ## How it's counted
 
