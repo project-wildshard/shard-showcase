@@ -6,15 +6,16 @@ ROOT = pathlib.Path('/Users/raynos/projects/games/wildshard/shard-showcase')
 D = json.loads((ROOT / 'docs/plans-jake/CLEANROOM-SAGA/support/zone-review/board/data.json').read_text())
 LATEST = ['cleanroom-cratefall-r3', 'cleanroom-mossgate-r3', 'cleanroom-brasscap-r2',
           'cleanroom-driftwood-r2', 'cleanroom-pine-hollow-r2', 'cleanroom-nalati-r2',
-          'cleanroom-nine-dragon', 'cleanroom-signal-dunes-r2', 'cleanroom-sky-reach']
+          'cleanroom-nine-dragon', 'cleanroom-signal-dunes-r2', 'cleanroom-sky-reach-r2']
 NAME = {'cleanroom-cratefall-r3': ('Cratefall', 'R3'), 'cleanroom-mossgate-r3': ('Mossgate Hollow', 'R3'),
         'cleanroom-brasscap-r2': ('Brasscap Mesa', 'R2'), 'cleanroom-driftwood-r2': ('Driftwood Isle', 'R2'),
         'cleanroom-pine-hollow-r2': ('Pine Hollow', 'R2'), 'cleanroom-nalati-r2': ('Nalati', 'R2'),
         'cleanroom-nine-dragon': ('Nine Dragon', 'R1'), 'cleanroom-signal-dunes-r2': ('Signal Dunes', 'R2'),
-        'cleanroom-sky-reach': ('Sky Reach', 'R1')}
+        'cleanroom-sky-reach-r2': ('Sky Reach', 'R2')}
 PREV = {'cleanroom-cratefall-r3': 7.14, 'cleanroom-mossgate-r3': 7.07, 'cleanroom-brasscap-r2': 6.17,
         'cleanroom-driftwood-r2': 5.80, 'cleanroom-pine-hollow-r2': 5.40,
-        'cleanroom-signal-dunes-r2': 5.94, 'cleanroom-nalati-r2': 6.16}
+        'cleanroom-signal-dunes-r2': 5.94, 'cleanroom-nalati-r2': 6.16,
+        'cleanroom-sky-reach-r2': 5.84}
 
 
 def rooms():

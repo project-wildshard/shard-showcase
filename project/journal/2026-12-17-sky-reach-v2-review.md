@@ -94,3 +94,46 @@ One slip of mine: I told reviewers to read NEXT.md for what to check.
 It has one line quoting the room's own score of an earlier V2 build
 (7.24), and Codex saw it. The merger was told so, and checks that
 Codex's high scores rest on play.
+
+## The merge: 6.82, from last to fourth
+
+The merge landed at 6.82, up 0.98 from R1's 5.84. That takes Sky
+Reach from last of nine to fourth, level with Brasscap.
+
+| Category | Merged |
+|---|---|
+| Graphics | 7.17 |
+| World | 7.25 |
+| MMO | 6.75 |
+| Animation | 6.88 |
+| UI | 6.90 |
+| Polish | 6.00 |
+
+No criterion split by 3. Four split by 2, and the merger settled each
+from the captures.
+
+One thing was settled by play. Opus said the ending is only a toast.
+Codex had seen an end card, but only in the room's debug build. So the
+merger played the last quest in the story build. The card does come,
+2.6 s after the toast. Then it vanishes the moment you press Space:
+its button takes the focus, and Space is also jump. That's now on the
+fix-first list.
+
+On Codex seeing the earlier 7.24: the merger found no sign it pulled
+the scores. Every 8 and 9 Codex gave cites its own play. The merger
+still lowered W12 from 9 to 8, because Codex flew the town only from
+a workshop start.
+
+What's in the room and what changed here:
+- The room has `docs/REVIEW-R2.md` (`5082b75`), with its evidence key
+  rewritten for this merge's prefixes (`CX/`, `M/` for the merger,
+  `media/`, `room/`).
+- The catalogue and board are rebuilt. G4, W10, U4, P4 and P6 still
+  have no room at 7.
+- The scores page has a new Sky Reach paragraph and a dek that leads
+  with it. Nine Dragon is now the only room still at V1.
+
+The four brief writers started as soon as the catalogue was in:
+- Opus and Codex for Sky Reach BORROW-R2;
+- Opus and Codex for Nine Dragon BORROW-R1, told to borrow from Sky
+  Reach first, then Dunes and Nalati.
