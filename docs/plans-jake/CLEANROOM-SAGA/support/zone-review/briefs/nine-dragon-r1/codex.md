@@ -1,335 +1,386 @@
 # Round-1 brief: Nine Dragon Stack
 
-**Author:** codex · **Date:** 2026-12-15
-**Build:** V2, first build run after round 1
-**Reviewed SHA:** `344f9b5a3eadb1b6d6299730e476e523cfd19308`
-**Overall:** 6.14/10 · **Graphics:** 6.50 · **World:** 6.92
-**MMO:** 6.25 · **Animation:** 6.00 · **UI:** 5.70 · **Polish:** 5.50
-**Weakest first:** Polish, UI, animation.
-Target 7 or more in all six categories.
+Codex · 2026-12-17 · Round-1 review SHA
+`344f9b5a3eadb1b6d6299730e476e523cfd19308`
+
+**6.14 overall.** Polish 5.50 · UI 5.70 · Animation 6.00 · MMO 6.25 ·
+Graphics 6.50 · World 6.92. Work first on how the Courier's journey
+from Taiping Ward to the Crown holds up in play, from the narrow
+streets to the Throat dive.
 
 ## Fix first
 
-**Already repaired since review.** `b0f0ff5` moved the Crown checkpoint
-inside the pagoda rim and made death respawns resolve onto open ground.
-`dbbad7c` settled Dragon Line arrivals onto open ground and made closed
-gates solid before placing a save. `dbbad7c` and `ac07246` added and
-refined automatic trap recovery. These repairs cover the checkpoint drop
-and trapped arrivals. Fort Breach still needs to select the quest door,
-and the dragon still needs a coherent retry.
+The review scored no criterion 0–2. Fix these breaks before adding the
+five borrows.
 
-1. **Guide the Courier along safe ground.** The bearing sends the
-   Courier off the Coin Well and Throat rims, into the Sump's black
-   water, and into fronts on the way to Rat Alley and the pawnshop.
-   Start by pointing at Sergeant Lam's actual post. Guide by the next
-   walkable turn or usable level crossing, respecting closed gates and
-   showing the arrival level at a stair, lift or dock. Mark well edges
-   and water on the minimap. Add rails or a clear break in the route
-   where a marked path skirts a lethal edge, with a deliberate entry for
-   The Leap. Follow the marker from the Square through Rat Alley and the
-   pawnshop, then from the Coin Well and Lantern Market to the Sump and
-   Fort Breach. Each leg must reach the active objective with zero
-   accidental drops, water entries or collisions with frontage. Walk all
-   22 main quests on these route rules, including when a gate is closed.
-   Take the intended Throat dive separately and glide out onto its
-   landing.
-2. **Reset the dragon once per death.** On the Crown the dead Courier
-   re-engages the Dragon of Nine Coils every frame, filling its HP while
-   it stays in phase two. On death, end the attempt once, clear its
-   active attacks and adds, and stage full HP, phase one and the opening
-   posture together for the next deliberate engagement. Die in phases
-   two and three, watch through the entire death interval, and retry
-   twice. Each retry must start from the existing safe checkpoint with
-   the same opener, no attack or add from the previous attempt and quest
-   progress intact.
-3. **Expose the Rat Alley wall tap.** A required tap sits inside a wall
-   and the alley has no grapple anchor in view. Mount the tap on the
-   exposed face and put one clearly visible anchor on the fire escape
-   that serves it. From street level, take the intended grapple route
-   and cut all three taps on touch and desktop. The prompt, hand reach
-   and objective count must agree at each tap.
-4. **Give Fort Breach its own interaction.** The dock steals the door
-   prompt and sends the Courier 270 m away. At the threshold, the
-   interact shown and performed must be the quest door. At the dock,
-   offer travel only when the Line and the destination are available.
-   Approach each from both directions and use the same interact control
-   to enter the fort and, separately, to board the Line by choice.
-5. **Open Mr. Ho's counter.** His plate and talk point sit behind solid
-   frontage from both approaches. Set his counter and talk position on
-   an open threshold or street-facing stall. Walk in from the north and
-   south, talk from normal prompt range, and complete his required
-   exchange with the Courier's feet clear of the frontage.
-6. **Credit earned kills.** Falling through a well or climbing a stair
-   can award kills and XP for enemies the Courier never touched. Give
-   kill rewards only when the Courier caused the defeat, including a
-   deliberate grapple or blow that sends a foe over a rail. Climb the
-   Rain Well and dive the Throat with enemies active above and below.
-   With no attacks, XP, money, loot and counters must stay put. Then
-   defeat a foe directly and send another over a rail. Each must pay
+**Already fixed since review.** `b0f0ff5` moved the final-fight
+checkpoint inside the pagoda hub rim and made respawns resolve onto open
+ground. `dbbad7c` corrected the buried level-1 Dragon Line landing and
+checked all nine dock landings. The Fort Breach interaction and the
+dragon's retry state still need work.
+
+1. **Route to the next safe step.** The opening marker misses Sergeant
+   Lam, then objective bearings send the Courier into the pawnshop and
+   Rat Alley fronts, off Coin Well and the Lantern Market rim of the
+   Throat, and into black water on the Sump approach. Lead to the next
+   walkable turn, traversable crossing or dry landing. Mark and guard
+   lethal edges where ordinary paths skirt them. Keep The Leap an
+   explicit jump with a marked approach and pullout. Walk from spawn to
+   Lam, to the pawnshop, around to Rat Alley, across Coin Well toward
+   the Heart Pavilion, from Lantern Market toward the Seer and along the
+   dry Sump route to the fort. Follow only the markers, and take a wrong
+   turn on each level to check the route rejoins from where the Courier
+   stands. None of the ordinary walks should end in a collision, drop or
+   water hit.
+2. **Make the Crown retry consistent.** Death in phase two lets the
+   dragon re-engage and heal again every frame while the Courier is
+   down, leaving a full bar in phase two. End the attempt on death and
+   restart at full HP in phase one on intentional re-entry. Clear
+   hazards, adds and queued attacks from the last attempt. Die once in
+   phase two and once in phase three, stay down through the full death
+   screen, and re-enter each time. The opening pose, health bar, attack
+   cycle and first add wave must agree. Include one fall off the ring in
+   that check and walk back from the existing pagoda checkpoint.
+3. **Expose the Rat Alley tap.** The required wall tap in Cut the Taps
+   sits inside a solid facade, with zero anchors visible from the alley.
+   Put the tap on the street-facing surface with standing room and give
+   the alley fire escape a visible grapple anchor. From street height,
+   spot and use the anchor, reach all three taps and cut them by hand.
+   Each press should count once and the last should bring out Rat King
+   Lo.
+4. **Give the Fort Breach door its own interaction.** At the door,
+   Interact can choose the Dragon Line dock and send the Courier 270 m
+   away. Give door and dock distinct standing points and prompts, with
+   travel requiring a dock action and a destination choice. Test walking
+   up to the door from both sides with the Line attuned. One press on
+   the door prompt must start the breach on the same level. At the dock,
+   choose and reach a destination on purpose. Hide the call action while
+   the Line is asleep.
+5. **Open Mr. Ho's counter.** The pawnbroker is walled in on both
+   approaches. Open the frontage or bring the counter to reachable
+   ground. Reach him from the south and from the square, finish his
+   quest dialogue and make a trade on the same visit. Keep Trade
+   available when a quest topic changes. At the teahouse and pawnshop,
+   verify that ordinary dialogue opens on a deliberate interaction, that
+   a turn-in waits for the player's choice, and that passing the counter
+   leaves movement available.
+6. **Keep the chase camera out of walls.** In the Rat King fight it
+   hides both bodies, and the same problem recurs at the Heart Pavilion,
+   in market dialogue and at the monorail station. Pull the camera clear
+   of solids and frame the speaker or target. Fix the white speckle and
+   ghosting over nearby enemies and clear the lamp from the monorail
+   view. Test a full turn and a dodge against each Rat Alley wall, a
+   talk beside a market pole, a turn under the pavilion roof and one
+   station departure. Check portrait and landscape, including
+   first-person aim at a near wall and the return to third person.
+7. **Remove snags and enforce fair attacks.** Low barrels and awnings
+   catch the Courier, enemies hang behind walls, and ranged, cast and
+   elite attacks skip the melee limit. Give walking and lunging room on
+   the Rat Alley and Lantern Market approaches. Block hits
+   through solid fronts and give enemies a path around them or a clean
+   disengage. Share two attack slots across melee, shots, casts, elites
+   and adds. During the final fight count the dragon as one attacker
+   while its move is live, with each tell clear before damage and a
+   directional warning for a threat outside the view. In Rat Alley, on
+   the Rain Well stair, at Red Pole Den, at the Storm Temple and on the
+   Crown, pull a mixed pack, switch targets and dodge. Count at most two
+   concurrent attacking sources through wind-up and impact, and show
+   that a dodge in response to the warning works. For a Rat King swing,
+   a gunner volley and a monk cast, identify the attacker and the move
+   from the wind-up alone before checking the impact.
+8. **Pay XP for earned kills.** The kill feed and XP can tick up while
+   the Courier only climbs or falls. Walk one full stair flight and dive
+   the Throat past live spawns without engaging, then cross back into
+   the district. Check the kill tally, XP, loot and bounty counters stay
+   steady through both transitions. Repeat by using the guandao or
+   grapple to knock a foe off a ledge and check the earned kill pays
    exactly once.
-7. **Make desktop right-click aim toggle.** A press and release should
-   leave aimed view engaged until the next click or holster. Verify two
-   clicks with the crossbow drawn, holster to third person, and draw
-   again with no stale aim state. Check that melee stays in third person
-   and touch aim still works.
-8. **Clear the camera and the lanes.** The Rat King fight disappears
-   into a facade, poles obscure dialogue, the pavilion roof and a
-   station lamp block the view, and near enemies wash the lower frame
-   white. Pull the camera in on obstruction and ease it back when clear.
-   Remove the prop snags at the Lantern Market and give a pursuing enemy
-   a clear way around a wall or a clean disengage. Turn and fight
-   through Rat Alley, circle the pavilion, talk at the pawnshop and ride
-   past the station lamp. The lens must stay outside solids, the target
-   and Courier must read in the fight, and pursuit must resolve from
-   either side of the wall.
-9. **Make talk, trade and turn-in deliberate.** Nearby dialogue can
-   seize movement mid-walk, quest dialogue can hide trade, and hand-ins
-   can fire before a reward choice. Passing a giver must leave movement
-   alone. Open talk or trade by choice, keep both available during an
-   active quest, and settle each reward once after confirmation. Walk
-   past Mei, then accept, track and turn in her work and buy and sell
-   during each quest state. Confirm a single reward and matching purse
-   and bag changes.
-10. **Make mixed fights fair.** Ranged, casting and elite attacks bypass
-    the melee budget, and the Rain Well stair can deal unseen damage.
-    Before adding enemy animations, put melee, shots, spells, elites and
-    boss adds under one two-attacker budget per player. Count an
-    attacking boss as one while its attack is active. Give off-camera
-    attacks a directional warning before the hit. Check a mixed pack at
-    the Red Pole Den, casters at the Storm Temple, the Crown approach
-    and a dragon phase with adds. Record zero overlaps above two
-    committed attackers and a visible warning before every off-screen
-    hit.
-11. **Stop HUD messages colliding.** Level-up, loot, Blackout and damage
-    notices overlap or stack, and ranged mode adds a second fire button.
-    Keep alerts in a single slot clear of both thumbs, combine repeated
-    water warnings, and make the primary button fire the drawn weapon.
-    In portrait and landscape, draw and holster during loot, a level-up
-    and the Blackout. Check one fire control, zero UI overlaps and a
-    readable active objective.
+9. **Make desktop aim a toggle.** Drawing the crossbow takes the camera
+   into first person, but right-click aim ends when released. With it
+   drawn, click and release once and verify aim stays set. Click again
+   to leave aim. Repeat during a draw and after holstering and
+   redrawing. Check the view settles smoothly, melee returns to third
+   person and returning from a menu or a death leaves the aim state
+   predictable.
+10. **Keep feedback readable and ending controls live.** The level-up
+    banner covers loot, the Sump hazard repeats its line and the ending
+    card can intercept a bounty-board tap. Trigger a level-up with loot
+    while an event is running and check that each message is readable in
+    turn. Stay briefly in the water and check one warning per entry.
+    From the completion card choose Walk the Stack, open an endgame
+    bounty and accept it on the first deliberate press.
 
-Run the repaired main line from a fresh save to the completion card at
-normal strength, using the actual routes and interactions. Include a
-death and Continue, a Crown retry and a hand-played final fight. After
-**Walk the Stack**, open the endgame board. Record any page error,
-unplanned fall, blocked step or lost progress.
+After the fixes, run a fresh level-1 save through all 22 main quests,
+take one death on the Crown and beat the dragon by ordinary
+inputs to the completion card. Walk the objective approaches and use the
+actual grapple, glide, rides and doors. Confirm a saved Continue resumes
+with the earned progress. On an iPhone 17 Pro, check portrait, landscape
+and app-switch resume. Sample frame time and memory in the Square, a
+crowded fight, downpour and crossings between levels. The aim is a
+steady 60 fps, with streaming hitches and Safari reloads visible in the
+run record.
 
-## Five borrows
+## Five borrows, ranked
 
 ### 1. Finish the streets from every angle
 
-**Lift:** P1 6 → 7, P2 5 → 7, P3 5 → 7, P4 6 → 7 after fixes, G2 6 → 7,
-G3 6 → 7.
+**Expected** P1 6 → 7, P2 5 → 7, P3 5 → 7, G2 6 → 7, G3 6 → 8, G4 5 → 6
+with the camera fix.
 
-**Build.** Give each of the nine streets one play-distance finish pass
-along its main approach, the adjacent back lane and the landing seen
-from the next level. Start with Rat Alley, the Porcelain Barracks, the
-Sump, the station and the Crown. Give each bare wall, deck and underside
-a visible construction rhythm with courses, brackets, drains, repairs or
-layered signage suited to its district. Give the Courier and nearby
-props soft contact shadows. Preserve the blue-hour wash, keep lantern
-bloom below the point that it eats faces, and use lit edges and
-reflected light to separate the Sump's usable walkways from black water.
-Frame the next landmark from the road and from the landing.
+**Build**
 
-Capture a six-view check on each level: four headings at walking height,
-one from the highest normal grapple or bridge view, and one up from the
-street or ride exit below. Take the actual approach, then circle the
-same corner in play. A floor passes when its focus landmark reads, its
-wall backs and undersides hold up, and its new dressing leaves the
-walking, grapple and camera clearances intact. Repeat in rain on the
-Sump and Crown.
+Make a small kit of inked wet masonry, lacquered timber, paper and metal
+fittings. Carry each material round its corners and under the walkways
+where the grapple and umbrella take the Courier. Replace the bare
+Porcelain Barracks slab with stone courses, drainage and guard fittings.
+Give Rat Alley's fire escapes bracing and service hardware, give the
+Lantern Market shutters a readable open and closed state, and lay a dry
+edge of lit pilings and damp steps from the Sump landing toward the
+fort. Let the nearest shop or bridge cast soft shadows on paving and
+seat characters with contact shadows. Use separate pools of lantern
+light and keep lit edges and enemy silhouettes readable through drizzle,
+mist and the Blackout. Frame a recognisable landmark at each of those
+four approaches and at the station exit.
 
-**Source.** Signal Dunes R2 ties the best room on G2, G3 and P1–P3. Copy
-the Lastwater market's purposeful props and street-scale materials, the
-way shadows seat things in the world, and the six-way Salt Road and
-Wormgrave orbit check. Its own plain gate pillars are the surface to
-catch here. For road composition and physical clearance, use the
-catalogue's outside bar for G4, W10 and P4: landmarks visible from
-actual routes, protected edges and a camera that pulls clear of solid
-geometry.
-[G2–G3, P1–P3](../../cleanroom-signal-dunes-r2/REVIEW.md)
-[Catalogue](../../CATALOGUE.md)
+Walk those five approaches, then take six views around each at play
+distance, including a look back from a higher or lower route. Inspect
+one ordinary lane on each of the other levels with the same material
+pass. Include a grapple view under Rat Alley, the player at the Sump
+waterline and combat silhouettes under the brightest lantern and during
+the Blackout. The near walls and undersides should read as built
+surfaces and the ground should visibly hold each footfall in light and
+shade.
 
-### 2. A quiet HUD and a map of all nine streets
+**Source** Sky Reach R2 ties the best for detail and finished materials.
+Copy the treatment of both sides of a player-facing structure, such as
+the rings, seams and bracing visible under Kitewick's market, and carry
+the same palette into the menus. Signal Dunes R2 leads for lighting and
+orbit polish. Copy its soft shadows at street scale and use its six-view
+orbit at two sites as the minimum kind of inspection. The catalogue's
+outside composition bar supplies the landmark framing and the
+collision-aware camera. [Sky Reach R2, G2 and
+P1](../../cleanroom-sky-reach-r2/REVIEW.md) · [Signal Dunes R2, G3 and
+P2–P3](../../cleanroom-signal-dunes-r2/REVIEW.md) · [Outside bar, G4 and
+P4](../../CATALOGUE.md)
 
-**Lift:** U2 5 → 7, U3 4 → 7, U5 6 → 7, U7 5 → 7, U11 5 → 7.
+### 2. Quiet the HUD and make the wait readable
 
-**Build.** Keep the nine-floor directory and open a zoomable street plan
-for any floor. Mark stairs, lifts, docks, wells and water, with a
-legend, fog over unexplored streets and searchable places. A tracked
-quest or one placed pin gets a route with its walking distance, next
-crossing and arrival floor. While walking, keep one next-step chip under
-the minimap and one toast slot for 2.5 seconds. An active happening can
-use the chip and return it to the quest when done. HP appears in combat.
-Show the combat log and infrequent actions on demand. On desktop give
-the key-labelled bar cooldowns and a compact selected-target frame. On
-touch keep a maximum of seven thumb actions, a primary around 18% of
-landscape height, and the rest at least 44 pt with fixed centres for
-shared actions. Show a first-use hint in the current input language at
-the first usable anchor, first safe glide, and first working dock. Each
-hint appears once across Continue. Give cold loading a ruled-line
-cutaway of the Stack, one short local line and named progress stages
-tied to actual work.
+**Expected** U2 5 → 7, U3 4 → 6, U5 6 → 8, U11 5 → 7. U4 stays unscored
+until the device check.
 
-From the Square, search for Ho and route to him. From Lantern Market,
-pin Fort Breach and follow the displayed crossing to the right floor.
-Check a cold boot and a walk → fight → aim → ride → talk sequence at 402
-× 874, 874 × 402 and 1440 × 900 for safe-area clearance, stable shared
-controls, one objective chip, one alert and a clear centre. Check touch
-reach and rotation on a real phone before scoring touch feel.
+**Build**
 
-**Source.** Signal Dunes R2's Chart shows a usable road around a wall,
-distance by route and searchable services. Copy its desktop keys and
-target frame, and its loading art, local line and named progress. Nalati
-R2's drawn roads and water and tap-to-pin map show how terrain, hazards
-and completion can read together. Signal Dunes shows the compact resting
-state. Mossgate R3's U3 lead shows the missing combat-to-quiet
-transition: HP and the large tracker fade and the event uses the
-existing step slot.
-[U2–U5, U7, U11](../../cleanroom-signal-dunes-r2/REVIEW.md)
-[Nalati U7](../../cleanroom-nalati-r2/REVIEW.md)
-[Mossgate U3](../../cleanroom-mossgate-r3/REVIEW.md)
+Open with an illustrated ink section of the Stack from Sump to Crown.
+Use one short line of local lore and three readable progress stages tied
+to actual readiness. Make the loading card visibly hand over to the live
+title as soon as the game is ready.
 
-### 3. Put working faces on the ward
+Put one next-step chip under the minimap. Let a timed happening take the
+slot until the event ends, then restore the tracked step. Use one
+single-line toast for 2.5 s, with repeat loot counted together and
+details available in the menu. Bring HP up in combat and fade it when
+clear. Keep seven thumb buttons or fewer with the crossbow drawn,
+including fire, and use contextual replacements for aim and reload. Keep
+the stick, attack, dodge and jump in fixed safe-area-relative slots in
+both phone orientations. Start with a primary about 18% of landscape
+height and secondary targets at least 44 pt. On desktop give the hotbar
+labelled binds and cooldowns, with a target frame, buffs and a small log
+at the edges.
 
-**Lift:** A1 6 → 7, A6 5 → 7, A7 5 → 7, U10 4 → 7, M1 5 → 7, M4 6 → 7.
+Teach three first uses at the place they happen. Light Granny Mei's
+banyan anchor, point out the Rat Alley fire-escape anchor and teach the
+umbrella at the safe approach to The Leap. Show input wording for the
+current device and retire each hint after a successful use, including
+after Continue. Inspect cold load, quiet travel, talk, melee, crossbow
+aim, ride and a raid with loot in portrait, landscape and desktop. The
+centre stays open for prompts, the waypoint and combat. Rotate while
+aiming and check the same actions remain under the player's thumbs.
 
-**Build.** Finish the Courier's face and hands, preserve hat and scarf
-as the long-distance read, and show two earned gear pieces on the player
-and in the Bag. Give Lam, Mei, Wong, Ho and Shek distinct profiles, work
-clothes and tools that hold up in dialogue. Give each a recognisable
-work idle and two gestures timed to their lines. Have three of them move
-between two visible work stations, with the same conversation and
-service at either station, and let Shek react to a fight at his altar.
-Send two named couriers on short rounds through the Square and Lantern
-Market, visibly delivering or taking shelter.
+**Source** Sky Reach R2 shows how one control cluster changes in place
+from foot to ranged, board and catch, and how the town and conversation
+let the HUD recede. Its R2 review also shows why the event and quest
+need to share one slot. Signal Dunes R2 leads for the detailed loading
+card, desktop and first-use hints. Copy illustrated loading with named
+tasks, the keyed bar and target frame from its boss view, and the single
+toast that teaches an action where it is used. The phone layout follows
+the catalogue's real-device bar. For the desktop aim fix, Signal Dunes
+R2 also demonstrates two clicks with release between them. [Sky Reach
+R2, U3–U4](../../cleanroom-sky-reach-r2/REVIEW.md) · [Signal Dunes R2,
+U2, U5, U11 and M9](../../cleanroom-signal-dunes-r2/REVIEW.md) ·
+[Outside bar, U4](../../CATALOGUE.md)
 
-Put a small unread badge on a dedicated ward-radio icon. Keep reports in
-the channel with three short replies. One asks for directions and offers
-a usable map pin. Let the player trade directly at the teahouse and
-pawnshop. Show owned versus selected gear beside price and quantity, and
-give Buy, Sell and Buy Back predictable places on portrait. Watch one
-full work round, talk to a giver at both stops, and recognise all five
-named figures with their plates hidden. Follow the radio reply's pin.
-Sell and buy back one stack and check the inventory and wallet agree,
-including while a quest is ready to turn in.
+### 3. Give the Courier, cast and dragon recognisable silhouettes
 
-**Source.** Signal Dunes R2 is at the bar or better on all six rows.
-Copy Imra, Brask and Nettle's distinct faces, work props and settings,
-Tamsin's line-timed gestures and the jobs that carry walkers between
-stops. The earned garb visibly changes the hero, and the Road Channel
-turns a quick reply into a pin. Copy that action and the shop's clear
-stat comparison and buyback.
-[A1, A6–A7, M1, M4, U10](../../cleanroom-signal-dunes-r2/REVIEW.md)
+**Expected** A1 6 → 8, A4 6 → 7, A6 5 → 7, A7 5 → 6, A8 6 → 7. The fight
+fixes cover A5 6 → 7.
 
-### 4. Let enemy poses give the warning
+**Build**
 
-**Lift:** A4 6 → 7, A5 6 → 7, A8 6 → 7, M7 5 → 7 across the fix and this
-pass.
+Give the Courier's straw hat, red scarf, sleeve, coat hem and wrist hook
+layered shapes that read on a phone. Show the jian, crossbow and one
+fitted charm on the model and their actual grip in play. Give Lam,
+Granny Mei and Priest Shek distinct faces, work clothes, props and
+postures. Give each a two-stop routine near their usual station and two
+timed gestures in their first conversation. Lam can check the arch and
+return to his post, Mei can put down a kettle before pointing out the
+hook and Shek can withdraw behind the shrine when a fight breaks out.
+Keep each reachable for hand-ins during the routine.
 
-**Build.** Start with the rats and Rat King Lo, Red Pole gunners,
-jiangshi, Storm Temple casters and the dragon. Give melee, ranged and
-casting roles in every band an outline and ready pose that read at phone
-size, and give the rare or elite in each band at least one physical
-distinction visible without its plate. Make every dangerous move read in
-three beats: anticipation, impact and recovery. The gunner shoulders and
-sights, the caster gathers and holds, and the King plants before the
-sweep. Mark each danger area on the ground during anticipation and show
-a directional edge warning when its source is off-camera. Give heavy
-attacks at least 0.5 seconds of visible warning.
-Shape the dragon's close plates, joints and feet so its coil gathers
-before a lunge and settles visibly during the pearl opening.
+Separate one set of look-alike enemies in each level band by profile or
+equipment shape. In mixed packs the ranged or cast threat should read
+before its plate appears. Give the Dragon of Nine Coils a shaped head,
+overlapping lacquered coils and a tail that follows the weight of the
+turn. Use different full-body silhouettes for rise, sweep and rest, with
+the pearl visible during rest. Check the Courier's loadout and three
+givers with plates hidden at dialogue and street distance. Check one
+mixed pack per band on a phone and capture a 10-second view of the
+dragon from the ring. The head, trailing coils and recovery should read
+without the boss bar. Watch each giver go about both stops and use both
+gestures during a conversation. Start a Blackout fight near Shek and
+check he returns to the altar when the street is clear.
 
-In all six bands, identify the threat and dodge direction from portrait
-wind-up frames with nameplates hidden. Measure wind-up, warning and
-recovery in motion and play one mixed pack per band. In the Crown fight,
-punish the pearl opening after dodging each major attack. Verify that
-the added cues stay readable when two attackers commit together.
+**Source** Sky Reach R2 ties the best for the hero, NPC models and
+creatures. Copy the Warden's layered outline and gear shown on the body,
+Oda's costume and prop doing the work of a nameplate, and the way one
+short pass of Old Mossback shows both the creature's mass and how it
+moves. Signal Dunes R2 leads for enemy silhouettes and NPC motion. Copy
+its long-range enemy profiles and the way the market cast switches
+between a work loop and a dialogue gesture. Its matching wind-up pose
+and directional caption are useful for the fight fix. Cratefall R3 is
+the only 7 for combat fairness. Copy its shared outdoor attack slots
+and edge warning, and measure concurrent attacks the way Sky Reach R2
+did in the Root Gallery, where 53 samples stayed at two or fewer.
+[Sky Reach R2, A1, M7 and
+A6–A8](../../cleanroom-sky-reach-r2/REVIEW.md) · Sky Reach media
+`docs/media/clips/old-mossback-passes.mp4` (8 s) · [Signal Dunes R2, A4,
+A5 and A7](../../cleanroom-signal-dunes-r2/REVIEW.md) · [Cratefall R3,
+M7](../../cleanroom-cratefall-r3/REVIEW.md)
 
-**Source.** Signal Dunes R2's Rusk, Cantor and jackal show how
-silhouettes and distinct anticipations name the attack before the hit.
-Its Singer shows how a segmented creature's weight reads from the lead
-motion through the tail. Nalati R2's Tulpar makes a speed change visible
-in stride and posture, a useful model for separating the dragon's
-gather, burst and settle. Cratefall R3 clearly beats both on the
-two-attacker rule. Copy its shared cap and off-screen edge arc, and
-apply the cap to the Crown's boss-plus-adds case too.
-[A4–A5, A8, M7](../../cleanroom-signal-dunes-r2/REVIEW.md)
-[Nalati A8](../../cleanroom-nalati-r2/REVIEW.md)
-[Cratefall M7](../../cleanroom-cratefall-r3/REVIEW.md)
+### 4. Draw nine street plans and show each crossing
 
-### 5. Make the detour pay and give a reason to return
+**Expected** U7 5 → 7. Uses the safe routes built in Fix first.
 
-**Lift:** W8 5 → 7, W9 6 → 7, M5 6 → 7, M6 6 → 7, M11 6 → 7.
+**Build**
 
-**Build.** Use the existing caches, scrolls and chests. Check the
-approach and pickup of all 72, and give at least one per street an
-in-world clue off its main route, a short optional traversal payoff and
-a journal count. On the early route, let a counter worker mention a
-missing delivery, give the player a visible trail of scratched enamel
-route marks, and let the same find fill a collection entry and pay a
-board contract. Use the quiet Rat Alley approaches and the Sump return
-to space out sights, people at work and reachable finds. Time two fresh
-15-minute walks. Aim for a new notice every 20–40 seconds, a meaningful
-interaction every 1–2 minutes and a planned set piece within 5–15
-minutes, with an earned hand-in or purchase as a clean stop. Count world
-discoveries and encounters, leaving loot, chat and repeats out.
+Open the Stack map on the Courier's current level. Keep the nine-level
+strip, with level bands, as a way to switch between nine zoomable
+top-down street plans. Give each plan a legend, named places and pins
+for services, the tracked step and discovered finds. Fog the unexplored
+lanes. Draw dry paths, well rims and black water distinctly. Selecting a
+stair, lift, cable car or monorail connection should show the departure
+and arrival on their respective levels and what the Courier needs to use
+it. Selecting a quest or a service should draw the route, show total
+distance by route and pin one next turn, with the destination floor
+visible. Put the same local route leg and hazard edges on the minimap.
 
-Give the first session an affordable smith improvement with a visible
-stat change and a nearby fight that demonstrates it. Tune elite payouts
-and add two late tiers of commissions that take cash and materials. Use
-75k–137k 文 as the starting range for an end wallet. Price the complete
-set of top commissions beyond one ordinary clear's spare cash. Keep one
-useful late purchase possible from that clear. Give three distinct
-reasons to return after the ending: refreshed board work, unclaimed
-district finds and a repair commission due at the next typhoon window.
-Let the blue-hour weather cycle advertise that window at docks and on
-the board. Check the first purchase from a fresh wallet and use a
-completion save to show all three return hooks and one board refresh.
+Check off-route starts at the Square, in Rat Alley, by the Lantern
+Market rim and on a dry Sump path. From the map alone, plan to the
+pawnshop and then to a quest two floors away. Follow a stair and a ride,
+keeping the correct departure and landing through a level change. Test
+the route while one relevant crossing is locked, then reopen the map
+after it unlocks. At phone size each next stop should be readable
+without zooming the whole map, and a tap on a service should pin that
+service.
 
-**Source.** Nalati R2's Snow Lotus detour pays in a hidden approach, a
-hoard and a vista, and its postgame points back to weather, work and
-collections. Copy the short journey from environmental clue to discovery
-and the three return hooks. Signal Dunes R2's first-session gear
-purchase has a tangible stat gain and fits a 15-minute route with a
-stopping point. Pine Hollow R2 does the rumour and reward hand-off more
-concretely than either: talk gives a real location, the journal keeps
-the clue, and the pickup pays twice by advancing a board contract.
-[W8–W9, M11](../../cleanroom-nalati-r2/REVIEW.md)
-[W9, M5–M6](../../cleanroom-signal-dunes-r2/REVIEW.md)
-[Pine Hollow W8](../../cleanroom-pine-hollow-r2/REVIEW.md)
+**Source** Sky Reach R2 ties the single-zone ceiling with a layered map,
+fog, crossings the player can select, heights and a next-stop card. Copy
+the crossing list and the per-leg cue. Signal Dunes R2 ties it with a
+chart that gives distance by route and found a vendor round a walled
+approach. For safe ground use the catalogue's outside bar for W10. Even
+the closest of the three remasters, Nalati R2, wedged on its climb
+during a route check. [Sky Reach R2,
+U7](../../cleanroom-sky-reach-r2/REVIEW.md) · Sky Reach media
+`docs/media/hud/map-p.jpg` · [Signal Dunes R2,
+U7](../../cleanroom-signal-dunes-r2/REVIEW.md) · [Nalati R2,
+W10](../../cleanroom-nalati-r2/REVIEW.md) · [Outside bar,
+W10](../../CATALOGUE.md)
+
+### 5. Make street leads pay off
+
+**Expected** U10 4 → 7, M1 5 → 7, M4 6 → 8 with the counter fixes, M5 6
+→ 7, M6 6 → 7, W8 5 → 7, W9 6 → 7.
+
+**Build**
+
+Add a Ward Dispatch icon with an unread badge. Give it three voices from
+the city and three quick replies. A reply can ask Lam for a safe
+crossing or ask an off-duty courier where they left a parcel. Make two
+named couriers walk actual routes through the ward and market, and leave
+three paper trail notes visible in the street. At least one reply should
+drop a useful pin and one should offer a named lead the player can
+decline. Keep incoming reports in the dispatch. Give shops Buy, Sell and
+Buy Back with price, quantity and equipped comparison on the same
+portrait screen.
+
+Place three leads to existing finds on the Square–Rat Alley–Lantern
+Market loop. Try a scrap of waxed paper by a fire escape, a note under a
+teahouse cup and a strip of red cloth visible from a bridge. Each lead
+points to a different reachable find, with a real pickup and an entry in
+the journal. Put one in each quiet stretch the route now passes. Give an
+early hand-in a choice of two workshop fittings that matter in the next
+band, such as faster crossbow reload or a quicker jian recovery. Price
+one within reach from starter fights, one lead and one sale. Make higher
+tiers a material and cash choice by tuning the elite payouts against
+those prices. Give the smith three optional late sinks across gear and
+lacquer finishes, with prices based on the cash actually earned in a
+fresh run. A player arriving at the Crown should have enough to make one
+choice and a reason to save for the others.
+
+Prove it in two 15-minute fresh walks. Log a new world notice about
+every 20–40 s and an interaction every 1–2 min on average, including a
+deliberate set piece and a clean stop at a hand-in or fitting by minute
+15. Count discoveries, people and events from the street, excluding
+repeat banners and loot lines. In one walk follow a lead without a map
+pin, collect the find and spend the proceeds. In the other ask for a
+pin, follow it, then buy, sell and buy back one item. Verify wallet,
+bag, journal, unread badge and equipped stats after Continue. Walk to
+all three finds without warps and check the broader collectible routes
+for blocked pickups before using them in more dispatch leads.
+
+**Source** Sky Reach R2's first chapter pays with a usable fitting, and
+its optional cache behind Butterhorn's broken fence gives a world cue
+before a map icon. Its media shows a timed reply and a map action in the
+Reach panel. Signal Dunes R2 ties the best for shop, chat and the
+economy. Copy a populated channel whose reply gives someone a usable
+pin, and the earned purchase with a visible stat difference inside a
+quarter-hour. Nalati R2 ties the best for pacing and is near the top for
+exploration. Copy the shape of the Veil's visible trail into a found
+place and a payoff, and its mix of travel, work and discoveries in the
+first 15 minutes. [Sky Reach R2, W8, M6 and
+U10](../../cleanroom-sky-reach-r2/REVIEW.md) · Sky Reach media
+`docs/media/hud/README.md` (The Reach) · [Signal Dunes R2, M4–M6 and
+U10](../../cleanroom-signal-dunes-r2/REVIEW.md) · [Nalati R2,
+W8–W9](../../cleanroom-nalati-r2/REVIEW.md)
 
 ## Projected scores
 
-Targets assume the checks above pass. The last step from P4 6 to 7
-depends on clean walks and camera sweeps across all nine streets. U3 and
-U10 have three-point lifts because their checks resolve persistent
-clutter and add a working chat surface alongside trade. U4 and P6 stay
-`?` pending real-phone evidence.
+Targets after fixes and borrows, with equal weight across six
+categories. Deltas are from the merged review and count each criterion
+once. U4 and P6 stay `?` and out of the averages until device evidence
+exists. Polish reaches 7.00 if traversal, collisions and framing also
+hold through the full run. A P4 score of 6 puts the polish projection
+at 6.83.
 
-| Category | Reviewed → projected | Changed criteria from review |
-|---|---:|---|
-| G · Graphics | 6.50 → 7.00 | G2 6 → 7, G3 6 → 7, G4 5 → 6 (camera fix) |
-| W · World | 6.92 → 7.33 | W8 5 → 7, W9 6 → 7, W10 4 → 6 (safe routing and reachable interactions) |
-| M · MMO | 6.25 → 7.00 | M1 5 → 7, M4 6 → 7, M5 6 → 7, M6 6 → 7, M7 5 → 7, M9 6 → 7 (aim toggle), M11 6 → 7 |
-| A · Animation | 6.00 → 7.00 | A1 6 → 7, A4 6 → 7, A5 6 → 7, A6 5 → 7, A7 5 → 7, A8 6 → 7 |
-| U · UI | 5.70 → 7.00 | U2 5 → 7, U3 4 → 7, U5 6 → 7, U7 5 → 7, U10 4 → 7, U11 5 → 7 |
-| P · Polish | 5.50 → 7.00 | P1 6 → 7, P2 5 → 7, P3 5 → 7, P4 4 → 6 → 7 (repairs, then the nine-street pass), P5 6 → 7 (Crown retry and progression checks) |
-| **Overall** | **6.14 → 7.06** | Equal average of the six categories |
+| Category | R1 | V2 target | Changed criteria |
+|---|---:|---:|---|
+| P Polish | 5.50 | 7.00 | P1 6 → 7, P2 5 → 7, P3 5 → 7, P4 4 → 7, P5 6 → 7 |
+| U UI | 5.70 | 7.00 | U2 5 → 7, U3 4 → 6, U5 6 → 8, U7 5 → 7, U10 4 → 7, U11 5 → 7 |
+| A Animation | 6.00 | 7.00 | A1 6 → 8, A4 6 → 7, A5 6 → 7, A6 5 → 7, A7 5 → 6, A8 6 → 7 |
+| M MMO | 6.25 | 7.08 | M1 5 → 7, M4 6 → 8, M5 6 → 7, M6 6 → 7, M7 5 → 7, M9 6 → 8 |
+| G Graphics | 6.50 | 7.17 | G2 6 → 7, G3 6 → 8, G4 5 → 6 |
+| W World | 6.92 | 7.42 | W8 5 → 7, W9 6 → 7, W10 4 → 7 |
+| **Overall** | **6.14** | **7.11** | |
 
 ## Not this round
 
-- New dungeons, weapons or traversal toys. Put the build time into the
-  existing city and its approaches.
-- Redesigning the Blackout and raid objectives or adding an encounter
-  catalogue. The pass covers their fight readability and shared tracker.
-- Real multiplayer and player-recorded ghosts. The ward radio and
-  authored couriers cover solo presence.
-- Rebalancing level bands or adding con colours and grey quest givers.
-  Fix erroneous kill rewards first.
-- Audio mix changes and a phone performance score. Device listening,
-  touch feel and sustained frame time need real hardware evidence.
+- A day–night cycle or broader changes to the blue-hour direction.
+- New districts, dungeon wings, mounts or bosses.
+- New event fail branches or a zone-wide event clock. Start with
+  readable counters on the existing events.
+- A full level-band and quest XP rebalance or con-colour overhaul. Fix
+  unearned fall credit first.
+- A new inventory system or player-to-player chat. The local dispatch
+  and existing bag cover this build.
 
 ```json
 {
@@ -338,25 +389,24 @@ clutter and add a working chat surface alongside trade. U4 and P6 stay
   "author": "codex",
   "review_sha": "344f9b5a3eadb1b6d6299730e476e523cfd19308",
   "fix_first": [
-    "Guide the Courier along safe ground",
-    "Reset the dragon once per death",
-    "Expose the Rat Alley wall tap",
-    "Give Fort Breach its own interaction",
+    "Route to the next safe step",
+    "Make the Crown retry consistent",
+    "Expose the Rat Alley tap",
+    "Give the Fort Breach door its own interaction",
     "Open Mr. Ho's counter",
-    "Credit earned kills",
-    "Make desktop right-click aim toggle",
-    "Clear the camera and the lanes",
-    "Make talk, trade and turn-in deliberate",
-    "Make mixed fights fair",
-    "Stop HUD messages colliding"
+    "Keep the chase camera out of walls",
+    "Remove snags and enforce fair attacks",
+    "Pay XP for earned kills",
+    "Make desktop aim a toggle",
+    "Keep feedback readable and ending controls live"
   ],
   "borrows": [
-    {"title": "Finish the streets from every angle", "criteria": ["P1", "P2", "P3", "P4", "G2", "G3"], "source": "Signal Dunes R2"},
-    {"title": "A quiet HUD and a map of all nine streets", "criteria": ["U2", "U3", "U5", "U7", "U11"], "source": "Signal Dunes R2"},
-    {"title": "Put working faces on the ward", "criteria": ["A1", "A6", "A7", "U10", "M1", "M4"], "source": "Signal Dunes R2"},
-    {"title": "Let enemy poses give the warning", "criteria": ["A4", "A5", "A8", "M7"], "source": "Signal Dunes R2"},
-    {"title": "Make the detour pay and give a reason to return", "criteria": ["W8", "W9", "M5", "M6", "M11"], "source": "Nalati R2"}
+    {"title": "Finish the streets from every angle", "criteria": ["P1", "P2", "P3", "G2", "G3", "G4"], "source": "Sky Reach R2, Signal Dunes R2, outside"},
+    {"title": "Quiet the HUD and make the wait readable", "criteria": ["U2", "U3", "U5", "U11"], "source": "Sky Reach R2, Signal Dunes R2, outside"},
+    {"title": "Give the Courier, cast and dragon recognisable silhouettes", "criteria": ["A1", "A4", "A6", "A7", "A8"], "source": "Sky Reach R2, Signal Dunes R2"},
+    {"title": "Draw nine street plans and show each crossing", "criteria": ["U7"], "source": "Sky Reach R2, Signal Dunes R2, Nalati R2, outside"},
+    {"title": "Make street leads pay off", "criteria": ["U10", "M1", "M4", "M5", "M6", "W8", "W9"], "source": "Sky Reach R2, Signal Dunes R2, Nalati R2"}
   ],
-  "projected": {"G": 7.0, "W": 7.33, "M": 7.0, "A": 7.0, "U": 7.0, "P": 7.0}
+  "projected": {"G": 7.17, "W": 7.42, "M": 7.08, "A": 7.00, "U": 7.00, "P": 7.00}
 }
 ```

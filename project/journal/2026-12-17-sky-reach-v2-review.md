@@ -137,3 +137,50 @@ The four brief writers started as soon as the catalogue was in:
 - Opus and Codex for Sky Reach BORROW-R2;
 - Opus and Codex for Nine Dragon BORROW-R1, told to borrow from Sky
   Reach first, then Dunes and Nalati.
+
+## The briefs
+
+All four writers worked in parallel. Two Opus subagents and two Codex
+lanes ran at once, then one Opus merger per room.
+
+**Sky Reach BORROW-R2 merged at 7.30.** The drafts said 7.28 (Opus)
+and 7.26 (Codex), and both put polish at exactly 7.
+
+| Category | Projected |
+|---|---|
+| Graphics | 7.5 |
+| World | 7.5 |
+| MMO | 7.25 |
+| Animation | 7.38 |
+| UI | 7.2 |
+| Polish | 7.0 |
+
+The brief has twelve fixes, led by the end card that Space closes and
+the lost hands after Continue. Then five borrows:
+1. edges that hold and a camera that pulls in;
+2. every seen square metre finished;
+3. hits with weight;
+4. a wind clock and named sky-farers;
+5. a quiet phone HUD and a real desktop one.
+
+Polish reaches 7 only if the first two borrows land in full. The wind
+clock stands in for day and night, because the zone's own description
+fixes a golden hour that never ends. If Jake wants a true night, it's
+his call. It's in the room as `1a99a3f`.
+
+**Nine Dragon BORROW-R1 merged at 6.81.** The drafts said 6.72 and
+7.11. That's lower than ZR25's 6.92 two days ago. The merger refused
+the jumps Codex's 7.11 needed: three points each on P4, U10 and W10,
+plus a hero re-model. Those moved to "Not this round", along with the
+economy sinks. So the number is more careful, not a worse brief.
+
+The camera spring arm became a fix, which freed a borrow slot for
+people of the Stack with a ward radio. The merger checked the source:
+the dragon still heals on a death on the Crown. It's in the room as
+`9937660`.
+
+Both `ROOM.md` files pass `room_copy.check`, at 400 and 391 words.
+The board shows all eighteen briefs.
+
+ZR28 and A51 are closed. The Sky Reach R2 captures join Dunes and
+Nalati in `tmp/zone-review/` until Jake has read the reviews (ZR26).

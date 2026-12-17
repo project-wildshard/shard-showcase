@@ -796,82 +796,83 @@
  "cleanroom-nine-dragon": {
   "round": 1,
   "fix_first": [
-   "Waypoint follows walkable ground, first one at Lam",
-   "Dragon resets health, phase and adds once per death",
-   "Rat Alley wall tap out of the wall, alley anchors",
-   "Fort Breach interact takes the door, not the dock",
-   "Mr. Ho at an open counter",
-   "No kills or XP while only falling or climbing",
-   "Every attack under one two-attacker budget, edge arcs",
-   "Camera never inside walls; lanes clear of snags",
-   "Talk, trade and turn-in by choice",
-   "One alert slot and one fire button",
+   "Waypoint follows walkable ground",
+   "Crown death resets the dragon's health and phase together",
+   "Rat Alley wall tap out of the wall, anchors in view",
+   "Fort Breach door owns its interact over the dock",
+   "Mr. Ho reachable, trade on the same visit",
+   "Talk only on interact, turn-ins wait for the choice",
+   "Camera never inside a solid; fight and talk framing",
+   "No snags on main lanes, no enemy stuck behind a wall",
+   "One attack budget for every attack kind",
+   "Kills and XP only for kills the Courier caused",
    "Desktop right-click aim is a toggle",
-   "No Call the Dragon Line prompt before it works"
+   "Messages never cover each other"
   ],
   "borrows": [
    {
-    "title": "Routes, not bearings: a plan of every street, and the way there",
+    "title": "The Stack drawn: level plans, routed legs, danger on the minimap, loading screen",
     "criteria": [
      "U7",
-     "U6",
+     "U2",
      "W10",
-     "W9"
+     "U6",
+     "U9"
     ],
-    "source": "Signal Dunes R2; Nalati R2; outside"
+    "source": "Sky Reach R2 (U7, W10); Signal Dunes R2 (U7, U2); outside (W10)"
    },
    {
-    "title": "The Courier's radio and a HUD that rests",
+    "title": "A HUD that rests, and hints once",
     "criteria": [
-     "U10",
      "U3",
      "U11",
      "U5",
-     "U2",
-     "M4"
+     "U4"
     ],
-    "source": "Signal Dunes R2; Mossgate R3"
+    "source": "Mossgate R3 (U3); Sky Reach R2 (U3, U4); Signal Dunes R2 (U11, U5)"
    },
    {
-    "title": "Streets that hold up all the way round",
+    "title": "Fights you can read: named wind-ups, target frame, off-screen warning",
+    "criteria": [
+     "M7",
+     "A5",
+     "W5",
+     "U5"
+    ],
+    "source": "Signal Dunes R2 (M7, A5); Cratefall R3 (M7); Sky Reach R2 (M7)"
+   },
+   {
+    "title": "People of the Stack: ward radio, named people with lives, leads to finds",
+    "criteria": [
+     "U10",
+     "M1",
+     "M4",
+     "A7",
+     "A6",
+     "W8"
+    ],
+    "source": "Sky Reach R2 (U10, A6); Signal Dunes R2 (U10, A7); Nalati R2 (W8); Pine Hollow R2 (W8)"
+   },
+   {
+    "title": "Finish the streets from every angle",
     "criteria": [
      "P3",
-     "P2",
      "P1",
+     "P2",
      "G2",
      "G3",
      "G4"
     ],
-    "source": "Signal Dunes R2; outside"
-   },
-   {
-    "title": "Every blow announced",
-    "criteria": [
-     "A5",
-     "A4",
-     "M7",
-     "W5"
-    ],
-    "source": "Signal Dunes R2; Cratefall R3"
-   },
-   {
-    "title": "A city at work",
-    "criteria": [
-     "A7",
-     "A6",
-     "M1",
-     "W8"
-    ],
-    "source": "Signal Dunes R2; Driftwood R2 (clean room)"
+    "source": "Signal Dunes R2 (P3, G3); Sky Reach R2 (P1, G2); outside (G4)"
    }
   ],
   "projected": {
    "G": 7.0,
-   "W": 7.33,
-   "M": 6.75,
-   "A": 6.63,
-   "U": 7.0,
-   "P": 6.83
+   "W": 7.25,
+   "M": 6.67,
+   "A": 6.5,
+   "U": 6.8,
+   "P": 6.67
   }
  },
  "cleanroom-pine-hollow": {
@@ -1256,6 +1257,81 @@
    "A": 6.75,
    "U": 6.9,
    "P": 6.83
+  }
+ },
+ "cleanroom-sky-reach-r2": {
+  "round": 2,
+  "fix_first": [
+   "The end card closes on the jump key",
+   "First person loses its hands and crossbow after Continue",
+   "The board wedges under the Orchard bridge",
+   "The ledge under Kitewick has no way back up",
+   "The first arrival at Kitewick overshoots",
+   "The first sliver hunt stalls",
+   "The final boss can't be finished unaided",
+   "Oda's talk walls the opening and loops in the finale",
+   "The Reach's calls are empty",
+   "A broken dialogue line",
+   "Saves late in a run",
+   "Prove done: one unaided run from level 1 to the end card"
+  ],
+  "borrows": [
+   {
+    "title": "Edges that hold, and a camera that pulls in",
+    "criteria": [
+     "W10",
+     "P4",
+     "G4",
+     "P3"
+    ],
+    "source": "outside (Wind Waker, Breath of the Wild); Brasscap R2, Cratefall R3"
+   },
+   {
+    "title": "Every seen square metre finished, nothing plastic",
+    "criteria": [
+     "P3",
+     "P2",
+     "A4"
+    ],
+    "source": "Signal Dunes R2, Mossgate R3, Cratefall R3"
+   },
+   {
+    "title": "Hits with weight, and foes that teach their answer",
+    "criteria": [
+     "M7",
+     "A3",
+     "A5"
+    ],
+    "source": "Cratefall R3, Mossgate R3, Signal Dunes R2"
+   },
+   {
+    "title": "The sky keeps its own time, and other sky-farers are out in it",
+    "criteria": [
+     "M11",
+     "M1",
+     "A7",
+     "W9",
+     "G6"
+    ],
+    "source": "Driftwood R2, Mossgate R3, Signal Dunes R2"
+   },
+   {
+    "title": "One quiet HUD on the phone, a full MMO HUD on desktop",
+    "criteria": [
+     "U3",
+     "U5",
+     "U11"
+    ],
+    "source": "Mossgate R3, Cratefall R3"
+   }
+  ],
+  "projected": {
+   "G": 7.5,
+   "W": 7.5,
+   "M": 7.25,
+   "A": 7.38,
+   "U": 7.2,
+   "P": 7.0
   }
  }
 }
