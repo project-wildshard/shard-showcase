@@ -33,3 +33,40 @@ hoverboard zone with a sky whale. V2 reworked the town, flight and
 fights, so expect a lot of re-aiming and some dropped shots. The room
 also keeps its own V2 photos and film under `docs/look/`, which the
 lane leaves alone.
+
+## The re-shoot
+
+The lane took 1 h 14 min, and only 18 minutes of that was shooting:
+13.5 for the stills and clips, 4.7 for the trailers. It pushed nine
+commits to the room (`384704f..e932bcd`):
+
+| Section | Shots | Takes |
+|---|---|---|
+| zone | 55 | 165 |
+| golden | 20 | 60 |
+| hud | 20 | 60 |
+| combat | 32 | 96 |
+| features | 24 | 72 |
+| clips | 20 | 22 |
+| trailers | 4 | 4 |
+
+That's 151 stills and 128 MB. The library is now over its 120 MB
+soft line, because V2's islands cost about half as much again per
+JPEG. The library check is green. Nothing is stretched in landscape
+or desktop.
+
+More of V1 survives in V2 than the plan made it sound: Mossback, the
+Cinder Gull and Vane all still exist. So every V1 shot found a V2
+subject and nothing was dropped. The lane added six new shots: Oda's
+kite, Kitewick under sail (twice), casting off, the ram and the Reach
+panel.
+
+Fourteen captions are marked "Weak:". Most are combat, where V2's
+bosses throw the hero out of frame. The Keelwarden's slam beats any
+lens.
+
+The lane's lessons for the kit: the touch stick steers relative to the
+camera, and a lens built for two aspects needs checking in both.
+
+The two blind reviewers started at `e932bcd`: Opus on port 5452, Codex
+on 5453.
