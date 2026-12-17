@@ -1,183 +1,254 @@
+import * as T from 'three';
+import {hangRainYoke} from './panel-hang.mjs';
 import {finish} from './garment-finish.mjs';
+import {fittedFieldShell,fieldTail} from './fitted-field-shell.mjs';
+import {fitAnkleGusset,ringAt,wristPattern} from './garment-cuff.mjs';
+import {fitTrouserLeg} from './trouser-leg.mjs';
+import {sew} from './sewn-stitch.mjs';
+import {crownSlope,fitTailoredSleeve,sleeveCuffPlan,sleevePanels} from './tailored-sleeve.mjs';
 
-// Wetland field equipment: sewn waxed hide, free-ended reeds with woven
-// crossings, and continuous ankle/buckled gaiter geometry on the common rig.
-export function fitMire(slot,{spine,b,L,trunk,arms,legs,kit},{loft,row,fit,surface,strip,ball,material,follow}){
- const hide=finish(0x3f4434,'hide'),wax=finish(0x66694a,'linen'),moss=finish(0x6b7048,'linen'),dark=finish(0x30382e,'hide');
- const brass=material(0x887550,.52,.48),bone=material(0xb5aa79,.81),sole=material(0x282c26,.94);
- const collar=(u,v)=>{
-  const t=(u-.5)*Math.PI*2,c=Math.cos(t),front=Math.max(0,c),span=.067+.055*v;
-  return [span*Math.sin(t),(.389-.072*v-.045*front*v)*L,.016+(.053+.057*v)*c];
+export function fitMire(slot,{spine,b,L,arms,legs,kit,pattern,clothFrames},{loft,row,fit,surface,strip,ball,material,follow}){
+ const oil=finish(0x535943,'waxed'),dry=finish(0x747555,'linen'),reed=finish(0x8a8059,'linen');
+ const peat=finish(0x3d4639,'waxed'),oiledTwill=finish(0x807458,'waxed');
+ const cork=finish(0x9d8e64,'hide'),cord=finish(0x695c42,'linen');
+ const hide=finish(0x454637,'hide'),dark=finish(0x31382d,'hide'),sole=material(0x292e25,.96);
+ const brass=material(0x9b895a,.58,.35),thread=material(0xb4a37b,.91);
+ const track=(f,n=41)=>Array.from({length:n},(_,i)=>f(i/(n-1)));
+ const edge=(f,v,n)=>track(u=>f(u,v),n),line=(f,u,n)=>track(v=>f(u,v),n);
+ const stitch=(p,path,dense=false)=>sew(p,thread,path,{pitch:dense?.0045:.0084,length:dense?.00268:.00276,width:dense?.00071:.00054,lift:.00116});
+ const cut=fittedFieldShell(L,b,pattern,.27,{chestBridge:true});
+ const rainSleeve=kit.robe==='mire-stalker-robe-0';
+ if(slot==='robe')for(const a of arms)clothFrames.push(fitTailoredSleeve(spine,oil,b,L,a,sleeveCuffPlan(kit.gloves),'fitted-linen',{armholeReturn:true}));
+ const at=(u,v,d=0)=>{
+  const t=(u-.5)*Math.PI*2,[x,y,z]=cut(u,v);
+  return [x+d*Math.sin(t),y,z+d*Math.cos(t)];
  };
- const sample=(fn,v,n=28)=>Array.from({length:n},(_,i)=>fn(i/(n-1),v));
- const across=(fn,u,n=22)=>Array.from({length:n},(_,i)=>fn(u,i/(n-1)));
- if(slot==='body'){
-  loft(spine,hide,fit(trunk.slice(0,-1),.021,.022));
-  const front=(u,v)=>{
-   const a=(2*u-1)*1.61,r=b.waist+.027+.050*Math.sin(2.13*v);
-   const folds=.007*Math.cos(a*12+v*6)*Math.sin(v*Math.PI);
-   const throat=.064*Math.exp(-((a/.51)**2))*v**7;
-   return [(r+folds)*Math.sin(a),(-.086+.416*v+.021*Math.sin(a*2)*v-throat)*L,
-    .019+(.147+folds)*Math.cos(a)];
+ const seam=(u,v)=>at(u,.062+.081*v+.006*Math.sin((u-.5)*2*Math.PI),.0041+.0021*Math.sin(Math.PI*v));
+ if(slot==='body'||slot==='robe'){
+  const wader=slot==='robe';
+  for(const [a,z] of [[0,.242],[.242,.50],[.50,.756],[.756,1]])surface(spine,wader?oil:dry,(u,v)=>cut(a+(z-a)*u,v),26,35);
+  if(wader){
+   // Flat front storm bib overlaps the waist without raising the
+   // collar. Behind it a back vent throws water over any layer below.
+   const bib=(u,v)=>{
+    const q=2*u-1,t=.479+q*(.085+.058*Math.sin(Math.PI*v))+.019*v;
+    const bias=.0036*Math.cos(10.1*q+4.7*v)*Math.sin(Math.PI*u)*Math.sin(Math.PI*v);
+    return at(t,.074+.751*v+.088*q*q*v,.0031+.0047*Math.sin(Math.PI*u)*Math.sin(Math.PI*v)+bias);
+   };
+   surface(spine,oiledTwill,bib,42,36);
+   // Flat-felled panels join the chest into the rain fly. The
+   // shoulders stay narrow; stitches follow the woven bias.
+   for(const u of [.100,.913])stitch(spine,line(bib,u,43));
+   const turn=(u,v)=>{
+    const [x,y,z]=bib(.031+.121*u,.065+.865*v);
+    const d=.00105+.00107*Math.sin(Math.PI*u);
+    return [x-d*.6,y,z+d*.8];
+   };
+   surface(spine,peat,turn,12,37);stitch(spine,line(turn,.75,45));
+   // A floating rain cape over the fitted back. Its upper seam
+   // follows the nape; the short lower lip drains outside the coat.
+   const stormYoke=(u,v,d=0)=>{
+    const q=2*u-1,a=(.176+.037*Math.sin(Math.PI*v))*(1-.116*v*v);
+    const t=(1+q*a+.014*Math.sin(Math.PI*v))%1;
+    const drop=.263+.160*(1-q*q)-.014*q;
+    const fold=.0045*Math.cos(13.0*q+4.7*v)*Math.sin(Math.PI*v)*(1-.23*q*q);
+    const drain=.0061*v**2*(.58+.42*(1-q*q));
+    return at(t,.984-drop*v+.025*q*q*Math.sin(Math.PI*v),
+     d+.0025+drain+.0042*Math.sin(Math.PI*v)*Math.sin(Math.PI*u)+fold);
+   };
+   const yoke=new T.Group();yoke.name='sewn moving rain yoke';spine.add(yoke);
+   surface(yoke,peat,(u,v)=>stormYoke(u,v),57,33);
+   const dyedEdge=(u,v)=>stormYoke(u,.932+.064*v,.00103+.00147*Math.sin(v*Math.PI));
+   surface(yoke,oiledTwill,dyedEdge,57,11);stitch(yoke,edge(dyedEdge,.78,61));
+   // Twin stitched darts tie the draped panel into its nape seam.
+   for(const side of [-1,1]){
+    const dart=(u,v)=>stormYoke(.50+side*(.144+.094*v)+(u-.5)*(.029-.008*v),.08+.774*v,.00174);
+    surface(yoke,oil,dart,10,32);
+    stitch(yoke,line(dart,side<0?.31:.70,40));
+   }
+   for(const u of [.08,.92]){
+    const [x,y,z]=stormYoke(u,.233,.0037);
+    ball(spine,brass,x,y,z-.0027,.00405,.00465,.0019);
+   }
+
+   clothFrames.push(hangRainYoke(yoke,stormYoke(.5,0)[1],.132*L));
+  }
+  // Three toggles cross the offset rain fly. Each loop meets a
+  // small holder on the opposing panel rather than sitting over skin.
+  const flap=(u,v)=>{
+   const q=2*u-1,m=.469+.138*v-.017*Math.sin(Math.PI*v);
+   const w=(wader?.046:.047)+.032*Math.sin(Math.PI*v);
+   const drape=.0037*Math.exp(-((q-.28)**2)/.11)*Math.sin(Math.PI*v);
+   return at(m+q*w,.124+.842*v+.027*q*v,(wader?.0090:.0046)+.0053*Math.sin(Math.PI*u)*Math.sin(Math.PI*v)+drape);
   };
-  surface(spine,wax,front,44,26);
-  const breast=(u,v)=>{
-   const [x,y,z]=front(.21+.55*u+.12*v,.50+.41*v-.095*u);
-   return [x,y,z+.009+.008*Math.sin(u*Math.PI)];
-  };
-  surface(spine,hide,breast,32,15);
-  for(const u of [.04,.96])strip(spine,moss,across(breast,u),.0026);
-  for(const v of [.05,.95])strip(spine,moss,sample(breast,v),.0025);
-  for(let i=0;i<14;i++){
-   const [x,y,z]=breast(.05+.90*i/13,.36+.49*i/13);
-   strip(spine,bone,[[x-.005,y+.002,z+.005],[x+.005,y-.002,z+.005]],.0014);
-  }
-  for(const [u,v] of [[.26,.175],[.73,.24]]){
-   const pocket=(s,t)=>{
-    const [x,y,z]=front(u+.19*(s-.5),v+.21*(t-.5));
-    return [x,y,z+.007+.018*Math.sin(Math.PI*s)*Math.sin(Math.PI*t)];
+  surface(spine,wader?oil:hide,flap,39,37);
+  for(const u of [.088,.91])stitch(spine,line(flap,u,46));
+  for(const v of [.339,.540,.740]){
+   const socket=(u,k,d=0)=>{
+    const [x,y,z]=flap(u,k);
+    return [x,y,z+d];
    };
-   surface(spine,dark,pocket,18,16);
-   strip(spine,hide,sample(pocket,.93),.0041);
-   const [x,y,z]=pocket(.5,.71);ball(spine,brass,x,y,z+.006,.0062,.0062,.004);
-  }
-  for(const v of [.078,.962])strip(spine,dark,sample(front,v),.0039);
- }
- if(slot==='shoulders'){
-  for(const a of arms){
-   const high=a.s>0?1:.60;
-   const clamshell=(u,v)=>{
-    const q=2*u-1,t=q*2.02,r=b.arm*1.45+.024+.017*Math.sin(Math.PI*v);
-    return [r*Math.sin(t)+a.s*.018*high,(.060-.149*v-.035*q*q)*L,(.085+.027*Math.sin(Math.PI*v))*Math.cos(t)];
-   };
-   surface(a.arm,hide,clamshell,40,18);
-   const leaf=(u,v,j)=>{
-    const step=j/16,q=2*u-1,t=(step-.5)*3.9;
-    const a0=t+q*(.133+.076*Math.sin(Math.PI*v))*(1-v)**.47;
-    const [x,y,z]=clamshell(.5+a0/4.15,.11+.85*Math.min(v,.93));
-    const root=.015+.011*Math.sin(Math.PI*step),reach=.027*Math.sin(j*2.39996)+.012*Math.cos(j*3.8);
-    const lift=.010*Math.sin(Math.PI*v)+.012*v**2;
-    return [x+(root+lift)*Math.sin(t)+a.s*.020*v*v,(y+.027*(1-v)**2-(.028+.046*high+reach)*v**3)*L,
-     z+(root+lift)*Math.cos(t)];
-   };
-   for(let j=0;j<=16;j++){
-    const blade=(u,v)=>leaf(u,v,j);
-    surface(a.arm,j%3===0?moss:wax,blade,7,16);
-    strip(a.arm,j%2?hide:bone,across(blade,.52,16),.00135);
-   }
-   for(const v of [.13,.30,.51]){
-    strip(a.arm,dark,sample((u,t)=>{
-     const [x,y,z]=clamshell(u,t);
-     return [x*1.23,y+.004,z*1.235];
-    },v),.0031);
-   }
-   const [x,y,z]=clamshell(.59,.25);ball(a.arm,brass,x,y,z+.027,.0083,.0076,.0035);
-  }
- }
- if(slot==='pants'){
-  loft(spine,dark,[row(-.072*L,b.hip+.033,.122),row(-.025*L,b.hip+.034,.125),row(.017*L,b.waist+.045,.111)]);
-  for(const [i,l] of legs.entries()){
-   const s=i?1:-1;
-   loft(l.upper,hide,fit(l.thigh,.014,.016));
-   loft(l.lower,hide,kit.boots==='mire-stalker-boots-0'?
-    [row(-.404*L,.038,.042),row(-.307*L,.045,.050),row(-.214*L,.050,.057),row(-.142*L,.055,.062),row(.020*L,b.leg*.56,.064,.01)]:fit(l.shin,.009,.011));
-   const quilt=(u,v)=>{
-    const q=2*u-1,t=q*.85+.48*s,rx=b.leg*.91+.023+.007*Math.sin(v*Math.PI);
-    const buckle=.006*Math.cos(t*14+v*4)*Math.sin(v*Math.PI);
-    return [(rx+buckle)*Math.sin(t),(-.340+.335*v+.028*q*q*v)*L,.026+(.094+.028*v+buckle)*Math.cos(t)];
-   };
-   surface(l.upper,wax,quilt,30,21);
-   for(const u of [.04,.23,.46,.69,.93])strip(l.upper,u===.04||u===.93?dark:hide,across(quilt,u),u===.04||u===.93?.0036:.00195);
-   for(const v of [.06,.34,.69,.944])strip(l.upper,moss,sample(quilt,v),.0017);
-   const knee=(u,v)=>{
-    const a=(2*u-1)*1.36,r=.055+.016*Math.sin(Math.PI*v);
-    return [r*Math.sin(a),(.025-.122*v)*L,.012+(r+.020)*Math.cos(a)];
-   };
-   surface(l.lower,dark,knee,28,18);
-   for(const v of [.12,.87])strip(l.lower,wax,sample(knee,v),.0025);
-  }
- }
- if(slot==='gloves'){
-  for(const a of arms){
-   loft(a.fore,hide,fit(a.forearm.slice(0,-1),.010,.012));
-   const binding=(u,v)=>{
-    const t=(2*u-1)*1.56,r=b.arm*.57+.017*v;
-    const swell=.005*Math.sin(Math.PI*v);
-    return [r*Math.sin(t),(-.199+.147*v+.017*Math.cos(t))*L,.010+(.035+.023*v+swell)*Math.cos(t)];
-   };
-   surface(a.fore,dark,binding,25,21);
-   for(const v of [.075,.34,.68,.94])strip(a.fore,wax,sample(binding,v),.0026);
-   for(let j=0;j<3;j++){
-    const panel=(u,v)=>{
-     const t=(2*u-1)*.18+.38*(j-1);
-     const [x,y,z]=binding(.5+t,.23+.59*v);
-     return [x,y,z+.008+.005*Math.sin(Math.PI*u)];
-    };
-    surface(a.fore,hide,panel,12,16);
-    strip(a.fore,moss,across(panel,.5),.0016);
-   }
-   const knuckle=(u,v)=>{
+   const n=.52+.044*Math.sin(v*Math.PI);
+   // Each cord comes out of two sewn eyes on the actual flap.
+   const loop=t=>socket(n+.242*Math.cos(t),v+.043*Math.sin(t),.0022+.0026*Math.sin(t)**2);
+   strip(spine,cord,track(u=>loop(u*2*Math.PI),36),.00138);
+   const toggle=(u,k)=>{
     const q=2*u-1;
-    return [q*(.034-.010*v),(-.037-.044*v+.011*a.s*q*v)*L,.020+.010*(1-q*q)];
+    return socket(n+.173+q*.126*Math.sin(Math.PI*k)**.73,v+.083*(k-.5)+.015*q,
+     .0028+.0041*Math.sin(Math.PI*u)*Math.sin(Math.PI*k));
    };
-   surface(a.hand,dark,knuckle,26,14);
-   for(const v of [.12,.85])strip(a.hand,wax,sample(knuckle,v),.0020);
+   surface(spine,cork,toggle,19,23);
+   const eye=(u,k)=>{
+    const [x,y,z]=socket(n-.236+(u-.5)*.075,v+.056*(k-.5));
+    return [x,y,z+.0018+.0016*Math.sin(Math.PI*u)];
+   };
+   surface(spine,hide,eye,16,15);
+   stitch(spine,line(eye,.25,22));
   }
- }
- if(slot==='robe'){
-  loft(spine,hide,fit(trunk.slice(0,-1),.024,.024));
-  const wrap=(u,v)=>{
-   const a=(u-.5)*Math.PI*2,c=Math.cos(a),r=b.waist+.041+.057*Math.sin(v*2.1);
-   const gather=.007*Math.sin(12*a+v*6)*Math.sin(Math.PI*v);
-   return [(r+gather)*Math.sin(a),(-.065+.412*v-.046*c**4*Math.max(0,c)*v**3)*L,.018+(.162+gather)*c];
+  const roll=(u,v)=>{
+   const t=.30+u*(2*Math.PI-.60),c=Math.cos(t),back=Math.max(0,-c);
+   const [x,y,z]=cut((.5+t/(2*Math.PI))%1,.985-.010*v),pinch=(.055+.168*back)*v;
+   return [x*(1-pinch),y+(.009+.024*back)*v*L,.015+(z-.015)*(1-pinch)];
   };
-  surface(spine,wax,wrap,63,28);
-  surface(spine,hide,collar,43,17);
-  strip(spine,moss,sample(collar,.13,42),.0027);
-  for(const v of [.10,.90,.963])strip(spine,v>.92?dark:moss,sample(wrap,v,51),v>.92?.0049:.00245);
-  for(const at of [.41,.60]){
-   const seam=(u,v)=>{const [x,y,z]=wrap(at+.06*v+.022*(u-.5),v);return [x,y,z+.013];};
-   surface(spine,hide,seam,8,26);
-   strip(spine,moss,across(seam,.46),.00175);
+  surface(spine,oil,roll,53,16);stitch(spine,edge(roll,.887,61));
+  if(wader){
+   const lining=(u,v)=>{
+    const [x,y,z]=roll(u,.783+.203*v);
+    const lay=.00112+.00088*Math.sin(Math.PI*v);
+    return [x,y+lay,z];
+   };
+   surface(spine,oiledTwill,lining,53,10);
+   stitch(spine,edge(lining,.77,61));
   }
+  const pouch=(u,v)=>{
+   const q=2*u-1;
+   return at(.424+.072*q,.217+.235*v+.046*q*q,.004+.0096*Math.sin(Math.PI*u)*Math.sin(Math.PI*v*.83));
+  };
+  surface(spine,dark,pouch,24,20);
+  stitch(spine,edge(pouch,.923,37));
+  const [x,y,z]=pouch(.66,.77);ball(spine,brass,x,y,z+.003,.0044,.0048,.0023);
+  surface(spine,hide,seam,65,11);strip(spine,dark,edge(seam,.92,58),.0018);
+  if(wader)for(const [i,l] of legs.entries()){
+   const s=i?1:-1,thigh=fit(l.thigh,.010,.012),shin=fit(l.shin,.008,.010);
+   clothFrames.push(fitTrouserLeg(dry,l,L,thigh,shin));
+   for(const back of [false,true]){
+    const tail=fieldTail(L,b,l,s,back,cut,.375,.505);
+    const bend=(u,v)=>{
+     const q=2*u-1,[x,y,z]=tail(.5+(u-.5)*(1-(back?.046:.103)*v),v);
+     const fold=.0076*Math.sin(9.5*u+5*v)*Math.sin(Math.PI*v*.87)*Math.sin(Math.PI*u);
+     return [x+.0051*s*v*v,y+(.018+.041*q*q-.023*q*s)*v*v*L,z+(back?-1:1)*fold];
+    };
+    const cloth=follow(l.upper,s,back,back?.69:.78,thigh);
+    surface(cloth,back?peat:oil,bend,43,28);
+    strip(cloth,dark,edge(bend,.968,53),.0021);
+    for(const u of [.104,.908])stitch(cloth,line(bend,u));
+    if(!back){
+     const patch=(u,v)=>{
+      const q=2*u-1,[x,y,z]=bend(.675+q*(.163-.020*v),.216+.254*v+.071*q*s);
+      return [x,y,z+.0026+.0034*Math.sin(Math.PI*u)*Math.sin(Math.PI*v)];
+     };
+     surface(cloth,hide,patch,28,20);
+     stitch(cloth,edge(patch,.878,35));
+    }
+   }
+  }
+ }else if(slot==='shoulders'){
+  // The woven shoulder screen bends around just the leading arm.
+  // Interleaved thin reeds and a binding edge replace hanging blades.
+  const a=arms[1];
+  const pad=(u,v)=>{
+   const q=2*u-1,t=q*(1.10-.106*v)+a.s*(.105-.185*v),y=(.018-(.064-.012*q*q)*v-.015*q*q+.011*q*a.s*v)*L;
+   const run=Math.max(0,Math.min(.42,(.024-y/L)/.487));
+   const sleeve=rainSleeve?sleevePanels(run,b,L,a,'fitted-linen'):null;
+   const [rx,rz,z,x]=sleeve?[sleeve.ux,sleeve.uz,sleeve.uc,sleeve.ux0]:ringAt(a.bicep,y);
+   const d=(rainSleeve?.00175:.0036)+.0021*Math.sin(Math.PI*u)*Math.sin(Math.PI*v);
+   const slope=sleeve?crownSlope(run,Math.sin(t)*a.s,L,true):0;
+   return [x+(rx+d)*Math.sin(t),y+slope,z+(rz+d)*Math.cos(t)];
+  };
+  surface(a.arm,oil,pad,45,28);stitch(a.arm,edge(pad,.916,52));
+  for(let i=0;i<10;i++){
+   const reedWarp=(u,v)=>{
+    const q=2*u-1,c=(i+.63)/11,w=(.049-.009*(i%2))*Math.sin(Math.PI*v)**.71;
+    const [x,y,z]=pad(c+q*w+.046*v,.089+(.616+.124*Math.sin(Math.PI*c))*v);
+    const arch=.0031*Math.sin(Math.PI*u)*Math.sin(Math.PI*v);
+    const twist=.00165*Math.cos(7.6*Math.PI*v+i*Math.PI*.91)*Math.sin(Math.PI*v);
+    return [x,y-.0035*v*v,z+.00148+.76*arch+.83*twist];
+   };
+   surface(a.arm,i%3===0?reed:dry,reedWarp,10,24);
+  }
+  for(const v of [.223,.399,.564,.748]){
+   const reedWeft=(u,r)=>{
+    const [x,y,z]=pad(.084+.817*u,v+.045*r+.021*Math.sin(2.3*u));
+    return [x,y,z+.0035+.00125*Math.cos(20*Math.PI*u+v*22.1)];
+   };
+   surface(a.arm,cord,reedWeft,55,9);
+  }
+  strip(a.arm,hide,edge(pad,.88,55),.00154);
+ }else if(slot==='pants'){
+  loft(spine,hide,[row(-.067*L,b.hip+.024,.110),row(-.025*L,b.hip+.030,.117),row(.018*L,b.waist+.031,.106)]);
+  for(const [i,l] of legs.entries()){
+   const s=i?1:-1,thigh=fit(l.thigh,.009,.012);
+   const shin=kit.boots==='mire-stalker-boots-0'?[row(-.404*L,.038,.042),row(-.307*L,.045,.050),row(-.214*L,.050,.057),row(-.142*L,.055,.062),row(.020*L,b.leg*.56,.064,.010)]:fit(l.shin,.008,.011);
+   clothFrames.push(fitTrouserLeg(hide,l,L,thigh,shin));
+   const quilt=(u,v)=>{
+    const q=2*u-1,t=s*(.81+.114*v)+q*(.449+.095*v),y=(-.312+.333*v-.020*q*q)*L;
+    const [rx,rz,z,x]=ringAt(thigh,y);
+    const d=.0037+.0059*Math.cos(q*11.4)*Math.sin(Math.PI*v);
+    return [x+(rx+d)*Math.sin(t),y,z+(rz+d)*Math.cos(t)];
+   };
+   surface(l.upper,oil,quilt,31,26);
+   for(const u of [.107,.386,.620,.894])stitch(l.upper,line(quilt,u,40));
+   const knee=(u,v)=>{
+    const q=2*u-1,t=q*(.771+.411*Math.sin(Math.PI*v)),y=(.025-.117*v-.016*q*q)*L;
+    const [rx,rz,z,x]=ringAt(shin,y),d=.0061+.0063*Math.sin(Math.PI*u)*Math.sin(Math.PI*v);
+    return [x+(rx+d)*Math.sin(t),y,z+(rz+d)*Math.cos(t)];
+   };
+   surface(l.lower,dark,knee,28,24);stitch(l.lower,edge(knee,.895,42));
+  }
+ }else if(slot==='gloves'){
+  for(const a of arms){
+   const fitted=wristPattern(a.forearm,L,a.s,{longSleeve:rainSleeve||kit.body==='frost-shepherd-body-1'||kit.robe==='frost-shepherd-robe-1'||kit.body==='star-archivist-body-1'||kit.robe==='star-archivist-robe-1',desert:true}),cuff=(u,v)=>fitted(u,.092+.692*v);
+   surface(a.fore,hide,cuff,41,23);
+   for(const v of [.137,.917])stitch(a.fore,edge(cuff,v,50));
+   const closure=(u,v)=>{
+    const q=2*u-1,[x,y,z]=cuff(.52+q*(.185-.037*v)*Math.sin(.4+2.2*v),.128+.722*v);
+    return [x,y,z+.0038+.0041*Math.sin(Math.PI*u)*Math.sin(Math.PI*v)];
+   };
+   surface(a.fore,oil,closure,27,22);
+   for(const u of [.115,.895])stitch(a.fore,line(closure,u,34));
+  }
+ }else if(slot==='boots'){
   for(const [i,l] of legs.entries()){
    const s=i?1:-1;
-   loft(l.upper,hide,fit(l.thigh,.013,.015));
-   loft(l.lower,hide,fit(l.shin,.008,.009));
-   for(const back of [true,false]){
-    const drape=follow(l.upper,s,back),zSign=back?-1:1;
-    const skirt=(u,v)=>{
-     const q=2*u-1,a=.76*s+q*(.81+.18*v),flap=.009*Math.sin(15*a+5*v)*Math.sin(Math.PI*v);
-     const scallop=.018*(1.-Math.cos(4*Math.PI*u))*v**6;
-     const hem=(back?.57:.405)+.042*q*s;
-     return [(.129+.056*v+flap)*Math.sin(a)+s*.019*v,(.050-hem*v+scallop)*L,zSign*(.158+.052*v+flap)*Math.cos(a)];
-    };
-    surface(drape,back?moss:wax,skirt,46,26);
-    for(const v of [.156,.855,.971])strip(drape,back?hide:dark,sample(skirt,v),v>.93?.0034:.0025);
-    for(let i=0;i<5;i++)strip(drape,hide,across(skirt,.09+.205*i),.0019);
-   }
-  }
- }
- if(slot==='boots'){
-  for(const l of legs){
-   loft(l.foot,sole,[row(-.071,.058,.112,.052),row(-.062,.061,.114,.052),row(-.049,.058,.108,.052)]);
-   loft(l.foot,dark,[row(-.054,.057,.109,.052),row(-.026,.054,.097,.052),row(.017,.045,.076,.030),row(.043,.040,.050,.005)]);
-   loft(l.lower,hide,[row(-.397*L,.047,.054,.002),row(-.344*L,.049,.057,.003),row(-.280*L,.054,.061,.002),row(-.202*L,.062,.069,.004),row(-.135*L,.067,.076,.005)]);
-   const gaiter=(u,v)=>{
-    const a=(u-.5)*Math.PI*2,s=Math.sin(a),c=Math.cos(a),flutes=.004*Math.cos(8*a)*Math.sin(Math.PI*v);
-    return [(.051+.022*v+flutes)*s,(-.357+.232*v+.031*v**3*c)*L,
-     .005+(.054+.027*v+flutes)*c];
+   loft(l.foot,sole,[row(-.071,.050,.106,.052),row(-.061,.054,.110,.052),row(-.052,.052,.108,.052)]);
+   const shoe=(u,v)=>{
+    const t=(u-.5)*2*Math.PI,c=Math.cos(t),f=Math.max(0,c);
+    return [(.052-.015*v)*Math.sin(t)*(.938+.062*f)+s*.0081*f**5*(1-.58*v),-.053+.078*v+.009*c*c*v,.052+(.108-.045*v)*c];
    };
-   surface(l.lower,wax,gaiter,43,22);
-   for(const v of [.05,.16,.84,.963])strip(l.lower,v>.9?moss:dark,sample(gaiter,v,36),v>.9?.0037:.0044);
-   for(const u of [.38,.62])strip(l.lower,hide,across(gaiter,u),.0034);
-   for(const v of [.14,.83]){
-    const [x,y,z]=gaiter(.616,v);
-    strip(l.lower,brass,[[x-.010,y-.009,z+.005],[x+.010,y-.009,z+.005],[x+.010,y+.009,z+.005],[x-.010,y+.009,z+.005],[x-.010,y-.009,z+.005]],.0023);
-   }
-   for(let i=0;i<5;i++){
-    const z=-.033+i*.042,w=.046+.007*Math.sin(i*.64);
-    for(const s of [-1,1])strip(l.foot,sole,[[s*w,-.062,z-.009],[s*(w+.009),-.066,z],[s*w,-.062,z+.012]],.0048);
+   surface(l.foot,hide,shoe,49,27);stitch(l.foot,edge(shoe,.087,50));
+   const toe=(u,v)=>{
+    const q=2*u-1,[x,y,z]=shoe(.50+.211*q,.062+(.357-.085*q*q)*v);
+    return [x,y+.0026+.0041*Math.sin(Math.PI*v),z+.0025*Math.cos(.52*Math.PI*q)];
+   };
+   surface(l.foot,dark,toe,38,24);stitch(l.foot,edge(toe,.889,50));
+   const shaft=(u,v)=>{
+    const t=(u-.5)*2*Math.PI,c=Math.cos(t),y=(-.416+.210*v+.011*c*v**3)*L;
+    const [rx,rz,z,x]=ringAt(l.shin,y),d=.0090+.0031*Math.sin(8.1*t+15.4*v)*(1-v)**2;
+    return [x+(rx+d)*Math.sin(t),y,z+(rz+d)*c];
+   };
+   surface(l.lower,oil,shaft,50,29);
+   clothFrames.push(fitAnkleGusset(l,hide,u=>shoe(u,.944),u=>shaft(u,.169)));
+   strip(l.lower,dark,edge(shaft,.941,55),.0018);
+   const keeper=(u,v)=>{
+    const a=.5+s*.128+(u-.5)*(.174-.046*v),t=(a-.5)*2*Math.PI;
+    const [x,y,z]=shaft(a,.132+.718*v);
+    const lift=.00245+.00171*Math.sin(Math.PI*u);
+    return [x+lift*Math.sin(t),y,z+lift*Math.cos(t)];
+   };
+   surface(l.lower,hide,keeper,28,25);
+   for(const u of [.096,.897])stitch(l.lower,line(keeper,u));
+   for(const v of [.31,.71]){
+    const [x,y,z]=keeper(.64,v);ball(l.lower,brass,x,y,z+.0024,.0037,.0048,.0024);
    }
   }
  }

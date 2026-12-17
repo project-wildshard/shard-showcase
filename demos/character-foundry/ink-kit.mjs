@@ -1,209 +1,379 @@
 import * as T from 'three';
+import {hangRainYoke} from './panel-hang.mjs';
 import {finish} from './garment-finish.mjs';
+import {fittedFieldShell,fieldTail} from './fitted-field-shell.mjs';
+import {ringAt,wristPattern} from './garment-cuff.mjs';
+import {sew} from './sewn-stitch.mjs';
+import {flexPocket} from './panel-hang.mjs';
+import {fitTrouserLeg} from './trouser-leg.mjs';
+import {crownSlope,fitTailoredSleeve,sleeveCuffPlan,sleevePanels} from './tailored-sleeve.mjs';
 
 export function fitInk(slot,rig,draw){
- const {spine,b,L,trunk,arms,legs,kit}=rig,{loft,row,fit,surface,strip,ball,material,follow}=draw;
+ const {spine,b,L,trunk,arms,legs,kit,pattern,clothFrames}=rig,{loft,row,fit,surface,strip,ball,material,follow}=draw;
  const drill=finish(0x585b4c,'linen'),canvas=finish(0x807f67,'linen'),ink=finish(0x33444b,'linen');
  const trim=finish(0x39362f,'hide'),suede=finish(0x716249,'hide'),copper=material(0xb39763,.55,.35);
  const paper=material(0xd1ba87,.92),rubber=material(0x342f2b,.92);
  const across=(shape,v,n=23)=>Array.from({length:n},(_,k)=>shape(k/(n-1),v));
- function pouch(parent,x,y,z,wide,tall,yaw=0){
-  const item=new T.Group();item.position.set(x,y,z);item.rotation.y=yaw;parent.add(item);
-  loft(item,suede,[row(-.87*tall,wide*.77,.020,.019),row(-.73*tall,wide,.028,.019),
-   row(-.13*tall,wide,.031,.023),row(.11*tall,wide*.91,.024,.020)]);
-  const front=(u,v)=>{
-   const q=2*u-1;
-   return [q*wide*(.79+.16*Math.sin(Math.PI*v)),(-.78+.82*v)*tall,.027+.025*Math.sqrt(Math.max(0,1-q*q))];
-  };
-  for(const v of [.06,.89])strip(item,trim,across(front,v),.0026);
-  const flap=(u,v)=>{const q=2*u-1;return [q*wide*(.94-.09*v),(.135-.57*v-.11*q*q)*tall,.046+.010*Math.cos(q*1.35)];};
-  surface(item,trim,flap,24,15);
-  for(const v of [.15,.92])strip(item,canvas,across(flap,v),.0018);
-  for(const u of [.075,.92]){
-   strip(item,trim,Array.from({length:17},(_,j)=>front(u,j/16)),.0019);
-  }
-  ball(item,copper,0,-.32*tall,.059,.0056,.0056,.004);
-  return item;
- }
  function chartCase(parent,x,y,z,lean){
   const pack=new T.Group();pack.position.set(x,y,z);pack.rotation.z=lean;parent.add(pack);
-  loft(pack,suede,[row(-.115,.025,.024),row(-.103,.030,.028),row(.058,.030,.028),row(.086,.027,.027)]);
-  for(const h of [-.091,.050,.080])loft(pack,trim,[row(h-.007,.032,.030),row(h+.007,.032,.030)]);
-  loft(pack,paper,[row(.072,.026,.025),row(.109,.025,.024),row(.119,.019,.020)]);
-  const cap=(u,v)=>{
-   const a=(u-.5)*Math.PI*2,rad=.018+.0022*Math.sin(10*a)+.004*v;
-   return [rad*Math.sin(a),.119-.013*v,rad*Math.cos(a)];
+  const tube=(u,v,d=0)=>{
+   const t=(u-.5)*2*Math.PI,c=Math.cos(t),r=.019+.0042*Math.sin(Math.PI*v)**.49;
+   const waist=.0014*Math.sin(7.3*t+2.2*v)*Math.sin(Math.PI*v)**2;
+   return [(r+waist+d)*Math.sin(t),-.104+.184*v,.002+(.022+.0047*Math.sin(Math.PI*v)+waist+d)*c];
   };
-  surface(pack,paper,cap,36,10);
-  const b=ball(pack,copper,-.026,.055,.018,.006,.009,.004);b.rotation.z=.31;
+  surface(pack,finish(0x78694d,'waxed'),tube,49,34);
+  for(const v of [.049,.931]){
+   const cap=(u,k)=>tube(u,v+(k-.5)*.069,.0012+.0031*Math.sin(Math.PI*k));
+   surface(pack,suede,cap,48,9);
+   sew(pack,canvas,across(cap,.61,46),{pitch:.0067,length:.0021,width:.00050,lift:.00093});
+  }
+  const seam=(v)=>tube(.12,v,.00137);
+  sew(pack,trim,Array.from({length:44},(_,i)=>seam(i/43)),{pitch:.0060,length:.0021,width:.00059,lift:.00089});
+  loft(pack,trim,[row(.073,.021,.023),row(.079,.022,.023),row(.085,.021,.023)]);
+  loft(pack,paper,[row(.080,.019,.019),row(.097,.018,.019),row(.101,.017,.018)]);
+  const rim=(u,v)=>{
+   const a=(u-.5)*2*Math.PI,r=(.0165+.0018*Math.sin(9*a))*v;
+   return [r*Math.sin(a),.101+.0018*(1-v)+.0013*Math.sin(3*a)*v,r*Math.cos(a)];
+  };
+  surface(pack,paper,rim,42,13);
+  for(const v of [.48,.70,.90])strip(pack,material(0x937e59,.90),across(rim,v,29),.00055);
+  pack.userData.tube=tube;
   return pack;
  }
+ const thread=material(0xb2a079,.88);
+ const line=(f,u,n=35)=>Array.from({length:n},(_,i)=>f(u,i/(n-1)));
+ const stitch=(parent,points)=>sew(parent,thread,points,{pitch:.0086,length:.0027,width:.00051,lift:.00110});
+ const shell=fittedFieldShell(L,b,pattern,.25,{chestBridge:true});
+ const lightShirt=kit.body==='ink-cartographer-body-0';
+ const ownSleeve=kit.body==='ink-cartographer-body-0'||kit.robe==='ink-cartographer-robe-0';
+ if(slot==='body'||slot==='robe')for(const a of arms){
+  const m=slot==='robe'?finish(0x3d5157,'waxed'):drill;
+  clothFrames.push(fitTailoredSleeve(spine,m,b,L,a,sleeveCuffPlan(kit.gloves),lightShirt?'fitted-linen':true,{armholeReturn:true}));
+ }
+ const at=(u,v,d=0,cut=shell)=>{
+  const t=(u-.5)*Math.PI*2,[x,y,z]=cut(u,v);
+  return [x+d*Math.sin(t),y,z+d*Math.cos(t)];
+ };
+ const shirt=(m,cut=shell)=>{for(const [a,z] of [[0,.246],[.246,.50],[.50,.754],[.754,1]])surface(spine,m,(u,v)=>cut(a+(z-a)*u,v),24,35);};
  if(slot==='body'){
-  loft(spine,drill,fit(trunk.slice(0,-1),.022,.022));
-  const vest=(u,v)=>{
-   const q=2*u-1,a=q*1.58,fold=.005*Math.cos(17*a+6*v)*Math.sin(Math.PI*v);
-   const width=b.waist+.043+.047*Math.sin(v*Math.PI*.67);
-   const dip=.049*Math.max(0,1-Math.abs(q)*2.)*v*v;
-   return [(width+fold)*Math.sin(a),(-.071+.403*v-dip+.029*q*q*v)*L,.016+(.152+fold)*Math.cos(a)];
-  };
-  surface(spine,canvas,vest,47,26);
-  for(const v of [.028,.964])strip(spine,trim,across(vest,v),.0029);
-  const slit=(u,v)=>{
-   const [x,y,z]=vest(.5+(u-.5)*.105,v*.81+.032);
-   return [x,y,z+.007+.005*Math.sin(Math.PI*u)];
-  };
-  surface(spine,ink,slit,14,24);
-  for(const h of [.14,.26,.39,.54,.67,.80]){
-   const [x,y,z]=slit(.54,h);ball(spine,copper,x,y,z+.005,.0048,.0057,.0037);
+  const linen=finish(0x666850,'linen'),drab=finish(0x535948,'linen'),parchment=finish(0x867d5f,'linen');
+  shirt(linen);
+  // Woven side pieces steepen into the waist and let the vest sit
+  // close over the short jacket. The shoulders keep their drape.
+  for(const side of [-1,1]){
+   const cutPanel=(u,v)=>{
+    const q=2*u-1,m=.5+side*(.198+.052*v);
+    const w=.091-.024*Math.sin(Math.PI*v);
+    return at(m+q*w,.099+.799*v+.048*q*side*v,
+     .0022+.0045*Math.sin(Math.PI*u)*Math.sin(Math.PI*v));
+   };
+   surface(spine,drab,cutPanel,34,36);
+   for(const u of [.088,.915])stitch(spine,line(cutPanel,u,42));
   }
-  for(const s of [-1,1]){
-   const [x,y,z]=vest(.50+s*.27,.31);
-   pouch(spine,x,y+.019*L,z+.018,.043,.068,s*.20);
-   const [a,k,c]=vest(.50+s*.22,.72);
-   pouch(spine,a,k+.018*L,c+.016,.034,.053,s*.17);
-  }
-  const harness=(u,v)=>{
-   const [x,y,z]=vest(.25+.56*v+(u-.5)*.095,.13+.84*v);
-   return [x,y,z+.021+.006*Math.sin(Math.PI*u)];
+  const shoulderSeam=(u,v)=>{
+   const q=2*u-1,t=(1+q*(.223+.020*v))%1;
+   return at(t,.643+.331*v+.095*q*q*(1-v),.0031+.0026*Math.sin(Math.PI*u)*Math.sin(Math.PI*v));
   };
-  surface(spine,trim,harness,15,24);
-  for(const u of [.12,.92])strip(spine,copper,Array.from({length:21},(_,j)=>harness(u,j/20)),.0016);
-  const [bx,by,bz]=harness(.5,.61);
-  for(const q of [-1,1]){
-   strip(spine,copper,[[bx+q*.014,by-.019,bz+.005],[bx+q*.020,by+.014,bz+.006]],.0027);
-   strip(spine,copper,[[bx-.014,by+q*.018,bz+.006],[bx+.019,by+q*.018,bz+.005]],.0027);
+  surface(spine,parchment,shoulderSeam,49,23);
+  stitch(spine,across(shoulderSeam,.091,58));
+  // Travel vest neckline: bound stand collar split at the top button,
+  // with a soft rear roll to keep the shoulder strap off the neck.
+  const stand=(u,v)=>{
+   const t=.225+u*(2*Math.PI-.45),back=Math.max(0,-Math.cos(t));
+   const [x,y,z]=shell((.5+t/(2*Math.PI))%1,.985-.007*v);
+   const taper=(.048+.153*back)*v;
+   return [x*(1-taper),y+(.011+.026*back)*v*L,.015+(z-.015)*(1-taper)];
+  };
+  surface(spine,ink,stand,54,15);
+  stitch(spine,across(stand,.884,54));
+  for(const u of [.026,.974])strip(spine,trim,line(stand,u,20),.00136);
+  const closure=(u,v)=>at(.50+(u-.5)*(.058+.012*v)+.011*Math.sin(Math.PI*v),.107+.838*v,
+   .0034+.0032*Math.sin(Math.PI*u));
+  surface(spine,ink,closure,20,32);
+  stitch(spine,line(closure,.83,43));
+  for(const v of [.18,.32,.47,.61,.76,.87]){
+   const [x,y,z]=closure(.52,v);ball(spine,copper,x,y,z+.0025,.0044,.0047,.0024);
   }
+  // Two slim, sewn map pockets are built into the garment rather
+  // than attached as four identical floating bags on the front.
+  for(const side of [-1,1]){
+   const cabinet=(u,v,lift=0)=>{
+    const q=2*u-1;
+    const arc=.50+side*(.132+.051*v)+q*(.051+.021*v);
+    const drape=.0042*Math.sin(Math.PI*u)*Math.sin(.23+2.29*v);
+    return at(arc,.217+.276*v+.049*q*side,.0027+lift+drape);
+   };
+   surface(spine,drill,(u,v)=>cabinet(u,v),29,28);
+   for(const u of [.087,.917])stitch(spine,line(cabinet,u,37));
+   const slotMouth=(u,v)=>cabinet(.047+.906*u,.823+.116*v+.023*Math.sin(Math.PI*u),.0016+.00125*Math.sin(Math.PI*v));
+   surface(spine,trim,slotMouth,32,11);
+   stitch(spine,across(slotMouth,.79,49));
+   if(side>0){
+    const paperTab=(u,v)=>{
+     const [x,y,z]=cabinet(.271+.301*u,.858+.123*v,.0021);
+     return [x,y+.009*v-.0014*Math.sin(Math.PI*u)*v,z+.0018*Math.sin(Math.PI*u)];
+    };
+    surface(spine,paper,paperTab,15,10);
+    const fold=(u,v)=>paperTab(.006+.988*u,.88+.116*v);
+    strip(spine,copper,across(fold,.402,23),.00058);
+   }
+  }
+  const sling=(u,v)=>at(.382+.230*v+.023*Math.sin(Math.PI*v)+(u-.50)*.021,
+   .217+.732*v,.0050+.0054*Math.sin(Math.PI*v)+.0021*Math.sin(Math.PI*u));
+  surface(spine,trim,sling,14,30);
+  stitch(spine,line(sling,.86,41));
+  const [x,y,z]=sling(.51,.69);ball(spine,copper,x,y,z+.004,.008,.0107,.0033);
+  const belt=(u,v)=>at(u,.057+.082*v,.0039+.0027*Math.sin(Math.PI*v));
+  surface(spine,trim,belt,66,11);strip(spine,suede,across(belt,.86,55),.00180);
  }else if(slot==='shoulders'){
-  const harness=(u,v)=>{
-   const q=2*u-1,a=.64+(v-.5)*Math.PI*1.21,d=.026*Math.sin(Math.PI*v);
-   return [(b.shoulder*.63+.034*Math.sin(Math.PI*v)+q*.021),(.231+.110*Math.sin(Math.PI*v)+.016*q*q)*L,
-    (.142+d)*Math.cos(a)];
+  const a=arms[0],patch=(u,v)=>{
+   const q=2*u-1,t=q*(1.167-.133*v)+a.s*(.142-.193*v);
+   const y=(.019-.077*v-.020*q*q+.013*q*a.s*v)*L;
+   const run=Math.max(0,Math.min(.42,(.024-y/L)/.487));
+   const sleeve=ownSleeve?sleevePanels(run,b,L,a,lightShirt?'fitted-linen':true):null;
+   const [rx,rz,z,x]=sleeve?[sleeve.ux,sleeve.uz,sleeve.uc,sleeve.ux0]:ringAt(a.bicep,y);
+   const ease=(ownSleeve?.0021:.0042)+.0031*Math.sin(Math.PI*u)*Math.sin(Math.PI*v);
+   const slope=sleeve?crownSlope(run,Math.sin(t)*a.s,L,true):0;
+   return [x+(rx+ease)*Math.sin(t),y+slope,z+(rz+ease)*Math.cos(t)];
   };
-  surface(spine,trim,harness,19,27);
-  for(const u of [.13,.88])strip(spine,canvas,Array.from({length:22},(_,j)=>harness(u,j/21)),.0021);
-  const a=arms[0],pad=(u,v)=>{
-   const q=2*u-1,t=q*1.62;
-   return [a.s*.014+(b.arm*1.38+.017*Math.sin(Math.PI*v))*Math.sin(t),(.092-.142*v-.033*q*q)*L,.081*Math.cos(t)+.006*v];
+  surface(a.arm,suede,patch,41,29);stitch(a.arm,across(patch,.914,48));
+  const keeper=(u,v)=>{
+   const q=2*u-1,[x,y,z]=patch(.48+q*(.303-.037*v),.20+.609*v+.058*q*v);
+   return [x,y,z+.0021+.0024*Math.sin(Math.PI*u)*Math.sin(Math.PI*v)];
   };
-  surface(a.arm,suede,pad,34,21);
-  for(const v of [.06,.938])strip(a.arm,trim,across(pad,v),.0042);
-  const [x,y,z]=pad(.56,.57);ball(a.arm,copper,x,y,z+.005,.008,.011,.004);
-  chartCase(spine,-.134,.242*L,-.107,-.48);chartCase(spine,-.080,.204*L,-.142,-.48);
+  surface(a.arm,trim,keeper,29,22);
+  for(const u of [.112,.889])stitch(a.arm,line(keeper,u,34));
+  const [kx,ky,kz]=keeper(.55,.57);
+  ball(a.arm,copper,kx,ky,kz+.00258,.0041,.0041,.0022);
+  // The chart tube sits on a broad leather saddle sewn to its
+  // diagonal carrier. Narrow stays actually meet both tube bands.
+  const backStrap=(u,v)=>at(.037+.138*v+(u-.5)*(.013+.017*Math.sin(Math.PI*v)**.65),.887-.631*v,.0044+.0033*Math.sin(Math.PI*u));
+  surface(spine,trim,backStrap,21,37);
+  for(const u of [.126,.874])stitch(spine,line(backStrap,u,43));
+  const [x,y,z]=backStrap(.53,.419);
+  const pack=chartCase(spine,x-.001,y-.019*L,z-.016,-.372);
+  pack.updateMatrix();
+  for(const [tBand,sBand] of [[.288,.510],[.742,.246]]){
+   // Cut the leather around the case. The two sewn ends bridge
+   // separately to the actual carrier instead of stopping in air.
+   const cuff=(u,v)=>pack.userData.tube(u,tBand+(v-.5)*.073,.0018+.0015*Math.sin(Math.PI*v));
+   surface(pack,trim,cuff,43,10);
+   stitch(pack,across(cuff,.825,49));
+   for(const [u,sign] of [[.196,-1],[.804,1]]){
+    const bridge=(a,v)=>{
+     const point=new T.Vector3(...cuff(u+(a-.5)*.072,.48)).applyMatrix4(pack.matrix);
+     const [bx,by,bz]=backStrap(.5+sign*.12+(a-.5)*.399,sBand+(v-.5)*.03);
+     const t=v*v*(3-2*v);
+     return [point.x+(bx-point.x)*t,point.y+(by-point.y)*t,point.z+(bz-point.z)*t-.0024*Math.sin(Math.PI*v)];
+    };
+    surface(spine,suede,bridge,17,14);
+    stitch(spine,across(bridge,.91,29));
+   }
+  }
+
  }else if(slot==='pants'){
   const twill=finish(0x535945,'linen'),patch=finish(0x696b52,'linen');
-  loft(spine,trim,[row(-.057*L,b.hip+.029,.116),row(-.021*L,b.hip+.033,.122),row(.014*L,b.waist+.045,.120)]);
+  // Shaped textile rise fits underneath the travelling vest; no
+  // additional leather cylinder is needed at the overlap.
+  const top=(u,v)=>{
+   const t=(u-.5)*Math.PI*2,c=Math.cos(t),s=Math.sin(t);
+   const y=(-.073+.101*v+.013*c*c*(1-v))*L;
+   const r=1/Math.hypot(s/(b.hip+.006+.012*v),c/(.104*b.depth+.016-.007*v));
+   return [s*r,y,.014+c*r];
+  };
+  surface(spine,twill,top,60,21);
+  const tape=(u,v)=>{
+   const [x,y,z]=top(u,.791+.208*v),t=(u-.5)*Math.PI*2;
+   return [x+.00143*Math.sin(t),y,z+.00143*Math.cos(t)];
+  };
+  surface(spine,drill,tape,64,8);stitch(spine,across(tape,.618,63));
   for(const [i,l] of legs.entries()){
    const side=i?1:-1;
-   loft(l.upper,twill,fit(l.thigh,.015,.017));
-   loft(l.lower,twill,kit?.boots==='ink-cartographer-boots-0'?[
+   const thigh=fit(l.thigh,.010,.012),shin=kit?.boots==='ink-cartographer-boots-0'?[
     row(-.397*L,.039,.045,.003),row(-.325*L,.043,.051,.002),row(-.259*L,.050,.060),
     row(-.165*L,.058,.072),row(.012*L,b.leg*.57,.064,.013)
-   ]:fit(l.shin,.008,.010));
+   ]:fit(l.shin,.008,.010);
+   clothFrames.push(fitTrouserLeg(twill,l,L,thigh,shin));
    const seat=(u,v)=>{
-    const q=2*u-1,a=side*.66+q*(.51+.16*v),r=b.leg*(.80+.35*v)+.016;
-    return [r*Math.sin(a),(-.325+.361*v-.023*q*q)*L,.016+(.094+.038*v)*Math.cos(a)];
+    const q=2*u-1,a=side*.83+q*(.43+.10*v),y=(-.304+.322*v-.021*q*q)*L;
+    const [rx,rz,z,x]=ringAt(thigh,y),d=.0036+.0056*Math.sin(Math.PI*u)*Math.sin(Math.PI*v);
+    return [x+(rx+d)*Math.sin(a),y,z+(rz+d)*Math.cos(a)];
    };
    surface(l.upper,patch,seat,37,21);
    for(const u of [.07,.91])strip(l.upper,trim,Array.from({length:21},(_,j)=>seat(u,j/20)),.0019);
    for(const v of [.079,.92])strip(l.upper,canvas,across(seat,v),.0018);
-   const [x,y,z]=seat(.48,.51);pouch(l.upper,x,y+.055*L,z+.009,.035,.068,side*.32);
+   if(side>0){
+    // A folding-map slip lies along the thigh with a cloth bellows.
+    // Its soft center flexes, but stitches keep the mouth at the seam.
+    const mapSleeve=new T.Group();mapSleeve.name='sewn thigh map slip';l.upper.add(mapSleeve);
+    const bag=(u,v,d=0)=>{
+     const q=2*u-1,t=.62+q*(.341-.045*Math.abs(2*v-1)),y=(-.134+.131*v-.014*q*q)*L;
+     const [rx,rz,z,x]=ringAt(thigh,y),ease=.0070+d+.0086*Math.sin(Math.PI*u)*Math.sin(Math.PI*v);
+     return [x+(rx+ease)*Math.sin(t),y,z+(rz+ease)*Math.cos(t)];
+    };
+    surface(mapSleeve,suede,(u,v)=>bag(u,v),32,28);
+    for(const u of [.078,.923])stitch(mapSleeve,line(bag,u,40));
+    stitch(mapSleeve,across(bag,.124,43));
+    const lip=(u,v)=>bag(.056+.888*u,.831+(.116-.043*(2*u-1)**2)*v,.0022+.00175*Math.sin(Math.PI*v));
+    surface(mapSleeve,trim,lip,33,13);stitch(mapSleeve,across(lip,.156,46));
+    const card=(u,v)=>bag(.20+.51*u,.829+.096*v-.033*u,.0028+.00071*v);
+    surface(mapSleeve,paper,card,25,10);
+    for(const v of [.29,.61])strip(mapSleeve,canvas,across(card,v,28),.00060);
+    clothFrames.push(flexPocket(mapSleeve,bag(0,.5)[0],bag(1,.5)[0],bag(.5,0)[1],bag(.5,1)[1],L));
+   }
    const knee=(u,v)=>{
-    const q=2*u-1,t=q*1.2;
-    return [(.048+.013*Math.sin(Math.PI*v))*Math.sin(t),(.042-.130*v-.018*q*q)*L,.020+(.067+.013*Math.sin(Math.PI*v))*Math.cos(t)];
+    const q=2*u-1,t=q*(1.02+.132*Math.sin(Math.PI*v));
+    const y=(.028-.111*v-.020*q*q)*L;
+    const [rx,rz,z,x]=ringAt(shin,y),lift=.0038+.0051*Math.sin(Math.PI*u)*Math.sin(Math.PI*v);
+    return [x+(rx+lift)*Math.sin(t),y,z+(rz+lift)*Math.cos(t)];
    };
    surface(l.lower,suede,knee,32,19);
    for(const v of [.08,.915])strip(l.lower,canvas,across(knee,v),.0018);
   }
  }else if(slot==='robe'){
-  const waxed=finish(0x374c53,'linen'),lapis=finish(0x516269,'linen'),lining=finish(0x634e42,'linen');
-  loft(spine,waxed,fit(trunk.slice(0,-1),.021,.022));
-  const wrap=(u,v)=>{
-   const q=2*u-1,a=q*1.56,r=b.waist+.038+.045*Math.sin(v*2.22),wave=.0045*Math.cos(a*14+v*6)*Math.sin(v*Math.PI);
-   return [(r+wave)*Math.sin(a),(-.075+.421*v-.043*q*q*v)*L,.019+(.154+wave)*Math.cos(a)];
+  const wax=finish(0x3d5157,'waxed'),facing=finish(0x718478,'linen'),dark=finish(0x574437,'hide');
+  const rain=finish(0x657065,'waxed'),turnback=finish(0x947456,'linen');
+  const fitted=fittedFieldShell(L,b,pattern,.35,{chestBridge:true});
+  const layer=(u,v,d)=>at(u,v,d,fitted);
+  shirt(wax,fitted);
+  // Short storm yoke: sewn to the collar but open at its scalloped
+  // lower edge so rain sheds past the back seam and notebook pocket.
+  const yoke=(u,v,lift=0)=>{
+   const end=Math.abs(2*u-1)**4, t=(u-.5)*(4.88-.22*end*v)+Math.PI;
+   const theta=(.5+t/(2*Math.PI))%1,rear=Math.max(0,-Math.cos(t));
+   const fall=.137+.379*rear**1.28+.029*Math.sin(2.4*t);
+   const ease=.0028+(.0045+.0029*rear)*v+.0026*Math.sin(t*9+v*2.5)*Math.sin(Math.PI*v);
+   return layer(theta,.991-fall*v+.023*end*v,lift+ease);
   };
-  surface(spine,waxed,wrap,47,26);
-  for(const side of [-1,1]){
-   const placket=(u,v)=>{
-    const [x,y,z]=wrap(.5+side*(.042+.287*v)+(u-.5)*(.095+.025*v),.27+.71*v);
-    return [x,y,z+.013+.006*Math.sin(Math.PI*u)];
-   };
-   surface(spine,lapis,placket,18,22);
-   for(const u of [.12,.91])strip(spine,trim,Array.from({length:24},(_,i)=>placket(u,i/23)),.0021);
-   const a=arms.find(k=>k.s===side);
-   loft(a.fore,trim,[row(-.219*L,b.arm*.62,.037),row(-.181*L,b.arm*.78,.044)]);
+  const yokeGroup=new T.Group();yokeGroup.name='fitted moving cartographer rain yoke';spine.add(yokeGroup);
+  surface(yokeGroup,rain,(u,v)=>yoke(u,v),58,31);
+  const bindYoke=(u,v)=>yoke(.014+.972*u,.916+.078*v,.00130+.00095*Math.sin(Math.PI*v));
+  surface(yokeGroup,dark,bindYoke,58,9);
+  stitch(yokeGroup,across(bindYoke,.826,63));
+  for(const u of [.062,.934])stitch(yokeGroup,line(yoke,u,42));
+  clothFrames.push(hangRainYoke(yokeGroup,yoke(.5,0)[1],.164*L,.55));
+  const placket=(u,v)=>{
+   const q=2*u-1;
+   return layer(.546+.021*v+q*(.033+.013*v),.111+.823*v+.025*q*v,.004+.0028*Math.sin(Math.PI*u));
+  };
+  surface(spine,facing,placket,22,35);
+  for(const u of [.089,.916])stitch(spine,line(placket,u,41));
+  for(const v of [.21,.37,.54,.71,.87]){
+   const [x,y,z]=placket(.58,v);ball(spine,copper,x,y,z+.0026,.0045,.0052,.0025);
   }
-  const collar=(u,v)=>{
-   const a=(u-.5)*Math.PI*2,c=Math.cos(a),fr=Math.max(0,c),r=.066+.056*v;
-   return [r*Math.sin(a),(.378-.068*v-.057*fr*v)*L,.016+(.056+.069*v)*c];
+  const stormCollar=(u,v)=>{
+   const t=.303+(2*Math.PI-.606)*u,c=Math.cos(t),back=Math.max(0,-c);
+   const [x,y,z]=fitted((.5+t/(2*Math.PI))%1,.983-.009*v);
+   const inset=(.061+.16*back)*v;
+   return [x*(1-inset),y+(.009+.025*back)*v*L,.015+(z-.015)*(1-inset)];
   };
-  surface(spine,lapis,collar,46,16);strip(spine,lining,across(collar,.095,36),.0026);
-  for(const k of [.17,.29,.42,.54,.67]){
-   const [x,y,z]=wrap(.506,k);ball(spine,copper,x,y,z+.009,.0062,.0062,.0037);
-  }
-  const carrier=(u,v)=>{
-   const [x,y,z]=wrap(.26+.54*v+(u-.5)*.123,.13+.77*v);
-   return [x,y,z+.022+.005*Math.sin(Math.PI*u)];
+  surface(spine,dark,stormCollar,52,15);stitch(spine,across(stormCollar,.894,55));
+  const clasp=(u,v)=>layer(.427+.079*v+(u-.50)*(.095-.015*v),.351+.341*v,.0068+.0038*Math.sin(Math.PI*u));
+  surface(spine,ink,clasp,24,25);
+  const compass=(u,v)=>{
+   const [x,y,z]=clasp(.100+.80*u,.072+.833*v);return [x,y,z+.00205];
   };
-  surface(spine,trim,carrier,14,20);
-  for(const u of [.11,.92])strip(spine,canvas,Array.from({length:23},(_,i)=>carrier(u,i/22)),.0018);
-  chartCase(spine,-.122,.120*L,-.108,-.53);
+  const mark=(points)=>sew(spine,thread,points,{pitch:.00331,length:.00238,width:.00078,lift:.00101});
+  const outer=[[.50,.96],[.63,.67],[.92,.50],[.63,.36],[.50,.07],[.37,.36],[.08,.50],[.37,.67],[.50,.96]];
+  mark(outer.map(q=>compass(...q)));
+  mark([[.5,.69],[.64,.50],[.50,.31],[.36,.50],[.50,.69]].map(q=>compass(...q)));
+  const belt=(u,v)=>layer(u,.063+.081*v,.0039+.0027*Math.sin(Math.PI*v));
+  surface(spine,trim,belt,62,10);strip(spine,suede,across(belt,.85,56),.00157);
   for(const [i,l] of legs.entries()){
-   const s=i?1:-1;
-   loft(l.upper,waxed,fit(l.thigh,.012,.014));loft(l.lower,waxed,fit(l.shin,.008,.011));
+   const s=i?1:-1,thigh=fit(l.thigh,.010,.013),shin=fit(l.shin,.008,.010);
+   clothFrames.push(fitTrouserLeg(ink,l,L,thigh,shin));
    for(const back of [false,true]){
-    const drape=follow(l.upper,s,back);
-    const tail=(u,v)=>{
-     const q=2*u-1,a=s*(back?.66:.73)+q*(.86+.21*v),ruff=.008*Math.cos(11*a+5*v)*Math.sin(Math.PI*v);
-     const radius=.118+.042*v+ruff;
-     const hem=.079*(q*s-.24)*v**3;
-     return [radius*Math.sin(a)+s*.016*v,(.057-.462*v+hem)*L,(back?-1:1)*(.147+.037*v+ruff)*Math.cos(a)];
+    const cut=fieldTail(L,b,l,s,back,fitted,s<0?.252:.293,.589);
+    const panel=(u,v)=>{
+     const q=2*u-1;
+     const [x,y,z]=cut(.5+(u-.5)*(1-(back?.051:.104)*v),v);
+     const breakLine=.0067*Math.sin(8.7*q+4.1*v)*Math.sin(Math.PI*v)*Math.sin(Math.PI*u);
+     const kick=back?.012:.0019;
+     const returnHem=back?.018+.075*Math.max(0,-q*s)**2:.010+.047*q*s;
+     return [x+s*kick*v*v,y+returnHem*L*v*v,z+(back?-1:1)*breakLine];
     };
-    surface(drape,back?ink:waxed,tail,44,26);
-    for(const v of [.88,.965])strip(drape,v>.93?lining:lapis,across(tail,v),v>.93?.0037:.0045);
-    if(!back){
-     const [x,y,z]=tail(.65,.31);pouch(drape,x,y+.022*L,z+.013,.035,.063,s*.13);
+    const drape=follow(l.upper,s,back,back?.69:.77,thigh);
+    surface(drape,back?ink:wax,panel,41,27);
+    stitch(drape,line(panel,s<0?.20:.80,35));
+    const turned=(u,v)=>{
+     const [x,y,z]=panel(u,.882+.115*v);
+     return [x,y,z+(back?-1:1)*.00195];
+    };
+    surface(drape,back?dark:turnback,turned,43,9);
+    stitch(drape,across(turned,.817,49));
+    if(!back&&s>0){
+     // Cut the notebook pocket from the same moving surface; its
+     // envelope follows the coat and cannot hang from a fixed hip.
+     const journal=(u,v)=>{
+      const q=2*u-1,[x,y,z]=panel(.579+q*(.204+.027*v),.143+.370*v+.048*q);
+      return [x,y,z+.0039+.0048*Math.sin(Math.PI*u)*Math.sin(Math.PI*v)];
+     };
+     surface(drape,canvas,journal,30,26);
+     for(const u of [.093,.91])stitch(drape,line(journal,u,32));
+     const cover=(u,v)=>{
+      const [x,y,z]=journal(.051+.898*u,.079+.222*v+.031*Math.sin(Math.PI*u));
+      return [x,y,z+.0023+.0022*Math.sin(Math.PI*u)*Math.sin(Math.PI*v)];
+     };
+     surface(drape,suede,cover,25,15);
+     stitch(drape,across(cover,.862,40));
+     const [x,y,z]=cover(.515,.561);
+     ball(drape,copper,x,y,z+.0028,.0036,.0043,.0024);
     }
    }
   }
  }else if(slot==='gloves'){
   for(const a of arms){
-   loft(a.fore,suede,fit(a.forearm.slice(0,-1),.013,.013));
-   const wrap=(u,v)=>{
-    const q=2*u-1,a=q*1.60,r=b.arm*.62+.022*v;
-    return [r*Math.sin(a),(-.218+.134*v+.014*q*q*v)*L,.009+(.042+.021*v)*Math.cos(a)];
+   const fitCuff=wristPattern(a.forearm,L,a.s,{longSleeve:true,desert:true}),cuff=(u,v)=>fitCuff(u,.115+.64*v);
+   surface(a.fore,trim,cuff,39,18);
+   for(const v of [.167,.89])stitch(a.fore,across(cuff,v,46));
+   const holder=(u,v)=>{
+    const q=2*u-1,[x,y,z]=cuff(.56+q*(.098+.035*Math.sin(Math.PI*v)),.155+.68*v);
+    return [x,y,z+.0035+.0043*Math.sin(Math.PI*u)*Math.sin(Math.PI*v)];
    };
-   surface(a.fore,trim,wrap,33,20);
-   for(const v of [.11,.62,.912])strip(a.fore,canvas,across(wrap,v),.00245);
-   const tool=(u,v)=>{
-    const q=2*u-1,w=.013+.006*Math.sin(Math.PI*v);
-    return [a.s*.012+w*q,(-.207+.096*v)*L,.064+.008*Math.sin(Math.PI*u)];
-   };
-   surface(a.fore,suede,tool,20,14);
-   const [x,y,z]=tool(.52,.82);ball(a.fore,copper,x,y,z+.005,.0055,.0079,.0032);
-   const hand=(u,v)=>{
-    const q=2*u-1;
-    return [q*(.031-.011*v),(-.038-.041*v+.007*a.s*q)*L,.022+.007*(1-q*q)];
-   };
-   surface(a.hand,trim,hand,22,12);strip(a.hand,suede,across(hand,.88),.00185);
+   surface(a.fore,suede,holder,23,19);
+   const [x,y,z]=holder(.59,.64);ball(a.fore,copper,x,y,z+.0026,.0034,.0040,.00195);
   }
  }else if(slot==='boots'){
-  for(const l of legs){
-   loft(l.foot,rubber,[row(-.071,.053,.108,.054),row(-.058,.055,.109,.053),row(-.048,.055,.107,.053)]);
-   loft(l.foot,suede,[row(-.057,.053,.110,.053),row(-.029,.052,.100,.051),row(.013,.045,.077,.031),row(.046,.039,.051,.008)]);
-   loft(l.lower,suede,[row(-.394*L,.044,.052,.003),row(-.333*L,.046,.057,.003),row(-.251*L,.055,.067,.004),row(-.197*L,.063,.072)]);
-   loft(l.lower,trim,[row(-.224*L,.060,.071),row(-.188*L,.066,.075),row(-.175*L,.066,.074)]);
-   const toe=(u,v)=>{
-    const q=2*u-1,a=q*1.16;
-    return [(.052-.013*v)*Math.sin(a),-.040+.058*v+.008*Math.cos(q*Math.PI*.5),.052+(.114-.066*v)*Math.cos(a)];
+  for(const [i,l] of legs.entries()){
+   const side=i?1:-1;
+   loft(l.foot,rubber,[row(-.071,.049,.105,.052),row(-.058,.052,.109,.052),row(-.050,.051,.108,.052)]);
+   const upper=(u,v)=>{
+    const t=(u-.5)*2*Math.PI,c=Math.cos(t),f=Math.max(0,c),r=.052-.016*v;
+    return [r*Math.sin(t)*(.94+.06*f)+side*.0079*f**5*(1-.58*v),-.053+.077*v+.008*c*c*v,.052+(.108-.045*v)*c];
    };
-   surface(l.foot,trim,toe,28,17);
-   strip(l.foot,suede,across(toe,.94),.0024);
-   for(let j=0;j<4;j++){
-    const p=.23+.168*j;
-    const [x,y,z]=toe(.5,p);
-    strip(l.foot,canvas,[[x-.028,y-.006,z-.006],[x,y+.005,z+.005],[x+.028,y-.006,z-.006]],.0018);
+   surface(l.foot,suede,upper,49,26);
+   strip(l.foot,trim,across(upper,.073,43),.00179);
+   const brogue=(u,v)=>{
+    const q=2*u-1,[x,y,z]=upper(.50+.241*q,.093+(.43-.15*q*q)*v);
+    return [x,y+.0019+.0037*Math.sin(Math.PI*v),z+.0021*Math.cos(q*Math.PI*.50)];
+   };
+   surface(l.foot,trim,brogue,36,20);stitch(l.foot,across(brogue,.901,47));
+   const throat=(u,v)=>{
+    const [x,y,z]=upper(.496+(u-.50)*(.342-.128*v),.405+.544*v);
+    return [x,y+.0027+.0029*Math.sin(Math.PI*u),z+.0021];
+   };
+   surface(l.foot,suede,throat,25,24);
+   for(const u of [.113,.89])stitch(l.foot,line(throat,u,27));
+   for(const v of [.16,.34,.53,.72,.90]){
+    const [x,y,z]=throat(.24,v),[x1,y1,z1]=throat(.76,v+.06);
+    strip(l.foot,canvas,[[x,y+.002,z+.001],[(x+x1)*.5,(y+y1)*.5+.0040,(z+z1)*.5+.0021],[x1,y1+.002,z1+.001]],.00139);
    }
-   for(const s of [-1,1])strip(l.lower,trim,[[s*.030,-.367*L,.033],[s*.039,-.296*L,.043],[s*.045,-.201*L,.050]],.00245);
+   const gaiter=(u,v)=>{
+    const t=(u-.5)*2*Math.PI,c=Math.cos(t),y=(-.416+.216*v+.011*c*v**3)*L;
+    const [rx,rz,z,x]=ringAt(l.shin,y),d=.009+.0034*Math.sin(8.3*t+14.5*v)*(1-v)**2;
+    return [x+(rx+d)*Math.sin(t),y,z+(rz+d)*c];
+   };
+   surface(l.lower,drill,gaiter,47,27);
+   strip(l.lower,trim,across(gaiter,.941,58),.00179);
+   const closure=(u,v)=>{
+    const [x,y,z]=gaiter(.499+side*.116+(u-.5)*(.192-.065*v)+side*.052*v,.136+.707*v);
+    return [x+.0021*side,y,z+.0037+.0016*Math.sin(Math.PI*u)];
+   };
+   surface(l.lower,trim,closure,27,29);
+   for(const u of [.103,.901])stitch(l.lower,line(closure,u,34));
+   for(const v of [.25,.51,.76]){
+    const [x,y,z]=closure(.58,v);ball(l.lower,copper,x,y,z+.0022,.0034,.0039,.00199);
+   }
   }
  }
 }

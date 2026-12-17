@@ -1,24 +1,45 @@
+import {shortSleeveField,splitSleeveEdges} from './sewn-sleeve-edge.mjs';
+import {sewnSleeveOwnsVertex} from './tailored-sleeve.mjs';
+import {hangPanel} from './panel-hang.mjs';
+import {buildTorsoPattern} from './pattern-fit.mjs';
+import {fitEclipsedSun} from './eclipsed-sun-masterwork.mjs';
+import {addLowTie} from './low-tie-groom.mjs';
+import {fitWhitepass} from './whitepass-masterwork.mjs';
+import {armForm} from './arm-form.mjs';
+import {fitCarillon} from './carillon-masterwork.mjs';
+import {nasalCartilage,restMouth} from './hero-portrait.mjs';
+import {rearVerticalMorph,shoulderShape} from './shoulder-shape.mjs';
+import {fitGreenbriar} from './thorn-masterwork.mjs';
+import {shapeLowerLeg} from './leg-shape.mjs';
+import {sculptBareFoot} from './foot-shape.mjs';
 import {fitObservatory} from './star-masterwork.mjs';
-import {curlDigit} from './hand-shape.mjs';
+import {curlDigit,nailPlate} from './hand-shape.mjs';
 import {aimIris} from './eye-aim.mjs';
 import {fitTideMasterwork} from './tide-masterwork.mjs';
 import {bindExpression} from './face-expression.mjs';
 import {sculptVeteran} from './veteran-face.mjs';
 import {fitBastion} from './ironward-masterwork.mjs';
 import {fitStorm} from './storm-kit.mjs';
-import {fitMirror} from './mirror-kit.mjs';
-import {fitBone} from './bone-kit.mjs';
-import {fitCinder} from './cinder-kit.mjs';
+import {fitMirror,fitMirrorCourt} from './mirror-kit.mjs';
+import {fitBone,fitRootwarden} from './bone-kit.mjs';
+import {fitCinder,fitAshRegent,fitSilkPortrait} from './cinder-kit.mjs';
 import {fitMire} from './mire-kit.mjs';
 import {fitInk} from './ink-kit.mjs';
-import {fitReefCoast,REEF_TAILORED} from './reef-tailor.mjs';
+import {fitReefCoast,fitMorrowtide,REEF_TAILORED} from './reef-tailor.mjs';
 import {fitStar} from './star-kit.mjs';
 import {addCrest} from './crest-groom.mjs';
 import {fitTide} from './tide-kit.mjs';
 import {bindJointSurface} from './joint-surface.mjs';
 import {fitBell} from './bell-kit.mjs';
 import {addTopknot} from './knot-groom.mjs';
-import {fitIvory} from './ivory-kit.mjs';
+import {fitIvory,fitTribunal} from './ivory-kit.mjs';
+import {fitMonk,fitPilgrimLaurel} from './monk-kit.mjs';
+import {fitMoon,fitNocturne} from './moon-kit.mjs';
+import {fitEmber,fitKilnmaster} from './ember-kit.mjs';
+import {fitOracle,fitDawnPrism} from './oracle-kit.mjs';
+import {fitMarshal,fitBreakwater} from './marshal-kit.mjs';
+import {fitThornField} from './thorn-field.mjs';
+import {fitIronwardField} from './ironward-field.mjs';
 import {fitFrost} from './frost-kit.mjs';
 import {addLocs} from './loc-groom.mjs';
 import {addWaves} from './wave-groom.mjs';
@@ -29,7 +50,7 @@ import {bindLashes} from './lash-groom.mjs';
 import {fitLids} from './eye-motion.mjs';
 import {addFacialStrands} from './facial-groom.mjs';
 import {addBraids} from './braid-groom.mjs';
-import {solveLeg,solvePlantedLeg,strideTarget,soleHeight,standHeight} from './gait.mjs';
+import {gaitTransfer,solvePlantedLeg,strideTarget,soleHeight,standHeight} from './gait.mjs';
 import * as T from 'three';
 import {finish} from './garment-finish.mjs';
 import {faceUv,detailMap,faceMorphs} from './reference-face.mjs';
@@ -40,15 +61,15 @@ export {BODIES,FACES,HAIR,SKIN,FACIAL_HAIR,EYE_TONES};
 const cropCache=new Map(),cropLocks=new Map(),browCache=new Map();
 const hairPalette=[0x211914,0x3f281a,0x692e21,0xac8351,0xa8a6a4];
 const material=(color,roughness=.72,metalness=.0)=>new T.MeshStandardMaterial({color,roughness,metalness,side:T.DoubleSide});
-function skinSurface(color,region,brow=0x211914,facialHair='Clean-shaven',hero=false,mouthWidth=.027,browShape=[.017,.0362,.0041,0],veteran=false){
+function skinSurface(color,region,brow=0x211914,facialHair='Clean-shaven',hero=false,mouthWidth=.027,browShape=[.017,.0362,.0041,0],veteran=false,styling=''){
  const m=new T.MeshPhysicalMaterial({color,roughness:.65,metalness:0,side:T.DoubleSide,ior:1.39,specularIntensity:.57,clearcoat:.12,clearcoatRoughness:.43});
  m.envMapIntensity=region==='face'?.79:.92;
- m.customProgramCacheKey=()=>'foundry-skin-grain-v17:'+region+':'+hero+':'+veteran;
+ m.customProgramCacheKey=()=>'foundry-skin-grain-v20:'+region+':'+hero+':'+veteran+':'+styling;
  m.onBeforeCompile=sh=>{
-  const faceMap=region==='face';
+  const faceMap=region==='face',nailMap=region==='torso';
   if(faceMap){sh.uniforms.browShape={value:new T.Vector4(...browShape)};sh.uniforms.mouthWidth={value:mouthWidth};sh.uniforms.faceDetail={value:detailMap};sh.uniforms.browTint={value:new T.Color(brow)};sh.uniforms.beardStrength={value:facialHair==='Short beard'?1:facialHair==='Stubble'?.54:0};}
-  sh.vertexShader='varying vec3 headRest;\n'+(faceMap?'attribute vec3 headAtlas; varying vec3 faceCoord;\n':'')+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nheadRest=position;'+(faceMap?'faceCoord=headAtlas;':''));
-  sh.fragmentShader=(faceMap?'varying vec3 faceCoord;uniform sampler2D faceDetail; uniform vec3 browTint; uniform float beardStrength; uniform float mouthWidth; uniform vec4 browShape;\n':'')+`varying vec3 headRest;
+  sh.vertexShader='varying vec3 headRest;\n'+(faceMap?'attribute vec3 headAtlas; varying vec3 faceCoord;\n':'')+(nailMap?'attribute float nailBed; varying float handNail;\n':'')+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nheadRest=position;'+(faceMap?'faceCoord=headAtlas;':'')+(nailMap?'handNail=nailBed;':''));
+  sh.fragmentShader=(faceMap?'varying vec3 faceCoord;uniform sampler2D faceDetail; uniform vec3 browTint; uniform float beardStrength; uniform float mouthWidth; uniform vec4 browShape;\n':'')+ (nailMap?'varying float handNail;\n':'')+`varying vec3 headRest;
   float flHash(vec3 p){p=fract(p*.1031);p+=dot(p,p.yzx+31.32);return fract((p.x+p.y)*p.z);}
   float flNoise(vec3 p){vec3 i=floor(p), f=fract(p);f=f*f*(3.-2.*f);
    float lo=mix(mix(flHash(i),flHash(i+vec3(1,0,0)),f.x),mix(flHash(i+vec3(0,1,0)),flHash(i+vec3(1,1,0)),f.x),f.y);
@@ -58,7 +79,7 @@ function skinSurface(color,region,brow=0x211914,facialHair='Clean-shaven',hero=f
   `+sh.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
    vec3 h=headRest;
    float nose=flZone(h.xy,vec2(0.,-.012),vec2(.018,.024));
-   float cheek=flZone(vec2(abs(h.x),h.y),vec2(.054,-.017),vec2(.027,.027));
+   float cheek=flZone(vec2(abs(h.x),h.y),vec2(.053,-.022),vec2(.028,.034));
    float lip=flZone(h.xy,vec2(0.,-.051),vec2(.027,.009));
    float ear=flZone(vec2(abs(h.x),h.y),vec2(.091,.004),vec2(.017,.033));
    float lowerOrbital=flZone(vec2(abs(h.x),h.y),vec2(.036,.000),vec2(.020,.006));
@@ -67,7 +88,7 @@ function skinSurface(color,region,brow=0x211914,facialHair='Clean-shaven',hero=f
    float pattern=flNoise(h*61.);
    float aa=1.-smoothstep(.24,.90,length(fwidth(h))*580.);
    float grain=mix(.5,flNoise(h*580.),aa);
-   float warm=${region==='face'?'frontal*(.10*cheek+.08*nose+.12*lip)+ear*.11':'.0'};
+   float warm=${region==='face'?'frontal*(.057*cheek+.073*nose+.12*lip)+ear*.10':'.0'};
    diffuseColor.rgb*=mix(vec3(1.),vec3(1.105,.79,.81),warm);
    diffuseColor.rgb*=.91+.14*pattern+.038*grain;
    ${region==='torso'?`
@@ -77,6 +98,9 @@ function skinSurface(color,region,brow=0x211914,facialHair='Clean-shaven',hero=f
     float smallMottles=flNoise(h*vec3(104.,93.,97.));
     diffuseColor.rgb*=mix(vec3(1.),vec3(1.055,.914,.903),warmSkin);
     diffuseColor.rgb*=.985+.036*smallMottles;
+    float nailCenter=smoothstep(.22,.84,handNail);
+    diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(1.13,1.025,1.048)+vec3(.007,.001,0.),.74*nailCenter);
+
    `:''}
    ${faceMap?`
     // Use the CC0 material as a calibrated face detail map rather
@@ -89,16 +113,18 @@ function skinSurface(color,region,brow=0x211914,facialHair='Clean-shaven',hero=f
     float photo=dot(ratio,vec3(.2126,.7152,.0722));
     float valid=smoothstep(.18,.86,faceCoord.z);
     float interior=(1.-smoothstep(.037,.062,h.y))*smoothstep(.033,.062,h.z);
-    float blend=valid*interior*.45;
+    float blend=valid*interior*${styling?'.38':'.56'};
     // Separate broad complexion variation from pores. Olive temples,
     // pink cheeks, and blue-violet beard zones have different hue shifts.
     float temple=flZone(vec2(abs(h.x),h.y),vec2(.061,.036),vec2(.024,.026));
+    float noseAndBrowShade=flZone(h.xy,vec2(.007,.039),vec2(.040,.022))*frontal;
     float chinZone=flZone(h.xy,vec2(0.,-.077),vec2(.053,.023))*frontal;
     float nasolabial=flZone(vec2(abs(h.x),h.y),vec2(.026,-.037),vec2(.012,.022))*frontal;
     float sun=flNoise(h*vec3(48.,68.,41.));
-    vec3 complexion=mix(vec3(1.),vec3(.91,1.025,1.035),.38*temple+.41*chinZone);
-    complexion=mix(complexion,vec3(1.08,.906,.927),frontal*(.28+.35*sun)*cheek+.23*nasolabial);
-    diffuseColor.rgb*=complexion*mix(vec3(1.),mix(vec3(photo),ratio,.14),blend);
+    vec3 complexion=mix(vec3(1.),vec3(.94,1.01,1.025),.38*temple+.36*chinZone);
+    complexion=mix(complexion,vec3(1.05,.93,.95),frontal*(.23+.20*sun)*cheek+.13*nasolabial);
+    diffuseColor.rgb*=complexion*mix(vec3(1.),mix(vec3(photo),ratio,.24),blend);
+    diffuseColor.rgb*=mix(vec3(1.),vec3(1.014,1.007,.987),noseAndBrowShade*.61);
     diffuseColor.rgb*=mix(vec3(1.),vec3(.91,.78,.77),frontal*(.31*lowerOrbital+.22*upperOrbital));
     // Independently model washed warmth and underlying pigment. Canvas
     // detail is not used as a substitute for the cheek and nose mesh.
@@ -107,7 +133,7 @@ function skinSurface(color,region,brow=0x211914,facialHair='Clean-shaven',hero=f
     float zygomatic=flZone(vec2(abs(h.x),h.y),vec2(.054,-.010),vec2(.024,.014))*frontal;
     float barrier=flNoise(h*vec3(131.,109.,116.));
     float uneven=flNoise(h*vec3(74.,82.,65.));
-    float capillary=(.196+.26*uneven)*zygomatic+.28*nostril+.14*temple*barrier;
+    float capillary=(.112+.26*uneven)*zygomatic+.29*nostril+.16*temple*barrier;
     vec3 localSkin=mix(vec3(1.),vec3(1.10,.870,.899),capillary);
     localSkin=mix(localSkin,vec3(.917,1.027,1.049),chinEdge*(.21+.19*barrier));
     diffuseColor.rgb*=localSkin;
@@ -141,14 +167,24 @@ function skinSurface(color,region,brow=0x211914,facialHair='Clean-shaven',hero=f
     float freckles=(.54*cheek+.45*temple)*smoothstep(.54,.83,flNoise(h*vec3(192.,224.,202.)));
     diffuseColor.rgb*=1.-(.151*fan*outerEye+.127*fold+.066*browLine)*frontal-.185*freckles;
     `:''}
-    float lipFront=smoothstep(.077,.093,h.z);
+    ${styling?`
+    float xWing=abs(h.x),wingGate=smoothstep(.010,.031,xWing)*(1.-smoothstep(.056,.065,xWing));
+    float linerY=.0168+.18*(xWing-.032)+.0016*sin(97.*(xWing-.018));
+    float lineAlpha=exp(-pow((h.y-linerY)/(.00138+.00078*flZone(vec2(xWing,0.),vec2(.042,0.),vec2(.014,1.))),2.))*wingGate;
+    float outerLid=flZone(vec2(xWing,h.y),vec2(.044,.022),vec2(.014,.006))*frontal;
+    float blush=flZone(vec2(xWing,h.y),vec2(.052,-.024),vec2(.020,.014))*frontal;
+    diffuseColor.rgb*=mix(vec3(1.),vec3(.59,.40,.44),lineAlpha*.72*smoothstep(.046,.069,h.z));
+    diffuseColor.rgb*=mix(vec3(1.),vec3(.97,.68,.72),outerLid*.39);
+    diffuseColor.rgb*=mix(vec3(1.),vec3(1.16,.82,.89),blush*${styling==='Ember'?'.36':'.30'});
+    `:''}
+    float lipFront=smoothstep(${styling?'.070,.085':'.077,.093'},h.z);
     float lipCrest=-.043+.0019*flZone(vec2(abs(h.x),0.),vec2(.007,0.),vec2(.005,1.))-.004*smoothstep(.014,.030,abs(h.x));
     float upperLip=exp(-pow((h.y-lipCrest)/.0049,2.));
     float lowerLip=exp(-pow((h.y+.0568-.004*smoothstep(.013,mouthWidth,abs(h.x)))/.0044,2.));
     float lipWidth=1.-smoothstep(mouthWidth*.55,mouthWidth,abs(h.x));
     float lipLines=sin(h.x*1900.+flNoise(h*317.)*4.)*.029*spotAA;
-    diffuseColor.rgb*=mix(vec3(1.),vec3(.92,.65,.70)*(1.+lipLines),upperLip*lipWidth*lipFront*.39);
-    diffuseColor.rgb*=mix(vec3(1.),vec3(1.04,.76,.75)*(1.+lipLines),lowerLip*lipWidth*lipFront*.45);
+    diffuseColor.rgb*=mix(vec3(1.),vec3(${styling==='Ember'?'.94,.48,.61':styling==='Jade'?'1.01,.62,.65':'.92,.65,.70'})*(1.+lipLines),upperLip*lipWidth*lipFront*${styling?'.74':'.39'});
+    diffuseColor.rgb*=mix(vec3(1.),vec3(${styling==='Ember'?'1.05,.61,.64':styling==='Jade'?'1.09,.70,.69':'1.04,.76,.75'})*(1.+lipLines),lowerLip*lipWidth*lipFront*${styling?'.76':'.45'});
     float outerEar=ear*(1.-frontal);
     diffuseColor.rgb*=mix(vec3(1.),vec3(1.04,.86,.88),outerEar*.38);
     float browU=(abs(h.x)-browShape.x)/browShape.y;
@@ -159,7 +195,7 @@ function skinSurface(color,region,brow=0x211914,facialHair='Clean-shaven',hero=f
     float browFade=exp(-pow((h.y-browArc)/browWidth,2.))*
        smoothstep(0.,.13,browU)*(1.-smoothstep(.82,1.,browU));
     float browGrain=.91+.17*flNoise(vec3(h.x*458.,h.y*226.,h.z*93.));
-    diffuseColor.rgb=mix(diffuseColor.rgb,browTint,browFade*frontal*.57*browGrain);
+    diffuseColor.rgb=mix(diffuseColor.rgb,browTint,browFade*frontal*${styling?'.69':'.57'}*browGrain);
     float ax=abs(h.x),jawEdge=-.033+.52*(ax-.062)+.004*sin(34.*h.x);
     float beardL=smoothstep(-.112,-.088,h.y)*(1.-smoothstep(jawEdge-.013,jawEdge+.003,h.y))*smoothstep(.010,.042,h.z)*(.58+.42*(1.-smoothstep(.026,.073,ax)));
     float mouth=(1.-smoothstep(.023,.033,ax))*(1.-smoothstep(.008,.014,abs(h.y+.050)));
@@ -176,7 +212,7 @@ function skinSurface(color,region,brow=0x211914,facialHair='Clean-shaven',hero=f
    // Oil sits around the bridge, forehead and vermilion, not across
    // the entire face. Filter pore variation before deriving highlights.
    float forehead=flZone(h.xy,vec2(0.,.056),vec2(.046,.032))*frontal;
-   roughnessFactor=clamp(roughnessFactor+.13*(pattern-.5)+.12*(grain-.5)
+   roughnessFactor=clamp(roughnessFactor+.13*(pattern-.5)+.12*(grain-.5)-${nailMap?'smoothstep(.26,.86,handNail)*.17':'0.'}
     -${region==='face'?'(.083*nose*frontal+.062*lip*frontal+.088*forehead)+.042*cheek':'.0'},.37,.82);
   `).replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
    vec3 dpdx=dFdx(-vViewPosition),dpdy=dFdy(-vViewPosition);
@@ -195,15 +231,25 @@ function skinSurface(color,region,brow=0x211914,facialHair='Clean-shaven',hero=f
     float noseWing=${faceMap?'flZone(vec2(abs(h.x),h.y),vec2(.015,-.024),vec2(.008,.011))*frontal':'0.0'};
     float tissueWear=.72+.25*pattern;
     vec3 lightThrough=vec3(0.);
+    vec3 softSkin=vec3(0.);
+    // A short subsurface lobe softens grazing light on the cheeks
+    // and chin without baking a gradient into the albedo. The
+    // response declines in deep shadow and under frontal lighting.
+    float skinThickness=${faceMap?'(.031+.072*cheek+.038*noseWing+.027*chinEdge)*frontal*(1.-.68*lip)':'0.022'};
     for(int lightIndex=0;lightIndex<NUM_DIR_LIGHTS;lightIndex++){
      vec3 facing=directionalLights[lightIndex].direction;
+     float cosLight=dot(normal,facing);
      float nearEdge=pow(1.-max(0.,dot(normal,normalize(vViewPosition))),1.6);
-     float backScatter=pow(max(0.,dot(-normal,facing)),1.9);
+     float backScatter=pow(max(0.,-cosLight),1.9);
      float edgeScatter=smoothstep(.19,.81,dot(-normalize(vViewPosition),facing));
      float held=(.027*earShell+.011*noseWing)*tissueWear;
      lightThrough+=directionalLights[lightIndex].color*held*(.68*backScatter+.32*edgeScatter)*(.41+.59*nearEdge);
+     float fall=smoothstep(-.44,-.06,cosLight)*(1.-smoothstep(.04,.61,cosLight));
+     softSkin+=directionalLights[lightIndex].color*(skinThickness*fall);
     }
-    outgoingLight+=lightThrough*vec3(1.0,.27,.18)*mix(vec3(.48),vec3(1.0),sqrt(clamp(diffuseColor.rgb,0.,1.)));
+    vec3 skinTint=sqrt(clamp(diffuseColor.rgb,0.,1.));
+    outgoingLight+=lightThrough*vec3(1.0,.27,.18)*mix(vec3(.48),vec3(1.0),skinTint);
+    outgoingLight+=softSkin*vec3(.48,.42,.37)*diffuseColor.rgb*(.54+.18*tissueWear);
    #endif
    #include <opaque_fragment>
   `);
@@ -298,7 +344,7 @@ function anatomicalLeg(parent,lower,foot,mat,underwear,b,L,side,booted,covered){
 }
 function anatomicalLower(pelvis,spine,legs,skin,underwear,b,L,booted){
  const xyz=bodyLower.positions,index=bodyLower.indices,count=xyz.length/3;
- const dst=new Float32Array(xyz.length),restAlt=new Float32Array(count),restX=new Float32Array(count);
+ const dst=new Float32Array(xyz.length),restAlt=new Float32Array(count),restX=new Float32Array(count),footDetail=new Float32Array(count*2);
  const bind=[],sources=[];
  const cv=(x,y,z)=>new T.Vector3(x*.1,(y-7.15)*.084,(z-.61)*.092);
  for(const side of [-1,1]){
@@ -324,7 +370,12 @@ function anatomicalLower(pelvis,spine,legs,skin,underwear,b,L,booted){
   const atKnee=1-T.MathUtils.smoothstep(y,knee.y-.055,knee.y+.055);
   const atShoe=1-T.MathUtils.smoothstep(y,ankle.y-.024,ankle.y+.035);
   const foot=new T.Vector3((x-ankle.x)*.99,(y-ankle.y)*1.17,(z-ankle.z)*.79);
-  bind.push({h,points:[torsoLocal,thigh(pos),shin(pos),foot],weights:[pelvisBlend,(1-pelvisBlend)*(1-atKnee),(1-pelvisBlend)*atKnee*(1-atShoe),(1-pelvisBlend)*atKnee*atShoe]});
+  if(!booted&&atShoe>.97){
+   const {plate,flush}=sculptBareFoot(foot,h?1:-1,L);
+   footDetail[2*i]=plate;footDetail[2*i+1]=flush;
+  }
+  const shaped=shapeLowerLeg(shin(pos),h?1:-1,L,b.feminine?.83:b.leg>.098?1.1:1.);
+  bind.push({h,points:[torsoLocal,thigh(pos),shaped,foot],weights:[pelvisBlend,(1-pelvisBlend)*(1-atKnee),(1-pelvisBlend)*atKnee*(1-atShoe),(1-pelvisBlend)*atKnee*atShoe]});
   restAlt[i]=y;restX[i]=x;
  }
  const skinIndices=[];
@@ -336,12 +387,13 @@ function anatomicalLower(pelvis,spine,legs,skin,underwear,b,L,booted){
  const g=new T.BufferGeometry().setIndex(skinIndices)
   .setAttribute('position',new T.BufferAttribute(dst,3))
   .setAttribute('shortRest',new T.BufferAttribute(restAlt,1))
-  .setAttribute('shortAcross',new T.BufferAttribute(restX,1));
- const garment=skin.clone();garment.customProgramCacheKey=()=>'foundry-lower-fitted-underwear-v3';
+  .setAttribute('shortAcross',new T.BufferAttribute(restX,1))
+  .setAttribute('footDetail',new T.BufferAttribute(footDetail,2));
+ const garment=skin.clone();garment.customProgramCacheKey=()=>'foundry-lower-fitted-underwear-v4';
  garment.onBeforeCompile=shader=>{
   skin.onBeforeCompile.call(garment,shader);shader.uniforms.shortDye={value:underwear.color};
-  shader.vertexShader='attribute float shortAcross; attribute float shortRest; varying vec2 shortLocal;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nshortLocal=vec2(shortAcross,shortRest);');
-  shader.fragmentShader='uniform vec3 shortDye; varying vec2 shortLocal;\n'+shader.fragmentShader.replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
+  shader.vertexShader='attribute float shortAcross; attribute float shortRest; attribute vec2 footDetail; varying vec2 shortLocal; varying vec2 footSurface;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nshortLocal=vec2(shortAcross,shortRest);footSurface=footDetail;');
+  shader.fragmentShader='uniform vec3 shortDye; varying vec2 shortLocal; varying vec2 footSurface;\n'+shader.fragmentShader.replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
    float hem=-.656+.010*pow(abs(shortLocal.x)/.18,2.);
    float top=-.495+.009*smoothstep(.03,.16,abs(shortLocal.x));
    float coverage=smoothstep(hem-.002,hem+.002,shortLocal.y)*(1.-smoothstep(top-.002,top+.002,shortLocal.y));
@@ -368,7 +420,10 @@ function anatomicalLower(pelvis,spine,legs,skin,underwear,b,L,booted){
    vec3 fabric=shortDye*(.81+.18*pattern+directionalWeave+seamA*.12+seamB*.055+
     sideSeam*.051+waistbandSeam*.16+waistBand*(.12+rib*.09)+flyCurve*.060+
     piping*(.076+.066*stitchPulse)-.096*gusset+.032*seamTension);
-   diffuseColor.rgb=mix(diffuseColor.rgb,fabric,coverage);roughnessFactor=mix(roughnessFactor,.92,coverage);
+   diffuseColor.rgb=mix(diffuseColor.rgb,fabric,coverage);
+   diffuseColor.rgb*=mix(vec3(1.),vec3(1.079,.91,.936),.63*footSurface.y);
+   diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(1.18,1.10,1.11),.79*smoothstep(.18,.78,footSurface.x));
+   roughnessFactor=mix(roughnessFactor,.92,coverage)-.15*smoothstep(.25,.82,footSurface.x);
   `);
  };
  mesh(pelvis,g,garment);
@@ -451,19 +506,21 @@ function shade(color,f){return new T.Color(color).multiplyScalar(f);}
 const sculptMixes={
  Oval:[.15,.09,.10,.23,.23,.20],Square:[.27,.25,.30,.05,.06,.07],Heart:[.02,.04,.06,.15,.44,.29],
  Long:[.41,.07,.32,.11,.03,.06],Broad:[.14,.55,.09,.04,.16,.02],
- Fine:[.03,.03,.08,.15,.31,.40],Angular:[.29,.06,.41,.11,.03,.10],Rounded:[.08,.11,.05,.43,.23,.10],Veteran:[.40,.14,.26,.06,.09,.05],
+ Fine:[.03,.03,.08,.15,.31,.40],Angular:[.29,.06,.41,.11,.03,.10],Rounded:[.08,.11,.05,.43,.23,.10],Veteran:[.40,.14,.26,.06,.09,.05],Jade:[.025,.07,.065,.29,.43,.12],Ember:[.05,.015,.20,.16,.35,.225],
 };
 function formFace(p,s,f,hair,hue,preset,facialHair,eyes,bodyKind){
  const browRigKey=preset+':'+bodyKind;
  const frameMorph=({Orin:[0,0,0],Bram:[.0042,.0029,.0033],Mira:[-.0047,-.0023,-.0021],Sera:[-.0024,.0016,-.0015]})[bodyKind]??[0,0,0];
- const widthByPreset={Square:.030,Heart:.025,Long:.026,Broad:.031,Fine:.024,Angular:.027,Rounded:.029,Veteran:.026};
+ const widthByPreset={Square:.030,Heart:.025,Long:.026,Broad:.031,Fine:.024,Angular:.027,Rounded:.029,Veteran:.026,Jade:.0249,Ember:.0271};
  const mw=widthByPreset[preset]??.027;
  const browShape=({
   Oval:[.0168,.0371,.0042,0],Square:[.0158,.0389,.00265,-.0005],Heart:[.0184,.0368,.0058,.0010],
   Long:[.0174,.0349,.0033,.0013],Broad:[.0154,.0401,.0031,-.0008],Fine:[.0198,.0344,.00495,.0015],
-  Angular:[.0160,.0374,.00355,-.0009],Rounded:[.0187,.038,.0046,.0010],Veteran:[.0157,.0387,.0031,-.0004]
+  Angular:[.0160,.0374,.00355,-.0009],Rounded:[.0187,.038,.0046,.0010],Veteran:[.0157,.0387,.0031,-.0004],Jade:[.0188,.0349,.0039,.0009],Ember:[.0187,.036,.0044,.0016]
  })[preset]??[.017,.0362,.0041,0];
- const [w,jaw,len,nose]=f,k=len/.08,B=skinSurface(s,'face',hairPalette[hue]??hairPalette[0],facialHair,preset==='Angular',mw,browShape,preset==='Veteran'),H=material(hairPalette[hue]??hairPalette[0],.87);
+ const styled=preset==='Jade'||preset==='Ember';
+ const eyeFit=styled?(preset==='Ember'?[1.075,1.039]:[1.058,1.063]):[1,1];
+ const [w,jaw,len,nose]=f,k=len/.08,B=skinSurface(s,'face',hairPalette[hue]??hairPalette[0],facialHair,preset==='Angular',mw,browShape,preset==='Veteran',styled?preset:''),H=material(hairPalette[hue]??hairPalette[0],.87);
  // The CC0 head-only topology has sculpted lids, jawline, nose and
  // ears. The template supplies connectivity, not the appearance:
  // our preset deltas remain intentionally subtle and continuous.
@@ -479,7 +536,8 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes,bodyKind){
   Fine:[-.0022,.0022,-.0035,-.0014,-.0016,.0013,.0010,-.0027],
   Angular:[.0026,.0031,.0015,-.0005,.0030,-.0018,.0014,.0012],
   Rounded:[.0068,-.0016,.0033,.0033,-.0023,.0034,-.0016,.0025],
-  Veteran:[.0043,.0027,.0041,.0014,.0020,-.0026,.0021,.0013]
+  Veteran:[.0043,.0027,.0041,.0014,.0020,-.0026,.0021,.0013],
+  Jade:[.0036,.0045,-.0049,-.0026,.0011,.0017,-.0015,-.0017],Ember:[.0045,.0041,-.0037,-.0021,.0024,.0004,.0014,-.0010]
  }[preset]??[0,0,0,0,0,0,0,0];
  const points=new Float32Array(referenceHead.length),smooth=(x,a,b)=>T.MathUtils.smoothstep(x,a,b);
  for(let i=0;i<referenceHead.length;i+=3){
@@ -535,7 +593,7 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes,bodyKind){
   const socket=local(orbitalX,.004,.016)*local(orbitalY,.0095,.0047);
   const malar=local(orbitalX,.011,.019)*local(orbitalY,-.015,.008);
   const tearT=local(orbitalX+.007+.45*orbitalY,0,.0046)*local(orbitalY,-.011,.007);
-  const strong=preset==='Angular'?1.29:preset==='Heart'?.75:1.;
+  const strong=styled?.64:preset==='Angular'?1.29:preset==='Heart'?.75:1.;
   points[i+2]+=exposed*strong*(.0061*orbitalRidge-.0047*socket-.0041*templeDrop+.0044*malar-.0021*tearT);
   points[i+1]+=exposed*(.0010*orbitalRidge+.0015*malar);
   // Calm the neutral expression by dropping the upper lid into the
@@ -547,8 +605,9 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes,bodyKind){
    const neutralRim=(upperLid?.0052:-.0044)*limbalCross;
    const cornealZ=.05845+.01349*Math.sqrt(Math.max(0,1-pupilAxis*pupilAxis-(orbitalY/.0116)**2));
    const stick=(1-smooth(Math.abs(z-cornealZ),.0026,.0067))*local(orbitalY,neutralRim,upperLid?.0064:.0041)*limbalCross;
-   const gazeShape=preset==='Angular'?.00150:preset==='Fine'?.00118:preset==='Rounded'?.00034:.00088;
-   const adjustment=upperLid?-gazeShape*(x>0?1.06:.89):.00025;
+   const gazeShape=preset==='Ember'?.00126:preset==='Jade'?.00049:preset==='Angular'?.00150:preset==='Fine'?.00118:preset==='Rounded'?.00034:.00088;
+   const quiet=bodyKind==='Bram';
+   const adjustment=upperLid?-gazeShape*(x>0?1.06:.89)-(quiet?.00040:0):quiet?.00068:.00025;
    points[i+1]+=stick*adjustment;
    points[i+2]+=.00021*stick;
   }
@@ -568,7 +627,7 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes,bodyKind){
   const ax=Math.abs(x), cupidY=-.042+.0019*faceFall(ax-.007,.005)-.004*smooth(ax,.014,.030);
   // Blend vermilion into the muzzle; avoid a second protruding ledge
   // under the mouth. The natural seam follows the original topology.
-  const facialLipHeight=(preset==='Heart'||preset==='Rounded')?1.16:preset==='Fine'?.76:1.;
+  const facialLipHeight=styled?1.42:(preset==='Heart'||preset==='Rounded')?1.16:preset==='Fine'?.76:1.;
   const center=faceFall(x,mw*.76);
   const joinFat=faceFall(ax-mw*.54,.014)*faceFall(y+.046,.016);
   const deltaLip=facialLipHeight*(.00068*faceFall(y-cupidY,.0047)*center
@@ -580,6 +639,30 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes,bodyKind){
   const philtrum=taper*(.0013*faceFall(ax-.0067,.0033)-.00115*faceFall(x,.0044));
   const corner=-.00086*faceFall(ax-mw,.0043)*faceFall(y+.050,.0054);
   points[i+2]+=(deltaLip+philtrum+corner)*frontM;
+  if(styled){
+   const edgeGate=local(xa,.048,.025)*local(y,-.062,.027)*smooth(z,.026,.075);
+   const cheekLift=local(xa,.050,.025)*local(y,-.020,.026)*smooth(z,.030,.076);
+   const cornerLift=local(xa,mw*.96,.0096)*local(y,-.051,.012)*frontM;
+   const orbitalPad=local(xa,.038,.024)*local(y,.033,.011)*smooth(z,.023,.062);
+   const jade=preset==='Jade';
+   points[i]-=mirrored*(jade?.0036:.0024)*edgeGate;
+   points[i+1]+=.0039*cheekLift+(jade?.0061:.0048)*cornerLift+.0017*orbitalPad;
+   points[i+2]+=(jade?.0021:.0018)*cheekLift+.00105*orbitalPad-.00175*local(x,0,.018)*local(y,-.050,.010)*frontM;
+   const eyeX=Math.sign(x)*.0308*(1+.10*wDelta),eyeY=.01126*(1+.10*(k-1));
+   const rx=x-eyeX,ry=y-eyeY;
+   const blend=(1-smooth(Math.abs(rx),.013,.026))*(1-smooth(Math.abs(ry),.009,.023))*smooth(z,.043,.061);
+   points[i]+=rx*(eyeFit[0]-1)*blend;
+   points[i+1]+=ry*(eyeFit[1]-1)*blend;
+
+  }
+  if(bodyKind==='Bram'){
+   const [dy,dz]=restMouth(x,y,z);
+   points[i+1]+=dy;points[i+2]+=dz;
+  }
+  if(bodyKind==='Bram'&&preset==='Veteran'){
+   const [dx,dy,dz]=nasalCartilage(x,y,z);
+   points[i]+=dx;points[i+1]+=dy;points[i+2]+=dz;
+  }
   if(preset==='Veteran')sculptVeteran(points,i,x,y,z);
   if(preset==='Angular'){
    // A hand-directed hero sculpt, constrained away from the lids/lip seam.
@@ -604,9 +687,9 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes,bodyKind){
  mesh(p,referenceGeo,B);
  p.userData.neckSurface=referenceGeo;
  const eyeWidth=1+.10*(w-.079)/.079,eyeLength=1+.10*(k-1);
- const animateLids=fitLids(referenceGeo,eyeWidth,eyeLength);
+ const animateLids=fitLids(referenceGeo,eyeWidth,eyeLength,eyeFit);
  const expressionBrows=[];
- const animateExpression=bindExpression(referenceGeo,expressionBrows);
+ const animateExpression=bindExpression(referenceGeo,expressionBrows,styled?(preset==='Jade'?.44:.34):0);
  p.userData.fitExpression=animateExpression;
  const lashes=bindLashes(p,referenceGeo,H,.0308*eyeWidth,.01126*eyeLength,browRigKey);
  let lastLashPositionVersion=-1;
@@ -634,10 +717,10 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes,bodyKind){
   referenceGeo.getAttribute('position').needsUpdate=true;normals.needsUpdate=true;
  };
  const makeCornea=()=>{
-  return new T.MeshPhysicalMaterial({color:0xffffff,roughness:.35,clearcoat:.69,
+  return new T.MeshPhysicalMaterial({color:0xffffff,roughness:.35,clearcoat:bodyKind==='Bram'?.45:.69,
     clearcoatRoughness:.21,ior:1.37,specularIntensity:.72,metalness:0});
  };
- const irisColor=shade(EYE_TONES[eyes]??({Square:0x795638,Heart:0x647980,Fine:0x756b44,Long:0x70817a})[preset]??0x56624a,1);
+ const irisColor=shade(EYE_TONES[eyes]??({Square:0x795638,Heart:0x647980,Fine:0x756b44,Long:0x70817a,Jade:0x795031,Ember:0x815536})[preset]??0x56624a,1);
  const gaze=new T.Vector2(.056,.023),leftGaze=new T.Vector2(),rightGaze=new T.Vector2();
  p.userData.gaze=gaze;
  p.userData.focusBothEyes=(distance)=>{
@@ -659,7 +742,7 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes,bodyKind){
 
  const litCornea=(localGaze)=>{
   const globe=makeCornea();
-  globe.customProgramCacheKey=()=>'foundry-binocular-cornea-v5';
+  globe.customProgramCacheKey=()=>'foundry-binocular-cornea-v7:'+bodyKind+':'+styled;
   globe.onBeforeCompile=shader=>{
    shader.uniforms.irisTone={value:irisColor};shader.uniforms.ocularGaze={value:localGaze};
   shader.vertexShader='varying vec3 ocularRest;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nocularRest=position;');
@@ -673,7 +756,7 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes,bodyKind){
    fiber+=.12*collarette;
    float cornealDepth=smoothstep(.15,.31,radius);
    vec3 stroma=mix(irisTone*.43,irisTone*1.24+vec3(.043,.028,.012),clamp(fiber,0.,1.));
-   vec3 limbus=mix(stroma,irisTone*.25,smoothstep(.321,.416,radius)*.91);
+   vec3 limbus=mix(stroma,irisTone*.25,smoothstep(.321,.416,radius)*.89);
    stroma=mix(limbus,mix(vec3(.009,.008,.007),stroma,cornealDepth),1.-smoothstep(.18,.29,radius));
    float pupil=1.-smoothstep(.172-w,.172+w,radius);
    stroma=mix(stroma,vec3(.009,.008,.007),pupil);
@@ -685,7 +768,7 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes,bodyKind){
    float sides=smoothstep(.44,.97,abs(ocularRest.x));
    vec3 sclera=mix(vec3(.54,.52,.49),vec3(.42,.25,.25),.31*sides+.12*vein+.07*lowerRim);
    sclera*=.97-.34*horizon-.075*lowerRim;
-   float iris=1.-smoothstep(.391-w,.421+w,radius);
+   float iris=1.-smoothstep(${styled?'.423':bodyKind==='Bram'?'.428':'.391'}-w,${styled?'.453':bodyKind==='Bram'?'.458':'.421'}+w,radius);
    diffuseColor.rgb=mix(sclera,stroma*(1.-.19*horizon),iris*step(0.,ocularRest.z));
   `);
   };
@@ -695,7 +778,7 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes,bodyKind){
  const surfaceZ=(x,y)=>{ray.set(new T.Vector3(x,y,.26),rayDirection);return ray.intersectObject(sample,false)[0]?.point.z??.066;};
  for(const side of [-1,1]){
   const x=side*.0308*(1+.10*(w-.079)/.079),y=.01126*(1+.10*(k-1)),z=.05845;
-  const eye=ball(p,litCornea(side<0?leftGaze:rightGaze),x,y,z,.01382,.01160,.01349);
+  const eye=ball(p,litCornea(side<0?leftGaze:rightGaze),x,y,z,.01382*eyeFit[0],.01160*eyeFit[1],.01349);
   eye.name=side<0?'left-cornea':'right-cornea';
   eye.castShadow=false;eye.receiveShadow=false;
   // Project hair centers and both edges to this precise head, rather
@@ -706,7 +789,7 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes,bodyKind){
   if(!browGeo){
    const [browStart,browSpan,peak,browRaise]=browShape;
    const brow=(u,v)=>{
-    const t=2*u-1,w=.0017+.0020*Math.sin(Math.PI*u)**.57,delta=side*.00045*Math.sin(2.4*u);
+    const t=2*u-1,w=(styled?.00139:.0017)+(styled?.00172:.0020)*Math.sin(Math.PI*u)**.57,delta=side*.00045*Math.sin(2.4*u);
     return [side*(browStart+browSpan*u),.0328+peak*(1-t*t)-.0034*t+browRaise+v*w+delta];
    };
    const rnd=(i)=>((Math.sin(i*127.1+side*17.1)*43758.5453)%1+1)%1;
@@ -716,7 +799,7 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes,bodyKind){
     const u=.011+.973*(slot+.2+.62*rnd(9*i+1))/62;
     const archTaper=.32+.68*Math.pow(Math.sin(Math.PI*u),.48);
     const spread=archTaper*((row-2)*.32+.24*(rnd(9*i+2)-.5)+.08*Math.sin(slot*2.4));
-    const thin=.000067+.000052*rnd(9*i+6);
+    const thin=(styled?.000051:.000067)+.000052*rnd(9*i+6);
     const [x,y]=brow(u,spread*.95-.19);
     const length=(.0024+.0034*rnd(9*i+5))*(1-.47*u)*(.68+.32*T.MathUtils.smoothstep(u,.0,.18));
     const moveX=side*length*(.23+.77*T.MathUtils.smoothstep(u,.12,.81));
@@ -743,9 +826,9 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes,bodyKind){
 
  }
  if(hair==='Shaved')return;
- if(hair==='Crop'||hair==='Braids'||hair==='Side sweep'||hair==='Waves'||hair==='Locs'||hair==='Bob'||hair==='Quiff'||hair==='Topknot'||hair==='Half-up'||hair==='Twin buns'||hair==='High crest'){
-  const greying=preset==='Veteran'&&hue<4;
-  const crop=hair==='Crop',braided=hair==='Braids',swept=hair==='Side sweep',waves=hair==='Waves',locs=hair==='Locs',bob=hair==='Bob',quiff=hair==='Quiff',knot=hair==='Topknot',half=hair==='Half-up',twin=hair==='Twin buns',crest=hair==='High crest',id=browRigKey+':'+hair;let cap=cropCache.get(id);
+ if(hair==='Crop'||hair==='Braids'||hair==='Side sweep'||hair==='Waves'||hair==='Locs'||hair==='Bob'||hair==='Quiff'||hair==='Topknot'||hair==='Half-up'||hair==='Twin buns'||hair==='High crest'||hair==='Low tie'||hair==='Silk curtain'||hair==='Ribbon half-up'){
+  const greying=preset==='Veteran'&&hue<4, silkGroom=hair==='Silk curtain'||hair==='Ribbon half-up';
+  const crop=hair==='Crop',braided=hair==='Braids',swept=hair==='Side sweep',waves=hair==='Waves'||hair==='Silk curtain',locs=hair==='Locs',bob=hair==='Bob',quiff=hair==='Quiff',knot=hair==='Topknot',half=hair==='Half-up'||hair==='Ribbon half-up',lowTie=hair==='Low tie',twin=hair==='Twin buns',crest=hair==='High crest',id=browRigKey+':'+hair;let cap=cropCache.get(id);
   if(!cap){
    const L=40,A=64,verts=[],uv=[],tris=[],origin=new T.Vector3(0,.041,-.011),look=new T.Vector3(),start=new T.Vector3();
    for(let j=0;j<=L;j++)for(let i=0;i<=A;i++){
@@ -755,9 +838,11 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes,bodyKind){
     const fringe=swept?Math.exp(-((Math.atan2(Math.sin(a+.48),Math.cos(a+.48))/.58)**2)):0;
     const sideAngle=Math.abs(Math.atan2(Math.sin(a),Math.cos(a)));
     const sideburn=Math.exp(-(((sideAngle-1.12)/.104)**2));
+    const partAngle=Math.atan2(Math.sin(a+.29),Math.cos(a+.29));
+    const distinctive=silkGroom?(.162*Math.exp(-((partAngle/.38)**2))+.112*Math.exp(-((partAngle/.78)**2))-.066*face*Math.sin(a+.47)):0;
     const breakLine=(.004+.006*face)*Math.sin(29*a+.35*Math.sin(9*a))+.003*Math.sin(47*a);
-    const edge=-.20+.54*face-.38*back+.026*Math.sin(a*3)+.010*Math.sin(a*5)+.008*face*Math.sin(a*17)
-     +(braided?.095*center-.030*face+.15*back:0)-.36*fringe-(braided?.042:.168)*sideburn+breakLine+(waves?-.15*face-.08*back:bob?-.226*face-.12*back:locs?-.047*face-.015*back:knot?.039*face+.10*back:half?-.085*face-.085*back:twin?-.045*face- .06*back:crest?.099*face+.066*back:0);
+    const edge=distinctive-.20+.54*face-.38*back+.026*Math.sin(a*3)+.010*Math.sin(a*5)+.008*face*Math.sin(a*17)
+     +(braided?.095*center-.030*face+.15*back:0)-.36*fringe-(braided?.042:.168)*sideburn+breakLine*(silkGroom?.40:1)+(waves?-.15*face-.08*back:bob?-.226*face-.12*back:locs?-.047*face-.015*back:knot?.039*face+.10*back:half?-.085*face-.085*back:lowTie?.022*face-.080*back:twin?-.045*face- .06*back:crest?.099*face+.066*back:0);
     const parted=Math.exp(-((Math.atan2(Math.sin(a-.73),Math.cos(a-.73))/.110)**2))*Math.sin(Math.PI*v);
     const sweep=.0102*Math.exp(-((Math.atan2(Math.sin(a-.70),Math.cos(a-.70))/.74)**2))*Math.sin(Math.PI*v)**.74;
     const el=T.MathUtils.lerp(edge,Math.PI*.499,v);
@@ -789,9 +874,9 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes,bodyKind){
    anisotropy:locs?.12:.34,anisotropyRotation:Math.PI*.5,envMapIntensity:.56,
    sheen:.23,sheenColor:shade(H.color.getHex(),1.36),sheenRoughness:.83
   });
-  groom.alphaTest=crop?.003:.5;groom.alphaToCoverage=!crop;
-  if(crop){groom.transparent=true;groom.side=T.FrontSide;groom.depthWrite=false;}
-  groom.customProgramCacheKey=()=>'character-foundry-crop-weft11:'+hair+':'+greying;
+  groom.alphaTest=silkGroom?.43:(crop||lowTie)?.003:.5;groom.alphaToCoverage=!crop&&!lowTie;
+  if(crop||lowTie){groom.transparent=true;groom.side=T.FrontSide;groom.depthWrite=false;}
+  groom.customProgramCacheKey=()=>'character-foundry-crop-weft12:'+hair+':'+greying;
   groom.onBeforeCompile=shader=>{
    shader.vertexShader='varying vec2 foundryScalp;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nfoundryScalp=uv;');
    shader.fragmentShader='varying vec2 foundryScalp;\n'+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
@@ -803,8 +888,13 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes,bodyKind){
     float slowly=.5+.5*sin(foundryScalp.x*221.294+sin(foundryScalp.x*47.)*.4);
     float fineBoundary=mix(.5,comb,antialias);
     float edge=.004+.022*slowly+.013*fineBoundary;
-    float rootPx=max(.0039,.64*fwidth(foundryScalp.y));
+    float rootPx=max(${silkGroom?'.028':'.0039'},.64*fwidth(foundryScalp.y));
     diffuseColor.a*=smoothstep(edge-rootPx,edge+rootPx,foundryScalp.y);
+    ${lowTie?`
+    float fringeBand=smoothstep(.035,.145,foundryScalp.y);
+    float rootDither=.86+.14*mix(.5,comb,antialias);
+    diffuseColor.a*=fringeBand*rootDither;
+    `:''}
     ${crest?`
     float clippedSide=abs(sin(6.283185*foundryScalp.x));
     float fadeHeight=.62*smoothstep(.42,.98,clippedSide);
@@ -835,18 +925,49 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes,bodyKind){
     float sideBand=smoothstep(.15,.85,1.-cos(direction));
     float cutStart=.055+.167*sideBand+.014*sin(7.*direction);
     float grow=smoothstep(cutStart,cutStart+.237,foundryScalp.y);
-    float stubble=.84+.19*cos(6.283185*strand)*antialias;
-    float fineFade=mix(.16*stubble,1.0,grow);
-    diffuseColor.a*=fineFade*smoothstep(0.,.076+.068*sideBand,foundryScalp.y);
+    // Each shaved follicle has a staggered root and a short clipper
+    // stroke. Use a cell coverage average at distance, rather than
+    // repeating dark vertical stripes around the scalp.
+    vec2 graph=vec2(foundryScalp.x*438.,foundryScalp.y*100.);
+    vec2 cell=floor(graph),d=fract(graph)-.5;
+    cell.x=mod(cell.x,438.);
+    float key=dot(cell,vec2(21.71,147.89));
+    vec2 jitter=vec2(fract(sin(key*.82+2.1)*43758.5),fract(sin(key*1.29+4.2)*24758.2))-.5;
+    d-=.52*jitter;
+    d.x+=d.y*(.34+.48*sin(4.*direction+5.*foundryScalp.y));
+    float capsule=length(vec2(d.x,1.25*(d.y-clamp(d.y,-.16,.16))));
+    float deriv=max(length(fwidth(graph)),.001);
+    float fleck=1.-smoothstep(.112-.22*deriv,.112+.22*deriv,capsule);
+    fleck=mix(fleck,.105,smoothstep(.47,1.23,deriv));
+    float clipRoots=1.-smoothstep(.06,.43,foundryScalp.y-cutStart);
+    float thinCoverage=.046+.30*fleck;
+    float fineFade=mix(thinCoverage,1.0,grow);
+    // Blend stripes out of the short growth, preserve directional
+    // comb highlights within the longer part of the groom.
+    diffuseColor.rgb*=mix(.94/(max(density,.25)*(.97+.07*work)),1.,1.-clipRoots*.80);
+    diffuseColor.a*=fineFade*smoothstep(0.,.074+.058*sideBand,foundryScalp.y);
     `:''}
 
    `);
   };
   mesh(p,cap.clone(),groom);
+  if(hair==='Ribbon half-up'){
+   const metal=new T.MeshPhysicalMaterial({color:0xc69b5b,metalness:.73,roughness:.34});
+   const jewel=new T.MeshPhysicalMaterial({color:0xc2a0a3,roughness:.29,clearcoat:.46,metalness:.07});
+   const x=.0695,y=.064,z=.0547;
+   for(const side of [-1,1]){
+    const arc=new T.Mesh(new T.TorusGeometry(.0082,.00078,8,34,.85*Math.PI),metal);
+    arc.position.set(-x+.0043*side,y+.0049*side,z-.0022*side);arc.rotation.set(.16,.39,-.74+.21*side);p.add(arc);
+   }
+   const pin=new T.Mesh(new T.SphereGeometry(.0034,14,10),jewel);
+   pin.position.set(-x+.0011,y-.0025,z+.0015);pin.scale.set(1,.76,.59);p.add(pin);
+  }
+
   if(braided){addBraids(p,H,w);return;}
-  if(waves||bob||half){addWaves(p,H,w,cap,{short:bob,halfUp:half});return;}
+  if(waves||bob||half){addWaves(p,H,w,cap,{short:bob,halfUp:half,curtain:hair==='Silk curtain',ribbon:hair==='Ribbon half-up',fringeSurface:surfaceZ});return;}
   if(locs){addLocs(p,H,cap,w);return;}
   if(knot){addTopknot(p,H,cap);return;}
+  if(lowTie){addLowTie(p,H,cap);return;}
   if(twin||crest){addCrest(p,H,cap,twin);return;}
   let locks=cropLocks.get(id);
   if(!locks){
@@ -889,9 +1010,10 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes,bodyKind){
 // our common equipment pivots. Segment remapping brings the source
 // A-pose onto the same sockets as the original wardrobe rig.
 let neckPairs;
-function anatomicalUpper(spine,mat,b,L,arms,gloveMat,covered,sleeveMat,shortSleeve,head,fullShoulder=false){
+const patternCache=new WeakMap();
+function anatomicalUpper(spine,mat,b,L,arms,gloveMat,covered,sleeveMat,shortSleeve,head,fullShoulder=false,openCollar=false,explicitSleeve=false,underarmGusset=false){
  const data=upperReference.positions,index=upperReference.indices,sculpt=(b.feminine?femaleMorph:maleMorph).positions;
- const count=data.length/3,vertex=new Float32Array(data.length),weights=[],locals=[];
+ const count=data.length/3,vertex=new Float32Array(data.length),nails=new Float32Array(count),weights=[],locals=[];
  const names=['shaft','hinge','palm'];
  const torsoPoint=(x,y,z)=>{
   const hy=.489+y,f=1-T.MathUtils.smoothstep(hy,.282,.345);
@@ -903,7 +1025,9 @@ function anatomicalUpper(spine,mat,b,L,arms,gloveMat,covered,sleeveMat,shortSlee
   // pinching it in one band, and returns to zero at the pelvis seam.
   const waistCrest=T.MathUtils.smoothstep(hy,.047,.098)*(1-T.MathUtils.smoothstep(hy,.139,.226));
   const flankGate=T.MathUtils.smoothstep(ax,.048,.140);
-  const torsoMass=waistCrest*flankGate*(b.feminine?.0020:b.arm>.063?.0108:.0062);
+  const feminineMass=b.arm>.054?.0115:.0086;
+  const torsoMass=waistCrest*flankGate*(b.feminine?feminineMass*(covered?.63:1):b.arm>.063?.0108:.0062);
+  const sideDepth=b.feminine?.0032*waistCrest*flankGate:0;
 
   const bell=(v,c,w)=>Math.exp(-(((v-c)/w)**2));
   const upperChest=bell(hy,.219,.06)*bell(ax,.084,.079);
@@ -935,7 +1059,7 @@ function anatomicalUpper(spine,mat,b,L,arms,gloveMat,covered,sleeveMat,shortSlee
   const oblique=torsoFade*bell(ax,.150,.029)*bell(hy,.152,.056);
 
   const relief=(b.feminine?.003*upperChest:.015*upperChest-.018*lowChest+.005*sternum)*front
-   -.0031*flank*front+.0028*serratusLine*front+.0037*clavicle+.0028*tendon-.0018*clavDip
+   -.0031*flank*front+sideDepth*front+.0028*serratusLine*front+.0037*clavicle+.0028*tendon-.0018*clavDip
    +(b.feminine?.0019:.0045)*pectoralShelf-.0015*lowerSternum+absSculpt;
   const back=1-T.MathUtils.smoothstep(z,-.067,-.032);
   const medialBlade=bell(ax,.087,.051)*bell(hy,.267-.31*(ax-.07),.067);
@@ -945,8 +1069,9 @@ function anatomicalUpper(spine,mat,b,L,arms,gloveMat,covered,sleeveMat,shortSlee
   const lat=bell(ax,.129,.071)*bell(hy,.181,.057);
   const dorsal=back*((b.feminine?.0045:.0075)*medialBlade+.0035*lumbar-.0026*spineWay+.0034*lowerTrap+.0048*lat*tone+.0029*teresRise);
 
-  return new T.Vector3(x*(1+f*(ratio-1))*(1-deltoid*.019)+Math.sign(x)*(.0029*oblique*tone+torsoMass),.489*L+y*(1+f*(L-1))-shoulderSlope,
-   .012+z*(1+f*(b.depth-.985))+relief-dorsal);
+  const [shoulderX,shoulderY,shoulderZ]=shoulderShape(x,hy,z,(b.feminine?.78:1.0)*(covered?.80:1));
+  return new T.Vector3(x*(1+f*(ratio-1))*(1-deltoid*.019)+Math.sign(x)*(.0029*oblique*tone+torsoMass)+shoulderX,
+   .489*L+y*(1+f*(L-1))-shoulderSlope+shoulderY,.012+z*(1+f*(b.depth-.985))+relief-dorsal+shoulderZ);
  };
  const convert=(x,y,z)=>new T.Vector3(x*.100,(y-7.15)*.084,(z-.61)*.092);
  const rigs=arms.map(({s,arm,fore,hand})=>{
@@ -966,7 +1091,8 @@ function anatomicalUpper(spine,mat,b,L,arms,gloveMat,covered,sleeveMat,shortSlee
    T.MathUtils.smoothstep(rest.y,-.41,-.31)*(1-T.MathUtils.smoothstep(rest.y,-.205,-.155));
   const form=torsoMask*(b.feminine?.55:.84);
   const off=(n,limit)=>T.MathUtils.clamp(sculpt[i*3+n]*form,-limit,limit);
-  const anatomicalCore=torsoPoint(rest.x+off(0,.019),rest.y+off(1,.050),rest.z+off(2,.028));
+  const verticalMorph=rearVerticalMorph(rest.z,off(1,.050));
+  const anatomicalCore=torsoPoint(rest.x+off(0,.019),rest.y+verticalMorph,rest.z+off(2,.028));
 
   const x=Math.abs(rest.x);
   const shoulderSkin=T.MathUtils.smoothstep(rest.y,-.32,-.17)*(1-T.MathUtils.smoothstep(x,.209,.244));
@@ -993,18 +1119,30 @@ function anatomicalUpper(spine,mat,b,L,arms,gloveMat,covered,sleeveMat,shortSlee
     const profile=k===0?(.045-.13*Math.max(0,b.arm/.058-1)):.037;
     off.x*=1-strength*band*(k===0?.033:.016);
     off.z*=1+strength*profile*band;
+    const [shapedX,shapedZ]=armForm(off.x,off.z,k,along/s.realLength,h?1:-1,b.arm/.058,covered);
+    off.x=shapedX;off.z=shapedZ;
    }
    return off.toArray();
   });
+  const hand=local[2],side=h?1:-1,handWidth=1+.40*(b.arm/.058-1);
+  if(rw[3]>.92){
+   const n=nailPlate(hand[0],hand[1],hand[2],side,1,handWidth);
+   nails[i]=n;hand[0]+=side*.00033*n;
+  }
   locals.push([anatomicalCore.toArray(),...local]);
   weights.push({h,rw});
  }
- const g=new T.BufferGeometry().setAttribute('position',new T.BufferAttribute(vertex,3));
  const skinIndex=[],gloveIndex=[],sleeveIndex=[];
+ const sleeveField=shortSleeve&&sleeveMat?weights.map(({rw},i)=>
+  shortSleeveField(rw[1],rw[1]+rw[2],data[i*3],.489+data[i*3+1],locals[i][1][1],L,fullShoulder)
+ ):null;
+ const sleeveSeam=sleeveField?splitSleeveEdges(sleeveField,count):null;
+ const cutPoints=sleeveSeam?.points??[];
  for(let j=0;j<index.length;j+=3){
   const tri=[index[j],index[j+1],index[j+2]];
-  const behindTorso=tri.every(i=>{const y=.489+data[3*i+1];return weights[i].rw[0]>.94&&y>.032&&y<.273;});
+  const behindTorso=tri.every(i=>{const y=.489+data[3*i+1];return weights[i].rw[0]>.94&&y>.032&&y<(openCollar?.216:.273);});
   if(covered&&behindTorso)continue;
+  if(explicitSleeve&&tri.every(i=>sewnSleeveOwnsVertex(weights[i].rw,locals[i][2][1],L)))continue;
   const palm=tri.reduce((n,i)=>{
    const x=Math.abs(data[i*3]),y=data[i*3+1],z=data[i*3+2];
    // The thumb angles inward in the source pose; it mustn't fall
@@ -1014,16 +1152,24 @@ function anatomicalUpper(spine,mat,b,L,arms,gloveMat,covered,sleeveMat,shortSlee
   },0)/3;
   const sleeve=tri.reduce((sum,i)=>sum+weights[i].rw[1]+weights[i].rw[2],0)/3;
   if(gloveMat&&palm>.28)gloveIndex.push(...tri);
+  else if(sleeveSeam&&palm<.52){sleeveSeam.triangle(tri,sleeveIndex,skinIndex);}
   else if(sleeveMat&&palm<.52){
-   const upper=tri.reduce((sum,i)=>sum+weights[i].rw[1],0)/3;
    const shoulderClosure=fullShoulder&&tri.every(i=>{
     const y=.489+data[i*3+1],x=Math.abs(data[i*3]);
-    return !shortSleeve?x>.066&&y>.257&&y<.382:sleeve>.15&&y>.25;
+    return x>.066&&y>.257&&y<.382;
    });
-   if((shortSleeve?upper>.63:sleeve>.54)||shoulderClosure)sleeveIndex.push(...tri);else skinIndex.push(...tri);
+   const gusset=underarmGusset&&sleeve>.19&&tri.every(i=>{
+    const y=.489+data[i*3+1],x=Math.abs(data[i*3]);
+    return x>.109&&y>.174&&y<.305;
+   });
+   if(sleeve>.54||shoulderClosure||gusset)sleeveIndex.push(...tri);else skinIndex.push(...tri);
   }
   else skinIndex.push(...tri);
  }
+ const positions=cutPoints.length?new Float32Array(3*(count+cutPoints.length)):vertex;
+ const nailBed=cutPoints.length?new Float32Array(count+cutPoints.length):nails;
+ if(cutPoints.length)nailBed.set(nails);
+ const g=new T.BufferGeometry().setAttribute('position',new T.BufferAttribute(positions,3)).setAttribute('nailBed',new T.BufferAttribute(nailBed,1));
  const sections=[[mat,skinIndex]];
  if(gloveMat)sections.push([gloveMat,gloveIndex]);
  if(sleeveMat)sections.push([sleeveMat,sleeveIndex]);
@@ -1036,7 +1182,18 @@ function anatomicalUpper(spine,mat,b,L,arms,gloveMat,covered,sleeveMat,shortSlee
  const softenJointSurface=bindJointSurface(data,index);
  const tmp=new T.Vector3(),blend=new T.Vector3(),mats=[[],[]];
  let poseKey='';
- return {frame(){
+ return {tailor(){
+  let shape=patternCache.get(b);
+  if(!shape){
+   const samples=locals.map(([core],i)=>weights[i].rw[0]>.81?core:null);
+   shape=buildTorsoPattern(samples,index,L,(_t,y)=>{
+    const chest=T.MathUtils.smoothstep(y,.082*L,.23*L);
+    return [T.MathUtils.lerp(b.waist,b.chest*.96,chest),T.MathUtils.lerp(.088,.114*b.depth,chest)];
+   });
+   patternCache.set(b,shape);
+  }
+  return shape;
+ },frame(){
   const key=arms.map(({arm,fore,hand})=>[arm.rotation.x,arm.rotation.y,arm.rotation.z,fore.rotation.x,fore.rotation.y,fore.rotation.z,hand.rotation.x,hand.rotation.y,hand.rotation.z].join('/')).join(':');
   if(key===poseKey)return;poseKey=key;
   for(let h=0;h<2;h++){
@@ -1053,36 +1210,63 @@ function anatomicalUpper(spine,mat,b,L,arms,gloveMat,covered,sleeveMat,shortSlee
    blend.toArray(vertex,i*3);
   }
   softenJointSurface(vertex);
+  if(cutPoints.length){
+   positions.set(vertex);
+   for(let i=0;i<cutPoints.length;i++){
+    const [a,b,f]=cutPoints[i],to=3*(count+i);
+    for(let j=0;j<3;j++)positions[to+j]=vertex[3*a+j]*(1-f)+vertex[3*b+j]*f;
+   }
+  }
   neckJoin?.seal();g.attributes.position.needsUpdate=true;g.computeVertexNormals();neckJoin?.shade();g.computeBoundingSphere();
  }};
 }
 function fittedBaseTop(spine,b,L,fabric){
- const piping=finish(0x505350,'cloth');
+ // A soft, opaque arming layer with a separate underband, cut from
+ // two fabric panels. Leave the side/overarm coverage on the fitted
+ // volume while easing the front neckline into the shoulder straps.
+ const body=finish(0x424b4f,'linen'),welt=finish(0x363d42,'hide'),thread=finish(0x6f7777,'linen');
  const band=(u,v)=>{
   const theta=(u-.5)*Math.PI*2,c=Math.cos(theta),x=Math.sin(theta);
   const front=Math.max(0,c),back=Math.max(0,-c),side=Math.abs(x);
-  const scoop=.029*front**3+.012*back**2;
-  const y=(.165+.014*side+v*(.109-scoop+.013*side))*L;
-  const pad=.0019*Math.sin(11*theta+3*v)*Math.sin(Math.PI*v);
-  const rw=b.chest*(.895+.107*Math.sin(v*2.3))+.010;
-  const cup=.120*b.depth+.005+.009*Math.sin(v*Math.PI*.88);
-  return [x*(rw+pad),y,.010+(cup+pad)*c];
+  const neckline=.039*front**3+.015*back**2-.016*front*Math.exp(-((side-.59)**2)/.036);
+  const y=(.151+.019*side+v*(.126-neckline+.006*side))*L;
+  const flex=(.0023*Math.sin(11*theta+3*v)+.0014*Math.cos(21*theta-v*7))*Math.sin(Math.PI*v)**1.46;
+  const silhouette=b.chest*(.901+.098*Math.sin(v*2.19))+.009;
+  const gather=.0049*Math.max(0,front)**2*Math.sin(Math.PI*v)**1.51;
+  const cup=.120*b.depth+.006+.009*Math.sin(v*Math.PI*.88)+gather;
+  return [x*(silhouette+flex),y,.010+(cup+flex)*c];
  };
- surface(spine,fabric,band,55,14);
- for(const h of [.05,.955])strip(spine,piping,Array.from({length:40},(_,j)=>band(j/39,h)),.0028);
+ surface(spine,body,band,73,30);
+ const under=(u,v)=>{
+  const [x,y,z]=band(u,.015+.17*v);
+  const puff=1+.011*Math.sin(Math.PI*v);
+  return [x*puff,y-.005*(1-v),.010+(z-.010)*puff];
+ };
+ surface(spine,fabric,under,73,9);
+ const edge=(f,v)=>Array.from({length:65},(_,j)=>f(j/64,v));
+ for(const v of [.09,.86])strip(spine,welt,edge(under,v),.0019);
+ strip(spine,welt,edge(band,.987),.0022);
  for(const side of [-1,1]){
-  const theta=.64*side;
-  const front=band(.5+theta/(2*Math.PI),.947);
-  const back=band(.5+(side*Math.PI-theta)/(2*Math.PI),.938);
+  // Converging seams carry tension from the band to each strap.
+  for(const back of [false,true]){
+   const seam=Array.from({length:23},(_,i)=>{
+    const v=.17+.79*i/22,t=(back?Math.PI-(.91-.26*v):.89-.32*v)*side;
+    const [x,y,z]=band(.5+t/(2*Math.PI),v);
+    return [x*1.003,y,z+(back?-.0028:.0028)];
+   });
+   strip(spine,welt,seam,.00145);
+  }
+  const theta=.58*side,front=band(.5+theta/(2*Math.PI),.985);
+  const back=band(.5+(side*Math.PI-theta)/(2*Math.PI),.976);
   const strap=(u,v)=>{
-   const d=2*u-1,hump=Math.sin(v*Math.PI),w=.013*(.86+.14*hump);
-   const x=T.MathUtils.lerp(front[0],back[0],v)+side*.020*hump;
-   const y=T.MathUtils.lerp(front[1],back[1],v)+.075*L*hump**.85;
-   const z=T.MathUtils.lerp(front[2],back[2],v)+.013*hump;
-   return [x+d*w,y+.0023*(1-d*d),z+.0016*hump*(1-d*d)];
+   const d=2*u-1,hump=Math.sin(v*Math.PI),w=.010*(.80+.20*hump);
+   const x=T.MathUtils.lerp(front[0],back[0],v)+side*.024*hump;
+   const y=T.MathUtils.lerp(front[1],back[1],v)+.070*L*hump**.84;
+   const z=T.MathUtils.lerp(front[2],back[2],v)+.009*hump;
+   return [x+d*w,y+.0018*(1-d*d),z+.0014*hump*(1-d*d)];
   };
-  surface(spine,fabric,strap,10,26);
-  for(const u of [.02,.98])strip(spine,piping,Array.from({length:21},(_,k)=>strap(u,k/20)),.0015);
+  surface(spine,body,strap,14,29);
+  for(const u of [.08,.92])strip(spine,thread,Array.from({length:24},(_,k)=>strap(u,k/23)),.00085);
  }
 }
 export function buildAvatar(options,catalog,classes){
@@ -1090,10 +1274,10 @@ export function buildAvatar(options,catalog,classes){
  const root=new T.Group(), pelvis=group(root,'pelvis',0,.93*L,0), spine=group(pelvis,'spine',0,.015*L,0);
  const skinColor=SKIN[tone]??SKIN[3],SK=skinSurface(skinColor,'body'),upperSkin=skinSurface(skinColor,'torso'),linen=finish(0x454846,'cloth'),binding=finish(0x655b4e,'cloth');
  const trunk=[row(-.035*L,b.hip,.099),row(.068*L,b.waist,.091),row(.184*L,b.chest,.116*b.depth,.009),row(.269*L,b.chest*.97,.110*b.depth,.003),row(.326*L,b.shoulder*.78,.091),row(.349*L,.082,.064),row(.361*L,.049,.045),row(.367*L,.035,.038)];
- const lowerCovered=Boolean(kit.pants||kit.robe),guardcoat=kit.robe==='ironward-robe-0'||kit.robe==='sun-exile-robe-0'||kit.robe==='frost-shepherd-robe-0'||kit.robe==='thornrunner-robe-0'||kit.robe==='hollow-monk-robe-0'||kit.robe==='ivory-arbiter-robe-0'||kit.robe==='bell-keeper-robe-0'||kit.robe==='tide-physician-robe-0'||kit.robe==='star-archivist-robe-0'||kit.robe==='reef-weaver-robe-0'||kit.robe==='ink-cartographer-robe-0'||kit.robe==='mire-stalker-robe-0'||kit.robe==='cinder-witch-robe-0'||kit.robe==='bone-gardener-robe-0'||kit.robe==='mirror-duelist-robe-0'||kit.robe==='storm-lancer-robe-0'||kit.robe==='ironward-robe-1'||kit.robe==='tide-physician-robe-1'||kit.robe==='star-archivist-robe-1';
+ const lowerCovered=Boolean(kit.pants||kit.robe),guardcoat=kit.robe==='glass-oracle-robe-2'||kit.robe==='cinder-witch-robe-2'||kit.robe==='moon-cantor-robe-1'||kit.pants==='moon-cantor-pants-1'||kit.robe==='reef-weaver-robe-1'||kit.pants==='reef-weaver-pants-1'||kit.robe==='ivory-arbiter-robe-1'||kit.pants==='ivory-arbiter-pants-1'||kit.robe==='bone-gardener-robe-1'||kit.pants==='bone-gardener-pants-1'||kit.pants==='cinder-witch-pants-1'||kit.robe==='cinder-witch-robe-1'||(kit.body==='hollow-monk-body-1'&&kit.pants==='hollow-monk-pants-0')||kit.robe==='hollow-monk-robe-1'||kit.pants==='hollow-monk-pants-1'||kit.robe==='glass-oracle-robe-1'||kit.pants==='glass-oracle-pants-1'||kit.robe==='mirror-duelist-robe-1'||kit.pants==='mirror-duelist-pants-1'||kit.pants==='ember-smith-pants-1'||kit.robe==='ember-smith-robe-1'||(kit.pants==='mirror-duelist-pants-0'&&['mirror-duelist-body-0','mirror-duelist-body-1'].includes(kit.body))||(kit.pants==='tide-physician-pants-0'&&kit.body==='tide-physician-body-0')||(kit.pants==='star-archivist-pants-0'&&kit.body==='star-archivist-body-0')||kit.robe==='reef-weaver-robe-0'||kit.robe==='glass-oracle-robe-0'||kit.robe==='ember-smith-robe-0'||kit.robe==='ironward-robe-0'||kit.robe==='sun-exile-robe-0'||kit.robe==='frost-shepherd-robe-0'||kit.robe==='thornrunner-robe-0'||kit.robe==='hollow-monk-robe-0'||kit.robe==='ivory-arbiter-robe-0'||kit.robe==='bell-keeper-robe-0'||kit.robe==='tide-physician-robe-0'||kit.robe==='star-archivist-robe-0'||kit.robe==='reef-weaver-robe-0'||kit.robe==='ink-cartographer-robe-0'||kit.robe==='mire-stalker-robe-0'||kit.robe==='cinder-witch-robe-0'||kit.robe==='bone-gardener-robe-0'||kit.robe==='mirror-duelist-robe-0'||kit.robe==='storm-lancer-robe-0'||kit.robe==='ironward-robe-1'||kit.robe==='tide-physician-robe-1'||kit.robe==='star-archivist-robe-1'||kit.robe==='thornrunner-robe-1';
  if(lowerCovered&&!guardcoat)loft(spine,linen,[row(-.083*L,b.hip*.91,.084),row(-.051*L,b.hip*1.068,.105),row(-.004*L,b.hip*1.079,.110),row(.045*L,b.waist*1.045,.101)]);
  if(lowerCovered&&!guardcoat)loft(spine,binding,[row(.022*L,b.hip*1.032,.113),row(.040*L,b.hip*.987,.108),row(.053*L,b.waist*1.109,.103)]);
- if(b.feminine&&kit.body!=='hollow-monk-body-0')fittedBaseTop(spine,b,L,linen);
+ if(b.feminine&&kit.robe!=='glass-oracle-robe-2'&&kit.robe!=='cinder-witch-robe-2'&&kit.robe!=='moon-cantor-robe-1'&&kit.body!=='moon-cantor-body-1'&&kit.robe!=='reef-weaver-robe-1'&&kit.body!=='reef-weaver-body-1'&&kit.robe!=='ivory-arbiter-robe-1'&&kit.body!=='ivory-arbiter-body-1'&&kit.robe!=='bone-gardener-robe-1'&&kit.body!=='bone-gardener-body-1'&&kit.body!=='cinder-witch-body-1'&&kit.robe!=='cinder-witch-robe-1'&&kit.robe!=='salt-marshal-robe-1'&&kit.body!=='salt-marshal-body-1'&&kit.robe!=='hollow-monk-robe-1'&&kit.body!=='hollow-monk-body-1'&&kit.robe!=='glass-oracle-robe-1'&&kit.body!=='glass-oracle-body-1'&&kit.robe!=='mirror-duelist-robe-1'&&kit.body!=='mirror-duelist-body-1'&&kit.robe!=='ember-smith-robe-1'&&kit.body!=='ember-smith-body-1'&&kit.body!=='hollow-monk-body-0'&&kit.body!=='frost-shepherd-body-1'&&kit.robe!=='frost-shepherd-robe-1'&&kit.body!=='sun-exile-body-1'&&kit.robe!=='sun-exile-robe-1'&&kit.body!=='bell-keeper-body-1'&&kit.robe!=='bell-keeper-robe-1'&&kit.body!=='thornrunner-body-1'&&kit.robe!=='thornrunner-robe-1'&&kit.body!=='star-archivist-body-1'&&kit.robe!=='star-archivist-robe-1'&&kit.body!=='tide-physician-body-1'&&kit.robe!=='tide-physician-robe-1'&&kit.robe!=='ironward-robe-1'&&kit.body!=='ironward-body-1'&&kit.body!=='cinder-witch-body-0'&&kit.robe!=='cinder-witch-robe-0'&&kit.body!=='mirror-duelist-body-0'&&kit.robe!=='mirror-duelist-robe-0'&&kit.body!=='storm-lancer-body-0'&&kit.robe!=='storm-lancer-robe-0'&&kit.body!=='tide-physician-body-0'&&kit.robe!=='tide-physician-robe-0'&&kit.body!=='ivory-arbiter-body-0'&&kit.robe!=='ivory-arbiter-robe-0'&&kit.body!=='ink-cartographer-body-0'&&kit.robe!=='ink-cartographer-robe-0'&&kit.body!=='star-archivist-body-0'&&kit.robe!=='star-archivist-robe-0'&&kit.robe!=='hollow-monk-robe-0'&&kit.body!=='bone-gardener-body-0'&&kit.robe!=='bone-gardener-robe-0'&&kit.body!=='moon-cantor-body-0'&&kit.robe!=='moon-cantor-robe-0'&&kit.body!=='ember-smith-body-0'&&kit.robe!=='ember-smith-robe-0'&&kit.body!=='glass-oracle-body-0'&&kit.robe!=='glass-oracle-robe-0'&&kit.body!=='salt-marshal-body-0'&&kit.robe!=='salt-marshal-robe-0'&&kit.body!=='thornrunner-body-0'&&kit.robe!=='thornrunner-robe-0'&&kit.body!=='reef-weaver-body-0'&&kit.robe!=='reef-weaver-robe-0'&&kit.body!=='mire-stalker-body-0'&&kit.robe!=='mire-stalker-robe-0'&&kit.body!=='bell-keeper-body-0'&&kit.robe!=='bell-keeper-robe-0'&&kit.body!=='frost-shepherd-body-0'&&kit.robe!=='frost-shepherd-robe-0'&&kit.body!=='sun-exile-body-0'&&kit.robe!=='sun-exile-robe-0'&&kit.body!=='ironward-body-0'&&kit.robe!=='ironward-robe-0')fittedBaseTop(spine,b,L,linen);
  const head=group(spine,'head',0,.489*L,.012);
  head.scale.setScalar(({Bram:1.027,Mira:.972,Sera:.991})[body]??1.);
  
@@ -1113,76 +1297,180 @@ export function buildAvatar(options,catalog,classes){
   const bicep=[row(-.247*L,b.arm*.58,.034),row(-.201*L,b.arm*.68,.040),row(-.139*L,b.arm*.91,.043,-.002),row(-.047*L,b.arm*.99,.054),row(.014*L,b.arm*.93,.047),row(.043*L,b.arm*.45,.028)];
   const forearm=[row(-.226*L,b.arm*.44,.026),row(-.171*L,b.arm*.54,.032),row(-.085*L,b.arm*.75,.044,.003),row(-.033*L,b.arm*.73,.043,.002),row(.013*L,b.arm*.56,.033)];
   arm.rotation.z=s*.14;
-  legs.push({upper,lower,foot,thigh,shin,legSkin});
+  legs.push({upper,lower,foot,thigh,shin,legSkin,boot:kit.boots});
   arms.push({arm,fore,hand,bicep,forearm,s});
  }
  const naturalLower=lowerCovered?null:anatomicalLower(pelvis,spine,legs,SK,linen,b,L,Boolean(kit.boots));
  const byId=new Map(catalog.map(c=>[c.id,c]));
  const byClass=new Map(classes.map(c=>[c.id,c]));
  const gloveStyle=byClass.get(byId.get(kit.gloves)?.classId);
- const gloveMat=gloveStyle?(gloveStyle.id==='salt-marshal'?finish(0x344049,'hide'):material(gloveStyle.family==='plate'?0x434b4c:gloveStyle.cloth,.83,gloveStyle.family==='plate'?.17:0)):null;
- const monkTunic=kit.body==='hollow-monk-body-0';
+ const whitepassBody=kit.body==='frost-shepherd-body-1'||kit.robe==='frost-shepherd-robe-1';
+ const carillonBody=kit.body==='bell-keeper-body-1'||kit.robe==='bell-keeper-robe-1';
+ const observatoryBody=kit.body==='star-archivist-body-1'||kit.robe==='star-archivist-robe-1';
+ const greenbriarBody=kit.body==='thornrunner-body-1'||kit.robe==='thornrunner-robe-1';
+ const stormBody=kit.body==='storm-lancer-body-0'||kit.robe==='storm-lancer-robe-0';
+ const inkBody=kit.body==='ink-cartographer-body-0'||kit.robe==='ink-cartographer-robe-0';
+ const moonBody=kit.body==='moon-cantor-body-0'||kit.robe==='moon-cantor-robe-0';
+ const oracleBody=kit.body==='glass-oracle-body-0'||kit.robe==='glass-oracle-robe-0';
+ const frostFieldBody=kit.body==='frost-shepherd-body-0'||kit.robe==='frost-shepherd-robe-0';
+ const thornFieldBody=kit.body==='thornrunner-body-0'||kit.robe==='thornrunner-robe-0';
+ const marshalFieldBody=kit.body==='salt-marshal-body-0'||kit.robe==='salt-marshal-robe-0';
+ const emberRobeSleeve=kit.robe==='ember-smith-robe-0';
+ const reefRobeSleeve=kit.robe==='reef-weaver-robe-0';
+ const tideFieldRobeSleeve=kit.robe==='tide-physician-robe-0';
+ const cinderRobeSleeve=kit.robe==='cinder-witch-robe-0';
+ const bastionSleeves=kit.body==='ironward-body-1'||kit.robe==='ironward-robe-1';
+ const eclipsedSleeve=kit.robe==='sun-exile-robe-1';
+ const kilnmaster=kit.body==='ember-smith-body-1'||kit.robe==='ember-smith-robe-1';
+ const courtMirror=kit.body==='mirror-duelist-body-1'||kit.robe==='mirror-duelist-robe-1';
+ const dawnPrism=kit.body==='glass-oracle-body-1'||kit.robe==='glass-oracle-robe-1';
+ const laurelPilgrim=kit.body==='hollow-monk-body-1'||kit.robe==='hollow-monk-robe-1';
+ const breakwater=kit.body==='salt-marshal-body-1'||kit.robe==='salt-marshal-robe-1';
+ const rootwarden=kit.body==='bone-gardener-body-1'||kit.robe==='bone-gardener-robe-1';
+ const tribunal=kit.body==='ivory-arbiter-body-1'||kit.robe==='ivory-arbiter-robe-1';
+ const morrowtide=kit.body==='reef-weaver-body-1'||kit.robe==='reef-weaver-robe-1';
+ const nocturne=kit.body==='moon-cantor-body-1'||kit.robe==='moon-cantor-robe-1';
+ const silkPortrait=kit.robe==='glass-oracle-robe-2'||kit.robe==='cinder-witch-robe-2';
+ const ashRegent=kit.body==='cinder-witch-body-1'||kit.robe==='cinder-witch-robe-1';
+ const cutSleeve=silkPortrait||nocturne||morrowtide||tribunal||rootwarden||ashRegent||breakwater||laurelPilgrim||dawnPrism||courtMirror||kilnmaster||eclipsedSleeve||kit.robe==='tide-physician-robe-1'||kit.body==='mirror-duelist-body-0'||kit.robe==='mirror-duelist-robe-0'||bastionSleeves||frostFieldBody||cinderRobeSleeve||tideFieldRobeSleeve||reefRobeSleeve||emberRobeSleeve||marshalFieldBody||thornFieldBody||whitepassBody||carillonBody||observatoryBody||greenbriarBody||stormBody||inkBody||moonBody||oracleBody||kit.robe==='mire-stalker-robe-0';
+ // These deep cuts need the underlying chest triangles across the
+ // opening; the default hidden cloth region is above their cut edge.
+ const openTailoredNeck=silkPortrait||nocturne||morrowtide||tribunal||rootwarden||ashRegent||breakwater||laurelPilgrim||dawnPrism||courtMirror||kilnmaster||marshalFieldBody||[kit.body,kit.robe].some(id=>['tide-physician-body-0','tide-physician-robe-0','frost-shepherd-body-0','frost-shepherd-robe-0','star-archivist-body-0','star-archivist-robe-0','reef-weaver-body-0','reef-weaver-robe-0','ivory-arbiter-body-0','ivory-arbiter-robe-0','storm-lancer-body-0','storm-lancer-robe-0','ink-cartographer-body-0','ink-cartographer-robe-0','ember-smith-body-0','ember-smith-robe-0','moon-cantor-body-0','moon-cantor-robe-0','hollow-monk-body-0','hollow-monk-robe-0','glass-oracle-body-0','glass-oracle-robe-0','bell-keeper-body-0','bell-keeper-robe-0','mire-stalker-body-0','mire-stalker-robe-0','bone-gardener-body-0','bone-gardener-robe-0','sun-exile-body-0','sun-exile-robe-0'].includes(id));
+ const gloveMat=kit.gloves==='moon-cantor-gloves-1'?finish(0x383542,'hide'):kit.gloves==='reef-weaver-gloves-1'?finish(0x344e51,'hide'):kit.gloves==='ivory-arbiter-gloves-1'?finish(0x4b3540,'hide'):kit.gloves==='bone-gardener-gloves-1'?finish(0x4e4240,'hide'):kit.gloves==='cinder-witch-gloves-1'?finish(0x322732,'hide'):kit.gloves==='salt-marshal-gloves-1'?finish(0x28363d,'hide'):kit.gloves==='hollow-monk-gloves-1'?finish(0x575349,'linen'):kit.gloves==='glass-oracle-gloves-1'?finish(0x233b3b,'hide'):kit.gloves==='mirror-duelist-gloves-1'?finish(0x382e3e,'hide'):kit.gloves==='ember-smith-gloves-1'?finish(0x37282a,'hide'):kit.gloves==='ironward-gloves-0'?finish(0x47382e,'hide'):kit.gloves==='sun-exile-gloves-0'?finish(0x775640,'hide'):kit.gloves==='frost-shepherd-gloves-0'?finish(0x594a42,'hide'):kit.gloves==='bell-keeper-gloves-0'?finish(0x4b3931,'hide'):kit.gloves==='mire-stalker-gloves-0'?finish(0x454637,'hide'):kit.gloves==='reef-weaver-gloves-0'?finish(0x34524d,'hide'):kit.gloves==='thornrunner-gloves-0'?finish(0x5c4d3c,'hide'):kit.gloves==='glass-oracle-gloves-0'?finish(0x465163,'hide'):kit.gloves==='ember-smith-gloves-0'?finish(0x584036,'hide'):kit.gloves==='moon-cantor-gloves-0'?finish(0x36323c,'hide'):kit.gloves==='bone-gardener-gloves-0'?finish(0x3e3832,'hide'):kit.gloves==='hollow-monk-gloves-0'?finish(0x9b876e,'linen'):kit.gloves==='star-archivist-gloves-0'?finish(0x4a3c47,'hide'):kit.gloves==='ink-cartographer-gloves-0'?finish(0x39362f,'hide'):kit.gloves==='ivory-arbiter-gloves-0'?finish(0x56373b,'hide'):kit.gloves==='tide-physician-gloves-0'?finish(0x2e4246,'hide'):kit.gloves==='storm-lancer-gloves-0'?finish(0x303641,'hide'):kit.gloves==='cinder-witch-gloves-0'?finish(0x322b33,'hide'):kit.gloves==='mirror-duelist-gloves-0'?finish(0x303538,'hide'):kit.gloves==='sun-exile-gloves-1'?finish(0x443736,'hide'):kit.gloves==='frost-shepherd-gloves-1'?finish(0x483f37,'hide'):kit.gloves==='bell-keeper-gloves-1'?finish(0x492537,'linen'):gloveStyle?(gloveStyle.id==='salt-marshal'?finish(0x344049,'hide'):material(gloveStyle.family==='plate'?0x434b4c:gloveStyle.cloth,.83,gloveStyle.family==='plate'?.17:0)):null;
+ const monkTunic=kit.body==='hollow-monk-body-0'||kit.robe==='hollow-monk-robe-0';
  const mireTunic=kit.body==='mire-stalker-body-0',mireCoat=kit.robe==='mire-stalker-robe-0';
  const boneVest=kit.body==='bone-gardener-body-0';
- const shortSleeve=boneVest||mireTunic||kit.body==='sun-exile-body-0'||kit.robe==='sun-exile-robe-0'||monkTunic;
- const sleeveMat=(kit.body==='star-archivist-body-1'||kit.robe==='star-archivist-robe-1')?finish(0x3b354c,'linen'):(kit.body==='tide-physician-body-1'||kit.robe==='tide-physician-robe-1')?finish(0x3f645d,'linen'):kit.robe==='ironward-robe-1'?finish(0x54392f,'linen'):(kit.body==='storm-lancer-body-0'||kit.robe==='storm-lancer-robe-0')?finish(0x2e3c54,'linen'):(kit.body==='mirror-duelist-body-0'||kit.robe==='mirror-duelist-robe-0')?finish(0x304450,'linen'):(boneVest||kit.robe==='bone-gardener-robe-0')?finish(0x64604e,'linen'):(kit.body==='cinder-witch-body-0'||kit.robe==='cinder-witch-robe-0')?finish(0x412d39,'linen'):mireCoat?finish(0x66694a,'linen'):mireTunic?finish(0x3f4434,'hide'):kit.robe==='ink-cartographer-robe-0'?finish(0x374c53,'linen'):kit.body==='ink-cartographer-body-0'?finish(0x585b4c,'linen'):(kit.body==='reef-weaver-body-0'||kit.robe==='reef-weaver-robe-0')?finish(0x304e51,'linen'):(kit.body==='star-archivist-body-0'||kit.robe==='star-archivist-robe-0')?finish(0x282b47,'linen'):(kit.body==='tide-physician-body-0'||kit.robe==='tide-physician-robe-0')?finish(0xa7a697,'linen'):kit.robe==='bell-keeper-robe-0'?finish(0x654338,'linen'):(kit.body==='ivory-arbiter-body-0'||kit.robe==='ivory-arbiter-robe-0')?finish(0x32303b,'linen'):shortSleeve?finish(monkTunic?0x938572:0x6a3e31,'cloth'):(kit.body==='salt-marshal-body-0'||kit.robe==='salt-marshal-robe-0')?finish(0x28394a,'cloth'):(kit.body==='frost-shepherd-body-0'||kit.robe==='frost-shepherd-robe-0')?finish(0x394d58,'cloth'):kit.robe==='thornrunner-robe-0'?finish(0x475942,'cloth'):null;
- const naturalUpper=anatomicalUpper(spine,upperSkin,b,L,arms,gloveMat,Boolean(kit.body||kit.robe),sleeveMat,shortSleeve,head,kit.body==='star-archivist-body-1'||kit.robe==='star-archivist-robe-1'||kit.body==='tide-physician-body-1'||kit.robe==='tide-physician-robe-1'||kit.robe==='ironward-robe-1'||kit.body==='storm-lancer-body-0'||kit.robe==='storm-lancer-robe-0'||kit.body==='mirror-duelist-body-0'||kit.robe==='mirror-duelist-robe-0'||boneVest||kit.robe==='bone-gardener-robe-0'||kit.body==='cinder-witch-body-0'||kit.robe==='cinder-witch-robe-0'||mireTunic||mireCoat||monkTunic||kit.robe==='tide-physician-robe-0'||kit.body==='star-archivist-body-0'||kit.robe==='star-archivist-robe-0'||kit.body==='ivory-arbiter-body-0'||kit.robe==='ivory-arbiter-robe-0'||kit.body==='reef-weaver-body-0'||kit.robe==='reef-weaver-robe-0'||kit.body==='ink-cartographer-body-0'||kit.robe==='ink-cartographer-robe-0');
+ const shortSleeve=boneVest||mireTunic||kit.body==='ember-smith-body-0'||kit.body==='sun-exile-body-0'||kit.robe==='sun-exile-robe-0'||kit.body==='tide-physician-body-1'||monkTunic;
+ const sleeveMat=silkPortrait?finish(kit.robe==='glass-oracle-robe-2'?0x426c62:0x846450,'silk'):nocturne?finish(0x3b344e,'velvet'):morrowtide?finish(0x456b73,'waxed'):tribunal?finish(0x9c9386,'linen'):rootwarden?finish(0x536d62,'waxed'):ashRegent?finish(0x462a35,'velvet'):breakwater?finish(0x273b52,'wool'):laurelPilgrim?finish(0x6c8a83,'linen'):dawnPrism?finish(0x34444a,'linen'):courtMirror?finish(0x362a43,'velvet'):kilnmaster?finish(0x554247,'wool'):(kit.body==='ironward-body-0'||kit.robe==='ironward-robe-0')?finish(0x414b52,'mail'):eclipsedSleeve?finish(0x535467,'linen'):(kit.body==='sun-exile-body-0'||kit.robe==='sun-exile-robe-0')?finish(0x7a4a37,'linen'):(kit.body==='frost-shepherd-body-0'||kit.robe==='frost-shepherd-robe-0')?finish(0x435761,'linen'):kit.body==='bell-keeper-body-0'?finish(0x544642,'linen'):(kit.body==='thornrunner-body-0'||kit.robe==='thornrunner-robe-0')?finish(0x333e34,'linen'):(oracleBody)?finish(0x3c506b,'linen'):(kit.body==='ember-smith-body-0'||kit.robe==='ember-smith-robe-0')?finish(emberRobeSleeve?0x5d4c49:0x575254,'linen'):(kit.body==='moon-cantor-body-0'||kit.robe==='moon-cantor-robe-0')?finish(0x3c3754,'velvet'):whitepassBody?(kit.robe==='frost-shepherd-robe-1'?finish(0x505d53,'waxed'):finish(0x69776f,'wool')):carillonBody?finish(0x573249,'velvet'):greenbriarBody?finish(kit.robe?0x485b4c:0x435444,kit.robe?'waxed':'linen'):observatoryBody?finish(0x3e334e,'velvet'):(kit.body==='tide-physician-body-1'||kit.robe==='tide-physician-robe-1')?finish(0x3f645d,'linen'):bastionSleeves?finish(0x54392f,'linen'):stormBody?finish(kit.robe?0x304761:0x354962,'waxed'):(kit.body==='mirror-duelist-body-0'||kit.robe==='mirror-duelist-robe-0')?finish(0x304450,'linen'):(boneVest||kit.robe==='bone-gardener-robe-0')?finish(0x64604e,'linen'):(kit.body==='cinder-witch-body-0'||kit.robe==='cinder-witch-robe-0')?finish(kit.robe?0x402733:0x412d39,kit.robe?'velvet':'linen'):mireCoat?finish(0x535943,'waxed'):mireTunic?finish(0x3f4434,'hide'):inkBody?finish(kit.robe?0x3d5157:0x585b4c,kit.robe?'waxed':'linen'):(kit.body==='reef-weaver-body-0'||kit.robe==='reef-weaver-robe-0')?finish(reefRobeSleeve?0x426864:0x304e51,'linen'):(kit.body==='star-archivist-body-0'||kit.robe==='star-archivist-robe-0')?finish(0x282b47,'linen'):(kit.body==='tide-physician-body-0'||kit.robe==='tide-physician-robe-0')?finish(tideFieldRobeSleeve?0xa7afa1:0xa7a697,'linen'):kit.robe==='bell-keeper-robe-0'?finish(0x654338,'linen'):(kit.body==='ivory-arbiter-body-0'||kit.robe==='ivory-arbiter-robe-0')?finish(0x32303b,'linen'):shortSleeve?finish(monkTunic?0x938572:0x6a3e31,'cloth'):marshalFieldBody?(kit.robe==='salt-marshal-robe-0'?finish(0x2e404d,'waxed'):finish(0x435564,'wool')):(kit.body==='frost-shepherd-body-0'||kit.robe==='frost-shepherd-robe-0')?finish(0x394d58,'cloth'):kit.robe==='thornrunner-robe-0'?finish(0x475942,'cloth'):null;
+ const naturalUpper=anatomicalUpper(spine,upperSkin,b,L,arms,gloveMat,Boolean(kit.body||kit.robe),sleeveMat,shortSleeve,head,silkPortrait||nocturne||morrowtide||tribunal||rootwarden||ashRegent||breakwater||laurelPilgrim||dawnPrism||courtMirror||kilnmaster||eclipsedSleeve||bastionSleeves||whitepassBody||carillonBody||kit.body==='thornrunner-body-1'||kit.robe==='thornrunner-robe-1'||kit.body==='star-archivist-body-1'||kit.robe==='star-archivist-robe-1'||kit.body==='tide-physician-body-1'||kit.robe==='tide-physician-robe-1'||kit.robe==='ironward-robe-1'||kit.body==='storm-lancer-body-0'||kit.robe==='storm-lancer-robe-0'||kit.body==='mirror-duelist-body-0'||kit.robe==='mirror-duelist-robe-0'||kit.body==='ironward-body-0'||kit.robe==='ironward-robe-0'||kit.body==='sun-exile-body-0'||kit.robe==='sun-exile-robe-0'||kit.body==='frost-shepherd-body-0'||kit.robe==='frost-shepherd-robe-0'||kit.body==='bell-keeper-body-0'||kit.robe==='bell-keeper-robe-0'||kit.body==='thornrunner-body-0'||kit.robe==='thornrunner-robe-0'||kit.body==='salt-marshal-body-0'||kit.robe==='salt-marshal-robe-0'||kit.body==='glass-oracle-body-0'||kit.robe==='glass-oracle-robe-0'||kit.body==='ember-smith-body-0'||kit.robe==='ember-smith-robe-0'||kit.body==='moon-cantor-body-0'||kit.robe==='moon-cantor-robe-0'||boneVest||kit.robe==='bone-gardener-robe-0'||kit.body==='cinder-witch-body-0'||kit.robe==='cinder-witch-robe-0'||mireTunic||mireCoat||monkTunic||kit.body==='tide-physician-body-0'||kit.robe==='tide-physician-robe-0'||kit.body==='star-archivist-body-0'||kit.robe==='star-archivist-robe-0'||kit.body==='ivory-arbiter-body-0'||kit.robe==='ivory-arbiter-robe-0'||kit.body==='reef-weaver-body-0'||kit.robe==='reef-weaver-robe-0'||kit.body==='ink-cartographer-body-0'||kit.robe==='ink-cartographer-robe-0',
+  openTailoredNeck||whitepassBody||carillonBody||kit.body==='sun-exile-body-1'||kit.robe==='sun-exile-robe-1'||kit.body==='thornrunner-body-1'||kit.robe==='thornrunner-robe-1'||kit.body==='star-archivist-body-1'||kit.robe==='star-archivist-robe-1'||kit.body==='tide-physician-body-1'||kit.robe==='tide-physician-robe-1'||kit.robe==='ironward-robe-1'||kit.body==='ironward-body-1'||kit.body==='cinder-witch-body-0'||kit.robe==='cinder-witch-robe-0'||kit.body==='mirror-duelist-body-0'||kit.robe==='mirror-duelist-robe-0',cutSleeve,silkPortrait||nocturne||morrowtide||tribunal||rootwarden||ashRegent||breakwater||laurelPilgrim||dawnPrism||courtMirror||kilnmaster||eclipsedSleeve||kit.robe==='tide-physician-robe-1'||bastionSleeves||carillonBody||whitepassBody||greenbriarBody||emberRobeSleeve||reefRobeSleeve||inkBody||mireCoat||moonBody||tideFieldRobeSleeve||observatoryBody||cinderRobeSleeve||frostFieldBody||kit.body==='mirror-duelist-body-0'||kit.robe==='mirror-duelist-robe-0');
  const fit=(rows,dx,dz)=>rows.map(([y,x,z,d,c])=>row(y,x+dx,z+dz,d,c));
- const drapes=[],bells=[];
+ const drapes=[],bells=[],clothFrames=[];
  const swing=(bell,angle,strength,offset)=>bells.push({bell,angle,strength,offset});
  const follow=(parent,side,back=false)=>{
   const cloth=group(parent,'cloth-panel',0,0,0);
   drapes.push({cloth,side,back});return cloth;
  };
+ const tailoredHang=(parent,side,back=false,carry=.63,rings=null,weighted=false)=>{
+  const cloth=group(parent.parent,'hip-sewn-cloth-panel',...parent.position.toArray());
+  clothFrames.push(hangPanel(cloth,parent,L,side,back,carry,rings,weighted));return cloth;
+ };
  for(const [slot,id] of Object.entries(kit)){
+  if(slot==='robe'&&(id==='glass-oracle-robe-2'||id==='cinder-witch-robe-2')){
+   fitSilkPortrait(id==='cinder-witch-robe-2',{spine,b,L,arms,legs,kit,pattern:naturalUpper.tailor(),clothFrames},{surface,strip,ball,material,loft,row,fit,follow});continue;
+  }
+
   const c=byId.get(id);if(!c||c.status!=='prototype')continue;
+  if(c.classId==='ironward'&&c.tier===0){
+   fitIronwardField(slot,{spine,b,L,arms,legs,pattern:naturalUpper.tailor(),clothFrames,kit},{loft,row,fit,surface,strip,ball,material,follow:tailoredHang});continue;
+  }
+  if(c.classId==='thornrunner'&&c.tier===0){
+   fitThornField(slot,{spine,b,L,arms,legs,pattern:naturalUpper.tailor(),clothFrames,kit},{loft,row,fit,surface,strip,ball,material,follow:tailoredHang});continue;
+  }
+  if(c.classId==='salt-marshal'&&c.tier===1){
+   fitBreakwater(slot,{spine,b,L,arms,legs,kit,pattern:naturalUpper.tailor(),clothFrames},{surface,strip,ball,material,loft,row,fit,follow:tailoredHang});continue;
+  }
+  if(c.classId==='salt-marshal'&&c.tier===0){
+   fitMarshal(slot,{spine,b,L,arms,legs,pattern:naturalUpper.tailor(),clothFrames,kit},{loft,row,fit,surface,strip,ball,material,follow:tailoredHang});continue;
+  }
+  if(c.classId==='glass-oracle'&&c.tier===1){
+   fitDawnPrism(slot,{spine,b,L,arms,legs,kit,pattern:naturalUpper.tailor(),clothFrames},{surface,strip,ball,material,loft,row,fit,follow:tailoredHang});continue;
+  }
+  if(c.classId==='glass-oracle'&&c.tier===0){
+   fitOracle(slot,{spine,b,L,arms,legs,pattern:naturalUpper.tailor(),clothFrames,kit},{loft,row,fit,surface,strip,ball,material,follow:tailoredHang});continue;
+  }
+  if(c.classId==='ember-smith'&&c.tier===1){
+   fitKilnmaster(slot,{spine,b,L,arms,legs,pattern:naturalUpper.tailor(),clothFrames,kit},{surface,strip,ball,material,fit,loft,row,follow:tailoredHang});continue;
+  }
+  if(c.classId==='ember-smith'&&c.tier===0){
+   fitEmber(slot,{spine,b,L,arms,legs,pattern:naturalUpper.tailor(),clothFrames,kit},{loft,row,fit,surface,strip,ball,material,follow:tailoredHang});continue;
+  }
+  if(c.classId==='moon-cantor'&&c.tier===1){
+   fitNocturne(slot,{spine,b,L,arms,legs,kit,pattern:naturalUpper.tailor(),clothFrames},{loft,row,fit,surface,strip,ball,material,follow:tailoredHang});continue;
+  }
+  if(c.classId==='moon-cantor'&&c.tier===0){
+   fitMoon(slot,{spine,b,L,arms,legs,pattern:naturalUpper.tailor(),clothFrames,kit},{loft,row,fit,surface,strip,ball,material,follow:tailoredHang});continue;
+  }
+  if(c.classId==='hollow-monk'&&c.tier===1){
+   fitPilgrimLaurel(slot,{spine,b,L,arms,legs,kit,pattern:naturalUpper.tailor(),clothFrames},{surface,strip,ball,material,loft,row,fit,follow:tailoredHang});continue;
+  }
+  if(c.classId==='hollow-monk'&&c.tier===0){
+   fitMonk(slot,{spine,b,L,arms,legs,pattern:naturalUpper.tailor(),clothFrames,kit},{loft,row,fit,surface,strip,ball,material,follow:tailoredHang});continue;
+  }
+  if(c.classId==='reef-weaver'&&c.tier===1){
+   fitMorrowtide(slot,{spine,b,L,arms,legs,kit,pattern:naturalUpper.tailor(),clothFrames},{loft,row,fit,surface,strip,ball,material,follow:tailoredHang});continue;
+  }
   if(c.classId==='reef-weaver'&&REEF_TAILORED.includes(slot)){
-   fitReefCoast(slot,{spine,b,L,trunk,arms,legs,kit},{loft,row,fit,surface,strip,ball,material,follow});continue;
+   fitReefCoast(slot,{spine,b,L,trunk,arms,legs,kit,pattern:naturalUpper.tailor(),clothFrames},{loft,row,fit,surface,strip,ball,material,follow:tailoredHang});continue;
+  }
+  if(c.tier===1&&c.classId==='bell-keeper'){
+   fitCarillon(slot,{spine,b,L,trunk,arms,legs,kit,pattern:naturalUpper.tailor(),clothFrames},{loft,row,fit,surface,strip,ball,material,follow:tailoredHang});continue;
+  }
+  if(c.classId==='thornrunner'&&c.tier===1){
+   fitGreenbriar(slot,{spine,b,L,trunk,arms,legs,kit,pattern:naturalUpper.tailor(),clothFrames},{loft,row,fit,surface,strip,ball,material,follow:tailoredHang});continue;
   }
   if(c.classId==='star-archivist'&&c.tier===1){
-   fitObservatory(slot,{spine,b,L,trunk,arms,legs,kit},{loft,row,fit,surface,strip,ball,material,follow});continue;
+   fitObservatory(slot,{spine,b,L,trunk,arms,legs,kit,pattern:naturalUpper.tailor(),clothFrames},{loft,row,fit,surface,strip,ball,material,follow:tailoredHang});continue;
   }
   if(c.classId==='tide-physician'&&c.tier===1){
-   fitTideMasterwork(slot,{spine,b,L,trunk,arms,legs,kit},{loft,row,fit,surface,strip,ball,material,follow});continue;
+   fitTideMasterwork(slot,{spine,b,L,trunk,arms,legs,kit,pattern:naturalUpper.tailor(),clothFrames},{loft,row,fit,surface,strip,ball,material,follow:tailoredHang});continue;
   }
   if(c.classId==='ironward'&&c.tier===1){
-   fitBastion(slot,{spine,b,L,trunk,arms,legs,kit},{loft,row,fit,surface,strip,ball,material,follow});continue;
+   fitBastion(slot,{spine,b,L,trunk,arms,legs,kit,pattern:naturalUpper.tailor(),clothFrames},{loft,row,fit,surface,strip,ball,material,follow:tailoredHang});continue;
   }
   if(c.classId==='storm-lancer'&&STORM_READY.includes(slot)){
-   fitStorm(slot,{spine,b,L,trunk,arms,legs,kit},{loft,row,fit,surface,strip,ball,material,follow});continue;
+   fitStorm(slot,{spine,b,L,trunk,arms,legs,kit,pattern:naturalUpper.tailor(),clothFrames},{loft,row,fit,surface,strip,ball,material,follow:tailoredHang});continue;
+  }
+  if(c.classId==='mirror-duelist'&&c.tier===1){
+   fitMirrorCourt(slot,{spine,b,L,arms,legs,kit,pattern:naturalUpper.tailor(),clothFrames},{surface,strip,ball,material,fit,loft,row,follow:tailoredHang});continue;
   }
   if(c.classId==='mirror-duelist'&&MIRROR_READY.includes(slot)){
-   fitMirror(slot,{spine,b,L,trunk,arms,legs,kit},{loft,row,fit,surface,strip,ball,material,follow});continue;
+   fitMirror(slot,{spine,b,L,trunk,arms,legs,kit,pattern:naturalUpper.tailor(),clothFrames},{loft,row,fit,surface,strip,ball,material,follow:tailoredHang});continue;
+  }
+  if(c.classId==='bone-gardener'&&c.tier===1){
+   fitRootwarden(slot,{spine,b,L,arms,legs,kit,pattern:naturalUpper.tailor(),clothFrames},{loft,row,fit,surface,strip,ball,material,follow:tailoredHang});continue;
   }
   if(c.classId==='bone-gardener'&&BONE_READY.includes(slot)){
-   fitBone(slot,{spine,b,L,trunk,arms,legs,kit},{loft,row,fit,surface,strip,ball,material,follow});continue;
+   fitBone(slot,{spine,b,L,trunk,arms,legs,kit,pattern:naturalUpper.tailor(),clothFrames},{loft,row,fit,surface,strip,ball,material,follow:tailoredHang});continue;
+  }
+  if(c.classId==='cinder-witch'&&c.tier===1){
+   fitAshRegent(slot,{spine,b,L,arms,legs,kit,pattern:naturalUpper.tailor(),clothFrames},{surface,strip,ball,material,loft,row,fit,follow:tailoredHang});continue;
   }
   if(c.classId==='cinder-witch'&&CINDER_READY.includes(slot)){
-   fitCinder(slot,{spine,b,L,trunk,arms,legs,kit},{loft,row,fit,surface,strip,ball,material,follow});continue;
+   fitCinder(slot,{spine,b,L,trunk,arms,legs,kit,pattern:naturalUpper.tailor(),clothFrames},{loft,row,fit,surface,strip,ball,material,follow:tailoredHang});continue;
   }
   if(c.classId==='mire-stalker'&&MIRE_READY.includes(slot)){
-   fitMire(slot,{spine,b,L,trunk,arms,legs,kit},{loft,row,fit,surface,strip,ball,material,follow});continue;
+   fitMire(slot,{spine,b,L,trunk,arms,legs,kit,pattern:naturalUpper.tailor(),clothFrames},{loft,row,fit,surface,strip,ball,material,follow:tailoredHang});continue;
   }
   if(c.classId==='ink-cartographer'&&INK_READY.includes(slot)){
-   fitInk(slot,{spine,b,L,trunk,arms,legs,kit},{loft,row,fit,surface,strip,ball,material,follow});continue;
+   fitInk(slot,{spine,b,L,trunk,arms,legs,kit,pattern:naturalUpper.tailor(),clothFrames},{loft,row,fit,surface,strip,ball,material,follow:tailoredHang});continue;
   }
   if(c.classId==='star-archivist'&&STAR_READY.includes(slot)){
-   fitStar(slot,{spine,b,L,trunk,arms,legs},{loft,row,fit,surface,strip,ball,material,follow});continue;
+   fitStar(slot,{spine,b,L,trunk,arms,legs,pattern:naturalUpper.tailor(),clothFrames},{loft,row,fit,surface,strip,ball,material,follow:tailoredHang});continue;
   }
   if(c.classId==='tide-physician'&&TIDE_READY.includes(slot)){
-   fitTide(slot,{spine,b,L,trunk,arms,legs,kit},{loft,row,fit,surface,strip,ball,material,follow});continue;
+   fitTide(slot,{spine,b,L,trunk,arms,legs,kit,pattern:naturalUpper.tailor(),clothFrames},{loft,row,fit,surface,strip,ball,material,follow:tailoredHang});continue;
   }
   if(c.classId==='bell-keeper'&&BELL_READY.includes(slot)){
-   fitBell(slot,{spine,b,L,trunk,arms,legs},{loft,row,fit,surface,strip,ball,material,follow,swing});continue;
+   fitBell(slot,{spine,b,L,trunk,arms,legs,pattern:naturalUpper.tailor(),clothFrames},{loft,row,fit,surface,strip,ball,material,follow:tailoredHang,swing});continue;
+  }
+  if(c.classId==='ivory-arbiter'&&c.tier===1){
+   fitTribunal(slot,{spine,b,L,arms,legs,kit,pattern:naturalUpper.tailor(),clothFrames},{loft,row,fit,surface,strip,ball,material,follow:tailoredHang});continue;
   }
   if(c.classId==='ivory-arbiter'&&IVORY_READY.includes(slot)){
-   fitIvory(slot,{spine,b,L,trunk,arms,legs},{loft,row,fit,surface,strip,ball,material,follow});continue;
+   fitIvory(slot,{spine,b,L,trunk,arms,legs,pattern:naturalUpper.tailor(),clothFrames},{loft,row,fit,surface,strip,ball,material,follow:tailoredHang});continue;
+  }
+  if(c.classId==='frost-shepherd'&&c.tier===1){
+   fitWhitepass(slot,{spine,b,L,trunk,arms,legs,kit,pattern:naturalUpper.tailor(),clothFrames},{loft,row,fit,surface,strip,ball,material,follow:tailoredHang});continue;
   }
   if(c.classId==='frost-shepherd'&&FROST_READY.includes(slot)){
-   fitFrost(slot,{spine,b,L,trunk,arms,legs},{loft,row,fit,surface,strip,ball,material,follow});continue;
+   fitFrost(slot,{spine,b,L,arms,legs,pattern:naturalUpper.tailor(),clothFrames,kit},{loft,row,fit,surface,strip,ball,material,follow:tailoredHang});continue;
+  }
+  if(c.classId==='sun-exile'&&c.tier===1){
+   fitEclipsedSun(slot,{spine,b,L,trunk,arms,legs,kit,pattern:naturalUpper.tailor(),clothFrames},{loft,row,fit,surface,strip,ball,material,follow:tailoredHang});continue;
   }
   if(c.classId==='sun-exile'&&SUN_EXILE_READY.includes(slot)){
-   fitSunExile(slot,{spine,b,L,trunk,arms,legs},{loft,row,fit,surface,strip,ball,material,follow});continue;
+   fitSunExile(slot,{spine,b,L,arms,legs,pattern:naturalUpper.tailor(),clothFrames},{loft,row,fit,surface,strip,ball,material,follow:tailoredHang});continue;
   }
   const style=byClass.get(c.classId),plate=style.family==='plate',thorn=style.id==='thornrunner',oracle=style.id==='glass-oracle',marshal=style.id==='salt-marshal',smith=style.id==='ember-smith',monk=style.id==='hollow-monk',reef=style.id==='reef-weaver',moon=style.id==='moon-cantor';
   const C=finish(style.cloth,'cloth'),P=finish(plate?0x57656b:style.cloth,plate?'steel':reef?'pearl':smith?'hide':'cloth'),Tg=material(style.metal,.53,plate?.58:reef?.35:.08),D=finish(plate?0x323b40:moon?0x302738:reef?0x274e49:0x492e25,plate?'steel':'hide');
@@ -1911,16 +2199,18 @@ export function buildAvatar(options,catalog,classes){
  const pose=(phase,walk)=>{
   const a=walk?Math.sin(phase):0;
   const ankleFloor=soleHeight(Boolean(kit.boots));
-  const weight=walk?0:(.026+.0042*Math.sin(phase*.22))*L;
+  const transfer=walk?gaitTransfer(phase):0;
+  const weight=walk?.026*transfer*L:(.026+.0042*Math.sin(phase*.22))*L;
   pelvis.position.x=weight;
   pelvis.position.y=walk?ankleFloor+(.803+.009*Math.cos(2*phase))*L:standHeight(L,Boolean(kit.boots))-(.010+.0018*Math.sin(phase*.23))*L;
   const breath=walk?0:Math.sin(phase*.28);
   spine.rotation.y=walk?.077*a:.022*Math.sin(phase*.16);
-  spine.rotation.z=walk?.021*Math.cos(phase):.040+.012*breath;
+  spine.rotation.z=walk?.039*transfer:.040+.012*breath;
   head.rotation.y=walk?-.029*a:.13*Math.sin(phase*.12);
   head.rotation.x=(walk?.017*Math.cos(2*phase):.032*Math.sin(phase*.17+.8));
-  head.rotation.z=walk?-.015*Math.cos(phase):-.027-.012*Math.sin(phase*.28+.9);
+  head.rotation.z=walk?-.032*transfer:-.027-.012*Math.sin(phase*.28+.9);
   head.userData.fitNeck?.();
+  head.userData.fitGroom?.(phase,walk);
   head.userData.fitLids?.(phase);
   head.userData.fitExpression?.(phase,walk);
   // Eyes lead the head during a glance, then settle in the same direction.
@@ -1936,10 +2226,13 @@ export function buildAvatar(options,catalog,classes){
   legs.forEach((l,i)=>{
    l.upper.rotation.order='ZXY';
    if(walk){
-    l.upper.rotation.z=0;l.foot.rotation.z=0;
     const target=strideTarget(phase,i,L,ankleFloor);
-    const {thigh,shin}=solveLeg(target.y-pelvis.position.y-l.upper.position.y,target.z,L);
-    l.upper.rotation.x=thigh;l.lower.rotation.x=shin;l.foot.rotation.x=target.pitch-thigh-shin;
+    const {thigh,shin,roll}=solvePlantedLeg(target.lateral-weight,target.y-pelvis.position.y-l.upper.position.y,target.z,L);
+    l.upper.rotation.x=thigh;l.upper.rotation.z=roll;l.lower.rotation.x=shin;
+    l.foot.rotation.order='XYZ';
+    // Cancel hip roll in world space relative to the pitched foot.
+    // On support (pitch zero) the boot is level and laterally fixed.
+    l.foot.rotation.x=target.pitch-thigh-shin;l.foot.rotation.z=-roll;
    }else{
     // A small lead foot and relaxed knees keep both soles planted
     // while the torso breathes. The stance uses the same solver as gait.
@@ -1975,6 +2268,7 @@ export function buildAvatar(options,catalog,classes){
    j.hand.rotation.y=s*(.043+(walk?.026*drag:.008*breath));
    j.hand.rotation.z=s*(.016+(walk?.023*drag:.012*Math.sin(phase*.28+s)));
   });naturalUpper.frame();naturalLower?.frame();
+  for(const fitCloth of clothFrames)fitCloth(phase,walk);
  };
  pose(0,false);return {root,pose};
 }

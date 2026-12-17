@@ -1,9 +1,9 @@
 # Character Foundry
-An early local try-on demo, not a production character creator. Input is preset-based: four bodies, nine faces, twelve hairstyles, six skin tones, five hair colors, independent eye colors and three facial-hair choices. All appearance choices are available on all four bodies. The opaque base garment is bound to the continuous lower-body mesh and stays visible when slots are empty; manual orbit, face-detail framing and a walking preview are included.
+An early local try-on demo, not a production character creator. Input is preset-based: four bodies, eleven faces, fifteen hairstyles, six skin tones, five hair colors, independent eye colors and three facial-hair choices. All appearance choices are available on all four bodies. Select Mira · Jade or Sera · Ember to start from a styled portrait, then customize individual options. The opaque base garment is bound to the continuous lower-body mesh and stays visible when slots are empty; manual orbit, face-detail framing and a walking preview are included.
 
 `avatar.mjs` is the editable source. A common skeleton/pivot convention drives all four bodies; pieces are fitted from their shared anthropometric measurements, not scaled whole-body costumes. Robe replaces torso and trousers; gloves, shoulder pairs and boots remain independently equipable. The treadmill preview uses a shared two-joint gait solver with a planted support phase and raised swing; it does not require a server backend.
 
-The catalog defines 20 class styles and 360 design records across six equipment slots and three grades. All 20 classes now have six selectable field prototypes (120 total). Ironward, Tide Physician, and Star Archivist also have complete, separately modeled six-piece Masterwork sets. The other Masterwork and Relic entries are explicitly planned, not runtime meshes. Every counted piece has been tested on the four common body presets. These prototypes are an editable starting point, not finished character art.
+The catalog defines 20 class styles and 360 designs across six equipment slots and three grades. All 20 classes have six selectable Field prototypes. Masterwork outfits appear when all six original pieces are available; check the Wardrobe or `catalog.mjs` for current availability. The full geometry check fits each selectable piece to the four body presets individually. Mixed loadouts and movement have separate visual checks. These prototypes are an editable starting point, not finished character art.
 
 Serve this repository over HTTP and open `demos/character-foundry/`. The demo pins Three.js 0.187.0 in its import map; development can serve that dependency locally. Run `node --test demos/character-foundry/*.test.mjs` for catalog rules, loadouts and stride support/reach checks.
 
@@ -17,6 +17,6 @@ The current visual iteration uses compact CC0 head/upper-body/leg derivatives wi
 
 Run `node demos/character-foundry/geometry-smoke.mjs` for a fast all-items/all-bodies finite-position and triangle-index check. It exercises the fitted walking pose without waiting for a separate rendered screenshot of every kit. Use the regular browser smoke for visual fit and UI checks.
 
-Use Full figure for silhouette and gait, Outfit detail for torso layers, and Face detail for the selected head and hair. Close-up framing follows body or hairstyle changes without resetting the orbit.
+Use Full figure for silhouette and gait, Outfit detail for torso layers, and Face detail for the selected head and hair. Close-up framing follows body or hairstyle changes without resetting the orbit. Review lighting changes the live key, fill, rim, and exposure without replacing or editing the model.
 
 For quick comparison, pick a class in the design catalog, then select Wear field gear or Wear field coat. If the class has a complete Masterwork kit, separate buttons load its matched gear or coat. Both load only modeled compatible pieces, and every slot stays independently editable.

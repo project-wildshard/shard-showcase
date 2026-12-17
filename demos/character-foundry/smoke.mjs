@@ -2,7 +2,9 @@ import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 import {resolve} from 'node:path';
 import {mkdirSync} from 'node:fs';
-const [origin='http://127.0.0.1:8000/demos/character-foundry/',out='/tmp/wildshard-character-foundry']=process.argv.slice(2);
+import {CATALOG} from './catalog.mjs';
+const argv=process.argv.slice(2),quick=argv.includes('--quick');
+const [origin='http://127.0.0.1:8000/demos/character-foundry/',out='/tmp/wildshard-character-foundry']=argv.filter(arg=>arg!=='--quick');
 if(!/^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?\//.test(origin))throw new Error('Point this smoke test at a local HTTP server.');
 mkdirSync(out,{recursive:true});
 const b=await chromium.launch({executablePath:process.env.CHROMIUM_BINARY,args:['--enable-unsafe-swiftshader','--use-angle=swiftshader',...JSON.parse(process.env.CHROMIUM_EXTRA_ARGS??'[]')]});
@@ -33,12 +35,13 @@ try{
  assert.equal(await p.evaluate(()=>document.body.dataset.body),'Mira');
  await p.click('#reset');assert.deepEqual(await kit(),{});
  const entries=await p.locator('#slots').evaluate(g=>Array.from(g.querySelectorAll('select')).flatMap(s=>Array.from(s.options).filter(o=>o.value).map(o=>[s.id,o.value])));
- assert(entries.length>=36);
+ assert.deepEqual(entries.map(x=>x[1]).sort(),CATALOG.filter(x=>x.status==='prototype').map(x=>x.id).sort());
+ const selected=quick?entries.filter(([,id])=>id.startsWith('bone-gardener-')&&id.endsWith('-1')):entries;
  const bodies=await p.locator('#body option').evaluateAll(list=>list.map(x=>x.value));
  assert.deepEqual(bodies,['Orin','Mira','Bram','Sera']);
  for(const body of bodies){
   await sel('body',body);
-  for(const [slot,id] of entries){
+  for(const [slot,id] of selected){
    await p.evaluate(()=>document.querySelector('#reset').click());await sel(slot,id);
    assert.equal((await kit())[slot.slice(5)],id);
    await p.evaluate(()=>new Promise(requestAnimationFrame));
@@ -55,7 +58,7 @@ try{
  await p.click('#reset');
  await sel('class','ember-smith');await p.locator('summary').click();
  assert.equal(await p.locator('#catalogList li').count(),18);
- assert.equal(await p.locator('#catalogList button').count(),6);
+ assert.equal(await p.locator('#catalogList button').count(),CATALOG.filter(x=>x.classId==='ember-smith'&&x.status==='prototype').length);
  await p.getByRole('button',{name:'Try on Field Ember Smith Apron vest'}).click();
  for(const slot of ['pants','shoulders','gloves','boots'])await sel('slot-'+slot,'ember-smith-'+slot+'-0');
  for(const el of await p.locator('details[open]').all())await el.locator('summary').click();
@@ -81,10 +84,29 @@ try{
  await p.click('#reset');await sel('body','Sera');await sel('hair','Locs');await sel('face','Rounded');
  for(const slot of ['robe','gloves','shoulders','boots'])await sel('slot-'+slot,'moon-cantor-'+slot+'-0');
  await p.locator('aside').evaluate(e=>{e.scrollTop=0;});await p.screenshot({path:resolve(out,'character-foundry-sera.png')});
- assert.equal(await p.locator('#face option').count(),8);assert.equal(await p.locator('#hair option').count(),12);
+ await p.click('#reset');await sel('body','Bram');await sel('hair','Low tie');await sel('face','Veteran');
+ for(const slot of ['robe','gloves','shoulders','boots'])await sel('slot-'+slot,'frost-shepherd-'+slot+'-1');
+ assert.deepEqual(Object.keys(await kit()).sort(),['boots','gloves','robe','shoulders']);
+ assert.equal(await p.locator('#face option').count(),11);assert.equal(await p.locator('#hair option').count(),15);
+ await p.locator('aside').evaluate(e=>{e.scrollTop=0;});await p.screenshot({path:resolve(out,'character-foundry-whitepass.png')});
+ // A matched robe must replace torso and legs without undoing mix-ins.
+ await p.click('#reset');
+ await sel('body','Mira');
+ await sel('slot-body','bone-gardener-body-1');
+ await sel('slot-pants','frost-shepherd-pants-1');
+ await sel('slot-shoulders','salt-marshal-shoulders-1');
+ await sel('slot-gloves','ironward-gloves-0');
+ await sel('slot-boots','frost-shepherd-boots-0');
+ const mixed=await kit();
+ await sel('slot-robe','bone-gardener-robe-1');
+ assert.deepEqual(await kit(),{shoulders:mixed.shoulders,gloves:mixed.gloves,boots:mixed.boots,robe:'bone-gardener-robe-1'});
+ await sel('slot-body',mixed.body);await sel('slot-pants',mixed.pants);
+ assert.deepEqual(await kit(),mixed);
+ await p.locator('aside').evaluate(e=>{e.scrollTop=0;});
+ await p.screenshot({path:resolve(out,'character-foundry-mixed-layer-restore.png')});
  assert.deepEqual(errors,[]);
 
 
- console.log(entries.length+' selectable pieces × '+bodies.length+' body presets = '+(bodies.length*entries.length)+' real WebGL try-ons; verified mixed outfits and catalog actions');
- console.log('Verified: native WebGL; both body presets; face and braid swap; five-slot mix; robe conflicts; walk; reset; no page errors');
+ console.log(selected.length+(quick?' featured':' selectable')+' pieces × '+bodies.length+' body presets = '+(bodies.length*selected.length)+' real WebGL try-ons; verified mixed outfits and catalog actions');
+ console.log('Verified: native WebGL; all four body presets; face and braid swap; five-slot mix; robe conflicts; walk; reset; no page errors');
 }finally{await b.close();}

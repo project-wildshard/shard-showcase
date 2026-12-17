@@ -1,3 +1,6 @@
+export const ECLIPSED_READY=Object.freeze(['body','pants','robe','gloves','shoulders','boots']);
+export const WHITEPASS_READY=Object.freeze(['body','pants','robe','gloves','shoulders','boots']);
+export const CARILLON_READY=Object.freeze(['body','pants','robe','gloves','shoulders','boots']);
 export const STORM_READY=Object.freeze(['body','pants','robe','gloves','shoulders','boots']);
 export const MIRROR_READY=Object.freeze(['body','pants','robe','gloves','shoulders','boots']);
 export const BONE_READY=Object.freeze(['body','pants','robe','gloves','shoulders','boots']);
@@ -34,7 +37,23 @@ const classes=[
  ['star-archivist','Star Archivist','Astral brocade','Brocade vest','Gathered trousers','Archive robe','Star cuffs','Astral mantle','Archive shoes','robe',0xc3a86d,0x393752],
 ];
 export const CLASSES=classes.map(([id,name,style,...rest])=>({id,name,style,labels:rest.slice(0,6),family:rest[6],metal:rest[7],cloth:rest[8]}));
-export const CATALOG=CLASSES.flatMap(c=>SLOTS.flatMap((slot,i)=>['Field','Masterwork','Relic'].map((grade,tier)=>({id:c.id+'-'+slot+'-'+tier,classId:c.id,style:c.style,slot,tier,name:grade+' '+c.name+' '+c.labels[i],status:(tier===1&&(c.id==='ironward'||c.id==='tide-physician'||c.id==='star-archivist'))||tier===0&&((c.id==='sun-exile'&&SUN_EXILE_READY.includes(slot))||(c.id==='storm-lancer'&&STORM_READY.includes(slot))||(c.id==='mirror-duelist'&&MIRROR_READY.includes(slot))||(c.id==='bone-gardener'&&BONE_READY.includes(slot))||(c.id==='cinder-witch'&&CINDER_READY.includes(slot))||(c.id==='mire-stalker'&&MIRE_READY.includes(slot))||(c.id==='ink-cartographer'&&INK_READY.includes(slot))||(c.id==='star-archivist'&&STAR_READY.includes(slot))||(c.id==='tide-physician'&&TIDE_READY.includes(slot))||(c.id==='bell-keeper'&&BELL_READY.includes(slot))||(c.id==='ivory-arbiter'&&IVORY_READY.includes(slot))||(c.id==='frost-shepherd'&&FROST_READY.includes(slot))||['ironward','thornrunner','glass-oracle','salt-marshal','ember-smith','hollow-monk','reef-weaver','moon-cantor'].includes(c.id))?'prototype':'planned'}))));
+const MASTERWORK_LABELS=Object.freeze({
+ 'ember-smith':['Kilnmaster Jacket','Kilnmaster Work Trousers','Kilnmaster Duster','Kilnmaster Copper Cuffs','Kilnmaster Shoulder Guards','Kilnmaster Steel-Toe Boots'],
+ 'mirror-duelist':['Mirror Court Doublet','Mirror Court Trousers','Mirror Court Tailcoat','Mirror Court Kidskin Gloves','Mirror Court Silver Guards','Mirror Court Soft Boots'],
+ 'glass-oracle':['Dawn Prism Vest','Dawn Prism Pleated Trousers','Dawn Prism Aquamarine Coat','Dawn Prism Glazed Cuffs','Dawn Prism Ivory Yoke','Dawn Prism Jade Boots'],
+ 'hollow-monk':['Laurel Pilgrim Woven Wrap','Laurel Pilgrim Trek Trousers','Laurel Pilgrim Longcoat','Laurel Pilgrim Hand Wraps','Laurel Pilgrim Cloth Mantle','Laurel Pilgrim Soft Boots'],
+ 'moon-cantor':['Nocturne Cropped Doublet','Nocturne Silk Breeches','Nocturne Concert Robe','Nocturne Velvet Gloves','Nocturne Silver Shoulder Drape','Nocturne Midnight Boots'],
+ 'reef-weaver':['Morrowtide Cork Jacket','Morrowtide Tide Trousers','Morrowtide Rain Mantle','Morrowtide Wire Gloves','Morrowtide Overlap Shoulders','Morrowtide Sealskin Boots'],
+ 'ivory-arbiter':['Tribunal Linen Doublet','Tribunal Court Breeches','Tribunal Pleated Robe','Tribunal Ribbed Gloves','Tribunal Ivory Shoulder Yoke','Tribunal Riding Boots'],
+ 'bone-gardener':['Rootwarden Seed Jacket','Rootwarden Reinforced Trousers','Rootwarden Nursery Coat','Rootwarden Work Gloves','Rootwarden Carry Yoke','Rootwarden Loam Boots'],
+ 'cinder-witch':['Ash Regent Bodice','Ash Regent Riding Layers','Ash Regent Velvet Coat','Ash Regent Wrist Wraps','Ash Regent Leaf Mantle','Ash Regent Lace Boots'],
+ 'salt-marshal':['Breakwater Wool Jacket','Breakwater Deck Trousers','Breakwater Waxed Longcoat','Breakwater Leather Gloves','Breakwater Sewn Epaulettes','Breakwater Deck Boots']
+});
+function catalogName(c,i,grade,tier){
+ if(tier===2&&SLOTS[i]==='robe'){if(c.id==='glass-oracle')return 'Jade Court Silk Dress';if(c.id==='cinder-witch')return 'Ember Court Petal Dress';}
+ return (tier===1&&MASTERWORK_LABELS[c.id]?.[i]) || (grade+' '+c.name+' '+c.labels[i]);
+}
+export const CATALOG=CLASSES.flatMap(c=>SLOTS.flatMap((slot,i)=>['Field','Masterwork','Relic'].map((grade,tier)=>({id:c.id+'-'+slot+'-'+tier,classId:c.id,style:c.style,slot,tier,name:catalogName(c,i,grade,tier),status:(tier===2&&slot==='robe'&&(c.id==='glass-oracle'||c.id==='cinder-witch'))||(tier===1&&((c.id==='sun-exile'&&ECLIPSED_READY.includes(slot))||(c.id==='frost-shepherd'&&WHITEPASS_READY.includes(slot))||(c.id==='bell-keeper'&&CARILLON_READY.includes(slot))||c.id==='ember-smith'||c.id==='mirror-duelist'||c.id==='glass-oracle'||c.id==='hollow-monk'||c.id==='salt-marshal'||c.id==='cinder-witch'||c.id==='moon-cantor'||c.id==='reef-weaver'||c.id==='ivory-arbiter'||c.id==='bone-gardener'||c.id==='ironward'||c.id==='tide-physician'||c.id==='star-archivist'||c.id==='thornrunner'))||tier===0&&((c.id==='sun-exile'&&SUN_EXILE_READY.includes(slot))||(c.id==='storm-lancer'&&STORM_READY.includes(slot))||(c.id==='mirror-duelist'&&MIRROR_READY.includes(slot))||(c.id==='bone-gardener'&&BONE_READY.includes(slot))||(c.id==='cinder-witch'&&CINDER_READY.includes(slot))||(c.id==='mire-stalker'&&MIRE_READY.includes(slot))||(c.id==='ink-cartographer'&&INK_READY.includes(slot))||(c.id==='star-archivist'&&STAR_READY.includes(slot))||(c.id==='tide-physician'&&TIDE_READY.includes(slot))||(c.id==='bell-keeper'&&BELL_READY.includes(slot))||(c.id==='ivory-arbiter'&&IVORY_READY.includes(slot))||(c.id==='frost-shepherd'&&FROST_READY.includes(slot))||['ironward','thornrunner','glass-oracle','salt-marshal','ember-smith','hollow-monk','reef-weaver','moon-cantor'].includes(c.id))?'prototype':'planned'}))));
 export const CONFLICTS={robe:['body','pants'],body:['robe'],pants:['robe']};
 export function equip(kit,item){const next={...kit};for(const slot of CONFLICTS[item.slot]||[])delete next[slot];next[item.slot]=item.id;return next;}
 

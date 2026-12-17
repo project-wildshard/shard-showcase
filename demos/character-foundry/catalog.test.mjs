@@ -7,7 +7,14 @@ test('twenty styles own three tiers of every equipment slot',()=>{
  assert.equal(CATALOG.length,360);
  assert.equal(new Set(CATALOG.map(x=>x.id)).size,360);
  for(const c of CLASSES)for(const s of SLOTS)assert.equal(CATALOG.filter(x=>x.classId===c.id&&x.slot===s).length,3);
- assert.equal(CATALOG.filter(x=>x.status==='prototype').length,138);
+ assert.equal(CATALOG.filter(x=>x.status==='prototype').length,224);
+ assert.deepEqual(gradeLoadout('salt-marshal',1),{body:'salt-marshal-body-1',pants:'salt-marshal-pants-1',gloves:'salt-marshal-gloves-1',shoulders:'salt-marshal-shoulders-1',boots:'salt-marshal-boots-1'});
+ assert.deepEqual(gradeLoadout('salt-marshal',1,'robe'),{robe:'salt-marshal-robe-1',gloves:'salt-marshal-gloves-1',shoulders:'salt-marshal-shoulders-1',boots:'salt-marshal-boots-1'});
+ assert.deepEqual(gradeLoadout('hollow-monk',1),{body:'hollow-monk-body-1',pants:'hollow-monk-pants-1',gloves:'hollow-monk-gloves-1',shoulders:'hollow-monk-shoulders-1',boots:'hollow-monk-boots-1'});
+ assert.deepEqual(gradeLoadout('hollow-monk',1,'robe'),{robe:'hollow-monk-robe-1',gloves:'hollow-monk-gloves-1',shoulders:'hollow-monk-shoulders-1',boots:'hollow-monk-boots-1'});
+ assert.deepEqual(gradeLoadout('glass-oracle',1),{body:'glass-oracle-body-1',pants:'glass-oracle-pants-1',gloves:'glass-oracle-gloves-1',shoulders:'glass-oracle-shoulders-1',boots:'glass-oracle-boots-1'});
+ assert.deepEqual(gradeLoadout('glass-oracle',1,'robe'),{robe:'glass-oracle-robe-1',gloves:'glass-oracle-gloves-1',shoulders:'glass-oracle-shoulders-1',boots:'glass-oracle-boots-1'});
+ for(const slot of SLOTS)assert.equal(CATALOG.find(x=>x.id==='ember-smith-'+slot+'-1').status,'prototype');
 });
 test('robes replace torso and leg slots and allow other pieces',()=>{
  const kit={body:'b',pants:'p',boots:'s',gloves:'g'};
@@ -18,25 +25,25 @@ test('robes replace torso and leg slots and allow other pieces',()=>{
 });
 
 test('only modeled Sun Exile slots can be selected',()=>{
- const available=CATALOG.filter(i=>i.classId==='sun-exile'&&i.status==='prototype');
+ const available=CATALOG.filter(i=>i.classId==='sun-exile'&&i.tier===0&&i.status==='prototype');
  assert.deepEqual(available.map(i=>i.slot).sort(),[...SLOTS].sort());
  assert(available.every(i=>i.tier===0));
 });
 
 test('only modeled Frost Shepherd slots can be selected',()=>{
- const frost=CATALOG.filter(i=>i.classId==='frost-shepherd'&&i.status==='prototype');
+ const frost=CATALOG.filter(i=>i.classId==='frost-shepherd'&&i.tier===0&&i.status==='prototype');
  assert.deepEqual(frost.map(i=>i.slot).sort(),[...SLOTS].sort());
  assert(frost.every(i=>i.tier===0));
 });
 
 test('all six modeled Ivory Arbiter slots are selectable',()=>{
- const available=CATALOG.filter(i=>i.classId==='ivory-arbiter'&&i.status==='prototype');
+ const available=CATALOG.filter(i=>i.classId==='ivory-arbiter'&&i.tier===0&&i.status==='prototype');
  assert.deepEqual(available.map(i=>i.slot).sort(),[...SLOTS].sort());
  assert(available.every(i=>i.tier===0));
 });
 
 test('all six independently modeled Bell Keeper slots are selectable',()=>{
- const available=CATALOG.filter(i=>i.classId==='bell-keeper'&&i.status==='prototype');
+ const available=CATALOG.filter(i=>i.classId==='bell-keeper'&&i.tier===0&&i.status==='prototype');
  assert.deepEqual(available.map(i=>i.slot).sort(),[...SLOTS].sort());
  assert(available.every(i=>i.tier===0));
 });
@@ -76,17 +83,17 @@ test('Mire Stalker has an original mesh for each field slot',()=>{
 });
 
 test('Cinder Witch gates slots on tested mesh availability',()=>{
- const items=CATALOG.filter(item=>item.classId==='cinder-witch'&&item.status==='prototype');
+ const items=CATALOG.filter(item=>item.classId==='cinder-witch'&&item.tier===0&&item.status==='prototype');
  assert.deepEqual(items.map(item=>item.slot),['body','pants','robe','gloves','shoulders','boots']);
 });
 
 test('Bone Gardener has six distinct field pieces',()=>{
- const items=CATALOG.filter(item=>item.classId==='bone-gardener'&&item.status==='prototype');
+ const items=CATALOG.filter(item=>item.classId==='bone-gardener'&&item.tier===0&&item.status==='prototype');
  assert.deepEqual(items.map(item=>item.slot),['body','pants','robe','gloves','shoulders','boots']);
 });
 
 test('Mirror Duelist has six distinct fitted field pieces',()=>{
- const items=CATALOG.filter(item=>item.classId==='mirror-duelist'&&item.status==='prototype');
+ const items=CATALOG.filter(item=>item.classId==='mirror-duelist'&&item.tier===0&&item.status==='prototype');
  assert.deepEqual(items.map(item=>item.slot),['body','pants','robe','gloves','shoulders','boots']);
 });
 
@@ -113,7 +120,8 @@ test('Masterwork group equips only real pieces, preserving coat slot exclusions'
  assert.deepEqual(Object.keys(a).sort(),['body','boots','gloves','pants','shoulders']);
  assert.deepEqual(Object.keys(r).sort(),['boots','gloves','robe','shoulders']);
  assert([...Object.values(a),...Object.values(r)].every(id=>id.endsWith('-1')));
- assert.equal(gradeLoadout('mirror-duelist',1),null);
+ assert.deepEqual(gradeLoadout('mirror-duelist',1),{body:'mirror-duelist-body-1',pants:'mirror-duelist-pants-1',gloves:'mirror-duelist-gloves-1',shoulders:'mirror-duelist-shoulders-1',boots:'mirror-duelist-boots-1'});
+ assert.deepEqual(gradeLoadout('mirror-duelist',1,'robe'),{robe:'mirror-duelist-robe-1',gloves:'mirror-duelist-gloves-1',shoulders:'mirror-duelist-shoulders-1',boots:'mirror-duelist-boots-1'});
 });
 
 test('Tide Masterwork outfits exclude competing slots',()=>{
@@ -124,4 +132,83 @@ test('Tide Masterwork outfits exclude competing slots',()=>{
 test('Observatory Masterwork has a complete armor layout without switching field kit',()=>{
  assert.deepEqual(Object.keys(gradeLoadout('star-archivist',1)).sort(),['body','boots','gloves','pants','shoulders']);
  assert.equal(fieldLoadout('star-archivist').body,'star-archivist-body-0');
+});
+
+test('Greenbriar Masterwork exposes the fitted gear and coat options',()=>{
+ assert.deepEqual(Object.keys(gradeLoadout('thornrunner',1)).sort(),['body','boots','gloves','pants','shoulders']);
+ assert.equal(gradeLoadout('thornrunner',1,'robe').robe,'thornrunner-robe-1');
+ assert.equal(fieldLoadout('thornrunner').body,'thornrunner-body-0');
+});
+
+test('Carillon Masterwork fits a matching split coat and a separate chaps layout',()=>{
+ const kit=CATALOG.filter(item=>item.classId==='bell-keeper'&&item.tier===1);
+ assert.deepEqual(kit.filter(i=>i.status==='prototype').map(i=>i.slot),SLOTS);
+ assert.deepEqual(Object.keys(gradeLoadout('bell-keeper',1)).sort(),['body','boots','gloves','pants','shoulders']);
+ assert.deepEqual(Object.keys(gradeLoadout('bell-keeper',1,'robe')).sort(),['boots','gloves','robe','shoulders']);
+ assert.equal(fieldLoadout('bell-keeper').body,'bell-keeper-body-0');
+});
+
+test('Whitepass Masterwork exposes two independent outfit layouts',()=>{
+ const kit=CATALOG.filter(i=>i.classId==='frost-shepherd'&&i.tier===1);
+ assert.deepEqual(kit.filter(i=>i.status==='prototype').map(i=>i.slot),SLOTS);
+ assert.deepEqual(Object.keys(gradeLoadout('frost-shepherd',1)).sort(),['body','boots','gloves','pants','shoulders']);
+ assert.deepEqual(Object.keys(gradeLoadout('frost-shepherd',1,'robe')).sort(),['boots','gloves','robe','shoulders']);
+});
+
+test('Sun Exile Eclipsed Sun exposes distinct fitted courtwear and travel layers',()=>{
+ const kit=CATALOG.filter(i=>i.classId==='sun-exile'&&i.tier===1);
+ assert.deepEqual(kit.filter(i=>i.status==='prototype').map(i=>i.slot),SLOTS);
+ assert.deepEqual(Object.keys(gradeLoadout('sun-exile',1)).sort(),['body','boots','gloves','pants','shoulders']);
+ assert.deepEqual(Object.keys(gradeLoadout('sun-exile',1,'robe')).sort(),['boots','gloves','robe','shoulders']);
+});
+
+ test('featured masterwork names are shown without changing equip IDs',()=>{
+ const jackets=['Kilnmaster Jacket','Mirror Court Doublet','Dawn Prism Vest','Laurel Pilgrim Woven Wrap','Breakwater Wool Jacket'];
+ const classes=['ember-smith','mirror-duelist','glass-oracle','hollow-monk','salt-marshal'];
+ assert.deepEqual(classes.map(c=>CATALOG.find(i=>i.id===c+'-body-1').name),jackets);
+ assert.equal(CATALOG.find(i=>i.id==='salt-marshal-body-0').name,'Field Salt Marshal Jacket');
+ });
+
+test('Ash Regent can use the bodice and trousers or the vented robe',()=>{
+ const pattern=CATALOG.filter(i=>i.classId==='cinder-witch'&&i.tier===1&&i.status==='prototype');
+ assert.deepEqual(pattern.map(i=>i.slot),SLOTS);
+ assert(pattern.every(i=>i.name.startsWith('Ash Regent ')));
+ assert.deepEqual(gradeLoadout('cinder-witch',1,'armor'),{body:'cinder-witch-body-1',pants:'cinder-witch-pants-1',gloves:'cinder-witch-gloves-1',shoulders:'cinder-witch-shoulders-1',boots:'cinder-witch-boots-1'});
+ assert.deepEqual(gradeLoadout('cinder-witch',1,'robe'),{robe:'cinder-witch-robe-1',gloves:'cinder-witch-gloves-1',shoulders:'cinder-witch-shoulders-1',boots:'cinder-witch-boots-1'});
+});
+
+test('Rootwarden wears six piece designs independently in mixed loadouts',()=>{
+ const pieces=CATALOG.filter(i=>i.classId==='bone-gardener'&&i.tier===1&&i.status==='prototype');
+ assert.deepEqual(pieces.map(i=>i.slot),SLOTS);
+ const kit=gradeLoadout('bone-gardener',1);
+ assert.deepEqual(equip(kit,{slot:'boots',id:'frost-shepherd-boots-1'}),{...kit,boots:'frost-shepherd-boots-1'});
+ assert.deepEqual(gradeLoadout('bone-gardener',1,'robe'),{robe:'bone-gardener-robe-1',gloves:'bone-gardener-gloves-1',shoulders:'bone-gardener-shoulders-1',boots:'bone-gardener-boots-1'});
+});
+
+test('Tribunal offers its separate linen pieces and pleated robe as gear',()=>{
+ const items=CATALOG.filter(i=>i.classId==='ivory-arbiter'&&i.tier===1&&i.status==='prototype');
+ assert.deepEqual(items.map(i=>i.slot),SLOTS);
+ assert.deepEqual(gradeLoadout('ivory-arbiter',1,'robe'),{robe:'ivory-arbiter-robe-1',gloves:'ivory-arbiter-gloves-1',shoulders:'ivory-arbiter-shoulders-1',boots:'ivory-arbiter-boots-1'});
+});
+
+test('the Morrowtide mantle and separate jacket use independent accessory slots',()=>{
+ const items=CATALOG.filter(i=>i.classId==='reef-weaver'&&i.tier===1&&i.status==='prototype');
+ assert.deepEqual(items.map(i=>i.slot),SLOTS);
+ const coat=gradeLoadout('reef-weaver',1,'robe');
+ assert.deepEqual(coat,{robe:'reef-weaver-robe-1',gloves:'reef-weaver-gloves-1',shoulders:'reef-weaver-shoulders-1',boots:'reef-weaver-boots-1'});
+ assert.equal(equip(coat,{slot:'shoulders',id:'salt-marshal-shoulders-1'}).robe,'reef-weaver-robe-1');
+});
+
+test('Nocturne admits each piece and the concert robe stays a separate preset',()=>{
+ const rows=CATALOG.filter(i=>i.classId==='moon-cantor'&&i.tier===1&&i.status==='prototype');
+ assert.deepEqual(rows.map(i=>i.slot),SLOTS);
+ assert.deepEqual(gradeLoadout('moon-cantor',1,'robe'),{robe:'moon-cantor-robe-1',gloves:'moon-cantor-gloves-1',shoulders:'moon-cantor-shoulders-1',boots:'moon-cantor-boots-1'});
+});
+
+test('the two featured silk dresses remain interchangeable robe items',()=>{
+ for(const id of ['glass-oracle-robe-2','cinder-witch-robe-2']){
+  const item=CATALOG.find(x=>x.id===id);
+  assert.equal(item.status,'prototype');
+  assert.deepEqual(equip({body:'base',pants:'base',gloves:'g'},item),{robe:id,gloves:'g'});
+ }
 });

@@ -1,9 +1,11 @@
+import {LIGHT_PRESETS} from './lighting-presets.mjs';
 import * as T from 'three';
 import {installStudioLight} from './studio-light.mjs';
 import {makeFootContact} from './stage-contact.mjs';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {CLASSES,CATALOG,SLOTS,equip,fieldLoadout,gradeLoadout} from './catalog.mjs';
 import {BODIES,FACES,HAIR,SKIN,FACIAL_HAIR,EYE_TONES,buildAvatar} from './avatar.mjs';
+import {CHARACTER_STYLES} from './appearance.mjs';
 import {DEFAULT_LOADOUT,encodeLoadout,decodeLoadout} from './loadout.mjs';
 const q=s=>document.querySelector(s),mount=q('#view'),status=q('#status');
 const state={...DEFAULT_LOADOUT,kit:{},walk:false};
@@ -23,6 +25,18 @@ installStudioLight(scene,renderer);
 const floor=new T.Mesh(new T.PlaneGeometry(25,25),new T.MeshStandardMaterial({color:0x191e20,roughness:.94}));floor.rotation.x=-Math.PI/2;floor.position.y=-.02;floor.receiveShadow=true;scene.add(floor);
 const pedestal=new T.Mesh(new T.CylinderGeometry(.53,.56,.068,96),new T.MeshStandardMaterial({color:0x353e41,roughness:.72,metalness:.08}));pedestal.position.y=-.034;pedestal.receiveShadow=true;scene.add(pedestal);
 
+const lightSelect=q('#lighting');
+function applyLight(name){
+ const look=LIGHT_PRESETS[name];if(!look)return;
+ key.color.setHex(look.key[0]);key.intensity=look.key[1];key.position.fromArray(look.key,2);
+ rim.color.setHex(look.rim[0]);rim.intensity=look.rim[1];rim.position.fromArray(look.rim,2);
+ hemi.color.setHex(look.hemi[0]);hemi.groundColor.setHex(look.hemi[1]);hemi.intensity=look.hemi[2];
+ scene.background.setHex(look.bg);scene.fog.color.setHex(look.bg);scene.environmentIntensity=look.env;
+ floor.material.color.setHex(look.floor);pedestal.material.color.setHex(look.pedestal);
+ renderer.toneMappingExposure=look.exposure;document.body.dataset.lighting=name;
+}
+lightSelect.onchange=()=>applyLight(lightSelect.value);
+applyLight(lightSelect.value);
 const contact=makeFootContact(scene);
 let avatar,framing='body',previewHead;
 const headAt=new T.Vector3(),lookupTarget=new T.Vector3(),oldTarget=new T.Vector3(),headBounds=new T.Box3(),heading=new T.Vector3();
@@ -74,7 +88,23 @@ function refresh(){
  document.body.dataset.kit=JSON.stringify(state.kit);
 }
 const char=q('#character');
-label('Body preset','body',Object.entries(BODIES).map(([id,shape])=>[id,shape.label]),char,v=>{state.body=v;refresh();});
+function useStyle(style,dress=false){
+ const {label,ensemble,...values}=style;Object.assign(state,values);
+ if(dress){const item=available.find(i=>i.id===ensemble);if(item){const prefix=item.classId;state.kit={robe:item.id,boots:prefix+'-boots-1'};}}
+ refresh();
+}
+label('Body preset','body',Object.entries(BODIES).map(([id,shape])=>[id,shape.label]),char,v=>{
+ const before=CHARACTER_STYLES[state.body]??DEFAULT_LOADOUT;
+ const untouched=state.face===before.face&&state.hair===before.hair&&state.hue===before.hue;
+ state.body=v;
+ if(untouched&&CHARACTER_STYLES[v])useStyle(CHARACTER_STYLES[v]);else refresh();
+});
+const featured=document.createElement('div');featured.setAttribute('role','group');featured.setAttribute('aria-label','Featured women');
+for(const style of Object.values(CHARACTER_STYLES)){
+ const button=document.createElement('button');button.type='button';button.textContent=style.label;
+ button.onclick=()=>useStyle(style,true);featured.append(button);
+}
+char.append(featured);
 label('Face','face',Object.keys(FACES).map(x=>[x,x]),char,v=>{state.face=v;refresh();});
 label('Hair','hair',HAIR.map(x=>[x,x]),char,v=>{state.hair=v;refresh();}).value=state.hair;
 label('Facial hair','facialHair',FACIAL_HAIR.map(x=>[x,x]),char,v=>{state.facialHair=v;refresh();});

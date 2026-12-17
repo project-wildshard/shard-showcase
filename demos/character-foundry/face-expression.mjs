@@ -10,7 +10,7 @@ export function expressionAt(phase,walking=false){
  const corner=ease(.5+.5*Math.sin(phase*.29-1.77),.57,.99)*(walking?.21:1);
  return {brow,corner};
 }
-export function bindExpression(geometry,brows=[]){
+export function bindExpression(geometry,brows=[],calmSmile=0){
  const position=geometry.getAttribute('position'),raw=position.array,targets=[];
  for(let i=0;i<raw.length;i+=3){
   const x=raw[i],y=raw[i+1],z=raw[i+2],ax=Math.abs(x),side=Math.sign(x);
@@ -23,7 +23,7 @@ export function bindExpression(geometry,brows=[]){
  }
  let priorB=-1,priorC=-1;
  return (phase,walk)=>{
-  const {brow,corner}=expressionAt(phase,walk);
+  const express=expressionAt(phase,walk),brow=express.brow,corner=Math.max(calmSmile,express.corner);
   if(Math.abs(brow-priorB)<.012&&Math.abs(corner-priorC)<.012)return false;
   priorB=brow;priorC=corner;
   for(const t of targets){
