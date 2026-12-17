@@ -70,3 +70,27 @@ camera, and a lens built for two aspects needs checking in both.
 
 The two blind reviewers started at `e932bcd`: Opus on port 5452, Codex
 on 5453.
+
+## The blind drafts
+
+Opus scored V2 6.71 and Codex 7.12. That's a big jump from R1's 5.84,
+where both reviewers stalled in the first fifteen minutes, short of
+the board. This time both reached the end. Both loved the flying, and
+both called it the game. Codex gave the town banking on its line a 9
+for signature moment. Opus found the look (gold against plum) and
+Kitewick as a hub near shipping quality.
+
+The gaps Opus found are what keeps polish lowest, at 5.83:
+- edges that drop you, and two places to get stuck, one under the
+  Orchard bridge;
+- a camera that buries itself in walls and in Harrow;
+- light melee against an 8,712 HP boss;
+- an ending that is only a toast, and no day, night or weather.
+
+Neither reviewer could make the restart bug from NEXT.md happen: the
+save held through a hard kill and through an ordinary restart.
+
+One slip of mine: I told reviewers to read NEXT.md for what to check.
+It has one line quoting the room's own score of an earlier V2 build
+(7.24), and Codex saw it. The merger was told so, and checks that
+Codex's high scores rest on play.
