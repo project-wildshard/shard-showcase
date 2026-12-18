@@ -125,18 +125,22 @@ function resize(){renderer.setSize(stage.clientWidth,stage.clientHeight,false);c
 new ResizeObserver(resize).observe(stage);
 document.querySelectorAll('[data-style]').forEach(x=>x.onclick=()=>choose(Number(x.dataset.style)));
 document.querySelectorAll('[data-camera]').forEach(x=>x.onclick=()=>spot(x.dataset.camera));
+document.querySelectorAll('[data-step]').forEach(x=>x.onclick=()=>translateCamera(0,.30*Number(x.dataset.step)));
 window.addEventListener('keydown',e=>{if(/^Key[WASD]$/.test(e.code)){keys.add(e.code);e.preventDefault();}});
 window.addEventListener('keyup',e=>keys.delete(e.code));window.addEventListener('blur',()=>keys.clear());
 stage.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];stage.setPointerCapture(e.pointerId);});
 stage.addEventListener('pointermove',e=>{if(!drag)return;yaw-=(e.clientX-drag[0])*.0045;pitch=T.MathUtils.clamp(pitch-(e.clientY-drag[1])*.0045,-.99,.82);drag=[e.clientX,e.clientY];cam.rotation.set(pitch,yaw,0,'YXZ');dirty=true;});
 stage.addEventListener('pointerup',()=>drag=null);stage.addEventListener('pointercancel',()=>drag=null);
+function translateCamera(forward,lateral){
+ ahead.set(-Math.sin(yaw),0,-Math.cos(yaw));side.set(Math.cos(yaw),0,-Math.sin(yaw));
+ cam.position.addScaledVector(ahead,forward).addScaledVector(side,lateral);
+ cam.position.x=T.MathUtils.clamp(cam.position.x,-1.97,1.97);
+ cam.position.z=T.MathUtils.clamp(cam.position.z,-2.08,2.09);
+ dirty=true;
+}
 function tick(t){
  const dt=Math.min(.08,(t-last)/1000||0);last=t;
- if(keys.size){
-  ahead.set(-Math.sin(yaw),0,-Math.cos(yaw));side.set(Math.cos(yaw),0,-Math.sin(yaw));
-  cam.position.addScaledVector(ahead,(+keys.has('KeyW')-keys.has('KeyS'))*1.1*dt).addScaledVector(side,(+keys.has('KeyD')-keys.has('KeyA'))*dt);
-  cam.position.x=T.MathUtils.clamp(cam.position.x,-1.97,1.97);cam.position.z=T.MathUtils.clamp(cam.position.z,-2.08,2.09);dirty=true;
- }
+ if(keys.size)translateCamera((+keys.has('KeyW')-keys.has('KeyS'))*1.1*dt,(+keys.has('KeyD')-keys.has('KeyA'))*dt);
  if(dirty){composite.render();dirty=false;frame++;}
  requestAnimationFrame(tick);
 }
