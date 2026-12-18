@@ -75,18 +75,21 @@ function make(n){
  buildStudyLayout(T,room,palette,n);
  shade(room,l.contrast??.60,n);shade(exterior,(l.contrast??.60)*.54,n);
  addMorningDepth(T,sc,room,n,l.haze??0xb9cde4,[0x2b77c5,0x3d93da,0x7899df,0x176fd8][n]);
- sc.environment=env.texture;sc.environmentIntensity=[.22,.28,.27,.19][n];
+ sc.environment=env.texture;sc.environmentIntensity=[.16,.25,.23,.14][n];
  sc.background=new T.Color(l.sky??0x85b5e8);sc.fog=new T.FogExp2(l.haze??0xb7ccdf,n===2?.022:.015);
- const key=new T.DirectionalLight([0xffbb7a,0xffd0a0,0xffcfaa,0xffb573][n],[5.12,4.62,4.15,5.38][n]);
+ // Shoot a distinct sunrise through each real opening. Sideward in the
+ // indigo opening, into the desk in the oak room, softer on the lilac
+ // bedding, and sharply across the floorboards in cobalt.
+ const key=new T.DirectionalLight([0xffbb80,0xffc98e,0xffd6b2,0xffb46e][n],[5.90,5.05,4.62,6.08][n]);
  const headings=[
-  [1.91,4.39,-6.20],[-2.59,4.17,-6.66],[-.66,4.32,-6.85],[2.28,4.47,-6.14]
+  [3.01,3.78,-6.20],[-3.15,3.96,-6.66],[1.35,3.92,-6.85],[2.56,4.55,-6.14]
  ];
  key.position.fromArray(headings[n]);
  key.target.position.set(.18,.56,.50);key.castShadow=true;key.shadow.mapSize.set(2048,2048);
  Object.assign(key.shadow.camera,{left:-4.6,right:4.6,top:4.6,bottom:-4.6,near:.25,far:23});
- key.shadow.normalBias=.0057;key.shadow.bias=-.000075;key.shadow.radius=[2.15,3.1,3.85,1.75][n];
- const hemi=new T.HemisphereLight(l.fill??0xc5d6f4,n===1?0xae834f:0x847680,[.464,.56,.61,.455][n]);
- const bounce=new T.PointLight(n===1?0xffdcad:n===2?0xe2c5ff:0xffdbba,n===2?1.59:1.29,5,2);
+ key.shadow.normalBias=.0057;key.shadow.bias=-.000075;key.shadow.radius=[1.75,3.45,4.35,1.35][n];
+ const hemi=new T.HemisphereLight(l.fill??0xc5d6f4,n===1?0xae834f:0x847680,[.403,.52,.58,.375][n]);
+ const bounce=new T.PointLight(n===1?0xffdcad:n===2?0xe2c5ff:0xffdbba,[.73,1.04,1.30,.71][n],5,2);
  bounce.position.set(-.49,.72,-1.55);
  const fill=new T.PointLight(l.fill??0x9bb8fb,.21,5,2);fill.position.set(.37,1.98,-1.86);
  sc.add(key,key.target,hemi,bounce,fill);
