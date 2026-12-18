@@ -112,10 +112,15 @@ enough for now".
   its weather and time of day, its best fights and its boss. The lane
   lists them first (`docs/media/trailer/TRAILER-30.md`) and the cut
   covers at least 80% of the list.
-- **B27** It shows **the tech**: scale (a long view that shows the
-  draw distance), light (a sunset, a night with lamps, a storm),
-  water or particles at their best, many things moving at once. A
-  viewer should think "this runs in a browser?".
+- **B27** It shows **how much game there is**. Jake, 2026-12-18:
+  *"'three shot' as in not a one shot prompt like a V2/V3 like a one
+  shot promtp with some bonus"*. Each room was made from a few prompts,
+  and the viewer should think "wow, a few prompts made *this*?". So
+  the cut shows breadth (many places, systems, mounts, foes and set
+  pieces, never one thing twice) and finish (a sunset, a lit night, a
+  storm, water and particles at their best, many things moving at
+  once, a long view of the whole zone). It never looks like a tech
+  demo of one feature.
 - **B28** The pace builds: the last ten seconds are faster and bigger
   than the first ten.
 
