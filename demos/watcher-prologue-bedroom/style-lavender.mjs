@@ -55,18 +55,25 @@ export function buildStyle(T,ctx){
  const wCount=[0x9c80ba,0xb694c8,0xd6afe4,0xbfaae3,0xe9cdec,0xd6c7ee];
  function tree(x,z,y,sz,q,n,flower=false){
   tube(group,'Leaning deciduous trunk',[[x,y,z],[x+.11*sz,y+.6*sz,z-.14*sz],[x-.05*sz,y+1.41*sz,z],[x+.24*sz,y+1.78*sz,z-.18*sz]],.052*sz,mat.cedar);
-  for(let j=0;j<3;j++){
-   const a=j*2.399963+q,l=.73*sz;
-   tube(group,'Forked canopy branch',[[x+.06*sz,y+.65*sz,z],[x+Math.cos(a)*l*.48,y+1.14*sz,z+Math.sin(a)*l*.48],[x+Math.cos(a)*l,y+1.57*sz,z+Math.sin(a)*l]],.024*sz,mat.cedar,7);
+  const forks=[];
+  for(let j=0;j<6;j++){
+   const a=j*2.399963+q,l=(.53+seed(j,q)*.38)*sz, hx=x+Math.cos(a)*l, hz=z+Math.sin(a)*l*.76, hy=y+(1.22+.55*seed(q,j))*sz;
+   const mid=[x+Math.cos(a)*l*.52,hy-.19*sz,z+Math.sin(a)*l*.36];
+   tube(group,'Tapered angled canopy fork',[[x+.04*sz,y+(.48+j*.042)*sz,z],mid,[hx,hy,hz]],.026*sz,mat.cedar,7);
+   forks.push([hx,hy,hz,a]);
+   const side=(j%2===0?1:-1)*.44;
+   tube(group,'Exposed fine twig',[mid,[hx,hy,hz],[hx+Math.cos(a+side)*.25*sz,hy+.17*sz,hz+Math.sin(a+side)*.25*sz]],.010*sz,mat.cedar,7);
   }
   for(let i=0;i<n;i++){
-   const a=i*2.399963+q,v=seed(q,i),r=sz*(.22+.73*Math.sqrt(v)),u=sz*(.29+seed(i,q)*.34),
-      lx=x+Math.cos(a)*r,ly=y+(.77+seed(i,q+1)*1.02+(1-v)*.39)*sz,lz=z+Math.sin(a)*r*.83;
-   batch('Sculpted soft-canopy clumps',leafPuffG,lx,ly,lz,u,u*(.66+.28*v),u*.94,mat.leaves,.23*i,.33*i,0,pCount[Math.floor(seed(i,q+3)*pCount.length)]);
-   if(q<40)for(let b=0;b<8;b++){
-    const az=b*2.399963+a,h=(seed(i,b+38)-.50)*1.68,rr=Math.sqrt(1-h*h)*(.94+.04*seed(i*8+b,q));
-    const leafScale=.065+.033*seed(b,i);
-    batch('Sculpted individual crown leaves',petalG,lx+Math.sin(az)*u*rr,ly+h*u*(.66+.28*v),lz+Math.cos(az)*u*rr*.94,leafScale*sz,leafScale*sz,.35*leafScale*sz,mat.ivy,-.65+1.4*h,az,rr*1.6,pCount[(i+3*b)%pCount.length]);
+   const [fx,fy,fz,fa]=forks[i%forks.length];
+   const a=i*2.399963+q,v=seed(q,i),r=sz*(.10+.33*v),u=sz*(.143+seed(i,q)*.155),
+      lx=fx+Math.cos(a)*r,ly=fy+(-.21+seed(i,q+1)*.65)*sz,lz=fz+Math.sin(a)*r*.87;
+   batch('Layered flattened inner leaf sprays',leafPuffG,lx,ly,lz,u,u*(.38+.29*v),u*.72,mat.leaves,.12*Math.sin(i),fa,.23*Math.cos(i),pCount[Math.floor(seed(i,q+3)*pCount.length)]);
+   const blades=q<40?33:13;
+   for(let b=0;b<blades;b++){
+    const az=b*2.399963+a,h=(seed(i+q,b+38)-.49)*1.65,rr=Math.sqrt(1-h*h)*(.69+.65*seed(i*43+b,q));
+    const leafScale=.040+.039*seed(b,i);
+    batch('Individual canopy leaf with ridged fold',petalG,lx+Math.sin(az)*u*rr,ly+h*u*.72,lz+Math.cos(az)*u*rr*.80,leafScale*sz,leafScale*sz*.84,.38*leafScale*sz,mat.ivy,-.65+1.4*h,az,rr*1.6,pCount[(i+3*b)%pCount.length]);
    }
    if(flower&&seed(i,q+5)>.25){
     const l=.14+.18*seed(q,i+1);
@@ -139,16 +146,19 @@ export function buildStyle(T,ctx){
  house(7.24,3.23,-23.10,3.21,2.45,2.54,2);
  house(-5.22,.11,-16.20,3.52,2.42,2.29,2);
  house(12.20,2.33,-20.6,3.74,2.83,2.27,0);
- tree(2.96,-4.95,-2.24,1.23,27,31,true);
- tree(-4.84,-6.37,-2.34,1.83,20,27,false);
- tree(4.77,-7.74,-2.4,1.81,29,24,false);
+ tree(2.37,-4.65,-2.27,1.13,27,35,true);
+ tree(-4.98,-6.37,-2.34,1.58,20,31,false);
+ tree(4.96,-7.74,-2.4,1.61,29,31,false);
  tree(-1.3,-10.66,-.41,1.53,35,23,true);
  tree(8.8,-12.40,-.36,1.74,32,27,false);
  tree(5,-16.2,1.06,1.92,39,25,false);
  tree(-5.89,-18.56,1.72,1.89,48,22,false);
  for(let i=0;i<56;i++){
   const x=-25+seed(i,37)*54,y=2.6+seed(i,83)*2.15,z=-24-seed(i,63)*10,sz=.8+seed(i,18)*1.30;
-  batch('Distant tree crowns in rounded silhouettes',leafPuffG,x,y,z,sz,sz*(.82+seed(i,19)*.38),sz*.86,mat.leaves,.02*i,seed(i,20),0,pCount[i%pCount.length]);
+  for(let j=0;j<8;j++){
+   const a=j*2.399963, r=.22+seed(j,i)*.51, h=.33+seed(i,j+23)*.42;
+   batch('Layers of muted ridge foliage',leafPuffG,x+sz*r*Math.cos(a),y+sz*h,z+sz*r*Math.sin(a),sz*(.31+seed(i,j)*.22),sz*(.18+.29*h),sz*.40,mat.leaves,.10*i,a,.22*Math.sin(j),pCount[(i+j)%pCount.length]);
+  }
  }
  const ridge=new T.Mesh(new T.IcosahedronGeometry(1,3),mat.sil);ridge.scale.set(33,9,10);ridge.position.set(0,-.4,-42);group.add(ridge);
  // Smooth-union field of elliptical volume lobes, surfaced with marching
