@@ -184,3 +184,14 @@ The board shows all eighteen briefs.
 
 ZR28 and A51 are closed. The Sky Reach R2 captures join Dunes and
 Nalati in `tmp/zone-review/` until Jake has read the reviews (ZR26).
+
+## On the way out
+
+Four leftovers got a home:
+- **FM21** holds the re-shoot's kit lessons.
+- **ZR26** now names the Sky Reach R2 evidence too (616 MB in all).
+- **ZR29** holds Jake's pick on a true night against the wind clock.
+  I recommend the clock.
+- **REVIEWER-BRIEF.md** has a new rule: a room's own docs can quote a
+  score, so skim past those lines, and say so in your draft if you saw
+  one. That's this round's NEXT.md slip, fixed for the next one.

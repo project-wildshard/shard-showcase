@@ -21,6 +21,10 @@ unless absolute.
   `RUBRIC.md` and `WHAT-GOOD-LOOKS-LIKE.md`: no other `opus.md`,
   `codex.md` or `REVIEW.md`, for this zone or any other. Don't read
   the zone review plan, `project/brainstorms/` or `project/journal/`.
+- **Room docs can quote a score.** A room's own `NEXT.md`, plans or
+  release notes sometimes cite an earlier score of the zone (its own
+  review or one of ours). Skim past any line with a score in it; if
+  you saw one, say so in your draft's header and score from play only.
 - **Never edit the zone's repo.** No commits, no file writes, no
   `pnpm install` in it, no pushes. `git fetch` is fine.
 - Everything you write goes to two places: your draft (below) and
