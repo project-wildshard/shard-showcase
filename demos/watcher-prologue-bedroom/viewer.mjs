@@ -11,6 +11,7 @@ import {buildDressing} from './dressing.mjs';
 import {buildCurtains} from './curtains.mjs';
 import {buildExterior} from './exterior.mjs';
 import {finishRoom} from './atmosphere.mjs';
+import {buildAnimeLook} from './anime-look.mjs';
 
 const view=document.getElementById('view'),message=document.getElementById('status');
 const renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
@@ -43,6 +44,7 @@ if(bag){bag.position.x=-.52;bag.position.z=-1.74;bag.rotation.y=.23;}
 const curtains=buildCurtains(T);curtains.position.z+=.121;room.add(curtains);
 finishRoom(room);
 const exterior=buildExterior(T);scene.add(exterior);
+const anime=buildAnimeLook(scene,room,exterior);
 const sun=new T.DirectionalLight(0xffc58e,4.5);
 sun.position.set(-2.10,4.95,-5.58);sun.target.position.set(.64,.10,.13);
 sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
@@ -68,12 +70,19 @@ if(options.has('clean'))document.body.classList.add('clean');
 function resize(){renderer.setSize(view.clientWidth,view.clientHeight,false);composer.setSize(view.clientWidth,view.clientHeight);ambientOcclusion.setSize(Math.min(1040,view.clientWidth),Math.min(680,view.clientHeight));camera.aspect=view.clientWidth/Math.max(1,view.clientHeight);camera.updateProjectionMatrix();dirty=true;}
 new ResizeObserver(resize).observe(view);resize();
 function updateTime(v){
- night=v;
- sun.intensity=v?0:4.5;sky.intensity=v?.074:.31;broad.intensity=v?.10:1.80;
+ night=v;anime.setNight(v);
+ const styled=anime.isAnime;
+ sun.color.set(styled?0xffaf6f:0xffc58e);
+ sky.color.set(styled?0x829dff:0xb4cdeb);sky.groundColor.set(styled?0x7a687f:0x795a4b);
+ broad.color.set(styled?0xa4baff:0xc3ddff);
+ dayShade.color.set(styled?0x9aabff:0xd3e2f7);
+ sun.shadow.radius=styled?1.65:3.15;
+ scene.fog.density=styled?.015:.022;
+ sun.intensity=v?0:(styled?4.35:4.5);sky.intensity=v?.074:(styled?.45:.31);broad.intensity=v?.10:(styled?1.32:1.80);
  bounce.intensity=v?.16:.91;dayShade.intensity=v?.016:.089;nightTone.intensity=v?2.75:0;
  readingLight.intensity=v?4.0:0;ceilingShell.emissiveIntensity=v?.18:0;
  scene.environmentIntensity=v?.077:.24;scene.background.set(v?0x313d58:0xbfd6e9);scene.fog.color.set(v?0x465572:0xceddea);
- renderer.toneMappingExposure=v?1.22:1.20;renderer.shadowMap.needsUpdate=true;dirty=true;
+ renderer.toneMappingExposure=v?1.22:(styled?1.17:1.20);renderer.shadowMap.needsUpdate=true;dirty=true;
 }
 function status(text){
  message.hidden=false;message.textContent=text;
@@ -99,6 +108,9 @@ function walk(){
  dirty=true;
 }
 document.getElementById('walk').onclick=walk;
+const styleButton=document.getElementById('style');
+function setStyle(value){anime.setAnime(value);styleButton.setAttribute('aria-pressed',String(value));styleButton.textContent=value?'Anime shading':'Natural shading';updateTime(night);}
+styleButton.onclick=()=>setStyle(!anime.isAnime);
 const solids=[
  {id:'bed',x0:-1.80,x1:-.65,z0:-1.97,z1:.47},
  {id:'desk',x0:1.49,x1:2.16,z0:-1.49,z1:.13},
@@ -114,6 +126,7 @@ function step(dx,dz){
  if(isOpen(p.x,p.z+dz))p.z+=dz;
  dirty=true;
 }
+function surveyLook(heading,elevation){walking=true;yaw=heading;pitch=elevation;dirty=true;}
 function readBook(){
  if(walking&&Math.hypot(camera.position.x-1.68,camera.position.z+.59)>1.16){status('Move closer to the desk.');return false;}
  setShot('book');read=true;
@@ -161,6 +174,7 @@ function tick(t){
  if(dirty){composer.render();dirty=false;frame++;}
  requestAnimationFrame(tick);
 }
+setStyle(!options.has('natural'));
 setShot(Object.hasOwn(modes,options.get('shot'))?options.get('shot'):'door');requestAnimationFrame(tick);
-window.watcher={setShot,walk,readBook,step,isOpen,updateTime,snapshot:()=>({current,night,walking,read,frame,camera:camera.position.toArray(),objects:room.getObjectsByProperty('isMesh',true).length,exterior:exterior.getObjectsByProperty('isMesh',true).length,book:book.userData.assetId})};
+window.watcher={setShot,walk,readBook,step,isOpen,updateTime,setStyle,surveyLook,snapshot:()=>({current,night,walking,read,frame,anime:anime.isAnime,shadedMaterials:anime.count,camera:camera.position.toArray(),objects:room.getObjectsByProperty('isMesh',true).length,exterior:exterior.getObjectsByProperty('isMesh',true).length,book:book.userData.assetId})};
 document.body.dataset.ready='true';
