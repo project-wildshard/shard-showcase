@@ -252,9 +252,67 @@ export function buildStudyLayout(T, room, p, i){
  reloc('Fold-flat wired headphones',1.601,-.743,.781);
  reloc('Compact independent alarm clock',1.94,-1.43,.79);
  reloc('School daypack | twill & webbing',-.754,-1.83,.018,.23);
- const bkg=study.getObjectByName('Ivory hinged study lamp');
- if(bkg){
-  const g=new T.Group();g.rotation.y=-Math.PI/2;g.position.set(-.29,.018,-2.895);g.add(bkg);room.add(g);
+ // Four functional desk lamps, each designed with its own structure,
+ // sculpted shade cavity, wire and warm spot aimed at the work surface.
+ const lamp=new T.Group();lamp.name=['Graphite and cream architect lamp','Teal banker lamp','Porcelain lilac cone table lamp','Cobalt folded task lamp'][i];
+ lamp.position.set(1.908,.774,-1.286);room.add(lamp);
+ const shell=mat([0xe0d1b3,0x317b78,0xbab0d9,0x344e91][i],i===1?.32:.50,{metalness:i===1?.21:.09});
+ const hardware=mat([0x3f454e,0xb18a58,0xb2a6b8,0x3d4559][i],.38,{metalness:.48});
+ const diffuser=mat(0xffdfad,.38,{emissive:0xffc47d,emissiveIntensity:.92});
+ const cyl=(name,r1,r2,h,x,y,z,m,segments=30)=>solid(name,new T.CylinderGeometry(r1,r2,h,segments),m,x,y,z,lamp);
+ const curveLamp=(name,ps,r,m)=>solid(name,new T.TubeGeometry(new T.CatmullRomCurve3(ps.map(v=>vec(...v))),24,r,8),m,0,0,0,lamp);
+ const shade=(profile,head,throwDir,details)=>{
+  const pod=new T.Group();pod.position.set(...head);
+  pod.quaternion.setFromUnitVectors(vec(0,-1,0),vec(...throwDir).normalize());lamp.add(pod);
+  const points=profile.map(v=>new T.Vector2(...v));
+  solid('Continuous shade wall and folded lip',new T.LatheGeometry(points,details),shell,0,0,0,pod);
+  solid('Recessed warm glass lens',new T.CylinderGeometry(profile[0][0]*.89,profile[0][0]*.89,.007,details),diffuser,0,.018,0,pod);
+  const beam=new T.SpotLight([0xffca88,0xffd39b,0xffd9ad,0xffc787][i],[1.55,1.22,1.15,1.56][i],.79,.71,.6,2);
+  beam.name='Study lamp warm cone';beam.position.set(0,.021,0);beam.target.position.set(0,-1,0);pod.add(beam,beam.target);
+  return pod;
+ };
+ if(i===0){
+  b('Weighted architect foot',.154,.023,.128,0,.013,0,hardware,lamp,.013);
+  const A=[0,.027,0],B=[.006,.245,-.030],C=[-.215,.366,.036],D=[-.290,.341,.059];
+  for(const z of [-.017,.017]){
+   for(const [j,[from,to]] of [[A,B],[B,C]].entries()){
+    post(j?'Paired upper arm':'Paired lower arm',from.map((v,k)=>k===2?v+z:v),to.map((v,k)=>k===2?v+z:v),.008,shell,lamp);
+   }
+  }
+  for(const [x,y,z] of [A,B,C])post('Exposed barrel pivot',[x,y,z-.031],[x,y,z+.031],.019,hardware,lamp);
+  post('Short swivel joint',C,D,.010,hardware,lamp);
+  const pod=shade([[.072,0],[.075,.005],[.069,.025],[.042,.068],[.021,.085],[.018,.078],[.037,.058],[.066,.008]],[-.320,.274,.073],[-.49,-1,.17],42);
+  const orange=mat(0xb8582b,.54);
+  for(const x of [-.012,0,.012])b('Orange enamel accent',.006,.021,.0015,x,.048,.049,orange,pod,.001);
+ }else if(i===1){
+  cyl('Weighted bronze plinth',.072,.081,.020,0,.013,0,hardware);
+  cyl('Turned bronze collar',.028,.037,.022,0,.035,0,hardware);
+  curveLamp('Swept brass banker neck',[[0,.039,0],[0,.188,-.008],[-.035,.263,.002],[-.108,.263,.012]],.012,hardware);
+  const pod=shade([[.068,0],[.073,.007],[.068,.036],[.052,.056],[.021,.063],[.018,.058],[.044,.047],[.062,.006]],[-.117,.216,.023],[-.26,-1,.11],42);
+  pod.scale.set(1,1,1.63);
+  for(const z of [-.090,.090])solid('Brass end cap',new T.SphereGeometry(.019,18,12),hardware,0,.035,z,pod);
+ }else if(i===2){
+  const body=mat(0xc3aece,.35);
+  solid('Thrown porcelain foot',new T.LatheGeometry([[.001,0],[.06,0],[.068,.020],[.064,.041],[.047,.065],[.025,.078],[.016,.095],[.001,.095]].map(v=>new T.Vector2(...v)),36),body,0,0,0,lamp);
+  cyl('Pale metallic stem',.008,.008,.163,0,.160,0,hardware);
+  shade([[.103,0],[.104,.005],[.076,.028],[.032,.117],[.025,.118],[.030,.109],[.094,.006]],[-.016,.205,.009],[-.04,-1,.05],36);
+ }else{
+  b('Chamfered cobalt rectangular base',.161,.023,.101,0,.013,0,hardware,lamp,.008);
+  b('Visible flat-metal base riser',.058,.204,.017,.013,.124,-.009,shell,lamp,.005).rotation.z=-.11;
+  const neck=b('Folded steel cantilever',.210,.027,.024,-.079,.222,-.010,shell,lamp,.004);neck.rotation.z=.06;
+  const pod=shade([[.074,0],[.077,.006],[.041,.043],[.025,.049],[.021,.042],[.067,.005]],[-.194,.160,-.011],[-.22,-1,.08],6);
+  pod.scale.set(1,1,1.21);
+ }
+ curveLamp('Insulated lamp cord',[[.039,.015,-.025],[.081,.004,-.054],[.133,.003,-.127],[.189,.008,-.171],[.202,-.106,-.189],[.205,-.288,-.196]],.0029,rail);
+ // School work clutter sits clear of the spellbook and foreground camera.
+ const cup=mat([0x666c73,0xc18c53,0xaeb3d5,0x536e83][i],.65);
+ const holderX=1.955,holderZ=[-.47,-.24,.12,-.54][i];
+ const holder=new T.LatheGeometry([[.001,0],[.032,0],[.036,.065],[.034,.066],[.029,.008],[.001,.008]].map(v=>new T.Vector2(...v)),i===3?8:22);
+ solid('Hand-size pencil holder',holder,cup,holderX,.775,holderZ);
+ for(let j=0;j<5;j++){
+  const x=holderX+.019*Math.cos(j*2.4),z=holderZ+.019*Math.sin(j*2.4),top=[x+.011*Math.cos(j*2.4),.875+.036*hash(j,i),z+.011*Math.sin(j*2.4)];
+  post('Single sharpened pencil',[x,.801,z],top,.0034,books[(j*2+i)%8]);
+  post('Exposed graphite at pencil tip',top,[top[0],top[1]+.007,top[2]],.0016,rail);
  }
  const ledger=createThresholdBook({pages:mat(0xdfcfb0),cloth:mat(i===2?0x154156:0x0d535e),spine:mat(0x183438),brass:mat(0xd4ad58,.7),ribbon:mat(0xac4939)});
  ledger.position.set(1.63,.778,.542);ledger.rotation.y=-.62;ledger.scale.setScalar(1.23);room.add(ledger);

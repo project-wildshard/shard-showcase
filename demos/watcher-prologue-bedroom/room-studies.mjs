@@ -89,8 +89,7 @@ function make(n){
  const bounce=new T.PointLight(n===1?0xffdcad:n===2?0xe2c5ff:0xffdbba,n===2?1.59:1.29,5,2);
  bounce.position.set(-.49,.72,-1.55);
  const fill=new T.PointLight(l.fill??0x9bb8fb,.21,5,2);fill.position.set(.37,1.98,-1.86);
- const deskGlow=new T.PointLight(0xffd894,.16,1.30,2);deskGlow.position.set(1.63,1.12,-.92);
- sc.add(key,key.target,hemi,bounce,fill,deskGlow);
+ sc.add(key,key.target,hemi,bounce,fill);
  return {sc,room,exterior};
 }
 let index=0,view='entrance',dirty=true,last=0,drag=null,pitch=0,yaw=0;
