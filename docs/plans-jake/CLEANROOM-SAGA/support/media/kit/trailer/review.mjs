@@ -25,7 +25,9 @@ const opt = (n, d) => {
   return v;
 };
 const OUT = resolve(opt('out', 'tmp/trailer-review'));
-const CARD = opt('card') !== undefined ? Number(opt('card', 0)) : null;
+// (opt() takes the flag out of args, so it is read once)
+const CARD_AT = opt('card');
+const CARD = CARD_AT !== undefined ? Number(CARD_AT) : null;
 const WANT = Number(opt('len', 30));
 const MIN_MBPS = Number(opt('min-mbps', 7));
 const FILE = args[0];
@@ -91,7 +93,9 @@ for (const [s, e] of r.freezes) if (CARD === null || s < CARD - 0.05) fails.push
 
 const sc = log(['-i', FILE, '-an', '-vf', "select='gt(scene,0.28)',showinfo", '-f', 'null', '-']);
 const cuts = [...sc.matchAll(/pts_time:([\d.]+)/g)].map((m) => Number(m[1])).filter((t) => t > 0.05);
-const edges = [0, ...cuts, dur];
+// the card's start is a known cut even when the card's backdrop looks like the shot before it
+const edges = [0, ...new Set([...cuts.filter((t) => CARD === null || Math.abs(t - CARD) > 0.1), ...(CARD !== null && CARD < dur ? [CARD] : [])])].sort((x, y) => x - y);
+edges.push(dur);
 r.shots = edges.slice(0, -1).map((s, i) => ({ at: +s.toFixed(2), secs: +(edges[i + 1] - s).toFixed(2) }));
 for (const s of r.shots) {
   const isCard = CARD !== null && s.at >= CARD - 0.1;

@@ -34,3 +34,7 @@ the blind reviewer gave it 6/10. The hero shot spun on the spot facing
 away, a boss bobbed alone, a ghost idled through a fight. Exactly the
 sloppiness Jake meant. The lane is fixing it, and the brief now lists
 those fails for everyone.
+
+Brasscap shipped third, and caught a bug of mine in review.mjs: --card was
+read twice, the first read ate the flag, so the card was never exempt. Fixed
+in the kit from its copy.
