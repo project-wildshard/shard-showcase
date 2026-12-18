@@ -57,15 +57,44 @@ export function buildStudyLayout(T, room, p, i){
  b('Hall threshold',1.06,.012,.052,0,.006,2.198,white);
  b('Steel lever plate',.044,.139,.016,.885,.98,.034,rail,door,.003);
  b('L-shaped door handle',.124,.022,.043,.841,.993,.073,rail,door,.007);
- b('Deep honey oak window sill',3.49,.045,.27,0,.878,-2.16,wood,room,.008);
- for(const y of [.913,2.384])b('Aluminum window track',3.34,.050,.083,0,y,-2.237,rail);
- for(const x of [-1.647,0,1.647])b('Deep sash upright',.048,1.50,.091,x,1.651,-2.237,rail);
- for(let k=0;k<2;k++){
-  const g=solid('Near-clear sash glass',new T.PlaneGeometry(1.59,1.45),glass,(k-.5)*1.64,1.65,-2.24);
-  g.castShadow=false;
+ // Each room looks onto its own neighborhood through a different assembly.
+ // The surrounding wall aperture is a common dimension for matched cameras.
+ const skins=[
+  {name:'Deep graphite sliding sash',split:[-1.648,.047,1.648],z:-2.234,edge:.033,bottom:.915,top:2.397,sill:.268},
+  {name:'Timber twin casement',split:[-1.641,0,1.641],z:-2.216,edge:.058,bottom:.930,top:2.378,sill:.314},
+  {name:'Pale slender French casements',split:[-1.648,-.107,.097,1.648],z:-2.259,edge:.023,bottom:.910,top:2.410,sill:.228},
+  {name:'Cobalt asymmetric slide',split:[-1.646,-.204,1.646],z:-2.266,edge:.052,bottom:.919,top:2.388,sill:.203}
+ ];
+ const w=skins[i],span=w.top-w.bottom, midY=(w.top+w.bottom)*.5;
+ const sash=i===1?wood:i===2?mat(0xa6a4b4,.60,{metalness:.18}):rail;
+ const highlight=i===1?trim:i===2?mat(0xd2c7ce,.54):mat(i===0?0x5a6470:0x7b8ba0,.52,{metalness:.22});
+ b(w.name+' · eased room-side sill',3.49,.045,w.sill,0,.878,-2.176,wood,room,!i?.004:.009);
+ for(const y of [w.bottom,w.top]){
+  b(w.name+' · horizontal rail',3.34,i===1?.060:.039,.083,0,y,w.z,sash,room,.004);
+  b(w.name+' · glazing bead',3.31,.009,.015,0,y+(y===w.top?-.028:.027),w.z+.051,highlight,room,.002);
  }
- b('Lock plate',.019,.082,.014,.051,1.41,-2.177,rail);
- b('Low-profile sash lock',.042,.022,.035,.054,1.43,-2.155,white,room,.004);
+ for(let k=0;k<w.split.length;k++){
+  const x=w.split[k];
+  b(w.name+' · jamb or meeting stile',w.edge,span,.086,x,midY,w.z,sash,room,i===1?.006:.002);
+  if(k>0&&k<w.split.length-1)b(w.name+' · inner sightline',.009,span-.060,.012,x+w.edge*.52,midY,w.z+.040,highlight);
+ }
+ for(let k=1;k<w.split.length;k++){
+  const l=w.split[k-1],r=w.split[k],innerZ=w.z+(i===0&&k===2?.025:0);
+  const g=solid(w.name+' · near-clear glazing',new T.PlaneGeometry(r-l-w.edge,span-.056),glass,(l+r)*.5,midY,innerZ);
+  g.castShadow=false;
+  if(i===1){
+   // Brass coupled pivots; real leaves are separately framed and hinged.
+   const hingeX=(k===1?l:r)+(k===1?.041:-.041);
+   for(const y of [1.116,2.164])post('Crafted visible brass hinge pivot',[hingeX,y-.027,w.z+.052],[hingeX,y+.027,w.z+.052],.010,mat(0xa67d45,.46,{metalness:.55}));
+   b('Timber casement lower joinery rail',r-l-w.edge,.046,.053,(l+r)/2,1.137,w.z+.005,sash,room,.004);
+  }
+ }
+ const X=w.split[1];
+ for(const x of i===1?[X-.109,X+.109]:i===2?[-.175,.165]:[X+.063]){
+  const handle=mat(i===1?0xa98451:i===2?0xdad3c8:0xabb4c0,.41,{metalness:.4});
+  b(w.name+' · lock escutcheon',.022,.082,.014,x,1.403,w.z+.053,sash,room,.004);
+  post(w.name+' · latch lever',[x,1.428,w.z+.06],[x+(i===1?.047:.036),1.432,w.z+.09],.007,handle);
+ }
  // Balcony guard casts its own grid into the room and provides near parallax.
  b('Balcony apron',3.75,.10,.83,0,.09,-2.74,mat(p.haze??0x8d8170));
  for(const y of [.73,.98])b('Balcony powder-coated horizontal rail',3.69,.036,.043,0,y,-3.03,rail);
@@ -81,7 +110,7 @@ export function buildStudyLayout(T, room, p, i){
    const u=a/N,v=q/M,z0=isSheer?-2.115:-2.065;
    const xo=(isSheer?1.30:1.81)-u*(isSheer?.29:.49);
    const wave=Math.sin(u*Math.PI*(isSheer?8:12)+Math.sin(v*3.6)*.26),fall=Math.sin(v*Math.PI);
-   ps.push(side*(xo+.019*v*v+.018*wave*fall),2.427-v*(1.49+.024*wave),z0+wave*(isSheer?.022:.045)*(1+.32*v)+.017*fall);
+   ps.push(side*(xo+.019*v*v+.018*wave*fall),2.427-v*(1.49+.005*wave+.006*Math.sin(u*7+side)),z0+wave*(isSheer?.022:.045)*(1+.32*v)+.017*fall);
    us.push(u,v);
    if(a<N&&q<M){const f=a*(M+1)+q;ix.push(f,f+1,f+M+1,f+1,f+M+2,f+M+1);}
   }
