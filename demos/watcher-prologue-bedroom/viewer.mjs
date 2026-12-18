@@ -12,6 +12,7 @@ import {buildCurtains} from './curtains.mjs';
 import {buildExterior} from './exterior.mjs';
 import {finishRoom} from './atmosphere.mjs';
 import {buildAnimeLook} from './anime-look.mjs';
+import {createOpening} from './opening.mjs';
 
 const view=document.getElementById('view'),message=document.getElementById('status');
 const renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
@@ -66,6 +67,8 @@ const modes={
 let dirty=true,night=false,walking=false,current='door',yaw=0,pitch=0,read=false,last=0,frame=0,drag=null;
 const keys=new Set(),axis=new T.Vector3(),ahead=new T.Vector3(),right=new T.Vector3();
 const options=new URLSearchParams(location.search);
+const playMode=options.has('play')||document.body.dataset.entry==='play';
+document.getElementById('start-opening').onclick=()=>{options.set('play','');location.search=options.toString();};
 if(options.has('clean'))document.body.classList.add('clean');
 function resize(){renderer.setSize(view.clientWidth,view.clientHeight,false);composer.setSize(view.clientWidth,view.clientHeight);ambientOcclusion.setSize(Math.min(1040,view.clientWidth),Math.min(680,view.clientHeight));camera.aspect=view.clientWidth/Math.max(1,view.clientHeight);camera.updateProjectionMatrix();dirty=true;}
 new ResizeObserver(resize).observe(view);resize();
@@ -141,12 +144,13 @@ for(const b of document.querySelectorAll('[data-move]')){
 }
 const moveKeys=new Set(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight']);
 window.addEventListener('keydown',e=>{
+ if(playMode)return;
  if(moveKeys.has(e.code)){e.preventDefault();if(!walking)walk();keys.add(e.code);}
  if(e.code==='KeyE'&&!e.repeat)readBook();
 });
 window.addEventListener('keyup',e=>keys.delete(e.code));
 window.addEventListener('blur',()=>keys.clear());
-view.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,start:[e.clientX,e.clientY]};view.setPointerCapture(e.pointerId);});
+view.addEventListener('pointerdown',e=>{if(playMode)return;drag={x:e.clientX,y:e.clientY,start:[e.clientX,e.clientY]};view.setPointerCapture(e.pointerId);});
 view.addEventListener('pointermove',e=>{
  if(!drag||!walking)return;
  yaw-=(e.clientX-drag.x)*.0030;pitch=T.MathUtils.clamp(pitch-(e.clientY-drag.y)*.0029,-1.05,1.0);
@@ -160,9 +164,11 @@ view.addEventListener('pointerup',e=>{
  }
  drag=null;
 });
+let opening=null;
 function tick(t){
  const dt=Math.min(.050,Math.max(0,(t-last)/1000));last=t;
- if(walking){
+ if(opening)opening.tick(dt);
+ if(!opening&&walking){
   const ax=Number(keys.has('KeyD')||keys.has('ArrowRight'))-Number(keys.has('KeyA')||keys.has('ArrowLeft'));
   const az=Number(keys.has('KeyW')||keys.has('ArrowUp'))-Number(keys.has('KeyS')||keys.has('ArrowDown'));
   if(ax||az){
@@ -171,10 +177,20 @@ function tick(t){
   }
   camera.rotation.set(pitch,yaw,0,'YXZ');
  }
- if(dirty){composer.render();dirty=false;frame++;}
+ if(dirty){if(opening)renderer.shadowMap.needsUpdate=true;composer.render();dirty=false;frame++;}
  requestAnimationFrame(tick);
 }
 setStyle(!options.has('natural'));
-setShot(Object.hasOwn(modes,options.get('shot'))?options.get('shot'):'door');requestAnimationFrame(tick);
+setShot(Object.hasOwn(modes,options.get('shot'))?options.get('shot'):'door');
+if(playMode){
+ const manual=options.has('manual');
+ opening=createOpening({scene,camera,room,exterior,book,view,manual,render:()=>dirty=true,coverSun:(outside)=>{
+  if(outside){sun.position.set(-11,15,-22);sun.target.position.set(0,0,-12);Object.assign(sun.shadow.camera,{left:-17,right:17,top:19,bottom:-19,near:1,far:62});sun.shadow.camera.updateProjectionMatrix();scene.fog.density=.013;scene.environmentIntensity=.29;sky.intensity=.85;scene.background.set(0x8bb7e1);}
+  renderer.shadowMap.needsUpdate=true;dirty=true;
+ }});
+ opening.actor.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
+ window.watcherOpening=opening;
+}
+requestAnimationFrame(tick);
 window.watcher={setShot,walk,readBook,step,isOpen,updateTime,setStyle,surveyLook,snapshot:()=>({current,night,walking,read,frame,anime:anime.isAnime,shadedMaterials:anime.count,camera:camera.position.toArray(),objects:room.getObjectsByProperty('isMesh',true).length,exterior:exterior.getObjectsByProperty('isMesh',true).length,book:book.userData.assetId})};
 document.body.dataset.ready='true';

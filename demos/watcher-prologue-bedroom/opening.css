@@ -1,0 +1,15 @@
+body.game-on .ui,body.game-on #status{display:none}
+.game-hud{position:fixed;inset:0;pointer-events:none;color:#fff;font-size:14px;text-shadow:0 2px 5px #100d14;font-weight:520}
+.game-head{position:absolute;top:22px;left:25px;display:grid;grid-template-columns:auto auto;gap:4px 12px;align-items:center}
+.game-clock{font-size:21px;letter-spacing:.075em;font-variant-numeric:tabular-nums}
+.game-place{font-size:10px;letter-spacing:.22em;opacity:.77}
+.game-objective{grid-column:1/-1;border-left:2px solid #bdd7ff;padding:3px 9px;font-size:14px}
+#interact-zone{pointer-events:auto;position:absolute;bottom:12%;left:50%;transform:translateX(-50%);margin:0;border:1px solid #bac6de88;background:#141a29cf;padding:7px 11px;border-radius:7px;white-space:nowrap}
+#interact-zone kbd{margin-right:7px;border:1px solid #f3f0ffb0;border-radius:4px;min-width:19px;display:inline-grid;place-items:center;font:500 12px system-ui;padding:1px 3px}
+#game-hint{position:absolute;bottom:20px;left:25px;opacity:.78;font-size:11px}
+.game-note{position:absolute;right:5%;top:24%;width:min(325px,84vw);padding:17px 17px 12px;background:linear-gradient(120deg,#172238ed,#222c43dc);border:1px solid #94a4c57e;border-radius:8px;pointer-events:auto}
+#note-title{font-size:16px;font-weight:680;letter-spacing:.02em}.game-note p{margin:7px 0 9px;font-size:13px;line-height:1.5}.game-note button{font-size:12px;margin:0}
+#game-cut{position:fixed;inset:0;background:#0e101b;z-index:9;opacity:1;pointer-events:none;transition:opacity .36s ease-out}#game-cut.unmask{opacity:0}
+.game-pad{display:none;position:absolute;bottom:11%;left:15px;pointer-events:auto;grid-template-columns:repeat(3,32px);grid-template-rows:repeat(2,32px);gap:3px}
+.game-pad button{margin:0;padding:0;touch-action:none;font-size:14px}.game-pad button:first-child{grid-column:2}.game-pad button:nth-child(2){grid-column:1}
+@media(pointer:coarse){.game-pad{display:grid}#game-hint{visibility:hidden}#interact-zone{left:auto;right:16px;transform:none;bottom:11%}.game-head{top:13px;left:14px}.game-clock{font-size:18px}.game-note{top:17%;right:14px}}

@@ -25,6 +25,9 @@ await module(entry);
 const content=JSON.stringify(order.map(i=>modules.get(i))).replace(/<\/script/gi,'<\\/script');
 const license=(await fs.readFile('node_modules/three/LICENSE','utf8')).replace(/-->/g,'-- >');
 let html=await fs.readFile('index.html','utf8');
+const css=await fs.readFile('opening.css','utf8');
+html=html.replace('<link rel="stylesheet" href="./opening.css">',()=>'<style>'+css+'</style>');
+if(process.argv.includes('--play'))html=html.replace('<body>','<body data-entry="play">');
 html=html.replace(/<script type="importmap">[^<]*<\/script>/,'');
 const bootstrap=`<!-- Three.js license\n${license}\n-->
 <script>
