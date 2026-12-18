@@ -20,7 +20,7 @@
 // The score never stops for the design: the layer sits under it. The
 // master glues both with a compressor and a limiter, then sets loudness to
 // --lufs (default -14, the web's norm) at -2 dBTP (the AAC encode overshoots
-// loudnorm's target by up to 0.6 dB: -1.5 measured -0.9 on Cratefall), with a 0.25 s tail fade.
+// loudnorm's target by up to 0.6 dB: -1.5 measured -0.9 on one room), with a 0.25 s tail fade.
 // Writes <out> (AAC 256k, 48 kHz, +faststart); the design layer's WAV goes to
 // the OS temp folder, never beside <out>.
 import { execFileSync, spawnSync } from 'node:child_process';

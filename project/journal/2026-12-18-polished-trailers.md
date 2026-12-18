@@ -58,3 +58,9 @@ The reviewer fixed-then-found: each round turns up new nits. So the bar now
 has score anchors (8 is a polished indie launch trailer, nits allowed) and
 reviewers split glaring fails from nits. Only glaring fails hold a cut
 under 8.
+
+Nalati scored 7 on the new anchors: breadth and light earn the wow, three
+fights look like stiff captures. Its lane is fixing just those three.
+Brasscap came back from its fix round with two-shot push-ins and a real
+Queen fight from the train; blind review next. The kit polish.mjs comment
+named a room, which the rooms forbid in their files; reworded.
