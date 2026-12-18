@@ -174,20 +174,73 @@ export function buildStudyLayout(T, room, p, i){
   }
   b('Desk back apron',.059,.16,2.49,2.072,.625,-.447,trim);
  }
- b('Tall study cabinet side near window',.37,1.755,.041,1.943,1.60,-.88,wood,room,n);
- b('Tall study cabinet side at entry',.37,1.755,.041,1.945,1.60,.893,wood,room,n);
- b('Integrated study cabinet backing',.027,1.77,1.79,2.108,1.60,.006,trim);
- for(const y of [.982,1.364,1.753,2.136,2.484])b('Oak shelf board',.39,.042,1.79,1.933,y,.006,wood,room,n);
+ // The four rooms store the same school things differently. Each case has
+ // its own supports, shelf spans and sections of deliberately empty wall.
+ const shelf=(name,z,span,y,depth=.39,m=wood)=>b(name,depth,.042,span,2.128-depth*.5,y,z,m,room,n);
+ const end=(name,z,low,high,depth=.365,m=wood)=>b(name,depth,high-low,.038,2.119-depth*.5,(low+high)*.5,z,m,room,n);
+ const back=(name,z,span,low,high,m=trim)=>b(name,.024,high-low,span,2.108,(low+high)*.5,z,m);
+ let bays;
+ if(i===0){
+  const enamel=mat(0x3a414a,.57,{metalness:.29});
+  for(const z of [-.81,.72]){
+   b('Folded steel adjustable shelf rail',.037,1.265,.039,2.091,1.75,z,enamel,room,.003);
+   for(let j=0;j<19;j++)b('Recess in punched rack upright',.001,.014,.011,2.071,1.14+.064*j,z,rail);
+  }
+  for(const [z,w,y] of [[-.076,1.60,1.126],[.21,1.01,1.506],[-.076,1.60,1.842],[.08,1.35,2.136]]){
+   shelf('Open graphite-backed ash plank',z,w,y,.332);
+   for(const tip of [z-w*.43,z+w*.43])post('Cantilevered steel diagonal brace',[2.095,y-.118,tip],[1.83,y-.025,tip],.009,enamel);
+  }
+  bays=[[-.64,5,1.147],[.28,6,1.147],[-.22,8,1.527],[-.72,7,1.863],[.26,5,1.863]];
+ }else if(i===1){
+  end('Carpentered deep oak case at window',-.88,.805,2.467,.387);
+  end('Carpentered deep oak case at entry',.893,.805,2.467,.387);
+  back('Inset grain back panel',.006,1.75,.902,2.467);
+  for(const y of [.982,1.388,1.765,2.136,2.467]){
+   shelf('Rounded bullnose oak shelf',.006,1.80,y,.393);
+   b('Raised oak nose profile',.029,.034,1.77,1.73,y,.006,wood,room,.014);
+  }
+  end('Short cubby partition',.18,1.405,1.746,.34);
+  bays=[[-.77,8,1.003],[.21,6,1.003],[-.75,6,1.409],[.31,5,1.409],[-.18,9,1.786],[-.74,7,2.157]];
+ }else if(i===2){
+  const lilac=mat(0xbdb5c5,.75);
+  for(const [z,w,y] of [[-.13,1.33,1.02],[.29,1.11,1.405],[-.25,1.11,1.775],[.15,1.37,2.136]])shelf('Staggered curved-edge birch ledge',z,w,y,.342);
+  end('Pale inset box vertical',-.80,1.00,1.80,.344,lilac);
+  end('Pale inset box vertical',.15,1.02,1.77,.344,lilac);
+  back('Lavender mat inside offset shelf box',-.32,.97,1.04,1.775,lilac);
+  bays=[[-.69,8,1.041],[.34,6,1.426],[-.73,6,1.796]];
+ }else{
+  end('Squared bookcase upright',.886,.802,2.504,.39);
+  end('Upper shelf floating end plate',-.84,1.65,2.504,.39);
+  back('Upper stepped-case inlay',.006,1.71,1.65,2.49);
+  for(const y of [1.654,2.136,2.484])shelf('Cel cut maple plank',.006,1.77,y,.39);
+  shelf('Slim raised file ledge',.47,.78,1.186,.32);
+  bays=[[.20,7,1.207],[-.72,9,1.675],[.22,7,1.675],[-.74,6,2.157]];
+ }
  const books=[0xded5b0,0x356d7b,0x96735e,0x405d86,0x995341,0x5a6358,0xc9b684,0x746e88].map(c=>mat(c,.88));
- for(let t=0;t<4;t++){
-  let z=-.82+(t===1?.18:0);
-  for(let k=0;k<24&&z<.62;k++){
-   const w=.021+.039*hash(k,t),h=.148+.16*hash(k+14,t),y=[1.005,1.386,1.776,2.158][t];
-   z+=(k%7===2?.099:k%4===1?.024:.002)+w*.5;
-   const book=b('Archive book cloth spine',.155,h,w,1.862,y+h*.5,z,books[(k+t*3)%books.length],room,.002);
-   if(k%12===4)book.rotation.x=.105;
-   b('Stamped jacket rule',.0006,.006,w*.71,1.783,y+.044,z,white);
-   z+=w*.52;
+ for(const [t,[start,count,y]] of bays.entries()){
+  let z=start;
+  for(let k=0;k<count;k++){
+   const w=.019+.028*hash(k+1,t+i),h=.115+.106*hash(k+14,t+i),d=.101+.043*hash(k+8,t);
+   z+=w*.5;
+   const g=new T.Group();g.position.set(i===2?1.883:1.855,y,z);room.add(g);
+   b('Individually bound notebook',d,h,w,0,h*.5,0,books[(k+t*3+i)%books.length],g,.002);
+   b('Recessed pages',d-.012,h-.009,w*.72,.006,h*.5,0,white,g,.001);
+   for(const labelY of [.026,h-.035]){
+    b('Spine foil decoration',.0015,.005,w*.66,-d*.5-.0008,labelY,0,white,g);
+   }
+   if(k===count-1&&count>5)g.rotation.x=.08*(t%2?1:-1);
+   z+=w*.5+.006;
+  }
+ }
+ const paperBox=mat(i===0?0x8f969d:i===1?0xc69967:i===2?0xa49ab6:0xaab09b,.78);
+ for(const [z,y] of (i===0?[[.33,1.527]]:i===1?[[.47,1.786]]:i===2?[[.41,2.157]]:[[-.135,1.675]])){
+  if(i===3){
+   for(let j=0;j<4;j++)b('Horizontal manga volume',.162,.019,.245,1.912,y+.011+j*.022,z+.01*j,books[(j*2+1)%8],room,.002);
+  }else{
+   b('Paper stationery box',.204,.114,.259,1.914,y+.057,z,paperBox,room,.006);
+   b('Lift-off stationery box lid',.220,.026,.276,1.914,y+.113,z,paperBox,room,.004);
+   b('Small metal label holder',.006,.033,.086,1.811,y+.061,z,rail,room,.002);
+   b('Paper label insert',.001,.021,.073,1.807,y+.061,z,white);
   }
  }
  const study=buildStudy(T);
