@@ -38,3 +38,7 @@ those fails for everyone.
 Brasscap shipped third, and caught a bug of mine in review.mjs: --card was
 read twice, the first read ate the flag, so the card was never exempt. Fixed
 in the kit from its copy.
+
+Cratefall shipped fourth and gave review.mjs a --cuts flag: scene detection
+missed 7 of its 18 cuts, an arena in one palette reads as one long shot.
+polish.mjs now masters at -2 dBTP, since AAC overshot -1.5 too.

@@ -171,6 +171,35 @@ Driftwood shipped first. Read its `tools/media/trailer/shots.js` (the
 - **Camera effects:** zero any game camera FOV kick (dives, boosts)
   on every frame, or the hero shrinks to a speck.
 
+## Lessons from Brasscap (`975f6a8`) and Cratefall (`3882f48`)
+
+- **Review with the edit's own cuts.** Pass
+  `review.mjs ... --cuts <t,t,...>`, the cut times `cut.mjs` prints.
+  Scene detection misses cuts between shots of one palette (it missed
+  7 of 18 on Cratefall).
+- **Take the kit's latest tools.** `review.mjs`'s `--card` used to be
+  ignored (now fixed). `polish.mjs` masters at -2 dBTP, since -1.5
+  still measured -0.9 after AAC.
+- **Camera moves:** if the game calls the lens hold more than once a
+  frame, key moves to the frame number, or they run at double speed.
+- **Aim:**
+  - Guns, thrown items and lariats aim from the game camera, so a held
+    trailer lens sends them the wrong way.
+  - First-person aim hides the hero. Patch third-person aim in the
+    adapter.
+- **Aim rings and danger rings drawn in the 3D scene** show in the
+  recordings. Find and switch off every one, including gauges drawn
+  as ribbons.
+- **Force a boss's signature attack** in the shot. Don't wait for the
+  boss to pick it: the pick changes between takes.
+- **Put an impact on a beat:** find the frame where brightness jumps
+  (ffmpeg signalstats YAVG) and set the in-point so it lands on the
+  beat.
+- **Map the ground height** before placing an action shot, so the
+  hero isn't on a ledge above the foe.
+- **Spread the fights:** three fights in one yard read as one place.
+  Put them in different districts.
+
 ## The loop
 
 1. Build HEAD as "Re-shooting it" says, but keep the build and the
