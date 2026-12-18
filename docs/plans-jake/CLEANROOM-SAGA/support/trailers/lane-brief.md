@@ -118,6 +118,30 @@ Driftwood shipped first. Read its `tools/media/trailer/shots.js` (the
   folder, not beside the cut. The true-peak check is -1 dBTP, as the
   bar says.
 
+## Lessons from Sky Reach (`7066b90`)
+
+- **Size:**
+  - `polish.mjs` copies the picture, so the cut's `maxrate` sets the
+    file size. `12M` gave 47 MB, over the cap; use `11M`.
+  - **Commit the mp4 once, when it is final.** Every committed
+    version stays in the room's history (Sky Reach now carries two,
+    about 86 MB).
+- **Card:**
+  - Sky Reach's `card.js` takes `W.flash === false` (no white flash)
+    and `W.html()` for custom title markup, such as the game's own
+    wordmark.
+  - Copy that rather than invent your own.
+- **Grid:** cut on whole beats with `grid: true`. Half-beat shots
+  break B22.
+- **Story steps fire level-up effects** (pillars, sparkles). Clear
+  them straight after staging.
+- **Hero facing:**
+  - After a skill with no target, the hero may turn away. Hold the
+    hero's yaw for the rest of the shot.
+  - Flip the lens to the other side when a boss hides the hero.
+- **Camera effects:** zero any game camera FOV kick (dives, boosts)
+  on every frame, or the hero shrinks to a speck.
+
 ## The loop
 
 1. Build HEAD as "Re-shooting it" says, but keep the build and the

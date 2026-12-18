@@ -24,3 +24,7 @@ that the review read as flash cuts. Its staging helpers are the real prize:
 a lens placed by bearing from the hero's own facing, and the HUD the game
 draws in the world switched off. Those went into the brief for the other
 seven.
+
+Sky Reach shipped second. Its lesson that matters most: every committed
+version of a 40 MB cut stays in the room forever, so lanes commit the mp4
+once. Pine Hollow took its slot.
