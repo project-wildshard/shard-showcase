@@ -64,3 +64,7 @@ fights look like stiff captures. Its lane is fixing just those three.
 Brasscap came back from its fix round with two-shot push-ins and a real
 Queen fight from the train; blind review next. The kit polish.mjs comment
 named a room, which the rooms forbid in their files; reworded.
+
+Pine Hollow shipped with hits landing on chosen frames (a cadence helper)
+and a last limiter in polish.mjs, since a cut full of hits overshot true
+peak again. Both went to the kit. Sky Reach got its fix round.
