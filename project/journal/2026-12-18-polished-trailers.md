@@ -48,3 +48,7 @@ time: the world shots hold, the hero and the fights are small, still and
 locked-off, and the lane grades itself near-perfect. The blind review is
 the only honest gate here. Brasscap went back to its lane; Sky Reach waits
 for a slot, its fix list kept in support/trailers/blind/.
+
+Jake set the pass mark at 8/10 from the blind reviewer: "10/10 is a bit
+silly right." The reviewer still lists every fail; an 8 ships with its
+leftovers noted.

@@ -11,11 +11,12 @@ The bar for the eight new room trailers (A55). Jake, 2026-12-18:
 and what he called sloppy in the old cuts: *"like the main character is
 facing the wrong way"*, *"or it just makes bad clips and stuff"*.
 
-A trailer passes when **every line below passes**: B1-B6 by
-`review.mjs` (the machine), B7-B30 by a reviewer who did not make it,
-reading its shot strips and watching it. One failed line is a fail,
-however good the rest is. There is no partial credit and no "good
-enough for now".
+A trailer passes when **`review.mjs` passes (B1-B6) and a blind
+reviewer scores it 8/10 or better**. The reviewer did not make the cut,
+and reads its shot strips against B7-B30. Jake, 2026-12-18: *"let the
+blind review finish at 8/10 kek. 10/10 is a bit silly right."* The
+reviewer still lists every failed line, with its fix. A cut at 8/10
+ships with its leftovers noted, not fixed.
 
 ## The format (machine: `review.mjs`)
 
@@ -141,5 +142,5 @@ Open `review.mjs`'s `report.json` (all B1-B6 must pass), then the strips
 in order) for motion, facing and flow, and pull any frame in doubt at
 full size (`ffmpeg -ss <t> -i <cut> -frames:v 1 x.jpg`). Write a table,
 one row per line B1-B30, with pass or fail, and for each fail the second
-it happens and what to change. The cut is 10/10 only when every row
-passes.
+it happens and what to change. The cut passes at a score of 8/10 or
+better.
