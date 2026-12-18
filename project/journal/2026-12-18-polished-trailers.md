@@ -72,3 +72,7 @@ peak again. Both went to the kit. Sky Reach got its fix round.
 Brasscap round two: 6, up in every way that was asked for, down on four
 clips nobody fixed because nobody had named them yet (bottles that never
 break, an A-pose draw, a throw nobody throws, a boss made of white blocks).
+
+Pine Hollow scored 7 with the same shape as Nalati: breadth earns it, the
+spectacle act has four sloppy clips. Its lane is fixing them. Nalati came
+back from its fix round; second blind review next.
