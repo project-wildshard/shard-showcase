@@ -79,7 +79,7 @@ export function buildRoom(){
   for(const yy of [.947,2.204])box('Sliding sash cross rail',1.264,.038,.050,x,yy,z,white,.003);
   for(const xx of [x-.625,x+.625])box('Sliding sash upright',.035,1.28,.049,xx,1.573,z,white,.004);
   // Near-clear emissivity-free glazing, so scenery and lighting remain visible.
-  const glass=new T.Mesh(new T.PlaneGeometry(1.21,1.219),new T.MeshPhysicalMaterial({name:'Almost clear laminated window glass',color:0xe5f0f6,roughness:.22,metalness:.12,transparent:true,opacity:.062,depthWrite:false,side:T.DoubleSide}));
+  const glass=new T.Mesh(new T.PlaneGeometry(1.21,1.219),new T.MeshBasicMaterial({name:'Near-clear cool window tint',color:0xd2e8f4,transparent:true,opacity:.024,depthWrite:false,side:T.DoubleSide}));
   glass.position.set(x,1.575,z-.009);glass.renderOrder=6;room.add(glass);
  }
  box('Crescent window latch mounting',.025,.103,.017,.166,1.555,-2.258,rail,.004);

@@ -30,7 +30,11 @@ export function finishRoom(room){
   m.position.set(x,.003,z);m.rotation.x=-Math.PI/2;m.name='Soft contact layer';m.renderOrder=4;room.add(m);
  }
  // A handmade trailing golden pothos sits on the upper shelf, not in the book silhouette.
- const gr=new T.Group();gr.name='Trailing pothos in a white ceramic pot';gr.position.set(1.82,1.48,-1.30);room.add(gr);
+ const gr=new T.Group();gr.name='Trailing pothos in a white ceramic pot';gr.position.set(1.878,1.490,-1.392);room.add(gr);
+ const shelf=new T.Mesh(new T.BoxGeometry(.324,.027,.35),new T.MeshStandardMaterial({name:'Small maple plant ledge',color:0xc0a17a,roughness:.7,map:texture('oak')}));
+ shelf.position.set(1.934,1.477,-1.39);shelf.castShadow=true;shelf.receiveShadow=true;room.add(shelf);
+ const brackets=new T.InstancedMesh(new T.BoxGeometry(.023,.111,.023),new T.MeshStandardMaterial({color:0x595955,roughness:.67}),2);
+ for(let i=0;i<2;i++)brackets.setMatrixAt(i,new T.Matrix4().makeTranslation(2.068,1.423,-1.51+.24*i));brackets.castShadow=true;room.add(brackets);
  const potCurve=[new T.Vector2(.076,0),new T.Vector2(.081,.014),new T.Vector2(.098,.161),new T.Vector2(.105,.171),new T.Vector2(.105,.179),new T.Vector2(.093,.181),new T.Vector2(.091,.167),new T.Vector2(.085,.150)];
  const pot=new T.Mesh(new T.LatheGeometry(potCurve,40),new T.MeshStandardMaterial({color:0xe4ded0,roughness:.49,side:T.DoubleSide}));
  gr.add(pot);pot.castShadow=true;pot.receiveShadow=true;

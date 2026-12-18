@@ -1,4 +1,8 @@
 import * as T from 'three';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {GTAOPass} from 'three/addons/postprocessing/GTAOPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {buildRoom} from './room.mjs';
 import {buildBed} from './bed.mjs';
@@ -14,9 +18,16 @@ renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));renderer.outputColorSpace
 renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.20;
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
 view.append(renderer.domElement);
-const scene=new T.Scene(),camera=new T.PerspectiveCamera(51,1,.035,90);
+const scene=new T.Scene(),camera=new T.PerspectiveCamera(54,1,.035,90);
+const composer=new EffectComposer(renderer),renderPass=new RenderPass(scene,camera);
+composer.addPass(renderPass);
+const ambientOcclusion=new GTAOPass(scene,camera,980,640);
+ambientOcclusion.updateGtaoMaterial({radius:.27,thickness:.70,distanceFallOff:.89,samples:8});
+ambientOcclusion.updatePdMaterial({samples:12,radius:5});
+ambientOcclusion.blendIntensity=.77;
+composer.addPass(ambientOcclusion);composer.addPass(new OutputPass());
 scene.background=new T.Color(0xbfd6e9);
-scene.fog=new T.FogExp2(0xceddea,.035);
+scene.fog=new T.FogExp2(0xc9dbe1,.022);
 const pm=new T.PMREMGenerator(renderer),image=new RoomEnvironment(),env=pm.fromScene(image,.08);scene.environment=env.texture;scene.environmentIntensity=.27;image.dispose();pm.dispose();
 const {room,book,ceilingShell}=buildRoom();scene.add(room);
 const bed=buildBed(T,room,{rug:true});
@@ -32,33 +43,33 @@ if(bag){bag.position.x=-.52;bag.position.z=-1.74;bag.rotation.y=.23;}
 const curtains=buildCurtains(T);curtains.position.z+=.121;room.add(curtains);
 finishRoom(room);
 const exterior=buildExterior(T);scene.add(exterior);
-const sun=new T.DirectionalLight(0xffd2a2,4.1);
+const sun=new T.DirectionalLight(0xffc58e,4.5);
 sun.position.set(-2.10,4.95,-5.58);sun.target.position.set(.64,.10,.13);
 sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
 Object.assign(sun.shadow.camera,{left:-4.55,right:4.55,top:4.55,bottom:-4.55,near:.6,far:22});
 sun.shadow.bias=-.00012;sun.shadow.normalBias=.018;sun.shadow.radius=3.15;scene.add(sun,sun.target);
 const sky=new T.HemisphereLight(0xb4cdeb,0x795a4b,.37);scene.add(sky);
-const broad=new T.PointLight(0xc3ddff,5.8,7,2);broad.position.set(.31,1.55,-2.20);scene.add(broad);
+const broad=new T.PointLight(0xc3ddff,5.8,7,2);broad.position.set(.31,1.29,-2.04);scene.add(broad);
 const bounce=new T.PointLight(0xffd4af,2.3,6,2);bounce.position.set(-1.02,.88,.49);scene.add(bounce);
 const dayShade=new T.DirectionalLight(0xd3e2f7,.29);dayShade.position.set(-1.3,2.1,1.7);scene.add(dayShade);
 const readingLight=new T.PointLight(0xffc27c,0,4,2);readingLight.position.set(1.90,1.07,-.23);scene.add(readingLight);
 const nightTone=new T.PointLight(0x6986c9,0,7,2);nightTone.position.set(.11,1.87,-1.91);scene.add(nightTone);
 const modes={
- door:{p:[-.055,1.44,2.027],t:[.064,1.12,-1.67],f:51},
+ door:{p:[-.19,1.39,2.025],t:[.205,1.11,-1.63],f:57},
  window:{p:[-.04,1.46,-.70],t:[.37,1.62,-4],f:49},
  book:{p:[.80,1.29,-.11],t:[1.689,.786,-.58],f:33},
- night:{p:[-.055,1.44,2.027],t:[.064,1.12,-1.67],f:51,night:true},
+ night:{p:[-.19,1.39,2.025],t:[.205,1.11,-1.63],f:57,night:true},
  reverse:{p:[.18,1.49,-1.48],t:[-.32,1.22,1.66],f:59}
 };
 let dirty=true,night=false,walking=false,current='door',yaw=0,pitch=0,read=false,last=0,frame=0,drag=null;
 const keys=new Set(),axis=new T.Vector3(),ahead=new T.Vector3(),right=new T.Vector3();
 const options=new URLSearchParams(location.search);
 if(options.has('clean'))document.body.classList.add('clean');
-function resize(){renderer.setSize(view.clientWidth,view.clientHeight,false);camera.aspect=view.clientWidth/Math.max(1,view.clientHeight);camera.updateProjectionMatrix();dirty=true;}
+function resize(){renderer.setSize(view.clientWidth,view.clientHeight,false);composer.setSize(view.clientWidth,view.clientHeight);ambientOcclusion.setSize(Math.min(1040,view.clientWidth),Math.min(680,view.clientHeight));camera.aspect=view.clientWidth/Math.max(1,view.clientHeight);camera.updateProjectionMatrix();dirty=true;}
 new ResizeObserver(resize).observe(view);resize();
 function updateTime(v){
  night=v;
- sun.intensity=v?0:4.1;sky.intensity=v?.086:.39;broad.intensity=v?.10:2.1;
+ sun.intensity=v?0:4.5;sky.intensity=v?.074:.31;broad.intensity=v?.10:1.80;
  bounce.intensity=v?.16:.91;dayShade.intensity=v?.016:.089;nightTone.intensity=v?2.75:0;
  readingLight.intensity=v?4.0:0;ceilingShell.emissiveIntensity=v?.18:0;
  scene.environmentIntensity=v?.077:.24;scene.background.set(v?0x313d58:0xbfd6e9);scene.fog.color.set(v?0x465572:0xceddea);
@@ -71,7 +82,7 @@ function status(text){
 }
 function setShot(n){
  const a=modes[n];if(!a)throw RangeError(n);
- walking=false;current=n;
+ walking=false;current=n;document.body.classList.remove('walking');keys.clear();
  camera.position.fromArray(a.p);camera.fov=a.f;camera.lookAt(new T.Vector3(...a.t));camera.updateProjectionMatrix();
  updateTime(!!a.night);
  for(const b of document.querySelectorAll('[data-shot]'))b.setAttribute('aria-pressed',String(b.dataset.shot===n));
@@ -79,7 +90,7 @@ function setShot(n){
 }
 document.querySelectorAll('[data-shot]').forEach(b=>b.onclick=()=>setShot(b.dataset.shot));
 function walk(){
- walking=true;keys.clear();camera.position.z=Math.min(1.86,camera.position.z);camera.getWorldDirection(axis);
+ walking=true;document.body.classList.add('walking');keys.clear();camera.position.z=Math.min(1.86,camera.position.z);camera.getWorldDirection(axis);
  yaw=Math.atan2(-axis.x,-axis.z);pitch=Math.asin(axis.y);camera.fov=56;camera.updateProjectionMatrix();
  // Camera presets inside furniture are presentation-only: start walking from the doorway.
  if(current==='book'||current==='window'||current==='reverse'){camera.position.fromArray(modes.door.p);camera.position.z=1.86;yaw=0;pitch=0;}
@@ -107,6 +118,12 @@ function readBook(){
  setShot('book');read=true;
  status('A plain cover. No title. Only the circle pressed into the cloth.');
  return true;
+}
+document.getElementById('read-control').onclick=readBook;
+for(const b of document.querySelectorAll('[data-move]')){
+ const code=b.dataset.move;
+ b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);keys.add(code);});
+ for(const n of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(n,()=>keys.delete(code));
 }
 const moveKeys=new Set(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight']);
 window.addEventListener('keydown',e=>{
@@ -140,9 +157,9 @@ function tick(t){
   }
   camera.rotation.set(pitch,yaw,0,'YXZ');
  }
- if(dirty){renderer.render(scene,camera);dirty=false;frame++;}
+ if(dirty){composer.render();dirty=false;frame++;}
  requestAnimationFrame(tick);
 }
-setShot(options.get('shot') in modes?options.get('shot'):'door');requestAnimationFrame(tick);
+setShot(Object.hasOwn(modes,options.get('shot'))?options.get('shot'):'door');requestAnimationFrame(tick);
 window.watcher={setShot,walk,readBook,step,isOpen,updateTime,snapshot:()=>({current,night,walking,read,frame,camera:camera.position.toArray(),objects:room.getObjectsByProperty('isMesh',true).length,exterior:exterior.getObjectsByProperty('isMesh',true).length,book:book.userData.assetId})};
 document.body.dataset.ready='true';

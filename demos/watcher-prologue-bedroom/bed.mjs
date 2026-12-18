@@ -22,8 +22,8 @@ export function buildBed(T, room, options={}) {
  const offwhite=mat(0xf9f0de,.94,{map:weave,bumpMap:weave,bumpScale:.00037});
  const thread=mat(0xc7bbab,.94);
  const blueThread=mat(0x516075,.96);
- const cloth=new T.MeshPhysicalMaterial({color:0xffffff, roughness:.94,map:weave,bumpMap:weave,bumpScale:.0006,side:T.DoubleSide,sheen:0.34,sheenColor:0x9ba3b2,sheenRoughness:.91,vertexColors:true});
- const indigo=new T.Color(0x465778),deep=new T.Color(0x354461),salt=new T.Color(0xc6c5bc),chalk=new T.Color(0xe3dccd), foldDark=new T.Color(0x637083);
+ const cloth=new T.MeshPhysicalMaterial({color:0xffffff, roughness:.94,map:weave,bumpMap:weave,bumpScale:.0006,side:T.DoubleSide,sheen:0.19,sheenColor:0x657188,sheenRoughness:.91,vertexColors:true});
+ const indigo=new T.Color(0x303e60),deep=new T.Color(0x26334f),salt=new T.Color(0xc6c5bc),chalk=new T.Color(0xe3dccd), foldDark=new T.Color(0x637083);
  const box=(name,w,h,d,x,y,z,m,r=.009)=>{
   const o=new T.Mesh(new RoundedBoxGeometry(w,h,d,3,r),m);o.name=name;o.position.set(x,y,z);
   o.castShadow=true;o.receiveShadow=true;bed.add(o);return o;
@@ -84,7 +84,9 @@ export function buildBed(T, room, options={}) {
   const r2=peak(a+.61-.15*Math.cos(v*6.5-.4),.11);
   const gathered=peak(v-(.12+.082*Math.sin(a*2.5-.8)),.061);
   const shortFold=.024*peak(v-(.54+.10*Math.sin(a*3.7+.3)),.034)*peak(a-.27,.46);
-  const lengthFold=.032*r1+.040*r2-.015*valley+.053*gathered+shortFold;
+  const twist=peak(v-(.34+.16*a+.069*Math.sin(a*3.5)),.026)*peak(a+.36,.36);
+  const pooled=peak(v-.68-.038*Math.sin(a*8),.032)*peak(a-.32,.52);
+  const lengthFold=.044*r1+.052*r2-.020*valley+.067*gathered+shortFold+.034*twist-.012*pooled;
   const subtle=.009*Math.sin(22*a+9*v+3*noise(3*a,4*v))*peak(v-.28,.52);
   const flutes=.017*skirt*Math.sin(v*32+Math.cos(a*4)+a*2)+.007*skirt*Math.sin(v*63+.3);
   const drape=skirt*(.135+.038*soft(.14,.94,v)+.014*Math.sin(v*8.6))+.100*foot*(1-.73*skirt);
@@ -97,7 +99,7 @@ export function buildBed(T, room, options={}) {
   const top=1-soft(.102,.118,v+.012*Math.sin(u*10));
   const broad=soft(.20,.70,v);
   const cell=Math.sin(v*34+.25);
-  const thin=soft(.935,.992,cell)*.235+.05*soft(.90,.994,Math.sin(v*76+.4));
+  const thin=soft(.935,.992,Math.sin(v*12.7+.8))*.19+.032*soft(.90,.994,Math.sin(v*76+.4));
   const selv=.14*(soft(.925,1,Math.abs(u*2-1)));
   const fog=.09*(noise(u*11,v*11)-.28)+.035*(hash(u*683,v*200)-.5);
   tint.copy(indigo).lerp(deep,.36*broad+.14*selv).lerp(salt,thin+selv).lerp(chalk,top*.99);
