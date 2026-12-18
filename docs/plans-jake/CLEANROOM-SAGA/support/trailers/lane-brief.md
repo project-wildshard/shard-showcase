@@ -118,6 +118,35 @@ Driftwood shipped first. Read its `tools/media/trailer/shots.js` (the
   folder, not beside the cut. The true-peak check is -1 dBTP, as the
   bar says.
 
+## Your own review is too kind: the blind review shows it
+
+- **Driftwood's lane scored its cut 30 of 30. A blind reviewer gave
+  it 6/10, with 16 lines failing.** Expect the same unless you review
+  as a stranger would.
+- **The fails it found, so look for them in yours:**
+  - A "heroic" shot of the hero alone, spinning on the spot, swinging
+    at air, the back of the head showing for a moment.
+  - A boss shown alone, with nobody fighting it.
+  - A foe standing idle in a fight.
+  - A foe's back filling the centre while the hero sits small at the
+    edge.
+  - Skill effects that come in from off screen.
+  - The hero not attached to a zipline or rope.
+  - Cables and fronds cutting the frame edges.
+  - Water tile seams.
+  - Two shots that are the same framing in different light.
+  - A mount or vehicle in a quarter of the shots.
+  - Direction of travel flipping across cuts.
+  - Big flat walls of one colour, a boss's head blown to white, a boss
+    cut off by the frame.
+  - Impact sounds between beats.
+  - A shot that runs on after the kill.
+  - A tagline hard to read on the card.
+  - Proud items "covered" that don't actually read on screen.
+  - A sound sag mid-act.
+- **Count a B26 item only if a stranger would name it** from the
+  frame.
+
 ## Lessons from Sky Reach (`7066b90`)
 
 - **Size:**

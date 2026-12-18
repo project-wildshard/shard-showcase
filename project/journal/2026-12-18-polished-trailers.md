@@ -28,3 +28,9 @@ seven.
 Sky Reach shipped second. Its lesson that matters most: every committed
 version of a 40 MB cut stays in the room forever, so lanes commit the mp4
 once. Pine Hollow took its slot.
+
+The blind review earned its keep at once: Driftwood scored itself 30/30,
+the blind reviewer gave it 6/10. The hero shot spun on the spot facing
+away, a boss bobbed alone, a ghost idled through a fight. Exactly the
+sloppiness Jake meant. The lane is fixing it, and the brief now lists
+those fails for everyone.
