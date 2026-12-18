@@ -34,9 +34,9 @@ export function buildStyle(T,ctx) {
  b(G,'Grey residential cross-street',.6,-2.14,-5.61,30,.08,2.12,road);
  b(G,'Curb and light-grey drain beside cross-street',.6,-2.07,-4.4,30,.11,.32,concrete);
  const terraces=[
-  [-5,-7.5,6.75,3.1,-.67], [5.4,-11.8,10.1,4.6,.61], [7,-17,12.8,5.6,2.55],
-  [6.6,-23.7,16.4,7.9,4.60], [-4.4,-21.1,11,7.3,3.00], [-12,-16.3,10,6,1.15],
-  [3.4,-35,31,14,5.92], [-12,-38,24,17,7.05],[13,-48,25,14,8.60]
+  [-5,-7.5,6.75,3.1,-.67], [6.5,-13.1,9.2,5.2,-.30], [7.2,-19.8,10.5,6.0,.96],
+  [7.15,-27.3,14.5,8.0,2.13], [-5.7,-23.1,10.1,7.9,1.54], [-12,-18.3,7.2,6,.69],
+  [3.4,-36.5,26,14,2.97], [-12,-39.1,19,17,3.5],[13,-47,21,14,4.3]
  ];
  const earth=mat(0x50653f),lip=mat(0x3e553b),poured=mat(0x807f75),mortar=mat(0x444f4d),retaining=[];
  terraces.forEach(([x,z,w,d,y],j)=>{
@@ -44,12 +44,13 @@ export function buildStyle(T,ctx) {
   b(G,'Grassy retaining wall cap',x,y+.03,z,w+.12,.12,d+.15,j%2?lip:earth);
   if(j>=6)return;
   const face=z+d/2+.012;
-  b(G,'Recessed mortar backing',x,y-.85,face,w,1.73,.12,mortar);
-  for(let row=0;row<4;row++)for(let k=0;k<Math.floor(w/.63);k++){
+  const height=j===0?.27:.72;
+  b(G,'Recessed mortar backing',x,y-height*.5,face,w,height,.12,mortar);
+  for(let row=0;row<(j===0?1:2);row++)for(let k=0;k<Math.floor(w/.63);k++){
    const xx=x-w/2+.27+k*.64+(row%2)*.21;
    if(xx>x+w/2-.29)continue;
    const c=new T.Color([0x999890,0xa9a398,0x8b8c83,0x94978f][Math.floor(rnd(j+k,row)*4)]);
-   retaining.push({p:[xx,y-.18-row*.4,face+.061],s:[.607,.374,.145],c});
+   retaining.push({p:[xx,y-.16-row*.29,face+.061],s:[.607,.271,.145],c});
   }
   b(G,'Slender concrete drainage seam',x,y-.072,face+.14,w,.085,.17,poured);
  });
@@ -86,8 +87,8 @@ export function buildStyle(T,ctx) {
    for(let j=0;j<Math.ceil(dy/.25);j++)for(let k=0;k<Math.ceil(roofWidth/.225);k++){
     const zz=.10+j*.211,xx=(k+.4)*.224-roofWidth/2+(j%2)*.043;
     if(zz>run||xx>roofWidth/2-.055)continue;
-    const shade=[0x283955,0x394e70,0x455a7c,0x31486c,0x526785][Math.floor(rnd(k+j*211,seed)*5)];
-    tiles.push({p:[x+xx,y+ht+rise-zz*Math.tan(rz)+.059,z+dir*zz],s:[.113,.045,.143],r:[dir*rz,0,0],c:new T.Color(shade)});
+    const shade=[0x485f84,0x50678d,0x566c93,0x4b648a,0x5f749a][Math.floor(rnd(k+j*211,seed)*5)];
+    tiles.push({p:[x+xx,y+ht+rise-zz*Math.tan(rz)+.061,z+dir*zz],s:[.113,.024,.143],r:[dir*rz,0,0],c:new T.Color(shade)});
    }
    cyl(h,'Round gutter at eave',[-roofWidth/2,ht-.12,dir*run],[roofWidth/2,ht-.12,dir*run],.05,zinc);
    cyl(h,'Downspout follows corner',[-w2+.2,ht-.18,dir*(d2+.15)],[-w2+.2,.11,dir*(d2+.10)],.043,zinc);
@@ -117,18 +118,18 @@ export function buildStyle(T,ctx) {
  }
  // Nearest family home offsets to camera-left so the other half of the
  // window has visible depth into the ascending residential terraces.
- house(-2.52,-1.01,-7.15,4.48,3.66,2.65,1);
- house(6.18,.58,-11.82,3.72,2.82,2.82,0);
- house(5.22,2.63,-16.91,4.20,2.92,2.86,2);
- house(7.15,4.69,-23.85,4.63,3.19,2.93,1);
- house(1.42,4.68,-25.48,3.45,2.54,2.37,3);
- house(-5.35,2.99,-21.33,3.76,3.29,2.70,0);
- house(-9.88,1.23,-16.42,4.26,3.37,2.79,2);
+ house(-2.62,-1.28,-7.30,4.48,3.66,2.65,1);
+ house(6.74,-.29,-13.33,3.72,2.82,2.62,0);
+ house(4.86,1.04,-19.00,3.78,2.72,2.62,2);
+ house(8.10,2.22,-27.90,4.16,2.89,2.62,1);
+ house(1.22,2.22,-28.83,3.45,2.54,2.37,3);
+ house(-5.65,1.61,-23.02,3.76,3.29,2.70,0);
+ house(-9.88,.73,-18.42,4.26,3.37,2.79,2);
  house(-7.68,-1.58,-9.73,3.85,2.78,2.35,2);
- house(5.27,5.98,-35.2,4.10,2.93,2.45,0);
+ house(5.27,3.03,-36.7,4.10,2.93,2.45,0);
  instances(G,'Staggered ceramic kawara tiles',new T.SphereGeometry(1,6,3,0,Math.PI*2,0,Math.PI*.61),tilem,tiles);
  const branch=mat(0x615244), leafGeo=new T.IcosahedronGeometry(1,1),tagmat=mat(0xffffff),forest=[];
- const colors=[0x234a44,0x355744,0x567746,0x81984f,0xb9bc59];
+ const colors=[0x294b3c,0x3e673c,0x598344,0x88a653,0xc3ca63];
  function tree(x,y,z,scale,id,detail=false){
   cyl(G,'Angled cedar trunk', [x,y,z], [x+.17*scale,y+1.36*scale,z-.10*scale],.075*scale,branch,.037*scale,7);
   for(let j=0;j<7;j++){
@@ -137,8 +138,8 @@ export function buildStyle(T,ctx) {
    if(detail)cyl(G,'Branches behind leaf plates',[x,y+.6*scale+j*.091*scale,z],q,.025*scale,branch,.014*scale,6);
    for(let k=0;k<(detail?11:5);k++){
     const bend=rnd(id+j,k)*6.28,mag=rnd(k,id+j)*.56;
-    const i=(j+k+id)%colors.length,f=.34+rnd(k,id)*.3;
-    forest.push({p:[q[0]+Math.cos(bend)*mag*scale,q[1]+(rnd(j+k,id)-.33)*.60*scale,q[2]+Math.sin(bend)*mag*scale],s:[scale*f,scale*f*.58,scale*f*.76],r:[.23+mag,.43+bend,.51*mag],c:colors[i]});
+    const i=Math.floor(rnd(k+id*2,j)*colors.length),f=.22+rnd(k,id)*.28;
+    forest.push({p:[q[0]+Math.cos(bend)*mag*scale,q[1]+(rnd(j+k,id)-.33)*.60*scale,q[2]+Math.sin(bend)*mag*scale],s:[scale*f,scale*f*(.34+.27*rnd(k+2,id)),scale*f*(.54+.27*rnd(k,id+4))],r:[.23+mag,.43+bend,.51*mag],c:colors[i]});
    }
   }
  }
@@ -163,32 +164,37 @@ export function buildStyle(T,ctx) {
   }
  }
  instances(G,'Individually folded exterior leaflets',lg,leafMat,sparks);
- for(let j=0;j<26;j++)tree(-12+j*.92,2.0+rnd(j,8)*2.8,-19.9-rnd(j,5)*7,1.05+rnd(j,17)*.82,j+40,false);
- for(let j=0;j<38;j++)tree(-18+j*.96,5.98+rnd(j,5)*2.2,-32-rnd(j,21)*11,1.21+rnd(j,34)*1.4,j+93,false);
- for(let j=0;j<25;j++)tree(-21+j*1.65,7.65+rnd(j,7)*2.75,-45-rnd(j,10)*14,1.72+rnd(j,19)*1.2,j+151,false);
+ // Irregular shrubs climb the steps and veil lines of bare concrete.
+ for(let j=0;j<39;j++){
+  const x=-9.4+j*.48+(rnd(j,3)-.5)*.42,z=-15.7-4.8*Math.sin(j*.78)**2-rnd(j,5)*4;
+  tree(x,-.19+rnd(j,8)*1.43,z,.52+rnd(j,17)*.61,j+40,false);
+ }
+ for(let j=0;j<11;j++)tree(2.95+j*.49,-.67+rnd(j,8)*.57,-10.4-rnd(j,9)*2.7,.58+rnd(j,21)*.61,j+211,true);
+ for(let j=0;j<38;j++)tree(-18+j*.96,2.92+rnd(j,5)*1.15,-34-rnd(j,21)*10,.92+rnd(j,34)*.84,j+93,false);
+ for(let j=0;j<25;j++)tree(-21+j*1.65,3.68+rnd(j,7)*1.26,-47-rnd(j,10)*14,.95+rnd(j,19)*1.14,j+151,false);
  instances(G,'Geometric multi-layer hillside canopies',leafGeo,tagmat,forest);
  const ridge=mat(0x577369);
- for(let i=0;i<16;i++){const x=-37+i*4.91,height=6+3*Math.sin(i*.52)+rnd(i,12)*3;mesh(G,'Distant volumetric forested summit',ballg,ridge,x,5.6,-56-rnd(i,22)*13,8.1,height,8.2);}
+ for(let i=0;i<18;i++){const x=-42+i*4.91,height=2.8+1.05*Math.sin(i*.52)+rnd(i,12)*1.1;mesh(G,'Distant volumetric forested summit',ballg,ridge,x,4.1,-60-rnd(i,22)*13,8.1,height,8.2);}
  const clouds=[],cloudMat=mat(0xf7ead5,{emissive:0x9cb1d4,emissiveIntensity:.74});
- for(const [id,x,y,z] of [[1,-12,17,-56],[2,8,23,-62],[3,26,19.9,-66]]){
+ for(const [id,x,y,z] of [[1,-12,10.5,-63],[2,7.5,11.1,-66],[3,23.6,10.3,-71]]){
   for(let j=0;j<14;j++){
-   const dx=j*.67-4.5,dy=Math.sin(j/14*Math.PI)*1.63+rnd(j,id)*1.2;
-   clouds.push({p:[x+dx,y+dy,z+rnd(j,id+4)*1.6],s:[1.68+rnd(j,id+6)*1.05,.70+rnd(j,id+2)*1.13,1.25],r:[.33,0,.32]});
+   const dx=j*.73-4.8,dy=Math.sin(j/14*Math.PI)*1.13+rnd(j,id)*.84;
+   clouds.push({p:[x+dx,y+dy,z+rnd(j,id+4)*1.6],s:[1.68+rnd(j,id+6)*.75,.60+rnd(j,id+2)*.88,1.25],r:[.33,0,.32]});
   }
  }
  const cloudBatch=instances(G,'Sculpted distant cumulus volume',new T.IcosahedronGeometry(1,2),cloudMat,clouds);
  cloudBatch.castShadow=false;cloudBatch.receiveShadow=false;
  // Phone lines are all in world space and occlude the street through parallax.
- const poles=[[-.82,-1.02,-6.1],[3.43,.64,-12.65],[8.18,2.55,-19.36],[-8.81,-.9,-10.32]];
+ const poles=[[-.42,-1.30,-7.38],[5.91,-.40,-14.96],[11.46,1.08,-22.92],[-10.81,-1.20,-12.32]];
  for(const [x,y,z] of poles){
   cyl(G,'Concrete neighbourhood utility pole',[x,y,z],[x-.064,y+4.73,z],.096,silver,.061,8);
   b(G,'Steel crossarm',x,y+4.35,z,1.10,.052,.075,zinc);
   for(const ox of [-.47,-.22,.20,.46])cyl(G,'Porcelain telegraph line insulator',[x+ox,y+4.32,z],[x+ox,y+4.46,z],.035,cream,.025,7);
   cyl(G,'Cylindrical service transformer',[x+.23,y+3.3,z],[x+.23,y+3.7,z],.129,zinc,.12);
  }
- for(const [a,j] of [[0,1],[1,2],[3,0]])for(const off of [-.46,-.21,.21,.46]){
+ for(const [a,j] of [[0,1],[1,2],[3,0]])for(const off of [-.42,.42]){
   const [ax,ay,az]=poles[a], [bx,by,bz]=poles[j];
-  cable(G,'Unbroken steel catenary cable',[[ax+off,ay+4.43,az],[(ax+bx)*.5+off,(ay+by)*.5+3.98,(az+bz)*.5],[bx+off,by+4.43,bz]],.013,ink);
+  cable(G,'Unbroken steel catenary cable',[[ax+off,ay+4.43,az],[(ax+bx)*.5+off,(ay+by)*.5+4.18,(az+bz)*.5],[bx+off,by+4.43,bz]],.006,zinc);
  }
  // Material batches avoid one draw call per pane, pole, riser, or trim.
  // Baked transforms keep the exterior genuinely 3D with normal lamp shadows.
@@ -229,5 +235,5 @@ export function buildStyle(T,ctx) {
 
  for(let i=0;i<3;i++){const o=p('Angled vermilion gear sticker',1.876-i*.053,.503+i*.023, .884,.053,.018,.004,orange);o.rotateZ(-.63);}
  const label=p('Peeling cream masking-tape strip',1.885,.300, .884,.081,.024,.004,tape);label.rotateZ(.36);
- return {exterior:G,interior:I,style:'urban',title:'01 · Urban Cel',fog:0x88a6bf,haze:0x88a6bf,sky:0x60a4dc,fill:0xc6d9ff,contrast:.83,sunPower:3.72,windowSky:0x6faee7,wood:0xd5a46c,wall:0xc2b1aa,sun:[-2.25,3.80,-6.2],sunColor:0xffbf83,roomTint:0xc3b2af,duct:0x23314d};
+ return {exterior:G,interior:I,style:'urban',title:'01 · Urban Cel',fog:0x88a6bf,haze:0x88a6bf,sky:0x69b5ee,fill:0xc6d9ff,contrast:.83,sunPower:3.72,windowSky:0x6faee7,wood:0xd5a46c,wall:0xc2b1aa,sun:[-2.25,3.80,-6.2],sunColor:0xffbf83,roomTint:0xc3b2af,duct:0x23314d};
 }

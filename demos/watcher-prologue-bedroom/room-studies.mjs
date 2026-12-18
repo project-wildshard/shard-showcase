@@ -4,6 +4,7 @@ import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
 import {GTAOPass} from 'three/addons/postprocessing/GTAOPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {addMorningDepth} from './room-studies-sun.mjs';
 import {buildStudyLayout} from './room-studies-layout.mjs';
 import {buildStyle as urban} from './style-urban.mjs';
 import {buildStyle as crafted} from './style-crafted.mjs';
@@ -29,7 +30,7 @@ const palettes=[
  {wood:0xd7a46f,wall:0xd6b99d,duvet:0x213976,curtain:0x283f79,sheer:0xffe3b9,rug:0x9d8971,chair:0x4b5090,metal:0x65727f}
 ];
 const cams={
- entrance:{p:[-.12,1.51,2.06],t:[.090,.66,-2.40],f:61},
+ entrance:{p:[.035,1.51,2.06],t:[.170,.56,-2.40],f:60},
  desk:{p:[-.55,1.52,.64],t:[1.70,1.12,-.53],f:53},
  window:{p:[.18,1.55,-1.72],t:[.12,1.74,-10],f:57},
  reverse:{p:[-.54,1.56,-1.67],t:[.23,1.20,1.89],f:58}
@@ -73,20 +74,21 @@ function make(n){
  if(n===0)exterior.position.y-=.31;
  buildStudyLayout(T,room,palette,n);
  shade(room,l.contrast??.60,n);shade(exterior,(l.contrast??.60)*.54,n);
- sc.environment=env.texture;sc.environmentIntensity=n===1?.34:.27;
+ addMorningDepth(T,sc,room,n,l.haze??0xb9cde4,[0x2b77c5,0x3d93da,0x7899df,0x176fd8][n]);
+ sc.environment=env.texture;sc.environmentIntensity=[.22,.28,.27,.19][n];
  sc.background=new T.Color(l.sky??0x85b5e8);sc.fog=new T.FogExp2(l.haze??0xb7ccdf,n===2?.022:.015);
- const key=new T.DirectionalLight(l.sunColor??0xffc588,l.sunPower??3.92);
+ const key=new T.DirectionalLight([0xffbb7a,0xffd0a0,0xffcfaa,0xffb573][n],[5.12,4.62,4.15,5.38][n]);
  const headings=[
-  [2.29,3.53,-6.20],[-3.05,3.43,-6.66],[-.95,3.95,-6.85],[3.00,3.61,-6.14]
+  [1.91,4.39,-6.20],[-2.59,4.17,-6.66],[-.66,4.32,-6.85],[2.28,4.47,-6.14]
  ];
  key.position.fromArray(headings[n]);
  key.target.position.set(.18,.56,.50);key.castShadow=true;key.shadow.mapSize.set(2048,2048);
- Object.assign(key.shadow.camera,{left:-5.5,right:5.5,top:5.5,bottom:-5.5,near:.25,far:23});
- key.shadow.normalBias=.009;key.shadow.bias=-.00005;key.shadow.radius=2.4;
- const hemi=new T.HemisphereLight(l.fill??0xc5d6f4,n===1?0xae834f:0x847680,n===2?.61:.56);
- const bounce=new T.PointLight(n===1?0xffdcad:n===2?0xe2c5ff:0xffdbba,n===2?1.59:1.72,5,2);
- bounce.position.set(-.59,1.21,-1.25);
- const fill=new T.PointLight(l.fill??0x9bb8fb,.62,5,2);fill.position.set(.37,1.98,-1.86);
+ Object.assign(key.shadow.camera,{left:-4.6,right:4.6,top:4.6,bottom:-4.6,near:.25,far:23});
+ key.shadow.normalBias=.0057;key.shadow.bias=-.000075;key.shadow.radius=[2.15,3.1,3.85,1.75][n];
+ const hemi=new T.HemisphereLight(l.fill??0xc5d6f4,n===1?0xae834f:0x847680,[.464,.56,.61,.455][n]);
+ const bounce=new T.PointLight(n===1?0xffdcad:n===2?0xe2c5ff:0xffdbba,n===2?1.59:1.29,5,2);
+ bounce.position.set(-.49,.72,-1.55);
+ const fill=new T.PointLight(l.fill??0x9bb8fb,.21,5,2);fill.position.set(.37,1.98,-1.86);
  const deskGlow=new T.PointLight(0xffd894,.16,1.30,2);deskGlow.position.set(1.63,1.12,-.92);
  sc.add(key,key.target,hemi,bounce,fill,deskGlow);
  return {sc,room,exterior};

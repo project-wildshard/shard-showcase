@@ -3,7 +3,7 @@
 export function buildStyle(T,ctx){
  const room=ctx.room, ext=ctx.exterior??new T.Group();
  const surfaces=new Map(), cube=new T.BoxGeometry(1,1,1), cone=new T.IcosahedronGeometry(1,1);
- const squash=new T.IcosahedronGeometry(1,2), cloudGeo=new T.SphereGeometry(1,16,11);
+ const crownGeo=new T.IcosahedronGeometry(1,0), cloudGeo=new T.SphereGeometry(1,16,11);
  let r=24117;
  const rnd=()=>((r=(Math.imul(1664525,r)+1013904223)>>>0)/4294967296);
  const mat=(c)=>{if(!surfaces.has(c))surfaces.set(c,new T.MeshStandardMaterial({color:c,roughness:.88,flatShading:true}));return surfaces.get(c);};
@@ -25,6 +25,7 @@ export function buildStyle(T,ctx){
   const f=z+d*.5, aw=w*.5+.29, ad=d*.5+.28;
   b(x,y+.12,z,w+.13,.27,d+.13,0x818589);
   b(x,y+h*.50+.22,z,w,h-.15,d,wall);
+  b(x,y+h*.48+.02,z,w+.019,.086,d+.019,kind%2===0?0xc7a185:0xdbbf96);
   b(x,y+h-.04,z,w+.14,.16,d+.095,0x575060);
   b(x,y+h*.53,z,w+.06,.055,d+.08,0x9b876f);
   const side=kind%2===0?-1:1;
@@ -58,7 +59,7 @@ export function buildStyle(T,ctx){
    const n=Math.ceil(aw*2/.19), bands=Math.ceil(len/.27);
    for(let k=0;k<bands;k++)for(let j=0;j<n;j++){
     const t=(k+.44)/bands;
-    const rgb=[roof,0x3d5577,0x536e90,0x2f4467][Math.floor(rnd()*4)];
+    const rgb=kind%2?[roof,0x244b7c,0x42668b,0x1e375d][Math.floor(rnd()*4)]:[roof,0x474d6c,0x616080,0x343b5a][Math.floor(rnd()*4)];
     inst(cube,x-aw+(j+.50)*aw*2/n,y+h+t*lift+.068,z+sideZ*ad*(1-t),aw*2/n*.76,.055,len/bands*.99,rgb,0,sideZ*slope);
    }
   }
@@ -96,20 +97,26 @@ export function buildStyle(T,ctx){
  for(const z of [-8.94,-5.84])b(0,-2.76,z,28,.13,.22,0xb1aaa1);
  terrace(5.1,-1.25,-16.3,16.0,5.0,1.6);
  terrace(7.2,.88,-22.1,15.1,5.5,2.15);
- terrace(11.3,2.72,-28.6,17.4,7.1,1.97);
- house(-3.85,-2.73,-10.65,4.55,3.69,3.68,0xd9bfa4,0x31486c,0);
- house(4.4,-2.67,-11.6,3.9,3.1,3.6,0xdbd5bc,0x344572,1);
- house(3.4,-1.12,-16.8,4.0,3.32,3.85,0xd6c6a9,0x4b6184,3);
- house(6.8,.98,-22.15,3.95,3.4,3.64,0xe3c5a6,0x3d587c,0);
- house(12.23,2.77,-28.1,4.6,3.55,4.2,0xd6c8be,0x4b5f80,2);
+ terrace(11.3,2.23,-28.6,17.4,7.1,1.82);
+ house(-3.85,-2.73,-10.65,4.55,3.69,3.68,0xe1b185,0x31486c,0);
+ house(4.4,-2.67,-11.6,3.9,3.1,3.6,0xe4cfa6,0x344572,1);
+ house(3.4,-1.12,-16.8,4.0,3.32,3.85,0xd2ac79,0x4b6184,3);
+ house(6.8,.67,-22.15,3.95,3.4,3.64,0xf5d4a0,0x3d587c,0);
+ house(12.23,2.32,-28.1,4.6,3.55,4.2,0xe1b78c,0x4b5f80,2);
  house(-8.3,-2.64,-17.2,3.8,3.45,3.9,0xc8b6a2,0x445878,0);
- for(let i=0;i<16;i++){
-  const x=-15+rnd()*30,z=-11-rnd()*9,y=x>2&&z<-14?-1.08:-2.7;
-  tree(x,y,z,1.5+rnd()*1.63,.46+rnd()*.55);
+ function soilAt(x,z){
+  if(x>=2.60&&x<=20&&z>=-32.15&&z<=-25.05)return 2.26;
+  if(x>=-.35&&x<=14.75&&z>=-24.85&&z<=-19.35)return .91;
+  if(x>=-2.9&&x<=13.1&&z>=-18.8&&z<=-13.8)return -1.22;
+  return z<=-30?Math.max(-2.8,hillY(x,z)):-2.8;
  }
- for(let i=0;i<21;i++){
-  const x=-3+rnd()*28,z=-20-rnd()*13,y=z<-26?2.65:z<-20?.8:-1.15;
-  tree(x,y,z,2.2+rnd()*1.8,.64+rnd()*.73);
+ for(let i=0;i<16;i++){
+  const x=-15+rnd()*30,z=-11-rnd()*9;
+  tree(x,soilAt(x,z),z,1.5+rnd()*1.63,.46+rnd()*.55);
+ }
+ for(let i=0;i<24;i++){
+  const x=-5+rnd()*28,z=-20-rnd()*13;
+  tree(x,soilAt(x,z),z,1.86+rnd()*1.26,.64+rnd()*.73);
  }
  for(let i=0;i<8;i++)tree(-4.9+i*1.33,-2.75,-5.3-rnd()*1.04,2.36+rnd()*1.31,.49+rnd()*.63);
  // One real sunlit sapling at the window edge, painted in a separate
@@ -127,19 +134,47 @@ export function buildStyle(T,ctx){
   inst(leaf,xx,yy,zz,s,s*(.84+.26*rnd()),s,[0x608735,0x8eae33,0xb8c246,0xa9c936,0x53853a][i%5],(rnd()-.5)*1.9,.07+rnd()*.43,(rnd()-.5)*2.57);
  }
 
- for(let i=0;i<14;i++){
-  const xx=-33+i*5.1, h=3.4+rnd()*3.9;
-  inst(squash,xx,3.2,-38-rnd()*6,7.5+rnd()*5,h,4.6+rnd()*2,[0x639066,0x5b9358,0x6f9a66,0x669451][i%4],rnd()*.31);
+ // A continuous, organically cut hillside under a separate real broadleaf
+ // forest. The silhouette is lower on the left to retain a blue window.
+ const hillL=-33,hillR=34,hillNear=-30,hillFar=-68;
+ function hillY(x,z){
+  const d=-z-30, crest=15+2.7*Math.sin(.17*x)+2.6*Math.sin(.084*x+.72);
+  const ridge=Math.exp(-(((d-crest)/13.5)**2));
+  const sweep=5.86+.78*Math.sin(x*.27+.77)+.5*Math.cos(x*.14-1.14)+1.20/(1+Math.exp(-x*.32));
+  return -2.90+sweep*ridge+.36*Math.sin(x*.31+d*.24)*Math.sin(x*.17-d*.22)*ridge;
  }
- // Puffy recognizable cumulus build up from clustered volumes sharing a 
- // flattened base plus rounded overlapping top turrets. Off-axis they retain depth.
- for(const [x,y,z,w] of [[-20,8.15,-39,3.6],[-9.5,7.38,-43,2.8],[.4,11.4,-45,3.6],[17,8.9,-46,4.6]]){
-  for(let i=0;i<14;i++){
-   const t=i/13,a=(t-.5)*w*1.7,r=.56+rnd()*.93;
-   const lift=.19+w*.48*Math.sin(t*Math.PI)**.82+.5*rnd();
-   inst(cloudGeo,x+a,y+lift,z+(rnd()-.5)*1.1,r*(1+.37*rnd()),r*(.67+.29*rnd()),r*.77,0xfff0de);
+ const ground=[],cols=[],idx=[],nx=79,nz=38;
+ const moss=new T.Color(),lo=new T.Color(0x397634),hi=new T.Color(0x5c9637);
+ for(let j=0;j<=nz;j++)for(let i=0;i<=nx;i++){
+  const x=hillL+(hillR-hillL)*i/nx,z=hillNear+(hillFar-hillNear)*j/nz,y=hillY(x,z);
+  ground.push(x,y,z);
+  moss.copy(lo).lerp(hi,.5+.36*Math.sin(x*.71+z*.21)*Math.cos(z*.89));cols.push(...moss.toArray());
+  if(i<nx&&j<nz){const t=j*(nx+1)+i;idx.push(t,t+1,t+nx+1,t+1,t+nx+2,t+nx+1);}
+ }
+ const ridgeMesh=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(ground,3)).setAttribute('color',new T.Float32BufferAttribute(cols,3));
+ ridgeMesh.setIndex(idx);ridgeMesh.computeVertexNormals();
+ const hillside=new T.Mesh(ridgeMesh,new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:1,emissive:0x273e18,emissiveIntensity:.25}));
+ hillside.name='Continuously modeled forested hillside • right valley rises';ext.add(hillside);
+ const pine=[0x2d6c33,0x47893a,0x508f32,0x6aa53b,0x83b747,0x367b37,0x6ca43c];
+ for(let dz=0;dz<18;dz++)for(let i=0;i<62;i++){
+  const x=-30+i*.99+(rnd()-.5)*.80,z=-31-dz*1.45+(rnd()-.5)*1.40;
+  const y=hillY(x,z),rr=.53+rnd()*.57,h=.54+rnd()*.59,rich=Math.floor(rnd()*pine.length);
+  for(let j=0;j<3;j++){
+   const a=j*2.094+rnd()*.26, d=.30*rr, size=rr*(.62+rnd()*.40);
+   inst(crownGeo,x+d*Math.sin(a),y+.28+h*(j===0?.64:.44),z+d*Math.cos(a),size,h*(.55+.22*rnd()),size*(.76+rnd()*.26),pine[(rich+(j===0?1:0))%pine.length],rnd()*6.28,0,(rnd()-.5)*.26);
   }
-  inst(cloudGeo,x,y+.13,z,w*.97,.47,w*.30,0xd2deea);
+ }
+ // Lower one broken bank to fill the entrance framing instead of leaving
+ // sky visible only in the close-up. Full overlapping ellipsoids remove
+ // holes between the cloud base and its scalloped top.
+ for(const [x,y,z,w] of [[-13.7,5.7,-35,2.65],[-9.0,6.27,-48,2.61],[-2.2,7.43,-51,2.91],[13.5,7.28,-54,2.95],[25.5,8.10,-55,3.25]]){
+  inst(cloudGeo,x,y,z,w*.87,.43,w*.35,0xdde4ee);
+  inst(cloudGeo,x,y+.32,z+.13,w*.70,.59,w*.37,0xfff2e5);
+  for(let i=0;i<8;i++){
+   const t=i/7,a=(t-.5)*w*1.66,r=.59+.27*rnd();
+   const lift=.21+(w*.24+.15*rnd())*Math.sin(t*Math.PI)**.86;
+   inst(cloudGeo,x+a,y+lift,z+(rnd()-.5)*.29,r*(1+.37*rnd()),r*(.65+.30*rnd()),r*.84,0xfff1dc);
+  }
  }
  // Cascading grasses bind the neighboring lots to retaining walls.
  for(let i=0;i<53;i++){
@@ -159,9 +194,9 @@ export function buildStyle(T,ctx){
   }
  }
  for(const [g,list] of batches){
-  const paint=g===leaf||g===cone?new T.MeshStandardMaterial({
+  const paint=g===leaf||g===cone||g===crownGeo?new T.MeshStandardMaterial({
    color:0xffffff,roughness:.91,side:g===leaf?T.DoubleSide:T.FrontSide,flatShading:true,
-   emissive:0x2c5028,emissiveIntensity:.43
+   emissive:0x264f1e,emissiveIntensity:.38
   }):g===cloudGeo?new T.MeshStandardMaterial({color:0xffffff,roughness:1,emissive:0xf2ecd9,emissiveIntensity:.65}):mat(0xffffff);
   const mesh=new T.InstancedMesh(g,paint,list.length);
   mesh.name=g===cube?'Cel hillside • roofs, terrace stone and telephone hardware':'Cel hillside • vegetation and white cloud volumes';
@@ -196,5 +231,5 @@ export function buildStyle(T,ctx){
   wood:0xb57947,wall:0xd4baa2,duvet:0x2e4380,curtain:0x273b79,sheer:0xffe6c6,
   rug:0x9c8b79,chair:0x34457f,metal:0x6f798a
  });
- return {sun:[-4.45,4.4,-10],sunColor:0xffb66e,sunPower:3.85,sky:0x4697ed,haze:0xb3ccdb,fill:0xb1c2f6,contrast:.93};
+ return {sun:[-4.45,4.4,-10],sunColor:0xffb66e,sunPower:3.85,sky:0x2b87df,haze:0x96bca5,fill:0xb1c2f6,contrast:.93};
 }

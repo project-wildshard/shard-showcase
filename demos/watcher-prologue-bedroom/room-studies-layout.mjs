@@ -50,9 +50,10 @@ export function buildStudyLayout(T, room, p, i){
  const door=new T.Group();door.position.set(-.51,0,2.14);door.rotation.y=1.76;room.add(door);
  b('Slab door',.96,2.04,.045,.482,1.03,0,wood,door,.010);
  b('Recessed grain panel',.79,1.75,.015,.483,1.05,.025,trim,door,.006);
- b('Hall return wall',1.17,2.59,.12,-.01,1.296,2.96,mat(i===2?0xbeb2bc:0xa89584));
+ b('Hall return wall',1.66,2.59,.12,-.01,1.296,2.96,mat(i===2?0xbeb2bc:0xa89584));
  b('Hall closet recessed panel',.53,1.99,.024,.16,1.00,2.89,wood,room,.010);
- b('Hall wood floor',1.08,.040,.78,0,-.020,2.57,trim);
+ b('Hall wood floor',1.62,.040,.78,0,-.020,2.57,trim);
+ for(const x of [-.75,.75])b('Hall side reveal',.081,2.60,.82,x,1.304,2.58,wall);
  b('Hall threshold',1.06,.012,.052,0,.006,2.198,white);
  b('Steel lever plate',.044,.139,.016,.885,.98,.034,rail,door,.003);
  b('L-shaped door handle',.124,.022,.043,.841,.993,.073,rail,door,.007);
@@ -173,12 +174,37 @@ export function buildStudyLayout(T, room, p, i){
  b('Steam-bent backrest',.383,.202,.040,0,.733,.196,wood,chair,i===1?.031:.012).rotation.x=backAngle;
  if(i===1){for(const x of [-.162,.162])post('Chair lower stretcher',[x,.217,-.139],[x,.217,.130],.012,trim,chair);}
  if(i===2){for(const z of [-.16,.15])post('Wide lavender stool crossbar',[-.16,.16,z],[.16,.16,z],.010,rail,chair);}
- const rug=new T.Mesh(new RoundedBoxGeometry(i===2?1.28:1.05,.017,i===2?2.46:2.28,2,.007),mat(p.rug,.99,{map:fabric,bumpMap:fabric,bumpScale:.001}));
- rug.name='Handwoven floor runner';rug.position.set(-.25,.010,.35);rug.receiveShadow=true;room.add(rug);
- const palest=mat(colored(p.rug,1.39),.98),deepest=mat(colored(p.rug,.61),.98);
- for(let j=0;j<20;j++){
-  const offset=(j-9.5)*.103,width=(i===2?1.205:.973)*(.57+.38*hash(j,7));
-  b('Irregular horizontal yarn band',width,.001,.012+hash(j,81)*.035,-.28+.08*(hash(j,1)-.5),.019,.35+offset,j%4?palest:deepest);
+ // A woven pattern with uneven dyed yarn rather than stripes floating
+ // over the rug. The four treatments differ at player scale.
+ const rugMapCanvas=document.createElement('canvas');rugMapCanvas.width=192;rugMapCanvas.height=384;
+ const rctx=rugMapCanvas.getContext('2d'),pix=rctx.createImageData(192,384);
+ const coatRGB=new T.Color(p.rug).convertLinearToSRGB();
+ for(let y=0;y<384;y++)for(let x=0;x<192;x++){
+  const u=x/192,v0=y/384,edge=Math.min(u,1-u,v0*.68,(1-v0)*.68);
+  const fleck=(hash(x,y)-.5)*.15+(hash(x/2|0,y/3|0)-.5)*.10;
+  const row=(Math.floor(y/8)+(Math.floor(x/17)%2))%5;
+  const wave=.009*Math.sin(u*18+v0*41)+.004*Math.sin(u*53);
+  let tint=i===0?((row===1?.10:-.012) + (hash(Math.floor(x/13),Math.floor(y/12))-.50)*.32)
+   :i===1?.13*Math.sin(v0*36+wave*21)+.07*Math.cos(v0*81)
+   :i===2?.075*Math.sin(v0*43)+.065*Math.cos(u*9.4)
+   :.10*Math.sin(v0*156)+.048*Math.cos(v0*81);
+  tint+=edge<.018?-0.12:edge<.024?.11:0;
+  const warp=((x%2)-(y%2))*.021,lum=.98+fleck+warp+tint;
+  const k=(y*192+x)*4;
+  pix.data[k]=255*coatRGB.r*lum;pix.data[k+1]=255*coatRGB.g*lum;pix.data[k+2]=255*coatRGB.b*lum;pix.data[k+3]=255;
+ }
+ rctx.putImageData(pix,0,0);
+ const rugTex=new T.CanvasTexture(rugMapCanvas);rugTex.colorSpace=T.SRGBColorSpace;rugTex.anisotropy=8;
+ const rw=i===2?1.28:1.05,rd=i===2?2.46:2.28;
+ const rug=new T.Mesh(new RoundedBoxGeometry(rw,.017,rd,2,.007),mat(0xffffff,.99,{map:rugTex,bumpMap:fabric,bumpScale:.001}));
+ rug.name='Handwoven floor runner';rug.position.set(-.25,.010,.20);rug.receiveShadow=true;room.add(rug);
+ const hem=mat(colored(p.rug,.80),.94),fringe=mat(colored(p.rug,1.27),.94);
+ for(const z of [.20-rd*.5,.20+rd*.5]){
+  b('Bound end of rug',rw-.006,.012,.026,-.25,.010,z,hem,room,.002);
+  if(i!==0)for(let j=0;j<23;j++){
+   const o=b('Short tassel yarn',.003,.003,(i===2?.029:.015)+hash(j,2)*.014,-.25+rw*((j+.5)/23-.5),.006,z+Math.sign(z-.20)*.024,fringe,room,.001);
+   o.castShadow=false;o.rotation.y=.11*(hash(j,1)-.5);
+  }
  }
  const print=new T.MeshBasicMaterial({map:illustration('poster'),side:T.FrontSide});
  const poster=solid('Print: Hills beyond town',new T.PlaneGeometry(.416,.577),print,-2.132,1.77,-1.05);poster.rotation.y=Math.PI/2;poster.castShadow=false;
