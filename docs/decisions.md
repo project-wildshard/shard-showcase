@@ -169,3 +169,13 @@ the shard itself.
   - three Opus lanes on the MacBook, in parallel with WASM-HOST,
     coordinating over hc; fewest releases, staging and production
     together; the plan lives in meta.
+- **D45**: 2026-12-18: HundredX's decisions (A54,
+  `docs/plans-jake/CLEANROOM-SAGA/2026-12-18-opus-hundredx-PLAN.md`):
+  - it aims at the nine clean rooms. Jake: *"its just a plan but it
+    show aim for the clean rooms yes"*. The engine rows stay held
+    behind the saga gate;
+  - the WASM SIMD kernel is written in Rust (`no_std`,
+    `core::arch::wasm32`), not C or AssemblyScript;
+  - the sim worker passes transferable buffers; a SharedArrayBuffer
+    ring is used only where the host already sends COOP/COEP;
+  - Mossgate is the pilot room.

@@ -2,9 +2,10 @@
 
 > Written by: Claude
 
-> **State:** ready for review, 2026-12-18. Nothing is built. Four
-> decisions wait on Jake (end of the plan); HX1 and HX2 need none of
-> them. Ask: A54.
+> **State:** ready for review, 2026-12-18. Nothing is built. Jake
+> answered D1–D4 the same day (D45): the clean rooms only, a Rust
+> kernel, transferable buffers first, and Mossgate as the pilot. It
+> waits on his go to build. Ask: A54.
 
 ## Why
 
@@ -196,17 +197,20 @@ and its P6 frames are the worst of the rooms (43–47 ms under load).
 
 ### Phase 2: the WASM SIMD kernel (step 2a)
 
-- **HX6: toolchain and skeleton.** The language is per decision D2.
-  The recommended setup:
-  - C11 built with Homebrew LLVM clang:
-    `--target=wasm32 -msimd128 -O3 -nostdlib`, then
-    `wasm-ld --no-entry --import-memory`.
-  - No Emscripten and no libc.
-  - The `.wasm` is committed beside its source, and a check rebuilds
-    it and compares, so Vite and CI never need clang.
-  - *Done when:* `kernel.c` with `step(n, dt)` over arrays in linear
-    memory builds to under 20 kB, and a Node test loads it and steps
-    it.
+- **HX6: toolchain and skeleton.** The kernel is Rust (D2):
+  - a `no_std` crate (`kernel/`) built for `wasm32-unknown-unknown`
+    with `-C target-feature=+simd128`, `opt-level=3`, `lto`,
+    `panic=abort`;
+  - SIMD through `core::arch::wasm32` (`f32x4_*`);
+  - no `wasm-bindgen` and no allocator. The exports are plain
+    `extern "C"` functions over a fixed region of linear memory, so JS
+    sees only `Float32Array` views;
+  - `wasm-opt -O3` when it is installed;
+  - the `.wasm` is committed beside its source, and a check rebuilds
+    it and compares, so Vite and CI never need rustup.
+  - *Done when:* `kernel/src/lib.rs` with `step(n, dt)` over arrays in
+    linear memory builds to under 20 kB, and a Node test loads it and
+    steps it.
 - **HX7: the Horde kernel.** HX3's sim moves into the kernel:
   - steering, grid separation and integration, four mobs per SIMD
     lane;
@@ -345,17 +349,12 @@ stuff until the cleanrooms are done"*. These rows wait for D1.
 - The saga master: one line in its State pointing here, when this plan
   is approved.
 
-## Open decisions for Jake
+## Decisions (answered 2026-12-18, D45)
 
-- **D1, scope:** rooms now and the engine rows held until the saga
-  gate lifts (recommended); or both now; or the engine only.
-- **D2, kernel language:**
-  - C with clang, no libc (recommended: what the thread did, the
-    smallest module, no runtime);
-  - Rust with `core::arch::wasm32`;
-  - AssemblyScript, which is already the engine's shard-script
-    language.
-- **D3, cross-origin isolation for the rooms:** transferable buffers
-  first, with a SharedArrayBuffer ring only where the host sends
-  COOP/COEP (recommended); or COOP/COEP on every room now.
-- **D4, pilot room:** Mossgate (recommended), or another.
+- **D1, scope:** the clean rooms. Jake: *"its just a plan but it
+  show aim for the clean rooms yes"*. HX21–HX24 stay held.
+- **D2, kernel language:** Rust, `no_std`, with `core::arch::wasm32`.
+  Jake picked it over C and AssemblyScript.
+- **D3, cross-origin isolation:** transferable buffers first, with a
+  SharedArrayBuffer ring only where the host already sends COOP/COEP.
+- **D4, pilot room:** Mossgate.
