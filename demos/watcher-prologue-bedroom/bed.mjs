@@ -102,6 +102,16 @@ export function buildBed(T, room, options={}) {
   let y=base+headRoll+relief*(1-.59*overSide)+wind+pleats-fall;
   const support=(1-overSide)*(1-overFoot);
   y=Math.max(y,TOP+.006*support-.158*(1-support));
+  if(variant>=0){
+   // Hand-set folds for each bed; a thicker loose end and a softer crest
+   // add actual volume before the hem turns down toward the platform.
+   const h=1-.76*overSide, cap=1-.60*overFoot;
+   if(variant===0) y+=h*cap*(.037+.052*peak(a-.40+.33*v,.22)*peak(v-.33,.24)+.029*peak(v-.79-.13*a,.046));
+   if(variant===1) y+=h*cap*(.053+.024*Math.cos(a*6.-v*9.)*peak(v-.54,.47)+.024*peak(v-.75,.17));
+   if(variant===2) y+=h*cap*(.036+.033*peak(v-.58-.17*a,.07)+.018*Math.sin(10*a+5*v)*peak(v-.62,.32));
+   if(variant===3) y+=h*cap*(.030+.057*peak(a+.45-.82*v,.17)*peak(v-.50,.40)+.042*peak(v-.95+.16*a,.085));
+   y+=.012*overSide*Math.sin(51*v+7*a)*soft(.40,.99,v);
+  }
   return[x,y,z];
  }
  const tint=new T.Color();
@@ -120,7 +130,24 @@ export function buildBed(T, room, options={}) {
   const edgeBand=1-soft(.015,.024,Math.abs(u-(variant===3?.842:.890)-.006*Math.sin(v*8)));
   const narrow=1-soft(.006,.013,Math.abs(u-.942));
   tint.lerp(chalk,(.68*edgeBand+.61*narrow)*(1-top));
- }
+   const line=(x,c,w)=>1-soft(w,w*1.65,Math.abs(x-c));
+   const fabricReveal=(1-top)*(1-.60*edgeBand);
+   if(variant===0){
+    // Graphite-blue angled inlays, like the strong graphic folds in room 01.
+    const angle=Math.abs(a+.1)*.24;
+    const stripe=line((v+angle+.08)% .24,.17,.017)+line((v+angle+.08)% .24,.213,.008);
+    tint.lerp(deep,.48*stripe*fabricReveal);
+   }else if(variant===1){
+    const weaveGrid=line((u*12)%1,.5,.06)*.34+line((v*19)%1,.5,.09)*.40;
+    tint.lerp(salt,(weaveGrid+.17*line(v,.89,.021))*.19*fabricReveal);
+   }else if(variant===2){
+    const quilt=line((u*5+v*8)%1,.5,.022)+line((7-u*5+v*8)%1,.5,.022);
+    tint.lerp(salt,Math.min(1,quilt)*.21*fabricReveal);
+   }else {
+    const band=line(v,.866,.030)*.55+line(v,.928,.012)*.66;
+    tint.lerp(chalk,band*fabricReveal);
+   }
+  }
  tint.lerp(foldDark,.09*peak(a-.31+.34*v,.13)*(1-top));
   tint.lerp(chalk,top*.96).multiplyScalar(1+grain+loft);
   return tint;
@@ -133,6 +160,29 @@ export function buildBed(T, room, options={}) {
  for(let i=40;i>=0;i--)border.push(duvet(i/40,1));
  for(let i=49;i>0;i--)border.push(duvet(0,i/50));
  cord('Duvet dark bound selvage',border,.0021,blueThread,true);
+ // The bulky duvet has a genuine rounded edge plus a pale lining at the
+ // turned top; detail lives in the mesh and therefore keeps its depth.
+ if(variant>=0){
+  const pipingMat=variant===0?blueThread:mat([0,0x486279,0x8b81ad,0x383b73][variant],.96);
+  const paleLip=mat(variant===2?0xeae4df:0xe2d5bc,.96,{map:weave});
+  for(const side of [0,1]){
+   const pts=Array.from({length:60},(_,i)=>{const v=.022+.960*i/59;const q=duvet(side,v);q[1]-=.001;return q;});
+   cord('Rounded padded side welt',pts,variant===3?.0061:.0046,pipingMat);
+  }
+  const cuff=Array.from({length:44},(_,i)=>{const q=duvet(.014+.972*i/43,.036+.009*Math.cos(i*.15));q[1]+=.003;return q;});
+  cord('Tactile edge of turned-out lining',cuff,.0052,paleLip);
+  if(variant===1||variant===2){
+   const f=variant===1?.895:.74, cover=variant===1?mat(0xc4c8a5,.96,{map:weave,side:T.DoubleSide}):mat(0xa7a0c8,.91,{map:weave,side:T.DoubleSide});
+   const throwSurface=(u,v)=>{
+    const q=duvet(.035+.935*u,f+.22*(v-.5)+.016*Math.sin(4*u+1));
+    q[1]+=.011+.012*Math.sin(15*u+5*v)**2+.018*peak(v-.13,.14);return q;
+   };
+   surf(variant===1?'Folded sage woven bed runner':'Small lavender turned quilt at foot',35,29,throwSurface,cover);
+   for(const end of [0,1]){
+    cord('Runner finished soft hem',Array.from({length:40},(_,i)=>throwSurface(i/39,end)),.0035,cover);
+   }
+  }
+ }
  const header=Array.from({length:26},(_,i)=>{
   const u=.026+.948*i/25,a=2*u-1;const p=duvet(u,.110+.024*Math.sin(a*3.6)-.019*a+.021);p[1]+=.0014;return p;
  });
@@ -155,7 +205,8 @@ export function buildBed(T, room, options={}) {
    const ca=Math.cos(a),sa=Math.sin(a);
    const flute=.008*peak(h-.78,.26)*(Math.sin(a*10+seed)+.27*Math.sin(a*19+.8));
    const x=(w*.5+flute)*sc(ca)*h,z=(d*.5+flute)*sc(sa)*h;
-   const loft=Math.pow(1-h*h,.72)*(.061+.014*Math.cos(3*x+seed)*Math.cos(13*z));
+   const liftFactor=variant<0?1:[1.24,1.31,1.34,1.21][variant];
+   const loft=liftFactor*Math.pow(1-h*h,.72)*(.061+.014*Math.cos(3*x+seed)*Math.cos(13*z));
    const wave=.003*Math.sin(a*9+seed)*h**5+.009*z/d;
    return [cx+x*c-z*s,TOP+lift+wave+side*loft*(side>0?1:.30),cz+x*s+z*c];
   };
@@ -167,7 +218,16 @@ export function buildBed(T, room, options={}) {
   cord(name+' turned seam',Array.from({length:48},(_,i)=>q(i/48,0,1)),.0014,pillowSeam,true);
  }
  pillow('Main ecru pillow, half-compressed',BED_X-.095,-1.631,.642,.365,-.097,.037,.5);
- pillow('Smaller cotton sham, offset',BED_X+.167,-1.535,.418,.316,.173,.066,2.83);
+ if(variant<0)pillow('Smaller cotton sham, offset',BED_X+.167,-1.535,.418,.316,.173,.066,2.83);
+ else {
+  const sham=[
+   [.151,-1.594,.484,.298,.18,.079],
+   [.178,-1.518,.408,.327,.28,.079],
+   [.175,-1.589,.467,.346,-.27,.084],
+   [.157,-1.545,.467,.362,.15,.082],
+  ][variant];
+  pillow('Stacked colored pillowcase',BED_X+sham[0],...sham.slice(1),2.83);
+ }
 
  if(options.rug===true){
   const rug=new T.MeshPhysicalMaterial({color:0x485260,roughness:1,map:weave,bumpMap:weave,bumpScale:.001,sheen:.48,sheenColor:0x778aa0});
