@@ -42,3 +42,9 @@ in the kit from its copy.
 Cratefall shipped fourth and gave review.mjs a --cuts flag: scene detection
 missed 7 of its 18 cuts, an arena in one palette reads as one long shot.
 polish.mjs now masters at -2 dBTP, since AAC overshot -1.5 too.
+
+The second blind review: Sky Reach 6/10, Brasscap 4/10. Same story every
+time: the world shots hold, the hero and the fights are small, still and
+locked-off, and the lane grades itself near-perfect. The blind review is
+the only honest gate here. Brasscap went back to its lane; Sky Reach waits
+for a slot, its fix list kept in support/trailers/blind/.
