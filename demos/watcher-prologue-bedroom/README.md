@@ -1,0 +1,32 @@
+# Watcher prologue: the bedroom
+
+Playable Three.js art checkpoint for the ordinary-world opening of Watcher MMO.
+This is a real scene with an original environment, not a rendered background
+standing in for level geometry. Not yet at the visual target.
+
+## Run and inspect
+
+From this folder, run `npm install` and `npm run serve`, then open
+`http://localhost:16447`. Install Chromium with `npx playwright install chromium`
+before running `npm run verify` from another shell. On a cloud machine, explicitly
+set `CHROMIUM_BINARY` if using an existing headless Chromium build. Verification
+captures five angles and checks movement, wall/furniture collision, and book interaction.
+
+- Doorway, Window, Book and Night select authored eye-level views.
+- WASD/arrows move; drag to look while in Walk mode. Use E or select the book from
+  its close-up. Book text is a prototype, not final narrative.
+- Night preserves level geometry. Day and Night are lighting passes, not a
+  campaign state machine; scene progression and saving are not implemented.
+
+## Art source
+
+All geometry and textures are generated from small editable source files.
+The axis is +Y up, negative Z toward the back window, scene units in meters.
+`room.mjs` owns the 4.2 × 4.38 m room and the book placement; `viewer.mjs`
+owns cameras, lights and prototype player. `book.mjs` exports the recurring
+quest item as asset ID `watcher.prologue.threshold-book`. Reuse the same model
+at the bookstore, in the bedroom, and after the crossing if story design calls
+for it. `bed.mjs`, `study.mjs`, `dressing.mjs`, `curtains.mjs`,
+`atmosphere.mjs`, and `exterior.mjs` are independent art modules. Keep review
+captures and generated concept images outside Git. No references copied as assets.
+See [art direction and references](ART-DIRECTION.md).
