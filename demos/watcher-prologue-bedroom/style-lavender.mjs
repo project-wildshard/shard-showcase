@@ -75,11 +75,13 @@ export function buildStyle(T,ctx){
     const leafScale=.040+.039*seed(b,i);
     batch('Individual canopy leaf with ridged fold',petalG,lx+Math.sin(az)*u*rr,ly+h*u*.72,lz+Math.cos(az)*u*rr*.80,leafScale*sz,leafScale*sz*.84,.38*leafScale*sz,mat.ivy,-.65+1.4*h,az,rr*1.6,pCount[(i+3*b)%pCount.length]);
    }
-   if(flower&&seed(i,q+5)>.25){
-    const l=.14+.18*seed(q,i+1);
-    for(let k=0;k<5;k++){
-     const rx=(seed(i*5+k,q)-.5)*.18,rz=(seed(i*7+k,q+8)-.5)*.15;
-     batch('Hanging clusters of modeled wisteria blooms',crownG,lx+rx*sz,ly+(.08-l*k*.30)*sz,lz+(.25+rz)*sz,.101*sz*(1-k*.105),.103*sz,.103*sz*(1-k*.105),mat.blooms,0,a,rx,wCount[(i+k)%wCount.length]);
+   if(flower&&seed(i,q+5)>.34){
+    for(let stalk=0;stalk<3;stalk++){
+     const l=.15+.15*seed(q+stalk,i+1),ox=.14*Math.cos(a+stalk*2.399),oz=.11*Math.sin(a+stalk*2.399);
+     for(let k=0;k<8;k++){
+      const spin=k*2.39996, taper=1-k*.075, rx=.029*Math.cos(spin)*taper,rz=.029*Math.sin(spin)*taper;
+      batch('Tapered pendant wisteria florets',crownG,lx+(ox+rx)*sz,ly+( .05-l*k/7)*sz,lz+(.14+oz+rz)*sz,.039*sz*taper,.033*sz,.036*sz*taper,mat.blooms,.2*Math.cos(spin),spin,.32*Math.sin(spin),wCount[(k+stalk+i)%wCount.length]);
+     }
     }
    }
   }
@@ -126,6 +128,51 @@ export function buildStyle(T,ctx){
   for(let j=0;j<4;j++)for(let i=0;i<Math.floor(width/.71);i++){
    const x=start+.35+i*.71+((j%2)*.30);
    B('Staggered stone retaining blocks',x,y+j*.22+.09,z,.695,.206,.21,((i+2*j)%7===0)?mat.edge:mat.wall);
+  }
+ }
+ // Dress the exposed lower courses and ground behind the terrace coping.
+ // Paving, planter stones and stair treads are solid, with small depth gaps
+ // between pieces so the lane reads from the edge of either open casement.
+ const stepStone=M('Warm pale concrete stair and flagstones',0xb2adb5,{roughness:.92,emissive:0x716f95,emissiveIntensity:.28});
+ const damp=M('Moss-stained face block',0x7d8e91,{emissive:0x576a6e,emissiveIntensity:.23});
+ const loam=M('Earth below hedge',0x687e6a);
+ for(const [start,w,y,z] of [[-5.7,16.95,-2.55,-9.46],[-4.64,20.95,-.45,-14.51],[-13.95,31.95,1.58,-19.49]]){
+  for(let row=0;row<4;row++)for(let k=0;k<Math.floor(w/.61);k++){
+   const x=start+.32+k*.61+(row%2)*.17;
+   B('Stone lower retaining face | staggered coursing',x,y+.10+row*.226,z,.601,.218,.47,seed(k,row)>.74?damp:mat.wall);
+  }
+ }
+ // Three actual flights, including posts, treads and curved wall rails.
+ for(const [x,low,high,z0,n] of [[-.78,-2.58,-.46,-6.42,13],[2.96,-.458,1.689,-11.54,13],[5.52,1.686,3.375,-16.95,11]]){
+  const rise=(high-low)/n, run=.227;
+  for(let j=0;j<n;j++){
+   const top=low+rise*(j+1),z=z0-j*run;
+   B('Hillside stair riser',x,(low+top)*.50-.018,z,1.06,top-low+.024,run+.012,mat.edge);
+   B('Slightly overhung stair nosing',x,top-.007,z+.008,1.095,.032,run+.028,stepStone);
+  }
+  B('Stair cap reaches the garden landing',x,high-.012,z0-(n-1)*run-.215,1.095,.032,.52,stepStone);
+  for(const dx of [-.48,.48]){
+   const postX=x+dx;
+   for(const j of [0,4,8,n-1]){
+    const y=low+rise*(j+1),z=z0-j*run;
+    batch('Embedded thin stair baluster',roofTileG,postX,y+.324,z,.019,.649,.019,mat.frame);
+   }
+   tube(group,'Continuous sloped stair handrail',[[postX,low+rise+.648,z0+.10],[postX,low+rise*5+.648,z0-4*run],[postX,high+.648,z0-(n-1)*run]],.026,mat.frame,7);
+  }
+ }
+ for(const [x,z,y,n] of [[-.78,-10.99,-.456,13],[2.96,-15.77,1.684,13],[5.52,-20.72,3.364,11]]){
+  for(let j=0;j<n;j++){
+   const f=j/n, xx=x+j*.38,zz=z+.31*Math.sin(j*.39);
+   B('Individually laid slim garden paver',xx,y+.010,zz,.366,.024,.534,seed(j,n)>.76?mat.edge:stepStone,0,.11*Math.cos(j*.39),0);
+  }
+  for(let j=0;j<42;j++){
+   const x2=x-.72+j*.19,z2=z-.57+.72*seed(j,n),r=.075+.098*seed(j,98);
+   if(seed(j+4,n)>.79)continue;
+   B('Garden edge stone bed',x2,y+.028,z2,.216,.058,.212,loam);
+   for(let k=0;k<7;k++){
+    const a=k*2.39996,x3=x2+.115*Math.cos(a),z3=z2+.16*Math.sin(a);
+    batch('Groundcover leaves over path edge',petalG,x3,y+r*.69,z3,r*.48,r*.69,r*.44,mat.ivy,.57+.59*Math.sin(a),a,.6*Math.cos(a),pCount[(j+k)%pCount.length]);
+   }
   }
  }
  // Moss follows the individual terrace faces as real leaves; behind the
