@@ -113,14 +113,14 @@ enough for now".
   lists them first (`docs/media/trailer/TRAILER-30.md`) and the cut
   covers at least 80% of the list.
 - **B27** It shows **how much game there is**. Jake, 2026-12-18:
-  *"'three shot' as in not a one shot prompt like a V2/V3 like a one
-  shot promtp with some bonus"*. Each room was made from a few prompts,
-  and the viewer should think "wow, a few prompts made *this*?". So
-  the cut shows breadth (many places, systems, mounts, foes and set
-  pieces, never one thing twice) and finish (a sunset, a lit night, a
-  storm, water and particles at their best, many things moving at
-  once, a long view of the whole zone). It never looks like a tech
-  demo of one feature.
+  *"the cut should aim 'wow you were able to build this with only
+  three prompts'"*, and *"nothing about three.js ... but 'wow this runs
+  in the browser' is fine too"*. Each room was made from a few
+  prompts. So the cut shows breadth: many places, systems, mounts,
+  foes and set pieces, never one thing twice. It shows finish too: a
+  sunset, a lit night, a storm, water and particles at their best,
+  many things moving at once, a long view of the whole zone. It never
+  looks like a tech demo of one feature, and it names no engine.
 - **B28** The pace builds: the last ten seconds are faster and bigger
   than the first ten.
 
