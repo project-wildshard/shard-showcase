@@ -63,3 +63,19 @@ with wooded ridges behind the rooftops. The early-morning sun crosses the bed
 and wall, and the real-time voile shader scatters light through the modeled
 folds. Night mode disables the forward scatter. No concept image is used as a
 room or window texture.
+
+## Four Rooms: environment-only art comparison
+
+Open `room-studies.html` from the dev server, or run:
+
+```sh
+node bundle.mjs review/Watcher-Four-Rooms.html --studies
+```
+
+The bundled file opens on its own in a WebGL browser. Choose **01 Urban**, **02 Crafted**, **03 Lavender**, or **04 Cel**, then choose Doorway, Desk, Window or Reverse. Drag to turn; use WASD to move. The four studies share room dimensions and prop placement for comparison, with distinct chair/bed construction, textiles, color and lighting, and separately modeled Japanese neighborhoods. Houses, vegetation, roofs, utility wires, terraces and cloud volumes are real geometry, not backdrop images. There are no characters in the comparison, and it does not replace `index.html?play`.
+
+The art review test captures all 16 room/angle combinations:
+
+```sh
+node verify-room-studies.mjs "http://localhost:16447/room-studies.html" review/four-rooms
+```

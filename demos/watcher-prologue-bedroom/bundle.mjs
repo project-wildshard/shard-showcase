@@ -3,6 +3,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 const dest=process.argv[2]??'review/Watcher-playable.html';
+const studies=process.argv.includes('--studies');
 const root=process.cwd(),modules=new Map(),busy=new Set(),order=[];
 const staticESM=/(^\s*(?:import|export)\s+[^;]*?\bfrom\s*['"])([^'"]+)(['"]\s*;)/gm;
 function target(p,from){
@@ -20,11 +21,11 @@ async function module(id){
  const code=s.replace(staticESM,(_,pre,p,end)=>pre+'__WATCHER_MODULE_'+order.indexOf(target(p,id))+'__'+end);
  modules.set(id,code);order.push(id);busy.delete(id);
 }
-const entry=path.resolve(root,'viewer.mjs');
+const entry=path.resolve(root,studies?'room-studies.mjs':'viewer.mjs');
 await module(entry);
 const content=JSON.stringify(order.map(i=>modules.get(i))).replace(/<\/script/gi,'<\\/script');
 const license=(await fs.readFile('node_modules/three/LICENSE','utf8')).replace(/-->/g,'-- >');
-let html=await fs.readFile('index.html','utf8');
+let html=await fs.readFile(studies?'room-studies.html':'index.html','utf8');
 const css=await fs.readFile('opening.css','utf8');
 html=html.replace('<link rel="stylesheet" href="./opening.css">',()=>'<style>'+css+'</style>');
 if(process.argv.includes('--play'))html=html.replace('<body>','<body data-entry="play">');
@@ -44,6 +45,6 @@ const bootstrap=`<!-- Three.js license\n${license}\n-->
  }
 })();
 </script>`;
-html=html.replace('<script type="module" src="./viewer.mjs"></script>',()=>bootstrap);
+html=html.replace(studies?'<script type="module" src="./room-studies.mjs"></script>':'<script type="module" src="./viewer.mjs"></script>',()=>bootstrap);
 await fs.writeFile(dest,html);
 console.log('Bundled',order.length,'modules;',Buffer.byteLength(html),'bytes:',dest);

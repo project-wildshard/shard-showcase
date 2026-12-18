@@ -1,0 +1,243 @@
+/** Room 03 | Wisteria light. All scenery is volume; a procedural dye field is used only on cloth. */
+export function buildStyle(T,ctx){
+ const {room,exterior,palette}=ctx;
+ Object.assign(palette,{wood:0xd8ab83,wall:0xc9c2d9,duvet:0x575097,curtain:0x4e5197,sheer:0xffe8d2,rug:0x7c71ae,chair:0x73639e,metal:0x5c617c});
+ palette.rugWidth=1.12;
+ const group=new T.Group();group.name='Wisteria hill / layered neighborhood',exterior.add(group);
+ const gByM=new Map();const boxG=new T.BoxGeometry(1,1,1), puffG=new T.IcosahedronGeometry(1,2), leafPuffG=new T.IcosahedronGeometry(1,2), crownG=new T.IcosahedronGeometry(1,1), roofTileG=new T.CylinderGeometry(1,1,1,8);
+ // A lobe is an irregular many-plane live crown, not a perfect sphere.
+ const crownPos=leafPuffG.attributes.position;
+ for(let i=0;i<crownPos.count;i++){
+  const {x,y,z}=new T.Vector3().fromBufferAttribute(crownPos,i);
+  const m=1+.075*Math.sin(11*x+3.8*y)*Math.sin(8*z-2.1*y)*Math.cos(7*x-4*y);
+  crownPos.setXYZ(i,x*m,y*m,z*m);
+ }
+ leafPuffG.computeVertexNormals();
+ const M=(name,color,props={})=>new T.MeshStandardMaterial({name,color,roughness:.87,...props});
+ const B=(name,x,y,z,w,h,d,m,rx=0,ry=0,rz=0)=>batch(name,boxG,x,y,z,w,h,d,m,rx,ry,rz);
+ const petalG=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute([0,-1,0,-.63,-.46,0,-.82,.2,0,-.51,.63,0,0,1,0,.51,.63,0,.82,.2,0,.63,-.46,0,0,.03,.32],3)).setIndex([8,1,0,8,2,1,8,3,2,8,4,3,8,5,4,8,6,5,8,7,6,8,0,7]);petalG.computeVertexNormals();
+ const mat={
+  land:M('Tea green hillside earth',0x6d9673,{emissive:0x263e37,emissiveIntensity:.37}), sil:M('Muted blue cedar in distance',0x748ba4),
+  edge:M('Pale concrete coping',0xc4c5c6,{emissive:0x535c69,emissiveIntensity:.34}), wall:M('Lavender-grey retaining masonry',0xaab7b8,{emissive:0x546477,emissiveIntensity:.34}),
+  plaster:[M('Peach chalk plaster',0xe6ccc0),M('Parchment limewash',0xe8dfca),M('Lilac limewash',0xc8bfd0)],
+  roof:[M('Blue glazed roof ceramic',0x525d8d,{roughness:.58}),M('Wisteria glazed roof ceramic',0x686d98,{roughness:.61}),M('Deep indigo roof underlay',0x414b71)],
+  frame:M('Mauve-painted window casing',0x88849e), glass:M('Dust blue window reflections',0x829bb9,{roughness:.39}),
+  shadow:M('Veranda timber slats',0x737180), cedar:M('Grey cedar branches',0x786b6c), line:M('Desaturated sky wire',0x687587),
+  ivy:M('Individual modeled ivy and crown leaves',0xffffff,{side:T.DoubleSide,emissive:0x486542,emissiveIntensity:.24}),
+  blooms:M('Wisteria blossoms | per-cluster dye',0xffffff,{emissive:0x857199,emissiveIntensity:.16}), leaves:M('Sap green lobe | per-cluster dye',0xffffff,{emissive:0x577c54,emissiveIntensity:.33}),
+  cloud:M('Blush cloud body',0xf6ebe9,{roughness:1,emissive:0xd4dbee,emissiveIntensity:.52}),
+  cloudShade:M('Lilac underside of cloud',0xd6dbea,{emissive:0x96a5d1,emissiveIntensity:.44})
+ };
+ function batch(name,g,x,y,z,w,h,d,m,rx=0,ry=0,rz=0,color=null){
+  const key=g.id+'|'+m.id;
+  if(!gByM.has(key))gByM.set(key,{name,g,m,list:[]});
+  gByM.get(key).list.push({x,y,z,w,h,d,rx,ry,rz,color});
+ }
+ const C=new T.Color(), O=new T.Object3D();
+ function flush(){
+  for(const {name,g,m,list} of gByM.values()){
+   const o=new T.InstancedMesh(g,m,list.length);o.name=name;o.receiveShadow=true;
+   for(let i=0;i<list.length;i++){
+    const {x,y,z,w,h,d,rx,ry,rz,color}=list[i];
+    O.position.set(x,y,z);O.rotation.set(rx,ry,rz);O.scale.set(w,h,d);O.updateMatrix();o.setMatrixAt(i,O.matrix);
+    if(color!=null)o.setColorAt(i,C.set(color));
+   }
+   group.add(o);
+  }
+ }
+ const vec=(x,y,z)=>new T.Vector3(x,y,z);
+ function tube(parent,name,points,r,m,seg=12){
+  const o=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(points.map(p=>vec(...p))),seg,r,6),m);
+  o.name=name;o.receiveShadow=true;parent.add(o);return o;
+ }
+ const seed=(a,b=0)=>{const f=Math.sin(a*75.477+b*36.159+13.27)*41358.125;return f-Math.floor(f);};
+ const pCount=[0x719263,0x8fa767,0x9ab66e,0xaabf7e,0x6b8b73,0x587c75,0x82a586,0x749795];
+ const wCount=[0x9c80ba,0xb694c8,0xd6afe4,0xbfaae3,0xe9cdec,0xd6c7ee];
+ function tree(x,z,y,sz,q,n,flower=false){
+  tube(group,'Leaning deciduous trunk',[[x,y,z],[x+.11*sz,y+.6*sz,z-.14*sz],[x-.05*sz,y+1.41*sz,z],[x+.24*sz,y+1.78*sz,z-.18*sz]],.052*sz,mat.cedar);
+  for(let j=0;j<3;j++){
+   const a=j*2.399963+q,l=.73*sz;
+   tube(group,'Forked canopy branch',[[x+.06*sz,y+.65*sz,z],[x+Math.cos(a)*l*.48,y+1.14*sz,z+Math.sin(a)*l*.48],[x+Math.cos(a)*l,y+1.57*sz,z+Math.sin(a)*l]],.024*sz,mat.cedar,7);
+  }
+  for(let i=0;i<n;i++){
+   const a=i*2.399963+q,v=seed(q,i),r=sz*(.22+.73*Math.sqrt(v)),u=sz*(.29+seed(i,q)*.34),
+      lx=x+Math.cos(a)*r,ly=y+(.77+seed(i,q+1)*1.02+(1-v)*.39)*sz,lz=z+Math.sin(a)*r*.83;
+   batch('Sculpted soft-canopy clumps',leafPuffG,lx,ly,lz,u,u*(.66+.28*v),u*.94,mat.leaves,.23*i,.33*i,0,pCount[Math.floor(seed(i,q+3)*pCount.length)]);
+   if(q<40)for(let b=0;b<8;b++){
+    const az=b*2.399963+a,h=(seed(i,b+38)-.50)*1.68,rr=Math.sqrt(1-h*h)*(.94+.04*seed(i*8+b,q));
+    const leafScale=.065+.033*seed(b,i);
+    batch('Sculpted individual crown leaves',petalG,lx+Math.sin(az)*u*rr,ly+h*u*(.66+.28*v),lz+Math.cos(az)*u*rr*.94,leafScale*sz,leafScale*sz,.35*leafScale*sz,mat.ivy,-.65+1.4*h,az,rr*1.6,pCount[(i+3*b)%pCount.length]);
+   }
+   if(flower&&seed(i,q+5)>.25){
+    const l=.14+.18*seed(q,i+1);
+    for(let k=0;k<5;k++){
+     const rx=(seed(i*5+k,q)-.5)*.18,rz=(seed(i*7+k,q+8)-.5)*.15;
+     batch('Hanging clusters of modeled wisteria blooms',crownG,lx+rx*sz,ly+(.08-l*k*.30)*sz,lz+(.25+rz)*sz,.101*sz*(1-k*.105),.103*sz,.103*sz*(1-k*.105),mat.blooms,0,a,rx,wCount[(i+k)%wCount.length]);
+    }
+   }
+  }
+ }
+ function house(x,y,z,w,d,h,style){
+  const id=style%3, m=mat.plaster[id],pl=mat.roof[id], faced=z+d*.50, e=.25;
+  B('Limewashed hillside houses',x,y+h*.5,z,w,h,d,m);
+  B('Ledger course across the facade',x,y+h*.49,faced+.021,w+.035,.075,.051,mat.edge);
+  B('Veranda sill',x,y+h*.48,faced+.19,w*0.88,.075,.40,mat.shadow);
+  B('Painted balcony coping',x,y+h*.70,faced+.36,w*.85,.050,.049,mat.frame);
+  for(let i=0;i<12;i++) B('Small balcony iron balusters',x+w*(i/11-.5)*.83,y+h*.589,faced+.36,.021,h*.213,.025,mat.frame);
+  for(let j=0;j<2;j++)for(let i=0;i<3;i++){
+   const xx=x+(i-1)*w*.259, yy=y+h*(.28+.284*j), ww=w*.196, hh=h*.179;
+   B('Deep lavender frames',xx,yy,faced+.026,ww+.041,hh+.041,.062,mat.frame);
+   B('Blue panes at different angles',xx,yy,faced+.060,ww,hh,.013,mat.glass);
+   B('Cross light post',xx+.011,yy,faced+.072,.028,hh,.015,mat.frame);
+   for(const side of [-1,1]){
+    B('Window shutter wings',xx+side*(ww*.56+.033),yy,faced+.055,.052,hh,.024,mat.shadow);
+    for(let s=0;s<5;s++)B('Warm lines on shutter slats',xx+side*(ww*.56+.033),yy+hh*(s/4-.5)*.82,faced+.071,.047,.008,.008,mat.frame);
+   }
+  }
+  const yaw=.004*(style-1), pitch=.39, l=(d/2+e)/Math.cos(pitch);
+  for(const v of [-1,1]){
+   const zz=z+v*(d/2+e)*.5, yy=y+h+(d/2+e)*.5*Math.tan(pitch);
+   B('Beveled roof body',x,yy,zz,w+e*2,.062,l,pl,v*pitch,yaw);
+   B('Roof eave fascia',x,y+h+.008,z+v*(d/2+e),w+e*2,.097,.069,mat.roof[2],0,yaw);
+   const nx=Math.ceil(w/.24),nr=Math.ceil(l/.25);
+   for(let j=0;j<nr;j++)for(let k=0;k<nx;k++){
+    const f=(j+.55)/nr,xx=x+(k/(nx-1)-.5)*(w+e*1.50)+(j%2?.037:0),
+       zz=z+v*(d/2+e)*f, yy=y+h+(d/2+e)*(1-f)*Math.tan(pitch)+.052;
+    batch('Blue-violet overlapping curved roof shingle',roofTileG,xx,yy,zz,.061,l/nr*1.20,.046,mat.roof[(style+(j%5===1?1:0))%2],Math.PI/2+v*pitch,yaw,0);
+   }
+  }
+  for(let k=0;k<10;k++)batch('Rounded clay ridge caps',roofTileG,x+(k/9-.5)*(w+e*1.6),y+h+(d/2+e)*Math.tan(pitch)+.038,z,.079,w/9,.079,mat.roof[2],0,yaw,Math.PI/2);
+ }
+ // Parallax stacks: ledge and wisteria before the lane; real houses before a rising forest.
+ B('Hidden continuous ground below the terraces',0,-3.02,-22,72,.58,44,mat.land);
+ B('Clay walkway under balcony',0,-2.66,-6.5,19,.16,8,mat.land);
+ B('First elevated terrace',2.8,-1.55,-12.5,17,2.16,5.8,mat.land);
+ B('Second stone terrace',5.8,.62,-17.5,21,2.12,5.9,mat.land);
+ B('Third garden bank',2,2.15,-23,32,2.45,7,mat.land);
+ for(const [y,z,start,width] of [[-1.65,-9.47,-6,17],[.54,-14.42,-6,21],[2.27,-19.37,-14,32]]){
+  B('Coping terrace cap',start+width*.5,y+.92,z,width,.105,.33,mat.edge);
+  for(let j=0;j<4;j++)for(let i=0;i<Math.floor(width/.71);i++){
+   const x=start+.35+i*.71+((j%2)*.30);
+   B('Staggered stone retaining blocks',x,y+j*.22+.09,z,.695,.206,.21,((i+2*j)%7===0)?mat.edge:mat.wall);
+  }
+ }
+ // Moss follows the individual terrace faces as real leaves; behind the
+ // balcony their former flat blocks break into draped silhouettes.
+ for(const [level,y,z,x0,w] of [[0,-.72,-9.285,-5.6,16],[1,1.47,-14.22,-5.7,20.2],[2,3.20,-19.17,-12,27]]){
+  for(let u=0;u<18;u++){
+   const x=x0+w*(u+.3)/18,k=seed(u+11,level),drop=.21+.70*k;
+   if(k>.64)continue;
+   for(let j=0;j<15;j++){
+    const t=j/14,a=2.4*j+u,x1=x+.22*Math.sin(a)*Math.sqrt(1-t),y1=y-t*drop,z1=z+.035+.095*Math.sin(2*a+t);
+    batch('Trailing modeled ivy on retaining course',petalG,x1,y1,z1,.080*(1-t*.43),.107*(1-t*.37),.05,mat.ivy,.23*Math.cos(a),.32*Math.sin(a),a,pCount[(u+j+level)%pCount.length]);
+   }
+  }
+ }
+ house(-3.24,-2.59,-6.8,3.62,2.87,2.63,0);
+ house(5.28,-.42,-13.94,3.22,2.65,2.48,1);
+ house(1.27,1.69,-18.07,3.02,2.77,2.48,0);
+ house(7.24,3.23,-23.10,3.21,2.45,2.54,2);
+ house(-5.22,.11,-16.20,3.52,2.42,2.29,2);
+ house(12.20,2.33,-20.6,3.74,2.83,2.27,0);
+ tree(2.96,-4.95,-2.24,1.23,27,31,true);
+ tree(-4.84,-6.37,-2.34,1.83,20,27,false);
+ tree(4.77,-7.74,-2.4,1.81,29,24,false);
+ tree(-1.3,-10.66,-.41,1.53,35,23,true);
+ tree(8.8,-12.40,-.36,1.74,32,27,false);
+ tree(5,-16.2,1.06,1.92,39,25,false);
+ tree(-5.89,-18.56,1.72,1.89,48,22,false);
+ for(let i=0;i<56;i++){
+  const x=-25+seed(i,37)*54,y=2.6+seed(i,83)*2.15,z=-24-seed(i,63)*10,sz=.8+seed(i,18)*1.30;
+  batch('Distant tree crowns in rounded silhouettes',leafPuffG,x,y,z,sz,sz*(.82+seed(i,19)*.38),sz*.86,mat.leaves,.02*i,seed(i,20),0,pCount[i%pCount.length]);
+ }
+ const ridge=new T.Mesh(new T.IcosahedronGeometry(1,3),mat.sil);ridge.scale.set(33,9,10);ridge.position.set(0,-.4,-42);group.add(ridge);
+ // Smooth-union field of elliptical volume lobes, surfaced with marching
+ // tetrahedra. Unlike overlapping spheres it has a single continuous skin.
+ const cloudPuffy=M('Pearlescent cloud volume surface',0xffffff,{vertexColors:true,emissive:0xbccce7,emissiveIntensity:.32});
+ function cloud(seed0,x0,y0,z0){
+  const lobes=Array.from({length:8},(_,j)=>{
+   const f=seed(j,seed0),u=j/7;
+   const heap=Math.max(0,1-Math.abs(u-.42)*2.2);
+   return [(u-.5)*5.55,.14+f*.38+heap*.91,(seed(j,44+seed0)-.50)*.67,1.08+f*.43,.42+f*.48,1.06+f*.38];
+  });
+  lobes.push([-.7,.11,.0,3.52,.42,1.12]);
+  const sdf=(x,y,z)=>{
+   let d=100;
+   for(const [a,b,c,w,h,l] of lobes){
+    const nd=Math.hypot((x-a)/w,(y-b)/h,(z-c)/l)-1,k=Math.max(0,.31-Math.abs(d-nd))/.31;
+    d=Math.min(d,nd)-k*k*.0775;
+   }
+   return d;
+  };
+  const nx=47,ny=20,nz=18,g=[],f=[];
+  for(let z=0;z<=nz;z++)for(let y=0;y<=ny;y++)for(let x=0;x<=nx;x++){
+   const p=[9.6*(x/nx-.5),3.2*(y/ny-.26),4.3*(z/nz-.5)];
+   g.push(p);f.push(sdf(...p));
+  }
+  const id=(x,y,z)=>x+y*(nx+1)+z*(nx+1)*(ny+1), pos=[], normal=[], clr=[];
+  const tets=[[0,1,3,7],[0,1,5,7],[0,2,3,7],[0,2,6,7],[0,4,5,7],[0,4,6,7]];
+  const edge=(a,b)=>{
+   const u=f[a]/(f[a]-f[b]);
+   return g[a].map((e,k)=>e+(g[b][k]-e)*u);
+  };
+  const grad=([x,y,z])=>vec(sdf(x+.018,y,z)-sdf(x-.018,y,z),sdf(x,y+.018,z)-sdf(x,y-.018,z),sdf(x,y,z+.018)-sdf(x,y,z-.018)).normalize();
+  const bottom=new T.Color(0xc7c5e0), top=new T.Color(0xfff3ed);
+  function tri(a,b,c){
+   if(vec(...b).sub(vec(...a)).cross(vec(...c).sub(vec(...a))).dot(grad(a))<0)[b,c]=[c,b];
+   for(const p of [a,b,c]){
+    const n=grad(p);pos.push(...p);normal.push(n.x,n.y,n.z);
+    clr.push(...bottom.clone().lerp(top,Math.min(1,Math.max(0,(p[1]+.43)/2.10))).toArray());
+   }
+  }
+  for(let z=0;z<nz;z++)for(let y=0;y<ny;y++)for(let x=0;x<nx;x++){
+   const nodes=[id(x,y,z),id(x+1,y,z),id(x,y+1,z),id(x+1,y+1,z),id(x,y,z+1),id(x+1,y,z+1),id(x,y+1,z+1),id(x+1,y+1,z+1)];
+   if(nodes.every(k=>f[k]>0)||nodes.every(k=>f[k]<=0))continue;
+   for(const ids of tets){
+    const p=ids.map(i=>nodes[i]),inSet=p.filter(k=>f[k]<0),out=p.filter(k=>f[k]>=0);
+    if(inSet.length===1)tri(...out.map(n=>edge(inSet[0],n)));
+    else if(out.length===1)tri(...inSet.map(n=>edge(out[0],n)));
+    else if(inSet.length===2) {
+     const a=edge(inSet[0],out[0]),b=edge(inSet[0],out[1]),c=edge(inSet[1],out[0]),d=edge(inSet[1],out[1]);
+     tri(a,b,c);tri(b,d,c);
+    }
+   }
+  }
+  const geo=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(pos,3)).setAttribute('normal',new T.Float32BufferAttribute(normal,3)).setAttribute('color',new T.Float32BufferAttribute(clr,3));
+  const o=new T.Mesh(geo,cloudPuffy);o.name='Continuous sculpted cloud bank';o.position.set(x0,y0,z0);group.add(o);
+ }
+ for(let i=0;i<4;i++)cloud(61+i,-14+i*8.7,7.8+(i%2)*1.68,-29-i*2.1);
+ for(const [x,z,b] of [[-.40,-8,-2.35],[4.4,-16,-.25],[-7.8,-18,.3]]){
+  batch('Slim neighborhood telegraph pole',roofTileG,x,b+2.23,z,.074,4.46,.073,mat.frame,0,0,.027);
+  B('Offset pole crossbar',x,b+4.12,z,.91,.058,.093,mat.shadow,0,.16);
+  for(const side of [-.37,.37])batch('Ceramic pole caps',roofTileG,x+side,b+4.23,z,.036,.163,.036,mat.edge);
+ }
+ for(let i=0;i<3;i++)tube(group,'Slack overhead electric cable',[
+  [-9,-.15+i*.275,-5.18],[-3.7,1.04+i*.218,-6.7],[-.4,1.78+i*.23,-8],
+  [1.6,2.00+i*.23,-11.8],[4.4,3.62+i*.15,-16],[9.8,4.29+i*.20,-19]],.009,mat.line,26);
+ flush();
+ // Delicate accessories differentiating the design beyond the shared shell.
+ const rose=M('Soft lilac painted pottery',0xb5a0b9,{roughness:.5}), paper=M('Peach porcelain beading',0xedcbb6,{roughness:.65}),
+       metal=M('Darkened bronze curtain fittings',0xa58162,{metalness:.28,roughness:.52}),
+       thread=M('Pale violet silk embroidered tassels',0xab94bc);
+ const shape=(parent,name,g,m,x,y,z)=>{
+  const o=new T.Mesh(g,m);o.position.set(x,y,z);o.name=name;o.castShadow=true;o.receiveShadow=true;parent.add(o);return o;
+ };
+ for(const [i,x] of [[0,-1.58],[1,1.60]]){
+  const side=i?1:-1,y=1.385,z=-2.005;
+  const ring=shape(room,'Bronze curtain loop',new T.TorusGeometry(.055,.0065,8,26,Math.PI*1.62),metal,x,y,z);
+  ring.rotation.y=side*.32;ring.rotation.z=side*.37;
+  tube(room,'Twisted curtain tie silk',[[x-side*.13,y+.15,z+.003],[x-side*.045,y+.075,z+.065],[x+side*.033,y-.019,z+.06],[x+side*.043,y-.09,z+.041]],.0065,thread,12);
+  shape(room,'Teardrop tie tassel',new T.CylinderGeometry(.012,.024,.071,12),thread,x+side*.043,y-.116,z+.04);
+ }
+ const accent=new T.Group();accent.name='Glazed lavender bud vase with dried branch';accent.position.set(-.40,.901,-2.172);room.add(accent);
+ const vasePts=[[.001,0],[.040,0],[.052,.012],[.057,.045],[.051,.082],[.030,.108],[.025,.127],[.029,.140],[.022,.142],[.019,.130],[.019,.113]].map(([x,y])=>new T.Vector2(x,y));
+ shape(accent,'Hand-thrown lilac glazed bud vase',new T.LatheGeometry(vasePts,30),rose,0,0,0);
+ shape(accent,'Porcelain rim trim',new T.TorusGeometry(.0269,.0027,8,30),paper,0,.14,0).rotation.x=Math.PI/2;
+ const dry=M('Dried sprig stems',0x84816d),petal=M('Ivory dried blooms',0xefc6bf), violet=M('Dried violet petals',0xc6aad3);
+ for(let i=0;i<4;i++){
+  const a=-.80+i*.81,x=.087*Math.sin(a),z=.03*Math.cos(a),y=.239+.033*seed(i,7);
+  tube(accent,'Thin dried sprig',[[0,.104,0],[x*.35,.185,z*.55],[x,y,z]],.0024,dry,9);
+  for(let j=0;j<3;j++)shape(accent,'Small preserved flower head',new T.IcosahedronGeometry(.0075+(j%3)*.0012,1),j%2?violet:petal,x+.013*Math.cos(j*2.399),y-j*.012,z+.011*Math.sin(j*2.399));
+ }
+ return {sun:[-5.2,4.1,-9.5],sunColor:0xffca9d,sunPower:3.20,sky:0x9fbef1,haze:0xb9b8dc,fill:0xb4a2ee,contrast:.36};
+}

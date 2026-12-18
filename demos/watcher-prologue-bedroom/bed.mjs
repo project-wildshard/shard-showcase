@@ -9,13 +9,14 @@ const peak=(x,r)=>Math.exp(-((x/r)**2));
 /** Adds a compact single bed. Z negative is the head. No external art assets. */
 export function buildBed(T, room, options={}) {
  const resolve=typeof document!=='undefined';
+ const variant=options.style??-1;
  const bed=new T.Group();bed.name='Bedroom/Low oak platform bed';
  bed.userData={collision:[BED_X-.53,BED_X+.53,ZA-.06,ZB+.035],assetId:'watcher.prologue.bed'};
  const grain=resolve?texture('oak',256):null, weave=resolve?texture('cloth',256):null;
  if(grain)grain.repeat.set(1,2.5);
  if(weave)weave.repeat.set(12,17);
  const mat=(color,roughness,extras={})=>new T.MeshStandardMaterial({color,roughness,...extras});
- const wood=mat(0xf7e7d4,.62,{map:grain});
+ const wood=mat(options.colors?.[1]??0xf7e7d4,.62,{map:grain});
  const woodEdge=mat(0xe8d5bc,.66,{map:grain});
  const darkWood=mat(0x49332a,.76,{map:grain});
  const linen=mat(0xece4d2,.96,{map:weave,bumpMap:weave,bumpScale:.00047});
@@ -23,7 +24,7 @@ export function buildBed(T, room, options={}) {
  const thread=mat(0xc7bbab,.94);
  const blueThread=mat(0x516075,.96);
  const cloth=new T.MeshPhysicalMaterial({color:0xffffff, roughness:.94,map:weave,bumpMap:weave,bumpScale:.0006,side:T.DoubleSide,sheen:0.19,sheenColor:0x657188,sheenRoughness:.91,vertexColors:true});
- const indigo=new T.Color(0x303e60),deep=new T.Color(0x26334f),salt=new T.Color(0xc6c5bc),chalk=new T.Color(0xe3dccd), foldDark=new T.Color(0x637083);
+ const indigo=new T.Color(options.colors?.[0]??0x303e60),deep=options.colors?new T.Color(options.colors[0]).multiplyScalar(.66):new T.Color(0x26334f),salt=new T.Color(0xc6c5bc),chalk=new T.Color(0xe3dccd), foldDark=new T.Color(0x637083);
  const box=(name,w,h,d,x,y,z,m,r=.009)=>{
   const o=new T.Mesh(new RoundedBoxGeometry(w,h,d,3,r),m);o.name=name;o.position.set(x,y,z);
   o.castShadow=true;o.receiveShadow=true;bed.add(o);return o;
@@ -91,7 +92,8 @@ export function buildBed(T, room, options={}) {
   const radius=.026+.048*peak(v-.61,.35);
   const pinch=peak(v-(.309+.098*a+.052*Math.sin(a*8.4)),radius)*peak(a+.58,.34);
   const recovery=1-.81*seat*soft(.08,.68,a)-.84*shoulder;
-  const relief=(.064*sweep1+.053*sweep2+.048*bank+.041*kicked+.040*pinch-.035*channel)*recovery;
+  const profileScale=[1.16,1.04,.84,1.26][variant]??1;
+ const relief=profileScale*(.064*sweep1+.053*sweep2+.048*bank+.041*kicked+.040*pinch-.035*channel)*recovery;
   const wind=.0072*Math.sin(15*a+9*v+4*noise(3*a+4,v*5))*peak(v-.65,.43);
   const fall=overSide*(.172+.030*s+.018*Math.sin(v*13)+.033*peak(v-.76,.22))
    +.128*overFoot*(1-.67*overSide);
@@ -114,7 +116,12 @@ export function buildBed(T, room, options={}) {
   const grain=.086*(noise(8*u+1,v*12)-.49)+.024*(hash(u*683,v*200)-.5);
   const loft=Math.max(-.36,Math.min(.14,(p[1]-TOP)*.72));
   tint.copy(indigo).lerp(deep,.20+.17*soft(.52,1,v)).lerp(salt,Math.min(.72,trim+edge));
-  tint.lerp(foldDark,.09*peak(a-.31+.34*v,.13)*(1-top));
+  if(variant>=0){
+  const edgeBand=1-soft(.015,.024,Math.abs(u-(variant===3?.842:.890)-.006*Math.sin(v*8)));
+  const narrow=1-soft(.006,.013,Math.abs(u-.942));
+  tint.lerp(chalk,(.68*edgeBand+.61*narrow)*(1-top));
+ }
+ tint.lerp(foldDark,.09*peak(a-.31+.34*v,.13)*(1-top));
   tint.lerp(chalk,top*.96).multiplyScalar(1+grain+loft);
   return tint;
  }
@@ -152,9 +159,11 @@ export function buildBed(T, room, options={}) {
    const wave=.003*Math.sin(a*9+seed)*h**5+.009*z/d;
    return [cx+x*c-z*s,TOP+lift+wave+side*loft*(side>0?1:.30),cz+x*s+z*c];
   };
-  const obj=surf(name,N,M,(u,v)=>q(u,v,1),pillowcase);
+  const pillowMaterial=variant>=0&&seed>2?pillowcase.clone():pillowcase;
+  if(pillowMaterial!==pillowcase)pillowMaterial.color.set(options.colors[0]).multiplyScalar(variant===2?1.21:1.10);
+  const obj=surf(name,N,M,(u,v)=>q(u,v,1),pillowMaterial);
   obj.castShadow=true;
-  surf(name+' bottom',N,M,(u,v)=>q(1-u,v,-1),pillowcase);
+  surf(name+' bottom',N,M,(u,v)=>q(1-u,v,-1),pillowMaterial);
   cord(name+' turned seam',Array.from({length:48},(_,i)=>q(i/48,0,1)),.0014,pillowSeam,true);
  }
  pillow('Main ecru pillow, half-compressed',BED_X-.095,-1.631,.642,.365,-.097,.037,.5);

@@ -1,0 +1,141 @@
+import * as T from 'three';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {GTAOPass} from 'three/addons/postprocessing/GTAOPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {buildStudyLayout} from './room-studies-layout.mjs';
+import {buildStyle as urban} from './style-urban.mjs';
+import {buildStyle as crafted} from './style-crafted.mjs';
+import {buildStyle as lavender} from './style-lavender.mjs';
+import {buildStyle as cel} from './style-cel.mjs';
+
+const stage=document.getElementById('stage'),q=new URLSearchParams(location.search);
+const renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(1.5,devicePixelRatio));renderer.outputColorSpace=T.SRGBColorSpace;
+renderer.toneMapping=T.ACESFilmicToneMapping;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
+stage.append(renderer.domElement);
+const cam=new T.PerspectiveCamera(55,1,.038,138);
+const pm=new T.PMREMGenerator(renderer),studio=new RoomEnvironment(),env=pm.fromScene(studio,.13);studio.dispose();pm.dispose();
+const scenes=[];
+const composite=new EffectComposer(renderer),output=new OutputPass();
+let cameraPass=null,contactPass=null;
+const title=['Urban indigo','Warm crafted oak','Lavender daylight','Bold amber cel'];
+const entries=[urban,crafted,lavender,cel];
+const palettes=[
+ {wood:0xe4ad79,wall:0xbaa5a6,duvet:0x314375,curtain:0x233356,sheer:0xf7ddaf,rug:0x445d78,chair:0x647650,metal:0x5c6268},
+ {wood:0xf1bc87,wall:0xd7b494,duvet:0x32446d,curtain:0x1d4d55,sheer:0xffe8c4,rug:0x4d6d74,chair:0x55566b,metal:0x69594e},
+ {wood:0xe5bc92,wall:0xd0c2de,duvet:0x504d97,curtain:0x3c518d,sheer:0xffe4c6,rug:0x7d76af,chair:0x68538a,metal:0x776b85},
+ {wood:0xd7a46f,wall:0xd6b99d,duvet:0x213976,curtain:0x283f79,sheer:0xffe3b9,rug:0x9d8971,chair:0x4b5090,metal:0x65727f}
+];
+const cams={
+ entrance:{p:[-.12,1.51,2.06],t:[.090,.66,-2.40],f:61},
+ desk:{p:[-.55,1.52,.64],t:[1.70,1.12,-.53],f:53},
+ window:{p:[.18,1.55,-1.72],t:[.12,1.74,-10],f:57},
+ reverse:{p:[-.54,1.56,-1.67],t:[.23,1.20,1.89],f:58}
+};
+const rng=seed=>{let n=Math.sin(seed*127.1+19.19)*43758.5453;return n-Math.floor(n);};
+function material(color,roughness=.8){return new T.MeshStandardMaterial({color,roughness});}
+function shade(root,strength,index){
+ const done=new Set(),[sA,sB,sC]=index===3?[.14,.45,.72]:[.16,.49,.79];
+ root.traverse(o=>{
+  if(!o.isMesh)return;
+  const mm=Array.isArray(o.material)?o.material:[o.material];
+  for(const m of mm){
+   if(!m?.isMeshStandardMaterial||m.transparent||done.has(m))continue;
+   done.add(m);
+   // Accent the three large planar values while retaining real projected
+   // window shadows, cloth normals, bounce lights and reflections.
+   const priorHook=m.onBeforeCompile;
+   m.onBeforeCompile=shader=>{
+    shader.fragmentShader=shader.fragmentShader.replace('#include <lights_physical_pars_fragment>',T.ShaderChunk.lights_physical_pars_fragment.replace('vec3 irradiance = dotNL * directLight.color;',`
+    float ans=.29*smoothstep(${sA},${sA+.09},dotNL)+.33*smoothstep(${sB},${sB+.075},dotNL)+.38*smoothstep(${sC},${sC+.075},dotNL);
+    vec3 irradiance=mix(dotNL,ans,${strength.toFixed(3)})*directLight.color;
+    `));
+    priorHook?.call(m,shader);
+   };
+   m.customProgramCacheKey=()=>['watcher-studies',index,strength].join('-');
+  }
+ });
+}
+function make(n){
+ const sc=new T.Scene(),room=new T.Group(),exterior=new T.Group();
+ room.name=title[n]+' · room';exterior.name=title[n]+' · complete window exterior';sc.add(room,exterior);
+ const palette={...palettes[n]};
+ const box=(name,w,h,d,x,y,z,m,parent=room)=>{
+  const a=new T.Mesh(new T.BoxGeometry(w,h,d),m);a.name=name;a.position.set(x,y,z);a.castShadow=true;a.receiveShadow=true;parent.add(a);return a;
+ };
+ const l=entries[n](T,{room,exterior,palette,box,mat:material,rng})??{};
+ // Allow the dominant morning key through the low roofline rather than
+ // letting off-camera roof meshes put the bedroom in permanent shade. The
+ // balcony, sash, curtain and all interior geometry still cast shadows.
+ exterior.traverse(o=>{if(o.isMesh)o.castShadow=false;});
+ if(n===0)exterior.position.y-=.31;
+ buildStudyLayout(T,room,palette,n);
+ shade(room,l.contrast??.60,n);shade(exterior,(l.contrast??.60)*.54,n);
+ sc.environment=env.texture;sc.environmentIntensity=n===1?.34:.27;
+ sc.background=new T.Color(l.sky??0x85b5e8);sc.fog=new T.FogExp2(l.haze??0xb7ccdf,n===2?.022:.015);
+ const key=new T.DirectionalLight(l.sunColor??0xffc588,l.sunPower??3.92);
+ const headings=[
+  [2.29,3.53,-6.20],[-3.05,3.43,-6.66],[-.95,3.95,-6.85],[3.00,3.61,-6.14]
+ ];
+ key.position.fromArray(headings[n]);
+ key.target.position.set(.18,.56,.50);key.castShadow=true;key.shadow.mapSize.set(2048,2048);
+ Object.assign(key.shadow.camera,{left:-5.5,right:5.5,top:5.5,bottom:-5.5,near:.25,far:23});
+ key.shadow.normalBias=.009;key.shadow.bias=-.00005;key.shadow.radius=2.4;
+ const hemi=new T.HemisphereLight(l.fill??0xc5d6f4,n===1?0xae834f:0x847680,n===2?.61:.56);
+ const bounce=new T.PointLight(n===1?0xffdcad:n===2?0xe2c5ff:0xffdbba,n===2?1.59:1.72,5,2);
+ bounce.position.set(-.59,1.21,-1.25);
+ const fill=new T.PointLight(l.fill??0x9bb8fb,.62,5,2);fill.position.set(.37,1.98,-1.86);
+ const deskGlow=new T.PointLight(0xffd894,.16,1.30,2);deskGlow.position.set(1.63,1.12,-.92);
+ sc.add(key,key.target,hemi,bounce,fill,deskGlow);
+ return {sc,room,exterior};
+}
+let index=0,view='entrance',dirty=true,last=0,drag=null,pitch=0,yaw=0;
+const keys=new Set(),ahead=new T.Vector3(),side=new T.Vector3();
+function choose(n){
+ const previous=index;
+ index=T.MathUtils.clamp(Number(n)||0,0,3);if(!Number.isInteger(index))index=0;
+ if(previous===index&&cameraPass)return;
+ if(!scenes[index])scenes[index]=make(index);
+ renderer.toneMappingExposure=[1.25,1.23,1.20,1.23][index];
+ if(cameraPass){composite.removePass(cameraPass);composite.removePass(contactPass);composite.removePass(output);contactPass.dispose();}
+ const active=scenes[index].sc;
+ cameraPass=new RenderPass(active,cam);
+ contactPass=new GTAOPass(active,cam,640,410);
+ contactPass.updateGtaoMaterial({radius:.24,thickness:.55,distanceFallOff:.88,samples:8});
+ contactPass.updatePdMaterial({samples:10,radius:4});
+ contactPass.blendIntensity=.71;
+ composite.addPass(cameraPass);composite.addPass(contactPass);composite.addPass(output);resize();
+ renderer.shadowMap.needsUpdate=true;dirty=true;
+ for(const el of document.querySelectorAll('[data-style]'))el.setAttribute('aria-pressed',String(Number(el.dataset.style)===index));
+}
+function spot(name){
+ const s=cams[name]??cams.entrance;view=Object.hasOwn(cams,name)?name:'entrance';
+ cam.position.fromArray(s.p);cam.fov=s.f;cam.lookAt(new T.Vector3(...s.t));cam.updateProjectionMatrix();
+ const look=new T.Euler().setFromQuaternion(cam.quaternion,'YXZ');yaw=look.y;pitch=look.x;dirty=true;
+ for(const el of document.querySelectorAll('[data-camera]'))el.setAttribute('aria-pressed',String(el.dataset.camera===view));
+}
+let frame=0;
+function resize(){renderer.setSize(stage.clientWidth,stage.clientHeight,false);cam.aspect=stage.clientWidth/Math.max(1,stage.clientHeight);cam.updateProjectionMatrix();composite.setSize(stage.clientWidth,stage.clientHeight);contactPass?.setSize(Math.min(800,stage.clientWidth),Math.min(550,stage.clientHeight));dirty=true;}
+new ResizeObserver(resize).observe(stage);
+document.querySelectorAll('[data-style]').forEach(x=>x.onclick=()=>choose(Number(x.dataset.style)));
+document.querySelectorAll('[data-camera]').forEach(x=>x.onclick=()=>spot(x.dataset.camera));
+window.addEventListener('keydown',e=>{if(/^Key[WASD]$/.test(e.code)){keys.add(e.code);e.preventDefault();}});
+window.addEventListener('keyup',e=>keys.delete(e.code));window.addEventListener('blur',()=>keys.clear());
+stage.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];stage.setPointerCapture(e.pointerId);});
+stage.addEventListener('pointermove',e=>{if(!drag)return;yaw-=(e.clientX-drag[0])*.0045;pitch=T.MathUtils.clamp(pitch-(e.clientY-drag[1])*.0045,-.99,.82);drag=[e.clientX,e.clientY];cam.rotation.set(pitch,yaw,0,'YXZ');dirty=true;});
+stage.addEventListener('pointerup',()=>drag=null);stage.addEventListener('pointercancel',()=>drag=null);
+function tick(t){
+ const dt=Math.min(.08,(t-last)/1000||0);last=t;
+ if(keys.size){
+  ahead.set(-Math.sin(yaw),0,-Math.cos(yaw));side.set(Math.cos(yaw),0,-Math.sin(yaw));
+  cam.position.addScaledVector(ahead,(+keys.has('KeyW')-keys.has('KeyS'))*1.1*dt).addScaledVector(side,(+keys.has('KeyD')-keys.has('KeyA'))*dt);
+  cam.position.x=T.MathUtils.clamp(cam.position.x,-1.97,1.97);cam.position.z=T.MathUtils.clamp(cam.position.z,-2.08,2.09);dirty=true;
+ }
+ if(dirty){composite.render();dirty=false;frame++;}
+ requestAnimationFrame(tick);
+}
+window.watcherRooms={choose,spot,state:()=>({index,view,title:title[index],frame,roomMeshes:scenes[index].room.getObjectsByProperty('isMesh',true).length,exteriorMeshes:scenes[index].exterior.getObjectsByProperty('isMesh',true).length,camera:cam.position.toArray()})};
+if(q.has('clean'))document.body.classList.add('clean');
+choose(Number(q.get('style')??1)-1);spot(q.get('view')??'entrance');resize();requestAnimationFrame(tick);
