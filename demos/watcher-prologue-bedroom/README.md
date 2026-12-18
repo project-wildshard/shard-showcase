@@ -53,3 +53,13 @@ browser rather than a static document preview. To capture the proof using the
 same controller and HUD, run `node verify-opening.mjs http://localhost:16447/ review/opening-proof`.
 The verification covers wake, walking, optional bag/notebook, door transition,
 mount and school arrival, plus a fresh run to school on foot.
+
+### Morning art pass
+The wake/sit camera uses a sculpted, padded duvet with a depressed contact band,
+a varied hanging hem, and a visibly separate cream lining. The silhouette,
+mattress, and room collision footprint stay compatible with the opening rig.
+The original window is unchanged: nearby foliage now uses smaller leaf detail,
+with wooded ridges behind the rooftops. The early-morning sun crosses the bed
+and wall, and the real-time voile shader scatters light through the modeled
+folds. Night mode disables the forward scatter. No concept image is used as a
+room or window texture.

@@ -68,47 +68,58 @@ export function buildBed(T, room, options={}) {
  }
  cord('Mattress lower piping',piping,.0027,thread,true);
 
- // Parametric drape uses a wrapped mattress cross-section: sides fall
- // continuously along the rounded top edge instead of intersecting rigid pads.
+ // A compressed shoulder/seat lane keeps the authored wake poses on the
+ // same mattress. The free corners fall rather than scaling the whole blanket.
  function duvet(u,v){
-  const a=(2*u-1),edge=Math.abs(a);
-  const z=-1.440+1.910*v+.035*a+.054*Math.sin(a*4.7+.9)*peak(v-.98,.22);
-  const spread=.580+.014*Math.sin(v*7.4+.31)+.010*Math.sin(v*21.7+1.3);
-  const x=BED_X-.008+a*spread+.009*Math.sin(v*5.2)*edge;
-  // Let gravity take over only outside the upholstered mattress, so
-  // the drape's valleys and dangling edges cannot expose the pad.
-  const skirt=soft(.505,.593,Math.abs(x-BED_X));
-  const foot=soft(.399,.534,z);
-  const valley=peak(a+.19+.18*Math.sin(v*5.6),.15);
-  const r1=peak(a-.42-.15*Math.sin(v*5.1+.2),.12);
-  const r2=peak(a+.61-.15*Math.cos(v*6.5-.4),.11);
-  const gathered=peak(v-(.12+.082*Math.sin(a*2.5-.8)),.061);
-  const shortFold=.024*peak(v-(.54+.10*Math.sin(a*3.7+.3)),.034)*peak(a-.27,.46);
-  const twist=peak(v-(.34+.16*a+.069*Math.sin(a*3.5)),.026)*peak(a+.36,.36);
-  const pooled=peak(v-.68-.038*Math.sin(a*8),.032)*peak(a-.32,.52);
-  const lengthFold=.044*r1+.052*r2-.020*valley+.067*gathered+shortFold+.034*twist-.012*pooled;
-  const subtle=.009*Math.sin(22*a+9*v+3*noise(3*a,4*v))*peak(v-.28,.52);
-  const flutes=.017*skirt*Math.sin(v*32+Math.cos(a*4)+a*2)+.007*skirt*Math.sin(v*63+.3);
-  const drape=skirt*(.135+.038*soft(.14,.94,v)+.014*Math.sin(v*8.6))+.100*foot*(1-.73*skirt);
-  const y=TOP+.034+lengthFold*(1-.69*skirt)+subtle*(1-.8*foot)+flutes-drape;
+  const a=2*u-1,s=Math.sign(a),e=Math.abs(a);
+  const seat=peak(v-.373,.114),shoulder=peak(v-.151,.24)*peak(a+.02,.30);
+  const foldX=.042*Math.sin(v*9.1+.5)+.018*Math.sin(v*24+1.7);
+  const half=.535+.057*soft(.18,.85,v)+.020*Math.sin(v*17.1)+.035*peak(v-.69,.17);
+  const inner=BED_X+.007*peak(v-.7,.45);
+  const x=inner+a*half+e*e*foldX*(.44+.56*soft(.18,.71,v));
+  // V mapping runs to a real loose foot, with asymmetric tucked and loose tips.
+  const z=-1.437+1.96*v+.037*a+.043*Math.sin(a*5.2+1.1)*soft(.68,.99,v)
+   -.091*peak(a+.78,.29)*soft(.74,1,v)+.016*Math.sin(a*7.2)*(1-v)**4;
+  const overSide=soft(.501,.624,Math.abs(x-BED_X));
+  const overFoot=soft(.397,.545,z);
+  const headRoll=.055*peak(v-(.09+.027*Math.sin(a*3.6)-.021*a),.038)*(.42+.58*peak(a+.37,.55));
+  const sweep1=peak(a-(.25-.49*v+.11*Math.sin(v*7.1)),.15+.035*v)*peak(v-.58,.33);
+  const sweep2=peak(a-(-.64+.46*v+.068*Math.sin(v*12.2)),.103+.075*v)*peak(v-.65,.31);
+  const bank=peak(v-(.61+.13*a+.10*Math.sin(a*3.9+.62)),.047)*peak(a-.17,.70);
+  const kicked=peak(v-(.82-.051*Math.sin(a*5.4)),.075)*peak(a-.57,.32);
+  const channel=peak(a-(.17-.42*v+.097*Math.sin(v*8.7)),.095)*peak(v-.63,.33);
+  const radius=.026+.048*peak(v-.61,.35);
+  const pinch=peak(v-(.309+.098*a+.052*Math.sin(a*8.4)),radius)*peak(a+.58,.34);
+  const recovery=1-.81*seat*soft(.08,.68,a)-.84*shoulder;
+  const relief=(.064*sweep1+.053*sweep2+.048*bank+.041*kicked+.040*pinch-.035*channel)*recovery;
+  const wind=.0072*Math.sin(15*a+9*v+4*noise(3*a+4,v*5))*peak(v-.65,.43);
+  const fall=overSide*(.172+.030*s+.018*Math.sin(v*13)+.033*peak(v-.76,.22))
+   +.128*overFoot*(1-.67*overSide);
+  const pleats=overSide*(.018*Math.sin(v*29+e*11)+.010*Math.sin(v*57-e*7))*soft(.25,.85,v);
+  const base=TOP+.018-.016*seat*soft(.28,.82,a)-.010*shoulder;
+  let y=base+headRoll+relief*(1-.59*overSide)+wind+pleats-fall;
+  const support=(1-overSide)*(1-overFoot);
+  y=Math.max(y,TOP+.006*support-.158*(1-support));
   return[x,y,z];
  }
  const tint=new T.Color();
  function dye(u,v,p){
-  // 5 asymmetrical narrow woven bands, with a cream folded top return.
-  const top=1-soft(.102,.118,v+.012*Math.sin(u*10));
-  const broad=soft(.20,.70,v);
-  const cell=Math.sin(v*34+.25);
-  const thin=soft(.935,.992,Math.sin(v*12.7+.8))*.19+.032*soft(.90,.994,Math.sin(v*76+.4));
-  const selv=.14*(soft(.925,1,Math.abs(u*2-1)));
-  const fog=.09*(noise(u*11,v*11)-.28)+.035*(hash(u*683,v*200)-.5);
-  tint.copy(indigo).lerp(deep,.36*broad+.14*selv).lerp(salt,thin+selv).lerp(chalk,top*.99);
-  tint.lerp(foldDark,.16*peak(2*u-1+.19+.18*Math.sin(v*5.6),.17)*(1-top));
-  tint.multiplyScalar(1+fog+.075*(p[1]-TOP)/.09);
+  const a=2*u-1;
+  // The turned-out cotton lining follows the top fold, including a narrow
+  // woven reveal on the far and foot edges, rather than straight graphic bars.
+  const turned=.11+.024*Math.sin(a*3.6)-.019*a;
+  const top=1-soft(turned-.015,turned+.013,v);
+  const trim=(1-soft(.006,.014,Math.abs(v-turned-.020)))*.21;
+  const edge=soft(.934,1,Math.abs(a))*.27+soft(.973,1,v)*.11;
+  const grain=.086*(noise(8*u+1,v*12)-.49)+.024*(hash(u*683,v*200)-.5);
+  const loft=Math.max(-.36,Math.min(.14,(p[1]-TOP)*.72));
+  tint.copy(indigo).lerp(deep,.20+.17*soft(.52,1,v)).lerp(salt,Math.min(.72,trim+edge));
+  tint.lerp(foldDark,.09*peak(a-.31+.34*v,.13)*(1-top));
+  tint.lerp(chalk,top*.96).multiplyScalar(1+grain+loft);
   return tint;
  }
- const duvetMesh=surf('Indigo cotton duvet with rolled cream header and draped folds',67,99,duvet,cloth,dye);
- duvetMesh.userData={cloth:true,profile:'fixed sculpt; replaceable with cloth sim'};
+ const duvetMesh=surf('Cotton duvet: weighted skirt, loose corner and turned cream lining',79,107,duvet,cloth,dye);
+ duvetMesh.userData={cloth:true,profile:'contact-aware drape with compressed wake/seat lane'};
  const border=[];
  for(let i=0;i<41;i++)border.push(duvet(i/40,0));
  for(let i=1;i<50;i++)border.push(duvet(1,i/50));
@@ -116,7 +127,7 @@ export function buildBed(T, room, options={}) {
  for(let i=49;i>0;i--)border.push(duvet(0,i/50));
  cord('Duvet dark bound selvage',border,.0021,blueThread,true);
  const header=Array.from({length:26},(_,i)=>{
-  const p=duvet(.026+.948*i/25,.116);p[1]+=.0014;return p;
+  const u=.026+.948*i/25,a=2*u-1;const p=duvet(u,.110+.024*Math.sin(a*3.6)-.019*a+.021);p[1]+=.0014;return p;
  });
  cord('Header parallel edge topstitch',header,.0010,blueThread);
  for(let j=0;j<2;j++){

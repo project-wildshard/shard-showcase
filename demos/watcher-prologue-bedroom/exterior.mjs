@@ -12,7 +12,7 @@ export function buildExterior(T) {
     chalk: m(0xdbd4ae), frame: m(0xd2cdc0, .52), shade: m(0x4c5652),
     glass: m(0x425b5c, .24, { metalness: .19, emissive: 0x132a30, emissiveIntensity: .25 }),
     dark: m(0x3e4541), trim: m(0x333e42, .71), copper: m(0x729083, .58),
-    pole: m(0x847c6b), edge: m(0xb2ad92), wood: m(0x6c5c46), foliage: m(0x538340, .97, { side: T.DoubleSide }),
+    pole: m(0x847c6b), edge: m(0xb2ad92), wood: m(0x6c5c46), foliage: m(0xffffff, .97, { side: T.DoubleSide, vertexColors: true }),
     hill: m(0x596b64, 1), farHill: m(0x84928a, 1),
   };
   const box = new T.BoxGeometry(1,1,1), o = new T.Object3D();
@@ -174,45 +174,67 @@ export function buildExterior(T) {
     }root.add(batch);
   }
   gardenWall(-5.27,-11.30,4.62); gardenWall(4.77,-11.31,3.83,.61); gardenWall(-3.21,-6.65,2.6,.46);
-  // Tree volume built from branch-following lobes with individual tangent-facing leaf
-  // patches. The asymmetric gaps where sky shows through are intentional.
+  // Shaped leaflets: tiny individual planes across the lit crown as well as
+  // solid shaded clusters behind them. Empty pockets still show roofs.
   const leafGeo=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute([
-    0,0,0,-.245,.17,.08,-.20,.44,.07,0,.62,-.03,.18,.43,.069,.23,.17,.044,0,.29,.075],3))
+    0,0,0,-.14,.22,.017,-.143,.36,.026,0,.58,-.027,.15,.355,.009,.128,.16,.012,0,.27,.07],3))
+    .setAttribute('color',new T.Float32BufferAttribute([
+      .58,.65,.44,.83,.87,.6,.84,.90,.69,1.,1.,.83,.89,.95,.77,.79,.83,.63,.91,.94,.71],3))
     .setIndex([0,6,1,1,6,2,2,6,3,3,6,4,4,6,5,5,6,0]);
   leafGeo.computeVertexNormals();
+  const canopy=new T.IcosahedronGeometry(1,1), cp=canopy.getAttribute('position'), pigments=[];
+  for(let v=0;v<cp.count;v++){
+    const x=cp.getX(v),y=cp.getY(v),z=cp.getZ(v);
+    const f=.88+.18*hash(Math.round(x*100),Math.round(z*100+y*101));
+    cp.setXYZ(v,x*f,y*f,z*f);
+    const l=.61+.39*Math.max(0,y*.68-.29*x+.34*z);
+    pigments.push(l*.91,l,l*.85);
+  }
+  canopy.setAttribute('color',new T.Float32BufferAttribute(pigments,3));canopy.computeVertexNormals();
+  const canopyMat=m(0xffffff,.96,{vertexColors:true});
   const treeData=[
-    [-4.65,-2.85,-7.01,3.82,1.24,11], [4.8,-2.85,-9.1,4.95,1.36,22],[-6.65,-2.85,-11.1,3.15,1.08,23],
-    [.62,-2.71,-15.77,4.83,1.38,18],[6.77,-2.83,-13.4,4.75,1.48,13],[-6.8,-2.48,-21,5.15,1.74,31],
+    [-4.65,-2.85,-7.01,3.82,1.24,11],[4.8,-2.85,-9.1,4.95,1.36,22],[-6.65,-2.85,-11.1,3.15,1.08,23],
+    [.36,-2.71,-15.65,4.65,1.38,18],[6.77,-2.83,-13.4,4.75,1.48,13],[-6.8,-2.48,-21,5.15,1.74,31],
     [-1.55,-2.24,-27.0,5.02,2.27,21],[5.8,-2.14,-29.6,5.08,1.96,41],[12.9,-2.30,-22.4,7.0,2.35,11],
   ];
+  const low=new T.Color(0x375744), middle=new T.Color(0x66964b), sunlit=new T.Color(0xb4bd62);
   for(const [cx,cy,cz,h,r,seed] of treeData) {
-    const trunk=new T.Mesh(new T.CylinderGeometry(r*.024,r*.062,h*.67,7),surface.wood);
+    const trunk=new T.Mesh(new T.CylinderGeometry(r*.018,r*.056,h*.68,8),surface.wood);
     trunk.name='Tapered garden-tree trunk';trunk.position.set(cx,cy+h*.31,cz);trunk.rotation.z=.08*(hash(seed)-.5);root.add(trunk);
-    const lobes=15, per=48, batch=new T.InstancedMesh(leafGeo,surface.foliage,lobes*per);batch.name='Individual garden-tree leaves';
+    const lobes=14, per=cz>-20?76:42;
+    const cores=new T.InstancedMesh(canopy,canopyMat,2*lobes);cores.name='Shaded interior canopy lobes';
+    const batch=new T.InstancedMesh(leafGeo,surface.foliage,lobes*per);batch.name='Layered fine morning leaves';
     for(let j=0;j<lobes;j++) {
-      const a=j*2.399, rd=(.24+.60*hash(j,seed))*r;
-      const lx=cx+Math.cos(a)*rd,lz=cz+Math.sin(a)*rd*.86,ly=cy+h*(.61+.39*hash(j,seed+7));
-      if(j<6)line(root,'Lateral garden-tree branch',[[cx,cy+h*.39,cz],[cx+(lx-cx)*.46,ly-h*.17,cz+(lz-cz)*.38],[lx,ly,lz]],surface.wood,.028,5);
+      const a=j*2.399, rd=(.18+.62*hash(j,seed))*r;
+      const lx=cx+Math.cos(a)*rd,lz=cz+Math.sin(a)*rd*.86,ly=cy+h*(.65+.34*hash(j,seed+7));
+      if(j<6)line(root,'Lateral garden-tree branch',[[cx,cy+h*.36,cz],[cx+(lx-cx)*.47,ly-h*.18,cz+(lz-cz)*.44],[lx,ly,lz]],surface.wood,.023,5);
+      const cluster=r*(.24+.15*hash(j,seed+3));
+      for(let b=0;b<2;b++){
+        const size=cluster*(b===0?.95:.62);
+        cores.setMatrixAt(j*2+b,tmp(lx+Math.cos(a)*b*.26*r,ly+b*.12*r,lz+Math.sin(a)*b*.24*r,size,size*.63,size*.87,a));
+        cores.setColorAt(j*2+b,color.copy(low).lerp(middle,hash(j+b,seed+19)*.71));
+      }
       for(let k=0;k<per;k++){
-        const ang=hash(k+j*47,seed)*Math.PI*2, v=hash(k+j*73,seed+1)*2-1, rr=(.33+.47*hash(k,seed+j))*r*Math.cbrt(hash(k+j*58,seed+2));
-        const lat=Math.sqrt(1-v*v);
-        o.position.set(lx+Math.cos(ang)*rr*lat,ly+v*rr*.62,lz+Math.sin(ang)*rr*lat);
-        o.rotation.set(hash(k,j+1)*3.1,hash(k+1,j)*Math.PI*2,hash(k+2,j)*6.28);
-        const scale=.22+r*.12+hash(k,j)*.35; o.scale.setScalar(scale);o.updateMatrix();
+        const ang=hash(k+j*47,seed)*Math.PI*2,v=hash(k+j*73,seed+1)*2-1, rr=cluster*(.79+.70*hash(k,seed+j));
+        const lat=Math.sqrt(1-v*v),skew=.92+.24*hash(j,k);
+        o.position.set(lx+Math.cos(ang)*rr*lat*skew,ly+v*rr*.75,lz+Math.sin(ang)*rr*lat);
+        o.rotation.set(.75+hash(k,j+1)*1.18,ang+hash(k+1,j)*.87,(hash(k+2,j)-.5)*2.44);
+        const scale=.10+r*.035+hash(k,j)*.18;o.scale.set(scale*.90,scale,scale);o.updateMatrix();
         const i=j*per+k;batch.setMatrixAt(i,o.matrix);
-        color.setHex(0xffffff).lerp(new T.Color(j%3?0xc8ce92:0xfbf6c2),hash(k+2,seed+j)*.30).multiplyScalar(.72+.43*hash(k,seed+j+3));
+        const light=Math.max(0,.52+.35*v+.19*Math.cos(ang+1));
+        color.copy(low).lerp(middle,.45+.50*light).lerp(sunlit,light*.39+hash(k,seed+j+3)*.15);
         batch.setColorAt(i,color);
       }
     }
-    root.add(batch);
+    root.add(cores,batch);
   }
-  const stems=new T.InstancedMesh(leafGeo,surface.foliage,580);stems.name='Verge planting and fine garden leaves';
-  for(let i=0;i<580;i++){
-    const k=Math.floor(i/58), u=hash(i,k),a=hash(i,k+8)*Math.PI*2;
-    const x=-13+k*2.62+.55*Math.cos(a)*u,z=(k%2?-11.11:-6.79)+.28*Math.sin(a)*u;
-    o.position.set(x,-2.84+hash(i,k+10)*.31,z);o.rotation.set(1.1*hash(i,k+11),a,1.23*(hash(i,k+4)-.5));o.scale.setScalar(.16+.39*hash(i,k+9));o.updateMatrix();
-    stems.setMatrixAt(i,o.matrix); stems.setColorAt(i,color.setHex(0xffffff).multiplyScalar(.75+.34*hash(i,k+2)));
-  } root.add(stems);
+  const stems=new T.InstancedMesh(leafGeo,surface.foliage,680);stems.name='Verge planting and fine garden leaves';
+  for(let i=0;i<680;i++){
+    const k=Math.floor(i/68), u=hash(i,k),a=hash(i,k+8)*Math.PI*2;
+    const x=-13+k*2.62+.62*Math.cos(a)*u,z=(k%2?-11.11:-6.79)+.48*Math.sin(a)*u;
+    o.position.set(x,-2.84+hash(i,k+10)*.29,z);o.rotation.set(1.1*hash(i,k+11),a,1.23*(hash(i,k+4)-.5));o.scale.setScalar(.14+.27*hash(i,k+9));o.updateMatrix();
+    stems.setMatrixAt(i,o.matrix);stems.setColorAt(i,color.copy(middle).lerp(sunlit,hash(i,k+2)*.23));
+  }root.add(stems);
   const poles=[[-13.45,-10.36],[-5.47,-11.12],[6.28,-11.79],[15.75,-13.2]];
   for(const [i,[x,z]] of poles.entries()) {
     const h=6.45+(i%2)*.42;
@@ -231,14 +253,29 @@ export function buildExterior(T) {
   }
   // Smaller communications wire sits inside the default window framing.
   line(root,'Lower telecommunications line',[[-14.5,2.79,-10.38],[-5.47,2.75,-11.12],[.43,2.33,-11.45],[6.28,2.75,-11.79],[15.76,2.58,-13.20]],surface.dark,.011,36);
-  for(const [j,d,mat] of [[0,-54,surface.hill],[1,-76,surface.farHill]]){
-    const pos=[], ix=[];
-    for(let i=0;i<=74;i++){
-      const x=-66+i*1.8,y=-1.9+(j?4.15:2.7)*Math.exp(-(((x-11+j*33)/17)**2))+.78*Math.sin(i*.31+j)+.32*Math.sin(i*.78+j*2);
-      pos.push(x,-5,d,x,y,d);
-      if(i<74){const k=i*2;ix.push(k,k+2,k+1,k+1,k+2,k+3);}
+  // Forested skyline is modeled as two cool ridges with individually shaded
+  // crowns along the actual terrain contour. Visible above the street roofs.
+  const ridgeY=(x,j)=>{
+    const swell=(j?8.15:6.8)*Math.exp(-(((x-8+j*23)/24)**2));
+    return -.45+swell+1.55*Math.sin(x*.092+j*.58)+.62*Math.sin(x*.212+j)+.24*Math.sin(x*1.34+j*.9);
+  };
+  for(const [j,d,mat] of [[0,-47,surface.hill],[1,-70,surface.farHill]]){
+    const pos=[],ix=[],N=124;
+    for(let i=0;i<=N;i++){
+      const x=-62+i,y=ridgeY(x,j);
+      pos.push(x,-4,d,x,y,d);
+      if(i<N){const k=i*2;ix.push(k,k+2,k+1,k+1,k+2,k+3);}
     }
-    form(root,'Distant layered hills behind the commuter town',mat,pos,ix);
+    form(root,'Wooded layered ridge above the brick and tile',mat,pos,ix);
+    const woods=new T.InstancedMesh(canopy,canopyMat,126);
+    woods.name='Distant shaded tree crowns';
+    const ridgeTint=new T.Color(j?0x8e9b8f:0x658360);
+    for(let i=0;i<126;i++){
+      const x=i-63,h=hash(i,j+4),z=d+.44+hash(i,j)*1.7;
+      woods.setMatrixAt(i,tmp(x,ridgeY(x,j)-.25+h*.73,z,.58+h*.49,.53+h*.60,.44+h*.60,hash(i,j+8)*6));
+      woods.setColorAt(i,color.copy(ridgeTint).multiplyScalar(.82+.26*h));
+    }
+    root.add(woods);
   }
   // Batch non-moving geometry of identical material and layout. Keep the
   // sculpted roof/vegetation instances intact. This makes the view economical

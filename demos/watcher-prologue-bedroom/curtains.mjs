@@ -66,12 +66,34 @@ export function buildCurtains(T) {
   })();
   const cloth = new T.MeshPhysicalMaterial({
     name: 'Single-layer unlined cotton voile',
-    color: 0xffffff, vertexColors: true, transparent: true, opacity: .885,
+    color: 0xffffff, vertexColors: true, transparent: true, opacity: .79,
     side: T.DoubleSide, forceSinglePass: true, depthWrite: false, roughness: .83,
     bumpMap: weave, bumpScale: .00057,
     sheen: .38, sheenRoughness: .74, sheenColor: new T.Color(0xffefd2),
     specularIntensity: .22, metalness: 0,
   });
+
+
+  // Fabric forward scattering from the real sunlight direction. The fold
+  // normals stay three-dimensional and react to camera/lighting; no baked glow.
+  const dawn = { value: 1 };
+  const towardSun = { value: new T.Vector3(2.96, 3.57, -6.35).normalize() };
+  cloth.onBeforeCompile = (shader) => {
+    shader.uniforms.voileDay = dawn;
+    shader.uniforms.voileSun = towardSun;
+    shader.fragmentShader = 'uniform float voileDay; uniform vec3 voileSun;\n'
+      + shader.fragmentShader.replace('#include <opaque_fragment>', `
+        vec3 voileLight = normalize((viewMatrix * vec4(voileSun, 0.)).xyz);
+        float facingLight = pow(max(0., -dot(normal, voileLight)), 2.15);
+        float grazing = pow(1.0 - abs(dot(normal, normalize(vViewPosition))), 2.1);
+        float strand = 0.76 + 0.24 * smoothstep(0.24,0.87,abs(normal.x));
+        outgoingLight += voileDay * strand * (facingLight * .235 + grazing * .068) * vec3(1.0,.72,.40);
+        #include <opaque_fragment>`);
+  };
+  cloth.customProgramCacheKey=()=> 'watcher-voile-scattering-v1';
+  group.userData.setVoileSun=(direction,amount)=>{
+    towardSun.value.copy(direction).normalize();dawn.value=amount;
+  };
 
   const panels = [
     { name:'Wide left panel', side:-1, outer:-1.38, inner:-.78, width:.67, cycles:6.30, drop:1.80, phase:.21 },
