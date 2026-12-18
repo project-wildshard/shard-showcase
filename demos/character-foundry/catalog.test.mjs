@@ -4,10 +4,10 @@ import assert from 'node:assert/strict';
 import {CLASSES,CATALOG,SLOTS,equip,fieldLoadout} from './catalog.mjs';
 test('twenty styles own three tiers of every equipment slot',()=>{
  assert.equal(new Set(CLASSES.map(x=>x.style)).size,20);
- assert.equal(CATALOG.length,360);
- assert.equal(new Set(CATALOG.map(x=>x.id)).size,360);
- for(const c of CLASSES)for(const s of SLOTS)assert.equal(CATALOG.filter(x=>x.classId===c.id&&x.slot===s).length,3);
- assert.equal(CATALOG.filter(x=>x.status==='prototype').length,224);
+ assert.equal(CATALOG.length,425);
+ assert.equal(new Set(CATALOG.map(x=>x.id)).size,425);
+ for(const c of CLASSES)for(const s of SLOTS)assert.equal(CATALOG.filter(x=>x.classId===c.id&&x.slot===s&&!x.variant).length,3);
+ assert.equal(CATALOG.filter(x=>x.status==='prototype').length,296);
  assert.deepEqual(gradeLoadout('salt-marshal',1),{body:'salt-marshal-body-1',pants:'salt-marshal-pants-1',gloves:'salt-marshal-gloves-1',shoulders:'salt-marshal-shoulders-1',boots:'salt-marshal-boots-1'});
  assert.deepEqual(gradeLoadout('salt-marshal',1,'robe'),{robe:'salt-marshal-robe-1',gloves:'salt-marshal-gloves-1',shoulders:'salt-marshal-shoulders-1',boots:'salt-marshal-boots-1'});
  assert.deepEqual(gradeLoadout('hollow-monk',1),{body:'hollow-monk-body-1',pants:'hollow-monk-pants-1',gloves:'hollow-monk-gloves-1',shoulders:'hollow-monk-shoulders-1',boots:'hollow-monk-boots-1'});
@@ -72,7 +72,7 @@ test('Star Archivist gates slots on actual field geometry',()=>{
 });
 
 test('all six independently modeled Ink Cartographer field slots are enabled',()=>{
- const available=CATALOG.filter(i=>i.classId==='ink-cartographer'&&i.status==='prototype');
+ const available=CATALOG.filter(i=>i.classId==='ink-cartographer'&&i.status==='prototype'&&!i.variant);
  assert.deepEqual(available.map(i=>i.slot).sort(),[...SLOTS].sort());
  assert(available.every(i=>i.tier===0));
 });
@@ -98,7 +98,7 @@ test('Mirror Duelist has six distinct fitted field pieces',()=>{
 });
 
 test('Storm Lancer has all six original field assets',()=>{
- const items=CATALOG.filter(item=>item.classId==='storm-lancer'&&item.status==='prototype');
+ const items=CATALOG.filter(item=>item.classId==='storm-lancer'&&item.tier===0&&item.status==='prototype');
  assert.deepEqual(items.map(item=>item.slot),['body','pants','robe','gloves','shoulders','boots']);
 });
 
@@ -110,7 +110,7 @@ test('every class ships six editable field items without counting planned grades
 });
 
 test('Masterwork Ironward has dedicated body art without replacing field defaults',()=>{
- const items=CATALOG.filter(i=>i.classId==='ironward'&&i.tier>0&&i.status==='prototype');
+ const items=CATALOG.filter(i=>i.classId==='ironward'&&!i.variant&&i.tier>0&&i.status==='prototype');
  assert.deepEqual(items.map(i=>i.id),['ironward-body-1','ironward-pants-1','ironward-robe-1','ironward-gloves-1','ironward-shoulders-1','ironward-boots-1']);
  assert.equal(fieldLoadout('ironward').body,'ironward-body-0');
 });
@@ -211,4 +211,18 @@ test('the two featured silk dresses remain interchangeable robe items',()=>{
   assert.equal(item.status,'prototype');
   assert.deepEqual(equip({body:'base',pants:'base',gloves:'g'},item),{robe:id,gloves:'g'});
  }
+});
+test('Night Heron is an equippable fitted robe compatible with independent boots',()=>{
+ const id='storm-lancer-robe-2',item=CATALOG.find(x=>x.id===id);
+ assert.equal(item.name,'Night Heron Flight Suit');assert.equal(item.status,'prototype');
+ assert.deepEqual(gradeLoadout('storm-lancer',2,'robe'),{robe:id,boots:'storm-lancer-boots-2'});
+ assert.deepEqual(equip({body:'base',pants:'base',boots:'mirror-duelist-boots-1'},item),{robe:id,boots:'mirror-duelist-boots-1'});
+});
+
+test('Ash Kestrel is an independent equipable outfit, not a renamed Ember coat',()=>{
+ const relic=CATALOG.find(x=>x.id==='ember-smith-robe-2');
+ const master=CATALOG.find(x=>x.id==='ember-smith-robe-1');
+ assert.equal(relic.name,'Ash Kestrel Flight Separates');
+ assert.equal(relic.status,'prototype'); assert.notEqual(relic.name,master.name);
+ assert.deepEqual(equip({body:'ember-smith-body-1',pants:'ember-smith-pants-1',boots:'ember-smith-boots-1'},relic),{robe:relic.id,boots:'ember-smith-boots-1'});
 });

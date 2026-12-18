@@ -3,6 +3,7 @@ import {chromium} from 'playwright';
 import {resolve} from 'node:path';
 import {mkdirSync} from 'node:fs';
 import {CATALOG} from './catalog.mjs';
+import {FACES,HAIR} from './appearance.mjs';
 const argv=process.argv.slice(2),quick=argv.includes('--quick');
 const [origin='http://127.0.0.1:8000/demos/character-foundry/',out='/tmp/wildshard-character-foundry']=argv.filter(arg=>arg!=='--quick');
 if(!/^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?\//.test(origin))throw new Error('Point this smoke test at a local HTTP server.');
@@ -38,7 +39,7 @@ try{
  assert.deepEqual(entries.map(x=>x[1]).sort(),CATALOG.filter(x=>x.status==='prototype').map(x=>x.id).sort());
  const selected=quick?entries.filter(([,id])=>id.startsWith('bone-gardener-')&&id.endsWith('-1')):entries;
  const bodies=await p.locator('#body option').evaluateAll(list=>list.map(x=>x.value));
- assert.deepEqual(bodies,['Orin','Mira','Bram','Sera']);
+ assert.deepEqual(bodies,['Liora','Ravene','Ivara','Nari','Vesper','Veyra','Orin','Mira','Bram','Sera']);
  for(const body of bodies){
   await sel('body',body);
   for(const [slot,id] of selected){
@@ -87,7 +88,7 @@ try{
  await p.click('#reset');await sel('body','Bram');await sel('hair','Low tie');await sel('face','Veteran');
  for(const slot of ['robe','gloves','shoulders','boots'])await sel('slot-'+slot,'frost-shepherd-'+slot+'-1');
  assert.deepEqual(Object.keys(await kit()).sort(),['boots','gloves','robe','shoulders']);
- assert.equal(await p.locator('#face option').count(),11);assert.equal(await p.locator('#hair option').count(),15);
+ assert.equal(await p.locator('#face option').count(),Object.keys(FACES).length);assert.equal(await p.locator('#hair option').count(),HAIR.length);
  await p.locator('aside').evaluate(e=>{e.scrollTop=0;});await p.screenshot({path:resolve(out,'character-foundry-whitepass.png')});
  // A matched robe must replace torso and legs without undoing mix-ins.
  await p.click('#reset');
@@ -108,5 +109,5 @@ try{
 
 
  console.log(selected.length+(quick?' featured':' selectable')+' pieces × '+bodies.length+' body presets = '+(bodies.length*selected.length)+' real WebGL try-ons; verified mixed outfits and catalog actions');
- console.log('Verified: native WebGL; all four body presets; face and braid swap; five-slot mix; robe conflicts; walk; reset; no page errors');
+ console.log('Verified: native WebGL; all ten body presets; face and braid swap; five-slot mix; robe conflicts; walk; reset; no page errors');
 }finally{await b.close();}

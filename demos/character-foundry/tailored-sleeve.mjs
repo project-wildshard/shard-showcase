@@ -81,7 +81,7 @@ export function sleeveCuffPlan(gloves){
 // The sleeve is one continuous sewn surface. The upper and forearm
 // each have their own fitted ring profile. Blend near the elbow and
 // fold only on the compressed side; the shoulder/cuff anchors stay.
-export function fitTailoredSleeve(parent,material,b,L,arm,cuff=sleeveCuffPlan(),closeCut=false,{armholeReturn=false,compression=false}={}){
+export function fitTailoredSleeve(parent,material,b,L,arm,cuff=sleeveCuffPlan(),closeCut=false,{armholeReturn=false,compression=false,armholeBinding=null,liftCrown=false}={}){
  // The optional inward return closes the moving armhole above the
  // first ring. Leave the regular shoulder-to-wrist construction intact.
  const TURN=armholeReturn?3:0,M=compression?29:22,FULL=compression?46:34,N=Math.round(cuff.rings*FULL/34)+TURN,P=new Float32Array((N+1)*(M+1)*3),UV=new Float32Array((N+1)*(M+1)*2),indices=[];
@@ -92,6 +92,9 @@ export function fitTailoredSleeve(parent,material,b,L,arm,cuff=sleeveCuffPlan(),
  const geom=new T.BufferGeometry().setAttribute('position',new T.BufferAttribute(P,3)).setAttribute('uv',new T.BufferAttribute(UV,2)).setIndex(indices);
  const mesh=new T.Mesh(geom,material);mesh.castShadow=true;mesh.receiveShadow=true;mesh.name='continuous sewn sleeve';mesh.userData.wristOwner=cuff.ownsWrist?'gauntlet':'sleeve';parent.add(mesh);
  const grain=new Float32Array(P.length);
+ // Lift the cloth crown around the shoulder's outside curve; the join
+ // uses the same rest and animated profile to preserve material grain.
+ const raise=(t,side)=>liftCrown?L*gauss(t,0,.090)*(.008+.032*Math.max(0,side)**.57):0;
  for(let i=0;i<=N;i++){
   const t=Math.max(0,i-TURN)/FULL,turn=TURN?Math.max(0,(TURN-i)/TURN):0;
   const {ux,uz,lx,lz,weight}=sleevePanels(t,b,L,arm,closeCut);
@@ -99,7 +102,7 @@ export function fitTailoredSleeve(parent,material,b,L,arm,cuff=sleeveCuffPlan(),
   for(let j=0;j<=M;j++){
    const theta=j/M*Math.PI*2,k=(i*(M+1)+j)*3;
    grain[k]=rx*(1-.48*turn)*Math.sin(theta)-.016*L*arm.s*turn;
-   grain[k+1]=(.024-.487*t+.031*turn)*L+crownSlope(t,Math.sin(theta)*arm.s,L,closeCut)*(1-.49*turn);
+   grain[k+1]=(.024-.487*t+.031*turn)*L+crownSlope(t,Math.sin(theta)*arm.s,L,closeCut)*(1-.49*turn)+raise(t,Math.sin(theta)*arm.s)*(1-.32*turn);
    grain[k+2]=rz*(1-.44*turn)*Math.cos(theta)+.004;
   }
  }
@@ -116,6 +119,20 @@ export function fitTailoredSleeve(parent,material,b,L,arm,cuff=sleeveCuffPlan(),
   seamMesh.name='moving sewn sleeve binding';seamMesh.castShadow=true;seamMesh.receiveShadow=true;parent.add(seamMesh);
  }
 
+ // Keep the binding on the garment, not on the skeleton. Its points
+ // follow the same live ring vertices as the sleeve as the arm swings.
+ let openingMesh;
+ if(armholeBinding&&TURN){
+  const position=new Float32Array((M+1)*2*3),index=[];
+  for(let j=0;j<M;j++){
+   const k=2*j;index.push(k,k+2,k+1,k+1,k+2,k+3);
+  }
+  const g=new T.BufferGeometry().setAttribute('position',new T.BufferAttribute(position,3)).setIndex(index);
+  openingMesh=new T.Mesh(g,armholeBinding);
+  openingMesh.name='bound edge of sleeve opening';
+  openingMesh.receiveShadow=true;
+  parent.add(openingMesh);
+ }
  const top=new T.Vector3(),bottom=new T.Vector3(),lowerMatrix=new T.Matrix4();
  let prior='';
  return ()=>{
@@ -136,12 +153,24 @@ export function fitTailoredSleeve(parent,material,b,L,arm,cuff=sleeveCuffPlan(),
     const upperEase=crease+seam;
     const lowerEase=crease+seam+wristGather;
     top.set(ux0+(ux+upperEase)*(1-.48*turn)*s-.016*L*arm.s*turn,
-     yu+.031*L*turn+crownSlope(t,s*arm.s,L,closeCut)*(1-.49*turn),uc+(uz+upperEase)*(1-.44*turn)*c).applyMatrix4(arm.arm.matrix);
+     yu+.031*L*turn+crownSlope(t,s*arm.s,L,closeCut)*(1-.49*turn)+raise(t,s*arm.s)*(1-.32*turn),uc+(uz+upperEase)*(1-.44*turn)*c).applyMatrix4(arm.arm.matrix);
     bottom.set(lx0+(lx+lowerEase)*s,yd,lc+(lz+lowerEase)*c).applyMatrix4(lowerMatrix);
     top.lerp(bottom,weight).toArray(P,(i*(M+1)+j)*3);
    }
   }
   geom.attributes.position.needsUpdate=true;geom.computeVertexNormals();geom.computeBoundingSphere();
+  if(openingMesh){
+   const normals=geom.attributes.normal.array;
+   const dest=openingMesh.geometry.attributes.position;
+   for(let j=0;j<=M;j++)for(let rail=0;rail<2;rail++){
+    const row=TURN+(rail?.46:-.26),r=Math.floor(row),q=row-r;
+    const a=(r*(M+1)+j)*3,b=a+3*(M+1);
+    const point=P.subarray(a,a+3).map((value,k)=>lerp(value,P[b+k],q)-.00085*lerp(normals[a+k],normals[b+k],q));
+    dest.setXYZ(2*j+rail,...point);
+   }
+   dest.needsUpdate=true;
+   openingMesh.geometry.computeVertexNormals();openingMesh.geometry.computeBoundingSphere();
+  }
   if(braid){
    const normals=geom.attributes.normal.array;
    for(let i=0;i<braid.length/6;i++){

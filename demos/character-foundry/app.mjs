@@ -89,8 +89,8 @@ function refresh(){
 }
 const char=q('#character');
 function useStyle(style,dress=false){
- const {label,ensemble,...values}=style;Object.assign(state,values);
- if(dress){const item=available.find(i=>i.id===ensemble);if(item){const prefix=item.classId;state.kit={robe:item.id,boots:prefix+'-boots-1'};}}
+ const {label,ensemble,boots,...values}=style;Object.assign(state,values);
+ if(dress){const item=available.find(i=>i.id===ensemble);if(item){const requested=boots??item.classId+'-boots-1';const boot=available.find(i=>i.id===requested&&i.slot==='boots');state.kit={[item.slot]:item.id,...(boot?{boots:boot.id}:{})};}}
  refresh();
 }
 label('Body preset','body',Object.entries(BODIES).map(([id,shape])=>[id,shape.label]),char,v=>{
@@ -99,7 +99,7 @@ label('Body preset','body',Object.entries(BODIES).map(([id,shape])=>[id,shape.la
  state.body=v;
  if(untouched&&CHARACTER_STYLES[v])useStyle(CHARACTER_STYLES[v]);else refresh();
 });
-const featured=document.createElement('div');featured.setAttribute('role','group');featured.setAttribute('aria-label','Featured women');
+const featured=document.createElement('div');featured.setAttribute('role','group');featured.setAttribute('aria-label','Featured characters');
 for(const style of Object.values(CHARACTER_STYLES)){
  const button=document.createElement('button');button.type='button';button.textContent=style.label;
  button.onclick=()=>useStyle(style,true);featured.append(button);

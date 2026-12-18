@@ -132,3 +132,43 @@ test('the raised binding follows the sewn surface as the elbow rotates',async()=
  }
  assert(maxDistance<.005);
 });
+
+test('a bound opening follows the arm without changing the sleeve silhouette',async()=>{
+ const T=await import('three');
+ const {fitTailoredSleeve}=await import('./tailored-sleeve.mjs');
+ const rings=[[-.40,.042,.039,0,0],[.06,.042,.039,0,0]];
+ const arm={bicep:rings,forearm:rings,arm:new T.Group(),fore:new T.Group(),s:1};
+ const mat=new T.MeshStandardMaterial(),band=new T.MeshStandardMaterial();
+ const plain=new T.Group(),bound=new T.Group();
+ const a=fitTailoredSleeve(plain,mat,{arm:.065},1,arm,undefined,'fitted-linen',{armholeReturn:true});
+ const b=fitTailoredSleeve(bound,mat,{arm:.065},1,arm,undefined,'fitted-linen',{armholeReturn:true,armholeBinding:band});
+ a();b();
+ const opening=bound.getObjectByName('bound edge of sleeve opening');
+ const positions=opening.geometry.attributes.position;
+ const rest=positions.array.slice();
+ arm.arm.rotation.x=.42;arm.fore.rotation.x=-.27;
+ a();b();
+ assert.deepEqual(plain.children[0].geometry.attributes.position.array,bound.children[0].geometry.attributes.position.array);
+ assert(positions.array.every(Number.isFinite));
+ assert(positions.array.some((d,i)=>Math.abs(d-rest[i])>.006));
+ assert.equal(opening.material,band);
+});
+
+test('lifted Ravene sleeve crown keeps the wrist unchanged while covering the shoulder',async()=>{
+ const T=await import('three'),{fitTailoredSleeve}=await import('./tailored-sleeve.mjs');
+ const rings=[[-.40,.042,.039,0,0],[.06,.042,.039,0,0]];
+ const arm={bicep:rings,forearm:rings,arm:new T.Group(),fore:new T.Group(),s:1};
+ const mat=new T.MeshStandardMaterial(),plain=new T.Group(),lifted=new T.Group();
+ const options={armholeReturn:true,compression:true};
+ const a=fitTailoredSleeve(plain,mat,{arm:.046},1,arm,undefined,'fitted-linen',options);
+ const b=fitTailoredSleeve(lifted,mat,{arm:.046},1,arm,undefined,'fitted-linen',{...options,liftCrown:true});
+ for(const swing of [0,.25,-.35]){
+  arm.arm.rotation.x=swing;arm.fore.rotation.x=-.35;
+  a();b();
+  const before=plain.children[0].geometry.attributes.position.array;
+  const after=lifted.children[0].geometry.attributes.position.array;
+  assert(after.every(Number.isFinite));
+  assert(after[3*(3*30+7)+1]-before[3*(3*30+7)+1]>.033);
+  assert.deepEqual(after.slice(-90),before.slice(-90));
+ }
+});

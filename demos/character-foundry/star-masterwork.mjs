@@ -9,7 +9,8 @@ import {finish} from './garment-finish.mjs';
 // The Observatory Masterwork uses individually laid embroidered seams
 // and strong fabric planes, not a field mesh with replacement colors.
 export function fitObservatory(slot,{spine,b,L,trunk,arms,legs,kit,pattern,clothFrames},{surface,loft,row,fit,strip,ball,material,follow}){
- const velvet=finish(0x3e334e,'velvet'),silk=finish(0x745780,'silk'),ink=finish(0x2c2836,'hide');
+ const meridian=b.label.startsWith('Vesper')&&kit.robe==='star-archivist-robe-1';
+ const velvet=finish(meridian?0x233637:0x3e334e,'velvet'),silk=finish(meridian?0x568783:0x745780,'silk'),ink=finish(meridian?0x332927:0x2c2836,'hide');
  const braid=finish(0xb4a289,'linen'),silver=material(0xc1bbb1,.47,.33),agate=finish(0x738793,'pearl');
  const sig=(f,v,n=32)=>Array.from({length:n},(_,i)=>f(i/(n-1),v));
  const ray=(f,u,n=27)=>Array.from({length:n},(_,i)=>f(u,i/(n-1)));
@@ -81,7 +82,7 @@ export function fitObservatory(slot,{spine,b,L,trunk,arms,legs,kit,pattern,cloth
  };
  const wrap=(u,v)=>wrappedJacket((u-.5)*Math.PI*2,v,L,cut,.23);
  const ownSleeve=kit.body==='star-archivist-body-1'||kit.robe==='star-archivist-robe-1';
- if(slot==='body'||slot==='robe')for(const a of arms)clothFrames.push(fitTailoredSleeve(spine,velvet,b,L,a,sleeveCuffPlan(kit.gloves),'fitted-linen',{armholeReturn:true}));
+ if(!meridian&&(slot==='body'||slot==='robe'))for(const a of arms)clothFrames.push(fitTailoredSleeve(spine,velvet,b,L,a,sleeveCuffPlan(kit.gloves),'fitted-linen',{armholeReturn:true}));
  if(slot==='body'){
   for(const [a,z] of [[0,.27],[.27,.50],[.50,.74],[.74,1]]){
    surface(spine,velvet,(u,v)=>wrap(a+(z-a)*u,v),22,37);
@@ -188,8 +189,31 @@ export function fitObservatory(slot,{spine,b,L,trunk,arms,legs,kit,pattern,cloth
   }
  }
  if(slot==='robe'){
-  const shell=(u,v)=>wrappedJacket((u-.5)*2*Math.PI,v,L,cut,.35);
-  const smoked=finish(0x443c61,'velvet'),glaze=finish(0x887695,'silk'),nightWeft=finish(0x554869,'silk');
+  const shell=(u,v)=>{
+   const t=(u-.5)*2*Math.PI;
+   if(!meridian)return wrappedJacket(t,v,L,cut,.35);
+   const sn=Math.sin(t),cs=Math.cos(t),front=Math.max(0,cs);
+   // Longer forward point at the off-centre fastening, cut away above
+   // the hip; a clearly tailored hem rather than a horizontal cylinder.
+   const point=Math.exp(-((t-.31)**2)/.19);
+   const w=v+(1-v)**3*(.143*front+.110*sn*sn-.124*point);
+   const easedProfile=(theta,h)=>{
+    const actual=cut(theta,h),inFront=Math.max(0,Math.cos(theta));
+    const steps=[-.28,-.11,.11,.28],mean=steps.reduce((sum,s)=>sum+.25*cut(theta+s*inFront,h),0);
+    const support=T.MathUtils.smoothstep(h/L,.145,.192)*(1-T.MathUtils.smoothstep(h/L,.257,.305));
+    return actual+Math.min(.0092,Math.max(0,mean-actual))*support*inFront**3;
+   };
+   const [x,y,z]=wrappedJacket(t,w,L,easedProfile,.21);
+   const take=.005+.005*(1-v)**2+.003*Math.exp(-((v-.43)**2)/.04);
+   // Locally release the lower side/rear darts where the base
+   // hip protrudes in stride. The front cut and waist remain fitted.
+   const dart=.018*Math.exp(-(((Math.abs(t)-1.95)/.71)**2)-((v-.151)/.136)**2);
+   // Narrow the bodice armscye only above the chest into the skin-bound
+   // sleeve. Everything below the shoulder band, including sash, is unchanged.
+   const upper=T.MathUtils.smoothstep(v,.70,.96), side=Math.pow(Math.abs(sn),3);
+   return [x-(take-dart+.019*upper*side)*sn,y-.008*upper*side,z-(take-dart)*cs];
+  };
+  const smoked=finish(meridian?0x344d4f:0x443c61,'velvet'),glaze=finish(meridian?0x8d927d:0x887695,'silk'),nightWeft=finish(meridian?0x496663:0x554869,'silk');
   const radial=(u,v,d=0)=>{
    const a=(u-.5)*2*Math.PI,[x,y,z]=shell(u,v);
    return [x+d*Math.sin(a),y,z+d*Math.cos(a)];
@@ -237,23 +261,36 @@ export function fitObservatory(slot,{spine,b,L,trunk,arms,legs,kit,pattern,cloth
     const [x,y,z]=lapel(.54,.818);ball(spine,silver,x,y,z+.0033,.0044,.0048,.0021);
    }
   }
-  // Split standing collar: the back carries the nape while the
-  // ends turn out into the lapels rather than bridging the throat.
-  const stand=(u,v)=>{
-   const t=.525+u*(2*Math.PI-1.05),c=Math.cos(t),rear=Math.max(0,-c),tip=Math.abs(2*u-1)**7;
-   const [x,y,z]=shell((.5+t/(2*Math.PI))%1,.994-.020*v);
-   const height=(.007+.033*rear-.003*tip)*L*Math.sin(Math.PI*v*.62);
-   const pinch=(.073+.147*rear)*v;
-   return [x*(1-pinch),y+height,.015+(z-.015)*(1-pinch)];
+  if(meridian){
+   // Two fitted strap paths follow every rib/waist ring and meet in a
+   // removable double-D clasp. A narrow cream facing reads across the field.
+   const welt=(u,v)=>radial(.358+.206*v+(u-.50)*(.020+.033*v),.311+.605*v,.0125+.0013*Math.sin(Math.PI*u));
+   const pad=(u,v)=>welt(.72+.32*u,.135+.153*v);
+   surface(spine,ink,pad,13,21).name='Meridian / turned closure pad';
+   surface(spine,finish(0x6e8179,'linen'),welt,20,49);
+   edgeSew(spine,ray(welt,.13,55));
+   const cinch=(u,v)=>radial(u,.321+.052*v+.019*Math.cos((u-.5)*Math.PI*2+.45),.0068+.00215*Math.sin(Math.PI*v));
+   surface(spine,ink,cinch,85,10);for(const v of [.11,.87])edgeSew(spine,sig(cinch,v,93));
+   const buckle=(u,v,offset=0)=>radial(.603+.053*u,.310+.047*v,.012+offset);
+   const rim=[[0,0],[1,0],[1,1],[0,1],[0,0]].map(([u,v])=>buckle(u,v));
+   strip(spine,oldGold,rim,.0022);strip(spine,silver,[buckle(.51,.04,.001),buckle(.51,.93,.001)],.0015);
+  }
+  // The upper facing turns inward to cover the shoulder-to-neck
+  // join, with a lower front edge and a higher, closely fitted nape.
+  const collar=(u,v,d=0)=>{
+   const t=(u-.5)*2*Math.PI,c=Math.cos(t),sn=Math.sin(t),f=Math.max(0,c),r=Math.max(0,-c);
+   const [x,y,z]=radial(u,.992-.053*f**4,.0043);
+   const radius=(meridian?.043:b.feminine?.054:.063)+.005*r;
+   const ease=Math.sin(Math.PI*v)**1.3;
+   return [x*(1-v)+radius*sn*v+(.015*ease+d)*sn,
+    y*(1-v)+(.367+.031*r-.013*f)*L*v+.011*L*ease,
+    z*(1-v)+(.013+radius*c)*v+(.014*ease+d)*c];
   };
-  surface(spine,ink,stand,61,23);
-  const collarLining=(u,v)=>{
-   const [x,y,z]=stand(.012+.975*u,.789+.203*v);
-   const roll=.00114+.00143*Math.sin(Math.PI*v);
-   return [x,y+roll,z];
-  };
-  surface(spine,smoked,collarLining,58,11);
-  edgeSew(spine,sig(collarLining,.81,63));
+  surface(spine,nightWeft,(u,v)=>collar(u,v),84,32).name='Observatory / turned fabric collar';
+  const collarLining=(u,v)=>collar(u,.814+.18*v,.0011);
+  surface(spine,glaze,collarLining,78,12);
+  strip(spine,braid,sig(collarLining,.874,103),.00092);
+  edgeSew(spine,sig(collarLining,.19,88));
   // Each split folds into the visible chest seam; leave an open
   // gap instead of joining either side with a round metal cord.
   for(const side of [-1,1]){
@@ -264,23 +301,92 @@ export function fitObservatory(slot,{spine,b,L,trunk,arms,legs,kit,pattern,cloth
    surface(spine,smoked,toe,11,31);
    edgeSew(spine,ray(toe,side<0?.714:.281,39));
   }
-  for(const u of [.039,.958])edgeSew(spine,ray(stand,u,34));
+
   for(const v of [.101,.941])edgeSew(spine,sig(shell,v,58));
+  if(meridian){
+   // One offset silk fall, sewn into the jacket's own hem coordinates,
+   // with an unsevered root and a curved, open edge above the knee.
+   const cols=24,rows=30;
+   const hipRings=fit(legs[1].thigh,.010,.012);
+   const toThigh=new T.Matrix4(),toSpine=new T.Matrix4(),pt=new T.Vector3();
+   let poseFit=false;
+   let phase=0,walking=false;
+   const fall=(u,v,lift=0)=>{
+    const q=2*u-1, t=1.14+q*(.37-.072*v)-.147*v;
+    const [ax,ay,az]=radial(.5+(1.14+q*.37)/(2*Math.PI),.074,.005);
+    const amt=v*v, r=b.hip+.033-.020*v;
+    const fullness=Math.exp(-((q-.27+.09*v)**2)/.105)-.49*Math.exp(-((q+.26-.12*v)**2)/.061);
+    const pleat=(.0041*Math.sin(8.5*q-2*v)+.0104*fullness)*v*(1-.46*v);
+    const sway=(walking?.033:.007)*amt*Math.sin(phase-1.45*v);
+    const depth=.101*b.depth+.045+.011*v+pleat;
+    const ease=v*(2-v);
+    const d=[ax*(1-ease)+(r+pleat+lift)*Math.sin(t)*ease,
+     ay-(.367+.061*q-.082*q*q)*v*L+.006*amt*Math.sin(phase+q),
+     az*(1-ease)+(depth+lift)*Math.cos(t)*ease+.063*v+sway];
+    if(!poseFit||v<.06)return d;
+    pt.fromArray(d).applyMatrix4(toThigh);
+    const [rx,rz,zc,xc]=ringAt(hipRings,pt.y),x=pt.x-xc,z=pt.z-zc;
+    const targetX=rx+.007+lift,targetZ=rz+.008+lift;
+    const norm=Math.hypot(x/targetX,z/targetZ);
+    if(norm>=1)return d;
+    // Slide across the outside of the posed pant ring, without dragging
+    // the stitched root or widening the opposite leg.
+    const f=T.MathUtils.smoothstep(v,.06,.25);
+    const inv=1/Math.max(.18,norm);
+    pt.x=xc+x*(1+f*(inv-1));pt.z=zc+z*(1+f*(inv-1));
+    return pt.applyMatrix4(toSpine).toArray();
+   };
+   const panelMat=finish(0x547c78,'silk'),facingMat=finish(0x9a976c,'linen');
+   panelMat.side=facingMat.side=T.DoubleSide;
+   const layers=[[surface(spine,panelMat,fall,cols,rows),fall],
+    [surface(spine,facingMat,(u,v)=>fall(u,.931+.06*v,.0025),cols,3),
+      (u,v)=>fall(u,.931+.06*v,.0025)]];
+   layers[0][0].name='Vesper / waist-anchored atlas silk';
+   layers[1][0].name='Vesper / atlas silk hem facing';
+   // Project inlays onto the same animated cut as the visible cloth.
+   // A stitched ivory selvedge and the asymmetric atlas inlay both turn
+   // with the panel; they are not texture stripes pasted over the body.
+   const atlas=finish(0x294d4c,'silk'),weft=finish(0xa9a17b,'silk');atlas.side=weft.side=T.DoubleSide;
+   const mapped=(u,v,lift=.00175)=>{
+    const seat=.338+.137*v-.060*Math.sin(Math.PI*v);
+    const width=(.175+.223*v)*(.79+.21*Math.sin(Math.PI*v)**.65);
+    return fall(seat+(u-.5)*width,.091+.823*v,lift);
+   };
+   const bind=(u,v)=>mapped(.801+.058*u,.073+.901*v,.00285);
+   const fold=(u,v)=>fall(.052+.025*u,.040+.897*v,.00235);
+   for(const [name,mat,map,r] of [['Vesper / atlas inset',atlas,mapped,22],
+    ['Vesper / atlas braid',weft,bind,18],['Vesper / rolled edge',weft,fold,19]]){
+    const mesh=surface(spine,mat,map,cols,r);mesh.name=name;layers.push([mesh,map]);
+   }
+   clothFrames.push((t,walk)=>{
+    phase=t;walking=walk;
+    spine.updateWorldMatrix(true,false);legs[1].upper.updateWorldMatrix(true,false);
+    toThigh.copy(legs[1].upper.matrixWorld).invert().multiply(spine.matrixWorld);
+    toSpine.copy(toThigh).invert();poseFit=true;
+    for(const [m,f] of layers){
+     const g=m.geometry,a=g.attributes.position,r=a.count/(cols+1)-1;
+     for(let y=0;y<=r;y++)for(let x=0;x<=cols;x++)a.setXYZ(y*(cols+1)+x,...f(x/cols,y/r));
+     a.needsUpdate=true;g.computeVertexNormals();
+    }
+   });
+  }
+
   for(const [i,l] of legs.entries()){
    const s=i?1:-1;
    const trousers=fit(l.thigh,.010,.012);
    const shin=kit.boots==='star-archivist-boots-1'?
     [row(-.399*L,.037,.044),row(-.316*L,.043,.050),row(-.248*L,.047,.055),row(-.202*L,.052,.060),row(.018*L,b.leg*.57,.064,.012)]:fit(l.shin,.010,.011);
    clothFrames.push(fitTrouserLeg(velvet,l,L,trousers,shin));
+   if(meridian)continue;
    for(const back of [false,true]){
     const parent=follow(l.upper,s,back,back?.71:.83,trousers,back?'vent':'silk'),dir=back?-1:1;
     const drape=(u,v)=>{
-     const q=2*u-1,t=s*.79+q*(.72+.183*v);
+     const q=2*u-1,t=s*.73+q*(.69+.12*v);
      const lay=Math.exp(-((q-.29*s+.15*v)**2)/.073)*Math.sin(Math.PI*v*.90);
      const tuck=Math.exp(-((q+.31*s-.07*v)**2)/.054)*Math.sin(Math.PI*v*.87);
      const knee=.0060*Math.exp(-((q+.18*s)**2)/.186)*Math.exp(-((v-.78)**2)/.077);
      const fold=.0071*lay-.0032*tuck+knee;
-     const hem=(back?.543:.429)+.049*q*s+.067*Math.cos(1.43*q);
+     const hem=(meridian?(back?.49:(s>0?.254:.503)):(back?.543:.429))+.049*q*s+.067*Math.cos(1.43*q);
      const x=(b.hip*.72+.024+.021*v+fold)*Math.sin(t)+s*.010*v*v;
      const y=(.018-hem*v)*L,z=dir*(.141+.028*v+fold)*Math.cos(t);
      const theta=Math.atan2(x+l.upper.position.x,z-.015),[tx,ty,tz]=shell(.5+theta/(2*Math.PI),.122);
@@ -291,7 +397,7 @@ export function fitObservatory(slot,{spine,b,L,trunk,arms,legs,kit,pattern,cloth
     };
     surface(parent,back?smoked:velvet,drape,48,34);
     const facing=(u,v)=>{
-     const inset=.009+.982*u,k=.922+.074*v;
+     const inset=.020+.960*u,k=.872+.117*v;
      const [x,y,z]=drape(inset,k);
      const [xl,yl,zl]=drape(inset-.002,k),[xr,yr,zr]=drape(inset+.002,k);
      const [xa,ya,za]=drape(inset,k-.002),[xb,yb,zb]=drape(inset,k+.002);
@@ -327,7 +433,7 @@ export function fitObservatory(slot,{spine,b,L,trunk,arms,legs,kit,pattern,cloth
    for(const u of [.087,.918])strip(l.foot,braid,ray(tongue,u,24),.00165);
    for(const v of [.15,.37,.58,.80])strip(l.foot,velvet,sig(tongue,v,21),.00185);
    const gaiter=(u,v)=>{
-    const t=(u-.5)*2*Math.PI,c=Math.cos(t),y=(-.416+.179*v+.01*v**3*c)*L;
+    const t=(u-.5)*2*Math.PI,c=Math.cos(t),y=(-.416+(meridian?.108:.179)*v+.01*v**3*c)*L;
     const [rx,rz,z,x]=ringAt(l.shin,y);
     const crease=.0029*Math.sin(8*t+16*v)*(1-v)**2*Math.max(0,c);
     return [x+(rx+.0084+crease)*Math.sin(t),y,z+(rz+.010+crease)*c];

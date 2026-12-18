@@ -1,0 +1,42 @@
+<!doctype html><meta charset=utf-8><title>Liora / oblique crown and tangent fall</title><style>html,body{margin:0;background:#242b2e}canvas{display:block}</style><script type=importmap>{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js"}}</script><script type=module>
+import * as T from 'three';import{buildAvatar}from'./avatar.mjs';import{CHARACTER_STYLES}from'./appearance.mjs';import{CATALOG,CLASSES}from'./catalog.mjs';import{installStudioLight}from'./studio-light.mjs';
+const scene=new T.Scene(),r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(552,660);r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.06;r.outputColorSpace=T.SRGBColorSpace;document.body.appendChild(r.domElement);scene.background=new T.Color(0x242b2e);
+const hemi=new T.HemisphereLight(0xe8eff3,0x635750,.87),key=new T.DirectionalLight(0xfff3ec,2.36),rim=new T.DirectionalLight(0xd6e2eb,.96);scene.add(hemi,key,rim);installStudioLight(scene,r);
+const {ensemble,boots,...style}=CHARACTER_STYLES.Liora,kit={robe:ensemble,boots};
+const cases=[false,true].map(lioraCrownFlow=>{
+ const a=buildAvatar({...style,kit,lioraCrossfall:true,lioraCrownFlow},CATALOG,CLASSES);scene.add(a.root);a.pose(0,false);a.root.updateMatrixWorld(true);
+ const head=a.root.getObjectByName('head'),root=head.getObjectByName('Liora crossfall'),g=head.userData.neckSurface;return {a,head,root,g};
+});
+const pivot=cases[0].head.getWorldPosition(new T.Vector3());
+const variant=cases[1].root;
+function hash(positions){let x=2166136261;const i=new Uint32Array(positions.buffer,positions.byteOffset,positions.length);for(const v of i)x=Math.imul(x^v,16777619);return x>>>0;}
+function compare(){
+ const shared={face:[],body:[],count:[]};
+ for(const c of cases){
+  shared.face.push(hash(c.g.attributes.position.array));let h=0,seen=0;
+  c.a.root.traverse(g=>{
+   let o=g;for(let k=0;o&&k<99;k++,o=o.parent){if(o===c.head)return;}
+   if(g.geometry?.attributes.position&&g.isMesh){h=Math.imul(h^hash(g.geometry.attributes.position.array),16777619);seen++;}
+  });
+  shared.body.push(h>>>0);shared.count.push(seen);
+ }
+ const frames=variant.children.map(k=>({name:k.name,count:k.geometry.attributes.position.count,hash:hash(k.geometry.attributes.position.array)}));
+ return {shared,frames};
+}
+function light(name){
+ if(name==='wide'){key.position.set(2.5,3.5,3.3);rim.position.set(-2.65,2.8,-3.6);}
+ else{key.position.set(-3.2,2.32,2.77);rim.position.set(2.9,2.9,-1.39);}
+}
+window.photo=(theta,dist,phase,walk=false,lightName='wide')=>{
+ light(lightName);
+ for(const c of cases){c.a.pose(phase,walk);c.a.root.updateMatrixWorld(true);}
+ const t=new T.Vector3(0,walk?.97:pivot.y-.052,0),c=new T.PerspectiveCamera(30,552/660,.025,32);
+ c.position.set(dist*Math.sin(theta),t.y+(walk?.13:.012),dist*Math.cos(theta));c.lookAt(t);
+ const render=cases.map(({a,head},index)=>{
+  cases.forEach((q,i)=>{q.a.root.visible=i===index;});
+  r.render(scene,c);return {image:r.domElement.toDataURL('image/png')};
+ });
+ return {render,compare:compare()};
+};
+window.photo(.03,.63,0,false,'wide');document.body.dataset.ready='true';
+</script>

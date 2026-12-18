@@ -11,9 +11,39 @@ function cornea(x,y,cx,cy,ex,ey){
  const depth=1-((x-cx)/ex)**2-((y-cy)/ey)**2;
  return EYE_Z+EZ*Math.sqrt(Math.max(0,depth));
 }
-export function fitLids(geometry,widthScale,lengthScale,[width,height]=[1,1]){
+export function fitLids(geometry,widthScale,lengthScale,[width,height]=[1,1],paired=false){
  const ex=EX*width,ey=EY*height;
  const pos=geometry.getAttribute('position'),original=Float32Array.from(pos.array),lids=[];
+ const rims=[[],[]];
+ if(paired){
+  const triangles=[],idx=geometry.index;
+  for(let j=0;j<idx.count;j+=3){
+   const a=idx.getX(j)*3,b=idx.getX(j+1)*3,c=idx.getX(j+2)*3;
+   if([a,b,c].some(i=>Math.abs(original[i])<.052&&Math.abs(original[i])>.010&&original[i+1]>-.010&&original[i+1]<.032&&original[i+2]>.047))triangles.push([a,b,c]);
+  }
+  const depth=(x,y)=>{
+   let z=-Infinity;
+   for(const [a,b,c] of triangles){
+    const ax=original[a],ay=original[a+1],bx=original[b]-ax,by=original[b+1]-ay,cx=original[c]-ax,cy=original[c+1]-ay;
+    const Dx=x-ax,Dy=y-ay,det=bx*cy-by*cx;
+    if(Math.abs(det)<1e-12)continue;
+    const u=(Dx*cy-Dy*cx)/det,v=(bx*Dy-by*Dx)/det;
+    if(Math.min(u,v)>=0&&u+v<=1)z=Math.max(z,original[a+2]+u*(original[b+2]-original[a+2])+v*(original[c+2]-original[a+2]));
+   }
+   return z;
+  };
+  for(const side of [-1,1])for(let j=0;j<=32;j++){
+   const cx=side*EYE_X*widthScale,cy=EYE_Y*lengthScale,x=cx+ex*(-1+j/16);
+   let lo=Infinity,hi=-Infinity;
+   for(let k=0;k<=72;k++){
+    const y=cy+ey*(-1+k/36);
+    if(((x-cx)/ex)**2+((y-cy)/ey)**2>=1)continue;
+    if(depth(x,y)>=cornea(x,y,cx,cy,ex,ey))continue;
+    lo=Math.min(lo,y);hi=Math.max(hi,y);
+   }
+   rims[side<0?0:1].push(hi>lo?[lo,hi]:[cy,cy]);
+  }
+ }
  for(let i=0;i<original.length;i+=3){
   const x=original[i],y=original[i+1],z=original[i+2];
   const cx=Math.sign(x)*EYE_X*widthScale,cy=EYE_Y*lengthScale;
@@ -40,8 +70,22 @@ export function fitLids(geometry,widthScale,lengthScale,[width,height]=[1,1]){
    const seal=T.MathUtils.smoothstep(blink,.76,1.0)*lastCorner;
    const drop=((upper?-.0079:.0025)*blink+(upper?-.0016:.00043)*seal)*len*weight*height;
    const depth=T.MathUtils.clamp(cornea(x,y+drop,cx,cy,ex,ey)-restDepth,-.0025,.0025);
-   pos.array[i+1]=y+drop;
-   pos.array[i+2]=z+depth+.00034*blink*weight;
+   let lidY=y+drop,lidZ=z+depth+.00034*blink*weight;
+   if(paired){
+    // Both rims converge to the same curved line. Samples away from
+    // the rim are smoothly advected; preserve muscle volume at peak.
+    const seam=cy-.0013*len+.0006*(x-cx)/ex;
+     const t=T.MathUtils.clamp((x-cx)/ex*16+16,0,31.9999),j=Math.floor(t),samples=rims[x<0?0:1];
+    const lo=T.MathUtils.lerp(samples[j][0],samples[j+1][0],t-j),hi=T.MathUtils.lerp(samples[j][1],samples[j+1][1],t-j);
+    const rimY=upper?hi:lo;
+    const radial=T.MathUtils.smoothstep(Math.abs(y-rimY),0,.0115);
+    const turn=blink*(1-radial)*(1-T.MathUtils.smoothstep(a,.86,1.055));
+    lidY=y+(seam-rimY)*turn;
+    const behind=z-cornea(x,y,cx,cy,ex,ey);
+    lidZ=cornea(x,lidY,cx,cy,ex,ey)+behind+.0015*turn;
+   }
+   pos.array[i+1]=lidY;
+   pos.array[i+2]=lidZ;
   }
   pos.needsUpdate=true;geometry.computeVertexNormals();
  };

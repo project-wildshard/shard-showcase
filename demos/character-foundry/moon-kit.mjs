@@ -1,3 +1,4 @@
+import {fitVermilionTailor} from './vermilion-tailor.mjs';
 import * as T from 'three';
 import {hangRainYoke,hangTabard} from './panel-hang.mjs';
 import {finish} from './garment-finish.mjs';
@@ -271,8 +272,10 @@ function crescentWeft(){
  const m=finish(0xffffff,'silk');m.roughness=.66;m.sheen=.18;m.map=nocturneThread;m.userData.surfaceUV=true;return m;
 }
 export function fitNocturne(slot,{spine,b,L,arms,legs,kit,pattern,clothFrames},{loft,row,fit,surface,strip,ball,material,follow}){
- const velvet=finish(0x3b344e,'velvet'),silk=finish(0x554c6a,'silk'),dark=finish(0x352f40,'hide');
- const night=finish(0x4b475c,'wool'),silver=finish(0x9c9aab,'pearl'),thread=material(0xb4aabf,.83,.09);
+ const ember=b.cut==='vermillion';
+ if(ember&&(slot==='robe'||slot==='body')){fitVermilionTailor(slot,{spine,b,L,arms,legs,kit,pattern,clothFrames},{surface,strip,ball,follow,fit,row});return;}
+ const velvet=finish(ember?0x45292e:0x3b344e,'velvet'),silk=finish(ember?0xb95b47:0x554c6a,'silk'),dark=finish(ember?0x332127:0x352f40,'hide');
+ const night=finish(ember?0x412b31:0x4b475c,'wool'),silver=finish(ember?0xcba15e:0x9c9aab,'pearl'),thread=material(ember?0xeecc91:0xb4aabf,.83,.09);
  const curve=(p,n=41)=>Array.from({length:n},(_,i)=>p(i/(n-1)));
  const line=(p,u,n)=>curve(v=>p(u,v),n),edge=(p,v,n)=>curve(u=>p(u,v),n);
  const stitch=(p,path)=>sew(p,thread,path,{pitch:.0081,length:.00246,width:.00054,lift:.00113});
@@ -301,7 +304,7 @@ export function fitNocturne(slot,{spine,b,L,arms,legs,kit,pattern,clothFrames},{
   return;
  }
  if(slot==='boots'){
-  const sole=finish(0x292831,'hide'),leather=finish(0x474253,'hide');
+  const sole=finish(0x292831,'hide'),leather=finish(ember?0x442c2a:0x474253,'hide');
   for(const [i,l] of legs.entries()){
    const side=i?1:-1;
    const last=(u,v)=>{

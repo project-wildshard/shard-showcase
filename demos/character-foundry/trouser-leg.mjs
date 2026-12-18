@@ -9,6 +9,45 @@ export function kneeBlend(y,L){
 // The named gaiter owns the contact surface. Limit only the rings that
 // descend into it, leaving the trouser's visible upper cut untouched.
 export function tuckShinRing(rings,y,L,boot,cloth){
+ if(boot==='moon-cantor-tidebone-overboots'&&y<-.120*L){
+  const [rx,rz,z,x]=ringAt(rings,y),[cx,cz,cd,cc]=cloth;
+  const ease=Math.min(1,(rx+.0021)/(cx+Math.abs(cc-x)),(rz+.0021)/(cz+Math.abs(cd-z)));
+  const t=1-T.MathUtils.smoothstep(y/L,-.216,-.120);
+  return [cx*(1-t*(1-ease)),cz*(1-t*(1-ease)),cd+(z-cd)*t,cc+(x-cc)*t];
+ }
+ const bell=boot==='frost-shepherd-bellgrove-boots',silk=boot==='frost-shepherd-lilac-step';
+ if((boot==='frost-shepherd-river-boots'||bell||silk)&&y<(bell?-.256:silk?-.295:-.295)*L){
+  const [rx,rz,z,x]=ringAt(rings,y),[cx,cz,cd,cc]=cloth;
+  const t=1-T.MathUtils.smoothstep(y/L,bell?-.289:silk?-.320:-.327,bell?-.256:-.295);
+  const q=Math.min(1,(rx+.0027)/(cx+Math.abs(cc-x)),(rz+.0027)/(cz+Math.abs(cd-z)));
+  return [cx*(1-t*(1-q)),cz*(1-t*(1-q)),cd+(z-cd)*t,cc+(x-cc)*t];
+ }
+ if(boot==='moon-cantor-boots-terrace'&&y<-.161*L){
+  const [rx,rz,z,x]=ringAt(rings,y),[cx,cz,cd,cc]=cloth,t=1-T.MathUtils.smoothstep(y/L,-.224,-.161);
+  const q=Math.min(1,(rx+.0028)/(cx+Math.abs(cc-x)),(rz+.0028)/(cz+Math.abs(cd-z)));
+  return [cx*(1-t*(1-q)),cz*(1-t*(1-q)),cd+(z-cd)*t,cc+(x-cc)*t];
+ }
+ if(boot==='cinder-witch-evenshade-boots'&&y<-.197*L){
+  const [rx,rz,z,x]=ringAt(rings,y),[cx,cz,cd,cc]=cloth;
+  const t=1-T.MathUtils.smoothstep(y/L,-.222,-.197),cap=.0018;
+  const k=t*(1-Math.min(1,(rx+cap)/(cx+Math.abs(cc-x)),(rz+cap)/(cz+Math.abs(cd-z))));
+  return [cx*(1-k),cz*(1-k),cd+(z-cd)*t,cc+(x-cc)*t];
+ }
+ if(boot==='heron-patrol-boots'&&y<-.151*L){
+  const [rx,rz,z,x]=ringAt(rings,y),[cx,cz,cd,cc]=cloth;
+  const t=1-T.MathUtils.smoothstep(y/L,-.207,-.151),cap=.0002;
+  const k=t*(1-Math.min(1,(rx+cap)/(cx+Math.abs(cc-x)),(rz+cap)/(cz+Math.abs(cd-z))));
+  return [cx*(1-k),cz*(1-k),cd+(z-cd)*t,cc+(x-cc)*t];
+ }
+ if((boot==='ravene-fitted-boot'||boot==='inkpetal-wrap-boot')&&y<(boot==='inkpetal-wrap-boot'?-.254:-.187)*L){
+  const [rx,rz,z,x]=ringAt(rings,y),[cx,cz,cd,cc]=cloth;
+  const inkpetal=boot==='inkpetal-wrap-boot';
+  const t=1-T.MathUtils.smoothstep(y/L,inkpetal?-.295:-.226,inkpetal?-.254:-.187);
+  const cap=.0031;
+  const ease=Math.min(1,(rx+cap)/(cx+Math.abs(cc-x)),(rz+cap)/(cz+Math.abs(cd-z)));
+  return [cx*(1-t*(1-ease)),cz*(1-t*(1-ease)),cd+(z-cd)*t,cc+(x-cc)*t];
+ }
+
  const tide=boot==='tide-physician-boots-1',kiln=boot==='ember-smith-boots-1',court=boot==='mirror-duelist-boots-1',dawn=boot==='glass-oracle-boots-1',cinder=boot==='cinder-witch-boots-0',laurel=boot==='hollow-monk-boots-1',breakwater=boot==='salt-marshal-boots-1',marsh=boot==='mire-stalker-boots-0',frost=boot==='frost-shepherd-boots-0',reef=boot==='reef-weaver-boots-0';
  // Preserve the visible leg up to the lip; below that, keep the
  // trousers inside the fitted ankle gaiter through each fold.
@@ -38,7 +77,7 @@ export function kneePatchUV(u,v,L,top,hem){
  return [((theta/(2*Math.PI))+1)%1,T.MathUtils.clamp((y-top)/(hem-top),0,1),
   .0027+.0042*Math.sin(Math.PI*u)*Math.sin(Math.PI*v)];
 }
-export function fitTrouserLeg(material,leg,L,thigh,shin,kneePatch=null){
+export function fitTrouserLeg(material,leg,L,thigh,shin,kneePatch=null,panel=null){
  const {upper,lower}=leg,M=40,N=38,positions=new Float32Array((M+1)*(N+1)*3),indices=[];
  const up=new Float32Array(positions.length),down=new Float32Array(positions.length),weights=new Float32Array(N+1);
  const hemlength=lower.position.y+shin[0][0],top=thigh.at(-1)[0];
@@ -58,6 +97,20 @@ export function fitTrouserLeg(material,leg,L,thigh,shin,kneePatch=null){
   }
  }
  const g=new T.BufferGeometry().setAttribute('position',new T.BufferAttribute(positions,3)).setIndex(indices);
+ if(panel){
+  const base=new T.Color(panel.base),color=new T.Color(panel.panel),edge=new T.Color(panel.edge),c=new Float32Array(positions.length);
+  material.vertexColors=true;
+  for(let i=0;i<=N;i++)for(let j=0;j<=M;j++){
+   const u=j/M,v=i/N,angle=Math.atan2(Math.sin(2*Math.PI*u),Math.cos(2*Math.PI*u));
+   const path=panel.side*(1.37-.28*Math.sin(Math.PI*v)+.138*v),width=.30+.045*Math.sin(Math.PI*v);
+   const d=Math.abs(angle-path),fade=1-T.MathUtils.smoothstep(d,width*.76,width*1.21);
+   const fromRise=T.MathUtils.smoothstep(v,.06,.29);
+   const border=(1-T.MathUtils.smoothstep(Math.abs(d-width),.041,.101))*.64*fromRise;
+   const rgb=base.clone().lerp(color,fade*fromRise).lerp(edge,border);c.set(rgb.toArray(),(i*(M+1)+j)*3);
+  }
+  g.setAttribute('color',new T.BufferAttribute(c,3));
+ }
+
  const mesh=new T.Mesh(g,material);mesh.name='sewn trouser leg';mesh.castShadow=true;mesh.receiveShadow=true;upper.add(mesh);
  anchorWeave(mesh,Float32Array.from(positions));
  // The appliqué samples the same triangles as the animated pants.

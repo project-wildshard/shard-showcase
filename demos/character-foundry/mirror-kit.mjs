@@ -3,6 +3,7 @@ import {fittedFieldShell,fieldTail} from './fitted-field-shell.mjs';
 import {fitAnkleGusset,ringAt,wristPattern} from './garment-cuff.mjs';
 import {fitTrouserLeg} from './trouser-leg.mjs';
 import {sew} from './sewn-stitch.mjs';
+import {BODIES} from './appearance.mjs';
 import {finish} from './garment-finish.mjs';
 import {crownSlope,fitTailoredSleeve,sleeveCuffPlan,sleevePanels} from './tailored-sleeve.mjs';
 
@@ -339,14 +340,16 @@ function courtBrocade(){
 // Court duelist's doublet: shaped velvet and silver clasp work,
 // contrasting with the field kit's blue-gray tournament fittings.
 export function fitMirrorCourt(slot,{spine,b,L,arms,legs,kit,pattern,clothFrames},{surface,strip,ball,material,fit,loft,row,follow}){
- const velvet=finish(0x362a43,'velvet'),facing=courtBrocade();
+ const courier=b===BODIES.Liora&&slot==='robe';
+ const velvet=finish(courier?0x302c3a:0x362a43,'velvet'),facing=courtBrocade();
  const silk=finish(0x44354c,'silk'),silver=finish(0xb1aeb8,'forged'),dark=finish(0x2a2730,'hide');
  const thread=material(0xab97af,.92),nickel=material(0xaab6b6,.47,.57);
  const line=(n,f)=>Array.from({length:n},(_,j)=>f(j/(n-1)));
  const seam=(f,u,n=51)=>line(n,v=>f(u,v)),edge=(f,v,n=49)=>line(n,u=>f(u,v));
  const stitch=(p)=>sew(spine,thread,p,{pitch:.0075,length:.00235,width:.00048,lift:.0011});
  if(slot==='boots'){
-  const ox=finish(0x49303e,'hide'),black=finish(0x2b2029,'hide');
+  const ringhand=['mirror-duelist-robe-ringhand','mirror-duelist-robe-farstep'].includes(kit.robe);
+  const ox=finish(ringhand?0x494843:0x49303e,'hide'),black=finish(ringhand?0x292b29:0x2b2029,'hide');
   for(const [i,l] of legs.entries()){
    const side=i?1:-1;
    loft(l.foot,black,[row(-.071,.048,.102,.049),row(-.062,.051,.106,.049),row(-.054,.052,.105,.049)]);
@@ -467,27 +470,105 @@ export function fitMirrorCourt(slot,{spine,b,L,arms,legs,kit,pattern,clothFrames
   return;
  }
  const coat=slot==='robe';
+ const courierWool=courier?finish(0x332e3c,'velvet'):null;
  const shell=fittedFieldShell(L,b,pattern,.208,{chestBridge:true});
  // Near the seat, clear the matching trousers without widening
  // the torso. Smoothly fade the skirt allowance into the fitted seam.
  const cut=(u,v)=>{
   const [x,y,z]=shell(u,v),t=(u-.5)*2*Math.PI;
+  const sn=Math.sin(t),cs=Math.cos(t);
   const ease=.0099*(1-Math.min(1,v/.243))**1.65;
-  return [x+ease*Math.sin(t),y,z+ease*Math.cos(t)];
+  const sh=courier?T.MathUtils.smoothstep(v,.67,.99)*Math.abs(sn)**3:0;
+  const gather=courier?.0028*Math.sin(12*t+4.8*v)*Math.sin(Math.PI*v)**2:0;
+  return [x+(ease+gather-.013*sh)*sn,y-.007*sh,z+(ease+gather)*cs];
  };
  const at=(u,v,d=0)=>{
   const t=(u-.5)*2*Math.PI,[x,y,z]=cut(u,v);
   return [x+d*Math.sin(t),y,z+d*Math.cos(t)];
  };
- for(const [start,end] of [[0,.25],[.25,.5],[.5,.75],[.75,1]])surface(spine,coat?finish(0x3e283d,'silk'):velvet,(u,v)=>cut(start+(end-start)*u,v),27,40);
- for(const a of arms)clothFrames.push(fitTailoredSleeve(spine,velvet,b,L,a,sleeveCuffPlan(kit.gloves),'fitted-linen',{armholeReturn:true}));
+ for(const [start,end] of [[0,.25],[.25,.5],[.5,.75],[.75,1]])surface(spine,courier?courierWool:coat?finish(0x3e283d,'silk'):velvet,(u,v)=>cut(start+(end-start)*u,v),27,40);
+ if(!courier)for(const a of arms)clothFrames.push(fitTailoredSleeve(spine,velvet,b,L,a,sleeveCuffPlan(kit.gloves),'fitted-linen',{armholeReturn:true,compression:coat}));
  const stand=(u,v)=>{
   const t=.462+(2*Math.PI-.924)*u,rear=Math.max(0,-Math.cos(t));
   const [x,y,z]=cut((.5+t/(2*Math.PI))%1,.990-.009*v);
   const seat=(.060+.132*rear)*v;
   return [x*(1-seat),y+(.006+(coat?.031:.024)*rear)*L*Math.sin(1.57*v),.015+(z-.015)*(1-seat)];
  };
- surface(spine,silk,stand,60,20);stitch(edge(stand,.886,66));
+ if(coat&&!courier){
+  // A sewn inner facing closes the shoulder-to-neck join beneath the
+  // old stand. Anchor to the measured coat instead of masking it with a pad.
+  const collarFacing=(u,v)=>{
+   const t=(u-.5)*2*Math.PI,cs=Math.cos(t),sn=Math.sin(t),fore=Math.max(0,cs);
+   const [x,y,z]=at(u,.983-.029*fore**3,.0038);
+   const n=b.feminine?.060:.067,bridge=Math.sin(Math.PI*v)**.86;
+   const lerp=(a,b)=>a+(b-a)*v;
+   return [lerp(x,n*sn)+sn*bridge*(.012+.007*Math.abs(sn)),
+    lerp(y,(.373-.012*fore)*L)+(.004+.003*Math.abs(sn))*bridge,
+    lerp(z,.014+n*cs)+cs*bridge*.012];
+  };
+  const faced=finish(courier?0x817063:0x3b293f,courier?'linen':'silk');
+  surface(spine,faced,collarFacing,84,34);
+  strip(spine,silk,edge(collarFacing,.984,86),.00144);
+  stitch(edge(collarFacing,.908,88));
+ }else if(!courier){surface(spine,silk,stand,60,20);stitch(edge(stand,.886,66));}
+ if(courier){
+  // The wool body and dyed wool sleeve share a close fit. Make this
+  // asymmetrical doublet read as fabric rather than a flat chest insert.
+  const braid=finish(0x82626a,'silk'),dusk=finish(0x4d3c49,'linen'),bone=finish(0xab8f77,'bronze');
+  const diagonal=(u,v,d=0)=>{
+   const q=2*u-1,c=.5+.125-.196*v+.013*Math.sin(Math.PI*v);
+   const w=(.022+.021*Math.sin(Math.PI*v)**1.34)*(1-.29*v);
+   const fold=(.0013+.0035*Math.sin(Math.PI*v))*(1-.64*q*q);
+   return at(c+w*q,.127+.837*v+.023*q*v,.0026+fold+d);
+  };
+  surface(spine,dusk,diagonal,44,55).name='Dusk Courier / folded bias front';
+  for(const u of [.035,.965])strip(spine,braid,seam((x,y)=>diagonal(x,y,.0021),u,67),.00084);
+  stitch(seam((x,y)=>diagonal(x,y,.0012),.12,65));
+  for(const v of [.28,.42,.57,.715]){
+   const clasp=(u,k)=>{
+    const a=2*Math.PI*u;
+    return diagonal(.51+.20*k*Math.cos(a),v+.021*k*Math.sin(a),.0044+.0021*(1-k*k));
+   };
+   surface(spine,bone,clasp,26,9).name='Dusk Courier / hand-sewn bronze button';
+  }
+  // Bias-cut short stole: an opposed crescent originates at the right
+  // collar, then tucks beneath the original crossing, rather than tracing
+  // another button band. The edge is rolled back to show its underside.
+  const doeskin=finish(0x68505c,'wool'),wrongSide=finish(0x7d6470,'silk');
+  const underfold=(u,v,d=0)=>{
+   const mid=.478+.115*v-.013*Math.sin(Math.PI*v);
+   const span=.007+.039*v**.82+.015*Math.sin(Math.PI*v);
+   const p=.644+.351*v-.006*(2*u-1)*v;
+   return at(mid+(2*u-1)*span,p,.004+.0029*Math.sin(Math.PI*u)*v+d);
+  };
+  surface(spine,doeskin,underfold,32,32).name='Bell dispatch / folded half-collar';
+  const selvedge=(u,v)=>underfold(.71+.23*u,v,.0015+.0013*Math.sin(Math.PI*u));
+  surface(spine,wrongSide,selvedge,14,31);
+  stitch(seam(selvedge,.62,49));
+  // A split belt has one strong contour that descends from the far
+  // hip to a single hanging buckle at the dispatch-pocket side.
+  const keeper=finish(0x594838,'hide');
+  const hipbelt=(u,v,d=0)=>{
+   const a=(u-.5)*Math.PI*2;
+   return at(u,.081+.057*v+.065*(1+Math.sin(a-.20))+.009*Math.sin(2*a),.006+.0016*Math.sin(Math.PI*v)+d);
+  };
+  surface(spine,keeper,hipbelt,75,9).name='Bell dispatch / load belt';
+  strip(spine,braid,edge((u,v)=>hipbelt(u,v,.00075),.86,82),.0008);
+  const bow=(u,v,d=0)=>{
+   const a=u*Math.PI*2;
+   return hipbelt(.405+.020*Math.sign(Math.cos(a))*Math.abs(Math.cos(a))**.52,v*.12+.52+.40*Math.sign(Math.sin(a))*Math.abs(Math.sin(a))**.52,d+.0028);
+  };
+  strip(spine,bone,edge(bow,.42,49),.00166);
+  // A small turned neck band is recessed into the front, releasing the
+  // angular shoulder silhouette of the previous undercollar.
+  const rolled=(u,v)=>{
+   const t=(u-.5)*2*Math.PI,c=Math.cos(t),s=Math.sin(t),front=Math.max(0,c);
+   const [x,y,z]=at(u,.982-.033*front**2,.0004+.0034*v);
+   return [x*(1-.21*v)+s*.0036*Math.sin(Math.PI*v),y+(.003+.008*v)*(1-.41*front),.015+(z-.015)*(1-.16*v)+c*.0029*Math.sin(Math.PI*v)];
+  };
+  surface(spine,courierWool,rolled,76,20).name='Dusk Courier / low turned neckband';
+  stitch(edge(rolled,.824,67));
+ }else{
  const lapel=(u,v)=>{
   const q=2*u-1,w=.038+.069*v**1.28,m=.49+.127*v-.032*Math.sin(Math.PI*v);
   const turn=.0056*Math.exp(-((q-.41)**2)/.16)*Math.sin(Math.PI*v);
@@ -510,6 +591,7 @@ export function fitMirrorCourt(slot,{spine,b,L,arms,legs,kit,pattern,clothFrames
    const [x,y,z]=wire(u,.56);ball(spine,nickel,x,y,z+.00188,.0036,.0045,.0022);
   }
  }
+ }
  for(const s of [-1,1]){
   const vent=(u,v)=>{
    const q=2*u-1,angle=(1+s*(.088+.081*v)+q*(.019+.021*v)+1)%1;
@@ -520,26 +602,56 @@ export function fitMirrorCourt(slot,{spine,b,L,arms,legs,kit,pattern,clothFrames
   stitch(seam(vent,s>0?.24:.76));
  }
  const waist=(u,v)=>at(u,.099+.051*v+.006*Math.sin(2*Math.PI*u),.0036+.0016*Math.sin(Math.PI*v));
- surface(spine,dark,waist,59,12);stitch(edge(waist,.894,64));
+ if(!courier){surface(spine,dark,waist,59,12);stitch(edge(waist,.894,64));}
  if(coat){
-  const skirt=finish(0x3d273e,'velvet'),twill=finish(0x343342,'wool'),braid=finish(0x684055,'silk');
+  const skirt=finish(courier?0x41323b:0x3d273e,'velvet'),twill=finish(0x343342,'wool'),braid=finish(courier?0x866055:0x684055,'silk');
   for(const [i,l] of legs.entries()){
    const side=i?1:-1,thigh=fit(l.thigh,.007,.009),shin=fit(l.shin,.006,.008);
    clothFrames.push(fitTrouserLeg(twill,l,L,thigh,shin));
    for(const rear of [false,true]){
     // Split tail follows the moving thigh but stays sewn at the
     // waist. The long rear point is cut on a bias, not a flat plane.
-    const draft=fieldTail(L,b,l,side,rear,cut,rear?.465:.409,rear?(side<0?.612:.561):.455);
+    const draft=fieldTail(L,b,l,side,rear,cut,rear?.465:(courier?.307:.409),rear?(side<0?.612:.561):.455);
     const form=(u,v,d=0)=>{
      const q=2*u-1;
      const [x,y,z]=draft(.5+(u-.5)*(1-(rear?.090:.171)*v),v);
-     const yBias=(.021+.039*q*q-.043*q*side)*v*v*L;
+     const yBias=(.021+.039*q*q-.043*q*side+(courier&&!rear?(side<0?-.091:.060)*(.84-.20*q):0))*v*v*L;
      const n=(rear?-1:1),pleat=.0055*Math.sin(8.8*u+3.55*v)*Math.sin(Math.PI*u)*Math.sin(Math.PI*v);
      const clear=(rear?.005:.014)*Math.sin(Math.PI*v*.78)*Math.exp(-((q+.25*side)**2)/.43);
      return [x+.0064*side*v*v,y+yBias,z+n*(pleat+clear+d)];
     };
     const rig=follow(l.upper,side,rear,rear?.66:.76,thigh);
     surface(rig,skirt,form,51,37);
+    if(courier&&!rear&&side<0){
+     // The courier carries a sealed dispatch in the longer front quarter.
+     // Soft bellows gusset closes on three sides instead of a rigid box
+     // hung from the waistband. All layers follow the same thigh draft.
+     const hide=finish(0x624638,'hide'),flapHide=finish(0x79584a,'hide'),
+       welt=finish(0x4b362e,'hide'),pin=finish(0xb29572,'bronze');
+     const pouch=(u,v,d=0)=>{
+      const q=2*u-1;
+      const cross=.25+.55*(.5+(u-.5)*(.87+.13*Math.sin(Math.PI*v)));
+      const depth=.012*Math.sin(Math.PI*u)**.75*(.67+.33*Math.sin(Math.PI*v));
+      return form(cross,.167+.348*v+.042*q-.028*q*q*v,.004+depth+d);
+     };
+     surface(rig,hide,pouch,44,26).name='Bell dispatch / gusseted pocket';
+     const flap=(u,v,d=0)=>{
+      const q=2*u-1;
+      return pouch(.015+.97*u,.025+(.410-.24*Math.abs(q)**1.5)*v,.001+.0032*Math.sin(Math.PI*v)+d);
+     };
+     surface(rig,flapHide,flap,41,19).name='Bell dispatch / envelope flap';
+     strip(rig,welt,edge((u,v)=>flap(u,v,.0009),1,41),.0013);
+     for(const u of [.051,.949])sew(rig,thread,seam((x,v)=>pouch(x,v,.0012),u,41),{pitch:.0068,length:.0024,width:.00048,lift:.0006});
+     const [px,py,pz]=flap(.53,.86,.0024);ball(rig,pin,px,py,pz,.0035,.0035,.0019);
+    }
+    if(courier&&rear){
+     const boxPleat=(u,v)=>{
+      const t=.035+.93*v,w=.032+.086*v;
+      const mid=side<0?.34:.66;
+      return form(mid+(u-.5)*w,t,.0017+.0042*Math.sin(Math.PI*u)*Math.sin(Math.PI*v*.84));
+     };
+     surface(rig,finish(0x44323d,'silk'),boxPleat,17,35).name='Bell dispatch / inverted back pleat';
+    }
     const turned=(u,v)=>form(u,.924+.066*v,.00235+.00145*Math.sin(Math.PI*v));
     surface(rig,braid,turned,49,12);
     sew(rig,thread,edge(turned,.801,63),{pitch:.0079,length:.00263,width:.00054,lift:.00112});

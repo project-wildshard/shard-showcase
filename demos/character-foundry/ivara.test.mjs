@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {IVARA_STYLE,garnetSculpt} from './ivara.mjs';import {decodeLoadout,encodeLoadout} from './loadout.mjs';
+test('Ivara has a complete selectable, serializable game preset',()=>{const {label,ensemble,...style}=IVARA_STYLE,v={...style,kit:{robe:ensemble}};assert.deepEqual(decodeLoadout(encodeLoadout(v)),v)});
+test('Garnet face preserves the shared bind while lifting the malar crest and narrowing the jaw',()=>{const pinned=garnetSculpt(.041,-.13,.055);assert(pinned.every(x=>x===0));assert(garnetSculpt(.05,-.015,.073)[1]>.0015);assert(garnetSculpt(.056,-.060,.075)[0]<-.002);});

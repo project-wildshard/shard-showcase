@@ -1,3 +1,4 @@
+import {fitWaymarkPocket,WAYMARK_GAITERS} from './slate-waymark-gaiter.mjs';
 import * as T from 'three';
 import {hangMantle} from './panel-hang.mjs';
 import {ringAt,wristPattern} from './garment-cuff.mjs';
@@ -87,7 +88,7 @@ export function fitGreenbriar(slot,{spine,b,L,trunk,arms,legs,kit,pattern,clothF
   for(const [i,l] of legs.entries()){
    const s=i?1:-1;
    const trousers=fit(l.thigh,.010,.012);
-   const shin=kit.boots==='thornrunner-boots-1'?
+   const shin=['thornrunner-boots-1',WAYMARK_GAITERS].includes(kit.boots)?
     [row(-.396*L,.039,.044),row(-.314*L,.043,.050),row(-.248*L,.048,.056),row(-.207*L,.052,.061),row(.016*L,b.leg*.57,.063,.013)]:fit(l.shin,.008,.011);
    clothFrames.push(fitTrouserLeg(linen,l,L,trousers,shin));
    const gait=(u,v)=>{
@@ -231,7 +232,7 @@ export function fitGreenbriar(slot,{spine,b,L,trunk,arms,legs,kit,pattern,clothF
   for(const [i,l] of legs.entries()){
    const s=i?1:-1;
    const trousers=fit(l.thigh,.010,.011);
-   const shin=kit.boots==='thornrunner-boots-1'?
+   const shin=['thornrunner-boots-1',WAYMARK_GAITERS].includes(kit.boots)?
     [row(-.397*L,.039,.045),row(-.312*L,.043,.050),row(-.245*L,.048,.055),row(-.197*L,.052,.062),row(.017*L,b.leg*.57,.064,.010)]:fit(l.shin,.009,.012);
    clothFrames.push(fitTrouserLeg(linen,l,L,trousers,shin));
    for(const back of [false,true]){
@@ -321,6 +322,7 @@ export function fitGreenbriar(slot,{spine,b,L,trunk,arms,legs,kit,pattern,clothF
    for(const v of [.25,.49,.73]){
     const [x,y,z]=overlap(.53,v);ball(l.lower,ring,x,y,z+.0022,.0032,.0026,.0017);
    }
+   if(kit.boots===WAYMARK_GAITERS&&i===1)fitWaymarkPocket(l,L,{surface,strip,ball});
   }
  }
 }

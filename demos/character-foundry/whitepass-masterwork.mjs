@@ -19,7 +19,7 @@ export function fitWhitepass(slot,{spine,b,L,trunk,arms,legs,kit,pattern,clothFr
  // is measured by a different rig. Keeps the belt from being the
  // only part hiding a disconnected jacket/leg seam.
  const atHem=(t,y)=>{
-  const s=Math.sin(t),c=Math.cos(t),a=Math.max(0,Math.min(1,(.116*L-y)/(.129*L)));
+  const s=Math.sin(t),c=Math.cos(t),a=Math.max(0,Math.min(1,(.116*L-y)/(.129*L))); 
   const hip=1/Math.hypot(s/(b.hip+.011),c/(.112*b.depth+.013+Math.max(0,-c)*.008));
   return Math.max(pattern(t,y),pattern(t,y)*(1-a)+hip*a);
  };
@@ -275,7 +275,7 @@ export function fitWhitepass(slot,{spine,b,L,trunk,arms,legs,kit,pattern,clothFr
   }
  }
  if(slot==='robe'){
-
+  
   const coat=(u,v)=>wrappedJacket((u-.5)*2*Math.PI,v,L,atHem,.59);
   surface(spine,stormcloth,coat,62,31);
   const waistFacing=(u,v)=>{

@@ -1,3 +1,4 @@
+import {inkpetalLag} from './nari-cloth-motion.mjs';
 import * as T from 'three';
 import {ringAt} from './garment-cuff.mjs';
 import {anchorWeave} from './garment-finish.mjs';
@@ -71,11 +72,13 @@ export function hangPanel(cloth,leg,L,side,rear,carry=.63,rings=null,weighted=fa
    for(let j=0;j<p.count;j++){
     const i=j*3,y=saved.positions[i+1],w=panelFollow(y,L,carry),hang=(w-.055)/carry;
     const h=drift?hemWeight(y,L):0;
-    euler.set(w*a*(1-h*(drift?.release??0))+lag*bias*hang+h*(drift?.delay??0),
-     0,w*b+side*.009*lag*hang,'ZXY');
+    const tailored=weighted==='inkpetal'?inkpetalLag(phase,side,rear,-y,L,walk):null;
+    euler.set(tailored?tailored.carry*a+tailored.lag:w*a*(1-h*(drift?.release??0))+lag*bias*hang+h*(drift?.delay??0),
+     0,tailored?tailored.carry*b:w*b+side*.009*lag*hang,'ZXY');
     point.fromArray(saved.positions,i).applyEuler(euler);
-    point.z+=(rear?-1:1)*.0042*hang*Math.abs(lag);
-    if(h>0){
+    if(tailored){point.x+=tailored.sway;point.y+=tailored.lift;point.z+=sign*tailored.flare;}
+    else point.z+=sign*.0042*hang*Math.abs(lag);
+    if(h>0&&!tailored){
      point.y+=h*Math.sqrt(h)*drift.lift;
      if(weighted==='silk'||weighted==='vent'){
       const free=weighted==='vent'?T.MathUtils.smoothstep(-side*saved.positions[i],-.071*L,.129*L):T.MathUtils.smoothstep(Math.abs(saved.positions[i]),.032*L,.142*L);

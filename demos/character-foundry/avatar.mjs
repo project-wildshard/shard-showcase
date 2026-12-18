@@ -1,3 +1,107 @@
+import {EVENRILL,evenrillRim,fitEvenrill} from './liora-evenrill.mjs';
+import {BONEWAKE,fitBonewake} from './liora-bonewake.mjs';
+import {MERLOT_POCKET,merlotTwill,fitMerlotPocket} from './merlot-pocket.mjs';
+import {fitBowfieldMerlot} from './merlot-bowfield-fit.mjs';
+import {QUARRY_LOOM,quarryLoomTwill,fitQuarryLoom} from './quarry-loom.mjs';
+import {FERNBANK,fitFernbank} from './liora-fernbank.mjs';
+import {GLENMARK,glenmarkTwill,seatGlenmarkWaist,glenmarkLegFit,bindGlenmarkPanels} from './kestrel-breeches.mjs';
+import {ALDER_SKIN_REGION,ALDER_ROUGHNESS,ALDER_EYE_FINISH} from './alder-finish.mjs';
+import {ASHVALE,fitAshvale} from './liora-ashvale.mjs';
+import {CAIRNLINE_RAGLAN,isCairnline,bindCairnline} from './cairnline-field.mjs';
+import {AURORA,SLIPSTREAM,auroraTwill,bindAuroraTwill,seatAuroraWaist,tuckAuroraAnkle,slipContact,fitSlipstream} from './liora-auroraline.mjs';
+import {COPPERGATE,COPPERGATE_IDS,COPPER_SERGE,coppergateSleeveCut,fitCoppergate} from './liora-coppergate.mjs';
+import {OXBOW,oxbowTwill,bindOxbowLayers,seatOxbowWaist,tuckOxbowAnkle} from './oxbow-trousers.mjs';
+import {KEEL_COAT,KEEL_LINEN} from './nari-keelcoat.mjs';
+import {BOWFIELD,BOWFIELD_CLOTH,bowfieldSleeveCut,fitBowfield} from './liora-bowfield.mjs';
+import {fitTidebone,TIDEBONE_BOOT} from './tidebone-overboot.mjs';
+import {DUSK_SELVEDGE,fitDuskSelvedge} from './dusk-selvedge.mjs';
+import {ASH_FERN,fitAshFern} from './ash-fern-bracer.mjs';
+import {fitReedclasp,REEDCLASP} from './nari-reedclasp.mjs';
+import {fitSawtooth,SAWTOOTH_SKIRT} from './sawtooth-skirt.mjs';
+import {CITADEL_GATHER,CITADEL_SERGE,bindCitadelGather} from './citadel-gather.mjs';
+import {KEELCOURT,KEEL_SUITING,fitKeelcourt,bindKeelUpper} from './keelcourt-vest.mjs';
+import {fitSaddlewrapCuff,SADDLEWRAP,SADDLEWRAP_HIDE,saddlewrapMask,saddleWrapRelief,saddlewrapMaterial} from './sera-saddlewrap.mjs';
+import {BLACKBERRY_GLOVE,BLACKBERRY_HIDE,blackberryMask,blackberryWrist,bindBlackberrySilk} from './blackberry-dress-glove.mjs';
+import {WILLOW_GRIP,WILLOW_CLOTH,willowGripMask,bindWillowPads} from './willow-grip.mjs';
+import {TIDEWEAVE,TIDEWEAVE_COLOR,splitRiverTideweave,TIDEWEAVE_CUFF,tideweaveMask,tideweaveRelief,tideweaveMaterial} from './tideweave-gloves.mjs';
+import {fitSilvercourt,SILVERCOURT,SILVERCOURT_LEATHER} from './silvercourt-gloves.mjs';
+import {GRAYSTEP,STIRRUP,GRAYSTEP_CLOTH,graystepMask,graystepShoulder,bindGraystepWelt} from './graystep-travel.mjs';
+import {CROSSWIND_RISE,CROSSWIND_STRIDE,crosswindCalf,crosswindRings,crosswindSpine,crosswindTorso} from './sera-crosswind.mjs';
+import {FARSTEP,farstepSleeveCut,fitFarstep,farstepTrousers} from './liora-farstep.mjs';
+import {fitIvoryBiasTunic,IVORY_BIAS_TUNIC,IVORY_BIAS_YOKE} from './ivory-bias-tunic.mjs';
+import {fitAfterDark,AFTER_DARK} from './nightglass-trousers.mjs';
+import {RINGHAND_BRACERS,fitRinghandBracers} from './ringhand-bracer.mjs';
+import {RINGHAND,fitRinghand} from './liora-ringhand.mjs';
+import {SILK_ANKLE,fitSilkAnkles} from './nari-silk-ankle.mjs';
+import {BELLGROVE_BOOTS,fitBellgroveBoots} from './nari-forest-boots.mjs';
+import {refineShoulder} from './shoulder-subdivision.mjs';
+import {addLamplight} from './ivara-lamplight.mjs';
+import {TERRACE_BOOT,fitTerraceBoots} from './terrace-riding-boot.mjs';
+import {bootProfile,rolledStride} from './tailored-boot-roll.mjs';
+import {watchframeTorso,watchframeArms,watchframeLegs} from './bram-watchframe.mjs';
+import {PASSRIDER,PASSRIDER_TWILL,fitPassrider} from './slate-passrider.mjs';
+import {BRIDGEWATCH,BRIDGEWATCH_BLUE,fitBridgewatch} from './bram-bridgewatch.mjs';
+import {addFluxBob} from './liora-flux-bob.mjs';
+import {FENCING_DOUBLET,fitFencingDoublet} from './fencing-doublet.mjs';
+import {frostlineSpats,FROSTLINE_SPATS} from './frostline-spats.mjs';
+import {frostline,FROSTLINE,FROSTLINE_IVORY} from './veyra-frostline.mjs';
+import {fitInkpetalBoots,fitRiverPathBoots} from './inkpetal-boots.mjs';
+import {bindSeraShoulderFlow} from './sera-shoulder-flow.mjs';
+import {addHearthTuck} from './liora-hearth-tuck.mjs';
+import {fitCourierCloth,bindCourierRest} from './courier-cloth.mjs';
+import {addLioraCrossfall} from './liora-crossfall.mjs';
+import {fitRaveneBoots} from './ravene-boots.mjs';
+import {bindChoirCrown,choirSleeveEase,choirWristAxis} from './choir-saddle.mjs';
+import {choirNeckOwnership,draftChoirNeck} from './choir-neck.mjs';
+import {addOrinGroom} from './orin-groom.mjs';
+import {workStride,terraceStride,concertStride,duskCourierStride,heronPatrolStride,inkpetalStride,meridianStride,stratosStride,uprightSupportHeight} from './gait.mjs';
+import {estuarySection,estuaryCore,estuaryLeg,estuaryPelvis,estuaryRings} from './sera-estuary.mjs';
+import {harborWidth,harborTorso,harborPelvis,harborLeg,harborRings,harborArm} from './orin-harbor-climber.mjs';
+import {breakwaterRise,breakwaterWidth,breakwaterTorso,breakwaterPelvis,breakwaterLeg,breakwaterRings} from './sera-breakwater-frame.mjs';
+import {valeWidth,valeTorso,valePelvis,valeLeg,valeRings} from './sera-vale-runner.mjs';
+import {fitNacreFigure,veyraDuelistLegs} from './veyra-study.mjs';
+import {fitStratosBoots} from "./stratos-riding.mjs";
+import {VERMILION_CLOTH} from './vermilion-tailor.mjs';
+import {raveneTorso,raveneThigh,TIDE_STRIDE,VIGIL_STRIDE} from './ravene-figure.mjs';
+import {nariComplexion} from './nari-complexion.mjs';
+import {WICKER_COAT,WICKER_UNDER} from './nari-wicker-coat.mjs';
+import {AUTUMN_DRESS,AUTUMN_SILK} from './nari-autumn-dress.mjs';
+import {CAIRNCOAT,CAIRN_WOOL} from './nari-cairncoat.mjs';
+import {NARI_EMBASSY,EMBASSY_NAVY} from './nari-embassy.mjs';
+import {inkpetal} from './nari-inkpetal.mjs';
+import {clipGarnetNeck} from './garnet-weld.mjs';
+import {createGarnetPortrait,garnetPlane,garnetScalp} from './garnet-portrait.mjs';
+import {lioraCage,lioraPatch,courierSkin,fitCourierRaycasts,bindCourierPlanes} from './liora-meridian.mjs';
+import {nightglassFlight} from "./nightglass-flight.mjs";
+import {nightglass} from "./lark-nightglass.mjs";
+import {nariPelvisDelta,inkpetalWaistOwner} from './nari-pelvis.mjs';
+import {fitHeronBoots} from './heron-boots.mjs';
+import {fitPatrolBoots,fitStirrupBoots} from './patrol-boots.mjs';
+import {fitLunarCourier,fitLunarBoots} from './lunar-courier.mjs';
+import {fitKestrel} from './kestrel-flight.mjs';
+import {dancerTorso,dancerThigh,dancerPelvis,dancerCalf,dancerLegRings,riderLegRings,fitDancerBase} from './sera-athlete.mjs';
+import {fitHeron} from './heron-couture.mjs';
+import {glassChoir} from './glass-choir.mjs';
+import {nacreSweep} from './nacre-groom.mjs';
+import {nacreBoots} from './nacre-boots.mjs';
+import {nacreCranialGroom,nacreNeckLoop,nacrePortrait} from './nacre-portrait.mjs';
+import {sculptVeyra,pewterPage} from './veyra-study.mjs';
+import {larkPoint,LARK_EYE,larkOccludedDepth,larkSurface} from './sera-lark.mjs';
+import {cutLarkMidface} from './sera-lark-remesh.mjs';
+import {larkLashes} from './sera-lark-eye.mjs';
+import {larkSkin} from './sera-lark-skin.mjs';
+import {carveVesper,fitMeridianGroom,meridianFlesh} from './vesper-scholar.mjs';
+import {sculptNari} from './nari.mjs';
+import {addQuarrySidepart,QUARRY_SIDEPART} from './quarry-sidepart-groom.mjs';
+import {addHarborBraid,HARBOR_BRAID} from './nari-harbor-braid.mjs';
+import {addBanksideGroom} from './nari-bankside-groom.mjs';
+import {addNariGroom} from './nari-groom.mjs';
+import {addGarnetLids} from './garnet-lids.mjs';
+import {garnetSculpt,stageLegRings} from './ivara.mjs';
+import {addGarnetBraid} from './garnet-rope.mjs';
+import {addCinderCascade} from './cinder-cascade.mjs';
+import {sculptRavene,addRavenSilk} from './ravene-matron.mjs';
+import {addLioraGroom} from './liora-groom.mjs';
 import {shortSleeveField,splitSleeveEdges} from './sewn-sleeve-edge.mjs';
 import {sewnSleeveOwnsVertex} from './tailored-sleeve.mjs';
 import {hangPanel} from './panel-hang.mjs';
@@ -17,11 +121,21 @@ import {curlDigit,nailPlate} from './hand-shape.mjs';
 import {aimIris} from './eye-aim.mjs';
 import {fitTideMasterwork} from './tide-masterwork.mjs';
 import {bindExpression} from './face-expression.mjs';
+import {fitBramRidgeline} from './bram-ridgeline.mjs';
+import {buildHedgefell} from './slate-hedgefell.mjs';
+import {sculptSlate} from './slate-portrait.mjs';
 import {sculptVeteran} from './veteran-face.mjs';
 import {fitBastion} from './ironward-masterwork.mjs';
 import {fitStorm} from './storm-kit.mjs';
 import {fitMirror,fitMirrorCourt} from './mirror-kit.mjs';
 import {fitBone,fitRootwarden} from './bone-kit.mjs';
+import {HEARTHSMITH,HEARTH_WOOL,fitHearthsmith} from './bram-hearthsmith.mjs';
+import {GLASSWORKER,GLASSWORKER_LINEN,fitGlassworker} from './orin-glassworker.mjs';
+import {SLATE_FIELDCOAT,slateFieldcoat} from './slate-fieldcoat.mjs';
+import {raglanCut,raglanEase,bindRaglanTwill,RAGLAN_WOOL} from './vesper-bias-raglan.mjs';
+import {fitCinderLedger,CINDER_LEDGER,LUNE_WRAP,LUNE_RAGLAN,LEDGER_WOOL} from './cinder-ledger.mjs';
+import {fitGarnetTerrace,GARNET_TERRACE,TERRACE_SILK} from './garnet-terrace.mjs';
+import {fitWitnessCoat,WITNESS_COAT,EVENSHADE_COAT,EVENSHADE_BOOT} from './witness-coat.mjs';
 import {fitCinder,fitAshRegent,fitSilkPortrait} from './cinder-kit.mjs';
 import {fitMire} from './mire-kit.mjs';
 import {fitInk} from './ink-kit.mjs';
@@ -31,6 +145,7 @@ import {addCrest} from './crest-groom.mjs';
 import {fitTide} from './tide-kit.mjs';
 import {bindJointSurface} from './joint-surface.mjs';
 import {fitBell} from './bell-kit.mjs';
+import {addHighPony} from './high-pony-groom.mjs';
 import {addTopknot} from './knot-groom.mjs';
 import {fitIvory,fitTribunal} from './ivory-kit.mjs';
 import {fitMonk,fitPilgrimLaurel} from './monk-kit.mjs';
@@ -47,8 +162,10 @@ import {matchNeckBoundary,joinNeck} from './neck-join.mjs';
 import {fitSunExile} from './sun-exile-kit.mjs';
 import {SUN_EXILE_READY,FROST_READY,IVORY_READY,BELL_READY,TIDE_READY,STAR_READY,INK_READY,MIRE_READY,CINDER_READY,BONE_READY,MIRROR_READY,STORM_READY} from './catalog.mjs';
 import {bindLashes} from './lash-groom.mjs';
+import {rowanCage} from './ravene-rowan.mjs';
+import {alderCage} from './vesper-alder.mjs';
 import {fitLids} from './eye-motion.mjs';
-import {addFacialStrands} from './facial-groom.mjs';
+import {addFacialStrands,COPPERCLASP} from './facial-groom.mjs';
 import {addBraids} from './braid-groom.mjs';
 import {gaitTransfer,solvePlantedLeg,strideTarget,soleHeight,standHeight} from './gait.mjs';
 import * as T from 'three';
@@ -61,14 +178,18 @@ export {BODIES,FACES,HAIR,SKIN,FACIAL_HAIR,EYE_TONES};
 const cropCache=new Map(),cropLocks=new Map(),browCache=new Map();
 const hairPalette=[0x211914,0x3f281a,0x692e21,0xac8351,0xa8a6a4];
 const material=(color,roughness=.72,metalness=.0)=>new T.MeshStandardMaterial({color,roughness,metalness,side:T.DoubleSide});
-function skinSurface(color,region,brow=0x211914,facialHair='Clean-shaven',hero=false,mouthWidth=.027,browShape=[.017,.0362,.0041,0],veteran=false,styling=''){
+function skinSurface(color,region,brow=0x211914,facialHair='Clean-shaven',hero=false,mouthWidth=.027,browShape=[.017,.0362,.0041,0],veteran=false,styling='',alderFinish=false){
  const m=new T.MeshPhysicalMaterial({color,roughness:.65,metalness:0,side:T.DoubleSide,ior:1.39,specularIntensity:.57,clearcoat:.12,clearcoatRoughness:.43});
+ if(styling==='Liora'){m.roughness=.53;m.clearcoat=.045;m.specularIntensity=.43;}
  m.envMapIntensity=region==='face'?.79:.92;
- m.customProgramCacheKey=()=>'foundry-skin-grain-v20:'+region+':'+hero+':'+veteran+':'+styling;
+ if(styling==='Aster'){m.roughness=.58;m.clearcoat=.035;m.specularIntensity=.44;}
+ if(styling==='Nari'){m.roughness=.58;m.clearcoat=.045;m.specularIntensity=.39;}
+ if(styling==='Nacre'){m.roughness=.59;m.specularIntensity=.44;m.clearcoat=.055;}
+ m.customProgramCacheKey=()=>'foundry-skin-grain-v20:'+region+':'+hero+':'+veteran +':'+styling+':'+alderFinish;
  m.onBeforeCompile=sh=>{
   const faceMap=region==='face',nailMap=region==='torso';
   if(faceMap){sh.uniforms.browShape={value:new T.Vector4(...browShape)};sh.uniforms.mouthWidth={value:mouthWidth};sh.uniforms.faceDetail={value:detailMap};sh.uniforms.browTint={value:new T.Color(brow)};sh.uniforms.beardStrength={value:facialHair==='Short beard'?1:facialHair==='Stubble'?.54:0};}
-  sh.vertexShader='varying vec3 headRest;\n'+(faceMap?'attribute vec3 headAtlas; varying vec3 faceCoord;\n':'')+(nailMap?'attribute float nailBed; varying float handNail;\n':'')+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nheadRest=position;'+(faceMap?'faceCoord=headAtlas;':'')+(nailMap?'handNail=nailBed;':''));
+  sh.vertexShader='varying vec3 headRest;\n'+(faceMap?'attribute vec3 headAtlas; varying vec3 faceCoord;'+(styling==='Aster'?'attribute vec3 asterLandmark;':'')+'\n':'')+(nailMap?'attribute float nailBed; varying float handNail;\n':'')+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nheadRest=position;'+(faceMap?'faceCoord=headAtlas;'+(styling==='Aster'?'headRest=asterLandmark;':''):'')+(nailMap?'handNail=nailBed;':''));
   sh.fragmentShader=(faceMap?'varying vec3 faceCoord;uniform sampler2D faceDetail; uniform vec3 browTint; uniform float beardStrength; uniform float mouthWidth; uniform vec4 browShape;\n':'')+ (nailMap?'varying float handNail;\n':'')+`varying vec3 headRest;
   float flHash(vec3 p){p=fract(p*.1031);p+=dot(p,p.yzx+31.32);return fract((p.x+p.y)*p.z);}
   float flNoise(vec3 p){vec3 i=floor(p), f=fract(p);f=f*f*(3.-2.*f);
@@ -113,7 +234,7 @@ function skinSurface(color,region,brow=0x211914,facialHair='Clean-shaven',hero=f
     float photo=dot(ratio,vec3(.2126,.7152,.0722));
     float valid=smoothstep(.18,.86,faceCoord.z);
     float interior=(1.-smoothstep(.037,.062,h.y))*smoothstep(.033,.062,h.z);
-    float blend=valid*interior*${styling?'.38':'.56'};
+    float blend=valid*interior*${styling==='Liora'?'.12':styling==='Aster'?'.16':styling==='Nari'?'.15':styling?'.38':'.56'};
     // Separate broad complexion variation from pores. Olive temples,
     // pink cheeks, and blue-violet beard zones have different hue shifts.
     float temple=flZone(vec2(abs(h.x),h.y),vec2(.061,.036),vec2(.024,.026));
@@ -177,14 +298,67 @@ function skinSurface(color,region,brow=0x211914,facialHair='Clean-shaven',hero=f
     diffuseColor.rgb*=mix(vec3(1.),vec3(.97,.68,.72),outerLid*.39);
     diffuseColor.rgb*=mix(vec3(1.),vec3(1.16,.82,.89),blush*${styling==='Ember'?'.36':'.30'});
     `:''}
-    float lipFront=smoothstep(${styling?'.070,.085':'.077,.093'},h.z);
-    float lipCrest=-.043+.0019*flZone(vec2(abs(h.x),0.),vec2(.007,0.),vec2(.005,1.))-.004*smoothstep(.014,.030,abs(h.x));
+    ${styling==='Liora'?`
+    float rouge=flZone(vec2(abs(h.x),h.y),vec2(.048,-.024),vec2(.026,.017))*frontal;
+    diffuseColor.rgb*=mix(vec3(1.),vec3(1.11,.84,.88),rouge*.58);
+    float lipU=clamp(abs(h.x)/.029,0.,1.);
+    float mouthY=-.048+.0008*lipU*lipU;
+    float rose=(1.-smoothstep(.69,1.,lipU))*exp(-pow((h.y-mouthY)/(.0054-.0022*lipU),4.))*smoothstep(.065,.083,h.z);
+    diffuseColor.rgb*=mix(vec3(1.),vec3(.97,.53,.61),rose*.65);
+    `:''}
+    ${styling==='Sable'?`
+    float mouthMask=(1.-smoothstep(.018,.027,abs(h.x)))*smoothstep(.069,.087,h.z);
+    float mouthT=smoothstep(.0,.027,abs(h.x));
+    float upperBow=-.0413-.0050*mouthT+.0026*exp(-pow((abs(h.x)-.0065)/.0053,2.));
+    float innerBow=-.0488+.00065*mouthT;
+    float lowBow=-.0553+.0076*mouthT;
+    float plum=smoothstep(lowBow-.0010,lowBow+.0016,h.y)*(1.-smoothstep(upperBow-.0011,upperBow+.0010,h.y))*mouthMask;
+    diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(1.10,.61,.69),plum*.64);
+    float fold=exp(-pow((h.y-innerBow)/.0011,2.))*mouthMask*plum;
+    diffuseColor.rgb*=1.-.26*fold;
+    `:''}
+    float lipFront=smoothstep(${styling==='Garnet'?'.036,.068':styling?'.070,.085':'.077,.093'},h.z);
+    float lipCrest=${styling==='Aster'?'-.0391':'-.043'}+.0019*flZone(vec2(abs(h.x),0.),vec2(.007,0.),vec2(.005,1.))-.004*smoothstep(.014,.030,abs(h.x));
     float upperLip=exp(-pow((h.y-lipCrest)/.0049,2.));
-    float lowerLip=exp(-pow((h.y+.0568-.004*smoothstep(.013,mouthWidth,abs(h.x)))/.0044,2.));
+    float lowerLip=exp(-pow((h.y+${styling==='Aster'?'.0512':'.0568'}-.004*smoothstep(.013,mouthWidth,abs(h.x)))/.0044,2.));
     float lipWidth=1.-smoothstep(mouthWidth*.55,mouthWidth,abs(h.x));
     float lipLines=sin(h.x*1900.+flNoise(h*317.)*4.)*.029*spotAA;
-    diffuseColor.rgb*=mix(vec3(1.),vec3(${styling==='Ember'?'.94,.48,.61':styling==='Jade'?'1.01,.62,.65':'.92,.65,.70'})*(1.+lipLines),upperLip*lipWidth*lipFront*${styling?'.74':'.39'});
-    diffuseColor.rgb*=mix(vec3(1.),vec3(${styling==='Ember'?'1.05,.61,.64':styling==='Jade'?'1.09,.70,.69':'1.04,.76,.75'})*(1.+lipLines),lowerLip*lipWidth*lipFront*${styling?'.76':'.45'});
+    diffuseColor.rgb*=mix(vec3(1.),vec3(${styling==='Ember'?'.94,.48,.61':styling==='Aster'?'.98,.48,.53':styling==='Jade'?'1.01,.62,.65':'.92,.65,.70'})*(1.+lipLines),upperLip*lipWidth*lipFront*${styling?'.74':'.39'});
+    diffuseColor.rgb*=mix(vec3(1.),vec3(${styling==='Ember'?'1.05,.61,.64':styling==='Aster'?'1.05,.56,.59':styling==='Jade'?'1.09,.70,.69':'1.04,.76,.75'})*(1.+lipLines),lowerLip*lipWidth*lipFront*${styling?'.76':'.45'});
+    ${styling==='Nacre'?`
+    float vx=abs(h.x);float corner=smoothstep(.010,.026,vx);
+    float crest=-.0393-.0042*corner+.0015*exp(-pow((vx-.006)/.004,2.));
+    float base=-.0524+.006*corner;
+    float verm=smoothstep(base-.0022,base+.0011,h.y)*(1.-smoothstep(crest-.0005,crest+.0015,h.y));
+    verm*=1.-smoothstep(.017+.005*(1.-corner),.026,vx);
+    diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(1.08,.55,.63),.54*verm*smoothstep(.066,.080,h.z));
+    `:''}
+    ${styling==='Nari'?`
+    // Sculpted vermilion follows the live mouth curl, with a feathered carmine stain.
+    float halfSpan=1.-smoothstep(.018,.026,abs(h.x));
+    float upperR=-.047+.0078*sqrt(max(0.,1.-pow(h.x/.026,2.)))-.0025*exp(-pow(h.x/.0046,2.));
+    float lowerR=-.047-.0103*sqrt(max(0.,1.-pow(h.x/.025,2.)));
+    float stain=smoothstep(lowerR-.0013,lowerR+.0012,h.y)*(1.-smoothstep(upperR-.001,upperR+.001,h.y))*halfSpan*frontal;
+    diffuseColor.rgb*=mix(vec3(1.),vec3(.97,.45,.51),stain*.54);
+    `:''}
+    ${styling==='Garnet'?`
+     float gw=abs(h.x)/.028;float lipGate=(1.-smoothstep(.67,1.,gw))*smoothstep(.041,.070,h.z);
+     float contour=-.050+.0038*gw*gw;float gp=exp(-pow((h.y-contour)/(.0062-.0026*clamp(gw,0.,1.)),4.))*lipGate;
+     diffuseColor.rgb*=mix(vec3(1.),vec3(1.02,.52,.58),gp*.52);
+    `:''}
+    ${styling==='Aster'?`
+    vec2 pd=vec2(abs(h.x),h.y);
+    float um=smoothstep(0.,.026,pd.x),mouthMid=-.0446+.0018*um*um;
+    float upper=mouthMid+.0047+.0012*exp(-pow((pd.x-.007)/.004,2.));
+    float lower=mouthMid-.0056+.0020*um;
+    float seal=smoothstep(lower-.0018,lower+.0010,h.y)*(1.-smoothstep(upper-.0006,upper+.0018,h.y))*(1.-smoothstep(.017,.026,pd.x))*frontal;
+    diffuseColor.rgb*=mix(vec3(1.),vec3(1.025,.61,.63),${alderFinish?'.39':'.68'}*seal);
+    float alarFold=flZone(pd,vec2(.0090,-.0237),vec2(.0045,.0025));
+    diffuseColor.rgb*=1.-${alderFinish?'.17':'.35'}*alarFold*frontal;
+    float rouge=flZone(pd,vec2(.046,-.0175),vec2(.024,.016));
+    diffuseColor.rgb*=mix(vec3(1.),vec3(1.06,.91,.92),${alderFinish?'.49':'.74'}*rouge*frontal);
+    `:''}
+    ${alderFinish?ALDER_SKIN_REGION:''}
     float outerEar=ear*(1.-frontal);
     diffuseColor.rgb*=mix(vec3(1.),vec3(1.04,.86,.88),outerEar*.38);
     float browU=(abs(h.x)-browShape.x)/browShape.y;
@@ -195,7 +369,14 @@ function skinSurface(color,region,brow=0x211914,facialHair='Clean-shaven',hero=f
     float browFade=exp(-pow((h.y-browArc)/browWidth,2.))*
        smoothstep(0.,.13,browU)*(1.-smoothstep(.82,1.,browU));
     float browGrain=.91+.17*flNoise(vec3(h.x*458.,h.y*226.,h.z*93.));
-    diffuseColor.rgb=mix(diffuseColor.rgb,browTint,browFade*frontal*${styling?'.69':'.57'}*browGrain);
+    ${styling==='Nari'?`
+    float tapered=(.00043+.0025*pow(max(0.,sin(3.14159*clamp(browU,0.,1.))),.64))*(1.24-.52*clamp(browU,0.,1.));
+    float inkStroke=(abs(h.x)-h.y*mix(.34,1.46,clamp(browU,0.,1.)))*1370.;
+    float shaft=.5+.5*cos(6.2831*inkStroke+.51*sin(11.*inkStroke));
+    shaft=mix(shaft,.5,smoothstep(.18,.7,fwidth(inkStroke)));
+    browFade=(1.-smoothstep(tapered*.40,tapered+.00086,abs(h.y-browArc)))*smoothstep(-.015,.12,browU)*(1.-smoothstep(.89,1.02,browU))*(.88+.16*shaft);
+    `:''}
+    diffuseColor.rgb=mix(diffuseColor.rgb,browTint,browFade*frontal*${styling==='Nari'?'.87':styling==='Aster'?'.88':styling?'.69':'.57'}*browGrain);
     float ax=abs(h.x),jawEdge=-.033+.52*(ax-.062)+.004*sin(34.*h.x);
     float beardL=smoothstep(-.112,-.088,h.y)*(1.-smoothstep(jawEdge-.013,jawEdge+.003,h.y))*smoothstep(.010,.042,h.z)*(.58+.42*(1.-smoothstep(.026,.073,ax)));
     float mouth=(1.-smoothstep(.023,.033,ax))*(1.-smoothstep(.008,.014,abs(h.y+.050)));
@@ -214,10 +395,11 @@ function skinSurface(color,region,brow=0x211914,facialHair='Clean-shaven',hero=f
    float forehead=flZone(h.xy,vec2(0.,.056),vec2(.046,.032))*frontal;
    roughnessFactor=clamp(roughnessFactor+.13*(pattern-.5)+.12*(grain-.5)-${nailMap?'smoothstep(.26,.86,handNail)*.17':'0.'}
     -${region==='face'?'(.083*nose*frontal+.062*lip*frontal+.088*forehead)+.042*cheek':'.0'},.37,.82);
+   ${alderFinish?ALDER_ROUGHNESS:''}
   `).replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
    vec3 dpdx=dFdx(-vViewPosition),dpdy=dFdy(-vViewPosition);
    float detailMask=${region==='face'?'(.18+.79*max(cheek,nose))*frontal*(1.-.70*lip)':'0.21'};
-   float detailHeight=detailMask*((grain-.50)*.00011
+   float detailHeight=detailMask*${styling==='Aster'?'.32':styling==='Garnet'?'.42':'1.'}*((grain-.50)*.00011
     +.00010*(flNoise(h*208.)-.5)*(1.-smoothstep(.40,1.4,length(fwidth(h))*208.)));
    vec3 tx=cross(dpdy,normal),ty=cross(normal,dpdx);
    float det=dot(dpdx,tx);
@@ -295,7 +477,13 @@ function anatomicalLeg(parent,lower,foot,mat,underwear,b,L,side,booted,covered){
  for(let i=0;i<src.length;i+=3){
   const p=new T.Vector3(side*src[i],src[i+1],src[i+2]),mix=1-T.MathUtils.smoothstep(p.y,knee.y-.055,knee.y+.055);
   const shoe=1-T.MathUtils.smoothstep(p.y,ankle.y-.024,ankle.y+.035);
-  loc.push([remap(p,hip,femur,rot0,fl,.393*L),remap(p,knee,tibia,rot1,tl,.394*L),[(p.x-ankle.x)*.99,(p.y-ankle.y)*1.17,(p.z-ankle.z)*.79]]);
+  const thigh=remap(p,hip,femur,rot0,fl,(b.legLengths?.[0]??.393)*L),shin=remap(p,knee,tibia,rot1,tl,(b.legLengths?.[1]??.394)*L),sera=b.bodyStudy==='sera-dancer';
+  if(b.harborClimber){harborLeg(new T.Vector3().fromArray(thigh),side,L,false).toArray(thigh);harborLeg(new T.Vector3().fromArray(shin),side,L,true).toArray(shin);}
+  if(b.breakwaterFrame){breakwaterLeg(new T.Vector3().fromArray(thigh),side,L,false).toArray(thigh);breakwaterLeg(new T.Vector3().fromArray(shin),side,L,true).toArray(shin);}
+  if(b.estuaryFrame){estuaryLeg(new T.Vector3().fromArray(thigh),side,L,false).toArray(thigh);estuaryLeg(new T.Vector3().fromArray(shin),side,L,true).toArray(shin);}
+  if(b.valeRunner){valeLeg(new T.Vector3().fromArray(thigh),side,L,false).toArray(thigh);valeLeg(new T.Vector3().fromArray(shin),side,L,true).toArray(shin);}
+  loc.push([sera?dancerThigh(new T.Vector3(...thigh),side,L).toArray():thigh,
+   sera?dancerCalf(new T.Vector3(...shin),side,L).toArray():shin,[(p.x-ankle.x)*.99,(p.y-ankle.y)*1.17,(p.z-ankle.z)*.79]]);
   weights.push([1-mix,mix*(1-shoe),mix*shoe]);
  }
  const index=[];
@@ -342,8 +530,10 @@ function anatomicalLeg(parent,lower,foot,mat,underwear,b,L,side,booted,covered){
   g.attributes.position.needsUpdate=true;g.computeVertexNormals();g.computeBoundingSphere();
  }};
 }
-function anatomicalLower(pelvis,spine,legs,skin,underwear,b,L,booted){
+function anatomicalLower(pelvis,spine,legs,skin,underwear,b,L,booted,pantMaterial=null,fullTrousers=false){
  const xyz=bodyLower.positions,index=bodyLower.indices,count=xyz.length/3;
+ const oxbow=pantMaterial?.userData.oxbow===true,aurora=pantMaterial?.userData.aurora===true,glenmark=pantMaterial?.userData.glenmark===true,quarry=pantMaterial?.userData.quarryLoom===true;
+ const smOxbow=y=>T.MathUtils.smoothstep(y,-1.15,-.89);
  const dst=new Float32Array(xyz.length),restAlt=new Float32Array(count),restX=new Float32Array(count),footDetail=new Float32Array(count*2);
  const bind=[],sources=[];
  const cv=(x,y,z)=>new T.Vector3(x*.1,(y-7.15)*.084,(z-.61)*.092);
@@ -359,12 +549,18 @@ function anatomicalLower(pelvis,spine,legs,skin,underwear,b,L,booted){
     local.y-=along*newLen/len;return local;
    };
   };
-  sources.push({hip,knee,ankle,thigh:remapper(hip,a,la,.393*L),shin:remapper(knee,c,lc,.394*L)});
+  sources.push({hip,knee,ankle,thigh:remapper(hip,a,la,(b.legLengths?.[0]??.393)*L),shin:remapper(knee,c,lc,(b.legLengths?.[1]??.394)*L)});
  }
  const pos=new T.Vector3();
  for(let i=0;i<count;i++){
   pos.fromArray(xyz,3*i);const {x,y,z}=pos,h=x<0?0:1,{knee,ankle,thigh,shin}=sources[h];
   const torsoLocal=new T.Vector3(x*b.hip/.155,.489*L+y*L,.012+z*(1+b.depth-.985));
+  if(b.harborClimber)harborPelvis(torsoLocal,x,y,z,L);
+  if(b.breakwaterFrame)breakwaterPelvis(torsoLocal,x,y,z,L);
+  if(b.estuaryFrame)estuaryPelvis(torsoLocal,x,y,z,L);
+  if(b.valeRunner)valePelvis(torsoLocal,x,y,z,L);
+  if(b.bodyStudy==='sera-dancer')dancerPelvis(torsoLocal,pos,L);
+  if(b===BODIES.Nari){const delta=nariPelvisDelta(...torsoLocal.toArray(),L);torsoLocal.x+=delta[0];torsoLocal.y+=delta[1];torsoLocal.z+=delta[2];}
   const upperBlend=T.MathUtils.smoothstep(y,-.619,-.484);
   const pelvisBlend=upperBlend+(1-upperBlend)*(1-T.MathUtils.smoothstep(Math.abs(x),.002,.039))*T.MathUtils.smoothstep(y,-.666,-.580);
   const atKnee=1-T.MathUtils.smoothstep(y,knee.y-.055,knee.y+.055);
@@ -374,14 +570,47 @@ function anatomicalLower(pelvis,spine,legs,skin,underwear,b,L,booted){
    const {plate,flush}=sculptBareFoot(foot,h?1:-1,L);
    footDetail[2*i]=plate;footDetail[2*i+1]=flush;
   }
-  const shaped=shapeLowerLeg(shin(pos),h?1:-1,L,b.feminine?.83:b.leg>.098?1.1:1.);
-  bind.push({h,points:[torsoLocal,thigh(pos),shaped,foot],weights:[pelvisBlend,(1-pelvisBlend)*(1-atKnee),(1-pelvisBlend)*atKnee*(1-atShoe),(1-pelvisBlend)*atKnee*atShoe]});
+  const shaped=shapeLowerLeg(shin(pos),h?1:-1,L,b.harborClimber?.64:b.breakwaterFrame?.60:b.estuaryFrame?.57:b.valeRunner?.54:b.feminine?.83:b.leg>.098?1.1:1.);
+  const femoral=thigh(pos);
+  if(pantMaterial){
+   const crownEase=T.MathUtils.smoothstep(y,-.75,-.56);
+   torsoLocal.y+=.058*L*crownEase;
+   torsoLocal.x*=1-.048*crownEase;torsoLocal.z=.012+(torsoLocal.z-.012)*(1+.043*crownEase);
+   femoral.x*=oxbow?1.061:1.038;femoral.z*=oxbow?1.066:1.041;shaped.x*=oxbow?1.019+smOxbow(y)*.031:1.028;shaped.z*=oxbow?1.015+smOxbow(y)*.037:1.034;
+   if(oxbow){
+    torsoLocal.fromArray(seatOxbowWaist(torsoLocal.toArray(),y,L,pantMaterial.userData.oxbowTop));
+    if(isCairnline(pantMaterial.userData.oxbowTop)){
+     const tuck=T.MathUtils.smoothstep(y,-.59,-.493);
+     torsoLocal.x*=1-.161*tuck;
+     torsoLocal.z=.012+(torsoLocal.z-.012)*(1-.223*tuck);
+     torsoLocal.y-=.017*L*tuck;
+    }
+    shaped.fromArray(tuckOxbowAnkle(shaped.toArray(),L,legs[h].boot));
+   }
+  }
+  if(b.bodyStudy==='sera-dancer'){dancerThigh(femoral,h?1:-1,L);dancerCalf(shaped,h?1:-1,L);}else if(b.bodyStudy==='ravene-figure')raveneThigh(femoral,h?1:-1,L,b.vigil);
+  if(b.harborClimber){harborLeg(femoral,h?1:-1,L,false);harborLeg(shaped,h?1:-1,L,true);}
+  if(b.breakwaterFrame){breakwaterLeg(femoral,h?1:-1,L,false);breakwaterLeg(shaped,h?1:-1,L,true);}
+  if(b.estuaryFrame){estuaryLeg(femoral,h?1:-1,L,false);estuaryLeg(shaped,h?1:-1,L,true);}
+  if(b.valeRunner){valeLeg(femoral,h?1:-1,L,false);valeLeg(shaped,h?1:-1,L,true);}
+  if(b.crosswind)crosswindCalf(shaped,h?1:-1,L);
+  if(aurora){torsoLocal.fromArray(seatAuroraWaist(torsoLocal.toArray(),y,L,pantMaterial.userData.auroraTop));
+   if(legs[h].boot===SLIPSTREAM)shaped.fromArray(tuckAuroraAnkle(shaped.toArray(),legs[h].shin,L));}
+  if(quarry){torsoLocal.fromArray(seatGlenmarkWaist(torsoLocal.toArray(),y,L,pantMaterial.userData.quarryLoomTucked));
+   shaped.fromArray(tuckOxbowAnkle(shaped.toArray(),L,legs[h].boot));}
+  if(glenmark){
+   torsoLocal.fromArray(seatGlenmarkWaist(torsoLocal.toArray(),y,L,pantMaterial.userData.glenmarkUnderCairnline));
+   femoral.fromArray(glenmarkLegFit(femoral.toArray(),y,L,false));
+   shaped.fromArray(tuckOxbowAnkle(glenmarkLegFit(shaped.toArray(),y,L,true),L,legs[h].boot));
+  }
+  bind.push({h,points:[torsoLocal,femoral,shaped,foot],weights:[pelvisBlend,(1-pelvisBlend)*(1-atKnee),(1-pelvisBlend)*atKnee*(1-atShoe),(1-pelvisBlend)*atKnee*atShoe]});
   restAlt[i]=y;restX[i]=x;
  }
  const skinIndices=[];
+ if(aurora)for(const [i,l] of legs.entries())if(l.boot===SLIPSTREAM)l.slipContact=slipContact(bind,index,L,i);
  for(let i=0;i<index.length;i+=3){
   const tr=[index[i],index[i+1],index[i+2]];
-  if(booted&&tr.some(j=>restAlt[j]<sources[0].ankle.y+.115))continue;
+  if(booted&&tr.some(j=>restAlt[j]<sources[0].ankle.y+(pantMaterial?.036:.115)))continue;
   skinIndices.push(...tr);
  }
  const g=new T.BufferGeometry().setIndex(skinIndices)
@@ -389,14 +618,15 @@ function anatomicalLower(pelvis,spine,legs,skin,underwear,b,L,booted){
   .setAttribute('shortRest',new T.BufferAttribute(restAlt,1))
   .setAttribute('shortAcross',new T.BufferAttribute(restX,1))
   .setAttribute('footDetail',new T.BufferAttribute(footDetail,2));
- const garment=skin.clone();garment.customProgramCacheKey=()=>'foundry-lower-fitted-underwear-v4';
+ const garment=pantMaterial??skin.clone();
+ if(!pantMaterial){garment.customProgramCacheKey=()=>fullTrousers?'foundry-lower-rangy-trouser-v1':'foundry-lower-fitted-underwear-v4';
  garment.onBeforeCompile=shader=>{
   skin.onBeforeCompile.call(garment,shader);shader.uniforms.shortDye={value:underwear.color};
   shader.vertexShader='attribute float shortAcross; attribute float shortRest; attribute vec2 footDetail; varying vec2 shortLocal; varying vec2 footSurface;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nshortLocal=vec2(shortAcross,shortRest);footSurface=footDetail;');
   shader.fragmentShader='uniform vec3 shortDye; varying vec2 shortLocal; varying vec2 footSurface;\n'+shader.fragmentShader.replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
    float hem=-.656+.010*pow(abs(shortLocal.x)/.18,2.);
    float top=-.495+.009*smoothstep(.03,.16,abs(shortLocal.x));
-   float coverage=smoothstep(hem-.002,hem+.002,shortLocal.y)*(1.-smoothstep(top-.002,top+.002,shortLocal.y));
+   float coverage=${fullTrousers?'1.':'smoothstep(hem-.002,hem+.002,shortLocal.y)*(1.-smoothstep(top-.002,top+.002,shortLocal.y))'};
    float waistBand=smoothstep(top-.018,top-.016,shortLocal.y);
    float hemWidth=abs(shortLocal.y-hem-.006);
    float seamA=exp(-hemWidth*760.);
@@ -426,10 +656,12 @@ function anatomicalLower(pelvis,spine,legs,skin,underwear,b,L,booted){
    roughnessFactor=mix(roughnessFactor,.92,coverage)-.15*smoothstep(.25,.82,footSurface.x);
   `);
  };
- mesh(pelvis,g,garment);
+ }
+ const lowerMesh=mesh(pelvis,g,garment),oxbowFrame=glenmark?bindGlenmarkPanels(lowerMesh,xyz):oxbow?bindOxbowLayers(lowerMesh,xyz):null;
+ if(aurora)bindAuroraTwill(lowerMesh,xyz);
  const tmp=new T.Vector3(),acc=new T.Vector3();
  let previous='';
- return {frame(){
+ return {contactMesh:lowerMesh,frame(){
   const key=[spine.rotation.y,spine.rotation.z,...legs.flatMap(l=>[l.upper.rotation.x,l.upper.rotation.z,l.lower.rotation.x,l.foot.rotation.x,l.foot.rotation.z])].join('/');
   if(key===previous)return;previous=key;spine.updateMatrix();
   const matrices=legs.map(({upper,lower,foot})=>{
@@ -442,7 +674,7 @@ function anatomicalLower(pelvis,spine,legs,skin,underwear,b,L,booted){
    for(let j=0;j<4;j++)if(weights[j]>.0001)acc.addScaledVector(tmp.copy(points[j]).applyMatrix4(matrices[h][j]),weights[j]);
    acc.toArray(dst,3*i);
   }
-  g.attributes.position.needsUpdate=true;g.computeVertexNormals();g.computeBoundingSphere();
+  g.attributes.position.needsUpdate=true;g.computeVertexNormals();g.computeBoundingSphere();oxbowFrame?.();
  }};
 }
 function surface(p,m,fn,cols=48,rows=22){
@@ -503,28 +735,51 @@ function strip(p,m,pts,r=.005){
 }
 function group(p,name,x,y,z){const g=new T.Group();g.name=name;g.position.set(x,y,z);p.add(g);return g;}
 function shade(color,f){return new T.Color(color).multiplyScalar(f);}
-const sculptMixes={
+const sculptMixes={Slate:[.23,.43,.24,.04,.035,.025],Garnet:[.01,.015,.015,.12,.54,.30],Aster:[0,0,0,.17,.41,.42],
  Oval:[.15,.09,.10,.23,.23,.20],Square:[.27,.25,.30,.05,.06,.07],Heart:[.02,.04,.06,.15,.44,.29],
  Long:[.41,.07,.32,.11,.03,.06],Broad:[.14,.55,.09,.04,.16,.02],
- Fine:[.03,.03,.08,.15,.31,.40],Angular:[.29,.06,.41,.11,.03,.10],Rounded:[.08,.11,.05,.43,.23,.10],Veteran:[.40,.14,.26,.06,.09,.05],Jade:[.025,.07,.065,.29,.43,.12],Ember:[.05,.015,.20,.16,.35,.225],
+ Fine:[.03,.03,.08,.15,.31,.40],Angular:[.29,.06,.41,.11,.03,.10],Rounded:[.08,.11,.05,.43,.23,.10],Veteran:[.40,.14,.26,.06,.09,.05],Jade:[.025,.07,.065,.29,.43,.12],Ember:[.05,.015,.20,.16,.35,.225],Nacre:[.018,.025,.063,.27,.28,.344],
 };
-function formFace(p,s,f,hair,hue,preset,facialHair,eyes,bodyKind){
- const browRigKey=preset+':'+bodyKind;
+function formFace(p,s,f,hair,hue,preset,facialHair,eyes,bodyKind,crossfallStudy=false,crownFlow=false,hearthTuck=false){
+ const rowan=preset==='Rowan';
+ if(rowan)preset='Sable';
+ const alderFinish=preset==='Alder vellum';
+ const alder=preset==='Alder'||alderFinish;
+ if(alder)preset='Aster';
+ const lark=preset==='Lark';
+ if(lark){
+   const lowTie=hair==="Sera low tie",skyLoop=hair==="Sera skyloop",stock=hair!=="Crown ponytail"&&!lowTie&&!skyLoop,neck=skinSurface(s,'torso'),use=neck.onBeforeCompile;
+   neck.onBeforeCompile=function(sh){
+    use.call(this,sh);sh.uniforms.foundryNeckShift={value:new T.Vector3(0,p.position.y,p.position.z)};
+    const old=sh.vertexShader;sh.vertexShader='uniform vec3 foundryNeckShift;\n'+old.replace(/headRest\s*=\s*position\s*;/,'headRest=position+foundryNeckShift;');
+   };
+   neck.customProgramCacheKey=()=>'nightglass-shared-torso-surface';
+   const fit=nightglass(p,s,hue,EYE_TONES[eyes],!stock,{positions:referenceHead,indices:referenceIndices,material:neck},lowTie,skyLoop);
+   if(!stock)return;
+   if(hair==='Shaved'){fit.sample.geometry.dispose();fit.sample.material.dispose();return;}
+   const H=material(hairPalette[hue]??hairPalette[0],.87),ray=new T.Raycaster();
+   stockHair(p,hair,hue,preset,bodyKind,"Nightglass:"+bodyKind,.078,H,fit.sample,ray,fit.surfaceZ);fit.sample.geometry.dispose();fit.sample.material.dispose();return;
+ }
+ const browRigKey=(alder?'Alder':preset)+':'+bodyKind;
  const frameMorph=({Orin:[0,0,0],Bram:[.0042,.0029,.0033],Mira:[-.0047,-.0023,-.0021],Sera:[-.0024,.0016,-.0015]})[bodyKind]??[0,0,0];
- const widthByPreset={Square:.030,Heart:.025,Long:.026,Broad:.031,Fine:.024,Angular:.027,Rounded:.029,Veteran:.026,Jade:.0249,Ember:.0271};
- const mw=widthByPreset[preset]??.027;
- const browShape=({
+ const widthByPreset={Slate:.0253,Sable:.027,Garnet:.0258,Nari:.0255,Aster:.0262,Square:.030,Heart:.025,Long:.026,Broad:.031,Fine:.024,Angular:.027,Rounded:.029,Veteran:.026,Jade:.0249,Ember:.0271};
+ const mw=preset==='Nacre'?.0228:(widthByPreset[preset]??.027);
+ const browShape=({Slate:[.0147,.0415,.00265,-.0031],Liora:[.0159,.034,.0041,-.0036],Sable:[.0167,.0384,.0043,-.0048],Garnet:[.0163,.0368,.0035,.0011],Nari:[.0146,.0398,.0036,.0011],Aster:[.0145,.0384,.0043,-.0054],
   Oval:[.0168,.0371,.0042,0],Square:[.0158,.0389,.00265,-.0005],Heart:[.0184,.0368,.0058,.0010],
   Long:[.0174,.0349,.0033,.0013],Broad:[.0154,.0401,.0031,-.0008],Fine:[.0198,.0344,.00495,.0015],
-  Angular:[.0160,.0374,.00355,-.0009],Rounded:[.0187,.038,.0046,.0010],Veteran:[.0157,.0387,.0031,-.0004],Jade:[.0188,.0349,.0039,.0009],Ember:[.0187,.036,.0044,.0016]
+  Angular:[.0160,.0374,.00355,-.0009],Rounded:[.0187,.038,.0046,.0010],Veteran:[.0157,.0387,.0031,-.0004],Jade:[.0188,.0349,.0039,.0009],Ember:[.0187,.036,.0044,.0016],Lark:[.0187,.036,.0044,.0016]
  })[preset]??[.017,.0362,.0041,0];
- const styled=preset==='Jade'||preset==='Ember';
- const eyeFit=styled?(preset==='Ember'?[1.075,1.039]:[1.058,1.063]):[1,1];
- const [w,jaw,len,nose]=f,k=len/.08,B=skinSurface(s,'face',hairPalette[hue]??hairPalette[0],facialHair,preset==='Angular',mw,browShape,preset==='Veteran',styled?preset:''),H=material(hairPalette[hue]??hairPalette[0],.87);
+ const liora=preset==='Liora';
+ const garnet=preset==='Garnet';
+ const styled=liora||garnet||preset==='Nacre'||preset==='Jade'||preset==='Ember'||preset==='Nari';
+ const eyeFit=lark?LARK_EYE:liora?[1.12,1.08]:preset==='Sable'?[1.17,1.29]:garnet?[1.055,1.085]:preset==='Nari'?[1.106,1.167]:preset==='Aster'?[1.185,1.210]:styled?(preset==='Ember'?[1.075,1.039]:[1.058,1.063]):[1,1];
+ const [w,jaw,len,nose]=f,k=len/.08,B=lark?larkSkin(s):liora?courierSkin(s):preset==='Nari'?nariComplexion(s):skinSurface(s,'face',preset==='Nacre'?0x33282a:hairPalette[hue]??hairPalette[0],facialHair,preset==='Angular',mw,browShape,preset==='Veteran',styled||preset==='Aster'||preset==='Sable'?preset:'',alderFinish),H=material(preset==='Nacre'?0x33282a:hairPalette[hue]??hairPalette[0],.87);
+ if(alder){B.roughness=.67;B.clearcoat=.016;B.specularIntensity=.38;}
+ if(rowan){B.roughness=.72;B.clearcoat=.02;B.specularIntensity=.39;}
  // The CC0 head-only topology has sculpted lids, jawline, nose and
  // ears. The template supplies connectivity, not the appearance:
  // our preset deltas remain intentionally subtle and continuous.
- const mix=sculptMixes[preset]??sculptMixes.Oval;
+ const mix=liora?[.015,.025,.018,.26,.61,.072]:sculptMixes[preset]??sculptMixes.Oval;
  // Each head uses different bone landmarks, not the same face uniformly
  // widened. Values are metres: cheek crest, jaw angle, chin, nose tip.
  const form={
@@ -539,9 +794,13 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes,bodyKind){
   Veteran:[.0043,.0027,.0041,.0014,.0020,-.0026,.0021,.0013],
   Jade:[.0036,.0045,-.0049,-.0026,.0011,.0017,-.0015,-.0017],Ember:[.0045,.0041,-.0037,-.0021,.0024,.0004,.0014,-.0010]
  }[preset]??[0,0,0,0,0,0,0,0];
- const points=new Float32Array(referenceHead.length),smooth=(x,a,b)=>T.MathUtils.smoothstep(x,a,b);
+ let points=new Float32Array(referenceHead.length);const smooth=(x,a,b)=>T.MathUtils.smoothstep(x,a,b);
+ const larkUnder=(lark||preset==='Aster')?larkOccludedDepth(referenceHead,referenceIndices):null;
  for(let i=0;i<referenceHead.length;i+=3){
   const x=referenceHead[i],y=referenceHead[i+1],z=referenceHead[i+2];
+  if(preset==='Nari'){sculptNari(points,i,x,y,z);continue;}
+  if(liora){points.set(lioraCage(x,y,z),i);continue;}
+  if(lark){points.set(larkPoint(x,y,z,larkUnder[i/3]),i);continue;}
   const head=smooth(y,-.090,-.052),lower=head*(1-smooth(y,-.054,-.022));
   const cheek=head*smooth(y,-.044,-.015)*(1-smooth(y,.008,.056));
   const jawDelta=(jaw-.065)/.065,wDelta=(w-.079)/.079;
@@ -553,11 +812,11 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes,bodyKind){
   // the jaw, cheek, nose, skull and ear shape to change independently.
   const orbital=(1-smooth(Math.abs(Math.abs(x)-.0308),.024,.046))*(1-smooth(Math.abs(y-.012),.023,.048))*smooth(z,.030,.051);
   const lips=(1-smooth(Math.abs(x),.045,.055))*(1-smooth(Math.abs(y+.049),.011,.028))*smooth(z,.065,.086);
-  const blend=.72*smooth(y,-.075,-.035)*(1-orbital)*(1-.85*lips);
+  const blend=preset==='Aster'?.67*smooth(y,-.098,-.058)*(1-.97*orbital)*(1-.88*lips):.72*smooth(y,-.075,-.035)*(1-orbital)*(1-.85*lips);
   for(let c=0;c<3;c++){
    let d=0;
    for(let j=0;j<mix.length;j++)d+=faceMorphs[j][i+c]*mix[j];
-   points[i+c]+=.009*Math.tanh(d/.009)*blend;
+   points[i+c]+=(preset==='Aster'?.015*Math.tanh(d/.015):.009*Math.tanh(d/.009))*blend;
   }
   const local=(v,c,r)=>Math.exp(-(((v-c)/r)**2));
   const mirrored=Math.sign(x),xa=Math.abs(x);
@@ -593,7 +852,7 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes,bodyKind){
   const socket=local(orbitalX,.004,.016)*local(orbitalY,.0095,.0047);
   const malar=local(orbitalX,.011,.019)*local(orbitalY,-.015,.008);
   const tearT=local(orbitalX+.007+.45*orbitalY,0,.0046)*local(orbitalY,-.011,.007);
-  const strong=styled?.64:preset==='Angular'?1.29:preset==='Heart'?.75:1.;
+  const strong=preset==='Aster'?.34:styled?.64:preset==='Angular'?1.29:preset==='Heart'?.75:1.;
   points[i+2]+=exposed*strong*(.0061*orbitalRidge-.0047*socket-.0041*templeDrop+.0044*malar-.0021*tearT);
   points[i+1]+=exposed*(.0010*orbitalRidge+.0015*malar);
   // Calm the neutral expression by dropping the upper lid into the
@@ -605,7 +864,7 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes,bodyKind){
    const neutralRim=(upperLid?.0052:-.0044)*limbalCross;
    const cornealZ=.05845+.01349*Math.sqrt(Math.max(0,1-pupilAxis*pupilAxis-(orbitalY/.0116)**2));
    const stick=(1-smooth(Math.abs(z-cornealZ),.0026,.0067))*local(orbitalY,neutralRim,upperLid?.0064:.0041)*limbalCross;
-   const gazeShape=preset==='Ember'?.00126:preset==='Jade'?.00049:preset==='Angular'?.00150:preset==='Fine'?.00118:preset==='Rounded'?.00034:.00088;
+   const gazeShape=liora?.00030:preset==='Sable'?.00182:preset==='Nari'?.00015:preset==='Aster'?.00024:preset==='Ember'?.00126:preset==='Jade'?.00049:preset==='Angular'?.00150:preset==='Fine'?.00118:preset==='Rounded'?.00034:.00088;
    const quiet=bodyKind==='Bram';
    const adjustment=upperLid?-gazeShape*(x>0?1.06:.89)-(quiet?.00040:0):quiet?.00068:.00025;
    points[i+1]+=stick*adjustment;
@@ -655,6 +914,13 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes,bodyKind){
    points[i+1]+=ry*(eyeFit[1]-1)*blend;
 
   }
+  if(garnet){
+   // Widen the visible aperture vertically while retaining the same pivot.
+   const gate=local(xa,.0308,.0108)*local(y,.01126,.010)*smooth(z,.056,.069);
+   points[i+1]+=(y>=.01126?.00195:-.00082)*gate;
+   const lipDepth=local(xa,.012,.019)*local(y,-.049,.009)*smooth(z,.059,.080);
+   points[i+2]-=.00020*lipDepth;
+   const d=garnetSculpt(x,y,z);for(let j=0;j<3;j++)points[i+j]+=d[j];}
   if(bodyKind==='Bram'){
    const [dy,dz]=restMouth(x,y,z);
    points[i+1]+=dy;points[i+2]+=dz;
@@ -663,6 +929,14 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes,bodyKind){
    const [dx,dy,dz]=nasalCartilage(x,y,z);
    points[i]+=dx;points[i+1]+=dy;points[i+2]+=dz;
   }
+  if(preset==='Nacre')sculptVeyra(points,i,x,y,z);
+  if(preset==='Aster'){carveVesper(points,i,x,y,z);const rx=x-Math.sign(x)*.0308*(1+.10*wDelta),ry=y-.01126*(1+.10*(k-1)),m=(1-smooth(Math.abs(rx),.013,.026))*(1-smooth(Math.abs(ry),.009,.023))*smooth(z,.043,.061);points[i]+=rx*.185*m;points[i+1]+=ry*.210*m;points[i+2]+=.0029*local(xa,.040,.023)*local(y,-.005,.010)*smooth(z,.045,.067)-.0022*local(xa,.032,.028)*local(y,.031,.011)*smooth(z,.047,.068);}
+  if(preset==='Aster')meridianFlesh(points,i,x,y,z,larkUnder[i/3]);
+  if(alder)points.set(alderCage(points.subarray(i,i+3),x,y,z),i);
+  if(preset==='Nari')sculptNari(points,i,x,y,z);
+  if(preset==='Sable')sculptRavene(points,i,x,y,z);
+  if(rowan)points.set(rowanCage(points.subarray(i,i+3),x,y,z),i);
+  if(preset==='Slate'){const shape=sculptSlate(x,y,z);for(let d=0;d<3;d++)points[i+d]+=shape[d];}
   if(preset==='Veteran')sculptVeteran(points,i,x,y,z);
   if(preset==='Angular'){
    // A hand-directed hero sculpt, constrained away from the lids/lip seam.
@@ -682,23 +956,41 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes,bodyKind){
   }
 
  }
+ // Liora's mouth and midface are reconstructed together below.
  if(faceUv.length!==points.length)throw new Error('Face topology does not match material coordinates');
- const referenceGeo=new T.BufferGeometry().setAttribute('position',new T.BufferAttribute(points,3)).setAttribute('headAtlas',new T.BufferAttribute(faceUv,3)).setIndex(new T.BufferAttribute(referenceIndices,1));referenceGeo.computeVertexNormals();
- mesh(p,referenceGeo,B);
+ const patch=lark?cutLarkMidface(points,referenceHead,referenceIndices):liora?lioraPatch(points,referenceHead,referenceIndices):null;
+ if(patch)points=patch.positions;
+ const atlas=patch?new Float32Array(points.length):faceUv;
+ const referenceGeo=new T.BufferGeometry().setAttribute('position',new T.BufferAttribute(points,3)).setAttribute('headAtlas',new T.BufferAttribute(atlas,3)).setIndex(new T.BufferAttribute(patch?.indices??referenceIndices,1));referenceGeo.computeVertexNormals();
+ if(liora)bindCourierPlanes(referenceGeo,referenceHead.length/3);
+ if(lark){
+  const known=new Float32Array(4*points.length/3);
+  for(let i=0;i<points.length/3;i++){const x=points[3*i]*1000,y=points[3*i+1]*1000,z=points[3*i+2]*1000,dx=(larkSurface(x+.42,y)-larkSurface(x-.42,y))/.84,dy=(larkSurface(x,y+.42)-larkSurface(x,y-.42))/.84,n=Math.hypot(dx,dy,1);
+   const lateral=1-T.MathUtils.smoothstep(Math.abs(x),48,62),front=T.MathUtils.smoothstep(z,40,63),base=T.MathUtils.smoothstep(y,-85,-76),below=1-T.MathUtils.smoothstep(y,-9,3);
+   const w=base*below*lateral*front*(i>=referenceHead.length/3?.82:.66);
+   known.set([-dx/n,-dy/n,1/n,w],4*i);
+  }referenceGeo.setAttribute('larkPlane',new T.BufferAttribute(known,4));
+ }
+ if(preset==='Aster')referenceGeo.setAttribute('asterLandmark',new T.BufferAttribute(referenceHead,3));
+ const garnetWeld=garnet?clipGarnetNeck(referenceGeo):null;
+ if(garnetWeld){
+  const cuff=mesh(p,garnetWeld.geometry,B);cuff.castShadow=false;cuff.receiveShadow=false;
+ }else mesh(p,referenceGeo,B);
  p.userData.neckSurface=referenceGeo;
- const eyeWidth=1+.10*(w-.079)/.079,eyeLength=1+.10*(k-1);
- const animateLids=fitLids(referenceGeo,eyeWidth,eyeLength,eyeFit);
+ const eyeWidth=preset==='Sable'?1:1+.10*(w-.079)/.079,eyeLength=preset==='Sable'?1:1+.10*(k-1);
+ const animateLids=fitLids(referenceGeo,eyeWidth,eyeLength,eyeFit,preset==='Sable');
  const expressionBrows=[];
- const animateExpression=bindExpression(referenceGeo,expressionBrows,styled?(preset==='Jade'?.44:.34):0);
+ const animateExpression=bindExpression(referenceGeo,expressionBrows,lark?.12:liora?0:styled?(preset==='Jade'?.44:.34):0);
  p.userData.fitExpression=animateExpression;
- const lashes=bindLashes(p,referenceGeo,H,.0308*eyeWidth,.01126*eyeLength,browRigKey);
+ const lashes=garnet?null:lark||preset==='Nari'?larkLashes(p,referenceGeo,.0308*eyeWidth,.01126*eyeLength,eyeFit):bindLashes(p,referenceGeo,H,.0308*eyeWidth,.01126*eyeLength,browRigKey,eyeFit);
+ const inkLids=(preset==='Aster'||preset==='Sable')?addGarnetLids(p,referenceGeo,.0308*eyeWidth,.01126*eyeLength,eyeFit):null;
  let lastLashPositionVersion=-1;
  p.userData.fitLids=(phase)=>{
   animateLids(phase);
   const revision=referenceGeo.attributes.position.version;
-  if(lashes&&revision!==lastLashPositionVersion){lastLashPositionVersion=revision;lashes();}
+  if(lashes&&revision!==lastLashPositionVersion){lastLashPositionVersion=revision;lashes();inkLids?.();}
  };
- if(facialHair==='Short beard')addFacialStrands(p,H,referenceGeo,browRigKey);
+ if(facialHair==='Short beard'||facialHair===COPPERCLASP)addFacialStrands(p,H,referenceGeo,browRigKey,facialHair);
  const neckBind=[],restHead=Float32Array.from(points),restNormals=Float32Array.from(referenceGeo.getAttribute('normal').array);
  for(let i=0;i<points.length;i+=3){
   const weight=1-T.MathUtils.smoothstep(points[i+1],-.109,-.067);
@@ -716,11 +1008,12 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes,bodyKind){
   }
   referenceGeo.getAttribute('position').needsUpdate=true;normals.needsUpdate=true;
  };
+ if(garnet){p.userData.fitLids=createGarnetPortrait(p,s,EYE_TONES[eyes]??0x815836,hairPalette[hue]??0x362423,garnetWeld);p.userData.fitExpression=undefined;}
  const makeCornea=()=>{
-  return new T.MeshPhysicalMaterial({color:0xffffff,roughness:.35,clearcoat:bodyKind==='Bram'?.45:.69,
+  return new T.MeshPhysicalMaterial({color:0xffffff,roughness:liora?.19:lark?.27:.35,clearcoat:bodyKind==='Bram'?.45:.69,
     clearcoatRoughness:.21,ior:1.37,specularIntensity:.72,metalness:0});
  };
- const irisColor=shade(EYE_TONES[eyes]??({Square:0x795638,Heart:0x647980,Fine:0x756b44,Long:0x70817a,Jade:0x795031,Ember:0x815536})[preset]??0x56624a,1);
+ const irisColor=shade(EYE_TONES[eyes]??({Square:0x795638,Heart:0x647980,Fine:0x756b44,Long:0x70817a,Sable:0x886044,Jade:0x795031,Ember:0x815536})[preset]??0x56624a,1);
  const gaze=new T.Vector2(.056,.023),leftGaze=new T.Vector2(),rightGaze=new T.Vector2();
  p.userData.gaze=gaze;
  p.userData.focusBothEyes=(distance)=>{
@@ -742,13 +1035,14 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes,bodyKind){
 
  const litCornea=(localGaze)=>{
   const globe=makeCornea();
-  globe.customProgramCacheKey=()=>'foundry-binocular-cornea-v7:'+bodyKind+':'+styled;
+  if(alderFinish){globe.roughness=.28;globe.clearcoat=.36;globe.clearcoatRoughness=.22;globe.specularIntensity=.53;}
+  globe.customProgramCacheKey=()=>'foundry-binocular-cornea-v8:'+bodyKind+':'+styled+':'+preset+':'+alderFinish;
   globe.onBeforeCompile=shader=>{
    shader.uniforms.irisTone={value:irisColor};shader.uniforms.ocularGaze={value:localGaze};
   shader.vertexShader='varying vec3 ocularRest;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nocularRest=position;');
   shader.fragmentShader='varying vec3 ocularRest; uniform vec3 irisTone; uniform vec2 ocularGaze;\n'+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
-   vec2 lens=(ocularRest.xy-ocularGaze)*vec2(1.09,1.);
-   float radius=length(lens),angle=atan(lens.y,lens.x),w=max(.006,fwidth(radius));
+   vec2 lens=(ocularRest.xy-ocularGaze)*vec2(${lark?'.80,.79':preset==='Sable'?'.87,1.0':'1.09,1.'})*${liora?'.76':garnet?'.79':preset==='Aster'?'.75':'1.'};
+   float radius=length(lens)*${preset==='Nari'?'.875':'1.'},angle=atan(lens.y,lens.x),w=max(.006,fwidth(radius));
    float spokes=angle+.044*sin(angle*7.+17.*radius)+.016*cos(angle*31.-21.*radius);
    float fibers=.57+.19*sin(37.*spokes+15.*radius)+.13*cos(69.*spokes-9.*radius)+.09*sin(111.*spokes+21.*radius);
    float fiber=mix(.54,fibers,1.-smoothstep(.025,.16,fwidth(spokes)));
@@ -758,7 +1052,7 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes,bodyKind){
    vec3 stroma=mix(irisTone*.43,irisTone*1.24+vec3(.043,.028,.012),clamp(fiber,0.,1.));
    vec3 limbus=mix(stroma,irisTone*.25,smoothstep(.321,.416,radius)*.89);
    stroma=mix(limbus,mix(vec3(.009,.008,.007),stroma,cornealDepth),1.-smoothstep(.18,.29,radius));
-   float pupil=1.-smoothstep(.172-w,.172+w,radius);
+   float pupil=1.-smoothstep(${liora?'.173':preset==='Nari'?'.128':'.172'}-w,${liora?'.173':preset==='Nari'?'.128':'.172'}+w,radius);
    stroma=mix(stroma,vec3(.009,.008,.007),pupil);
    float vein=smoothstep(.972,.997,sin(angle*11.+radius*17.+sin(angle*9.)))*smoothstep(.71,.91,radius);
    // Tint and shade the exposed globe from the actual eye-rest point.
@@ -768,22 +1062,67 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes,bodyKind){
    float sides=smoothstep(.44,.97,abs(ocularRest.x));
    vec3 sclera=mix(vec3(.54,.52,.49),vec3(.42,.25,.25),.31*sides+.12*vein+.07*lowerRim);
    sclera*=.97-.34*horizon-.075*lowerRim;
+   ${preset==='Sable'?`
+   sclera=mix(sclera,vec3(.38,.265,.24),.14+.18*smoothstep(.55,.95,abs(ocularRest.x)));
+   stroma=mix(stroma,vec3(.102,.061,.030),.20*cornealDepth);
+   `:''}
    float iris=1.-smoothstep(${styled?'.423':bodyKind==='Bram'?'.428':'.391'}-w,${styled?'.453':bodyKind==='Bram'?'.458':'.421'}+w,radius);
    diffuseColor.rgb=mix(sclera,stroma*(1.-.19*horizon),iris*step(0.,ocularRest.z));
+   ${preset==='Nacre'?`
+    // The wet reflection comes from the lit cornea, not a fixed pupil decal.
+    // A warm, shaded sclera and asymmetric amber ring keep both eyes readable.
+    float rim=length(lens*.90);float brown=1.-smoothstep(.395-w,.424+w,rim);
+    vec3 amber=mix(irisTone*.43,irisTone*1.35+vec3(.025,.012,.005),clamp(fiber*.67+max(0.,-lens.y)*.48,0.,1.));
+    amber*=1.-.66*smoothstep(.31,.413,rim);
+    amber=mix(vec3(.012,.009,.012),amber,smoothstep(.176-w,.206+w,rim));
+    vec3 shadedWhite=sclera*vec3(.82,.80,.79)*(1.-.15*horizon);
+    diffuseColor.rgb=mix(shadedWhite,amber*(1.-.26*horizon),brown*step(0.,ocularRest.z));
+   `:''}
+   ${lark?`
+   float lidShadow=smoothstep(-.14,.61,ocularRest.y+.12*ocularRest.x);
+   float rim=.58+.42*(1.-smoothstep(.32,.437,radius));
+   vec3 amber=stroma*rim*mix(vec3(.89,.89,.92),vec3(1.24,1.13,1.10),smoothstep(.00,.29,-lens.y));
+   float medial=smoothstep(.38,.9,abs(ocularRest.x));
+   vec3 pearl=mix(sclera*.89,vec3(.33,.235,.215),medial*.25);
+   diffuseColor.rgb=mix(pearl,amber,iris*step(0.,ocularRest.z))*mix(1.,.68,lidShadow);
+   // Paired, subdued pinlights describe a wet cornea without a painted disc.
+   vec2 gl=ocularRest.xy-vec2(-.138,.196);
+   float glint=exp(-dot(gl*vec2(17.,23.),gl*vec2(17.,23.)))*smoothstep(.6,.88,ocularRest.z);
+   vec2 refl=ocularRest.xy-vec2(.088,-.122);
+   float bounce=exp(-dot(refl*vec2(26.,22.),refl*vec2(26.,22.)))*smoothstep(.64,.9,ocularRest.z);
+   diffuseColor.rgb+=vec3(.44,.41,.38)*glint+vec3(.071,.087,.092)*bounce;`:''}
+   ${alderFinish?ALDER_EYE_FINISH:preset==='Aster'?'diffuseColor.rgb*=1.-.12*horizon; diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.82,.76,.68),.74*exp(-dot(lens-vec2(-.093,.132),lens-vec2(-.093,.132))/.0025));':''}
+   ${garnet?'diffuseColor.rgb+=vec3(.38,.32,.28)*exp(-dot((lens-vec2(-.105,.13))*25.,(lens-vec2(-.105,.13))*25.))*iris;':''}
+   ${preset==='Sable'?`
+   float lensFront=smoothstep(.45,.94,ocularRest.z);
+   float keyGlint=exp(-pow(length((ocularRest.xy-vec2(-.155,.165))*vec2(1.0,1.53))/.065,2.));
+   float bounce=exp(-pow(length(ocularRest.xy-vec2(.095,-.085))/.032,2.));
+   diffuseColor.rgb+=lensFront*(keyGlint*vec3(.48,.49,.47)+bounce*vec3(.092,.081,.064));
+   `:''}
+   ${liora||preset==='Nari'?`
+   vec3 chestnut=mix(vec3(.026,.013,.010),vec3(.152,.067,.040),fiber*(.75+.18*cornealDepth));
+   chestnut=mix(chestnut,vec3(.012,.008,.008),.86*smoothstep(.29,.43,radius));chestnut=mix(vec3(.006,.004,.005),chestnut,smoothstep(.148,.205,radius));
+   diffuseColor.rgb=mix(sclera*(.91-.10*horizon),chestnut*(1.-.38*horizon),iris*step(0.,ocularRest.z));
+   float glint=1.-smoothstep(.023,.091,length((ocularRest.xy-vec2(-.078,.16))*vec2(1.,1.39)));
+   diffuseColor.rgb=mix(diffuseColor.rgb,vec3(1.,.94,.86),glint*step(0.,ocularRest.z)*.43);
+   `:''}
   `);
   };
   return globe;
  };
  const sample=new T.Mesh(referenceGeo,B),ray=new T.Raycaster(),rayDirection=new T.Vector3(0,0,-1);
+ if(liora)fitCourierRaycasts(sample);
  const surfaceZ=(x,y)=>{ray.set(new T.Vector3(x,y,.26),rayDirection);return ray.intersectObject(sample,false)[0]?.point.z??.066;};
  for(const side of [-1,1]){
-  const x=side*.0308*(1+.10*(w-.079)/.079),y=.01126*(1+.10*(k-1)),z=.05845;
+  if(garnet)continue;
+  const x=side*.0308*eyeWidth,y=.01126*eyeLength,z=.05845;
   const eye=ball(p,litCornea(side<0?leftGaze:rightGaze),x,y,z,.01382*eyeFit[0],.01160*eyeFit[1],.01349);
   eye.name=side<0?'left-cornea':'right-cornea';
   eye.castShadow=false;eye.receiveShadow=false;
   // Project hair centers and both edges to this precise head, rather
   // than laying a black arc on top. Hair turns from vertical at the
   // nose to nearly horizontal at each temple, with softer ends.
+  if(lark||liora||preset==='Nari')continue;
   const browId=browRigKey+':'+side;
   let browGeo=browCache.get(browId);
   if(!browGeo){
@@ -799,7 +1138,7 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes,bodyKind){
     const u=.011+.973*(slot+.2+.62*rnd(9*i+1))/62;
     const archTaper=.32+.68*Math.pow(Math.sin(Math.PI*u),.48);
     const spread=archTaper*((row-2)*.32+.24*(rnd(9*i+2)-.5)+.08*Math.sin(slot*2.4));
-    const thin=(styled?.000051:.000067)+.000052*rnd(9*i+6);
+    const thin=(liora?.000088:styled?.000051:.000067)+.000052*rnd(9*i+6);
     const [x,y]=brow(u,spread*.95-.19);
     const length=(.0024+.0034*rnd(9*i+5))*(1-.47*u)*(.68+.32*T.MathUtils.smoothstep(u,.0,.18));
     const moveX=side*length*(.23+.77*T.MathUtils.smoothstep(u,.12,.81));
@@ -825,10 +1164,38 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes,bodyKind){
   const hairs=mesh(p,browGeo.clone(),matteBrow);hairs.name='surface-fit eyebrows';expressionBrows.push(hairs.geometry);hairs.castShadow=false;hairs.receiveShadow=false;
 
  }
+ if(preset==='Nacre'){
+  // Retain the rig's original neck socket as a hidden attachment index.
+  // The visible loft is welded to that live boundary, not a cropped donor.
+  for(const o of p.children)o.visible=false;
+  const nativeNeck=p.userData.fitNeck,indices=nacreNeckLoop(restHead,referenceIndices);
+  const portrait=nacrePortrait(p,s,EYE_TONES[eyes]??0x796e55,{rest:restHead,live:points,indices,normals:referenceGeo.attributes.normal});
+  p.userData.fitLids=portrait.userData.blink;
+  const neckPose=new T.Quaternion();let first=true;
+  p.userData.fitNeck=()=>{
+   if(first||1-Math.abs(neckPose.dot(p.quaternion))>0.0000012){
+    first=false;neckPose.copy(p.quaternion);nativeNeck();portrait.userData.fitNeck?.();
+   }
+  };
+ }
+
+ return stockHair(p,hair==='Liora crossfall'||hair==='Liora hearth tuck'?'Liora sweep':hair,hue,preset,bodyKind,browRigKey,w,H,sample,ray,surfaceZ,crossfallStudy,crownFlow,hearthTuck);
+}
+function stockHair(p,hair,hue,preset,bodyKind,browRigKey,w,H,sample,ray,surfaceZ,crossfallStudy,crownFlow,hearthTuck){
+ if(bodyKind==='Orin'&&preset==='Angular'&&hair==='Side sweep'){addOrinGroom(p,sample,H,browRigKey);return;}
+ if(hair===QUARRY_SIDEPART){addQuarrySidepart(p,sample,H);return;}
+ if(hair===HARBOR_BRAID){addHarborBraid(p,sample,H);return;}
+ const garnet = preset === 'Garnet';
+ if(hair==='Pewter page'||hair==='Ashfall bob'){if(preset==='Nacre')nacreSweep(p,hue,nacreCranialGroom,hair==='Ashfall bob');else pewterPage(p,hue);return;}
  if(hair==='Shaved')return;
- if(hair==='Crop'||hair==='Braids'||hair==='Side sweep'||hair==='Waves'||hair==='Locs'||hair==='Bob'||hair==='Quiff'||hair==='Topknot'||hair==='Half-up'||hair==='Twin buns'||hair==='High crest'||hair==='Low tie'||hair==='Silk curtain'||hair==='Ribbon half-up'){
-  const greying=preset==='Veteran'&&hue<4, silkGroom=hair==='Silk curtain'||hair==='Ribbon half-up';
-  const crop=hair==='Crop',braided=hair==='Braids',swept=hair==='Side sweep',waves=hair==='Waves'||hair==='Silk curtain',locs=hair==='Locs',bob=hair==='Bob',quiff=hair==='Quiff',knot=hair==='Topknot',half=hair==='Half-up'||hair==='Ribbon half-up',lowTie=hair==='Low tie',twin=hair==='Twin buns',crest=hair==='High crest',id=browRigKey+':'+hair;let cap=cropCache.get(id);
+ if(hair==='Velvet sweep'||hair==='Lamplight sweep'||hair==='Liora flux bob'||hair==='Garnet wayfarer braid'||hair==='Liora sweep'||hair==='Marcel waves'||hair==='Cinder cascade'||hair==='Jade chignon'||hair==='Bankside sweep'||hair==='Inkfall drape'||hair==='Meridian part'||hair==='Hedgefell crop'||hair==='Ridgeline sweep'||hair==='Bram swept curls'||hair==='Crop'||hair==='Braids'||hair==='Side sweep'||hair==='Waves'||hair==='Locs'||hair==='Bob'||hair==='Quiff'||hair==='Topknot'||hair==='Half-up'||hair==='Twin buns'||hair==='High crest'||hair==='Low tie'||hair==='Silk curtain'||hair==='Ribbon half-up'||hair==='Crown ponytail'){
+  const flux=hair==='Liora flux bob';
+  const hearth=hearthTuck&&preset==='Liora'&&hair==='Liora sweep'&&!crossfallStudy;
+  const crossfall=crossfallStudy&&preset==='Liora'&&hair==='Liora sweep';
+  const garnetRope=hair==='Garnet wayfarer braid';
+  const greying=preset==='Veteran'&&hue<4, silkGroom=hair==='Velvet sweep'||hair==='Lamplight sweep'||garnetRope||hair==='Marcel waves'||hair==='Cinder cascade'||hair==='Inkfall drape'||hair==='Meridian part'||hair==='Silk curtain'||hair==='Ribbon half-up';
+  const bramCurl=hair==='Bram swept curls',bramRidge=hair==='Ridgeline sweep',hedgefell=hair==='Hedgefell crop';
+  const crop=hair==='Crop'||bramCurl||bramRidge||hedgefell,braided=hair==='Braids',swept=hair==='Side sweep',waves=hair==='Waves'||hair==='Silk curtain',locs=hair==='Locs',bob=hair==='Bob',quiff=hair==='Quiff',knot=hair==='Topknot',half=hair==='Half-up'||hair==='Ribbon half-up',lowTie=hair==='Low tie',twin=hair==='Twin buns',crest=hair==='High crest',id=browRigKey+':'+hair+(crossfall?':v49853':hearth?':v57853':'');let cap=cropCache.get(id);
   if(!cap){
    const L=40,A=64,verts=[],uv=[],tris=[],origin=new T.Vector3(0,.041,-.011),look=new T.Vector3(),start=new T.Vector3();
    for(let j=0;j<=L;j++)for(let i=0;i<=A;i++){
@@ -839,23 +1206,26 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes,bodyKind){
     const sideAngle=Math.abs(Math.atan2(Math.sin(a),Math.cos(a)));
     const sideburn=Math.exp(-(((sideAngle-1.12)/.104)**2));
     const partAngle=Math.atan2(Math.sin(a+.29),Math.cos(a+.29));
-    const distinctive=silkGroom?(.162*Math.exp(-((partAngle/.38)**2))+.112*Math.exp(-((partAngle/.78)**2))-.066*face*Math.sin(a+.47)):0;
+    const distinctive=hair==='Bankside sweep'?(.058*face-.225*Math.exp(-(((Math.atan2(Math.sin(a-.73),Math.cos(a-.73)))/.56)**2))*face+.104*Math.exp(-((partAngle/.22)**2))*face-.112*back):bramRidge?(.024*face+.049*face*Math.sin(a+.24)-.026*back):hedgefell?(.030*face+.178*Math.exp(-((sideAngle-.72)**2)/.104)*face+.017*Math.sin(a+.48)*face-.051*back):hair==='Velvet sweep'?(.117*face+.121*Math.sin(a+.22)*face-.153*back):hair==='Lamplight sweep'?(.104*face+.112*Math.sin(a-.13)*face-.169*back):hair==='Inkfall drape'?(.10*face+.059*Math.sin(a+.43)*face-.092*back-.038*Math.exp(-((partAngle/.31)**2))):garnetRope?(.036*face+.079*Math.sin(a+.35)*face-.143*back-.023*Math.sin(a)**2):hair==='Marcel waves'?-.026*face+.103*Math.exp(-((Math.atan2(Math.sin(a+.41),Math.cos(a+.41))/.20)**2))*face:silkGroom?(.162*Math.exp(-((partAngle/.38)**2))+.112*Math.exp(-((partAngle/.78)**2))-.066*face*Math.sin(a+.47)):0;
     const breakLine=(.004+.006*face)*Math.sin(29*a+.35*Math.sin(9*a))+.003*Math.sin(47*a);
-    const edge=distinctive-.20+.54*face-.38*back+.026*Math.sin(a*3)+.010*Math.sin(a*5)+.008*face*Math.sin(a*17)
-     +(braided?.095*center-.030*face+.15*back:0)-.36*fringe-(braided?.042:.168)*sideburn+breakLine*(silkGroom?.40:1)+(waves?-.15*face-.08*back:bob?-.226*face-.12*back:locs?-.047*face-.015*back:knot?.039*face+.10*back:half?-.085*face-.085*back:lowTie?.022*face-.080*back:twin?-.045*face- .06*back:crest?.099*face+.066*back:0);
+    const edge=distinctive-(hair==='Cinder cascade'?.25*face:0)-(hair==='Crown ponytail'?.20+.33*back+.07*(1-face):.20)+.54*face-.38*back+.026*Math.sin(a*3)+.010*Math.sin(a*5)+.008*face*Math.sin(a*17)
+     +(braided?.095*center-.030*face+.15*back:0)-.36*fringe-(braided?.042:crossfall?.103:bramRidge?.084:hedgefell?.074:hair==='Inkfall drape'?.085:.168)*sideburn+breakLine*(flux?.073:garnetRope?.22:bramRidge?.11:hedgefell?.14:hair==='Inkfall drape'?.08:hearth?.07:crossfall?.07:hair==='Marcel waves'?.09:hair==='Bankside sweep'?.007:hair==='Jade chignon'?.14:silkGroom?.40:1)+(waves?-.15*face-.08*back:bob?-.226*face-.12*back:locs?-.047*face-.015*back:knot?.039*face+.10*back:half?-.085*face-.085*back:lowTie?.022*face-.080*back:twin?-.045*face- .06*back:crest?.099*face+.066*back:0)
+     +(crossfall?-.123*back-.079*face*(.63+.37*Math.sin(a-.26))+.056*Math.exp(-(((a-1.87)/.59)**2))-.286*Math.exp(-(((Math.atan2(Math.sin(a+.463),Math.cos(a+.463)))/.39)**2)):0)
+     +(hearth?.075*face-.045*back-.154*Math.exp(-((Math.atan2(Math.sin(a+.63),Math.cos(a+.63))/.45)**2)):0);
     const parted=Math.exp(-((Math.atan2(Math.sin(a-.73),Math.cos(a-.73))/.110)**2))*Math.sin(Math.PI*v);
     const sweep=.0102*Math.exp(-((Math.atan2(Math.sin(a-.70),Math.cos(a-.70))/.74)**2))*Math.sin(Math.PI*v)**.74;
     const el=T.MathUtils.lerp(edge,Math.PI*.499,v);
     look.set(Math.sin(a)*Math.cos(el),Math.sin(el),Math.cos(a)*Math.cos(el));
     start.copy(origin).addScaledVector(look,.23);ray.set(start,look.clone().negate());
-    const hit=ray.intersectObject(sample,false)[0];
+    const hit=garnet?{point:garnetScalp(origin,look)}:ray.intersectObject(sample,false)[0];
     const swell=.0044*Math.exp(-((a-.91)**2)/.46)*Math.sin(Math.PI*v)*face;
     const fibers=.0012*Math.sin(13*a+8*v)*Math.sin(Math.PI*v);
     const crownLift=crop?.006*Math.exp(-(((v-.48)/.32)**2))*Math.exp(-((Math.atan2(Math.sin(a+.30),Math.cos(a+.30))/.86)**2)):0;
     const clipped=crop?T.MathUtils.smoothstep(sideAngle,.54,1.27)*(1-T.MathUtils.smoothstep(v,.12,.72)):0;
     const lift=Math.max(swept||waves||bob||half?.0039:.0012,.0009+.0046*Math.sin(Math.PI*.5*v)+.0016*face*v+swell+fibers+(braided?.002*Math.sin(12*a-9*v)*Math.sin(Math.PI*v)-.0035*center*Math.sin(Math.PI*v):bob?.0028*Math.sin(6*a+5*v)*Math.sin(Math.PI*v):sweep)
      +(quiff?.023*quiffLift:0)+(swept?(.019*fringe+.003*Math.cos(a-.35))*Math.sin(Math.PI*v)**.84-.0035*parted:0));
-    const clippedLift=T.MathUtils.lerp(lift+crownLift,.00055+.0012*v,clipped);
+    const curlCrown=bramCurl?.0084*Math.exp(-(((v-.47)/.24)**2))*Math.exp(-((partAngle/.82)**2)):0;
+    const clippedLift=T.MathUtils.lerp(lift+crownLift+curlCrown,.00055+.0012*v,clipped*(bramCurl?.82:1));
     const pt=(hit?hit.point:origin.clone().addScaledVector(look,.078)).addScaledVector(look,clippedLift);
     verts.push(pt.x,pt.y,pt.z);uv.push(u,v);
    }
@@ -869,12 +1239,14 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes,bodyKind){
    cropCache.set(id,cap);
   }
   const groom=new T.MeshPhysicalMaterial({
-   color:H.color,side:T.DoubleSide,roughness:locs?.83:braided||waves?.68:bob?.72:quiff?.64:knot?.69:swept?.66:.74,
+   color:garnetRope?H.color.clone().multiplyScalar(.63):hair==='Cinder cascade'?H.color.clone().multiplyScalar(.38):H.color,side:T.DoubleSide,roughness:locs?.83:braided||waves?.68:bob?.72:quiff?.64:knot?.69:swept?.66:.74,
    ior:1.44,specularIntensity:.39,specularColor:new T.Color(0xd3c2b0).lerp(H.color,.26),
-   anisotropy:locs?.12:.34,anisotropyRotation:Math.PI*.5,envMapIntensity:.56,
-   sheen:.23,sheenColor:shade(H.color.getHex(),1.36),sheenRoughness:.83
+   anisotropy:locs?.12:hair==='Crown ponytail'?.23:.34,anisotropyRotation:Math.PI*.5,envMapIntensity:hair==='Crown ponytail'?.31:.56,
+   sheen:hair==='Crown ponytail'?.17:.23,sheenColor:shade(H.color.getHex(),1.36),sheenRoughness:.83
   });
-  groom.alphaTest=silkGroom?.43:(crop||lowTie)?.003:.5;groom.alphaToCoverage=!crop&&!lowTie;
+  if(bramRidge)groom.color.lerp(new T.Color(0x4d3c28),.47);
+  if(hedgefell)groom.color.lerp(new T.Color(0x46352d),.42);
+  groom.alphaTest=garnetRope?.268:hair==='Marcel waves'?.34:silkGroom?.43:(crop||lowTie)?.003:.5;groom.alphaToCoverage=!crop&&!lowTie;
   if(crop||lowTie){groom.transparent=true;groom.side=T.FrontSide;groom.depthWrite=false;}
   groom.customProgramCacheKey=()=>'character-foundry-crop-weft12:'+hair+':'+greying;
   groom.onBeforeCompile=shader=>{
@@ -887,7 +1259,7 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes,bodyKind){
     float rootShade=smoothstep(.02,.70,foundryScalp.y);
     float slowly=.5+.5*sin(foundryScalp.x*221.294+sin(foundryScalp.x*47.)*.4);
     float fineBoundary=mix(.5,comb,antialias);
-    float edge=.004+.022*slowly+.013*fineBoundary;
+    float edge=${garnetRope?'.006+.006*slowly+.009*fineBoundary':hair==='Marcel waves'?'.002+.006*slowly+.005*fineBoundary':'.004+.022*slowly+.013*fineBoundary'};
     float rootPx=max(${silkGroom?'.028':'.0039'},.64*fwidth(foundryScalp.y));
     diffuseColor.a*=smoothstep(edge-rootPx,edge+rootPx,foundryScalp.y);
     ${lowTie?`
@@ -902,6 +1274,12 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes,bodyKind){
     `:''}
     float bundlePhase=foundryScalp.x*177.+1.9*sin(foundryScalp.y*6.1)+.46*sin(foundryScalp.x*45.);
     float strandMix=mix(.5,.5+.5*cos(bundlePhase*6.283185),1.-smoothstep(.23,.98,fwidth(bundlePhase)));
+    ${hair==='Marcel waves'?`
+    float partCenter=.935+.015*foundryScalp.y;
+    float partD=abs(foundryScalp.x-partCenter);
+    float partWidth=.0023*(1.-smoothstep(.53,.83,foundryScalp.y));
+    diffuseColor.a*=smoothstep(partWidth*.39,partWidth+.00085,partD);
+    `:''}
     float density=.73+.24*rootShade+.17*mix(.5,comb,antialias)+.13*strandMix;
     float work=.5+.5*sin(foundryScalp.x*194.78+foundryScalp.y*21.);
     diffuseColor.rgb*=density*(.97+.07*work);
@@ -941,7 +1319,7 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes,bodyKind){
     fleck=mix(fleck,.105,smoothstep(.47,1.23,deriv));
     float clipRoots=1.-smoothstep(.06,.43,foundryScalp.y-cutStart);
     float thinCoverage=.046+.30*fleck;
-    float fineFade=mix(thinCoverage,1.0,grow);
+    float fineFade=mix(thinCoverage,${hedgefell?'.70':'1.0'},grow);
     // Blend stripes out of the short growth, preserve directional
     // comb highlights within the longer part of the groom.
     diffuseColor.rgb*=mix(.94/(max(density,.25)*(.97+.07*work)),1.,1.-clipRoots*.80);
@@ -950,7 +1328,18 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes,bodyKind){
 
    `);
   };
+  if(hair==='Lamplight sweep'||hair==='Velvet sweep'){addLamplight(p,cap,H.color,hair==='Velvet sweep');return;}
+  if(flux){addFluxBob(p,cap,hue);return;}
+  if(hearth){addHearthTuck(p,cap);return;}
+  if(crossfall){addLioraCrossfall(p,cap,crownFlow);return;}
   mesh(p,cap.clone(),groom);
+  if(bramRidge){fitBramRidgeline(p,cap,groom);return;}
+  if(hedgefell){buildHedgefell(p,cap,groom);return;}
+  if(hair==='Meridian part'||hair==='Inkfall drape'){fitMeridianGroom(p,H,cap,surfaceZ,hair==='Inkfall drape');return;}
+  if(hair==='Bankside sweep'){addBanksideGroom(p,cap,H);return;}
+  if(hair==='Jade chignon'){addNariGroom(p,cap,H,surfaceZ);return;}
+  if(garnetRope){addGarnetBraid(p,cap,H.color);return;}
+  if(hair==='Cinder cascade'){addCinderCascade(p,cap,hue,garnet?(x,y)=>garnetPlane(1000*x,1000*y)/1000:surfaceZ);return;}
   if(hair==='Ribbon half-up'){
    const metal=new T.MeshPhysicalMaterial({color:0xc69b5b,metalness:.73,roughness:.34});
    const jewel=new T.MeshPhysicalMaterial({color:0xc2a0a3,roughness:.29,clearcoat:.46,metalness:.07});
@@ -963,6 +1352,9 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes,bodyKind){
    pin.position.set(-x+.0011,y-.0025,z+.0015);pin.scale.set(1,.76,.59);p.add(pin);
   }
 
+  if(hair==='Crown ponytail'){addHighPony(p,H,cap,surfaceZ);return;}
+  if(hair==='Marcel waves'){addRavenSilk(p,H,cap);return;}
+  if(hair==='Liora sweep'){addLioraGroom(p,cap,surfaceZ);return;}
   if(braided){addBraids(p,H,w);return;}
   if(waves||bob||half){addWaves(p,H,w,cap,{short:bob,halfUp:half,curtain:hair==='Silk curtain',ribbon:hair==='Ribbon half-up',fringeSurface:surfaceZ});return;}
   if(locs){addLocs(p,H,cap,w);return;}
@@ -978,16 +1370,19 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes,bodyKind){
     pt.copy(v0.fromBufferAttribute(P,a).lerp(v1.fromBufferAttribute(P,a+1),x-i)).lerp(v0.fromBufferAttribute(P,a+65).lerp(v1.fromBufferAttribute(P,a+66),x-i),y-j);
     n.copy(v0.fromBufferAttribute(N,a).lerp(v1.fromBufferAttribute(N,a+1),x-i)).lerp(v0.fromBufferAttribute(N,a+65).lerp(v1.fromBufferAttribute(N,a+66),x-i),y-j).normalize();
    };
-   for(let k=0;k<(quiff?155:swept?120:crop?249:156);k++){
+   for(let k=0;k<(bramCurl?290:quiff?155:swept?120:crop?249:156);k++){
     const rand=x=>((Math.sin(x*21.83)*18841.521)%1+1)%1;
     const key=k*7.191,origin=(rand(key)-.5)*(crop?.40:.65),root=(crop?.07:.036)+rand(key+1)*(crop?.59:.62);
     const reach=(quiff?.26:swept?.19:crop?.085:.12)+(crop?.16:.22)*rand(key+2),curl=(quiff?-.096:swept?-.10:crop?-.048:.040)+.040*rand(key+3),width=.00135+(crop?.00175:.0031)*rand(key+4);
     const lift=.00075+(quiff?.0027:.0019)*rand(key+5),base=verts.length/3,tint=.71+.41*rand(key+6);
     for(let j=0;j<=9;j++){
-     const t=j/9,center=origin+curl*t**1.34,v=root+reach*t,w=width*3.1*t*(1-t)+width*.12;
+     const t=j/9,wave=bramCurl?Math.sin(t*5.5+root*12)*Math.sin(t*Math.PI):0;
+     const center=origin+curl*t**1.34+wave*.018*(.4+.6*rand(key+16))- (bramCurl?.052*t:0);
+     const v=root+(reach+(bramCurl?.088:0))*t+wave*.035;
+     const w=width*(3.1*t*(1-t)+.12)*(bramCurl?(.63+.95*rand(key+19))*(1-.91*t**4):1);
      for(let i=-1;i<=1;i++){
       locate(center+i*w,v);
-      const loft=(.00021+lift*(1-i*i*.47)*Math.sin(t*Math.PI)**1.12);
+      const loft=.00021+(lift+(bramCurl?.0034*(.4+.6*rand(key+20)):0))*(1-i*i*.47)*Math.sin(t*Math.PI)**1.12;
       pt.addScaledVector(n,loft);verts.push(...pt.toArray());
       const c=tint*(1-i*i*.22);color.push(c,c,c);
      }
@@ -1009,16 +1404,18 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes,bodyKind){
 // Bind the contiguous clavicle, deltoid, elbow and wrist skin to
 // our common equipment pivots. Segment remapping brings the source
 // A-pose onto the same sockets as the original wardrobe rig.
-let neckPairs;
+let neckPairs,seraLongShoulder;
 const patternCache=new WeakMap();
-function anatomicalUpper(spine,mat,b,L,arms,gloveMat,covered,sleeveMat,shortSleeve,head,fullShoulder=false,openCollar=false,explicitSleeve=false,underarmGusset=false){
- const data=upperReference.positions,index=upperReference.indices,sculpt=(b.feminine?femaleMorph:maleMorph).positions;
+function anatomicalUpper(spine,mat,b,L,arms,gloveMat,covered,sleeveMat,shortSleeve,head,fullShoulder=false,openCollar=false,explicitSleeve=false,underarmGusset=false,coveredChestYoke=false,coverVesperShoulder=false,stratosHip=false,choirCollar=false,raveneSeam=false,meridianArmscye=false,veyraWeld=false,heronWeld=false,courierWeld=false,inkpetalWeld=false){
+ const nativeSculpt=(b.feminine?femaleMorph:maleMorph).positions;
+ const upperStudy=(b.longRider||b.valeRunner||b.breakwaterFrame||b.estuaryFrame||b.duelist&&fullShoulder)?(seraLongShoulder??=refineShoulder(upperReference,nativeSculpt)):null;
+ const data=upperStudy?.positions??upperReference.positions,index=upperStudy?.indices??upperReference.indices,sculpt=upperStudy?.sculpt??nativeSculpt;
  const count=data.length/3,vertex=new Float32Array(data.length),nails=new Float32Array(count),weights=[],locals=[];
  const names=['shaft','hinge','palm'];
  const torsoPoint=(x,y,z)=>{
   const hy=.489+y,f=1-T.MathUtils.smoothstep(hy,.282,.345);
   const hips=1-T.MathUtils.smoothstep(hy,.031,.13),chest=T.MathUtils.smoothstep(hy,.12,.22);
-  const ratio=hips*(b.hip/.155)+(1-hips)*(b.waist/.137)*(.86-.44*chest)+(1-hips)*(b.chest/.202)*(.14+.44*chest);
+  const ratio=b.harborClimber?harborWidth(hy,b):b.breakwaterFrame?breakwaterWidth(hy,b):b.estuaryFrame?estuarySection(hy,b):b.valeRunner?valeWidth(hy,b):hips*(b.hip/.155)+(1-hips)*(b.waist/.137)*(.86-.44*chest)+(1-hips)*(b.chest/.202)*(.14+.44*chest);
   const ax=Math.abs(x);
   // Blend the waist into the side of the rib cage. The widest-to-
   // narrowest transition is distributed up the torso instead of
@@ -1070,8 +1467,15 @@ function anatomicalUpper(spine,mat,b,L,arms,gloveMat,covered,sleeveMat,shortSlee
   const dorsal=back*((b.feminine?.0045:.0075)*medialBlade+.0035*lumbar-.0026*spineWay+.0034*lowerTrap+.0048*lat*tone+.0029*teresRise);
 
   const [shoulderX,shoulderY,shoulderZ]=shoulderShape(x,hy,z,(b.feminine?.78:1.0)*(covered?.80:1));
-  return new T.Vector3(x*(1+f*(ratio-1))*(1-deltoid*.019)+Math.sign(x)*(.0029*oblique*tone+torsoMass)+shoulderX,
-   .489*L+y*(1+f*(L-1))-shoulderSlope+shoulderY,.012+z*(1+f*(b.depth-.985))+relief-dorsal+shoulderZ);
+  const [athleticX,athleticZ,athleticY=0]=b.bodyStudy==='sera-dancer'?dancerTorso(x,hy,z,covered,b.longRider):[0,0];
+  const nacreShape=b.breakwaterFrame?breakwaterTorso(x,hy,z,L):b.estuaryFrame?estuaryCore(x,hy,z,L):b.valeRunner?valeTorso(x,hy,z,L):b.bodyStudy==='nacre-fencer'?fitNacreFigure(x,hy,z,covered,b.duelist):[0,0,0];
+  const figure=b.bodyStudy==='ravene-figure'?raveneTorso(x,hy,z,covered,b.vigil):[0,0,0];
+  const watch=b.harborClimber?harborTorso(x,hy,z,L):b.bodyStudy==='bram-watchframe'?watchframeTorso(x,hy,z,covered):[0,0,0];
+  const crosswind=b.crosswind?crosswindTorso(x,hy,z,L):[0,0,0];
+  const sample=new T.Vector3(crosswind[0]+watch[0]+figure[0]+nacreShape[0]+athleticX+x*(1+f*(ratio-1))*(1-deltoid*.019)+Math.sign(x)*(.0029*oblique*tone+torsoMass)+shoulderX,
+   crosswind[1]+watch[1]+figure[1]+nacreShape[1]+.489*L+y*(1+f*(L-1))-shoulderSlope+shoulderY+athleticY,crosswind[2]+watch[2]+figure[2]+nacreShape[2]+.012+z*(1+f*(b.depth-.985))+relief-dorsal+shoulderZ+athleticZ);
+  if(b===BODIES.Nari){const delta=nariPelvisDelta(sample.x,sample.y,sample.z,L);sample.x+=delta[0];sample.y+=delta[1];sample.z+=delta[2];}
+  return sample;
  };
  const convert=(x,y,z)=>new T.Vector3(x*.100,(y-7.15)*.084,(z-.61)*.092);
  const rigs=arms.map(({s,arm,fore,hand})=>{
@@ -1081,7 +1485,7 @@ function anatomicalUpper(spine,mat,b,L,arms,gloveMat,covered,sleeveMat,shortSlee
   const down=new T.Vector3(0,-1,0);
   return {a,e,w,segments:names.map((name,i)=>{
    const axis=i===0?axis0:axis1,realLength=i===0?len0:len1;
-   return {name,origin:[a,e,w][i],axis,q:new T.Quaternion().setFromUnitVectors(axis,down),length:i===0?.237*L:i===1?.213*L:realLength*.87,realLength,node:[arm,fore,hand][i]};
+   return {name,origin:[a,e,w][i],axis,q:new T.Quaternion().setFromUnitVectors(axis,down),length:i===0?(b.upperArmLength??.237)*L:i===1?.213*L:realLength*.87,realLength,node:[arm,fore,hand][i]};
   })};
  });
  const rest=new T.Vector3();
@@ -1119,7 +1523,8 @@ function anatomicalUpper(spine,mat,b,L,arms,gloveMat,covered,sleeveMat,shortSlee
     const profile=k===0?(.045-.13*Math.max(0,b.arm/.058-1)):.037;
     off.x*=1-strength*band*(k===0?.033:.016);
     off.z*=1+strength*profile*band;
-    const [shapedX,shapedZ]=armForm(off.x,off.z,k,along/s.realLength,h?1:-1,b.arm/.058,covered);
+    const [ax,az]=armForm(off.x,off.z,k,along/s.realLength,h?1:-1,b.arm/.058,covered);
+    const [shapedX,shapedZ]=b.harborClimber?harborArm(ax,az,k,along/s.realLength,h?1:-1,L,covered):b.bodyStudy==='bram-watchframe'?watchframeArms(ax,az,k,along/s.realLength):[ax,az];
     off.x=shapedX;off.z=shapedZ;
    }
    return off.toArray();
@@ -1133,16 +1538,126 @@ function anatomicalUpper(spine,mat,b,L,arms,gloveMat,covered,sleeveMat,shortSlee
   weights.push({h,rw});
  }
  const skinIndex=[],gloveIndex=[],sleeveIndex=[];
- const sleeveField=shortSleeve&&sleeveMat?weights.map(({rw},i)=>
+ // Clip Ivara's shoulder facing to the neckline instead of assigning
+ // whole triangles. The interpolated edge follows the arm in motion.
+ const ivaraNeck=!shortSleeve&&(b===BODIES.Ivara||b.terraceDancer)&&sleeveMat&&fullShoulder;
+ const vermilionSaddle=ivaraNeck&&sleeveMat.userData.vermilionSaddle;
+ const farstepSleeve=sleeveMat?.userData.farstepSleeve===true,bowfieldSleeve=sleeveMat?.userData.bowfieldSleeve===true,coppergateSleeve=sleeveMat?.userData.coppergateSleeve===true;
+ const biasRaglan=farstepSleeve||bowfieldSleeve||coppergateSleeve||sleeveMat?.userData.vesperRaglan===true;
+ const citadel=sleeveMat?.userData.citadelGather===true;
+ const keelcourt=sleeveMat?.userData.keelcourt===true;
+ const graystep=citadel||keelcourt||sleeveMat?.userData.graystep===true;
+ const sleeveField=graystep?weights.map(({rw},i)=>{
+  const [x,y,z]=locals[i][0],wrist=choirWristAxis(locals[i][1][1],locals[i][2][1],locals[i][3][1],rw,L);
+  return graystepMask(x,y,z,rw[1]+rw[2],wrist,L);
+   }):(farstepSleeve||bowfieldSleeve||coppergateSleeve)?weights.map(({rw},i)=>{
+  const [x,y,z]=locals[i][0],wrist=choirWristAxis(locals[i][1][1],locals[i][2][1],locals[i][3][1],rw,L);
+  return coppergateSleeve?coppergateSleeveCut(x,y,z,rw[1]+rw[2],wrist,L,sleeveMat.userData.saddleLayer):
+   (bowfieldSleeve?bowfieldSleeveCut:farstepSleeveCut)(x,y,z,rw[1]+rw[2],wrist,L);
+ }):choirCollar?sleeveMat&&weights.map(({rw},i)=>choirNeckOwnership(...locals[i][0],L,rw,choirWristAxis(locals[i][1][1],locals[i][2][1],locals[i][3][1],rw,L))):vermilionSaddle?weights.map(({rw},i)=>{
+  const [x,y,z]=locals[i][0],a=Math.atan2(x,z-.015),front=Math.max(0,Math.cos(a));
+  const high=(.398-.038*front**4+.005*Math.max(0,-Math.cos(a)))*L;
+  const wrist=choirWristAxis(locals[i][1][1],locals[i][2][1],locals[i][3][1],rw,L);
+  return Math.min(Math.max(Math.min(high-y,y-.213*L),(1-rw[0]-.46)*.14),wrist+.210*L);
+ }):ivaraNeck?weights.map(({rw},i)=>{
+  const x=Math.abs(data[3*i]),y=.489+data[3*i+1];
+  const face=Math.max(-1,Math.min(1,data[3*i+2]/.084));
+  const neckEdge=.078+.013*Math.max(0,face)+.035*Math.max(0,(.35-y)/.12);
+  return Math.max(rw[1]+rw[2]-.54,Math.min((x-neckEdge)*8,(y-.231)*7,(.399-y)*7));
+ }):veyraWeld?weights.map(({rw},i)=>{
+  const x=Math.abs(data[3*i]),y=.489+data[3*i+1],z=data[3*i+2];
+  const edge=.092+.014*T.MathUtils.smoothstep(z,-.03,.08)-.012*Math.exp(-(((y-.327)/.049)**2));
+  const saddle=Math.min((x-edge)*10,(y-.22)*9);
+  // The rear facing and the sleeve use this same skinned surface.
+  // Its bounded overlap fills the two collar notches without raising the seam
+  // or claiming the exposed nape/neckline.
+  const facing=Math.min((x-.054)*11,(.393-y)*10,(y-.307)*10,(-z-.019)*10);
+  const wrist=choirWristAxis(locals[i][1][1],locals[i][2][1],locals[i][3][1],rw,L);
+  return Math.min(Math.max(saddle,facing,rw[1]+rw[2]-.44),(wrist+.198*L)*11);
+ }):meridianArmscye?weights.map(({rw},i)=>{
+  // Cloth shares the same animated topology at the anatomical
+  // sleeve seam; an interpolated contour replaces jagged triangle ownership.
+  const x=Math.abs(data[3*i]),y=.489+data[3*i+1],z=data[3*i+2];
+  const edge=.091+.006*T.MathUtils.smoothstep(z,.015,.085)-.012*Math.exp(-(((y-.314)/.052)**2));
+  if(biasRaglan)return raglanCut(x,y,z,rw[1]+rw[2],choirWristAxis(locals[i][1][1],locals[i][2][1],locals[i][3][1],rw,L),L);
+  const shoulder=Math.min((x-edge)*10,(y-.211)*11);
+  return Math.max(shoulder,(rw[1]+rw[2]-.43)*1.25);
+ }):raveneSeam?weights.map(({rw},i)=>{
+  const x=Math.abs(data[3*i]),y=.489+data[3*i+1],z=data[3*i+2];
+  // Mesh ownership at the dressmaker's armscye. Front is slightly
+  // deeper than back; central skin and the existing neckline stay open.
+  const edge=.113-.021*Math.exp(-(((y-.322)/.052)**2))+
+     .013*T.MathUtils.smoothstep(z,-.005,.081);
+  const yoke=Math.min((x-edge)*8,(y-.212)*8);
+  return Math.min(Math.max(yoke,rw[1]+rw[2]-.41),(locals[i][2][1]+.206*L)*10);
+ }):heronWeld?weights.map(({rw},i)=>{
+  const x=Math.abs(data[3*i]),y=.489+data[i*3+1],z=data[3*i+2];
+  // A rounded raglan line follows the broad arm, with enough shoulder
+  // coverage to meet the jacket body and tuck inside the bias cuff.
+  const edge=.106+.018*T.MathUtils.smoothstep(z,-.034,.095)-.015*Math.exp(-(((y-.335)/.047)**2));
+  const saddle=Math.min((x-edge)*10,(y-.200)*9);
+  const edgeBack=.020+.020*T.MathUtils.smoothstep(y,.391,.437);
+  const rearCutoff=.065-.075*T.MathUtils.smoothstep(y,.372,.445);
+  const backing=Math.min((x-edgeBack)*12,(.453-y)*11,(y-.224)*9,(rearCutoff-z)*9);
+  const wrist=choirWristAxis(locals[i][1][1],locals[i][2][1],locals[i][3][1],rw,L);
+  return Math.min(Math.max(saddle,backing,rw[1]+rw[2]-.425),(wrist+.202*L)*12);
+ }):courierWeld?weights.map(({rw},i)=>{
+  const x=Math.abs(data[i*3]),y=.489+data[i*3+1],z=data[i*3+2];
+  const edge=.113+.012*T.MathUtils.smoothstep(z,-.018,.082)-.015*Math.exp(-(((y-.323)/.057)**2));
+  const shoulder=Math.min((x-edge)*10,(y-.201)*9);
+  const wrist=choirWristAxis(locals[i][1][1],locals[i][2][1],locals[i][3][1],rw,L);
+  return Math.min(Math.max(shoulder,rw[1]+rw[2]-.425),(wrist+.206*L)*11);
+ }):inkpetalWeld?weights.map(({rw},i)=>{
+  const [x,y,z]=locals[i][0],u=Math.atan2(x,z-.015),f=Math.max(0,Math.cos(u));
+  const late=T.MathUtils.smoothstep(Math.abs(x),.079,.141);
+  const rim=(.349-.029*f**4+.012*Math.max(0,-Math.cos(u))+.061*late)*L;
+  const shoulder=Math.min((Math.abs(x)-.064+.015*f)*13,(rim-y)*12,(y-.199*L)*11);
+  const backing=Math.min((Math.abs(x)-.038)*12,(.421*L-y)*12,(y-.246*L)*12,(.034-z)*12);
+  const wrist=choirWristAxis(locals[i][1][1],locals[i][2][1],locals[i][3][1],rw,L);
+  return Math.min(Math.max(shoulder,backing,(1-rw[0]-.44)*.18),(wrist+.207*L)*10);
+ }):shortSleeve&&sleeveMat?weights.map(({rw},i)=>
   shortSleeveField(rw[1],rw[1]+rw[2],data[i*3],.489+data[i*3+1],locals[i][1][1],L,fullShoulder)
  ):null;
  const sleeveSeam=sleeveField?splitSleeveEdges(sleeveField,count):null;
- const cutPoints=sleeveSeam?.points??[];
+ const rearCut=mat.userData.inkpetalWaist?splitSleeveEdges(locals.map(([core],i)=>inkpetalWaistOwner(...core,weights[i].rw[0],L)),count):null;
+ const cutPoints=sleeveSeam?.points??rearCut?.points??[];
+ const saddlewrap=gloveMat?.userData.saddlewrap===true;
+ const tideweave=gloveMat?.userData.tideweave===true,willow=gloveMat?.userData.willowGrip===true,blackberry=gloveMat?.userData.blackberryDress===true, handMask=tideweave?tideweaveMask:willow?willowGripMask:blackberry?blackberryMask:saddlewrapMask;
+ const riverCutAxis=gloveMat?.userData.riverTideweave?locals.map((p,i)=>choirWristAxis(p[1][1],p[2][1],p[3][1],weights[i].rw,L)):null;
+ const riverCuts=riverCutAxis?splitRiverTideweave(riverCutAxis,L):null,riverRegions=[[],[],[]];
+ const handField=(saddlewrap||tideweave||willow||blackberry)?locals.map((p,i)=>{
+  const {h,rw}=weights[i],raw=data[i*3],z=data[i*3+2],y=data[i*3+1];
+  const grip=T.MathUtils.smoothstep(Math.abs(raw),.365,.407)*Math.max(T.MathUtils.smoothstep(z,.077,.125),1-T.MathUtils.smoothstep(y,-.412,-.379));
+  if(riverCutAxis&&rw[0]<.16&&riverCutAxis[i]<-.13*L)return TIDEWEAVE_CUFF*L-riverCutAxis[i];
+  if(tideweave||willow||blackberry){
+   const axis=choirWristAxis(p[1][1],p[2][1],p[3][1],rw,L);
+   return handMask(...p[3],h?1:-1,L,1+.40*(b.arm/.058-1),Math.max(rw[3],grip),axis,blackberry?(gloveMat.userData.blackberryTurn??0):0);
+  }
+  return handMask(...p[3],h?1:-1,L,1+.40*(b.arm/.058-1),Math.max(rw[3],grip));
+ }):null;
+ const handCut=handField?splitSleeveEdges(handField,count):null;
+ const handSkin=[];
+ const relaxChoir=choirCollar||vermilionSaddle?bindChoirCrown(locals,sleeveField,index,L):null;
+ const choirEase=choirCollar?locals.map((v,i)=>[0,1].map(p=>choirSleeveEase(v[p+1],weights[i].rw,sleeveField[i],L,p,weights[i].h?1:-1))):null;
+ const insideWaist=[];
  for(let j=0;j<index.length;j+=3){
   const tri=[index[j],index[j+1],index[j+2]];
   const behindTorso=tri.every(i=>{const y=.489+data[3*i+1];return weights[i].rw[0]>.94&&y>.032&&y<(openCollar?.216:.273);});
-  if(covered&&behindTorso)continue;
-  if(explicitSleeve&&tri.every(i=>sewnSleeveOwnsVertex(weights[i].rw,locals[i][2][1],L)))continue;
+  // On the closed Night Heron yoke, the garment owns the central
+  // chest polygons. The neck and deltoid remain shaped by the skin.
+  const hiddenYoke=coveredChestYoke&&tri.every(i=>{const x=Math.abs(data[3*i]),y=.489+data[3*i+1],z=data[3*i+2];return weights[i].rw[0]>.80&&x<.147&&y>.18&&y<.324&&z>.034;});
+  const hiddenUnderStratos=stratosHip&&tri.every(i=>weights[i].rw[0]>.877&&Math.abs(data[3*i])<.207&&.489+data[3*i+1]<.138);
+  const behindInkpetal=inkpetalWeld&&tri.every(i=>{
+   const [x,y,z]=locals[i][0];
+   return weights[i].rw[0]>.79&&y<.151*L&&y>-.045*L&&(Math.abs(x)>.065||z<.023);
+  });
+   if(mat.userData.cairnlineLower&&tri.every(i=>weights[i].rw[0]>.87&&locals[i][0][1]<.065*L))continue;
+  if(mat.userData.evenrill&&tri.every(i=>{const [x,y,z]=locals[i][0],a=Math.atan2(x,z-.015);return (weights[i].rw[0]>.71&&y<.082*L)||(weights[i].rw[0]>.84&&y<evenrillRim(a,L)-.027*L);}))continue;
+  const underFarstepTrousers=(farstepSleeve||bowfieldSleeve||coppergateSleeve)&&tri.every(i=>weights[i].rw[0]>.79)&&tri.some(i=>locals[i][0][1]<.055*L);
+  if(underFarstepTrousers||hiddenUnderStratos||behindInkpetal||(covered&&!graystep&&(behindTorso||hiddenYoke)))continue;
+  if(!raveneSeam&&!choirCollar&&!heronWeld&&!courierWeld&&!inkpetalWeld&&explicitSleeve&&tri.every(i=>coveredChestYoke?
+   (weights[i].rw[1]+weights[i].rw[2]>.73&&weights[i].rw[3]<.21&&locals[i][2][1]>-.183*L):
+   sewnSleeveOwnsVertex(weights[i].rw,locals[i][2][1],L)))continue;
   const palm=tri.reduce((n,i)=>{
    const x=Math.abs(data[i*3]),y=data[i*3+1],z=data[i*3+2];
    // The thumb angles inward in the source pose; it mustn't fall
@@ -1151,10 +1666,14 @@ function anatomicalUpper(spine,mat,b,L,arms,gloveMat,covered,sleeveMat,shortSlee
    return n+Math.max(weights[i].rw[3],grip);
   },0)/3;
   const sleeve=tri.reduce((sum,i)=>sum+weights[i].rw[1]+weights[i].rw[2],0)/3;
-  if(gloveMat&&palm>.28)gloveIndex.push(...tri);
-  else if(sleeveSeam&&palm<.52){sleeveSeam.triangle(tri,sleeveIndex,skinIndex);}
+  if(riverCuts&&tri.every(i=>weights[i].rw[0]<.16)&&tri.some(i=>riverCutAxis[i]<-.146*L)){riverCuts.triangle(tri,riverRegions);continue;}
+  if(handCut&&((tideweave||willow||blackberry)?tri.some(i=>handField[i]>0):palm>.27))handCut.triangle(tri,gloveIndex,handSkin);
+  else if(gloveMat&&!handCut&&palm>.28)gloveIndex.push(...tri);
+  // A non-gloved native sleeve uses the exact interpolated wrist cross-cut.
+  // A centroid palm threshold would skip whole triangles and sawtooth the hem.
+  else if(sleeveSeam&&(palm<.52||((graystep||farstepSleeve||bowfieldSleeve||coppergateSleeve||choirCollar||vermilionSaddle||veyraWeld||heronWeld||courierWeld||inkpetalWeld)&&(!gloveMat||tideweave||willow||blackberry)))){sleeveSeam.triangle(tri,sleeveIndex,skinIndex);}
   else if(sleeveMat&&palm<.52){
-   const shoulderClosure=fullShoulder&&tri.every(i=>{
+   const shoulderClosure=(b!==BODIES.Vesper||coverVesperShoulder)&&fullShoulder&&tri.every(i=>{
     const y=.489+data[i*3+1],x=Math.abs(data[i*3]);
     return x>.066&&y>.257&&y<.382;
    });
@@ -1162,14 +1681,66 @@ function anatomicalUpper(spine,mat,b,L,arms,gloveMat,covered,sleeveMat,shortSlee
     const y=.489+data[i*3+1],x=Math.abs(data[i*3]);
     return x>.109&&y>.174&&y<.305;
    });
-   if(sleeve>.54||shoulderClosure||gusset)sleeveIndex.push(...tri);else skinIndex.push(...tri);
+   if(sleeve>.54||shoulderClosure||gusset)sleeveIndex.push(...tri);else if(rearCut){rearCut.triangle(tri,insideWaist,skinIndex);insideWaist.length=0;}else skinIndex.push(...tri);
   }
+  else if(rearCut){rearCut.triangle(tri,insideWaist,skinIndex);insideWaist.length=0;}
   else skinIndex.push(...tri);
+ }
+ if(handCut){
+  const offset=cutPoints.length;
+  for(let i=0;i<gloveIndex.length;i++)if(gloveIndex[i]>=count)gloveIndex[i]+=offset;
+  for(const k of handSkin)skinIndex.push(k<count?k:k+offset);
+  cutPoints.push(...handCut.points);
+ }
+ if(riverCuts){
+  const offset=cutPoints.length;
+  for(const [target,part] of [[gloveIndex,riverRegions[0]],[skinIndex,riverRegions[1]],[sleeveIndex,riverRegions[2]]])
+   for(const k of part)target.push(k<count?k:k+offset);
+  cutPoints.push(...riverCuts.points);
  }
  const positions=cutPoints.length?new Float32Array(3*(count+cutPoints.length)):vertex;
  const nailBed=cutPoints.length?new Float32Array(count+cutPoints.length):nails;
  if(cutPoints.length)nailBed.set(nails);
  const g=new T.BufferGeometry().setAttribute('position',new T.BufferAttribute(positions,3)).setAttribute('nailBed',new T.BufferAttribute(nailBed,1));
+ if(mat.userData.fittedDancerBase){
+  const restCloth=new Float32Array(positions.length);restCloth.set(data);
+  g.setAttribute('dancerBind',new T.BufferAttribute(restCloth,3));fitDancerBase(mat);
+ }
+ if(courierWeld){bindCourierRest(g,locals.map(x=>x[0]),cutPoints);if(!mat.userData.sablepoint)fitCourierCloth(mat,L);}
+ if(biasRaglan){
+  const biasRest=new Float32Array(positions.length);
+  for(let i=0;i<count;i++)biasRest.set(locals[i][0],i*3);
+  for(let i=0;i<cutPoints.length;i++){
+   const [a,b,t]=cutPoints[i];for(let j=0;j<3;j++)biasRest[(count+i)*3+j]=T.MathUtils.lerp(biasRest[3*a+j],biasRest[3*b+j],t);
+  }
+  g.setAttribute('raglanRest',new T.BufferAttribute(biasRest,3));bindRaglanTwill(sleeveMat,L);
+ }
+ if(handCut){
+  const rest=new Float32Array(positions.length);
+  for(let i=0;i<count;i++)rest.set(locals[i][3],i*3);
+  for(let i=0;i<cutPoints.length;i++){
+   const [a,b,f]=cutPoints[i];for(let j=0;j<3;j++)rest[(count+i)*3+j]=T.MathUtils.lerp(rest[3*a+j],rest[3*b+j],f);
+  }
+  g.setAttribute('saddleRest',new T.BufferAttribute(rest,3));
+  if(tideweave){
+   const distance=new Float32Array(positions.length/3);distance.set(handField);
+   for(let i=0;i<cutPoints.length;i++){const [a,b,f]=cutPoints[i];distance[count+i]=T.MathUtils.lerp(handField[a],handField[b],f);}
+   g.setAttribute('tideBoundary',new T.BufferAttribute(distance,1));tideweaveMaterial(gloveMat,L,1+.40*(b.arm/.058-1));
+  }else if(willow){
+   const side=new Float32Array(positions.length/3);
+   for(let i=0;i<count;i++)side[i]=weights[i].h?1:-1;
+   for(let i=0;i<cutPoints.length;i++)side[count+i]=side[cutPoints[i][0]];
+   g.setAttribute('willowSide',new T.BufferAttribute(side,1));
+   const boundary=new Float32Array(positions.length/3);boundary.set(handField);
+   for(let i=0;i<cutPoints.length;i++){const [a,b,t]=cutPoints[i];boundary[count+i]=T.MathUtils.lerp(handField[a],handField[b],t);}
+   g.setAttribute('willowBoundary',new T.BufferAttribute(boundary,1));
+  }else if(blackberry){
+   const dist=new Float32Array(positions.length/3),w=1+.40*(b.arm/.058-1);
+   for(let i=0;i<count;i++){const p=locals[i],{h,rw}=weights[i],axis=choirWristAxis(p[1][1],p[2][1],p[3][1],rw,L);dist[i]=blackberryWrist(...p[3],h?1:-1,L,w,axis,gloveMat.userData.blackberryTurn??0);}
+   for(let i=0;i<cutPoints.length;i++){const [a,b,t]=cutPoints[i];dist[count+i]=T.MathUtils.lerp(dist[a],dist[b],t);}
+   g.setAttribute('blackberryWrist',new T.BufferAttribute(dist,1));
+  }else saddlewrapMaterial(gloveMat,L);
+ }
  const sections=[[mat,skinIndex]];
  if(gloveMat)sections.push([gloveMat,gloveIndex]);
  if(sleeveMat)sections.push([sleeveMat,sleeveIndex]);
@@ -1177,12 +1748,26 @@ function anatomicalUpper(spine,mat,b,L,arms,gloveMat,covered,sleeveMat,shortSlee
  let start=0;
  for(const [i,[,idx]] of sections.entries()){g.addGroup(start,idx.length,i);start+=idx.length;}
  mesh(spine,g,sections.map(([material])=>material));
+ const willowFrame=willow?bindWillowPads(spine,g,gloveIndex,L,1+.40*(b.arm/.058-1)):blackberry?bindBlackberrySilk(spine,g,gloveIndex,L):null;
+ const cairnlineSurface=mat.userData.cairnline?new T.BufferGeometry().setAttribute('position',g.attributes.position).setIndex(new T.BufferAttribute(index,1)):null;
+ const cairnlineRig=cairnlineSurface?bindCairnline({spine,geometry:cairnlineSurface,index,L,raglan:mat.userData.cairnlineRaglan,chart:locals.map(([core],i)=>{
+  const rw=weights[i].rw;
+  return [...core,rw[1]+rw[2],choirWristAxis(locals[i][1][1],locals[i][2][1],locals[i][3][1],rw,L),rw[3]];
+ })}):null;
+ const weltRig=citadel?bindCitadelGather(spine,g,L,arms):keelcourt?bindKeelUpper(spine,g,L):graystep?bindGraystepWelt(spine,g,L):null;
  neckPairs??=matchNeckBoundary(referenceHead,referenceIndices,upperReference.positions,upperReference.indices);
  const neckJoin=joinNeck(head,g,neckPairs);
  const softenJointSurface=bindJointSurface(data,index);
+ const seraCrown=stratosHip?bindSeraShoulderFlow(data,index):null;
  const tmp=new T.Vector3(),blend=new T.Vector3(),mats=[[],[]];
  let poseKey='';
- return {tailor(){
+ let choirCut;
+ return {skinGeometry:g,collarPattern(){
+  if(!choirCollar)return undefined;
+  const headSurface=head.userData.neckSurface,live=headSurface?.attributes.position;
+  choirCut??=draftChoirNeck(locals.map(([core],i)=>weights[i].rw[0]>.66?core:null),index,live?.array,headSurface?.index?.array,head.position.y,head.position.z,L);
+  return choirCut;
+ },tailor(){
   let shape=patternCache.get(b);
   if(!shape){
    const samples=locals.map(([core],i)=>weights[i].rw[0]>.81?core:null);
@@ -1193,8 +1778,8 @@ function anatomicalUpper(spine,mat,b,L,arms,gloveMat,covered,sleeveMat,shortSlee
    patternCache.set(b,shape);
   }
   return shape;
- },frame(){
-  const key=arms.map(({arm,fore,hand})=>[arm.rotation.x,arm.rotation.y,arm.rotation.z,fore.rotation.x,fore.rotation.y,fore.rotation.z,hand.rotation.x,hand.rotation.y,hand.rotation.z].join('/')).join(':');
+ },frame(grip=0){
+  const key=grip+':'+arms.map(({arm,fore,hand})=>[arm.rotation.x,arm.rotation.y,arm.rotation.z,fore.rotation.x,fore.rotation.y,fore.rotation.z,hand.rotation.x,hand.rotation.y,hand.rotation.z].join('/')).join(':')+(head?.userData.softNeckJoin?':'+head.quaternion.toArray().join('/'):'' );
   if(key===poseKey)return;poseKey=key;
   for(let h=0;h<2;h++){
    const [a,b,c]=rigs[h].segments.map(x=>x.node);a.updateMatrix();b.updateMatrix();c.updateMatrix();
@@ -1204,12 +1789,43 @@ function anatomicalUpper(spine,mat,b,L,arms,gloveMat,covered,sleeveMat,shortSlee
    const {h,rw}=weights[i],v=locals[i];blend.fromArray(v[0]).multiplyScalar(rw[0]);
    for(let k=1;k<4;k++)if(rw[k]>.00001){
     tmp.fromArray(v[k]);
-    if(k===3)curlDigit(tmp,L,h?1:-1,arms[h].hand.rotation.x);
+    if(choirEase&&k<3){const [x,y,z]=choirEase[i][k-1];tmp.x+=x;tmp.y+=y;tmp.z+=z;}
+    if(k===3){
+     if(handCut&&rw[3]>.72){
+      const w=handMask(tmp.x,tmp.y,tmp.z,h?1:-1,L,1+.40*(b.arm/.058-1),rw[3]);
+      const raised=blackberry?.00074:willow?.00085:(tideweave?tideweaveRelief:saddleWrapRelief)(tmp.x,tmp.y,tmp.z,h?1:-1,L,1+.40*(b.arm/.058-1),rw[3]);
+      tmp.x+=Math.sign(tmp.x+.022*(h?1:-1))*raised*T.MathUtils.smoothstep(w,0,.007);
+     }
+     curlDigit(tmp,L,h?1:-1,arms[h].hand.rotation.x,tideweave||willow||blackberry?grip:0);
+    }
     tmp.applyMatrix4(mats[h][k-1]);blend.addScaledVector(tmp,rw[k]);
    }
    blend.toArray(vertex,i*3);
   }
-  softenJointSurface(vertex);
+  softenJointSurface(vertex);relaxChoir?.(vertex);seraCrown?.(vertex);
+  if(biasRaglan||graystep)for(let i=0;i<count;i++){
+   const base=3*i,{h,rw}=weights[i],arm=rw[1]+rw[2],hinge=locals[i][2][1];
+   const [x,y,z]=graystep?graystepShoulder(vertex[base],vertex[base+1],vertex[base+2],arm,L):raglanEase(vertex[base],vertex[base+1],vertex[base+2],arm,hinge,arms[h].fore.rotation.x,L);
+   vertex[base]+=x;vertex[base+1]+=y;vertex[base+2]+=z;
+  }
+  if(cairnlineRig)for(let i=0;i<count;i++){
+   const k=i*3,x=Math.abs(vertex[k])/L,y=vertex[k+1]/L;
+   const cap=T.MathUtils.smoothstep(x,.095,.168)*(1-T.MathUtils.smoothstep(x,.213,.249))
+    *T.MathUtils.smoothstep(y,.276,.327)*(1-T.MathUtils.smoothstep(y,.375,.423));
+   vertex[k+1]-=.0128*L*cap;
+  }
+  if(vermilionSaddle){
+   // Shape the real deforming sleeve head; no cap mesh. Take out the
+   // horizontal shelf below each clavicle before sealing bias-cut edges.
+   for(let i=0;i<count;i++){
+    const k=3*i,x=vertex[k],ay=vertex[k+1]/L;
+    const ax=Math.abs(x),outer=T.MathUtils.smoothstep(ax,.081,.185);
+    const crown=T.MathUtils.smoothstep(ay,.267,.341)*(1-T.MathUtils.smoothstep(ay,.389,.405));
+    const gate=outer*crown*(1-T.MathUtils.smoothstep(ax,.228,.271));
+    vertex[k+1]-=.020*L*gate;
+    vertex[k]-=Math.sign(x)*.0065*gate;
+   }
+  }
   if(cutPoints.length){
    positions.set(vertex);
    for(let i=0;i<cutPoints.length;i++){
@@ -1217,7 +1833,7 @@ function anatomicalUpper(spine,mat,b,L,arms,gloveMat,covered,sleeveMat,shortSlee
     for(let j=0;j<3;j++)positions[to+j]=vertex[3*a+j]*(1-f)+vertex[3*b+j]*f;
    }
   }
-  neckJoin?.seal();g.attributes.position.needsUpdate=true;g.computeVertexNormals();neckJoin?.shade();g.computeBoundingSphere();
+  neckJoin?.seal();g.attributes.position.needsUpdate=true;g.computeVertexNormals();neckJoin?.shade();g.computeBoundingSphere();willowFrame?.();weltRig?.frame();if(cairnlineSurface){cairnlineSurface.computeVertexNormals();cairnlineRig.frame();}
  }};
 }
 function fittedBaseTop(spine,b,L,fabric){
@@ -1271,36 +1887,56 @@ function fittedBaseTop(spine,b,L,fabric){
 }
 export function buildAvatar(options,catalog,classes){
  const {body='Orin',face='Oval',hair='Crop',facialHair='Clean-shaven',eyes='Natural',tone=3,hue=0,kit={}}=options,b=BODIES[body]??BODIES.Orin,L=b.height/1.8;
+ const stratosFace=face==='Lark'||kit.robe==='storm-lancer-loomfall-sleeveless';
+ const legReach=b.legReach??1;
  const root=new T.Group(), pelvis=group(root,'pelvis',0,.93*L,0), spine=group(pelvis,'spine',0,.015*L,0);
- const skinColor=SKIN[tone]??SKIN[3],SK=skinSurface(skinColor,'body'),upperSkin=skinSurface(skinColor,'torso'),linen=finish(0x454846,'cloth'),binding=finish(0x655b4e,'cloth');
+ const skinColor=SKIN[tone]??SKIN[3],SK=skinSurface(skinColor,'body'),upperSkin=skinSurface(skinColor,'torso'),linen=finish(b.bodyStudy==='sera-dancer'?0x29474b:0x454846,'cloth'),binding=finish(0x655b4e,'cloth');
  const trunk=[row(-.035*L,b.hip,.099),row(.068*L,b.waist,.091),row(.184*L,b.chest,.116*b.depth,.009),row(.269*L,b.chest*.97,.110*b.depth,.003),row(.326*L,b.shoulder*.78,.091),row(.349*L,.082,.064),row(.361*L,.049,.045),row(.367*L,.035,.038)];
- const lowerCovered=Boolean(kit.pants||kit.robe),guardcoat=kit.robe==='glass-oracle-robe-2'||kit.robe==='cinder-witch-robe-2'||kit.robe==='moon-cantor-robe-1'||kit.pants==='moon-cantor-pants-1'||kit.robe==='reef-weaver-robe-1'||kit.pants==='reef-weaver-pants-1'||kit.robe==='ivory-arbiter-robe-1'||kit.pants==='ivory-arbiter-pants-1'||kit.robe==='bone-gardener-robe-1'||kit.pants==='bone-gardener-pants-1'||kit.pants==='cinder-witch-pants-1'||kit.robe==='cinder-witch-robe-1'||(kit.body==='hollow-monk-body-1'&&kit.pants==='hollow-monk-pants-0')||kit.robe==='hollow-monk-robe-1'||kit.pants==='hollow-monk-pants-1'||kit.robe==='glass-oracle-robe-1'||kit.pants==='glass-oracle-pants-1'||kit.robe==='mirror-duelist-robe-1'||kit.pants==='mirror-duelist-pants-1'||kit.pants==='ember-smith-pants-1'||kit.robe==='ember-smith-robe-1'||(kit.pants==='mirror-duelist-pants-0'&&['mirror-duelist-body-0','mirror-duelist-body-1'].includes(kit.body))||(kit.pants==='tide-physician-pants-0'&&kit.body==='tide-physician-body-0')||(kit.pants==='star-archivist-pants-0'&&kit.body==='star-archivist-body-0')||kit.robe==='reef-weaver-robe-0'||kit.robe==='glass-oracle-robe-0'||kit.robe==='ember-smith-robe-0'||kit.robe==='ironward-robe-0'||kit.robe==='sun-exile-robe-0'||kit.robe==='frost-shepherd-robe-0'||kit.robe==='thornrunner-robe-0'||kit.robe==='hollow-monk-robe-0'||kit.robe==='ivory-arbiter-robe-0'||kit.robe==='bell-keeper-robe-0'||kit.robe==='tide-physician-robe-0'||kit.robe==='star-archivist-robe-0'||kit.robe==='reef-weaver-robe-0'||kit.robe==='ink-cartographer-robe-0'||kit.robe==='mire-stalker-robe-0'||kit.robe==='cinder-witch-robe-0'||kit.robe==='bone-gardener-robe-0'||kit.robe==='mirror-duelist-robe-0'||kit.robe==='storm-lancer-robe-0'||kit.robe==='ironward-robe-1'||kit.robe==='tide-physician-robe-1'||kit.robe==='star-archivist-robe-1'||kit.robe==='thornrunner-robe-1';
+ const evenrill=kit.body===EVENRILL;
+ const foundationPants=(kit.body===BOWFIELD||COPPERGATE_IDS.includes(kit.body))&&!kit.pants;
+ const lowerCovered=Boolean(kit.pants||kit.robe||foundationPants),guardcoat=foundationPants||(kit.pants===QUARRY_LOOM||kit.pants===MERLOT_POCKET)||kit.pants===GLENMARK||kit.pants===AURORA||kit.pants===OXBOW||kit.pants===BONEWAKE||kit.pants===FERNBANK||kit.pants===ASHVALE||kit.pants===SAWTOOTH_SKIRT||kit.robe===CITADEL_GATHER||kit.robe===KEELCOURT||kit.robe===GRAYSTEP||kit.robe===FARSTEP||kit.pants===AFTER_DARK||kit.robe===RINGHAND||kit.robe===PASSRIDER||kit.robe===BRIDGEWATCH||kit.robe===GARNET_TERRACE||[CINDER_LEDGER,LUNE_WRAP,LUNE_RAGLAN].includes(kit.robe)||kit.robe===FENCING_DOUBLET||kit.robe===FROSTLINE||['frost-shepherd-robe-2','frost-shepherd-travel-silk','frost-shepherd-riding-tunic',NARI_EMBASSY,CAIRNCOAT,AUTUMN_DRESS,WICKER_COAT,KEEL_COAT].includes(kit.robe)||kit.robe==='mirror-duelist-robe-2'||kit.robe==='ember-smith-robe-2'||kit.robe==='moon-cantor-robe-2'||['storm-lancer-robe-2','storm-lancer-road-silk','storm-lancer-saddlewing','storm-lancer-loomfall','storm-lancer-loomfall-sleeveless'].includes(kit.robe)||kit.robe==='glass-oracle-robe-2'||kit.robe==='cinder-witch-robe-2'||kit.robe==='moon-cantor-robe-1'||kit.pants==='moon-cantor-pants-1'||kit.robe==='reef-weaver-robe-1'||kit.pants==='reef-weaver-pants-1'||kit.robe==='ivory-arbiter-robe-1'||kit.pants==='ivory-arbiter-pants-1'||kit.robe==='bone-gardener-robe-1'||kit.pants==='bone-gardener-pants-1'||kit.pants==='cinder-witch-pants-1'||kit.robe==='cinder-witch-robe-1'||(kit.body==='hollow-monk-body-1'&&kit.pants==='hollow-monk-pants-0')||kit.robe==='hollow-monk-robe-1'||kit.pants==='hollow-monk-pants-1'||kit.robe==='glass-oracle-robe-1'||kit.pants==='glass-oracle-pants-1'||kit.robe==='mirror-duelist-robe-1'||kit.pants==='mirror-duelist-pants-1'||kit.pants==='ember-smith-pants-1'||kit.robe==='ember-smith-robe-1'||(kit.pants==='mirror-duelist-pants-0'&&['mirror-duelist-body-0','mirror-duelist-body-1'].includes(kit.body))||(kit.pants==='tide-physician-pants-0'&&kit.body==='tide-physician-body-0')||(kit.pants==='star-archivist-pants-0'&&kit.body==='star-archivist-body-0')||kit.robe==='reef-weaver-robe-0'||kit.robe==='glass-oracle-robe-0'||kit.robe==='ember-smith-robe-0'||kit.robe==='ironward-robe-0'||kit.robe==='sun-exile-robe-0'||kit.robe==='frost-shepherd-robe-0'||kit.robe==='thornrunner-robe-0'||kit.robe==='hollow-monk-robe-0'||kit.robe==='ivory-arbiter-robe-0'||kit.robe==='bell-keeper-robe-0'||kit.robe==='tide-physician-robe-0'||kit.robe==='star-archivist-robe-0'||kit.robe==='reef-weaver-robe-0'||kit.robe==='ink-cartographer-robe-0'||kit.robe==='mire-stalker-robe-0'||kit.robe==='cinder-witch-robe-0'||kit.robe==='bone-gardener-robe-0'||kit.robe==='mirror-duelist-robe-0'||kit.robe==='storm-lancer-robe-0'||kit.robe==='ironward-robe-1'||kit.robe==='tide-physician-robe-1'||kit.robe==='star-archivist-robe-1'||kit.robe==='thornrunner-robe-1';
  if(lowerCovered&&!guardcoat)loft(spine,linen,[row(-.083*L,b.hip*.91,.084),row(-.051*L,b.hip*1.068,.105),row(-.004*L,b.hip*1.079,.110),row(.045*L,b.waist*1.045,.101)]);
  if(lowerCovered&&!guardcoat)loft(spine,binding,[row(.022*L,b.hip*1.032,.113),row(.040*L,b.hip*.987,.108),row(.053*L,b.waist*1.109,.103)]);
- if(b.feminine&&kit.robe!=='glass-oracle-robe-2'&&kit.robe!=='cinder-witch-robe-2'&&kit.robe!=='moon-cantor-robe-1'&&kit.body!=='moon-cantor-body-1'&&kit.robe!=='reef-weaver-robe-1'&&kit.body!=='reef-weaver-body-1'&&kit.robe!=='ivory-arbiter-robe-1'&&kit.body!=='ivory-arbiter-body-1'&&kit.robe!=='bone-gardener-robe-1'&&kit.body!=='bone-gardener-body-1'&&kit.body!=='cinder-witch-body-1'&&kit.robe!=='cinder-witch-robe-1'&&kit.robe!=='salt-marshal-robe-1'&&kit.body!=='salt-marshal-body-1'&&kit.robe!=='hollow-monk-robe-1'&&kit.body!=='hollow-monk-body-1'&&kit.robe!=='glass-oracle-robe-1'&&kit.body!=='glass-oracle-body-1'&&kit.robe!=='mirror-duelist-robe-1'&&kit.body!=='mirror-duelist-body-1'&&kit.robe!=='ember-smith-robe-1'&&kit.body!=='ember-smith-body-1'&&kit.body!=='hollow-monk-body-0'&&kit.body!=='frost-shepherd-body-1'&&kit.robe!=='frost-shepherd-robe-1'&&kit.body!=='sun-exile-body-1'&&kit.robe!=='sun-exile-robe-1'&&kit.body!=='bell-keeper-body-1'&&kit.robe!=='bell-keeper-robe-1'&&kit.body!=='thornrunner-body-1'&&kit.robe!=='thornrunner-robe-1'&&kit.body!=='star-archivist-body-1'&&kit.robe!=='star-archivist-robe-1'&&kit.body!=='tide-physician-body-1'&&kit.robe!=='tide-physician-robe-1'&&kit.robe!=='ironward-robe-1'&&kit.body!=='ironward-body-1'&&kit.body!=='cinder-witch-body-0'&&kit.robe!=='cinder-witch-robe-0'&&kit.body!=='mirror-duelist-body-0'&&kit.robe!=='mirror-duelist-robe-0'&&kit.body!=='storm-lancer-body-0'&&kit.robe!=='storm-lancer-robe-0'&&kit.body!=='tide-physician-body-0'&&kit.robe!=='tide-physician-robe-0'&&kit.body!=='ivory-arbiter-body-0'&&kit.robe!=='ivory-arbiter-robe-0'&&kit.body!=='ink-cartographer-body-0'&&kit.robe!=='ink-cartographer-robe-0'&&kit.body!=='star-archivist-body-0'&&kit.robe!=='star-archivist-robe-0'&&kit.robe!=='hollow-monk-robe-0'&&kit.body!=='bone-gardener-body-0'&&kit.robe!=='bone-gardener-robe-0'&&kit.body!=='moon-cantor-body-0'&&kit.robe!=='moon-cantor-robe-0'&&kit.body!=='ember-smith-body-0'&&kit.robe!=='ember-smith-robe-0'&&kit.body!=='glass-oracle-body-0'&&kit.robe!=='glass-oracle-robe-0'&&kit.body!=='salt-marshal-body-0'&&kit.robe!=='salt-marshal-robe-0'&&kit.body!=='thornrunner-body-0'&&kit.robe!=='thornrunner-robe-0'&&kit.body!=='reef-weaver-body-0'&&kit.robe!=='reef-weaver-robe-0'&&kit.body!=='mire-stalker-body-0'&&kit.robe!=='mire-stalker-robe-0'&&kit.body!=='bell-keeper-body-0'&&kit.robe!=='bell-keeper-robe-0'&&kit.body!=='frost-shepherd-body-0'&&kit.robe!=='frost-shepherd-robe-0'&&kit.body!=='sun-exile-body-0'&&kit.robe!=='sun-exile-robe-0'&&kit.body!=='ironward-body-0'&&kit.robe!=='ironward-robe-0')fittedBaseTop(spine,b,L,linen);
- const head=group(spine,'head',0,.489*L,.012);
- head.scale.setScalar(({Bram:1.027,Mira:.972,Sera:.991})[body]??1.);
+ if(b.feminine&&!evenrill&&!isCairnline(kit.body)&&kit.body!==IVORY_BIAS_TUNIC&&!COPPERGATE_IDS.includes(kit.body)&&kit.body!==BOWFIELD&&kit.robe!==FARSTEP&&kit.robe!==RINGHAND&&kit.robe!==GARNET_TERRACE&&![CINDER_LEDGER,LUNE_WRAP,LUNE_RAGLAN].includes(kit.robe)&&kit.robe!==FENCING_DOUBLET&&!['frost-shepherd-robe-2','frost-shepherd-travel-silk','frost-shepherd-riding-tunic',NARI_EMBASSY,CAIRNCOAT,AUTUMN_DRESS,WICKER_COAT,KEEL_COAT].includes(kit.robe)&&kit.robe!=='mirror-duelist-robe-2'&&kit.robe!=='ember-smith-robe-2'&&kit.robe!=='moon-cantor-robe-2'&&!['storm-lancer-robe-2','storm-lancer-road-silk','storm-lancer-saddlewing','storm-lancer-loomfall','storm-lancer-loomfall-sleeveless'].includes(kit.robe)&&kit.robe!=='glass-oracle-robe-2'&&kit.robe!=='cinder-witch-robe-2'&&![WITNESS_COAT,EVENSHADE_COAT].includes(kit.robe)&&kit.robe!==FROSTLINE&&kit.robe!=='moon-cantor-robe-1'&&kit.body!=='moon-cantor-body-1'&&kit.robe!=='reef-weaver-robe-1'&&kit.body!=='reef-weaver-body-1'&&kit.robe!=='ivory-arbiter-robe-1'&&kit.body!=='ivory-arbiter-body-1'&&kit.robe!=='bone-gardener-robe-1'&&kit.body!=='bone-gardener-body-1'&&kit.body!=='cinder-witch-body-1'&&kit.robe!=='cinder-witch-robe-1'&&kit.robe!=='salt-marshal-robe-1'&&kit.body!=='salt-marshal-body-1'&&kit.robe!=='hollow-monk-robe-1'&&kit.body!=='hollow-monk-body-1'&&kit.robe!=='glass-oracle-robe-1'&&kit.body!=='glass-oracle-body-1'&&kit.robe!=='mirror-duelist-robe-1'&&kit.body!=='mirror-duelist-body-1'&&kit.robe!=='ember-smith-robe-1'&&kit.body!=='ember-smith-body-1'&&kit.body!=='hollow-monk-body-0'&&kit.body!=='frost-shepherd-body-1'&&kit.robe!=='frost-shepherd-robe-1'&&kit.body!=='sun-exile-body-1'&&kit.robe!=='sun-exile-robe-1'&&kit.body!=='bell-keeper-body-1'&&kit.robe!=='bell-keeper-robe-1'&&kit.body!=='thornrunner-body-1'&&kit.robe!=='thornrunner-robe-1'&&kit.body!=='star-archivist-body-1'&&kit.robe!=='star-archivist-robe-1'&&kit.body!=='tide-physician-body-1'&&kit.robe!=='tide-physician-robe-1'&&kit.robe!=='ironward-robe-1'&&kit.body!=='ironward-body-1'&&kit.body!=='cinder-witch-body-0'&&kit.robe!=='cinder-witch-robe-0'&&kit.body!=='mirror-duelist-body-0'&&kit.robe!=='mirror-duelist-robe-0'&&kit.body!=='storm-lancer-body-0'&&kit.robe!=='storm-lancer-robe-0'&&kit.body!=='tide-physician-body-0'&&kit.robe!=='tide-physician-robe-0'&&kit.body!=='ivory-arbiter-body-0'&&kit.robe!=='ivory-arbiter-robe-0'&&kit.body!=='ink-cartographer-body-0'&&kit.robe!=='ink-cartographer-robe-0'&&kit.body!=='star-archivist-body-0'&&kit.robe!=='star-archivist-robe-0'&&kit.robe!=='hollow-monk-robe-0'&&kit.body!=='bone-gardener-body-0'&&kit.robe!=='bone-gardener-robe-0'&&kit.body!=='moon-cantor-body-0'&&kit.robe!=='moon-cantor-robe-0'&&kit.body!=='ember-smith-body-0'&&kit.robe!=='ember-smith-robe-0'&&kit.body!=='glass-oracle-body-0'&&kit.robe!=='glass-oracle-robe-0'&&kit.body!=='salt-marshal-body-0'&&kit.robe!=='salt-marshal-robe-0'&&kit.body!=='thornrunner-body-0'&&kit.robe!=='thornrunner-robe-0'&&kit.body!=='reef-weaver-body-0'&&kit.robe!=='reef-weaver-robe-0'&&kit.body!=='mire-stalker-body-0'&&kit.robe!=='mire-stalker-robe-0'&&kit.body!=='bell-keeper-body-0'&&kit.robe!=='bell-keeper-robe-0'&&kit.body!=='frost-shepherd-body-0'&&kit.robe!=='frost-shepherd-robe-0'&&kit.body!=='sun-exile-body-0'&&kit.robe!=='sun-exile-robe-0'&&kit.body!=='ironward-body-0'&&kit.robe!=='ironward-robe-0'){
+  if(b.bodyStudy==='sera-dancer'||(b.valeRunner||b.estuaryFrame||b.breakwaterFrame)&&!kit.body&&!kit.robe)upperSkin.userData.fittedDancerBase=true;else fittedBaseTop(spine,b,L,linen);
+ }
+ const head=group(spine,'head',0,(.489+(b.crosswind?CROSSWIND_RISE:0))*L+(b.breakwaterFrame?breakwaterRise(.489,L):0),.012);
+ head.scale.setScalar(({Bram:1.027,BramWatchframe:1.027,Mira:.972,Sera:.991,SeraLongRider:.977,SeraValeRunner:.977,SeraEstuary:.977,SeraBreakwater:.977,Veyra:.993,VeyraDuelist:.966,IvaraStage:.980,Ravene:.985,RaveneVigil:.960})[body]??1.);
  
- formFace(head,SKIN[tone]??SKIN[3],FACES[face]??FACES.Oval,hair,hue,face,facialHair,eyes,body);
+ formFace(head,SKIN[tone]??SKIN[3],FACES[face]??FACES.Oval,hair,hue,face,facialHair,eyes,body==='BramWatchframe'?'Bram':body==='OrinHarbor'?'Orin':body,options.lioraCrossfall===true||hair==='Liora crossfall',options.lioraCrownFlow===true||hair==='Liora crossfall',options.lioraHearthTuck===true||hair==='Liora hearth tuck');
  const legs=[],arms=[];
  for(const s of [-1,1]){
   const upper=group(pelvis,'thigh'+s,s*b.hip*.51,-.047*L,0);
-  const lower=group(upper,'shin'+s,0,-.393*L,.009);
-  const foot=group(lower,'foot'+s,0,-.394*L,.004);
-  const thigh=[row(-.407*L,b.leg*.53,.056,.008),row(-.306*L,b.leg*.73,.071,.007),row(-.120*L,b.leg*.93,.088),row(.020*L,b.leg,.089,-.014)];
-  const shin=[row(-.394*L,.033,.042,.004),row(-.272*L,.038,.053,0),row(-.126*L,.054,.071,-.003),row(.014*L,b.leg*.57,.055,.012)];
-  const legSkin=lowerCovered?anatomicalLeg(upper,lower,foot,SK,linen,b,L,s,Boolean(kit.boots),true):null;
+  const lower=group(upper,'shin'+s,0,-(b.legLengths?.[0]??.393)*L,.009);
+  const foot=group(lower,'foot'+s,0,-(b.legLengths?.[1]??.394)*L,.004);
+  upper.scale.setScalar(legReach);foot.scale.setScalar(1/legReach);
+  let thigh=[row(-.407*L,b.leg*.53,.056,.008),row(-.306*L,b.leg*.73,.071,.007),row(-.120*L,b.leg*.93,.088),row(.020*L,b.leg,.089,-.014)];
+  let shin=[row(-.394*L,.033,.042,.004),row(-.272*L,.038,.053,0),row(-.126*L,.054,.071,-.003),row(.014*L,b.leg*.57,.055,.012)];
+  if(b.bodyStudy==='sera-dancer')[thigh,shin]=b.longRider?riderLegRings(thigh,shin,L):dancerLegRings(thigh,shin,L);
+  if(b.terraceDancer)[thigh,shin]=stageLegRings(thigh,shin);
+  if(b.duelist)[thigh,shin]=veyraDuelistLegs(thigh,shin);
+  if(b.harborClimber){thigh=harborRings(thigh,s,L,false);shin=harborRings(shin,s,L,true);}
+  if(b.breakwaterFrame){thigh=breakwaterRings(thigh,s,L,false);shin=breakwaterRings(shin,s,L,true);}
+  if(b.estuaryFrame){thigh=estuaryRings(thigh,s,L,false);shin=estuaryRings(shin,s,L,true);}
+  if(b.valeRunner){thigh=valeRings(thigh,s,L,false);shin=valeRings(shin,s,L,true);}
+  if(b.crosswind)shin=crosswindRings(shin,L);
+  if(b.bodyStudy==='bram-watchframe')[thigh,shin]=watchframeLegs(thigh,shin);
+  const legSkin=lowerCovered&&kit.pants!==QUARRY_LOOM&&kit.pants!==MERLOT_POCKET&&kit.pants!==GLENMARK&&kit.pants!==OXBOW&&kit.robe!==GRAYSTEP&&kit.robe!==CITADEL_GATHER&&kit.robe!==KEELCOURT?anatomicalLeg(upper,lower,foot,SK,linen,b,L,s,Boolean(kit.boots),true):null;
 
-  const arm=group(spine,'arm'+s,b.shoulder*s,.286*L,0);
-  const fore=group(arm,'forearm'+s,0,-.237*L,.007);
+  const arm=group(spine,'arm'+s,b.shoulder*s,(b.harborClimber?.267:b.breakwaterFrame?.268:b.estuaryFrame?.269:b.valeRunner?.264:b.longRider?.279:b.crosswind?.268:.286)*L+(b.breakwaterFrame?breakwaterRise(.267,L):0),0);
+  const fore=group(arm,'forearm'+s,0,-(b.upperArmLength??.237)*L,.007);
   const hand=group(fore,'hand'+s,0,-.213*L,0);
-  const bicep=[row(-.247*L,b.arm*.58,.034),row(-.201*L,b.arm*.68,.040),row(-.139*L,b.arm*.91,.043,-.002),row(-.047*L,b.arm*.99,.054),row(.014*L,b.arm*.93,.047),row(.043*L,b.arm*.45,.028)];
+  const upperLength=b.upperArmLength??.237,extra=upperLength-.237;
+  const bicep=[row((-.247-extra)*L,b.arm*.58,.034),row((-.201-extra*.79)*L,b.arm*.68,.040),row((-.139-extra*.56)*L,b.arm*.91,.043,-.002),row(-.047*L,b.arm*.99,.054),row(.014*L,b.arm*.93,.047),row(.043*L,b.arm*.45,.028)];
   const forearm=[row(-.226*L,b.arm*.44,.026),row(-.171*L,b.arm*.54,.032),row(-.085*L,b.arm*.75,.044,.003),row(-.033*L,b.arm*.73,.043,.002),row(.013*L,b.arm*.56,.033)];
   arm.rotation.z=s*.14;
-  legs.push({upper,lower,foot,thigh,shin,legSkin,boot:kit.boots});
+  const boot=body==='Bram'&&kit.robe==='storm-lancer-robe-2'&&kit.boots==='storm-lancer-boots-2'?'heron-patrol-boots':kit.boots;
+  legs.push({upper,lower,foot,thigh,shin,legSkin,boot,legLengths:b.legLengths});
   arms.push({arm,fore,hand,bicep,forearm,s});
  }
- const naturalLower=lowerCovered?null:anatomicalLower(pelvis,spine,legs,SK,linen,b,L,Boolean(kit.boots));
+ const graystepTrousers=kit.robe===GRAYSTEP||kit.robe===CITADEL_GATHER||kit.robe===KEELCOURT;
+ const oxbow=kit.pants===OXBOW,aurora=kit.pants===AURORA,glenmark=kit.pants===GLENMARK,quarry=kit.pants===QUARRY_LOOM,merlot=kit.pants===MERLOT_POCKET;
+ const naturalLower=lowerCovered&&kit.robe!==FARSTEP&&!foundationPants&&!graystepTrousers&&!oxbow&&!aurora&&!glenmark&&!quarry&&!merlot?null:anatomicalLower(pelvis,spine,legs,SK,graystepTrousers?finish(0x49463e,'linen'):linen,b,L,Boolean(kit.boots),merlot?merlotTwill(isCairnline(kit.body)):quarry?quarryLoomTwill(isCairnline(kit.body)):glenmark?glenmarkTwill(isCairnline(kit.body)):aurora?auroraTwill(kit.body):oxbow?oxbowTwill(kit.body):(kit.robe===FARSTEP||foundationPants)?farstepTrousers():null,graystepTrousers);
  const byId=new Map(catalog.map(c=>[c.id,c]));
  const byClass=new Map(classes.map(c=>[c.id,c]));
  const gloveStyle=byClass.get(byId.get(kit.gloves)?.classId);
@@ -1322,28 +1958,61 @@ export function buildAvatar(options,catalog,classes){
  const bastionSleeves=kit.body==='ironward-body-1'||kit.robe==='ironward-robe-1';
  const eclipsedSleeve=kit.robe==='sun-exile-robe-1';
  const kilnmaster=kit.body==='ember-smith-body-1'||kit.robe==='ember-smith-robe-1';
- const courtMirror=kit.body==='mirror-duelist-body-1'||kit.robe==='mirror-duelist-robe-1';
+ const ringhand=kit.robe===RINGHAND;
+ const courtMirror=ringhand||kit.robe===FENCING_DOUBLET||kit.body==='mirror-duelist-body-1'||kit.robe==='mirror-duelist-robe-1';
  const dawnPrism=kit.body==='glass-oracle-body-1'||kit.robe==='glass-oracle-robe-1';
  const laurelPilgrim=kit.body==='hollow-monk-body-1'||kit.robe==='hollow-monk-robe-1';
  const breakwater=kit.body==='salt-marshal-body-1'||kit.robe==='salt-marshal-robe-1';
  const rootwarden=kit.body==='bone-gardener-body-1'||kit.robe==='bone-gardener-robe-1';
  const tribunal=kit.body==='ivory-arbiter-body-1'||kit.robe==='ivory-arbiter-robe-1';
  const morrowtide=kit.body==='reef-weaver-body-1'||kit.robe==='reef-weaver-robe-1';
- const nocturne=kit.body==='moon-cantor-body-1'||kit.robe==='moon-cantor-robe-1';
- const silkPortrait=kit.robe==='glass-oracle-robe-2'||kit.robe==='cinder-witch-robe-2';
+ const nocturne=kit.robe==='moon-cantor-robe-2'||kit.body==='moon-cantor-body-1'||kit.robe==='moon-cantor-robe-1';
+ const witnessCoat=[WITNESS_COAT,EVENSHADE_COAT].includes(kit.robe),ledgerCoat=[CINDER_LEDGER,LUNE_WRAP,LUNE_RAGLAN].includes(kit.robe);
+ const silkPortrait=kit.robe===GARNET_TERRACE||ledgerCoat||witnessCoat||kit.robe==='glass-oracle-robe-2'||kit.robe==='cinder-witch-robe-2';
+ const raveneSeam=b.bodyStudy==='ravene-figure'&&(kit.robe==='cinder-witch-robe-2'||witnessCoat);
  const ashRegent=kit.body==='cinder-witch-body-1'||kit.robe==='cinder-witch-robe-1';
- const cutSleeve=silkPortrait||nocturne||morrowtide||tribunal||rootwarden||ashRegent||breakwater||laurelPilgrim||dawnPrism||courtMirror||kilnmaster||eclipsedSleeve||kit.robe==='tide-physician-robe-1'||kit.body==='mirror-duelist-body-0'||kit.robe==='mirror-duelist-robe-0'||bastionSleeves||frostFieldBody||cinderRobeSleeve||tideFieldRobeSleeve||reefRobeSleeve||emberRobeSleeve||marshalFieldBody||thornFieldBody||whitepassBody||carillonBody||observatoryBody||greenbriarBody||stormBody||inkBody||moonBody||oracleBody||kit.robe==='mire-stalker-robe-0';
+ const kestrel=kit.robe==='ember-smith-robe-2';
+ const lunarCourier=['mirror-duelist-robe-2','frost-shepherd-robe-2','frost-shepherd-travel-silk','frost-shepherd-riding-tunic',NARI_EMBASSY,CAIRNCOAT,AUTUMN_DRESS,WICKER_COAT,KEEL_COAT].includes(kit.robe);
+ const cutSleeve=lunarCourier||kestrel||(kit.robe==='storm-lancer-robe-2'&&!b.feminine)||silkPortrait||nocturne||morrowtide||tribunal||rootwarden||ashRegent||breakwater||laurelPilgrim||dawnPrism||courtMirror||kilnmaster||eclipsedSleeve||kit.robe==='tide-physician-robe-1'||kit.body==='mirror-duelist-body-0'||kit.robe==='mirror-duelist-robe-0'||bastionSleeves||frostFieldBody||cinderRobeSleeve||tideFieldRobeSleeve||reefRobeSleeve||emberRobeSleeve||marshalFieldBody||thornFieldBody||whitepassBody||carillonBody||observatoryBody||greenbriarBody||stormBody||inkBody||moonBody||oracleBody||kit.robe==='mire-stalker-robe-0';
  // These deep cuts need the underlying chest triangles across the
  // opening; the default hidden cloth region is above their cut edge.
- const openTailoredNeck=silkPortrait||nocturne||morrowtide||tribunal||rootwarden||ashRegent||breakwater||laurelPilgrim||dawnPrism||courtMirror||kilnmaster||marshalFieldBody||[kit.body,kit.robe].some(id=>['tide-physician-body-0','tide-physician-robe-0','frost-shepherd-body-0','frost-shepherd-robe-0','star-archivist-body-0','star-archivist-robe-0','reef-weaver-body-0','reef-weaver-robe-0','ivory-arbiter-body-0','ivory-arbiter-robe-0','storm-lancer-body-0','storm-lancer-robe-0','ink-cartographer-body-0','ink-cartographer-robe-0','ember-smith-body-0','ember-smith-robe-0','moon-cantor-body-0','moon-cantor-robe-0','hollow-monk-body-0','hollow-monk-robe-0','glass-oracle-body-0','glass-oracle-robe-0','bell-keeper-body-0','bell-keeper-robe-0','mire-stalker-body-0','mire-stalker-robe-0','bone-gardener-body-0','bone-gardener-robe-0','sun-exile-body-0','sun-exile-robe-0'].includes(id));
- const gloveMat=kit.gloves==='moon-cantor-gloves-1'?finish(0x383542,'hide'):kit.gloves==='reef-weaver-gloves-1'?finish(0x344e51,'hide'):kit.gloves==='ivory-arbiter-gloves-1'?finish(0x4b3540,'hide'):kit.gloves==='bone-gardener-gloves-1'?finish(0x4e4240,'hide'):kit.gloves==='cinder-witch-gloves-1'?finish(0x322732,'hide'):kit.gloves==='salt-marshal-gloves-1'?finish(0x28363d,'hide'):kit.gloves==='hollow-monk-gloves-1'?finish(0x575349,'linen'):kit.gloves==='glass-oracle-gloves-1'?finish(0x233b3b,'hide'):kit.gloves==='mirror-duelist-gloves-1'?finish(0x382e3e,'hide'):kit.gloves==='ember-smith-gloves-1'?finish(0x37282a,'hide'):kit.gloves==='ironward-gloves-0'?finish(0x47382e,'hide'):kit.gloves==='sun-exile-gloves-0'?finish(0x775640,'hide'):kit.gloves==='frost-shepherd-gloves-0'?finish(0x594a42,'hide'):kit.gloves==='bell-keeper-gloves-0'?finish(0x4b3931,'hide'):kit.gloves==='mire-stalker-gloves-0'?finish(0x454637,'hide'):kit.gloves==='reef-weaver-gloves-0'?finish(0x34524d,'hide'):kit.gloves==='thornrunner-gloves-0'?finish(0x5c4d3c,'hide'):kit.gloves==='glass-oracle-gloves-0'?finish(0x465163,'hide'):kit.gloves==='ember-smith-gloves-0'?finish(0x584036,'hide'):kit.gloves==='moon-cantor-gloves-0'?finish(0x36323c,'hide'):kit.gloves==='bone-gardener-gloves-0'?finish(0x3e3832,'hide'):kit.gloves==='hollow-monk-gloves-0'?finish(0x9b876e,'linen'):kit.gloves==='star-archivist-gloves-0'?finish(0x4a3c47,'hide'):kit.gloves==='ink-cartographer-gloves-0'?finish(0x39362f,'hide'):kit.gloves==='ivory-arbiter-gloves-0'?finish(0x56373b,'hide'):kit.gloves==='tide-physician-gloves-0'?finish(0x2e4246,'hide'):kit.gloves==='storm-lancer-gloves-0'?finish(0x303641,'hide'):kit.gloves==='cinder-witch-gloves-0'?finish(0x322b33,'hide'):kit.gloves==='mirror-duelist-gloves-0'?finish(0x303538,'hide'):kit.gloves==='sun-exile-gloves-1'?finish(0x443736,'hide'):kit.gloves==='frost-shepherd-gloves-1'?finish(0x483f37,'hide'):kit.gloves==='bell-keeper-gloves-1'?finish(0x492537,'linen'):gloveStyle?(gloveStyle.id==='salt-marshal'?finish(0x344049,'hide'):material(gloveStyle.family==='plate'?0x434b4c:gloveStyle.cloth,.83,gloveStyle.family==='plate'?.17:0)):null;
+ const heronSleeve=kit.robe==='storm-lancer-robe-2'&&!b.feminine;
+ const openTailoredNeck=kit.body===IVORY_BIAS_TUNIC||kit.robe===PASSRIDER||kit.robe===BRIDGEWATCH||kit.robe===HEARTHSMITH||kit.robe===GLASSWORKER||kit.robe===SLATE_FIELDCOAT||lunarCourier||kestrel||heronSleeve||silkPortrait||nocturne||morrowtide||tribunal||rootwarden||ashRegent||breakwater||laurelPilgrim||dawnPrism||courtMirror||kilnmaster||marshalFieldBody||[kit.body,kit.robe].some(id=>['tide-physician-body-0','tide-physician-robe-0','frost-shepherd-body-0','frost-shepherd-robe-0','star-archivist-body-0','star-archivist-robe-0','reef-weaver-body-0','reef-weaver-robe-0','ivory-arbiter-body-0','ivory-arbiter-robe-0','storm-lancer-body-0','storm-lancer-robe-0','ink-cartographer-body-0','ink-cartographer-robe-0','ember-smith-body-0','ember-smith-robe-0','moon-cantor-body-0','moon-cantor-robe-0','hollow-monk-body-0','hollow-monk-robe-0','glass-oracle-body-0','glass-oracle-robe-0','bell-keeper-body-0','bell-keeper-robe-0','mire-stalker-body-0','mire-stalker-robe-0','bone-gardener-body-0','bone-gardener-robe-0','sun-exile-body-0','sun-exile-robe-0'].includes(id));
+ const gloveMat=kit.gloves===BLACKBERRY_GLOVE?finish(BLACKBERRY_HIDE,'hide'):kit.gloves===WILLOW_GRIP?finish(WILLOW_CLOTH,'linen'):kit.gloves===TIDEWEAVE?finish(TIDEWEAVE_COLOR,'linen'):kit.gloves===SADDLEWRAP?finish(SADDLEWRAP_HIDE,'hide'):(kit.gloves===REEDCLASP||kit.gloves===ASH_FERN)?null:kit.gloves===SILVERCOURT?finish(SILVERCOURT_LEATHER,'hide'):kit.gloves===RINGHAND_BRACERS?null:kit.gloves==='moon-cantor-gloves-1'?finish(0x383542,'hide'):kit.gloves==='reef-weaver-gloves-1'?finish(0x344e51,'hide'):kit.gloves==='ivory-arbiter-gloves-1'?finish(0x4b3540,'hide'):kit.gloves==='bone-gardener-gloves-1'?finish(0x4e4240,'hide'):kit.gloves==='cinder-witch-gloves-1'?finish(0x322732,'hide'):kit.gloves==='salt-marshal-gloves-1'?finish(0x28363d,'hide'):kit.gloves==='hollow-monk-gloves-1'?finish(0x575349,'linen'):kit.gloves==='glass-oracle-gloves-1'?finish(0x233b3b,'hide'):kit.gloves==='mirror-duelist-gloves-1'?finish(0x382e3e,'hide'):kit.gloves==='ember-smith-gloves-1'?finish(0x37282a,'hide'):kit.gloves==='ironward-gloves-0'?finish(0x47382e,'hide'):kit.gloves==='sun-exile-gloves-0'?finish(0x775640,'hide'):kit.gloves==='frost-shepherd-gloves-0'?finish(0x594a42,'hide'):kit.gloves==='bell-keeper-gloves-0'?finish(0x4b3931,'hide'):kit.gloves==='mire-stalker-gloves-0'?finish(0x454637,'hide'):kit.gloves==='reef-weaver-gloves-0'?finish(0x34524d,'hide'):kit.gloves==='thornrunner-gloves-0'?finish(0x5c4d3c,'hide'):kit.gloves==='glass-oracle-gloves-0'?finish(0x465163,'hide'):kit.gloves==='ember-smith-gloves-0'?finish(0x584036,'hide'):kit.gloves==='moon-cantor-gloves-0'?finish(0x36323c,'hide'):kit.gloves==='bone-gardener-gloves-0'?finish(0x3e3832,'hide'):kit.gloves==='hollow-monk-gloves-0'?finish(0x9b876e,'linen'):kit.gloves==='star-archivist-gloves-0'?finish(0x4a3c47,'hide'):kit.gloves==='ink-cartographer-gloves-0'?finish(0x39362f,'hide'):kit.gloves==='ivory-arbiter-gloves-0'?finish(0x56373b,'hide'):kit.gloves==='tide-physician-gloves-0'?finish(0x2e4246,'hide'):kit.gloves==='storm-lancer-gloves-0'?finish(0x303641,'hide'):kit.gloves==='cinder-witch-gloves-0'?finish(0x322b33,'hide'):kit.gloves==='mirror-duelist-gloves-0'?finish(0x303538,'hide'):kit.gloves==='sun-exile-gloves-1'?finish(0x443736,'hide'):kit.gloves==='frost-shepherd-gloves-1'?finish(0x483f37,'hide'):kit.gloves==='bell-keeper-gloves-1'?finish(0x492537,'linen'):gloveStyle?(gloveStyle.id==='salt-marshal'?finish(0x344049,'hide'):material(gloveStyle.family==='plate'?0x434b4c:gloveStyle.cloth,.83,gloveStyle.family==='plate'?.17:0)):null;
  const monkTunic=kit.body==='hollow-monk-body-0'||kit.robe==='hollow-monk-robe-0';
  const mireTunic=kit.body==='mire-stalker-body-0',mireCoat=kit.robe==='mire-stalker-robe-0';
  const boneVest=kit.body==='bone-gardener-body-0';
- const shortSleeve=boneVest||mireTunic||kit.body==='ember-smith-body-0'||kit.body==='sun-exile-body-0'||kit.robe==='sun-exile-robe-0'||kit.body==='tide-physician-body-1'||monkTunic;
- const sleeveMat=silkPortrait?finish(kit.robe==='glass-oracle-robe-2'?0x426c62:0x846450,'silk'):nocturne?finish(0x3b344e,'velvet'):morrowtide?finish(0x456b73,'waxed'):tribunal?finish(0x9c9386,'linen'):rootwarden?finish(0x536d62,'waxed'):ashRegent?finish(0x462a35,'velvet'):breakwater?finish(0x273b52,'wool'):laurelPilgrim?finish(0x6c8a83,'linen'):dawnPrism?finish(0x34444a,'linen'):courtMirror?finish(0x362a43,'velvet'):kilnmaster?finish(0x554247,'wool'):(kit.body==='ironward-body-0'||kit.robe==='ironward-robe-0')?finish(0x414b52,'mail'):eclipsedSleeve?finish(0x535467,'linen'):(kit.body==='sun-exile-body-0'||kit.robe==='sun-exile-robe-0')?finish(0x7a4a37,'linen'):(kit.body==='frost-shepherd-body-0'||kit.robe==='frost-shepherd-robe-0')?finish(0x435761,'linen'):kit.body==='bell-keeper-body-0'?finish(0x544642,'linen'):(kit.body==='thornrunner-body-0'||kit.robe==='thornrunner-robe-0')?finish(0x333e34,'linen'):(oracleBody)?finish(0x3c506b,'linen'):(kit.body==='ember-smith-body-0'||kit.robe==='ember-smith-robe-0')?finish(emberRobeSleeve?0x5d4c49:0x575254,'linen'):(kit.body==='moon-cantor-body-0'||kit.robe==='moon-cantor-robe-0')?finish(0x3c3754,'velvet'):whitepassBody?(kit.robe==='frost-shepherd-robe-1'?finish(0x505d53,'waxed'):finish(0x69776f,'wool')):carillonBody?finish(0x573249,'velvet'):greenbriarBody?finish(kit.robe?0x485b4c:0x435444,kit.robe?'waxed':'linen'):observatoryBody?finish(0x3e334e,'velvet'):(kit.body==='tide-physician-body-1'||kit.robe==='tide-physician-robe-1')?finish(0x3f645d,'linen'):bastionSleeves?finish(0x54392f,'linen'):stormBody?finish(kit.robe?0x304761:0x354962,'waxed'):(kit.body==='mirror-duelist-body-0'||kit.robe==='mirror-duelist-robe-0')?finish(0x304450,'linen'):(boneVest||kit.robe==='bone-gardener-robe-0')?finish(0x64604e,'linen'):(kit.body==='cinder-witch-body-0'||kit.robe==='cinder-witch-robe-0')?finish(kit.robe?0x402733:0x412d39,kit.robe?'velvet':'linen'):mireCoat?finish(0x535943,'waxed'):mireTunic?finish(0x3f4434,'hide'):inkBody?finish(kit.robe?0x3d5157:0x585b4c,kit.robe?'waxed':'linen'):(kit.body==='reef-weaver-body-0'||kit.robe==='reef-weaver-robe-0')?finish(reefRobeSleeve?0x426864:0x304e51,'linen'):(kit.body==='star-archivist-body-0'||kit.robe==='star-archivist-robe-0')?finish(0x282b47,'linen'):(kit.body==='tide-physician-body-0'||kit.robe==='tide-physician-robe-0')?finish(tideFieldRobeSleeve?0xa7afa1:0xa7a697,'linen'):kit.robe==='bell-keeper-robe-0'?finish(0x654338,'linen'):(kit.body==='ivory-arbiter-body-0'||kit.robe==='ivory-arbiter-robe-0')?finish(0x32303b,'linen'):shortSleeve?finish(monkTunic?0x938572:0x6a3e31,'cloth'):marshalFieldBody?(kit.robe==='salt-marshal-robe-0'?finish(0x2e404d,'waxed'):finish(0x435564,'wool')):(kit.body==='frost-shepherd-body-0'||kit.robe==='frost-shepherd-robe-0')?finish(0x394d58,'cloth'):kit.robe==='thornrunner-robe-0'?finish(0x475942,'cloth'):null;
- const naturalUpper=anatomicalUpper(spine,upperSkin,b,L,arms,gloveMat,Boolean(kit.body||kit.robe),sleeveMat,shortSleeve,head,silkPortrait||nocturne||morrowtide||tribunal||rootwarden||ashRegent||breakwater||laurelPilgrim||dawnPrism||courtMirror||kilnmaster||eclipsedSleeve||bastionSleeves||whitepassBody||carillonBody||kit.body==='thornrunner-body-1'||kit.robe==='thornrunner-robe-1'||kit.body==='star-archivist-body-1'||kit.robe==='star-archivist-robe-1'||kit.body==='tide-physician-body-1'||kit.robe==='tide-physician-robe-1'||kit.robe==='ironward-robe-1'||kit.body==='storm-lancer-body-0'||kit.robe==='storm-lancer-robe-0'||kit.body==='mirror-duelist-body-0'||kit.robe==='mirror-duelist-robe-0'||kit.body==='ironward-body-0'||kit.robe==='ironward-robe-0'||kit.body==='sun-exile-body-0'||kit.robe==='sun-exile-robe-0'||kit.body==='frost-shepherd-body-0'||kit.robe==='frost-shepherd-robe-0'||kit.body==='bell-keeper-body-0'||kit.robe==='bell-keeper-robe-0'||kit.body==='thornrunner-body-0'||kit.robe==='thornrunner-robe-0'||kit.body==='salt-marshal-body-0'||kit.robe==='salt-marshal-robe-0'||kit.body==='glass-oracle-body-0'||kit.robe==='glass-oracle-robe-0'||kit.body==='ember-smith-body-0'||kit.robe==='ember-smith-robe-0'||kit.body==='moon-cantor-body-0'||kit.robe==='moon-cantor-robe-0'||boneVest||kit.robe==='bone-gardener-robe-0'||kit.body==='cinder-witch-body-0'||kit.robe==='cinder-witch-robe-0'||mireTunic||mireCoat||monkTunic||kit.body==='tide-physician-body-0'||kit.robe==='tide-physician-robe-0'||kit.body==='star-archivist-body-0'||kit.robe==='star-archivist-robe-0'||kit.body==='ivory-arbiter-body-0'||kit.robe==='ivory-arbiter-robe-0'||kit.body==='reef-weaver-body-0'||kit.robe==='reef-weaver-robe-0'||kit.body==='ink-cartographer-body-0'||kit.robe==='ink-cartographer-robe-0',
-  openTailoredNeck||whitepassBody||carillonBody||kit.body==='sun-exile-body-1'||kit.robe==='sun-exile-robe-1'||kit.body==='thornrunner-body-1'||kit.robe==='thornrunner-robe-1'||kit.body==='star-archivist-body-1'||kit.robe==='star-archivist-robe-1'||kit.body==='tide-physician-body-1'||kit.robe==='tide-physician-robe-1'||kit.robe==='ironward-robe-1'||kit.body==='ironward-body-1'||kit.body==='cinder-witch-body-0'||kit.robe==='cinder-witch-robe-0'||kit.body==='mirror-duelist-body-0'||kit.robe==='mirror-duelist-robe-0',cutSleeve,silkPortrait||nocturne||morrowtide||tribunal||rootwarden||ashRegent||breakwater||laurelPilgrim||dawnPrism||courtMirror||kilnmaster||eclipsedSleeve||kit.robe==='tide-physician-robe-1'||bastionSleeves||carillonBody||whitepassBody||greenbriarBody||emberRobeSleeve||reefRobeSleeve||inkBody||mireCoat||moonBody||tideFieldRobeSleeve||observatoryBody||cinderRobeSleeve||frostFieldBody||kit.body==='mirror-duelist-body-0'||kit.robe==='mirror-duelist-robe-0');
+ const shortSleeve=ringhand||boneVest||mireTunic||kit.body==='ember-smith-body-0'||kit.body==='sun-exile-body-0'||kit.robe==='sun-exile-robe-0'||kit.body==='tide-physician-body-1'||monkTunic;
+ const farstep=kit.robe===FARSTEP,bowfield=kit.body===BOWFIELD,coppergate=COPPERGATE_IDS.includes(kit.body);
+ const sleeveMat=coppergate?finish(COPPER_SERGE,'linen'):bowfield?finish(BOWFIELD_CLOTH,'linen'):kit.robe===CITADEL_GATHER?finish(CITADEL_SERGE,'linen'):kit.robe===KEELCOURT?finish(KEEL_SUITING,'linen'):graystepTrousers?finish(GRAYSTEP_CLOTH,'linen'):farstep?finish(0x533735,'hide'):ringhand?finish(0x56655c,'linen'):kit.robe===PASSRIDER?finish(PASSRIDER_TWILL,'linen'):kit.robe===BRIDGEWATCH?finish(BRIDGEWATCH_BLUE,'wool'):kit.robe===GARNET_TERRACE?finish(TERRACE_SILK,'silk'):kit.robe===HEARTHSMITH?finish(HEARTH_WOOL,'wool'):kit.robe===GLASSWORKER?finish(GLASSWORKER_LINEN,'linen'):kit.robe===SLATE_FIELDCOAT?finish(0x596249,'wool'):witnessCoat?finish(0x22232a,'wool'):kit.robe===FROSTLINE?finish(FROSTLINE_IVORY,'linen'):['frost-shepherd-robe-2','frost-shepherd-travel-silk','frost-shepherd-riding-tunic',NARI_EMBASSY,CAIRNCOAT,AUTUMN_DRESS,WICKER_COAT,KEEL_COAT].includes(kit.robe)?(kit.robe===KEEL_COAT?finish(KEEL_LINEN,'linen'):kit.robe===WICKER_COAT?finish(WICKER_UNDER,'silk'):kit.robe===AUTUMN_DRESS?finish(AUTUMN_SILK,'silk'):kit.robe===CAIRNCOAT?finish(CAIRN_WOOL,'linen'):kit.robe===NARI_EMBASSY?finish(EMBASSY_NAVY,'linen'):kit.robe==='frost-shepherd-riding-tunic'?finish(0x432638,'linen'):kit.robe==='frost-shepherd-travel-silk'?finish(0x2b605b,'silk'):finish(0x442c40,'velvet')):lunarCourier?finish(0x153e38,'velvet'):heronSleeve?finish(0x21323c,'wool'):kit.robe==='moon-cantor-robe-2'?(b.bodyStudy==='nacre-fencer'?finish(0x294849,'wool'):finish(0x222332,'velvet')):raveneSeam?finish(0x292830,'velvet'):silkPortrait?finish(kit.robe==='glass-oracle-robe-2'?0x426c62:0x846450,'silk'):nocturne?(b.cut==='vermillion'?finish(VERMILION_CLOTH,'linen'):finish(0x3b344e,'velvet')):morrowtide?finish(0x456b73,'waxed'):tribunal?finish(0x9c9386,'linen'):rootwarden?finish(0x536d62,'waxed'):ashRegent?finish(0x462a35,'velvet'):breakwater?finish(0x273b52,'wool'):laurelPilgrim?finish(0x6c8a83,'linen'):dawnPrism?finish(0x34444a,'linen'):courtMirror?finish(0x362a43,'velvet'):kilnmaster?finish(0x554247,'wool'):(kit.body==='ironward-body-0'||kit.robe==='ironward-robe-0')?finish(0x414b52,'mail'):eclipsedSleeve?finish(0x535467,'linen'):(kit.body==='sun-exile-body-0'||kit.robe==='sun-exile-robe-0')?finish(0x7a4a37,'linen'):(kit.body==='frost-shepherd-body-0'||kit.robe==='frost-shepherd-robe-0')?finish(0x435761,'linen'):kit.body==='bell-keeper-body-0'?finish(0x544642,'linen'):(kit.body==='thornrunner-body-0'||kit.robe==='thornrunner-robe-0')?finish(0x333e34,'linen'):(oracleBody)?finish(0x3c506b,'linen'):(kit.body==='ember-smith-body-0'||kit.robe==='ember-smith-robe-0')?finish(emberRobeSleeve?0x5d4c49:0x575254,'linen'):(kit.body==='moon-cantor-body-0'||kit.robe==='moon-cantor-robe-0')?finish(0x3c3754,'velvet'):whitepassBody?(kit.robe==='frost-shepherd-robe-1'?finish(0x505d53,'waxed'):finish(0x69776f,'wool')):carillonBody?finish(0x573249,'velvet'):greenbriarBody?finish(kit.robe?0x485b4c:0x435444,kit.robe?'waxed':'linen'):observatoryBody?finish(body==='Vesper'&&kit.robe==='star-archivist-robe-1'?0x233637:0x3e334e,'velvet'):(kit.body==='tide-physician-body-1'||kit.robe==='tide-physician-robe-1')?finish(0x3f645d,'linen'):bastionSleeves?finish(0x54392f,'linen'):stormBody?finish(kit.robe?0x304761:0x354962,'waxed'):(kit.body==='mirror-duelist-body-0'||kit.robe==='mirror-duelist-robe-0')?finish(0x304450,'linen'):(boneVest||kit.robe==='bone-gardener-robe-0')?finish(0x64604e,'linen'):(kit.body==='cinder-witch-body-0'||kit.robe==='cinder-witch-robe-0')?finish(kit.robe?0x402733:0x412d39,kit.robe?'velvet':'linen'):mireCoat?finish(0x535943,'waxed'):mireTunic?finish(0x3f4434,'hide'):inkBody?finish(kit.robe?0x3d5157:0x585b4c,kit.robe?'waxed':'linen'):(kit.body==='reef-weaver-body-0'||kit.robe==='reef-weaver-robe-0')?finish(reefRobeSleeve?0x426864:0x304e51,'linen'):(kit.body==='star-archivist-body-0'||kit.robe==='star-archivist-robe-0')?finish(0x282b47,'linen'):(kit.body==='tide-physician-body-0'||kit.robe==='tide-physician-robe-0')?finish(tideFieldRobeSleeve?0xa7afa1:0xa7a697,'linen'):kit.robe==='bell-keeper-robe-0'?finish(0x654338,'linen'):(kit.body==='ivory-arbiter-body-0'||kit.robe==='ivory-arbiter-robe-0')?finish(0x32303b,'linen'):shortSleeve?finish(monkTunic?0x938572:0x6a3e31,'cloth'):marshalFieldBody?(kit.robe==='salt-marshal-robe-0'?finish(0x2e404d,'waxed'):finish(0x435564,'wool')):(kit.body==='frost-shepherd-body-0'||kit.robe==='frost-shepherd-robe-0')?finish(0x394d58,'cloth'):kit.robe==='thornrunner-robe-0'?finish(0x475942,'cloth'):null;
+ if(gloveMat&&kit.gloves===BLACKBERRY_GLOVE){gloveMat.userData.blackberryDress=true;gloveMat.userData.blackberryTurn=['cinder-witch-robe-2','glass-oracle-robe-2'].includes(kit.robe)?.018:0;gloveMat.roughness=.83;}
+ if(gloveMat&&kit.gloves===WILLOW_GRIP){gloveMat.userData.willowGrip=true;gloveMat.roughness=.87;}
+ if(gloveMat&&kit.gloves===TIDEWEAVE){gloveMat.userData.tideweave=true;gloveMat.userData.riverTideweave=body==='Nari'&&kit.robe==='frost-shepherd-travel-silk';gloveMat.roughness=.89;}
+ if(gloveMat&&kit.gloves===SADDLEWRAP){gloveMat.userData.saddlewrap=true;gloveMat.roughness=.86;}
+ upperSkin.userData.inkpetalWaist=['frost-shepherd-robe-2','frost-shepherd-travel-silk'].includes(kit.robe);
+ const ivoryBias=kit.body===IVORY_BIAS_TUNIC;
+ if(kit.robe===CITADEL_GATHER)sleeveMat.userData.citadelGather=true;else if(kit.robe===KEELCOURT)sleeveMat.userData.keelcourt=true;else if(graystepTrousers)sleeveMat.userData.graystep=true;
+ if(evenrill)upperSkin.userData.evenrill=true;
+ if(coppergate){sleeveMat.userData.coppergateSleeve=true;sleeveMat.userData.saddleLayer=kit.gloves===SADDLEWRAP;upperSkin.userData.sablepoint=true;}
+ if(bowfield){sleeveMat.userData.bowfieldSleeve=true;upperSkin.userData.sablepoint=true;}
+ if(farstep){sleeveMat.userData.farstepSleeve=true;upperSkin.userData.sablepoint=true;}
+ // The robe supplies torso, cuffs and trousers; the native sleeves must
+ // be routed through the same cut as Vesper instead of being removed.
+ const bramBiasRaglan=body==='Bram'&&kit.robe===LUNE_RAGLAN;
+ const meridianArmscye=ivoryBias||bramBiasRaglan||body==='Vesper'&&(kit.robe==='star-archivist-robe-1'||ledgerCoat);
+ if(sleeveMat&&(body==='Ivara'||b.terraceDancer)&&(kit.robe===GARNET_TERRACE||kit.robe==='moon-cantor-robe-1'||kit.body==='moon-cantor-body-1'))sleeveMat.userData.vermilionSaddle=true;
+ const biasRaglanMat=ivoryBias?finish(IVORY_BIAS_YOKE,'linen'):kit.robe===LUNE_RAGLAN?finish(RAGLAN_WOOL,'linen'):null;
+ if(biasRaglanMat)biasRaglanMat.userData.vesperRaglan=true;
+ const veyraWeld=kit.robe===FROSTLINE||b.bodyStudy==='nacre-fencer'&&kit.robe==='moon-cantor-robe-2';
+ const heronWeld=kit.robe===PASSRIDER||kit.robe===BRIDGEWATCH||kit.robe===HEARTHSMITH||kit.robe===GLASSWORKER||kit.robe===SLATE_FIELDCOAT||body==='Bram'&&kit.robe==='storm-lancer-robe-2';
+ const fencing=kit.robe===FENCING_DOUBLET;
+ if(fencing||ringhand)upperSkin.userData.sablepoint=true;
+ const courierWeld=ringhand||fencing||body==='Liora'&&kit.robe==='mirror-duelist-robe-1';
+ const inkpetalWeld=kit.robe===KEEL_COAT||kit.robe===WICKER_COAT||body==='Nari'&&['frost-shepherd-robe-2','frost-shepherd-travel-silk','frost-shepherd-riding-tunic',NARI_EMBASSY,CAIRNCOAT,AUTUMN_DRESS].includes(kit.robe);
+ const cairnline=isCairnline(kit.body);
+ if(cairnline){upperSkin.userData.cairnline=true;upperSkin.userData.cairnlineRaglan=kit.body===CAIRNLINE_RAGLAN;upperSkin.userData.cairnlineLower=(kit.pants===QUARRY_LOOM||kit.pants===MERLOT_POCKET)||kit.pants===GLENMARK||kit.pants===OXBOW||kit.pants===AFTER_DARK;}
+ const naturalUpper=anatomicalUpper(spine,upperSkin,b,L,arms,gloveMat,!evenrill&&!cairnline&&Boolean(kit.body||kit.robe)&&(!['storm-lancer-robe-2','storm-lancer-road-silk','storm-lancer-saddlewing','storm-lancer-loomfall','storm-lancer-loomfall-sleeveless'].includes(kit.robe)||!b.feminine),ivoryBias?biasRaglanMat:(farstep||bowfield||coppergate)?sleeveMat:ringhand?finish(0x394843,'linen'):fencing?finish(0x3f515f,'linen'):meridianArmscye?(biasRaglanMat??finish(ledgerCoat?LEDGER_WOOL:0x233637,ledgerCoat?'wool':'velvet')):courierWeld?finish(0x332e3c,'velvet'):sleeveMat,shortSleeve,head,lunarCourier||kestrel||heronSleeve||silkPortrait||nocturne||morrowtide||tribunal||rootwarden||ashRegent||breakwater||laurelPilgrim||dawnPrism||courtMirror||kilnmaster||eclipsedSleeve||bastionSleeves||whitepassBody||carillonBody||kit.body==='thornrunner-body-1'||kit.robe==='thornrunner-robe-1'||kit.body==='star-archivist-body-1'||kit.robe==='star-archivist-robe-1'||kit.body==='tide-physician-body-1'||kit.robe==='tide-physician-robe-1'||kit.robe==='ironward-robe-1'||kit.body==='storm-lancer-body-0'||kit.robe==='storm-lancer-robe-0'||kit.body==='mirror-duelist-body-0'||kit.robe==='mirror-duelist-robe-0'||kit.body==='ironward-body-0'||kit.robe==='ironward-robe-0'||kit.body==='sun-exile-body-0'||kit.robe==='sun-exile-robe-0'||kit.body==='frost-shepherd-body-0'||kit.robe==='frost-shepherd-robe-0'||kit.body==='bell-keeper-body-0'||kit.robe==='bell-keeper-robe-0'||kit.body==='thornrunner-body-0'||kit.robe==='thornrunner-robe-0'||kit.body==='salt-marshal-body-0'||kit.robe==='salt-marshal-robe-0'||kit.body==='glass-oracle-body-0'||kit.robe==='glass-oracle-robe-0'||kit.body==='ember-smith-body-0'||kit.robe==='ember-smith-robe-0'||kit.body==='moon-cantor-body-0'||kit.robe==='moon-cantor-robe-0'||boneVest||kit.robe==='bone-gardener-robe-0'||kit.body==='cinder-witch-body-0'||kit.robe==='cinder-witch-robe-0'||mireTunic||mireCoat||monkTunic||kit.body==='tide-physician-body-0'||kit.robe==='tide-physician-robe-0'||kit.body==='star-archivist-body-0'||kit.robe==='star-archivist-robe-0'||kit.body==='ivory-arbiter-body-0'||kit.robe==='ivory-arbiter-robe-0'||kit.body==='reef-weaver-body-0'||kit.robe==='reef-weaver-robe-0'||kit.body==='ink-cartographer-body-0'||kit.robe==='ink-cartographer-robe-0',
+  coppergate||bowfield||farstep||openTailoredNeck||whitepassBody||carillonBody||kit.body==='sun-exile-body-1'||kit.robe==='sun-exile-robe-1'||kit.body==='thornrunner-body-1'||kit.robe==='thornrunner-robe-1'||kit.body==='star-archivist-body-1'||kit.robe==='star-archivist-robe-1'||kit.body==='tide-physician-body-1'||kit.robe==='tide-physician-robe-1'||kit.robe==='ironward-robe-1'||kit.body==='ironward-body-1'||kit.body==='cinder-witch-body-0'||kit.robe==='cinder-witch-robe-0'||kit.body==='mirror-duelist-body-0'||kit.robe==='mirror-duelist-robe-0',(b.cut!=='vermillion'||!nocturne)&&kit.robe!==GARNET_TERRACE&&cutSleeve&&!meridianArmscye&&!veyraWeld,(lunarCourier||kestrel||heronSleeve||silkPortrait||nocturne||morrowtide||tribunal||rootwarden||ashRegent||breakwater||laurelPilgrim||dawnPrism||courtMirror||kilnmaster||eclipsedSleeve||kit.robe==='tide-physician-robe-1'||bastionSleeves||carillonBody||whitepassBody||greenbriarBody||emberRobeSleeve||reefRobeSleeve||inkBody||mireCoat||moonBody||tideFieldRobeSleeve||observatoryBody||cinderRobeSleeve||frostFieldBody||kit.body==='mirror-duelist-body-0'||kit.robe==='mirror-duelist-robe-0'),heronSleeve,kit.robe==='star-archivist-robe-1',['storm-lancer-robe-2','storm-lancer-road-silk','storm-lancer-saddlewing','storm-lancer-loomfall','storm-lancer-loomfall-sleeveless'].includes(kit.robe)&&stratosFace&&(body==='Sera'||b.longRider||b.valeRunner||b.estuaryFrame),body==='Orin'&&kit.robe==='moon-cantor-robe-2',raveneSeam,meridianArmscye,veyraWeld,heronWeld,courierWeld,inkpetalWeld);
  const fit=(rows,dx,dz)=>rows.map(([y,x,z,d,c])=>row(y,x+dx,z+dz,d,c));
  const drapes=[],bells=[],clothFrames=[];
  const swing=(bell,angle,strength,offset)=>bells.push({bell,angle,strength,offset});
@@ -1356,8 +2025,65 @@ export function buildAvatar(options,catalog,classes){
   clothFrames.push(hangPanel(cloth,parent,L,side,back,carry,rings,weighted));return cloth;
  };
  for(const [slot,id] of Object.entries(kit)){
+  if(slot==='body'&&id===EVENRILL){fitEvenrill({spine,b,L,pattern:naturalUpper.tailor(),upper:naturalUpper.skinGeometry,clothFrames},{surface,strip,ball});continue;}
+  if(slot==='shoulders'&&id===DUSK_SELVEDGE)continue;
+  if(slot==='body'&&isCairnline(id))continue;
+  if(slot==='body'&&id===BOWFIELD){fitBowfield({spine,b,L,arms,legs,clothFrames,pattern:naturalUpper.tailor()},{surface,strip,ball});continue;}
+  if(slot==='body'&&COPPERGATE_IDS.includes(id)){fitCoppergate({spine,b,L,arms,cinched:id===COPPERGATE,layeredCuff:kit.gloves===SADDLEWRAP,pattern:naturalUpper.tailor()},{surface,strip,ball});continue;}
+  if(slot==='robe'&&id===FARSTEP){fitFarstep({spine,b,L,pattern:naturalUpper.tailor()},{surface,strip,ball});continue;}
+  if(slot==='body'&&id===IVORY_BIAS_TUNIC){fitIvoryBiasTunic({spine,L,b,pattern:naturalUpper.tailor()},{surface,strip,ball});continue;}
+  if(slot==='pants'&&id===MERLOT_POCKET){(kit.body===BOWFIELD?fitBowfieldMerlot:fitMerlotPocket)({pelvis,b,L,contact:naturalLower.contactMesh,clothFrames},{surface});continue;}
+  if(slot==='pants'&&id===QUARRY_LOOM){fitQuarryLoom({spine,pelvis,b,L,contact:naturalLower.contactMesh,clothFrames},{surface,strip});continue;}
+  if(slot==='pants'&&(id===GLENMARK||id===OXBOW))continue;
+  if(slot==='pants'&&id===BONEWAKE){fitBonewake({spine,b,L,legs,clothFrames},{surface,fit});continue;}
+  if(slot==='pants'&&id===FERNBANK){fitFernbank({spine,b,L,legs,clothFrames},{surface,fit});continue;}
+  if(slot==='pants'&&id===ASHVALE){fitAshvale({spine,b,L,legs,clothFrames},{surface,fit});continue;}
+  if(slot==='pants'&&id===SAWTOOTH_SKIRT){fitSawtooth({spine,b,L,legs,clothFrames},{surface,fit,strip});continue;}
+  if(slot==='pants'&&id===AURORA)continue;
+  if(slot==='boots'&&id===SLIPSTREAM){fitSlipstream({legs,L,clothFrames},{surface,strip,ball});continue;}
+  if(slot==='pants'&&id===AFTER_DARK){fitAfterDark({spine,b,L,legs,clothFrames},{surface,fit,strip});continue;}
+  if(slot==='robe'&&id===FENCING_DOUBLET){fitFencingDoublet({spine,b,L,arms,legs,pattern:naturalUpper.tailor(),clothFrames},{surface,strip,ball,fit});continue;}
+  if(slot==='gloves'&&id===ASH_FERN){naturalUpper.frame();fitAshFern({spine,arms,L,clothFrames,source:naturalUpper.skinGeometry});continue;}
+  if(slot==='gloves'&&id===REEDCLASP){fitReedclasp({arms,L,clothFrames},{surface,strip});continue;}
+  if(slot==='gloves'&&(id===TIDEWEAVE||id===WILLOW_GRIP||id===BLACKBERRY_GLOVE))continue;
+  if(slot==='gloves'&&id===SADDLEWRAP){fitSaddlewrapCuff({arms,L,coppergate},{surface,strip});continue;}
+  if(slot==='gloves'&&id===SILVERCOURT){fitSilvercourt({arms,L},{surface,strip});continue;}
+  if(slot==='gloves'&&id===RINGHAND_BRACERS){fitRinghandBracers({arms,L},{surface,strip,ball});continue;}
+  if(slot==='robe'&&id===RINGHAND){fitRinghand({spine,b,L,arms,legs,scopedBracers:kit.gloves===RINGHAND_BRACERS,pattern:naturalUpper.tailor(),clothFrames},{surface,strip,ball,fit,loft,row});continue;}
+  if(slot==='boots'&&id===SILK_ANKLE){fitSilkAnkles({legs,L,clothFrames},{surface,strip,ball});continue;}
+  if(slot==='boots'&&id===BELLGROVE_BOOTS){fitBellgroveBoots({legs,L,clothFrames},{surface,strip,ball});continue;}
+  if(slot==='boots'&&id==='frost-shepherd-river-boots'){fitRiverPathBoots({legs,L,clothFrames},{surface,strip,ball});continue;}
+  if(slot==='boots'&&id===TERRACE_BOOT){fitTerraceBoots({legs,L,clothFrames},{surface,strip,ball});continue;}
+  if(slot==='boots'&&id===TIDEBONE_BOOT){fitTidebone({legs,L,clothFrames},{surface,strip});continue;}
+  if(slot==='boots'&&id===FROSTLINE_SPATS){frostlineSpats({legs,L,clothFrames},{surface,strip,ball});continue;}
+  if(slot==='boots'&&id==='moon-cantor-boots-1'&&b.bodyStudy==='nacre-fencer'){nacreBoots({legs,L,clothFrames},{loft,row,surface,strip,ball});continue;}
+  if(slot==='boots'&&id==='cinder-witch-boots-1'&&inkpetalWeld&&body==='Nari'){fitInkpetalBoots({legs,L,clothFrames},{surface,strip,ball});continue;}
+  if(slot==='boots'&&(id===EVENSHADE_BOOT||id==='cinder-witch-boots-1'&&raveneSeam)){fitRaveneBoots({legs,L,clothFrames,evening:id===EVENSHADE_BOOT},{surface,strip,ball});continue;}
+  if(slot==='boots'&&id==='mirror-duelist-boots-2'){fitLunarBoots({L,legs,clothFrames},{loft,row,surface,strip,ball});continue;}
+  if(slot==='robe'&&['frost-shepherd-robe-2','frost-shepherd-travel-silk','frost-shepherd-riding-tunic',NARI_EMBASSY,CAIRNCOAT,AUTUMN_DRESS,WICKER_COAT,KEEL_COAT].includes(id)){inkpetal({spine,b,L,arms,legs,kit,pattern:naturalUpper.tailor(),clothFrames},{surface,strip,ball,fit,follow:tailoredHang});continue;}
+  if(slot==='robe'&&id==='mirror-duelist-robe-2'){fitLunarCourier({spine,b,L,arms,legs,kit,pattern:naturalUpper.tailor(),clothFrames},{surface,strip,ball,fit,follow:tailoredHang});continue;}
+  if(slot==='robe'&&id==='ember-smith-robe-2'){fitKestrel({spine,b,L,arms,legs,kit,pattern:naturalUpper.tailor(),clothFrames},{surface,strip,ball,fit,follow:tailoredHang});continue;}
+  if(slot==='boots'&&id==='storm-lancer-boots-2'&&heronWeld){fitPatrolBoots({legs,L,clothFrames},{surface,strip,ball});continue;}
+  if(slot==='boots'&&id==='storm-lancer-boots-2'){fitHeronBoots({legs,L,clothFrames},{loft,row,surface,strip,ball});continue;}
+  if(slot==='boots'&&id==='mirror-duelist-boots-1'&&['storm-lancer-robe-2','storm-lancer-road-silk','storm-lancer-saddlewing','storm-lancer-loomfall','storm-lancer-loomfall-sleeveless'].includes(kit.robe)&&stratosFace&&(body==='Sera'||b.longRider||b.valeRunner||b.estuaryFrame)){fitStratosBoots({legs,L,clothFrames},{surface,strip,ball});continue;}
+  if(slot==='robe'&&['storm-lancer-robe-2','storm-lancer-road-silk','storm-lancer-saddlewing','storm-lancer-loomfall','storm-lancer-loomfall-sleeveless'].includes(id)&&stratosFace&&(body==='Sera'||b.longRider||b.valeRunner||b.estuaryFrame)){nightglassFlight({spine,b,L,arms,legs,pattern:naturalUpper.tailor(),clothFrames},{surface,strip,ball,fit},id==='storm-lancer-loomfall-sleeveless'?'loomfall-sleeveless':id==='storm-lancer-loomfall'?'loomfall':id==='storm-lancer-saddlewing'?'saddlewing':id==='storm-lancer-road-silk',[SADDLEWRAP,ASH_FERN,TIDEWEAVE,WILLOW_GRIP].includes(kit.gloves));continue;}
+  if(slot==='robe'&&['storm-lancer-robe-2','storm-lancer-road-silk','storm-lancer-saddlewing','storm-lancer-loomfall','storm-lancer-loomfall-sleeveless'].includes(id)){fitHeron({spine,b,L,arms,legs,pattern:naturalUpper.tailor(),clothFrames},{surface,strip,ball,fit,follow:tailoredHang});continue;}
+  if(slot==='robe'&&id===FROSTLINE){frostline({spine,b,L,legs,pattern:naturalUpper.tailor(),clothFrames},{surface,strip,fit});continue;}
+  if(slot==='robe'&&id==='moon-cantor-robe-2'){glassChoir({spine,b,L,arms,legs,kit,pattern:naturalUpper.tailor(),neckPattern:naturalUpper.collarPattern(),clothFrames},{surface,strip,ball,fit,follow:tailoredHang});continue;}
+
+  if(slot==='robe'&&id===KEELCOURT){fitKeelcourt({spine,b,L,legs,pattern:naturalUpper.tailor()},{surface,strip,fit,follow:tailoredHang});continue;}
+  if(slot==='robe'&&(id===GRAYSTEP||id===CITADEL_GATHER))continue;
+  if(slot==='boots'&&id===STIRRUP){fitStirrupBoots({legs,L,clothFrames},{surface,strip});continue;}
+  if(slot==='robe'&&id===PASSRIDER){fitPassrider({spine,b,L,legs,clothFrames,pattern:naturalUpper.tailor()},{surface,strip,fit,follow:tailoredHang});continue;}
+  if(slot==='robe'&&id===BRIDGEWATCH){fitBridgewatch({spine,b,L,legs,clothFrames,pattern:naturalUpper.tailor()},{surface,strip,fit,follow:tailoredHang});continue;}
+  if(slot==='robe'&&id===HEARTHSMITH){fitHearthsmith({spine,b,L,legs,clothFrames,pattern:naturalUpper.tailor()},{surface,strip,fit,follow:tailoredHang});continue;}
+  if(slot==='robe'&&id===GLASSWORKER){fitGlassworker({spine,b,L,legs,clothFrames,pattern:naturalUpper.tailor()},{surface,strip,fit,follow:tailoredHang});continue;}
+  if(slot==='robe'&&id===SLATE_FIELDCOAT){slateFieldcoat({spine,b,L,legs,clothFrames,pattern:naturalUpper.tailor()},{surface,strip,fit,follow:tailoredHang});continue;}
+  if(slot==='robe'&&[CINDER_LEDGER,LUNE_WRAP,LUNE_RAGLAN].includes(id)){fitCinderLedger({spine,b,L,arms,legs,pattern:naturalUpper.tailor(),clothFrames},{surface,strip,ball,fit},id===LUNE_RAGLAN?'raglan':id===LUNE_WRAP);continue;}
+  if(slot==='robe'&&id===GARNET_TERRACE){fitGarnetTerrace({spine,b,L,arms,legs,pattern:naturalUpper.tailor(),clothFrames},{surface,strip,ball,fit,follow:tailoredHang});continue;}
+  if(slot==='robe'&&(id===WITNESS_COAT||id===EVENSHADE_COAT)){fitWitnessCoat({spine,b,L,arms,legs,pattern:naturalUpper.tailor(),clothFrames,evening:id===EVENSHADE_COAT},{surface,strip,ball,fit});continue;}
   if(slot==='robe'&&(id==='glass-oracle-robe-2'||id==='cinder-witch-robe-2')){
-   fitSilkPortrait(id==='cinder-witch-robe-2',{spine,b,L,arms,legs,kit,pattern:naturalUpper.tailor(),clothFrames},{surface,strip,ball,material,loft,row,fit,follow});continue;
+   fitSilkPortrait(id==='cinder-witch-robe-2',{spine,b,L,arms,legs,kit,pattern:naturalUpper.tailor(),clothFrames,ravene:b.bodyStudy==='ravene-figure'},{surface,strip,ball,material,loft,row,fit,follow});continue;
   }
 
   const c=byId.get(id);if(!c||c.status!=='prototype')continue;
@@ -2196,19 +2922,97 @@ export function buildAvatar(options,catalog,classes){
    }
   }
  }
- const pose=(phase,walk)=>{
+ const raveneStance=b.bodyStudy==='ravene-figure';
+ const nariStance=body==='Nari';
+ const orinConcert=body==='Orin'&&kit.robe==='moon-cantor-robe-2';
+ const heronPatrol=body==='Bram'&&kit.robe==='storm-lancer-robe-2';
+ const duskCourier=body==='Liora'&&[RINGHAND,FENCING_DOUBLET,'mirror-duelist-robe-1'].includes(kit.robe);
+ const stratosWalk=(body==='Sera'||b.longRider||b.valeRunner||b.estuaryFrame)&&stratosFace&&['storm-lancer-robe-2','storm-lancer-road-silk','storm-lancer-saddlewing','storm-lancer-loomfall','storm-lancer-loomfall-sleeveless'].includes(kit.robe);
+ const meridianWalk=body==='Vesper'&&(kit.robe==='star-archivist-robe-1'||ledgerCoat);
+ const craftStride=(body==='Orin'&&[GLASSWORKER,PASSRIDER].includes(kit.robe))||(body==='Bram'&&kit.robe===HEARTHSMITH);
+ const terraceWalk=(body==='Ivara'||b.terraceDancer)&&kit.robe===GARNET_TERRACE;
+ const strideStyle=b.crosswind?CROSSWIND_STRIDE:terraceWalk?terraceStride:craftStride?workStride:meridianWalk?meridianStride:stratosWalk?stratosStride:duskCourier?duskCourierStride:heronPatrol?heronPatrolStride:nariStance?inkpetalStride:raveneStance?(b.vigil?VIGIL_STRIDE:TIDE_STRIDE):orinConcert?concertStride:undefined;
+ const rollingBoot=(body==='Nari'&&kit.robe===NARI_EMBASSY&&['frost-shepherd-river-boots',BELLGROVE_BOOTS].includes(kit.boots))||((body==='Sera'||b.longRider||b.valeRunner||b.estuaryFrame)&&stratosFace&&['storm-lancer-saddlewing','storm-lancer-loomfall','storm-lancer-loomfall-sleeveless'].includes(kit.robe)&&kit.boots==='mirror-duelist-boots-1')||(terraceWalk&&kit.boots===TERRACE_BOOT)||(b.vigil&&kit.robe===EVENSHADE_COAT&&kit.boots===EVENSHADE_BOOT)||(body==='Liora'&&kit.robe===RINGHAND&&kit.boots==='mirror-duelist-boots-1');
+ const soleCurves=rollingBoot?legs.map(l=>bootProfile(l.foot)):null;
+ const pose=(phase,walk,gesture=null)=>{
   const a=walk?Math.sin(phase):0;
   const ankleFloor=soleHeight(Boolean(kit.boots));
+  const targetFor=i=>rollingBoot?rolledStride(phase,i,L*legReach,ankleFloor,strideStyle,soleCurves[i]):strideTarget(phase,i,L*legReach,ankleFloor,strideStyle);
   const transfer=walk?gaitTransfer(phase):0;
-  const weight=walk?.026*transfer*L:(.026+.0042*Math.sin(phase*.22))*L;
+  const weight=walk?(terraceWalk?.018:craftStride?.019:b.crosswind?.016:meridianWalk?.0175:stratosWalk?.023:duskCourier?.019:heronPatrol?.017:nariStance?.025:raveneStance?.0185:.026)*transfer*L:((nariStance?.041:b.crosswind?.010:.026)+.0042*Math.sin(phase*.22))*L;
   pelvis.position.x=weight;
   pelvis.position.y=walk?ankleFloor+(.803+.009*Math.cos(2*phase))*L:standHeight(L,Boolean(kit.boots))-(.010+.0018*Math.sin(phase*.23))*L;
+  // Hip rise, IK target, seam skinning and all thigh/shin mounts share one
+  // similarity transform. Feet retain the sole template's world size.
+  pelvis.position.y=ankleFloor+.047*L+(pelvis.position.y-ankleFloor-.047*L)*legReach;
+  if(walk&&(b.harborClimber||b.breakwaterFrame||b.crosswind||terraceWalk||craftStride||b.bodyStudy==='nacre-fencer'||orinConcert||raveneStance||nariStance||heronPatrol||duskCourier||stratosWalk||meridianWalk))pelvis.position.y=uprightSupportHeight(phase,L,ankleFloor,legReach,weight,strideStyle,rollingBoot?targetFor:undefined);
   const breath=walk?0:Math.sin(phase*.28);
   spine.rotation.y=walk?.077*a:.022*Math.sin(phase*.16);
   spine.rotation.z=walk?.039*transfer:.040+.012*breath;
+  if(terraceWalk&&walk){
+   spine.rotation.x=.013+.004*Math.cos(2*phase);
+   spine.rotation.z=.018*transfer;spine.rotation.y=.053*Math.sin(phase-.29);
+  }
+  if(b.harborClimber){spine.rotation.z=walk?.019*transfer:.012+.004*breath;spine.rotation.x=walk?.015:.004;}
+  if(b.breakwaterFrame){spine.rotation.z=walk?.020*transfer:.010+.004*breath;spine.rotation.x=walk?.009:-.009;}
+  if(b.estuaryFrame){spine.rotation.z=walk?.020*transfer:.011+.004*breath;spine.rotation.x=walk?.006:-.008;}
+  if(b.valeRunner){spine.rotation.z=walk?.022*transfer:.013+.004*breath;spine.rotation.x=walk?.009:0;}
+  if(b.crosswind)spine.rotation.set(...crosswindSpine(phase,walk,transfer));
+  if(nariStance){
+   // Let the ribcage counter the loaded hip with a small, supported lean.
+   // Pelvis height, bone lengths and every garment attachment are unchanged.
+   spine.rotation.z=walk?.018*transfer:-.022+.008*breath;
+   spine.rotation.y=walk?.057*Math.sin(phase-.21):-.066+.018*Math.sin(phase*.16);
+   spine.rotation.x=walk?.027:.014;
+  }
+  if(raveneStance&&walk){
+   spine.rotation.z=(b.vigil?.013:.023)*transfer;
+   spine.rotation.y=(b.vigil?.039:.061)*a;
+   spine.rotation.x=b.vigil?-.018:.018;
+  }
   head.rotation.y=walk?-.029*a:.13*Math.sin(phase*.12);
   head.rotation.x=(walk?.017*Math.cos(2*phase):.032*Math.sin(phase*.17+.8));
   head.rotation.z=walk?-.032*transfer:-.027-.012*Math.sin(phase*.28+.9);
+  if(b.crosswind){head.rotation.z*=.43;head.rotation.x*=.62;}
+  if(b.vigil&&walk){head.rotation.z*=.62;head.rotation.x+=.011;}
+  if(orinConcert){
+   spine.rotation.z=walk?.027*transfer:.017;
+   spine.rotation.y=walk?.056*a:-.018;
+   spine.rotation.x=walk?.013:.002;
+   head.rotation.y+=walk?.034*a:.060;head.rotation.z*=.55;
+  }
+  if(heronPatrol){
+   // The chest carries the long support step without crouching or pivoting
+   // the head at each heel strike. Breath remains during standing previews.
+   spine.rotation.x=walk?.010:-.007;
+   spine.rotation.z=walk?.015*Math.sin(phase-.36):.012+.005*breath;
+   spine.rotation.y=walk?.048*Math.sin(phase-.43):.011;
+   head.rotation.z*=.48;
+   head.rotation.x*=walk?.57:.74;
+  }
+  if(stratosWalk&&walk){
+   const turn=Math.sin(phase-.28);
+   spine.rotation.x=.039-.010*Math.cos(2*phase);
+   spine.rotation.y=.085*turn;
+   spine.rotation.z=.019*transfer;
+   head.rotation.y=-.021*turn;
+   head.rotation.z=-.014*transfer;
+  }
+  if(duskCourier&&walk){
+   spine.rotation.x=.026;
+   spine.rotation.z=.022*transfer;
+   spine.rotation.y=.061*Math.sin(phase-.27);
+   head.rotation.x*=.76;
+  }
+  if(body==='Vesper'){
+   spine.rotation.x=walk?(meridianWalk?.015:.026):.012;
+   head.rotation.x-=.018;head.rotation.y+=walk?0:-.043;
+   if(meridianWalk&&walk){
+    spine.rotation.y=.048*Math.sin(phase-.36);
+    spine.rotation.z=.016*transfer;
+    head.rotation.z*=.70;
+   }
+  }
   head.userData.fitNeck?.();
   head.userData.fitGroom?.(phase,walk);
   head.userData.fitLids?.(phase);
@@ -2226,8 +3030,8 @@ export function buildAvatar(options,catalog,classes){
   legs.forEach((l,i)=>{
    l.upper.rotation.order='ZXY';
    if(walk){
-    const target=strideTarget(phase,i,L,ankleFloor);
-    const {thigh,shin,roll}=solvePlantedLeg(target.lateral-weight,target.y-pelvis.position.y-l.upper.position.y,target.z,L);
+    const target=targetFor(i);
+    const {thigh,shin,roll}=solvePlantedLeg((target.lateral-weight)/legReach,(target.y-pelvis.position.y-l.upper.position.y)/legReach,target.z/legReach,L,b.legLengths);
     l.upper.rotation.x=thigh;l.upper.rotation.z=roll;l.lower.rotation.x=shin;
     l.foot.rotation.order='XYZ';
     // Cancel hip roll in world space relative to the pitched foot.
@@ -2236,9 +3040,9 @@ export function buildAvatar(options,catalog,classes){
    }else{
     // A small lead foot and relaxed knees keep both soles planted
     // while the torso breathes. The stance uses the same solver as gait.
-    const targetZ=(i?.056:-.043)*L;
-    const lateral=(i?.018:-.017)*L-weight;
-    const {thigh,shin,roll}=solvePlantedLeg(lateral,ankleFloor-pelvis.position.y-l.upper.position.y,targetZ,L);
+    const targetZ=(b.crosswind?(i?.032:-.028):nariStance?(i?.017:-.064):i?(raveneStance?.079:.056):(raveneStance?-.030:-.043))*L;
+    const lateral=(b.crosswind?(i?.026:-.024):nariStance?(i?.029:-.036):i?(raveneStance?.026:.018):(raveneStance?-.024:-.017))*L-weight;
+    const {thigh,shin,roll}=solvePlantedLeg(lateral/legReach,(ankleFloor-pelvis.position.y-l.upper.position.y)/legReach,targetZ/legReach,L,b.legLengths);
     l.upper.rotation.x=thigh;l.upper.rotation.z=roll;l.lower.rotation.x=shin;
     l.foot.rotation.x=-thigh-shin;l.foot.rotation.z=-roll;
    }
@@ -2267,8 +3071,46 @@ export function buildAvatar(options,catalog,classes){
    j.hand.rotation.x=walk?.043*drag:.040*Math.sin(phase*.21+s);
    j.hand.rotation.y=s*(.043+(walk?.026*drag:.008*breath));
    j.hand.rotation.z=s*(.016+(walk?.023*drag:.012*Math.sin(phase*.28+s)));
-  });naturalUpper.frame();naturalLower?.frame();
+   if(terraceWalk&&walk){
+    const swing=Math.sin(phase-.29);j.arm.rotation.x=-s*.191*swing;
+    j.arm.rotation.z=s*(.104+.025*Math.max(0,s*swing));
+    j.fore.rotation.x=-.132-.125*Math.max(0,-s*counter);
+   }
+   if(orinConcert){j.arm.rotation.z*=.78;j.arm.rotation.x*=.69;j.fore.rotation.x*=.87;}
+   if(meridianWalk&&walk){
+    j.arm.rotation.x=-s*.182*Math.sin(phase-.38);j.arm.rotation.z*=.91;
+    j.fore.rotation.x=-.142-.106*Math.max(0,-s*counter);
+   }
+   if(stratosWalk&&walk){
+    const carry=Math.sin(phase-.39);
+    j.arm.rotation.z*=.74;
+    j.arm.rotation.x=-s*.240*carry;
+    j.fore.rotation.x=-.16-.120*Math.max(0,-s*carry);
+    j.hand.rotation.z*=.71;
+   }
+   if(duskCourier&&walk){j.arm.rotation.x=-s*.221*Math.sin(phase-.31);j.fore.rotation.x-=.022;j.arm.rotation.z*=1.04;}
+   if(heronPatrol&&walk){
+    j.arm.rotation.z*=.82;
+    j.arm.rotation.x=-s*.203*Math.sin(phase-.37);
+    j.fore.rotation.x*=.93;j.hand.rotation.z*=.72;
+   }
+   if(b.crosswind){j.arm.rotation.x*=.74;j.arm.rotation.z*=.83;j.fore.rotation.x-=.023;}
+   if(nariStance){
+    // Less abduction than the default mannequin stance, with the support
+    // side carrying the arm nearer the ribs. The left and right hands
+    // never share the same idle pose or snap between idle and gait phases.
+    j.arm.rotation.z=s*(walk?.081+.020*Math.max(0,s*a):i?.089:.077);
+    j.arm.rotation.x=walk?-s*.214*a:(i?.041:-.065)+.012*breath;
+    j.arm.rotation.y+=s*.021;
+    j.fore.rotation.x-=walk?.028:(i?.047:.078);
+    j.hand.rotation.z=s*(walk?.010+.019*drag:i?.003:.018);
+   }
+  });
+  if(gesture&&[TIDEWEAVE,WILLOW_GRIP,BLACKBERRY_GLOVE].includes(kit.gloves))for(const {hand,s} of arms){hand.rotation.x+=T.MathUtils.clamp(gesture.wrist??0,-.38,.38);hand.rotation.z+=s*.17*T.MathUtils.clamp(gesture.grip??0,0,1);}
+  naturalUpper.frame(gesture&&[TIDEWEAVE,WILLOW_GRIP,BLACKBERRY_GLOVE].includes(kit.gloves)?T.MathUtils.clamp(gesture.grip??0,0,1):0);naturalLower?.frame();head.userData.fitGarnetWeld?.();
   for(const fitCloth of clothFrames)fitCloth(phase,walk);
  };
- pose(0,false);return {root,pose};
+ pose(0,false);
+ if(kit.shoulders===DUSK_SELVEDGE){fitDuskSelvedge({spine,b,L,clothFrames},{surface,strip,ball});pose(0,false);}
+ return {root,pose};
 }

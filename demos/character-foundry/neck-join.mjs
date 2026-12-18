@@ -85,7 +85,7 @@ export function joinNeck(head,upper,pairs){
     // physical neck surface on this pose, not from a light angle.
     radial.fromBufferAttribute(headPos,h);
     radial.set(radial.x/.063,.31,(radial.z+.030)/.055).normalize().applyQuaternion(head.quaternion);
-    b.lerp(radial,.79).normalize();
+    b.lerp(radial,head.userData.softNeckJoin?.24:.79).normalize();
     un.setXYZ(u,b.x,b.y,b.z);
     b.applyQuaternion(q);
     hn.setXYZ(h,b.x,b.y,b.z);
@@ -94,7 +94,7 @@ export function joinNeck(head,upper,pairs){
     a.fromBufferAttribute(un,j);
     b.set(0,0,0);
     for(const [u,weight] of w)b.addScaledVector(t.fromBufferAttribute(un,u),weight);
-    a.lerp(b,falloff*.31).normalize();
+    a.lerp(b,falloff*(head.userData.softNeckJoin?.57:.31)).normalize();
     un.setXYZ(j,a.x,a.y,a.z);
    }
    for(const [j,falloff,w] of headFeather){

@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8"><title>Actual Character Foundry presets</title>
+<style>html,body{margin:0;background:#232928}canvas{display:block}</style>
+<script type=importmap>{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js"}}</script>
+<script type=module>
+import * as T from 'three';
+import {buildAvatar,FACES,HAIR} from './avatar.mjs';
+import {CLASSES,CATALOG} from './catalog.mjs';
+import {installStudioLight} from './studio-light.mjs';
+const scene=new T.Scene(),r=new T.WebGLRenderer({antialias:true});
+r.setSize(350,410);r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.07;
+document.body.append(r.domElement);scene.background=new T.Color(0x232928);
+scene.add(new T.HemisphereLight(0xf0f1f2,0x635750,.81));
+for(const [c,p,s] of [[0xffeee0,[2.5,4,3],2.55],[0xb9d5dc,[-2.7,2.8,-3.7],1.25]]){const l=new T.DirectionalLight(c,s);l.position.set(...p);scene.add(l);}
+installStudioLight(scene,r);
+const cam=new T.PerspectiveCamera(35,350/410,.025,10);
+let current;
+window.portrait=(face,hair,body,orbit=.374,facialHair='Clean-shaven',kit={},phase=9.6)=>{if(current)scene.remove(current.root);current=buildAvatar({body,face,hair,facialHair,tone:3,hue:0,kit},CATALOG,CLASSES);
+ scene.add(current.root);current.pose(phase,true);const head=current.root.getObjectByName('head').getWorldPosition(new T.Vector3());
+ cam.position.set(3.12*Math.sin(orbit),head.y-.52,3.12*Math.cos(orbit));cam.lookAt(0,head.y-.59,0);r.render(scene,cam);return r.info.render.triangles;
+};
+window.faces=Object.keys(FACES);window.hairs=HAIR;
+window.portrait('Oval','Crop','Orin');document.body.dataset.ready='true';
+</script>

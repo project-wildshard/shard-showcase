@@ -41,7 +41,7 @@ export function buildTorsoPattern(points,indices,L,fallback){
 }
 // A raised seam, one large fold under belt tension, and elbow/sleeve
 // microfolds are independent from the body allowance.
-export function wrappedJacket(t,v,L,profile,grade=0){
+export function wrappedJacket(t,v,L,profile,grade=0,tension){
  const c=Math.cos(t),s=Math.sin(t),fore=Math.max(0,c),rear=Math.max(0,-c),y=(-.084+.393*v+.034*s*s*v**4-.032*fore**3*v**5)*L;
  const nominal=profile(t,y);
  // A woven garment spans shallow hollows between adjacent contact
@@ -52,7 +52,7 @@ export function wrappedJacket(t,v,L,profile,grade=0){
  const bridge=Math.min(.0085,Math.max(0,gap))*(.66+.22*grade);
  const sideDart=.003*Math.cos(2*t)*Math.sin(Math.PI*v)**2;
  const beltFold=.006*Math.exp(-((v-(.307+.035*Math.sin(t)))**2)/.0032);
- const seamTension=.004*Math.exp(-((v-(.577+.09*s))**2)/.0047)*Math.sin(4*t+v);
+ const seamTension=.004*Math.exp(-((v-(.577+.09*s))**2)/.0047)*Math.sin(4*t+v)*(tension?.(t,v)??1);
  const looseHem=.017*(1-v)**3*(.63+.37*s*s);
  const ease=.013+.006*grade+bridge+.006*rear*v**3+sideDart+beltFold+looseHem+seamTension;
  return [(nominal+ease)*s,y,.015+(nominal+ease)*c];

@@ -69,3 +69,10 @@ test('Field waders from Frost, Reef and Mire only taper the trouser under their 
   assert(tuckShinRing(shin,-.36,1,id,cloth)[0]<.041);
  }
 });
+
+test('Ravene trousers retain the upper line and taper inside the riding boot',()=>{
+ const rings=[[-.4,.034,.043,.004,0],[-.15,.054,.065,-.001,0]],cloth=[.061,.073,.004,.001];
+ assert.equal(tuckShinRing(rings,-.180,1,'ravene-fitted-boot',cloth),cloth);
+ assert.ok(tuckShinRing(rings,-.33,1,'ravene-fitted-boot',cloth)[0]<.045);
+ assert.ok(tuckShinRing(rings,-.33,1,'ravene-fitted-boot',cloth)[1]<.054);
+});

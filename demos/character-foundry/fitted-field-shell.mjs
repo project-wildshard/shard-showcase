@@ -1,5 +1,5 @@
 import {wrappedJacket} from './pattern-fit.mjs';
-export function fittedFieldShell(L,b,pattern,ease=.27,{chestBridge=false}={}){
+export function fittedFieldShell(L,b,pattern,ease=.27,{chestBridge=false,seamTension}={}){
  const cut=(t,y)=>{
   const w=Math.max(0,Math.min(1,(.094*L-y)/(.132*L))),c=Math.cos(t);
   const hip=1/Math.hypot(Math.sin(t)/(b.hip+.011),c/(.110*b.depth+.015+.006*Math.max(0,-c)));
@@ -21,7 +21,7 @@ export function fittedFieldShell(L,b,pattern,ease=.27,{chestBridge=false}={}){
   }
   return Math.max(base,base*(1-w)+hip*w);
  };
- return (u,v)=>wrappedJacket((u-.5)*Math.PI*2,v,L,cut,ease);
+ return (u,v)=>wrappedJacket((u-.5)*Math.PI*2,v,L,cut,ease,seamTension);
 }
 export function fieldTail(L,b,leg,s,rear,body,frontLength,backLength){
  return (u,v)=>{
