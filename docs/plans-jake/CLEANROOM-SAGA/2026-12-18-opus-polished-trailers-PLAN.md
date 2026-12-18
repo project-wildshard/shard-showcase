@@ -74,14 +74,14 @@ Each room row (PT1-PT8) is one lane, with
 | Row | Work | Done when | State |
 |-----|------|-----------|-------|
 | PT0 | The bar, the lane brief, kit `trailer/review.mjs` and `trailer/polish.mjs`, tried on the old cuts. | On shard-showcase main, and `review.mjs` flags the old cuts' known faults (bitrate, Driftwood's white frame, Mossgate's pale cover). | done (2026-12-18) |
-| PT1 | Driftwood Isle, `driftwood-clean-room`, `driftwood`. The reference room: its lessons go into the brief before PT5-PT8. | room cut on origin main, `review.mjs` green, B1-B30 pass in its `TRAILER-30.md`, blind review >= 8/10 | open: round 2 shipped `efeb233`, blind review 2 running |
-| PT2 | Cratefall, `showcase-zone-clean-room`, `cratefall`. | room cut on origin main, `review.mjs` green, B1-B30 pass in its `TRAILER-30.md`, blind review >= 8/10 | open: shipped `3882f48`, blind review running |
+| PT1 | Driftwood Isle, `driftwood-clean-room`, `driftwood`. The reference room: its lessons go into the brief before PT5-PT8. | room cut on origin main, `review.mjs` green, B1-B30 pass in its `TRAILER-30.md`, blind review >= 8/10 | open: blind review 2 6/10 on `efeb233` (`blind/driftwood-r2.md`), round 3 queued |
+| PT2 | Cratefall, `showcase-zone-clean-room`, `cratefall`. | room cut on origin main, `review.mjs` green, B1-B30 pass in its `TRAILER-30.md`, blind review >= 8/10 | open: blind review 6.5/10 on `3882f48` (`blind/cratefall-r1.md`), fixes queued |
 | PT3 | Brasscap, `brasscap-clean-room`, `brasscap`. | room cut on origin main, `review.mjs` green, B1-B30 pass in its `TRAILER-30.md`, blind review >= 8/10 | open: blind review 4/10 on `975f6a8`, lane 3 fixing |
 | PT4 | Sky Reach, `sky-reach-clean-room`, `sky-reach`. | room cut on origin main, `review.mjs` green, B1-B30 pass in its `TRAILER-30.md`, blind review >= 8/10 | open: blind review 6/10 on `7066b90`, fixes queued for a free slot |
-| PT5 | Nalati, `nalati-clean-room`, `nalati`. | room cut on origin main, `review.mjs` green, B1-B30 pass in its `TRAILER-30.md`, blind review >= 8/10 | open, lane 5 |
+| PT5 | Nalati, `nalati-clean-room`, `nalati`. | room cut on origin main, `review.mjs` green, B1-B30 pass in its `TRAILER-30.md`, blind review >= 8/10 | open: shipped `7bc69a3` (`review.mjs` green, self-rated about 8), blind review queued |
 | PT6 | Pine Hollow, `pine-hollow-clean-room`, `pine-hollow`. | room cut on origin main, `review.mjs` green, B1-B30 pass in its `TRAILER-30.md`, blind review >= 8/10 | open, lane 6 |
 | PT7 | Mossgate, `mossgate-clean-room`, `mossgate`. | room cut on origin main, `review.mjs` green, B1-B30 pass in its `TRAILER-30.md`, blind review >= 8/10 | open, lane 7 |
-| PT8 | Signal Dunes, `signal-dunes-clean-room`, `signal-dunes`. | room cut on origin main, `review.mjs` green, B1-B30 pass in its `TRAILER-30.md`, blind review >= 8/10 | open |
+| PT8 | Signal Dunes, `signal-dunes-clean-room`, `signal-dunes`. | room cut on origin main, `review.mjs` green, B1-B30 pass in its `TRAILER-30.md`, blind review >= 8/10 | open, lane 8 |
 | PT9 | Jake watches all eight; his notes become fixes in the same lanes; then each room's old trailers are retired, one commit per room (README lists, `floors.json`). | Jake approves each cut and the old cuts are gone from each room's origin main. | waiting on Jake |
 
 Load: four lanes at once (each with at most two browsers), plus one

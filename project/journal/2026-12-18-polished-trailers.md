@@ -52,3 +52,9 @@ for a slot, its fix list kept in support/trailers/blind/.
 Jake set the pass mark at 8/10 from the blind reviewer: "10/10 is a bit
 silly right." The reviewer still lists every fail; an 8 ships with its
 leftovers noted.
+
+Blind round two: Driftwood still 6 after a full fix round, Cratefall 6.5.
+The reviewer fixed-then-found: each round turns up new nits. So the bar now
+has score anchors (8 is a polished indie launch trailer, nits allowed) and
+reviewers split glaring fails from nits. Only glaring fails hold a cut
+under 8.

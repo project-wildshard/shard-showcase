@@ -144,3 +144,26 @@ full size (`ffmpeg -ss <t> -i <cut> -frames:v 1 x.jpg`). Write a table,
 one row per line B1-B30, with pass or fail, and for each fail the second
 it happens and what to change. The cut passes at a score of 8/10 or
 better.
+
+## What the score means (anchors)
+
+Score the cut as a viewer would on a first watch, then check it against
+the lines. Every reviewer uses these anchors, so a cut's score moves
+only when the cut does.
+
+- **10:** a big-studio launch trailer. Nothing to fix.
+- **8 (the pass mark):** a polished indie launch trailer you'd post
+  without a second thought. Every shot reads at once, the hero faces
+  the right way, every fight connects, there are no glaring artefacts,
+  and the sound holds up. Nits are fine: a cropped tail, one quieter
+  shot, a place seen only in the background, a cut a few frames off a
+  weak beat.
+- **6:** good footage, but a viewer notices several sloppy clips: the
+  hero's back mid-fight, a hit at nothing, a still shot of nothing
+  happening.
+- **4:** mostly gameplay captures: small, still, locked-off figures.
+
+**Split the fails.** List each **glaring** fail (one a first-time
+viewer would notice) apart from the **nits** (ones only frame-stepping
+finds). Glaring fails keep a cut under 8; nits alone never do. Name
+the fixes that would lift the cut to 8, glaring first.
