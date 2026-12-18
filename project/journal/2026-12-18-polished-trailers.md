@@ -1,0 +1,19 @@
+# Eight polished trailers: a bar before the lanes
+
+Jake wants eight new 30 s trailers, one per clean room but Nine Dragon,
+and each one 10/10. His words for the old ones were "too sloppy": the
+hero faces the wrong way, the clips are bad.
+
+The kit already records clean frames on a fixed clock from a scripted
+camera, so the tooling was never what went wrong. What was missing was
+a bar that says what sloppy means, and someone other than the cutter
+to judge against it. So this commit is the bar first: thirty lines,
+B1-B30, six of them checked by a new `review.mjs`. Pointed at the old
+cuts it went red at once: 3.5 Mbps video, a white flash frame into
+Driftwood's card, Mossgate opening on a pale mist wash. The other
+twenty-four lines are for a blind reviewer who reads shot strips.
+
+`polish.mjs` is the hype cut's sound-design layer pulled out as a
+tool: booms, risers, whooshes and a sting under the game's own score,
+mastered to -14. Jake picked landscape only and about 10 Mbps, and the
+new cuts sit beside the old ones until he has watched them.

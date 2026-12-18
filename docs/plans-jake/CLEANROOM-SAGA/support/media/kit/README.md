@@ -72,6 +72,8 @@ browser.
 | `render.mjs`          | Renders each edit's WAV                    |
 | `titles.mjs`          | Draws an edit's `titles` lines as PNGs     |
 | `cut.mjs`             | Cuts the trailers, posters, contact sheets |
+| `polish.mjs`          | Sound-design layer and -14 LUFS master     |
+| `review.mjs`          | Machine checks and shot strips (A55 bar)   |
 
 An edit in `cuts.json` may carry `titles`: lines laid over the
 footage, `{ at, beats, text, kicker?, place? }` in beats (`place` is

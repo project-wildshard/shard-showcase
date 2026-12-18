@@ -3,10 +3,10 @@
 > Written by: Claude
 
 The bar every zone clean room's `docs/media/` must reach: what
-Cratefall's library has (`showcase-zone-clean-room` at `3afcd88`,
-shot from `851f7c8`), restated as sections, formats and floors. The
-[media plan](../../../../../project/archive/2026-11-30-opus-cleanroom-media-PLAN.md) owns the
-rows. This spec stays here. A room gets only `kit/` (copied to
+Cratefall's library has (`showcase-zone-clean-room` at `3afcd88`, shot
+from `851f7c8`), restated as sections, formats and floors. The [media
+plan](../../../../../project/archive/2026-11-30-opus-cleanroom-media-PLAN.md)
+owns the rows. This spec stays here. A room gets only `kit/` (copied to
 `tools/media/`) and its floors (`tools/media/floors.json`).
 
 ## Standalone rule
@@ -106,6 +106,11 @@ checker reads them from the room.
   same size.
 - **Trailer content:** the frames are the game's canvas only, and the
   soundtrack is the game's own audio, rendered offline.
+- **The `trailer-30` exception** (Jake, 2026-12-18, A55): each room's
+  polished 30 s cut is landscape only, about 10 Mbps (45 MB cap), and
+  may carry a synthesized sound-design layer (`trailer/polish.mjs`)
+  under the game's audio. Its bar is
+  [../trailers/TRAILER-BAR.md](../trailers/TRAILER-BAR.md).
 - **Shooting:** from a production build of a committed HEAD, made with
   `git archive` in a scratch copy. Every shot starts from a fresh save
   on a seeded RNG, at the phone quality tier.
