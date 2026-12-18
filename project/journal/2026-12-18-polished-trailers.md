@@ -17,3 +17,10 @@ twenty-four lines are for a blind reviewer who reads shot strips.
 tool: booms, risers, whooshes and a sting under the game's own score,
 mastered to -14. Jake picked landscape only and about 10 Mbps, and the
 new cuts sit beside the old ones until he has watched them.
+
+Driftwood went first and shipped. It found the master overshooting true
+peak by 0.4 dB in AAC, a white flash in its own title card, and lightning
+that the review read as flash cuts. Its staging helpers are the real prize:
+a lens placed by bearing from the hero's own facing, and the HUD the game
+draws in the world switched off. Those went into the brief for the other
+seven.

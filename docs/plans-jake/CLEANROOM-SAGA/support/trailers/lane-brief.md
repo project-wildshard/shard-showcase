@@ -75,6 +75,49 @@ into your room's `tools/media/trailer/`:
    edits do. Then `tools/media/trailer/design-30.json` for `polish.mjs`
    (B29, B30).
 
+## Lessons from the reference room (Driftwood, `8f6e936`)
+
+Driftwood shipped first. Read its `tools/media/trailer/shots.js` (the
+`t30-` shots), `adapter.js`, `cut.mjs`, `cuts.json` (`trailer-30`),
+`design-30.json` and `docs/media/trailer/TRAILER-30.md` in
+`~/projects/game-demos/driftwood-clean-room` before you write yours.
+
+- **Copy its staging ideas, re-written for your game:**
+  - `A.clean(true)` hides the HUD the game draws in the world: foe
+    bars, NPC markers, quest marks, telegraphs.
+  - `heroCam` puts the lens at a bearing `az` from the hero's own
+    facing (0 is dead ahead); any value may be a `[from, to]` pair, and
+    it can follow the hero or a mount.
+  - `face(A, yaw)` holds the hero's facing every frame.
+  - `run(A, yaw)` sets the stick and the game camera's yaw together,
+    since movement follows the game camera even under a fixed lens.
+  - `tough(foes)` multiplies foe health so swings never hit air.
+  - `every(fn)` runs a function on every frame of a shot.
+- **Check the facing from both sides.** Games turn the hero to face
+  each foe as it strikes, so a lens at +0.9 may see the back where
+  -0.9 sees the face.
+- **`cut.mjs`:** copy Driftwood's per-edit `crf`, `maxrate` and
+  `bufsize`, and its opt-in `"grid": true`. With grid on, each cut
+  lands on the frame nearest its beat; without it, 2-beat shots round
+  to 35 frames and drift about 0.1 s late by the card.
+- **The default title card may flash white** (Driftwood's `tc-flash`),
+  which fails B5. Use or make a card variant without it.
+- **Lightning and other full-frame flashes** read as flash cuts. Hold
+  strikes off during a shot (Driftwood set its strike timer high on
+  every frame), or keep them out of frame.
+- **`check.mjs` and `floors.json`:** add a per-file size cap, as
+  Driftwood's `trailers.maxMBFor: { "<file>": 45 }` does, and say so in
+  `docs/media/README.md`.
+  - The room's "foreign names" rule rejects plan names, ask ids and
+    `shard-showcase` in room docs **and commit messages**.
+  - Describe the bar in your own words in `TRAILER-30.md`, and never
+    name the plan, the ask or this repo.
+- **Kit fixes since you were briefed:** take the latest `polish.mjs`
+  and `review.mjs` from the kit. The master now aims at -1.5 dBTP (AAC
+  overshoots by about 0.4 dB). The design WAV goes to the OS temp
+  folder, not beside the cut. The true-peak check is -1 dBTP, as the
+  bar says.
+
 ## The loop
 
 1. Build HEAD as "Re-shooting it" says, but keep the build and the
