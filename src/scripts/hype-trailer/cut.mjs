@@ -1,5 +1,6 @@
 // The nine-room hype trailer: 45 s, 1920x1080, 30 fps, cut with ffmpeg
-// from each clean room's own 30 s trailer (docs/media/trailer/).
+// from each clean room's own trailers (docs/media/trailer/): a 30 s cut,
+// or for Mossgate its main 45 s and action 30 s.
 //
 //   node src/scripts/hype-trailer/cut.mjs [--rooms <dir>] [--out <dir>]
 //
@@ -28,21 +29,23 @@ const W = 1920;
 const H = 1080;
 const LEN = 45;
 
-/** Each room's 30 s landscape trailer, and where its title card starts. */
+/** Each room's landscape trailer cut, and where its title card starts. Mossgate
+ * has no 30 s cut since its 12-08 re-cut: its main 45 s and its action 30 s. */
 const TRAILER = {
-  cratefall: ['showcase-zone-clean-room', 'cratefall', 26.0],
-  nalati: ['nalati-clean-room', 'nalati', 26.0],
-  sky: ['sky-reach-clean-room', 'sky-reach', 26.54],
-  dunes: ['signal-dunes-clean-room', 'signal-dunes', 25.0],
-  pine: ['pine-hollow-clean-room', 'pine-hollow', 25.0],
-  dragon: ['nine-dragon-clean-room', 'nine-dragon-stack', 26.43],
-  drift: ['driftwood-clean-room', 'driftwood', 26.54],
-  moss: ['mossgate-clean-room', 'mossgate', 25.0],
-  brass: ['brasscap-clean-room', 'brasscap', 26.0],
+  cratefall: ['showcase-zone-clean-room', 'cratefall-30s', 26.0],
+  nalati: ['nalati-clean-room', 'nalati-30s', 26.0],
+  sky: ['sky-reach-clean-room', 'sky-reach-30s', 26.54],
+  dunes: ['signal-dunes-clean-room', 'signal-dunes-30s', 25.0],
+  pine: ['pine-hollow-clean-room', 'pine-hollow-30s', 25.0],
+  dragon: ['nine-dragon-clean-room', 'nine-dragon-stack-30s', 26.43],
+  drift: ['driftwood-clean-room', 'driftwood-30s', 26.54],
+  moss: ['mossgate-clean-room', 'mossgate-main-45s', 40.0],
+  mossAction: ['mossgate-clean-room', 'mossgate-action-30s', 25.0],
+  brass: ['brasscap-clean-room', 'brasscap-30s', 26.0],
 };
 const file = (room) => {
   const [dir, name] = TRAILER[room];
-  return join(ROOMS, dir, 'docs/media/trailer', `${name}-30s.mp4`);
+  return join(ROOMS, dir, 'docs/media/trailer', `${name}.mp4`);
 };
 
 // Video: [room, from seconds, frames, what, options?].
@@ -55,7 +58,7 @@ const VIDEO = [
   ['dunes', 0.8, 36, 'first sight'],
   ['pine', 3.3, 36, 'the Heartpine'],
   ['nalati', 5.6, 36, 'the herd'],
-  ['moss', 0.6, 36, 'the hollow at dawn'],
+  ['moss', 36.0, 36, 'the morning breaks'],
   ['brass', 0.5, 36, 'the town under the mesa'],
   ['cratefall', 0.6, 36, 'Brasswick'],
   // Act 2, things to do and then a fight (26.6 s).
@@ -63,8 +66,8 @@ const VIDEO = [
   ['pine', 18.3, 48, 'the crystal cave'],
   ['nalati', 8.3, 42, 'kokpar on horseback'],
   ['nalati', 12.6, 48, 'horse archery'],
-  ['moss', 12.2, 42, 'the millrace'],
-  ['moss', 8.4, 48, 'the fire staff'],
+  ['moss', 13.0, 42, 'the millrace'],
+  ['mossAction', 5.35, 48, 'the Burning Arc'],
   ['dunes', 7.1, 33, 'the sand slide'],
   ['dunes', 13.6, 42, 'the dune fight'],
   ['brass', 5.8, 30, 'the train'],
@@ -88,7 +91,7 @@ const VIDEO = [
   ['nalati', 23.8, 12, 'the khan'],
   ['dunes', 22.6, 12, 'Uzur'],
   ['pine', 21.7, 12, 'the king'],
-  ['moss', 21.6, 12, 'the Old Hush'],
+  ['moss', 29.9, 12, 'the Old Hush'],
   ['brass', 21.0, 12, 'the queen'],
   ['cratefall', 23.0, 12, 'the Crate Titan'],
   // ... and all nine title cards (4 s), held to the last frame.
@@ -104,8 +107,8 @@ const AUDIO = [
   ['pine', 18.3, 1.6],
   ['nalati', 8.3, 1.4],
   ['nalati', 12.6, 1.6],
-  ['moss', 12.2, 1.4],
-  ['moss', 8.4, 1.6],
+  ['moss', 13.0, 1.4],
+  ['mossAction', 5.35, 1.6],
   ['dunes', 7.1, 1.1],
   ['dunes', 13.6, 1.4],
   ['brass', 5.8, 1.0],
