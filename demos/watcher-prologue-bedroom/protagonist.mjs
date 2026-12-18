@@ -59,7 +59,15 @@ export function buildProtagonist(T){
  const tail=(x,y,z,a,t)=>{
   const back=Math.max(0,-Math.cos(a)),front=Math.max(0,Math.cos(a));
   const wrinkle=.0049*Math.sin(y*77+x*24)*Math.exp(-Math.pow((y-.056)/.056,2))+.0032*Math.sin(a*7+.82)*Math.sin(t*12.7);
-  return [x+Math.sin(a)*wrinkle*.6,y,z+Math.cos(a)*wrinkle+.007*back*Math.exp(-Math.pow((y-.32)/.13,2)),.93+.07*Math.cos(a*.5)+.025*Math.sin(31*y)+.025*front];
+  // Folds travel diagonally from the shoulder blade toward the fitted hem,
+  // rather than repeating horizontally around the whole torso.
+  const ridge=(d,w)=>Math.exp(-((d/w)**2));
+  const bias=(y-.09)*.51;
+  const folds=.0074*ridge(x-.067+bias,.039)*ridge(y-.180,.147)
+    -.0048*ridge(x-.016+bias,.029)*ridge(y-.202,.160)
+    +.0057*ridge(x+.083-bias*.44,.031)*ridge(y-.089,.063);
+  return [x+Math.sin(a)*wrinkle*.6,y,z+Math.cos(a)*wrinkle-back**2*folds,
+   .94+.057*Math.cos(a*.5)+.018*Math.sin(31*y)+.025*front];
  };
  lathe('Shaped brushed-knit cardigan',torso,spine,mat.knit,tail,46,47);
  lathe('Dipped softly gathered cardigan hem',[[-.024,.125,.079,.003,0],[-.017,.141,.080,.003,0],[.007,.144,.082,.004,0],[.029,.143,.082,.004,0]],spine,mat.rib);
@@ -123,8 +131,8 @@ export function buildProtagonist(T){
    angle=w*(1.77-.33*f+.25*r+.037*Math.sin(a*5+.6)),
    narrow=Math.sin(angle),rib=.0026*Math.sin(a*11+w*2)+.0015*Math.cos(a*17-w*6),
    x=(.105+rib)*narrow*Math.sin(a)+.003*w*w,
-   y=.119+(.132+rib)*Math.cos(angle)-.012*r*w*w,
-   z=-.015+(.106+rib)*narrow*Math.cos(a)-.022*r*w*w,
+   y=.119+(.131+rib)*Math.cos(angle)+.002*r*w*w,
+   z=-.015+(.106+rib)*narrow*Math.cos(a)-.011*r*w*w,
    tone=.83+.14*Math.sin(a*3+w*1.5)**2+.07*Math.max(0,Math.cos(a+.8));
   hp.push(x,y,z);hc.push(tone,tone,tone);
   if(i<B&&k<A){const q=i*(A+1)+k;hi.push(q,q+A+1,q+1,q+1,q+A+1,q+A+2);}
@@ -150,8 +158,13 @@ export function buildProtagonist(T){
   lock('Layered swept fringe lock '+i,[[x-.026,.224,-.011],[x-.009,.213,.054],[x+.010,.180,.084],[x+.023,.137+.019*Math.abs(t-.53)*2,.083-.025*Math.abs(t-.5)]],.019+.004*Math.sin(i*1.7),.010,i===2||i===5);
  }
  for(let i=0;i<9;i++){
-  const x=-.082+i*.021,e=Math.abs(x)/.085;
-  lock('Sculpted layered nape lock '+i,[[x*.55-.024,.217,-.048],[x*.78-.010,.173,-.096+.024*e],[x+.006,.111,-.114+.033*e],[x+.013,.057+.030*e+.008*Math.sin(2*i),-.090+.026*e]],.017,.009,i===2||i===6);
+  const x=-.088+i*.021,e=Math.abs(x)/.090;
+  lock('Sculpted layered nape lock '+i,[
+   [x*.47-.032,.235-.024*e,-.068+.016*e],
+   [x*.84-.003,.186-.014*e,-.114+.028*e],
+   [x+.008,.125-.006*e,-.133+.034*e],
+   [x+.005,.062+.033*e+.011*Math.sin(i*1.8),-.105+.036*e]
+  ],.015+.003*Math.sin(i*1.4),.0095,i===2||i===6);
  }
  for(const sign of [-1,1]){
   lock('Tapered temple side lock',[[sign*.071,.198,.015],[sign*.095,.160,.025],[sign*.094,.110,.021],[sign*.088,.084,.015]],.013,.011);

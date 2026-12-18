@@ -192,6 +192,7 @@ if(playMode){
   if(outside){sun.position.set(-11,15,-22);sun.target.position.set(0,0,-12);Object.assign(sun.shadow.camera,{left:-17,right:17,top:19,bottom:-19,near:1,far:62});sun.shadow.camera.updateProjectionMatrix();scene.fog.density=.013;scene.environmentIntensity=.29;sky.intensity=.85;scene.background.set(0x8bb7e1);}
   renderer.shadowMap.needsUpdate=true;dirty=true;
  }});
+ if(!options.has('actorControl'))anime.addActor(opening.actor);
  opening.actor.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
  window.watcherOpening=opening;
 }

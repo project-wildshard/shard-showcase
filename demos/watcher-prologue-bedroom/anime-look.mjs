@@ -3,6 +3,48 @@ import * as T from 'three';
 // Keep Three's native shadow maps, parallax, reflections, transparency and
 // indirect lighting. Only replace the direct-light diffuse response per normal.
 export function buildAnimeLook(scene,room,exterior){
+ const daylight={value:1};
+ function addActor(actor){
+  const profiles=[
+   [/cotton cardigan|woven ribbing|clothing seam|school trousers|trouser seam/i,.68,.15,.34],
+   [/hair/i,.90,.25,.58],
+   [/skin|ear inset/i,.26,.08,.14],
+   [/broadcloth|collar fold/i,.42,.13,.21]
+  ];
+  actor.traverse(o=>{
+   if(!o.isMesh)return;
+   for(const m of (Array.isArray(o.material)?o.material:[o.material])){
+    if(!m?.isMeshStandardMaterial||seen.has(m)||m.transparent)continue;
+    const profile=profiles.find(([pattern])=>pattern.test(m.name));if(!profile)continue;
+    const [,band,key,cool]=profile;seen.add(m);
+    m.onBeforeCompile=shader=>{
+     shader.uniforms.watcherAnime={value:look.value};
+     shader.uniforms.watcherDaylight=daylight;
+     m.userData.runtimeUniform=shader.uniforms.watcherAnime;
+     // A broad, cool window bounce on the planes facing the window. A second,
+     // much softer warm bounce from the floor keeps the shadow shapes readable.
+     const physical=T.ShaderChunk.lights_physical_pars_fragment.replace(
+      'vec3 irradiance = dotNL * directLight.color;',
+      `float steps = .25*smoothstep(.12,.24,dotNL)+.39*smoothstep(.43,.57,dotNL)+.36*smoothstep(.77,.89,dotNL);
+        vec3 irradiance = mix(dotNL,steps,watcherAnime*${band}) * directLight.color;`
+     );
+     shader.fragmentShader='uniform float watcherAnime;uniform float watcherDaylight;\n'+shader.fragmentShader
+      .replace('#include <lights_physical_pars_fragment>',physical)
+      .replace('#include <opaque_fragment>',`
+       vec3 worldN=normalize((vec4(normal,0.) * viewMatrix).xyz);
+       float faceWindow=smoothstep(-.20,.84,dot(worldN,normalize(vec3(.28,.63,-1.))));
+       float faceFloor=smoothstep(.1,.77,dot(worldN,normalize(vec3(-.55,-1.,.26))));
+       float day=watcherAnime*watcherDaylight;
+       outgoingLight *= mix(vec3(1.),mix(vec3(.88,.93,1.17),vec3(1.07,1.025,.96),faceWindow),${cool}*day);
+       outgoingLight += day * diffuseColor.rgb * (faceWindow*vec3(.68,.85,1.25)*${key}+faceFloor*vec3(.056,.030,.012));
+       float rim=pow(1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.),2.3);
+       outgoingLight+=day*faceWindow*rim*vec3(.27,.38,.60)*${key};
+       #include <opaque_fragment>`);
+    };
+    m.customProgramCacheKey=()=>`watcher-actor-1-${band}-${key}-${cool}`;m.needsUpdate=true;
+   }
+  });
+ }
  const isInkObject=/Headboard (vertical plank|cap)|Seat back|desk top|bevelled desktop|Sliding sash (upright|cross rail)|ash window sill|front cloth|chair rail|bookcase/i;
  const look={value:1},seen=new Set(),contours=[];
  room.updateWorldMatrix(true,true);
@@ -61,5 +103,5 @@ export function buildAnimeLook(scene,room,exterior){
   }`
  }));
  horizon.name='Procedural day-to-night anime sky';horizon.frustumCulled=false;horizon.renderOrder=-100;scene.add(horizon);
- return {setAnime(on){look.value=on?1:0;for(const m of seen)if(m.userData.runtimeUniform)m.userData.runtimeUniform.value=look.value;for(const [,o] of contours)o.visible=on;},setNight(v){horizon.material.uniforms.night.value=v?1:0;},get isAnime(){return look.value===1;},count:seen.size};
+ return {setAnime(on){look.value=on?1:0;for(const m of seen)if(m.userData.runtimeUniform)m.userData.runtimeUniform.value=look.value;for(const [,o] of contours)o.visible=on;},addActor,setNight(v){daylight.value=v?0:1;horizon.material.uniforms.night.value=v?1:0;},get isAnime(){return look.value===1;},count:seen.size};
 }

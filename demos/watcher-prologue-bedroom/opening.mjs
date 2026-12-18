@@ -196,7 +196,7 @@ export function createOpening({scene,camera,room,exterior,book,coverSun,view,ren
  function down(e){
   if(keyDirs[e.code]){e.preventDefault();keys.add(e.code);}
   if(e.code==='ShiftLeft')keys.add(e.code);
-  if((e.code==='KeyE'||e.code==='Escape')&&!e.repeat){e.preventDefault();interact();}
+  if(!e.repeat&&(e.code==='KeyE'||(e.code==='Escape'&&state.inspect))){e.preventDefault();interact();}
  }
  function up(e){keys.delete(e.code);}
  function blur(){keys.clear();}
