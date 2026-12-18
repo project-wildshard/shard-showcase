@@ -110,16 +110,41 @@ export function buildStudyLayout(T, room, p, i){
   for(const x of [-2.093,-1.000])b('Cel lacquered angular headpost',.048,.811,.049,x,.408,-2.082,trim);
  }
  const n=i===1?.025:i===2?.015:.007;
- b('Solid wood desk top',.83,.055,2.57,1.681,.746,-.446,wood,room,n);
- for(const z of [-1.34,.552]){
-  b('Desk cabinet frame',.738,.68,.66,1.719,.351,z,trim,room,n);
+ if(i===3){
+  // Bold cel: a single ash slab and visible bent-steel trestle frame leave
+  // an open silhouette on the window end, unlike the twin-pedestal desk.
+  const iron=mat(0x4a5360,.51,{metalness:.35});
+  const edge=mat(new T.Color(0xd7a66e),.78,{map:woodTex});
+  b('Cel ash desktop | broad plank',.83,.059,2.57,1.681,.746,-.446,wood,room,.005);
+  b('Exposed squared maple lipping',.018,.046,2.53,1.260,.749,-.446,edge,room,.004);
+  b('Near single pedestal in solid tanoak',.737,.68,.64,1.716,.349,.543,trim,room,.008);
   for(let q=0;q<4;q++){
-   const y=.127+q*.150;
-   b('Dovetail drawer face',.024,.136,.609,1.337,y,z,wood,room,n*.7);
-   b('Flush routed drawer pull',.020,.019,.135,1.313,y+.023,z,rail,room,.003);
+   const y=.122+q*.150;
+   b('Cel pedestal flat ash drawer',.023,.136,.60,1.336,y,.543,wood,room,.005);
+   b('Cel recessed black pull',.013,.018,.132,1.321,y+.024,.543,iron,room,.0025);
   }
+  b('Open table end near the window | steel rail',.728,.065,.038,1.681,.674,-1.484,iron,room,.003);
+  for(const x of [1.345,2.008]){
+   const x0=x+(x-1.677)*.107;
+   post('Cel angled open trestle leg',[x0,.022,-1.520],[x,.692,-1.484],.018,iron);
+   b('Rubber desk foot',.052,.014,.055,x0,.010,-1.521,iron,room,.003);
+  }
+  b('Cel trestle knee brace',.702,.028,.026,1.676,.205,-1.514,iron);
+  b('One shallow stationery drawer, not a second pedestal',.57,.104,.48,1.564,.662,-.102,trim,room,.004);
+  b('Stationery drawer flush face',.019,.092,.46,1.269,.664,-.102,wood,room,.004);
+  b('Floating desk back stretcher',.045,.059,2.48,2.067,.57,-.451,iron,room,.003);
+ }else{
+  b('Solid wood desk top',.83,.055,2.57,1.681,.746,-.446,wood,room,n);
+  for(const z of [-1.34,.552]){
+   b('Desk cabinet frame',.738,.68,.66,1.719,.351,z,trim,room,n);
+   for(let q=0;q<4;q++){
+    const y=.127+q*.150;
+    b('Dovetail drawer face',.024,.136,.609,1.337,y,z,wood,room,n*.7);
+    b('Flush routed drawer pull',.020,.019,.135,1.313,y+.023,z,rail,room,.003);
+   }
+  }
+  b('Desk back apron',.059,.16,2.49,2.072,.625,-.447,trim);
  }
- b('Desk back apron',.059,.16,2.49,2.072,.625,-.447,trim);
  b('Tall study cabinet side near window',.37,1.755,.041,1.943,1.60,-.88,wood,room,n);
  b('Tall study cabinet side at entry',.37,1.755,.041,1.945,1.60,.893,wood,room,n);
  b('Integrated study cabinet backing',.027,1.77,1.79,2.108,1.60,.006,trim);
@@ -207,10 +232,10 @@ export function buildStudyLayout(T, room, p, i){
   }
  }
  const print=new T.MeshBasicMaterial({map:illustration('poster'),side:T.FrontSide});
- const poster=solid('Print: Hills beyond town',new T.PlaneGeometry(.416,.577),print,-2.132,1.77,-1.05);poster.rotation.y=Math.PI/2;poster.castShadow=false;
+ if(i!==3){const poster=solid('Print: Hills beyond town',new T.PlaneGeometry(.416,.577),print,-2.132,1.77,-1.05);poster.rotation.y=Math.PI/2;poster.castShadow=false;}
  const smaller=solid('Pinned photograph',new T.PlaneGeometry(.246,.169),new T.MeshBasicMaterial({map:illustration('neighborhood')}),-2.129,1.306,-1.067);smaller.rotation.set(.07,Math.PI/2,0);smaller.castShadow=false;
  const rust=mat(0xb55f46);
- for(const [y,z] of [[2.054,-.855],[1.501,-1.25],[1.39,-.96]])b('Washi tape corner',.002,.034,.045,-2.128,y,z,rust).rotation.x=.21;
+ for(const [y,z] of i===3?[[1.39,-.96]]:[[2.054,-.855],[1.501,-1.25],[1.39,-.96]])b('Washi tape corner',.002,.034,.045,-2.128,y,z,rust).rotation.x=.21;
  // Small light houseplants frame the right edge without replacing the geometry outside.
  const dressing=buildDressing(T),coat=dressing.getObjectByName('Wall peg and hung navy school jacket');
  if(coat){room.add(coat);coat.position.set(2.057,1.67,1.15);coat.scale.setScalar(1.13);}

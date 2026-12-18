@@ -47,7 +47,7 @@ function shade(root,strength,index){
    done.add(m);
    // Accent the three large planar values while retaining real projected
    // window shadows, cloth normals, bounce lights and reflections.
-   const priorHook=m.onBeforeCompile;
+   const priorHook=m.onBeforeCompile,priorKey=m.customProgramCacheKey();
    m.onBeforeCompile=shader=>{
     shader.fragmentShader=shader.fragmentShader.replace('#include <lights_physical_pars_fragment>',T.ShaderChunk.lights_physical_pars_fragment.replace('vec3 irradiance = dotNL * directLight.color;',`
     float ans=.29*smoothstep(${sA},${sA+.09},dotNL)+.33*smoothstep(${sB},${sB+.075},dotNL)+.38*smoothstep(${sC},${sC+.075},dotNL);
@@ -55,7 +55,7 @@ function shade(root,strength,index){
     `));
     priorHook?.call(m,shader);
    };
-   m.customProgramCacheKey=()=>['watcher-studies',index,strength].join('-');
+   m.customProgramCacheKey=()=>['watcher-studies',index,strength,priorKey].join('-');
   }
  });
 }
@@ -138,6 +138,15 @@ function tick(t){
  if(dirty){composite.render();dirty=false;frame++;}
  requestAnimationFrame(tick);
 }
-window.watcherRooms={choose,spot,state:()=>({index,view,title:title[index],frame,roomMeshes:scenes[index].room.getObjectsByProperty('isMesh',true).length,exteriorMeshes:scenes[index].exterior.getObjectsByProperty('isMesh',true).length,camera:cam.position.toArray()})};
+window.watcherRooms={choose,spot,state:()=>({index,view,title:title[index],frame,roomMeshes:scenes[index].room.getObjectsByProperty('isMesh',true).length,exteriorMeshes:scenes[index].exterior.getObjectsByProperty('isMesh',true).length,camera:cam.position.toArray(),heading:cam.quaternion.toArray()})};
+if(q.has('qa'))window.watcherRooms.depthProbe=()=>{
+ const {room,exterior}=scenes[index];cam.updateMatrixWorld();
+ const rail=room.getObjectByName('Balcony powder-coated horizontal rail').getWorldPosition(new T.Vector3());
+ const bounds=new T.Box3().setFromObject(exterior);
+ // Capture two fixed world-space depths in the rendered room and neighborhood.
+ // The middle and far depth tracks are sampled inside the modeled extent.
+ const points=[rail,new T.Vector3(0,1.26,T.MathUtils.lerp(bounds.max.z,bounds.min.z,.19)),new T.Vector3(0,1.26,T.MathUtils.lerp(bounds.max.z,bounds.min.z,.63))];
+ return points.map(p=>({world:p.toArray(),screen:p.clone().project(cam).toArray()}));
+};
 if(q.has('clean'))document.body.classList.add('clean');
 choose(Number(q.get('style')??1)-1);spot(q.get('view')??'entrance');resize();requestAnimationFrame(tick);
