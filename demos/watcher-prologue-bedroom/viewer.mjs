@@ -55,7 +55,7 @@ const dayShade=new T.DirectionalLight(0xd3e2f7,.29);dayShade.position.set(-1.3,2
 const readingLight=new T.PointLight(0xffc27c,0,4,2);readingLight.position.set(1.90,1.07,-.23);scene.add(readingLight);
 const nightTone=new T.PointLight(0x6986c9,0,7,2);nightTone.position.set(.11,1.87,-1.91);scene.add(nightTone);
 const modes={
- door:{p:[-.19,1.39,2.025],t:[.205,1.11,-1.63],f:57},
+ door:{p:[-.19,1.39,2.025],t:[.205,1.11,-1.63],f:57,night:false},
  window:{p:[-.04,1.46,-.70],t:[.37,1.62,-4],f:49},
  book:{p:[.80,1.29,-.11],t:[1.689,.786,-.58],f:33},
  night:{p:[-.19,1.39,2.025],t:[.205,1.11,-1.63],f:57,night:true},
@@ -84,7 +84,8 @@ function setShot(n){
  const a=modes[n];if(!a)throw RangeError(n);
  walking=false;current=n;document.body.classList.remove('walking');keys.clear();
  camera.position.fromArray(a.p);camera.fov=a.f;camera.lookAt(new T.Vector3(...a.t));camera.updateProjectionMatrix();
- updateTime(!!a.night);
+ // Only explicit day and night views change the time. Detail cameras keep it.
+ if(typeof a.night==='boolean')updateTime(a.night);
  for(const b of document.querySelectorAll('[data-shot]'))b.setAttribute('aria-pressed',String(b.dataset.shot===n));
  dirty=true;
 }
