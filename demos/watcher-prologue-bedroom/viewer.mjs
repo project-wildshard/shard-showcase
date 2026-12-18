@@ -47,7 +47,7 @@ finishRoom(room);
 const exterior=buildExterior(T);scene.add(exterior);
 const anime=buildAnimeLook(scene,room,exterior);
 const sun=new T.DirectionalLight(0xffc58e,4.5);
-sun.position.set(2.32,3.72,-6.12);sun.target.position.set(-.64,.15,.23);
+sun.position.set(-4.77,2.50,-6.12);sun.target.position.set(-.64,.15,.23);
 sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
 Object.assign(sun.shadow.camera,{left:-4.55,right:4.55,top:4.55,bottom:-4.55,near:.6,far:22});
 sun.shadow.bias=-.00012;sun.shadow.normalBias=.018;sun.shadow.radius=3.15;scene.add(sun,sun.target);
