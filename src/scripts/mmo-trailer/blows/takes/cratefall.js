@@ -1,6 +1,7 @@
-// Cratefall: Rook leaps at the Titan and brings the blade down on its core.
-// Staged like the room's own t30-ult, which the 60 s reel used, from a new side:
-// here the lens flies beside him, level with the blow.
+// Cratefall: the Titan hauls itself up out of the round shaft in the hall's floor.
+// Rook leaps off the floor and brings the blade down on the furnace in its chest.
+// The machine stands 13 m tall; here it is up to its hips in the shaft, so that a
+// man's leap reaches its core and its face is in the picture.
 T.shots.push({ name: 'mmo-blow', dur: 3, async setup(M, { G, g }) {
   const m = await T30.arena('fight');
   T30.clean({ tells: false });
@@ -15,26 +16,33 @@ T.shots.push({ name: 'mmo-blow', dur: 3, async setup(M, { G, g }) {
   m.rig.sockets.muzzle.getWorldPosition(K); K.z += 1.1;
   T.note(`core ${K.toArray().map((v) => v.toFixed(2))} titan ${tp.toArray().map((v) => v.toFixed(2))}`);
   pl.invuln = 900;
-  const PLATES = [0x565950, 0x816b4e], X = K.x + 1.1, feet = [X, K.y - 0.9, K.z + 0.55]; // where he is when it lands
-  const where = (n) => {
-    if (n <= HIT) { const k = Math.max(0, n) / HIT; return [X, feet[1] - 2.6 * (1 - k) ** 2, feet[2] + 10 * (1 - k)]; }
-    const k = (n - HIT) / 30; return [X, feet[1] + 0.9 * Math.sin(k * 2.4) * (1 - k * 0.4) - 1.2 * k * k, feet[2] + 2.6 * (1 - Math.exp(-k * 2.2))];
+  const PLATES = [0x565950, 0x816b4e], SUNK = 6.9, floor = -180, X = K.x + 0.9, Z0 = K.z + 1.15; // X, Z0: where he is when it lands
+  const way = B.path({ hops: 'short', ahead: [[-26, -5.8], [-13, -3.2], [-9, -2.3], [0, 0], [4, 0.3], [10, 0.4], [26, 1.4]], base: (a, h) => [X, floor + h, Z0 - a] }), blow = B.stroke('short');
+  // it comes up out of the shaft, and goes down in it again
+  const rigUp = m.rig.update.bind(m.rig);
+  m.rig.update = (dt, q) => {
+    const n = B.now(), k = n < HIT ? 0 : 1 - Math.exp((HIT - n) / 5); rigUp(dt, q);
+    m.rig.root.position.y = floor - SUNK - B.val([[20, 2.2], [36, 0]], n) - 0.5 * k; m.rig.root.rotation.x = -0.1 * k; m.rig.root.updateMatrixWorld(true);
+  };
+  const body = pl.rig.update.bind(pl.rig);
+  pl.rig.update = (dt, q) => {
+    const n = B.now(); if (n >= 0) Object.assign(q, { locomotion: way.ground(n) ? 'ground' : 'air', speed: way.speed(n), vy: way.vy(n), moveX: 0, moveZ: 1, landT: way.ground(n) ? way.since(n) : 9 });
+    return body(dt, q);
   };
   B.every((n) => {
     g.combat.target = null; pl.invuln = 900;
-    const p = where(n); P.set(...p); pl.vel.set(0, 0, 0); pl.grounded = false; pl.yaw = PI - 0.75; pl.root.rotation.y = pl.yaw;
+    const p = way.where(n); P.set(...p); pl.vel.set(0, 0, 0); pl.grounded = way.ground(n); pl.yaw = PI - 0.45; pl.root.rotation.y = pl.yaw;
     g.combat.swing = s; g.combat.swingHit = true;
-    const land = s.hitAt + 0.03;
-    g.combat.swingT = n <= HIT ? s.holdAt * Math.min(1, Math.max(0.3, n / 14)) + (land - s.holdAt) * B.ease((n - 23) / 9)
-      : n < HIT + 16 ? land - (land - s.holdAt) * 0.13 * Math.max(0, 1 - (n - HIT) / 2) + (n - HIT) * 0.012 : s.holdAt * B.ease((n - HIT - 16) / 10);
-    if (n >= HIT) g.arena.poseOv = { action: 'death', t: 0.10 + 0.16 * (1 - Math.exp((HIT - n) / 6)) };
-    if (n >= HIT) m.pos.z = tp.z - 1.4 * (1 - Math.exp((HIT - n) / 5)); // and shoved back off his blow
+    const land = s.hitAt + 0.03, w = blow(n);
+    g.combat.swingT = n < HIT ? s.holdAt * w.up + (land - s.holdAt) * w.down : w.past < 8 ? land + w.past * 0.014 : s.holdAt * w.back;
+    g.arena.poseOv = n < HIT ? { action: 'recover', t: 0.5 } : { action: 'death', t: 0.10 + 0.16 * (1 - Math.exp((HIT - n) / 6)) };
+    if (n >= HIT) m.pos.z = tp.z - 1.4 * (1 - Math.exp((HIT - n) / 5)); // shoved back off his blow
   });
   B.on(HIT, () => {
-    const at = new V(K.x + 0.7, K.y + 0.1, K.z - 0.7);
-    g.fx.explosion(at, 1.1, 0x7ff0ff); g.fx.explosion(at, 0.7, 0xffb060); g.fx.flash(at, 0x9ff3ff, 70, 22, 0.3); g.fx.ring(at, 3.6, 0x9ff3ff, 0.4, 2);
+    const at = new V(X - 0.2, floor + 1.6, Z0 - 1.75);
+    g.fx.explosion(at, 0.9, 0x7ff0ff); g.fx.explosion(at, 0.7, 0xffb060); g.fx.flash(at, 0x9ff3ff, 70, 22, 0.3); g.fx.ring(at, 3.6, 0x9ff3ff, 0.4, 2);
     g.fx.chunks(at, 14, PLATES, 6, 0.07, undefined, 'plate'); // small: near the lens a big one hides the blow
   });
-  ZONE.takes.blow.lens = () => B.lens({ at: () => where(B.now()), face: [0, -1], turn: -0.34, fill: 0.36, x: 0.33, y: 0.6, fov: 56, pitch: 0.1, tall: 1.8 });
+  ZONE.takes.blow.lens = () => B.lens({ at: () => way.eye(B.now()), face: [0, -1], turn: -0.2, fill: 0.35, x: 0.31, y: 0.7, fov: 60, pitch: 0.3, tall: 1.8 });
 } });
 ZONE.takes.blow = { shot: 'mmo-blow' };

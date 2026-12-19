@@ -3,8 +3,9 @@
 //
 //   node src/scripts/mmo-trailer/blows/record.mjs <zone ...|all> [options]
 //     --layers played           what to keep (default played,light,mask: all from one play)
-//     --frames 66               recorded frames; the blow lands on frame 30
+//     --frames 66               recorded frames; the blow lands on frame 44
 //     --session mt14            the browser session
+//     --file f.js             another take to play in the zone's place, for looking round a room
 //     --out dir                 default tmp/mmo-trailer/mt14/takes
 //
 // A take is written inside its room's own trailer shots: the room's shots.js is
@@ -21,11 +22,12 @@ const args = process.argv.slice(2);
 const opt = (n, d) => { const i = args.indexOf('--' + n); if (i < 0) return d; const v = args[i + 1]; args.splice(i, 2); return v; };
 const layers = opt('layers', 'played,light,mask').split(','), frames = Number(opt('frames', 66)), session = opt('session', 'mt14');
 const base = resolve(opt('out', join(ROOT, 'tmp/mmo-trailer/mt14/takes')));
+const file = opt('file', '');
 const zones = args[0] === 'all' ? Object.keys(ROOMS) : args;
 if (!zones.length) { console.error('usage: record.mjs <zone ...|all> [--layers played] [--frames 66]'); process.exit(1); }
 
 for (const zone of zones) {
-  const out = join(base, zone), take = src(HERE, 'takes', zone + '.js'), want = Object.fromEntries(layers.map((l) => [l, true]));
+  const out = join(base, zone), take = src(file || join(HERE, 'takes', zone + '.js')), want = Object.fromEntries(layers.map((l) => [l, true]));
   mkdirSync(out, { recursive: true });
   for (const l of ['played', 'light', 'mask', 'seen', 'lit', 'normal']) rmSync(join(out, l), { recursive: true, force: true });
   // a take borrows the shader text changes of one of the recorder's own takes: "// swaps: <take>"

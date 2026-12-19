@@ -1,5 +1,5 @@
-// Brasscap: on the roof of the running train the drifter jumps, brings the rifle down
-// on the Silver Queen and shoots her in the face; she rears away. She is as the game draws
+// Brasscap: on the roof of the running train the drifter comes down on both feet,
+// brings the rifle down on the Silver Queen and shoots her in the face; she rears away. She is as the game draws
 // her, at her own size and in her own silver (her trailer's dressing is not used).
 T.shots.push({ name: 'mmo-blow', dur: 4, async setup(M, A, T2, c) {
   A.story('mq13', 20, { take: true }); dress(A); A.marks(false); A._noHorse = true;
@@ -10,10 +10,12 @@ T.shots.push({ name: 'mmo-blow', dur: 4, async setup(M, A, T2, c) {
   q.attack = () => false;
   T.note('scale ' + root.scale.x);
   const D = 27, side = [0, 0];
-  let t = 0, roof = 0; // roof: his feet before he jumps
+  let t = 0, roof = 0; // roof: where his feet are
+  // the game keeps him standing on the moving car; his body goes from there
+  const way = B.path({ hops: 'feet', ahead: [[-26, -1.3], [-10, -0.1], [0, 0], [4, -0.3], [10, -0.3], [26, 0.6]], base: (a, h) => { const p = g.player.pos; return [p.x + side[0] * a, p.y + h, p.z + side[1] * a]; } });
   A.after(() => {
     const p = g.player.pos, w = q.wpos, dx = p.x - w.x, dz = p.z - w.z, l = Math.hypot(dx, dz), f = B.now(), s = f - HIT - 1; // the shot lands on HIT, her head goes the frame after
-    if (f < 17) roof = p.y; side[0] = -dx / l; side[1] = -dz / l; t++;
+    roof = p.y; side[0] = -dx / l; side[1] = -dz / l; t++;
     // struck: the head snaps back and up, then hangs there
     const kick = s < 0 ? 0 : (1 - Math.exp(-s / 2.2)) * (0.55 + 0.45 * Math.exp(-s / 12)), come = B.ease((f + 4) / 30);
     const dd = D + 1.5 - 1.5 * come + kick * 2.4;
@@ -27,7 +29,13 @@ T.shots.push({ name: 'mmo-blow', dur: 4, async setup(M, A, T2, c) {
   });
   // the rifle: up over his shoulder, brought down on her as he jumps, and after the shot thrown up again
   const an = g.player.anim, level = { p: 0 }, own = (k, get) => Object.defineProperty(an, k, { configurable: true, get, set: () => {} });
-  const up = () => { const f = B.now(); return f < HIT ? B.ease((f - 2) / 16) * (1 - B.ease((f - 20) / 7)) : B.ease((f - HIT - 13) / 12); };
+  const up = () => { const f = B.now() - HIT; return f < 0 ? 1 - B.ease((f + 13) / 8) : B.ease((f - 7) / 9); };
+  const body = an.update.bind(an); let down = true;
+  an.update = (dt) => {
+    const n = B.now(), on = way.ground(n); if (n < 0) return body(dt);
+    g.player.human.root.position.set(...way.where(n)); an.grounded = on; an.vy = way.vy(n); an.speed = on ? Math.abs(way.speed(n)) * 0.6 : 0; an.moveAngle = 0;
+    if (on && !down) an.land(9); down = on; body(dt);
+  };
   own('aim', () => 1); own('aimPitch', () => level.p + (1.5 - level.p) * up());
   B.every(() => { level.p = g.cam.pitch; });
   // a point of her face on the lens's side, where a flash is not drawn inside her head
@@ -40,10 +48,8 @@ T.shots.push({ name: 'mmo-blow', dur: 4, async setup(M, A, T2, c) {
   for (const k of [0, 2]) B.on(HIT + k, () => V.burst(face(4), { n: 70, speed: [5, 18], life: [0.3, 0.9], size: [0.1, 0.3], color: k > 1 ? [5, 6, 9] : [9, 6, 3], add: true, gravity: 11 }));
   await M.secs(0.5); A.hideClutter();
   T.note(`hit ${[hit.x - g.player.pos.x, hit.y - g.player.pos.y, hit.z - g.player.pos.z].map((v) => v.toFixed(1))} side ${side.map((v) => v.toFixed(2))}`);
-  ZONE.takes.blow.lens = () => B.lens({ at: () => { const p = g.player.pos; return [p.x, p.y, p.z]; }, face: [side[0], side[1]], turn: -0.8, fill: 0.36, x: 0.31, y: 0.63, fov: 58, pitch: 0.14, tall: 1.85 });
+  ZONE.takes.blow.lens = () => B.lens({ at: () => way.eye(B.now()), face: [side[0], side[1]], turn: -0.8, fill: 0.36, x: 0.31, y: 0.7, fov: 58, pitch: 0.2, tall: 1.85 });
 }, async action(M, A, T2, c) {
-  while (B.now() < 18) await M.frames(1);
-  A.tap('jump');
   while (B.now() < HIT - 1) await M.frames(1);
   A.tap('attack');
 } });

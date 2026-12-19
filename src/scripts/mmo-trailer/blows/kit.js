@@ -5,7 +5,7 @@
 // recorded frame HIT, the hero stands left of the middle and goes right, the boss
 // is on the right. So the cut can put any two of them end to end.
 window.BLOW = (() => {
-  const HIT = 30;
+  const HIT = 44;
   const H = window.__media, T = () => window.TRAILER;
   const clamp = (k) => Math.max(0, Math.min(1, k));
   const ease = (k) => { k = clamp(k); return k * k * (3 - 2 * k); };
@@ -43,5 +43,46 @@ window.BLOW = (() => {
   const every = (fn) => { const A = T(), was = A.pre; A.pre = () => { if (was) was(); fn(now()); }; };
   /** fn once, on recorded frame f */
   const on = (f, fn) => { let done = false; every((n) => { if (!done && n >= f) { done = true; fn(n); } }); };
-  return { HIT, now, val, lens, ease, clamp, every, on };
+  // ------------------------------------------------------------------ the body
+  // Nobody hangs in the air: everyone comes in on the spring of the one before,
+  // lands, runs, leaps, strikes, lands and springs up again into the next. A hop
+  // is a throw: [from, to, how high], frames counted from the blow. The lens does
+  // not rise with it, so the rise, the top and the fall are seen against the land.
+  const SPRING = [10, 26, 0.85]; // the hop every body goes out on; cut 6 frames into it
+  const HOPS = {
+    long: [[-44, -28, 0.85], [-13, 5, 1.25], SPRING], // in 38 frames before the blow
+    short: [[-26, -13, 0.8], [-9, 4, 1], SPRING],    // in 20 frames before it: down, a step, up again
+    feet: [[-26, -10, 0.85], SPRING],                 // the same, but down and planted before the blow
+  };
+  /**
+   * The way a body goes. at(n): [metres ahead, metres up]; the rest is worked out of it.
+   *   hops: a name above or a list; ahead: keys [[frame from the blow, metres], ...], a smooth line through them
+   *   base: (a, h) => [x, y, z], the place a metres ahead and h up
+   */
+  const path = ({ hops, ahead, base }) => {
+    const H2 = Array.isArray(hops) ? hops : HOPS[hops], K = ahead, N = K.length;
+    const m = K.map((_, i) => { if (!i || i === N - 1) return 0; const a = (K[i][1] - K[i - 1][1]) / (K[i][0] - K[i - 1][0]), b = (K[i + 1][1] - K[i][1]) / (K[i + 1][0] - K[i][0]); return a * b <= 0 ? 0 : 2 * a * b / (a + b); });
+    if (N > 1) m[0] = (K[1][1] - K[0][1]) / (K[1][0] - K[0][0]);
+    const a = (n) => {
+      const s = n - HIT; if (s <= K[0][0]) return K[0][1] + m[0] * (s - K[0][0]); if (s >= K[N - 1][0]) return K[N - 1][1];
+      let i = 1; while (s > K[i][0]) i++; const d = K[i][0] - K[i - 1][0], t = (s - K[i - 1][0]) / d, t2 = t * t, t3 = t2 * t;
+      return (2 * t3 - 3 * t2 + 1) * K[i - 1][1] + (t3 - 2 * t2 + t) * d * m[i - 1] + (3 * t2 - 2 * t3) * K[i][1] + (t3 - t2) * d * m[i];
+    };
+    const hop = (n) => H2.find(([p, q]) => n - HIT > p && n - HIT < q);
+    const h = (n) => { const o = hop(n); if (!o) return 0; const u = (n - HIT - o[0]) / (o[1] - o[0]); return 4 * o[2] * u * (1 - u); };
+    const where = (n) => base(a(n), h(n));
+    /** what the lens goes with: the same way, smoothed, and little of the height */
+    const eye = (n, w = 8, rise = 0.25) => { let x = 0, y = 0, k = 0; for (let i = -w; i <= w; i++) { const g = 1 - Math.abs(i) / (w + 1); x += g * a(n + i); y += g * h(n + i); k += g; } return base(x / k, rise * y / k); };
+    /** the legs of a leap, radians over whatever they do: the first knee comes up and reaches for the ground, the other trails */
+    const legs = (n) => { const o = hop(n); if (!o) return { lead: 0, shin: 0, trail: 0, heel: 0 }; const u = (n - HIT - o[0]) / (o[1] - o[0]), up = Math.sin(Math.PI * Math.min(1, u * 1.25)) ** 0.8 || 0, k = u < 0.8 ? up : 0; return { lead: 0.75 * k * (1 - 0.35 * u), shin: 1.0 * k * (1 - 0.75 * u), trail: 0.45 * k, heel: 0.75 * k * (1 - 0.3 * u) }; };
+    return { a, h, where, eye, legs, ground: (n) => !hop(n), speed: (n) => (a(n + 0.5) - a(n - 0.5)) * 30, vy: (n) => (h(n + 0.5) - h(n - 0.5)) * 30,
+      /** seconds since the feet last left the ground or came down on it */
+      since: (n) => { const e = H2.flatMap((o) => [o[0], o[1]]).filter((x) => x <= n - HIT); return e.length ? (n - HIT - Math.max(...e)) / 30 : 1; } };
+  };
+  /** the weapon: up 0..1 how far it is wound up, down 0..1 the stroke, past: frames since it struck (0 before), back 0..1 raised again for the next */
+  const stroke = (kind, start = 7) => (n) => {
+    const s = n - HIT, up = kind === 'long' ? val([[-38, 1], [-34, 1], [-25, 0.15], [-20, 0.15], [-9, 1]], s) : val([[-20, 1], [-17, 1], [-11, 0.4], [-5, 1]], s);
+    return { up, down: clamp((s + start) / start) ** 2, past: Math.max(0, s), back: ease((s - 7) / 9) };
+  };
+  return { HIT, now, val, lens, ease, clamp, every, on, path, stroke };
 })();
