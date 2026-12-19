@@ -130,3 +130,6 @@ that, on the still card, so they stay as they are.
 
 Pine Hollow is at 7.5. Every old fault is fixed, but a cape flickers on
 the zip line and a wolf runs on the spot. Round five touches only those.
+
+Driftwood went from 6 to 7.5 in one round. One shot stands between it and
+a pass: the hero in the vent, holding a glider that isn't there.

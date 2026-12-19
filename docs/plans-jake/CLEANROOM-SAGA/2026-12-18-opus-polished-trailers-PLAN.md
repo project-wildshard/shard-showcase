@@ -74,7 +74,7 @@ Each room row (PT1-PT8) is one lane, with
 | Row | Work | Done when | State |
 |-----|------|-----------|-------|
 | PT0 | The bar, the lane brief, kit `trailer/review.mjs` and `trailer/polish.mjs`, tried on the old cuts. | On shard-showcase main, and `review.mjs` flags the old cuts' known faults (bitrate, Driftwood's white frame, Mossgate's pale cover). | done (2026-12-18) |
-| PT1 | Driftwood Isle, `driftwood-clean-room`, `driftwood`. The reference room: its lessons go into the brief before PT5-PT8. | room cut on origin main, `review.mjs` green, B1-B30 pass in its `TRAILER-30.md`, blind review >= 8/10 | open: round 3 shipped `cf84486`, blind review 3 running |
+| PT1 | Driftwood Isle, `driftwood-clean-room`, `driftwood`. The reference room: its lessons go into the brief before PT5-PT8. | room cut on origin main, `review.mjs` green, B1-B30 pass in its `TRAILER-30.md`, blind review >= 8/10 | open: blind review 3 7.5/10 on `cf84486` (`blind/driftwood-r3.md`), lane 1 on round 4 |
 | PT2 | Cratefall, `showcase-zone-clean-room`, `cratefall`. | room cut on origin main, `review.mjs` green, B1-B30 pass in its `TRAILER-30.md`, blind review >= 8/10 | open: blind review 2 7.5/10 on `bc09e37` (`blind/cratefall-r2.md`), lane 2 on round 3 |
 | PT3 | Brasscap, `brasscap-clean-room`, `brasscap`. | room cut on origin main, `review.mjs` green, B1-B30 pass in its `TRAILER-30.md`, blind review >= 8/10 | open: blind review 3 7/10 on `58a1ff7` (`blind/brasscap-r3.md`), lane 3 on round 4 |
 | PT4 | Sky Reach, `sky-reach-clean-room`, `sky-reach`. | room cut on origin main, `review.mjs` green, B1-B30 pass in its `TRAILER-30.md`, blind review >= 8/10 | done (2026-12-18): `a83e47d`, blind review 2 8/10 (`blind/sky-reach-r2.md`) |
