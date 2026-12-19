@@ -102,3 +102,7 @@ it. Nalati and Sky Reach are re-encoded; the running lanes have the fix.
 
 Mossgate stayed at 7. The helper that holds a foe at striking range left
 the Thorn Queen galloping on the spot, which no contact frame shows.
+
+Pine Hollow is at 7 a third time, with four named fixes left. Each round
+the reviewer finds new faults a level down, so the lists are shorter and
+pickier. Driftwood gets the free slot first: it has the most left to do.
