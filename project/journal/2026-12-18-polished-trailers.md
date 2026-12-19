@@ -110,3 +110,6 @@ pickier. Driftwood gets the free slot first: it has the most left to do.
 Signal Dunes, the last first cut, opened at 7. Its blows all land; what
 failed is two holes in the sound, a shrugging hero shot and a Singer ride
 nobody can read.
+
+Brasscap went 4, 6, 7. The bottles break at last. The Silver Queen's
+close-up is now the worst shot in the cut, at the climax.
