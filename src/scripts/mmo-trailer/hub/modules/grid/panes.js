@@ -51,6 +51,7 @@ void main(){
     if(min(min(q.y+250.-b.x,250.-q.x-b.y),min(250.-q.y-b.z,q.x+250.-b.w))<0.) discard; }
   if(wp.y>uWear.z&&max(c.r,max(c.g,c.b))<.006) discard; // covered, yet nothing was drawn there
   if(uGhost>0.&&wp.y>48.&&q.x>170.&&max(c.r,max(c.g,c.b))<.06) discard; // what is left of it round the cranes
+  if(uGhost>0.&&wp.y>38.&&abs(q.x-50.)<42.&&abs(q.y+172.)<34.&&(wp.y>60.||max(c.r,max(c.g,c.b))<.07)) discard; // and another on the north ridge, that stands higher than the ground
   c.a*=smoothstep(-72.,-40.,wp.y); // deep land goes down into the cloud, and leaves no line at the square's edge
   float roll=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))+uDice); if(c.a<=roll) discard;
   vec4 clip=projectionMatrixP*(viewMatrixP*vec4(wp,1.)); gl_FragDepth=clamp(clip.z/clip.w*.5+.5,0.,1.);
