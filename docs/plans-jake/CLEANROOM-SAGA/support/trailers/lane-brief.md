@@ -160,6 +160,15 @@ Driftwood shipped first. Read its `tools/media/trailer/shots.js` (the
     crosses.
   - Shrink the foe's collision radius for the shot, since the flash is
     drawn at that radius.
+- **Mossgate's lessons (`3e6e3ad`):**
+  - A hit flash at 0.3 looks nearly solid, since the mix is in linear
+    light. About 0.09 reads as a third.
+  - Hold the hero in place in a staged fight, or the lunge pushes the
+    boss out of frame.
+  - If the game cuts away whatever hides its hero, turn that off when
+    the hero sits inside a prop.
+  - Check how long a stinger ducks the score. It can outlast the
+    stinger and leave a hole.
 - **Take the kit's `cut.mjs` fix (2026-12-18).** Each `file` line in a
   concat list needs `option framerate 30` after it, or ffmpeg drops one
   frame in six and shows its neighbour twice. The kit's `review.mjs` now
