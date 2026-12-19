@@ -22,3 +22,6 @@
   that down to eye level with a hero in it. Proof: dunes to Brasscap.
 - The live engine can't be filmed for this: crossing there has a gate
   and a loading screen, and its zones are older builds. So the rooms.
+- Asked which trailer pieces the game could use, Jake said the rooms get
+  a Rust rewrite later, in the browser, then: "we are just making a
+  trailer here". So no plan for that (A61 dropped), only the film.
