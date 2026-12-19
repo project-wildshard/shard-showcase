@@ -32,6 +32,7 @@ async function load(job, renderer) {
   const look = preset(SKIES, job.sky ?? shot.sky, 'sky');
   const sun = preset(SUNS, job.sun ?? shot.sun, 'sun');
   sun.dir = sunVector(sun);
+  hub.uHubWind.value.z = shot.wind ?? 1;
   const scene = new THREE.Scene();
   const ctx = {
     THREE, hub, patch, rng, noise2, fbm, clamp, lerp, smooth, heightAt,
@@ -72,7 +73,7 @@ async function main() {
     return Math.max(0.1, d.dot(new THREE.Vector3(0, 0, -1).applyQuaternion(cam.q)));
   };
   const opts = {
-    samples: job.samples, shutter: job.shutter ?? shot.shutter ?? 0.5, pass: job.pass, keep: job.keep, alpha: job.alpha, black: job.black,
+    samples: job.samples ?? shot.samples ?? 48, shutter: job.shutter ?? shot.shutter ?? 0.5, pass: job.pass, keep: job.keep, alpha: job.alpha, black: job.black,
     bloom: job.bloom, haze: job.haze, sharp: shot.sharp ?? 0.35, look, sun, start: ctx.start,
     near: shot.near ?? 0.1, far: shot.far ?? 6000,
     lens: L && L.aperture && !job.nolens ? (f, cam) => ({ aperture: L.aperture, focus: focusAt(f, cam) }) : null,

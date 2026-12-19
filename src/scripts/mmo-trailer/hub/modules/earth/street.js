@@ -40,7 +40,7 @@ export function solid(U, { cloth = false, glow = false, glassy = false, skin = f
   });
 }
 
-const ACROSS = ['HOTEL', 'NOODLE HOUSE', 'BOOKS & MAPS', 'CORNER CAFE', 'PHARMACY', 'OPEN LATE', 'RECORDS', 'FLOWERS'];
+const ACROSS = ['HOTEL', 'NOODLE HOUSE', 'BOOKS & MAPS', 'CORNER CAFE', 'PHARMACY', 'OPEN LATE', 'RECORDS', '12 CENTRAL'];
 const DOWN = ['HOTEL', 'CINEMA', 'NOODLES', 'PARKING', 'ROOMS', 'DINER', 'BAR', 'ARCADE'];
 
 /** words for the signs: eight across in the left half, eight stacked in the right */
@@ -84,7 +84,7 @@ function car(pile, x, z, paint, { taxi = false, beam = 30, tall = 1 } = {}) {
     put(loft([[-1.4, 0.09, 0.98, 1.1, 3], [-1.5, 0.11, 0.96, 1.13, 3], [-1.6, 0.1, 0.97, 1.12, 3]], 16).translate(s * 0.98, 0, 0), paint);
     // headlamps: a dark pod, a bright lens low in it, a thin day light over the top
     put(loft([[0.0, 0.17, 0.55, 0.70, 3], [-0.14, 0.2, 0.53, 0.72, 3]], 20).translate(s * 0.60, 0, 0.0), [0.03, 0.03, 0.035, 0.1]);
-    put(new THREE.CircleGeometry(0.052, 20).translate(s * 0.60, 0.615, 0.012), CHROME, [beam, beam * 0.96, beam * 0.86]);
+    put(new THREE.CircleGeometry(0.07, 20).translate(s * 0.60, 0.615, 0.012), CHROME, [beam, beam * 0.96, beam * 0.86]);
     put(new THREE.CircleGeometry(0.04, 20).translate(s * 0.71, 0.625, -0.004), CHROME, [beam * 0.3, beam * 0.29, beam * 0.27]);
     put(new THREE.BoxGeometry(0.24, 0.012, 0.02).translate(s * 0.62, 0.693, 0.0), CHROME, [6, 6, 6.3]);
   }
@@ -152,7 +152,7 @@ export function buildStreet(scene, U, { rng }) {
     // the corner houses' other fronts, along the cross street
     let x = WALL; for (let j = 0; j < 4; j++) { const w = r.range(11, 16), h = r.range(17, 30), a = [side * x, -11.5], b = [side * (x + w), -11.5]; side > 0 ? front(a, b, h, [0, 0, 1]) : front(b, a, h, [0, 0, 1]); x += w; }
     // pavement and kerb
-    pile.box(60, 0.15, 240, side * (ROAD + 30), 0.075 - 0.0, -127, [0.24, 0.24, 0.245, 0.3]); pile.box(0.28, 0.17, 240, side * (ROAD + 0.12), 0.085, -127, [0.36, 0.36, 0.36, 0.3]);
+    pile.box(60, 0.15, 240, side * (ROAD + 30), 0.075 - 0.0, -127, [0.17, 0.17, 0.18, 0.22]); pile.box(0.28, 0.17, 240, side * (ROAD + 0.12), 0.085, -127, [0.36, 0.36, 0.36, 0.3]);
     // lamps down the road, far ones only glow
     for (let j = 0; j < 9; j++) {
       const lz = -9.2 - j * 22 - (side > 0 ? 9 : 0), lx = side * (ROAD + 0.7);
@@ -169,7 +169,7 @@ export function buildStreet(scene, U, { rng }) {
     pile.tube(0.07, [px, 3.2, pz], [px, 5.6, pz], IRON); pile.tube(0.05, [px, 5.5, pz], [side * 3.4, 5.9, pz], IRON); pile.box(0.36, 1.05, 0.26, side * 3.4, 5.6, pz, [0.03, 0.03, 0.03, 0.4]);
     lamps.push({ p: [side * 3.4, 5.9, pz - 0.6], c: [5, 0.3, 0.16], size: 0.3, d: [0, 0, 0], cos: -1 });
     // shop light out over the pavement and the road
-    for (let j = 0; j < 2; j++) lamps.push({ p: [side * (WALL - 1.5), 2.6, -13.5 - j * 13], c: j ? [9, 7, 4.6] : side > 0 ? [10, 7.6, 5] : [6.5, 7.4, 8.2], size: 1.6, d: [0, 0, 0], cos: -1 });
+    for (let j = 0; j < 2; j++) lamps.push({ p: [side * (WALL - 1.5), 2.6, -13.5 - j * 13], c: j ? [4, 3, 1.9] : side > 0 ? [4.4, 3.2, 2] : [2.7, 3.3, 3.8], size: 1.6, d: [0, 0, 0], cos: -1 });
   }
   // the end of the street: towers in the haze
   for (let k = 0; k < 9; k++) { const w = r.range(18, 34), x = (k - 4) * 26 + r.range(-6, 6), z = -250 - r.range(0, 60); front([x - w / 2, z], [x + w / 2, z], r.range(40, 120), [0, 0, 1]); }
@@ -178,7 +178,7 @@ export function buildStreet(scene, U, { rng }) {
   heads.push(...car(pile, -4.35, -13.2, [0.30, 0.31, 0.33, 0.14], { beam: 34 }));
   heads.push(...car(pile, -0.55, -13.6, [0.50, 0.36, 0.06, 0.16], { taxi: true, beam: 38, tall: 1.08 }));
   heads.push(...bus(pile, 3.75, -13.9));
-  sign([3.75, 2.64, -13.9 + 0.045], [1, 0, 0], [0, 1, 0], 1.5, 0.25, [0.08, 1 - 4 / 8, 0.34, 1 / 8], [3.4, 1.7, 0.3], [0.01, 0.01, 0.01]);
+  sign([3.75, 2.64, -13.9 + 0.045], [1, 0, 0], [0, 1, 0], 1.5, 0.25, [0.06, 0, 0.38, 1 / 8], [3.4, 1.7, 0.3], [0.01, 0.01, 0.01]);
   for (const [x, z, p, o] of [[-4.2, -19.6, [0.10, 0.12, 0.2, 0.15]], [-0.5, -20.1, [0.5, 0.5, 0.5, 0.15]], [-4.4, -27, [0.32, 0.05, 0.05, 0.15]], [-0.3, -28.5, [0.06, 0.06, 0.07, 0.15], { taxi: true }], [3.9, -31, [0.4, 0.4, 0.42, 0.2]], [-4.1, -41, [0.2, 0.2, 0.22, 0.2]], [0, -46, [0.5, 0.36, 0.06, 0.2], { taxi: true }], [4, -44, [0.1, 0.1, 0.12, 0.2]], [-3.9, -62, [0.3, 0.3, 0.3, 0.2]], [0.4, -70, [0.3, 0.3, 0.3, 0.2]], [3.8, -66, [0.3, 0.3, 0.3, 0.2]], [-4, -95, [0.3, 0.3, 0.3, 0.2]], [0, -110, [0.3, 0.3, 0.3, 0.2]], [4, -100, [0.3, 0.3, 0.3, 0.2]]]) car(pile, x, z, p, { beam: 22, ...o });
   heads.forEach((p, i) => lamps.unshift({ p, c: (i < 4 ? [64, 61, 54] : [58, 53, 45]), size: 0.07, d: [(i % 2 ? 0.03 : -0.03), -0.055, 1], cos: 0.62, head: true }));
   // wires over the street

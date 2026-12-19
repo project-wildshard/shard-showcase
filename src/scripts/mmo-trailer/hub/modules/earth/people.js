@@ -202,9 +202,9 @@ export function walk(body, w, t) {
   // the pelvis rides as high as the planted leg lets it
   const hip = body.h('thigh_l').y, pel = body.h('pelvis').clone(), px = sway * 0.018;
   for (const s of 'lr') {
-    if (feet[s].u > DUTY + 0.02) continue;
+    const u = feet[s].u, slack = u < 0.5 ? 0 : Math.min((u - 0.5) * 0.9, (1 - u) * 0.9); // the leg in the air gives way gently
     const L = (body.leg[s][0] + body.leg[s][1]) * 0.992, hx = (s === 'l' ? 1 : -1) * Math.abs(body.h('thigh_' + s).x) + px, d = feet[s].at;
-    limit.push(d.y + Math.sqrt(Math.max(0.1, L * L - (d.z - 0.0) ** 2 - (d.x - hx) ** 2)) - hip);
+    limit.push(d.y + Math.sqrt(Math.max(0.1, L * L - (d.z - 0.0) ** 2 - (d.x - hx) ** 2)) - hip + slack);
   }
   limit.push(-0.008);
   const k = 90; pel.y += -Math.log(limit.reduce((a, l) => a + Math.exp(-k * l), 0)) / k; pel.x += px;

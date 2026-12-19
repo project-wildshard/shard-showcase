@@ -7,7 +7,7 @@ export const REACH = 312.5; // where the next square begins
 
 /** Places other lanes stand things on. The README lists them too. */
 export const PLACES = {
-  waking: [-98, 114], // in the tall grass, on the hill's shoulder; the village is down to the north-east
+  waking: [-101.5, 111.5], // in the tall grass beside the footpath; the village is down to the north-east
   walkIn: [[-98, 114], [-86, 98], [-74, 88], [-60, 80], [-47, 64], [-38, 48], [-29, 35], [-19, 24], [-13, 19]],
   table: [-15, 13.5], // the elder's stone table, on the green
   green: { at: [-15, 13.5], radius: 10 },
@@ -170,7 +170,7 @@ export function heightAt(x, z) {
   let h = rolling(x, z);
   const rim = rimDistance(x, z);
   const free = smooth(10, 26, Math.max(0, roadDistance(x, z)));
-  const strip = x > -24 && x < 40 && z < -30 ? Math.max(smooth(34, 40, x), smooth(-18, -24, x)) : 1;
+  const strip = z < -30 ? (z < -236 ? 1 - smooth(62, 50, Math.abs(x)) : x > -30 && x < 56 ? Math.max(smooth(34, 56, x), smooth(-18, -30, x)) : 1) : 1;
   const near = (1 - smooth(6, 44, rim)) * free * strip;
   if (near > 0.001) {
     const p = plate(x, z, 15), r1 = cell(p.id, 1), r2 = cell(p.id, 2) - 0.5, r3 = cell(p.id, 3) - 0.5;

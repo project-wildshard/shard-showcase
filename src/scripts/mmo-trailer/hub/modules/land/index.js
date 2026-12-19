@@ -23,6 +23,12 @@ function sheet() {
   return { xs, zs, at };
 }
 
+const STONES = /* glsl */ `
+// pebbles bedded in a road: how much of one is here, its shade
+vec3 stones(vec2 p){ vec2 c=floor(p); float b=0.,s=0.; for(int j=-1;j<=1;j++) for(int i=-1;i<=1;i++){ vec2 q=c+vec2(i,j); float h=hubHash(q+4.1); if(h<.42) continue;
+  vec2 m=q+.2+.6*vec2(hubHash(q),hubHash(q+19.)); vec2 d=p-m; float a=h*40.; d=mat2(cos(a),-sin(a),sin(a),cos(a))*d; d.x*=1.5; float v=1.-smoothstep(.12,.2,length(d)/(h*1.5)); if(v>b){ b=v; s=hubHash(q+77.); } } return vec3(b,s,0.); }
+`;
+
 const GROUND = /* glsl */ `
   vec2 xz=vLand.xz;
   vec4 lie=texture2D(uLie,landUv(xz)), grows=texture2D(uGrows,landUv(xz)), wear=texture2D(uWear,landUv(xz));
@@ -32,16 +38,21 @@ const GROUND = /* glsl */ `
   // what shows under the grass: its own colour, darker, with earth between
   vec3 grass=meadow(xz,wear.a)*mix(.62,1.05,smoothstep(30.,160.,vLandD));
   vec3 earth=mix(vec3(.115,.072,.042),vec3(.21,.145,.085),grit);
-  vec3 col=mix(earth,grass,smoothstep(.12,.5,grows.a*1.2+.25+(nB-.5)*.35));
+  vec3 col=mix(earth,grass,smoothstep(.03,.2,grows.a*1.2+(nB-.5)*.1+.05*(nA-.5)));
   // roads: pale packed earth, two ruts, stones, grass creeping in from the sides
   float way=lie.z+(nA-.5)*.7+(nB-.5)*.25;
-  vec3 road=mix(vec3(.30,.215,.135),vec3(.46,.355,.235),hubNoise(xz*.6)*.6+nB*.4);
-  road=mix(road,vec3(.19,.13,.08),smoothstep(.62,.8,nC)*.45);
-  float peb=smoothstep(.71,.8,hubNoise(xz*13.+3.)); road=mix(road,vec3(.5,.46,.4),peb*.55);
+  vec3 road=mix(vec3(.205,.145,.085),vec3(.33,.245,.15),hubNoise(xz*.6)*.5+grit*.6);
+  road=mix(road,vec3(.13,.09,.055),smoothstep(.55,.8,hubNoise(xz*1.3+30.))*.35);
+  vec3 st=stones(xz*5.3), st2=stones(xz*15.); float fine=1.-smoothstep(8.,34.,vLandD);
+  road=mix(road,vec3(.36,.32,.265)*(.65+.6*st.y),st.x*(1.-smoothstep(25.,90.,vLandD))); road=mix(road,vec3(.37,.32,.25)*(.6+.7*st2.y),st2.x*fine*.8);
+  // a strip of grass down the middle, where wheels and feet miss
+  float strip=smoothstep(-2.05,-2.45,lie.z)*smoothstep(.3,.6,hubNoise(xz*.35+60.)); road=mix(road,grass*.9,strip*smoothstep(.25,.6,nB+.2)*.75);
   col=mix(col,road,1.-smoothstep(-.35,.35,way));
   // dug soil in ridges, stubble under the corn
   vec3 soil=mix(vec3(.075,.045,.028),vec3(.16,.1,.06),grit);
-  col=mix(col,soil,grows.g); col=mix(col,vec3(.3,.205,.09)*(.6+.6*grit),grows.r);
+  // from far off the rows of leaves close over the soil
+  soil=mix(soil,vec3(.085,.135,.032)*(.7+.6*nB),smoothstep(60.,220.,vLandD)*.62);
+  col=mix(col,soil,grows.g); col=mix(col,mix(vec3(.2,.135,.06)*(.6+.6*grit),vec3(.47,.325,.105)*(.8+.25*nA+.2*nB),smoothstep(25.,150.,vLandD)),grows.r);
   col=mix(col,vec3(.09,.15,.05),wear.r*.8);
   // rock where it is too steep to hold turf
   float bed=hubNoise(vec2(vLand.y*1.7+hubNoise(xz*.3)*2.,xz.x*.07+xz.y*.06));
@@ -50,7 +61,7 @@ const GROUND = /* glsl */ `
   float bare=smoothstep(.2,.42,steep+(nB-.5)*.14);
   col=mix(col,rock,bare);
   // a crack: dark lips, then light from far below
-  float lip=smoothstep(.05,.45,grows.b+(nB-.5)*.12), core=smoothstep(.55,.95,grows.b+(nC-.5)*.1);
+  float lip=smoothstep(.05,.45,grows.b+(nB-.5)*.12), core=smoothstep(.6,.97,grows.b+(nC-.5)*.1)*smoothstep(.45,.9,vLandN.y);
   col=mix(col,rock*.62,lip*.85);
   diffuseColor.rgb=col;
 `;
@@ -71,20 +82,20 @@ export default {
     }
     all.setIndex(index); all.computeVertexNormals();
     const mat = new THREE.MeshStandardMaterial({ roughness: 0.96, metalness: 0 });
-    const glow = { uCrackGlow: { value: new THREE.Color(0.42, 1.25, 1.35).multiplyScalar(ctx.options.glow ?? 1) } };
+    const glow = { uCrackGlow: { value: new THREE.Color(0.75, 1.75, 1.6).multiplyScalar(ctx.options.glow ?? 1) } };
     ctx.patch(mat, 'ground', (s) => {
       Object.assign(s.uniforms, maps, glow);
       s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vLand; varying vec3 vLandN; varying float vLandD;')
         .replace('#include <begin_vertex>', '#include <begin_vertex>\nvLand=position; vLandN=normal; vLandD=distance(position,cameraPosition);');
       s.fragmentShader = s.fragmentShader
-        .replace('#include <common>', `#include <common>\nvarying vec3 vLand; varying vec3 vLandN; varying float vLandD; uniform vec3 uCrackGlow;\n${FIELD_GLSL}`)
+        .replace('#include <common>', `#include <common>\nvarying vec3 vLand; varying vec3 vLandN; varying float vLandD; uniform vec3 uCrackGlow;\n${FIELD_GLSL}\n${STONES}`)
         .replace('#include <map_fragment>', GROUND)
         .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
-          { float e=.035; float h0=nB*.6+nC*.5; float hx=hubNoise((xz+vec2(e,0.))*7.3)*.6+hubNoise((xz+vec2(e,0.))*23.)*.5, hz=hubNoise((xz+vec2(0.,e))*7.3)*.6+hubNoise((xz+vec2(0.,e))*23.)*.5;
+          { float e=.035; float h0=nB*.6+nC*.5;  float hx=hubNoise((xz+vec2(e,0.))*7.3)*.6+hubNoise((xz+vec2(e,0.))*23.)*.5, hz=hubNoise((xz+vec2(0.,e))*7.3)*.6+hubNoise((xz+vec2(0.,e))*23.)*.5;
             vec3 b=vec3(hx-h0,0.,hz-h0)/e*-.022*(1.-smoothstep(12.,70.,vLandD)); normal=normalize(normal+(viewMatrix*vec4(b,0.)).xyz); }`)
         .replace('#include <emissivemap_fragment>', `
-          totalEmissiveRadiance+=uCrackGlow*core*(.55+.45*hubNoise(xz*.4));
-          totalEmissiveRadiance+=uCrackGlow*.10*lip*(1.-core);`);
+          totalEmissiveRadiance+=uCrackGlow*core*(.35+.65*hubNoise(xz*.22));
+          totalEmissiveRadiance+=uCrackGlow*.035*lip*(1.-core);`);
     });
     // cut into blocks, so a block out of sight costs nothing
     const B = 10, step = N / B;

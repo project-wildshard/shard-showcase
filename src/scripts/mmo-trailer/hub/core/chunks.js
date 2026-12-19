@@ -34,6 +34,8 @@ export const hub = {
   uTexel: { value: new THREE.Vector2(0.02, 0.1) }, // metres per shadow texel, near and far
   // haze: density at y=0, 1/scale height, start, cap
   uHaze: { value: new THREE.Vector4(0.0006, 1 / 60, 10, 0.94) },
+  uFloor: { value: new THREE.Vector4(0, -26, -60, 0) }, // mist under the land: how much, where it starts, where it is whole, light in it
+  uCloudShade: { value: new THREE.Vector4(0, 0.0042, 3.1, 1.7) }, // shadows of clouds on the land: depth, 1/size, shift x, z
   uZenith: v3(), uHorizon: v3(), uHorizonSun: v3(), uGlow: v3(), uBelow: v3(),
 };
 
@@ -65,11 +67,15 @@ C.hub_pars = /* glsl */ `
 uniform int uHubPass; uniform float uHubMask;
 uniform mat4 uHubInvProj; uniform mat4 uHubCamWorld; uniform vec3 uHubEye; uniform vec2 uHubRes;
 uniform vec3 uSunDir,uSunCol,uSkyDir,uSkyCol,uBounce;
-uniform vec4 uHaze;
+uniform vec4 uHaze,uFloor,uCloudShade;
 ${SKY_GLSL}
 // where this fragment is in the world (perspective passes)
 vec3 hubWorldPos(){ vec4 d=uHubInvProj*vec4(gl_FragCoord.xy/uHubRes*2.-1.,.5,1.); vec3 r=d.xyz/d.w; r/=-r.z;
   return (uHubCamWorld*vec4(r/gl_FragCoord.w,1.)).xyz; }
+// the mist under the land, with the light of the gaps in it
+vec3 hubFloorCol(vec3 wp){ vec2 g=abs(mod(wp.xz+562.5*.5,vec2(562.5))-562.5*.5); float gap=pow(smoothstep(46.,0.,281.25-max(g.x,g.y)),1.6);
+  return uSunCol*.17+mix(uHorizon,uZenith,.45)*.42+vec3(.34,.95,.88)*gap*uFloor.w; }
+float hubCloudShade(vec2 xz){ if(uCloudShade.x<=0.) return 1.; return 1.-uCloudShade.x*smoothstep(.53,.66,hubFbm(xz*uCloudShade.y+uCloudShade.zw)); }
 // one air for everything: thicker low down, warm toward the sun, blue away
 vec3 hubHaze(vec3 col,vec3 wp){
   vec3 v=wp-uHubEye; float dist=length(v); vec3 d=v/max(dist,1e-3);
@@ -77,6 +83,7 @@ vec3 hubHaze(vec3 col,vec3 wp){
   float t=abs(dy)<.001?1.:(1.-exp(-dy))/dy;
   float od=uHaze.x*exp(-max(uHubEye.y,-40.)*k)*far*min(t,40.);
   float f=min(1.-exp(-od),uHaze.w);
+  if(uFloor.x>0.){ float m=uFloor.x*smoothstep(uFloor.y,uFloor.z,wp.y); col=mix(col,hubFloorCol(wp),m); }
   return mix(col,hubAir(d),f);
 }
 vec4 hubPassOut(float a){
@@ -131,7 +138,7 @@ C.lights_fragment_end = /* glsl */ `
   #ifndef HUB_AO
   #define HUB_AO 1.
   #endif
-  float hubSun=hubShadow(uSunNear,uSunNearM,uSunFar,uSunFarM,hubWp,hubN,uSunDir);
+  float hubSun=hubShadow(uSunNear,uSunNearM,uSunFar,uSunFarM,hubWp,hubN,uSunDir)*hubCloudShade(hubWp.xz);
   float hubSky=hubShadow(uSkyNear,uSkyNearM,uSkyFar,uSkyFarM,hubWp,hubN,uSkyDir)*HUB_AO;
   hubL.direction=normalize((viewMatrix*vec4(uSunDir,0.)).xyz); hubL.color=uSunCol*hubSun;
   RE_Direct(hubL,geometryPosition,geometryNormal,geometryViewDir,geometryClearcoatNormal,material,reflectedLight);
@@ -140,7 +147,7 @@ C.lights_fragment_end = /* glsl */ `
   #endif
   #ifdef HUB_TRANS
   { // the sun and the sky through a leaf: greener and warmer than off it
-    vec3 tc=pow(diffuseColor.rgb,vec3(.8))*vec3(1.12,1.1,.55);
+    vec3 tc=pow(diffuseColor.rgb,vec3(.8))*vec3(1.3,1.1,.5);
     float through=.35+.65*pow(clamp(dot(normalize(hubWp-uHubEye),uSunDir)*.5+.5,0.,1.),3.);
     reflectedLight.directDiffuse+=BRDF_Lambert(tc)*(uSunCol*hubSun*through+uSkyCol*hubSky*.25)*HUB_TRANS;
   }

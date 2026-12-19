@@ -2,12 +2,14 @@
 //   -1000 clear sky      -900 anything that stands between sky and clouds
 //   -800 clouds          0 the world
 // options: cover 0..1, drift m/s, shift [x, z] metres to move the clouds along,
-// clouds: false
+// clouds: false, shadow 0..1 (how dark clouds' shadows lie on the land)
+import { hub } from '../../core/chunks.js';
 import { clouds } from './clouds.js';
 
 export default {
   build(scene, ctx) {
     const { THREE } = ctx;
+    hub.uCloudShade.value.x = ctx.options.shadow ?? 0.5;
     const dome = new THREE.Mesh(new THREE.SphereGeometry(4000, 48, 24), new THREE.ShaderMaterial({
       side: THREE.BackSide, depthWrite: false, depthTest: false,
       vertexShader: 'varying vec3 vDir; void main(){ vDir=position; vec4 p=projectionMatrix*vec4(mat3(viewMatrix)*position,1.); gl_Position=p.xyww; }',

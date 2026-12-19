@@ -20,7 +20,7 @@ function outline() {
 }
 
 /** how deep the rock goes: shallow under the land bridges, deep at the corners */
-const depth = (x, z) => { const a = Math.max(Math.abs(x), Math.abs(z)); return a > 262 ? 13 + 5 * noise2(x * 0.06, z * 0.06) : 44 + 22 * fbm(x * 0.021, z * 0.021, 3) + 8 * cell(Math.floor((x + z) / 13), Math.floor((x - z) / 13)); };
+const depth = (x, z) => { const a = Math.max(Math.abs(x), Math.abs(z)); const deep = 44 + 22 * fbm(x * 0.021, z * 0.021, 3) + 8 * cell(Math.floor((x + z) / 13), Math.floor((x - z) / 13)); return deep + (13 + 5 * noise2(x * 0.06, z * 0.06) - deep) * smooth(244, 276, a); };
 
 export function buildRim(scene, ctx, glow) {
   const pts = outline(), n = pts.length, rows = 46, m = new Mesher(), rings = [];
@@ -101,7 +101,7 @@ export function buildRim(scene, ctx, glow) {
 
   // the light in the gaps: a curtain a little outside the edge, brightest low down
   const veil = new THREE.BufferGeometry(), vp = [], vu = [], vi = [];
-  pts.forEach(([x, z], k) => { const a = Math.max(Math.abs(x), Math.abs(z)), o = a > 262 ? 1.004 : 1.02; for (const [j, y] of [[0, -46], [1, 13]]) { vp.push(x * o, y, z * o); vu.push(k * 1.1, j); } if (k) { const q = k * 2; vi.push(q - 2, q - 1, q, q, q - 1, q + 1); } });
+  pts.forEach(([x, z], k) => { const a = Math.max(Math.abs(x), Math.abs(z)), o = a > 262 ? 1.004 : 1.02; for (const [j, y] of [[0, -38], [1, 13]]) { vp.push(x * o, y, z * o); vu.push(k * 1.1, j); } if (k) { const q = k * 2; vi.push(q - 2, q - 1, q, q, q - 1, q + 1); } });
   veil.setAttribute('position', new THREE.Float32BufferAttribute(vp, 3)); veil.setAttribute('uv', new THREE.Float32BufferAttribute(vu, 2)); veil.setIndex(vi);
   const light = new THREE.Mesh(veil, new THREE.ShaderMaterial({
     uniforms: { ...glow, uLight: { value: ctx.options.veil ?? 1 } }, side: THREE.DoubleSide, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
@@ -110,8 +110,8 @@ export function buildRim(scene, ctx, glow) {
       #include <common>
       #include <hub_pars>
       void main(){ float y=vUv2.y, s=vUv2.x; float ray=hubNoise(vec2(s*.12,uHubTime*.10))*hubNoise(vec2(s*.47+9.,uHubTime*.16+4.));
-        float a=smoothstep(0.,.35,y)*pow(1.-y,2.2)*(.25+2.2*ray*ray); a*=smoothstep(10.,60.,length(vW-uHubEye));
-        gl_FragColor=vec4(uCrackGlow*a*.34*uLight,1.); }`,
+        float a=smoothstep(0.,.6,y)*pow(1.-y,2.)*(.6+.9*ray); a*=smoothstep(20.,120.,length(vW-uHubEye));
+        gl_FragColor=vec4(uCrackGlow*a*.2*uLight,1.); }`,
   }));
   light.name = 'gap-light'; light.frustumCulled = false; scene.add(light);
 }

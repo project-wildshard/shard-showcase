@@ -7,9 +7,9 @@ import { noise2, rng } from '../../core/rng.js';
 const V = THREE.Vector3;
 
 export const KINDS = {
-  oak: { height: 11, trunk: 0.42, fork: 0.26, spread: 0.95, limbs: 6, depth: 4, clump: 1.65, flat: 0.72, leaves: 620, leaf: 0.24, colors: [0x35561b, 0x5b7d26, 0x7c9530], bark: 0x5d4a38, crown: [1, 0.78, 1] },
-  linden: { height: 9.5, trunk: 0.3, fork: 0.3, spread: 0.7, limbs: 6, depth: 4, clump: 1.3, flat: 0.85, leaves: 560, leaf: 0.2, colors: [0x41661f, 0x6d9130, 0x93a83c], bark: 0x6a5a48, crown: [0.85, 1.05, 0.85] },
-  apple: { height: 4.6, trunk: 0.17, fork: 0.32, spread: 1.0, limbs: 5, depth: 3, clump: 0.85, flat: 0.8, leaves: 330, leaf: 0.13, colors: [0x41611f, 0x6a8a30, 0x8aa045], bark: 0x6b5846, crown: [1, 0.75, 1], fruit: [0xb5281a, 0.055, 1] },
+  oak: { height: 11, trunk: 0.5, fork: 0.26, spread: 0.95, limbs: 6, depth: 4, clump: 1.65, flat: 0.72, leaves: 520, leaf: 0.24, colors: [0x2c4a1a, 0x4b6e24, 0x6e8a2e], bark: 0x5d4a38, dome: [4.3, 0.93, 0.36, 34] },
+  linden: { height: 9.5, trunk: 0.3, fork: 0.3, spread: 0.7, limbs: 6, depth: 4, clump: 1.3, flat: 0.85, leaves: 470, leaf: 0.2, colors: [0x37591e, 0x5a7f2a, 0x869c38], bark: 0x6a5a48, dome: [2.9, 0.97, 0.26, 32] },
+  apple: { height: 4.6, trunk: 0.17, fork: 0.32, spread: 1.0, limbs: 5, depth: 3, clump: 0.85, flat: 0.8, leaves: 330, leaf: 0.13, colors: [0x41611f, 0x6a8a30, 0x8aa045], bark: 0x6b5846, dome: [1.75, 0.95, 0.38, 20], fruit: [0xb5281a, 0.055, 1] },
   poplar: { height: 15, trunk: 0.26, fork: 0.12, spread: 0.2, limbs: 15, depth: 2, clump: 0.95, flat: 1.5, leaves: 420, leaf: 0.17, colors: [0x3b5f20, 0x5f8230, 0x84983e], bark: 0x75695a, crown: [0.25, 1.2, 0.25] },
   bush: { height: 1.7, trunk: 0.05, fork: 0.06, spread: 1.1, limbs: 7, depth: 2, clump: 0.5, flat: 0.8, leaves: 330, leaf: 0.1, colors: [0x35571f, 0x55772a, 0x7b8f38], bark: 0x59483a, crown: [1.1, 0.7, 1.1] },
 };
@@ -42,6 +42,16 @@ function skeleton(k, seed) {
     for (let i = 0; i < 11; i++) { const a = r() * 6.28, d = 0.75 * Math.sqrt(r()); clumps.push({ at: new V(Math.cos(a) * d, r.range(0.4, 1.35) * (1.1 - d * 0.5), Math.sin(a) * d), size: k.clump * r.range(0.8, 1.2) }); }
     for (let i = 0; i < 5; i++) { const a = i * 1.3; limbs.push({ pts: [[0, 0, 0, 0.05], [Math.cos(a) * 0.3, 0.6, Math.sin(a) * 0.3, 0.03]], depth: 1 }); }
   } else grow(new V(0, -0.2, 0), new V(0.04, 1, 0.02), H * (k.fork + 0.12), k.trunk, k.depth);
+  if (k.dome) {
+    // fill the crown out to a round: the limbs alone end at one height, like a parasol
+    const [R, up, low, n] = k.dome; let cx = 0, cz = 0; for (const c of clumps) { cx += c.at.x / clumps.length; cz += c.at.z / clumps.length; }
+    const mass = Array.from({ length: 5 }, (_, i) => ({ a: i * 1.257 + r.range(-0.4, 0.4), y: r.range(0.25, 0.8), s: r.range(0.22, 0.5) }));
+    for (let i = 0; i < n; i++) {
+      const t = (i + 0.5) / n, a = i * 2.4 + r.range(-0.3, 0.3), ring = Math.sqrt(Math.max(0, 1 - (t * 1.5 - 0.5) ** 2)) * (t < 0.34 ? 0.82 + 0.5 * t : 1);
+      let push = 0.68 + r.range(-0.1, 0.1); for (const m of mass) push += m.s * Math.max(0, Math.cos(a - m.a)) ** 3 * Math.max(0, 1 - Math.abs(t - m.y) * 2.2);
+      clumps.push({ at: new V(cx + Math.cos(a) * ring * R * push, H * (low + (up - low) * t + r.range(-0.05, 0.05)), cz + Math.sin(a) * ring * R * push), size: k.clump * r.range(0.75, 1.2) });
+    }
+  }
   const mid = new V(); for (const c of clumps) mid.add(c.at); mid.multiplyScalar(1 / clumps.length); mid.y -= H * 0.08;
   let far = 0; for (const c of clumps) far = Math.max(far, c.at.distanceTo(mid));
   return { limbs, clumps, mid, far };

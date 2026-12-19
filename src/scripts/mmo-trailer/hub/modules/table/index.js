@@ -21,7 +21,7 @@ export default {
       // seats round it, with room for the elder on the north side
       for (const a of [0.5, 1.35, 2.2, 3.1, 3.95, 5.6]) m.stone(Math.cos(a) * 2.15, 0.16, Math.sin(a) * 2.15, 0.34, 0.34, 0.3, tint(grey, r.range(0.8, 1.05)), { seed: a * 9, detail: 2, sharp: 0.8 });
     });
-    const mesh = new THREE.Mesh(m.geometry(), surface(ctx, 'stone', { rough: 0.85, moss: 0.2 })); mesh.castShadow = true; scene.add(mesh);
+    const mesh = new THREE.Mesh(m.geometry(), surface(ctx, 'stone', { rough: 0.85, moss: 0.07 })); mesh.castShadow = true; scene.add(mesh);
     // flat stones set in the grass, from the path to the table
     const flags = new Mesher(); for (let i = 0; i < 26; i++) { const a = r() * 6.28, d = r.range(1.5, 3.9), fx = x + Math.cos(a) * d, fz = z + Math.sin(a) * d; flags.stone(fx, heightAt(fx, fz) + 0.0, fz, r.range(0.25, 0.45), 0.06, r.range(0.25, 0.42), tint(grey, r.range(0.75, 1)), { seed: i, detail: 2, sharp: 0.8 }); }
     const f = new THREE.Mesh(flags.geometry(), mesh.material); f.castShadow = true; scene.add(f);

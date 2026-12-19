@@ -12,7 +12,7 @@ uniform int uLN;
 vec3 lamp(int i,vec3 p,out vec3 l,out float d){
   vec3 v=uLP[i].xyz-p; float d2=dot(v,v); d=sqrt(d2); l=v/d;
   float k=1./(d2+uLP[i].w*uLP[i].w), c=uLD[i].w;
-  if(c>-.99){ float a=dot(-l,uLD[i].xyz); k*=.012+smoothstep(c,mix(c,1.,.72),a); }
+  if(c>-.99){ float a=dot(-l,uLD[i].xyz); k*=.005+smoothstep(c,mix(c,1.,.72),a); }
   return uLC[i]*k;
 }
 // what a shiny thing on this street sees: dark above, a band of windows and
@@ -94,12 +94,12 @@ void main(){
     vec3 g=vec3(hubNoise3(vP*46.),hubNoise3(vP*46.+9.),hubNoise3(vP*46.+19.))-.5; n=normalize(n+g*.16); }
   #endif
   float a=max(rough*rough,.02), nv=max(dot(n,v),.03), f=schlick(.04,nv);
-  vec3 col=base*(vec3(.020,.026,.040)*(.6+.4*n.y)+vec3(.018,.015,.012)*(1.-abs(n.y)));
+  vec3 col=base*(vec3(.010,.015,.026)*(.6+.4*n.y)+vec3(.010,.009,.008)*(1.-abs(n.y)));
   vec3 r=reflect(-v,n);
   #ifdef GLASSY
   col+=streetEnv(r)*f*1.4;
   #else
-  col+=mix(streetEnv(normalize(mix(r,n,rough*.6))),vec3(.03,.032,.04),rough)*f*(1.-.6*rough);
+  col+=mix(streetEnv(normalize(mix(r,n,rough*.6))),vec3(.012,.016,.024),rough)*f*(1.-.6*rough);
   #endif
   for(int i=0;i<${LIGHTS};i++){ if(i>=uLN) break;
     vec3 l; float d; vec3 e=lamp(i,vP,l,d); float nl=dot(n,l);
@@ -154,7 +154,7 @@ void main(){
       float floorLit=step(.8,hubHash(vec2(id.y,s1*31.))); float lit=step(mix(.66,.4,floorLit),h); if(s1>.8) lit=step(.45,hubHash(vec2(floor(id.x/3.),id.y)+s2*9.));
       vec3 tone=h2<.62?vec3(1.,.62,.30):h2<.86?vec3(1.,.80,.56):vec3(.62,.82,1.);
       if(s1>.8) tone=mix(vec3(.75,.88,1.),vec3(1.,.86,.66),step(.6,s2));
-      vec3 in3=room(w,r,vec2(cw,fh)*(1.-2.*m),3.5,h*91.,tone*mix(.35,1.25,h2*h2+.15));
+      vec3 in3=room(w,r,vec2(cw,fh)*(1.-2.*m),3.5,h*91.,tone*mix(.2,1.0,h2*h2+.1));
       float cur=step(.35,hubHash(id+s3*13.)); // curtains and blinds
       float side=smoothstep(.36,.30,abs(w.x-.5)+.06*sin(w.y*3.+h*9.)*.3); in3*=mix(1.,mix(.22,1.,side)*(.85+.15*sin(w.x*90.)),cur);
       float blind=step(.75,h2)*step(1.-h*.8,w.y); in3=mix(in3,tone*.16*(.7+.3*step(.5,fract(w.y*14.))),blind);
@@ -166,21 +166,21 @@ void main(){
     float cw=mix(4.5,7.5,s3), x=u.x/cw, id=floor(x), f=fract(x); float h=hubHash(vec2(id,s1*77.)), h2=hubHash(vec2(id*3.1,s2*33.));
     float top=shop-1.15; vec3 tone=h<.45?vec3(1.,.74,.46):h<.75?vec3(1.,.90,.74):vec3(.70,.90,1.);
     if(u.y>.45&&u.y<top&&f>.04&&f<.96&&h2>.14){ glass=1.;
-      vec2 w=vec2((f-.04)/.92,(u.y-.45)/(top-.45)); vec3 in3=room(w,r,vec2(cw*.92,top-.45),5.,h*57.,tone*mix(1.1,2.6,h2));
+      vec2 w=vec2((f-.04)/.92,(u.y-.45)/(top-.45)); vec3 in3=room(w,r,vec2(cw*.92,top-.45),5.,h*57.,tone*mix(.45,1.35,h2));
       vec2 g=vec2(w.x*cw*2.4,w.y*5.); float sh=hubHash(floor(g)+id*7.); // shelves and things on them
       in3*=mix(1.,.35+1.1*sh,.75*step(w.y,.75)*step(.3,h2));
       in3*=1.-.8*step(abs(fract(w.x*2.+h)-.5),.012); emit=in3; wall=vec3(.01);
       float poster=step(abs(w.x-.22),.1)*step(abs(w.y-.5),.24)*step(.5,h); emit=mix(emit,tone.zyx*.5*(.5+sh),poster);
     } else if(u.y>=top+.1&&u.y<shop-.15&&f>.06&&f<.94){ // the sign over the door
-      float k=floor(h*7.99); vec2 w=vec2((f-.06)/.88,(u.y-top-.1)/(shop-.25-top)); float asp=cw*.88/(shop-.25-top)/8.; float wx=(w.x-.5)*asp+.5;
+      float k=floor(h*6.99); vec2 w=vec2((f-.06)/.88,(u.y-top-.1)/(shop-.25-top)); float asp=cw*.88/(shop-.25-top)/8.; float wx=(w.x-.5)*asp+.5;
       float t=(wx>0.&&wx<1.)?texture2D(uWords,vec2(wx*.5,1.-(k+1.-w.y)/8.)).r:0.;
-      vec3 bg=h2<.35?vec3(.75,.13,.07):h2<.6?vec3(.05,.22,.30):h2<.8?vec3(.9,.82,.7):vec3(.03); vec3 ink=h2<.6?vec3(1.):h2<.8?vec3(.05):vec3(1.,.55,.2);
-      emit=mix(bg*.55,ink*1.9,t); wall=vec3(.02);
+      vec3 bg=h2<.35?vec3(.75,.13,.07):h2<.6?vec3(.05,.22,.30):h2<.66?vec3(.9,.82,.7):vec3(.03); vec3 ink=h2<.6?vec3(1.):h2<.66?vec3(.05):vec3(1.,.55,.2);
+      emit=mix(bg*.22,ink*1.1,t); wall=vec3(.02);
     } else wall*=.6;
   }
   vec3 v=-rd; float nv=max(dot(n,v),.03);
-  col=wall*vec3(.016,.021,.032)*(.6+.8*exp(-u.y*.08));
-  col+=wall*(vec3(1.,.72,.45)*.5*exp(-max(u.y-2.,0.)*.16))*(.6+.4*grain); // the street's own light going up the wall
+  col=wall*vec3(.010,.016,.028)*(.6+.8*exp(-u.y*.08));
+  col+=wall*(vec3(1.,.70,.42)*.20*exp(-max(u.y-2.,0.)*.22))*(.6+.4*grain); // the street's own light going up the wall
   for(int i=0;i<${LIGHTS};i++){ if(i>=uLN) break; vec3 l; float d; vec3 e=lamp(i,vP,l,d); col+=wall*e*max(dot(n,l),0.)*.318; }
   col+=emit*mix(1.,.88,glass); if(glass>0.) col+=streetEnv(reflect(rd,n))*schlick(.05,nv)*.9;
   gl_FragColor=vec4(col,1.);
@@ -212,6 +212,6 @@ void main(){
   vec3 view=normalize(p-uEye), c=vec3(.016,.020,.028);
   for(int i=0;i<${LIGHTS};i++){ if(i>=uLN) break; vec3 l; float dd; vec3 q=lamp(i,p,l,dd); float f=max(dot(l,view),0.); c+=q*(.035+1.1*pow(f,6.)+3.*pow(f,40.)); }
   vec3 g=uPud.xyz-p; float gd=dot(g,g); c+=uPudC*(.5+2.*pow(max(dot(normalize(g),view),0.),5.))/(gd+.15)*max(p.y,0.);
-  vC=c*min(w/w2,1.)*1.0; if(uRate<.3) vC*=mix(1.,2.4,1.-uRate/.3);
+  vC=c*min(w/w2,1.)*.30; if(uRate<.3) vC*=mix(1.,7.,1.-uRate/.3);
 }`;
 export const RAIN_FRAG = /* glsl */ `varying vec3 vC; varying vec2 vQ; void main(){ float a=1.-vQ.x*vQ.x; gl_FragColor=vec4(vC*a,1.); }`;

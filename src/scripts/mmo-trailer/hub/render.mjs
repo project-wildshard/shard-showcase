@@ -18,7 +18,7 @@ const { values: o, positionals } = parseArgs({
   options: {
     frames: { type: 'string' }, every: { type: 'string', default: '1' }, out: { type: 'string' },
     camera: { type: 'string' }, 'write-camera': { type: 'string' },
-    size: { type: 'string', default: '1920x1080' }, samples: { type: 'string', default: '48' }, draft: { type: 'boolean' },
+    size: { type: 'string', default: '1920x1080' }, samples: { type: 'string' }, draft: { type: 'boolean' },
     pass: { type: 'string', default: 'beauty' }, mask: { type: 'string' }, only: { type: 'string' }, hide: { type: 'string' },
     alpha: { type: 'boolean' }, black: { type: 'boolean' }, png: { type: 'boolean' },
     'no-sky': { type: 'boolean' }, 'no-haze': { type: 'boolean' }, 'no-bloom': { type: 'boolean' }, 'no-lens': { type: 'boolean' },
@@ -46,7 +46,7 @@ if (pass === 'mask' && !o.mask) throw new Error('--pass mask needs --mask <modul
 const alpha = Boolean(o.alpha || o['no-sky'] || (o.only && !o.black));
 const job = {
   shot, list, width, height, pass, camera,
-  samples: o.draft ? 8 : Number(o.samples), alpha, black: Boolean(o.black), jpeg: !alpha && !o.black && !o.png,
+  samples: o.draft ? 8 : o.samples ? Number(o.samples) : undefined, alpha, black: Boolean(o.black), jpeg: !alpha && !o.black && !o.png,
   keep: names(o.mask ?? o.only), hide: names(o.hide), sky_off: Boolean(o['no-sky'] || o.alpha || o.only),
   haze: !o['no-haze'], bloom: !o['no-bloom'], nolens: Boolean(o['no-lens']),
   shutter: o.shutter === undefined ? undefined : Number(o.shutter), sun: o.sun, sky: o.sky,

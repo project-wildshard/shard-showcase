@@ -81,12 +81,12 @@ export default {
     stand('well', 9.6, 8.4, 0.5, (m) => well(m, r)); stand('signpost', -6.4, -6.2, 0, (m) => signpost(m, r));
     stand('cart', -27, 33, 2.3, (m) => cart(m, r)); stand('cart', 13, -7.4, -0.25, (m) => cart(m, r));
     for (const [x, z] of [[-45, 30], [-46.2, 31.2], [-47.6, 31.8], [52, -78], [53.4, -78.6]]) stand('hive', x, z, 2.2, (m) => hive(m, r));
-    stand('hay', -51, 55, 0.3, (m) => hay(m, r, 0, 0, 0, 2.1, 2.6, 2.1, 4200)); stand('hay', 48, -34, 0.3, (m) => hay(m, r, 0, 0, 0, 2.3, 2.9, 2.3, 4200)); stand('hay', -66, -24, 0.3, (m) => hay(m, r, 0, 0, 0, 2.1, 2.5, 2.1, 4200));
+    stand('hay', -51, 55, 0.3, (m) => hay(m, r, 0, 0, 0, 2.1, 2.6, 2.1, 16000)); stand('hay', 48, -34, 0.3, (m) => hay(m, r, 0, 0, 0, 2.3, 2.9, 2.3, 16000)); stand('hay', -66, -24, 0.3, (m) => hay(m, r, 0, 0, 0, 2.1, 2.5, 2.1, 16000));
     const hf = FIELDS.find((f) => f.kind === 'hay'); plot('stooks', (m) => { for (let u = -24; u <= 24; u += 8) for (let v = -18; v <= 18; v += 7) { const [x, z] = fromField(hf, u + r.range(-1, 1), v + r.range(-1, 1)); m.turn(x, heightAt(x, z), z, r() * 6, () => stook(m, r)); } });
     plot('washing', (m) => { washing(m, r, [-27.5, 44], [-20.5, 46.5]); washing(m, r, [-45, 4.5], [-49, 11]); washing(m, r, [26, 33], [33, 35]); washing(m, r, [-25.5, -22], [-28.5, -29]); washing(m, r, [26, -22], [26, -28]); });
     const near = FIELDS[1], A = (u, v) => fromField(near, u, v);
     plot('fences', (m) => {
-      wattle(m, r, [A(-16.2, 17.5), A(-16.2, -18.2)]); wattle(m, r, [A(-16.2, -18.2), A(16, -18.2)]);
+      wattle(m, r, [A(-16, 4), A(-16.2, -18.2)]); wattle(m, r, [A(-16.2, -18.2), A(16, -18.2)]);
       wattle(m, r, [[-30, 5], [-30.5, 12], [-33, 19]]); wattle(m, r, [[-15, 43], [-3, 43.5], [-1.5, 36]]); wattle(m, r, [[13, 22], [24, 24], [29, 17]]); wattle(m, r, [[10, -22], [10, -28]]); wattle(m, r, [[-44, 35], [-46, 47]]);
       const corner = (f, s) => [[-1, -1], [1, -1], [1, 1], [-1, 1], [-1, -1]].map(([u, v]) => fromField(f, u * (f.half[0] + s), v * (f.half[1] + s)));
       rails(m, r, [[-112, 100], [-104, 88], [-112, 72]]); rails(m, r, corner(FIELDS[4], 1)); rails(m, r, corner(FIELDS[7], 1.2).slice(1, 4)); rails(m, r, [[44, -6.5], [100, -13]]); rails(m, r, [[-62, 5], [-104, 12]]); rails(m, r, [[9, 62], [10, 100]]);

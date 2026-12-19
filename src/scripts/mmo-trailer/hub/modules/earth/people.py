@@ -133,7 +133,7 @@ def ring_faces(rows, seg):
     return [[r * seg + i, r * seg + (i + 1) % seg, (r + 1) * seg + (i + 1) % seg, (r + 1) * seg + i] for r in range(rows - 1) for i in range(seg)]
 
 
-def skirt(v, w, J, hem, ease=.25, flare=.16, seg=48, rows=16):
+def skirt(v, w, J, hem, ease=.32, flare=.42, seg=48, rows=16):
     """a coat below the waist: rings round what is under it, falling straight from the widest place"""
     legs = w[:, bone('upperarm_l', 'upperarm_r', 'lowerarm_l', 'lowerarm_r', 'hand_l', 'hand_r')].sum(1) < .05
     p = v[legs]; top = J['spine_01'][0][1] + .55; hip = J['thigh_l'][0][1]; ang = np.linspace(0, 2 * np.pi, seg, endpoint=False)
@@ -303,13 +303,13 @@ CAST = {
     'suit': dict(body=dict(gender='male', height=.3), tall=1.82, wear=[WEAR('male_elegantsuit01', rough=.75), SHOE('shoes03'), HAIR('short04', '15110e')],
                  bags=[('hand_r', (-.15, -2.6, .1), (.9, 3.0, 4.2), '1c1512')]),
     'coat': dict(body=dict(gender='female', weight=-.3), tall=1.69, skin='young_caucasian_female', coat=('4a3a2c', -5.2), collar='44352a',
-                 wear=[WEAR('male_elegantsuit01', tint='4a3a2c', legs='15161a', puff=.14), SHOE('shoes03'), HAIR('bob01', '1a120d')]),
+                 wear=[WEAR('male_elegantsuit01', tint='4a3a2c', legs='15161a', puff=.26), SHOE('shoes03'), HAIR('bob01', '1a120d')]),
     'jacket': dict(body=dict(gender='male', weight=.35), tall=1.77, hood='26303a', bags=[('spine_03', (0, -.55, -1.95), (2.9, 4.3, 1.5), '20242a')],
                    wear=[WEAR('male_casualsuit05', tint='26303a', legs='1c222c', puff=.06), SHOE('shoes05', '8a8a88'), HAIR('short02', '1d1712')]),
     'skirt': dict(body=dict(gender='female', weight=-.2, height=.2), tall=1.7, skin='young_caucasian_female', coat=('5a1f22', -3.1), collar='541c20',
                   wear=[WEAR('female_casualsuit01', tint='5a1f22', legs='14151a', puff=.3), SHOE('shoes03'), HAIR('long01', '2a1a10')]),
     'old': dict(body=dict(gender='male', age=.8, weight=.3), tall=1.7, skin='middleage_caucasian_male', coat=('33332f', -5.0), collar='2e2e2a',
-                wear=[WEAR('male_elegantsuit01', tint='33332f', legs='20201f', puff=.16), SHOE('shoes01'), WEAR('fedora01', tint='2a2824')]),
+                wear=[WEAR('male_elegantsuit01', tint='33332f', legs='20201f', puff=.28), SHOE('shoes01'), WEAR('fedora01', tint='2a2824')]),
     'woman': dict(body=dict(gender='female', weight=.1), tall=1.64, skin='young_caucasian_female', collar='2c4a4c', bags=[('pelvis', (2.1, .1, -.2), (.9, 2.6, 2.9), '6a5a44')],
                   wear=[WEAR('female_casualsuit01', tint='2c4a4c', legs='232a38', puff=.22), SHOE('shoes05', '9a9690'), HAIR('ponytail01', '241710')]),
     'young': dict(body=dict(gender='male', weight=-.4, height=.2), tall=1.79, hood='3c3c40',

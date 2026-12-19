@@ -10,9 +10,11 @@ import { SHAPES } from './plants.js';
 // want: GLSL that sets H (metres tall) and D (share that grows), from grows/wear/lie
 const KINDS = [
   { name: 'grass', shapes: 'grass', rings: [0, 13, 42, 140, 480], tile: [3, 8, 24, 60], per: [620, 190, 34, 5], meadow: 1, lean: 0.55, sway: 1, trans: 0.6,
-    want: 'H=grows.a*1.2; D=smoothstep(.02,.11,H);', has: (x, z) => sample('grows', 3, x, z) > 0.02 },
-  { name: 'seed', shapes: 'seed', rings: [0, 12, 38, 110], tile: [6, 12, 24], per: [16, 8, 2.2], meadow: 0, lean: 0.3, sway: 1.25, trans: 0.8,
-    want: 'float q=grows.a*1.2; H=q*1.25+.12; D=smoothstep(.3,.62,q)*smoothstep(.25,.6,hubNoise(xz*.23+7.));', has: (x, z) => sample('grows', 3, x, z) > 0.2 },
+    want: 'H=grows.a*1.2; D=smoothstep(.02,.11,H); H*=mix(1.,.5+1.*hubNoise(xz*.62+2.),smoothstep(.12,.45,H));', has: (x, z) => sample('grows', 3, x, z) > 0.02 },
+  { name: 'seed', shapes: 'seed', rings: [0, 12, 38, 110], tile: [6, 12, 24], per: [16, 8, 2.2], meadow: 0, lean: 0.5, sway: 1.25, trans: 0.8,
+    want: 'float q=grows.a*1.2; H=q*1.25+.12; D=smoothstep(.3,.62,q)*max(smoothstep(.25,.6,hubNoise(xz*.23+7.)),smoothstep(.62,.72,q));', has: (x, z) => sample('grows', 3, x, z) > 0.2 },
+  { name: 'plume', shapes: 'plume', rings: [0, 14, 60], tile: [6, 12], per: [17, 8], meadow: 0, lean: 0.62, sway: 1.35, trans: 0.6,
+    want: 'float q=grows.a*1.2; H=q*1.3+.1; D=smoothstep(.5,.66,q)*smoothstep(.5,.66,hubNoise(xz*.31+31.));', has: (x, z) => sample('grows', 3, x, z) > 0.38 },
   { name: 'wheat', shapes: 'wheat', rings: [0, 10, 34, 120, 480], tile: [4, 8, 24, 60], per: [230, 95, 16, 3], meadow: 0, lean: 0.16, sway: 0.62, trans: 0.5,
     want: 'H=.86+.16*hubNoise(xz*.35); D=smoothstep(.35,.75,grows.r);', has: (x, z) => sample('grows', 0, x, z) > 0.2 },
   ...[['poppy', 1.6, 0.36, 'smoothstep(.56,.72,hubNoise(xz*.11+21.))'], ['daisy', 5, 0.24, 'smoothstep(.5,.7,hubNoise(xz*.13+5.))'],
@@ -59,9 +61,9 @@ void grow(){
   vec3 flat3=normalize(side*normal.x+front*normal.z+tang*normal.y*.4);
   if(dot(flat3,normalize(uEyeAt-gPos))<0.) flat3=-flat3;
   gNor=normalize(mix(flat3,vec3(0.,1.,0.),${k.meadow ? '.62' : '.4'})+vec3(bend.x,0.,bend.y)*.25);
-  vAo=mix(.3,1.,smoothstep(0.,.75,t+rise*3.))*mix(1.,.72,lie.w);
+  vAo=mix(.2,1.,smoothstep(0.,.75,t+rise*3.))*mix(1.,.72,lie.w);
   vec3 tone=color;
-  ${k.meadow ? `vec3 m=meadow(xz,wear.a); m=mix(m,m*vec3(1.5,1.28,.85),aDice.z*aDice.z*.8); m=mix(m,vec3(.34,.27,.1),step(.955-.1*wear.a,aDice.y)*.8);
+  ${k.meadow ? `vec3 m=meadow(xz,wear.a); m=mix(m,m*vec3(1.9,1.4,.8),aDice.z*aDice.z*.8); m=mix(m,vec3(.34,.27,.1),step(.955-.1*wear.a,aDice.y)*.8);
     tone=m*color*(.84+.34*tuft); tone=mix(tone,tone*vec3(1.35,1.25,1.05)+.012,smoothstep(.45,1.2,hubGust(root.xz))*t*.7);` : 'tone*=.78+.44*aDice.z;'}
   vTone=tone;
 }

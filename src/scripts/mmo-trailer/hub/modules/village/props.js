@@ -33,8 +33,10 @@ export function cart(m, r) {
 
 /** a heap of hay with its stalks sticking out */
 export function hay(m, r, x, y, z, rx, ry, rz, count = 700, c = STRAW) {
-  m.straw.stone(x, y + ry * 0.35, z, rx, ry * 0.75, rz, tint(c, 0.6), { seed: x + z, detail: 3, sharp: 0.2 });
-  for (let i = 0; i < count; i++) { const a = r() * 6.28, b = Math.acos(1 - r() * 1.15), n = [Math.sin(b) * Math.cos(a), Math.cos(b), Math.sin(b) * Math.sin(a)], p = [x + n[0] * rx * 0.97, y + ry * 0.35 + n[1] * ry * 0.74, z + n[2] * rz * 0.97]; if (p[1] < y) continue; const t = r() * 6.28, l = r.range(0.1, 0.26), q = [p[0] + (Math.cos(t) + n[0] * 0.5) * l, p[1] + (r.range(-0.6, 0.3) + n[1] * 0.4) * l, p[2] + (Math.sin(t) + n[2] * 0.5) * l], col = tint(c, r.range(0.65, 1.35)), w = 0.008; const A = m.straws.v(p[0], p[1] - w, p[2], col, n), B = m.straws.v(p[0] + w, p[1] + w, p[2], col, n), C = m.straws.v(...q, col, n); m.straws.tri(A, B, C); }
+  const big = ry > 1.5, slim = (ny) => (big ? 1 - 0.42 * Math.max(0, ny) ** 1.5 : 1); // a tall stack draws in to its pole
+  if (big) { m.straw.tube([0, 0.2, 0.4, 0.6, 0.8, 0.93, 1].map((t) => { const b = Math.sqrt(1 - t * t); return [x, y + ry * (0.35 + 0.75 * t) - (t ? 0 : ry * 0.3), z, Math.max(0.05, rx * b * slim(t) * 0.97)]; }), 24, tint(c, 0.72)); m.wood.tube([[x, y, z, 0.07], [x, y + ry * 1.3, z, 0.05]], 6, OAK); }
+  else m.straw.stone(x, y + ry * 0.35, z, rx, ry * 0.75, rz, tint(c, 0.72), { seed: x + z, detail: 4, sharp: 0.15, flat: false });
+  for (let i = 0; i < count; i++) { const a = r() * 6.28, b = Math.acos(1 - r() * 1.15), n = [Math.sin(b) * Math.cos(a), Math.cos(b), Math.sin(b) * Math.sin(a)], g = slim(n[1]), p = [x + n[0] * rx * g * 0.97, y + ry * 0.35 + n[1] * ry * 0.74, z + n[2] * rz * g * 0.97]; if (p[1] < y) continue; const t = r() * 6.28, l = r.range(0.1, 0.26), q = [p[0] + (Math.cos(t) + n[0] * 0.5) * l, p[1] + (r.range(-0.6, 0.3) + n[1] * 0.4) * l, p[2] + (Math.sin(t) + n[2] * 0.5) * l], col = tint(c, r.range(0.65, 1.35)), w = 0.008; const A = m.straws.v(p[0], p[1] - w, p[2], col, n), B = m.straws.v(p[0] + w, p[1] + w, p[2], col, n), C = m.straws.v(...q, col, n); m.straws.tri(A, B, C); }
 }
 
 /** sheaves leaned together to dry */
@@ -71,15 +73,25 @@ export function washing(m, r, [ax, az], [bx, bz]) {
 /** rows of vegetables in the dug fields */
 export function gardens(m, r) {
   for (const f of FIELDS) { if (f.kind !== 'veg' && f.kind !== 'green') continue; const [U, V] = f.half, near = f.kind === 'veg', gap = near ? 0.95 : 0.8; let row = 0;
-    for (let v = -V + 0.8; v < V - 0.5; v += gap, row++) { const kind = near ? ['cabbage', 'leek', 'cabbage', 'pumpkin', 'bean', 'leek', 'red'][Math.floor(row / 2.5) % 7] : 'sprout', step = { cabbage: 0.58, red: 0.58, leek: 0.22, pumpkin: 1.2, bean: 1.1, sprout: 0.5 }[kind];
+    for (let v = -V + 0.8; v < V - 0.5; v += gap, row++) { const kind = near ? ['cabbage', 'leek', 'cabbage', 'pumpkin', 'bean', 'leek', 'cabbage'][Math.floor(row / 2.5) % 7] : 'sprout', step = { cabbage: 0.58, red: 0.58, leek: 0.22, pumpkin: 1.2, bean: 1.1, sprout: 0.5 }[kind];
       for (let u = -U + 0.7; u < U - 0.6; u += step) { if (r() < 0.05) continue; const [x, z] = fromField(f, u + r.range(-0.06, 0.06), v + r.range(-0.06, 0.06)); if (Math.min(roadDistance(x, z), pathDistance(x, z)) < 0.6) continue; const y = heightAt(x, z) + 0.03; crop(m.leafy, r, kind, x, y, z); } } }
 }
-function leaf(m, x, y, z, a, len, wid, up, droop, c, c2 = c) { const s = Math.sin(a), k = Math.cos(a), P = (l, w, h, q) => m.v(x + k * l - s * w, y + h, z + s * l + k * w, q, [k * 0.35, 1, s * 0.35], 0.3); const A = P(0, 0, 0, tint(c, 0.6)), B = P(len * 0.5, wid, up, c), C = P(len * 0.5, -wid, up, c), M = P(len * 0.55, 0, up * 0.82, tint(c2, 0.9)), D = P(len, 0, up - droop, c2); m.tri(A, M, B); m.tri(A, C, M); m.tri(B, M, D); m.tri(M, C, D); }
+/** a leaf with a folded midrib: out from x, y, z toward a; up is how high it arches, droop how far its tip falls back */
+function leaf(m, x, y, z, a, len, wid, up, droop, c, c2 = c) {
+  const s = Math.sin(a), k = Math.cos(a), n = len > 0.16 ? 4 : 3; let last = null;
+  for (let i = 0; i <= n; i++) {
+    const t = i / n, l = len * t, h = up * Math.sin(Math.min(1, t * 1.35) * 1.571) - droop * t ** 3, w = wid * Math.sin(3.1416 * Math.min(1, 0.06 + t * 0.94) ** 0.8) + (i ? 0 : wid * 0.12), q = c.map((v, e) => (v + (c2[e] - v) * t) * (0.55 + 0.45 * Math.min(1, t * 2.5)));
+    const P = (o, lift, f) => m.v(x + k * l - s * o, y + h + lift, z + s * l + k * o, tint(q, f), [k * 0.35 - s * o * 1.2, 1, s * 0.35 + k * o * 1.2], 0.3);
+    const row = [P(w, w * 0.25, 1.05), P(0, 0, 0.88), P(-w, w * 0.25, 1)];
+    if (last) for (let e = 0; e < 2; e++) m.quad(last[e], row[e], row[e + 1], last[e + 1]);
+    last = row;
+  }
+}
 function crop(m, r, kind, x, y, z) {
   const s = r.range(0.8, 1.15);
-  if (kind === 'cabbage' || kind === 'red') { const c = kind === 'red' ? hex(0x7a4a6a) : hex(0x7fa05a), o = kind === 'red' ? hex(0x5f5a6a) : hex(0x55803f); for (let i = 0; i < 8; i++) leaf(m, x, y, z, i * 2.4, 0.27 * s, 0.13 * s, 0.11, 0.03, o, tint(o, 1.3)); m.stone(x, y + 0.12 * s, z, 0.125 * s, 0.115 * s, 0.125 * s, c, { detail: 2, sharp: 0.1, flat: false }); for (let i = 0; i < 5; i++) leaf(m, x, y + 0.03, z, i * 2.4 + 1, 0.19 * s, 0.11 * s, 0.18, 0.0, tint(c, 0.9), tint(c, 1.2)); }
-  else if (kind === 'leek') for (let i = 0; i < 6; i++) leaf(m, x, y, z, i * 2.4 + r(), 0.2 * s, 0.018, 0.38 * s, 0.08, hex(0x5f8a5a), hex(0x8aa86a));
-  else if (kind === 'pumpkin') { for (let i = 0; i < 12; i++) { const a = r() * 6.28, d = r() * 0.55; leaf(m, x + Math.cos(a) * d, y + r.range(0.05, 0.2), z + Math.sin(a) * d, r() * 6.28, 0.28, 0.15, 0.08, 0.02, hex(0x4f7a30), hex(0x79993f)); } if (r() < 0.75) m.tube([[x, y - 0.02, z, 0.1 * s], [x, y + 0.07 * s, z, 0.21 * s], [x, y + 0.17 * s, z, 0.22 * s], [x, y + 0.26 * s, z, 0.11 * s], [x, y + 0.24 * s, z, 0.03]], 14, hex(0xd9772a), { rough: 0.12, seed: x }); }
+  if (kind === 'cabbage' || kind === 'red') { const c = kind === 'red' ? hex(0x5d3a4c) : hex(0x7a9a55), o = kind === 'red' ? hex(0x4d4f58) : hex(0x4d7539); for (let i = 0; i < 8; i++) leaf(m, x, y, z, i * 2.4, 0.27 * s, 0.13 * s, 0.11, 0.03, o, tint(o, 1.3)); m.stone(x, y + 0.12 * s, z, 0.125 * s, 0.115 * s, 0.125 * s, c, { detail: 2, sharp: 0.1, flat: false }); for (let i = 0; i < 5; i++) leaf(m, x, y + 0.03, z, i * 2.4 + 1, 0.19 * s, 0.11 * s, 0.18, 0.0, tint(c, 0.9), tint(c, 1.2)); }
+  else if (kind === 'leek') for (let i = 0; i < 6; i++) leaf(m, x, y, z, i * 2.4 + r(), 0.2 * s, 0.018, 0.38 * s, 0.08, hex(0x3f6a42), hex(0x6c8e50));
+  else if (kind === 'pumpkin') { for (let i = 0; i < 12; i++) { const a = r() * 6.28, d = r() * 0.55; leaf(m, x + Math.cos(a) * d, y + r.range(0.05, 0.2), z + Math.sin(a) * d, r() * 6.28, 0.28, 0.15, 0.08, 0.02, hex(0x4f7a30), hex(0x79993f)); } if (r() < 0.75) m.tube([[x, y - 0.02, z, 0.1 * s], [x, y + 0.07 * s, z, 0.21 * s], [x, y + 0.17 * s, z, 0.22 * s], [x, y + 0.26 * s, z, 0.11 * s], [x, y + 0.24 * s, z, 0.03]], 14, hex(0xc4621f), { rough: 0.12, seed: x }); }
   else if (kind === 'bean') { for (let k = 0; k < 3; k++) { const a = k * 2.09; m.tube([[x + Math.cos(a) * 0.28, y, z + Math.sin(a) * 0.28, 0.016], [x, y + 1.75, z, 0.012]], 4, hex(0x8a6f50)); } for (let i = 0; i < 44; i++) { const t = r(), a = Math.floor(r() * 3) * 2.09, d = 0.28 * (1 - t); leaf(m, x + Math.cos(a) * d, y + t * 1.72, z + Math.sin(a) * d, r() * 6.28, 0.13, 0.06, 0.02, 0.06, hex(0x4f8030, r.range(0.8, 1.3))); } for (let i = 0; i < 5; i++) m.stone(x + r.range(-0.15, 0.15), y + r.range(0.5, 1.6), z + r.range(-0.15, 0.15), 0.022, 0.022, 0.022, hex(0xd8402c), { detail: 0 }); }
   else for (let i = 0; i < 6; i++) leaf(m, x, y, z, i * 2.4 + r(), 0.22 * s, 0.06, 0.15 * s, 0.03, hex(0x4f7d33), hex(0x7fa248));
 }

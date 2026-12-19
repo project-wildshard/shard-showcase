@@ -61,7 +61,7 @@ export default {
         #include <common>
         #include <hub_wind>
         uniform vec3 uHubEye,uSunDir; void main(){ vUv=position.xy; vec3 box=vec3(16.,5.,16.); vec3 p=aDice.xyz*box+vec3(uHubWind.x*uHubTime*.35,sin(uHubTime*.4+aDice.w*30.)*.25,uHubWind.y*uHubTime*.35); p.xz+=.2*vec2(sin(uHubTime*.7+aDice.w*50.),cos(uHubTime*.6+aDice.w*40.));
-          p=mod(p-uHubEye+box*.5,box)-box*.5+uHubEye; vec3 v=p-uHubEye; float d=length(v); float b=pow(max(dot(v/d,uSunDir),0.),3.); vA=uAmount*(.08+.9*b)*smoothstep(.5,1.6,d)*smoothstep(8.,5.,d); vec4 q=viewMatrix*vec4(p,1.); q.xy+=position.xy*(.0035+.004*aDice.w); gl_Position=projectionMatrix*q; }`,
+          p=mod(p-uHubEye+box*.5,box)-box*.5+uHubEye; vec3 v=p-uHubEye; float d=length(v); float b=pow(max(dot(v/d,uSunDir),0.),3.); vA=uAmount*(.08+.9*b)*smoothstep(.8,2.2,d)*smoothstep(8.,5.,d); vec4 q=viewMatrix*vec4(p,1.); q.xy+=position.xy*(.0016+.0022*aDice.w); gl_Position=projectionMatrix*q; }`,
       fragmentShader: 'varying vec2 vUv; varying float vA; void main(){ gl_FragColor=vec4(vec3(1.,.9,.7)*vA*smoothstep(1.,.2,length(vUv)),1.); }' }));
     motes.frustumCulled = false; motes.name = 'motes'; scene.add(motes);
     // these shaders read the shared clock, wind and eye by name

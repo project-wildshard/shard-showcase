@@ -36,7 +36,7 @@ class Plant {
     const c = Math.cos(turn), s = Math.sin(turn);
     const at = (l, w, y, q) => this.v(c * l - s * w, t, s * l + c * w, rise + y, q, c * 0.3, 1, s * 0.3);
     const a = at(0, 0, 0, color), l = at(length * 0.55, width, up * 0.65, color), r = at(length * 0.55, -width, up * 0.65, color), e = at(length, 0, up - droop, tip);
-    this.tri(a, l, e); this.tri(a, e, r);
+    this.tri(a, l, r); this.tri(l, e, r);
     return this;
   }
 
@@ -64,6 +64,11 @@ export const SHAPES = {
     (() => { const p = plant().blade(0.0011, 6, { root: GREEN, tip: STRAW }); for (let k = 0; k < 13; k++) { const t = 0.72 + k * 0.0215; p.petal(Math.min(t, 1), 0, k * 2.4, 0.02 - k * 0.0007, 0.0032, 0.016, STRAW, [0.72, 0.55, 0.26]); } return p.blade(0.0025, 3, { to: 0.5, root: GREEN, tip: GREEN, twist: 2 }); })(),
     plant().blade(0.002, 3, { root: GREEN, tip: STRAW }).spindle(0.78, 0, 0.11, 0.007, 3, STRAW, [0.7, 0.55, 0.28]),
     plant().blade(0.006, 2, { root: GREEN, tip: STRAW }).spindle(0.8, 0, 0.1, 0.014, 3, STRAW),
+  ],
+  // feather grass: a long soft head that catches the light from behind
+  plume: [
+    (() => { const p = plant().blade(0.0012, 7, { root: GREEN, tip: STRAW }); for (let k = 0; k < 46; k++) { const t = 0.6 + 0.4 * k / 46, w = Math.sin(3.1 * (k + 4) / 52); p.petal(t, 0, k * 2.4, 0.016 + 0.018 * w, 0.0016, 0.034 + 0.016 * w, [0.42, 0.34, 0.19], [0.8, 0.7, 0.5]); } return p.blade(0.0024, 3, { to: 0.45, root: GREEN, tip: GREEN, twist: 2 }); })(),
+    plant().blade(0.002, 4, { root: GREEN, tip: STRAW }).spindle(0.68, 0, 0.1, 0.011, 3, [0.42, 0.34, 0.19], [0.74, 0.64, 0.44]).spindle(0.84, 0, 0.12, 0.011, 3, [0.45, 0.36, 0.2], [0.8, 0.7, 0.5]),
   ],
   wheat: [
     (() => { const p = plant().blade(0.0022, 4, { root: [0.3, 0.24, 0.08], tip: STRAW }); p.spindle(1, -0.005, 0.095, 0.0085, 5, EAR, [0.72, 0.52, 0.2]);
