@@ -92,14 +92,14 @@ const drawn = (sheet, h) => Array.from({ length: sheet.frames }, (_, f) => { con
 /** the traveller as the spirit: his path with the stride of a runner, for hub/modules/runner */
 function stride(sheet, paths) {
   const one = JSON.parse(src(join(HERE, 'stride.json'))).frames, feet = walk(sheet, paths);
-  // in step with the one he comes from (change.step: his left foot is foremost on frame `left`, a stride is `frames` long, `off`: where his hips are from his path), and up into a saddle (change.lift, metres)
-  const C = sheet.change, { left = 3, frames: long = 12.5, off = [0, 0, 0], lean = 0 } = C.step ?? {}, n = one.length;
+  // in step with the one he comes from (change.step: his left foot is foremost on frame `left`, a stride is `frames` long, `off`: where his hips are from his path), and up into a saddle (change.lift, metres), or down out of one (step.arc: [[frames from the change, height], ...])
+  const C = sheet.change, { left = 3, frames: long = 12.5, off = [0, 0, 0], lean = 0, arc } = C.step ?? {}, n = one.length;
   // the way he runs at the change, degrees from south to the east; `off` is to his left, up, ahead
   const to = feet[C.frame + 2], at0 = feet[C.frame - 2], way = Math.atan2(to[0] - at0[0], to[2] - at0[2]), yaw = Math.abs(way) < 0.02 ? 0 : way * 180 / Math.PI, sy = Math.sin(yaw / 180 * Math.PI), cy = Math.cos(yaw / 180 * Math.PI);
   // leaning: all that is above the hips turns forward about them
   const legs = /^(root|hips|thigh|knee|shin|foot|toe)/, s = Math.sin(lean), c = Math.cos(lean), bend = (j, hips) => [0, 3, 6, 9].flatMap((k) => { const o = k ? [0, 0, 0] : hips, y = j[k + 1] - o[1], z = j[k + 2] - o[2]; return [j[k], o[1] + y * c - z * s, o[2] + z * c + y * s]; });
   const joints = (f) => { const p = (((3 + (f - left) * 12.5 / long) % n) + n) % n, i = Math.floor(p), a = one[i], b = one[(i + 1) % n], k = p - i; const J = Object.fromEntries(Object.keys(a).map((j) => [j, a[j].map((v, m) => v + (b[j][m] - v) * k)])); if (lean) for (const j of Object.keys(J)) if (!legs.test(j)) J[j] = bend(J[j], J.hips); return J; };
-  const up = (f) => { const t = Math.max(0, Math.min(1, (f - C.frame - 3) / 4)); return (C.lift ?? 0) * t * t * (3 - 2 * t); };
+  const up = (f) => { if (arc) return globalThis.LAP_PATH.line(arc, f - C.frame); const t = Math.max(0, Math.min(1, (f - C.frame - 3) / 4)); return (C.lift ?? 0) * t * t * (3 - 2 * t); };
   return { yaw, frames: feet.slice(0, C.frame + 24).map((at, f) => ({ at: [at[0] + off[0] * cy + off[2] * sy, at[1] + off[1] + up(f), at[2] + off[2] * cy - off[0] * sy], joints: joints(f) })) };
 }
 

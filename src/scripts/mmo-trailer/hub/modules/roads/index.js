@@ -6,6 +6,8 @@
 // turn-in of that side, where a hero crosses), near: [x, z] (the middle of the
 // side that is seen from close by: small stones lie there), lamps: their light,
 // banks: { 'signal-dunes:s': [[along, height], ...] } (the land's true edge there),
+// without: [[x, z], ...] (signs and lamps a shot leaves out, as they stand before its hero),
+// closed: [[x, z], ...] (the middles of the sides whose kerb runs on past the turn-ins, as the land comes down to it),
 // for a view from above (the grid): calm: true (a tree or a rock at a land's edge
 // does not lift the ground), steep: true (where there is no land beside it, it
 // ends in a plain wall, as the shot puts its own rock before it), meadow: 0..1

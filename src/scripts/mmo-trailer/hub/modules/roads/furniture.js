@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { Mesher, hex, surface } from '../../core/mesh.js';
 import { cell } from '../../core/rng.js';
 import { ZONES } from '../grid/zones.js';
-import { GAP, ISLAND, JUNCTIONS, LAMPS, point, RING, ROAD, SEGMENTS, SIDE, SIGNS, slope, TURN } from './layout.js';
+import { GAP, ISLAND, JUNCTIONS, LAMPS, point, RING, ROAD, SEGMENTS, SIDE, SIGNS as ALL, slope, TURN } from './layout.js';
 
 const solid = (scene, name, mesher, material) => { const m = new THREE.Mesh(mesher.geometry ? mesher.geometry() : mesher, material); m.name = name; m.castShadow = m.receiveShadow = true; m.frustumCulled = false; scene.add(m); return m; };
 
@@ -15,7 +15,7 @@ export function kerbs(scene, ctx, ground) {
     const far = Math.max(Math.abs(g.at[0]), Math.abs(g.at[1])) > 800, step = far ? 6 : 1.25;
     for (const t of [-1, 1]) {
       const q = t < 0 ? g.low : g.high, run1 = (s0, s1) => line((s) => point(g, s, t * mid), s0, s1, step);
-      if (!q) { run1(-SIDE, SIDE); continue; } run1(-SIDE, -TURN); run1(TURN, SIDE);
+      if (!q || ctx.options.closed?.some(([x, z]) => Math.hypot(x - g.at[0], z - g.at[1]) < 2)) { run1(-SIDE, SIDE); continue; } run1(-SIDE, -TURN); run1(TURN, SIDE);
       for (const s of [-TURN - 0.14, TURN + 0.14]) line((u) => point(g, s, t * u), mid + 0.16, GAP - 1, step, (u) => ground.heightOn(g, 0, t * u));
     }
   }
@@ -37,7 +37,7 @@ export function lamps(scene, ctx) {
     });
     head.place(x, 0, z, ry, () => head.box(1.75, 8.245, 0, 0.32, 0.02, 0.11, [1, 1, 1], { bevel: 0.01 }));
   };
-  for (const l of LAMPS) one(l.at[0], l.at[1], Math.atan2(-l.reach[1], l.reach[0]));
+  for (const l of LAMPS) if (!ctx.options.without?.some(([x, z]) => Math.hypot(x - l.at[0], z - l.at[1]) < 2)) one(l.at[0], l.at[1], Math.atan2(-l.reach[1], l.reach[0]));
   for (const J of JUNCTIONS) if (J.round) for (let k = 0; k < 4; k++) one(J.at[0], J.at[1], k * Math.PI / 2 + Math.PI / 4);
   solid(scene, 'roads-lamps', pole, surface(ctx, 'plain', { rough: 0.5 }));
   const lit = solid(scene, 'roads-lights', head, new THREE.ShaderMaterial({ uniforms: { uLit: { value: new THREE.Vector3(1, 0.72, 0.4).multiplyScalar(ctx.options.lamps ?? 5) } }, vertexShader: 'varying vec3 vW; void main(){ vW=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }', fragmentShader: 'varying vec3 vW; uniform vec3 uLit;\n#include <common>\n#include <hub_pars>\nvoid main(){ if(uHubPass!=0){ gl_FragColor=hubPassOut(1.); return; } gl_FragColor=vec4(hubHaze(uLit,vW),1.); }' })); lit.castShadow = false;
@@ -64,7 +64,7 @@ function atlas(boards) {
 }
 
 export function signs(scene, ctx) {
-  const keys = new Map(), boards = []; for (const s of SIGNS) { const k = JSON.stringify(s.lines); if (!keys.has(k)) { keys.set(k, boards.length); boards.push(s.lines); } s.board = keys.get(k); }
+  const SIGNS = ALL.filter((s) => !ctx.options.without?.some(([x, z]) => Math.hypot(x - s.at[0], z - s.at[1]) < 2)), keys = new Map(), boards = []; for (const s of SIGNS) { const k = JSON.stringify(s.lines); if (!keys.has(k)) { keys.set(k, boards.length); boards.push(s.lines); } s.board = keys.get(k); }
   const A = atlas(boards), m = new Mesher(), steel = hex(0x6f7378), P = [], N = [], U = [], I = [], W = 3.6;
   for (const s of SIGNS) {
     const [fx, fz] = s.face, [x, z] = s.at, rx = fz, rz = -fx, tall = s.lines.length * 0.42 + 0.3, y0 = 2.3, y1 = y0 + tall, at = (a, y, d) => [x + rx * a + fx * d, y, z + rz * a + fz * d];
