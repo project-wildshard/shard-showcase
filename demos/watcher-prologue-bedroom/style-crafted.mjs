@@ -106,10 +106,32 @@ export function craftedNeighborhood(T,root,origin=-2.26){
  house('Left hillside roofs',-8.46,-24.10,-.86,4.15,3.27,.1,0xd6b791,0x526876);
  const trunks=day(0x6e5f3e);
  const greens=[0x405d31,0x587b35,0x7a9b40,0x97a945,0xaab44b,0x547e32];
+ const sprigs=[];
+ const spray=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute([
+  0,-.95,0,-.36,-.34,.09,-.58,.16,.04,-.43,.61,0,0,1,.08,.46,.59,.12,.55,.10,.05,.32,-.36,0,0,.06,.23
+ ],3)).setIndex([8,0,1,8,1,2,8,2,3,8,3,4,8,4,5,8,5,6,8,6,7,8,7,0]);spray.computeVertexNormals();
+ const sprigMat=day(0xffffff,.95,{side:T.DoubleSide});
  function crown(x,y,z,r,seed){
-  for(let i=0;i<19;i++){
-   const az=rng(i,seed)*6.283, h=rng(i,seed+1)*1.46-.65, q=r*(.32+rng(i,seed+3)*.44),sc=r*(.28+rng(i,seed+2)*.15);
-   put(foliage,[x+Math.cos(az)*q,y+r*h*.66,Z(z+Math.sin(az)*q),sc*.98,sc*.75,sc,.1,az,.2],greens[Math.floor(rng(i,seed+4)*greens.length)]);
+  const close=seed<50,spiral=(seed%7)*.53;
+  for(let i=0;i<14;i++){
+   const az=i*2.39996+spiral, tier=Math.floor(i/4),len=r*(.68-.128*tier+.13*rng(i,seed));
+   const lx=x+Math.cos(az)*len,lz=z+Math.sin(az)*len,ly=y+r*(tier*.25-.31)+r*.17*rng(i,seed+1);
+   if(close){
+    const points=[[x,y-r*.82+(.14*r)*tier,Z(z)],[x+Math.cos(az)*len*.37,ly-r*.13,Z(z+Math.sin(az)*len*.37)],[lx,ly,Z(lz)]];
+    const curve=new T.CatmullRomCurve3(points.map(v=>new T.Vector3(...v)));
+    const branch=new T.Mesh(new T.TubeGeometry(curve,7,.014*r,6),trunks);branch.name='Forked garden-tree branch below leaf sprays';root.add(branch);
+   }
+   for(let j=0;j<3;j++){
+    const off=(j-1)*.20, xx=lx+Math.cos(az+off*2)*off*r, zz=lz+Math.sin(az+off*2)*off*r;
+    const yy=ly+(.05+(j%2)*.10)*r,sc=(.176+.085*rng(j+i,seed))*r;
+    const col=greens[(i+j+Math.floor(rng(i,seed)*5))%greens.length];
+    // Flattened foliage cores hold deeper values under the meshed foliage.
+    put(foliage,[xx,yy,Z(zz),sc*1.22,sc*.44,sc*.94,.12*Math.sin(az),az,.13],col);
+    for(let k=0;k<(close?9:4);k++){
+     const a0=k*2.39996+az,rr=sc*(.37+rng(k,i+seed)*.83),w=sc*(.25+rng(k,seed)*.37);
+     put(sprigs,[xx+Math.cos(a0)*rr,yy+(.30+.90*rng(i*k+2,seed))*sc,Z(zz+Math.sin(a0)*rr),w,w*.96,w*.59,.60+Math.sin(a0)*.58,a0,.45*Math.cos(az),greens[(i+j+k)%greens.length]]);
+    }
+   }
   }
  }
  for(let i=0;i<24;i++){
@@ -119,7 +141,7 @@ export function craftedNeighborhood(T,root,origin=-2.26){
  }
  for(let i=0;i<13;i++){
   const x=-5.9+i*.84,zz=-4.66+Math.sin(i*.9)*.78;
-  crown(x,-.83+Math.sin(i*.91)*.45,zz,.75+(i%4)*.11,i);
+  crown(x,-1.18+Math.sin(i*.91)*.34,zz,.61+(i%4)*.11,i);
  }
  for(const [x,z,y,r,i] of [[5.6,-9.89,1.05,1.84,32],[-11.2,-13.4,1.90,2.10,33],[9.33,-19.1,2.33,1.72,34],[1.95,-20.2,1.78,1.49,35],[-15,-27,3.0,2.15,36]]){
   geo(cyl,'Garden maple trunk',trunks,x,y-1.7,Z(z),.13,3.15,.14,0,0,.08);crown(x,y,z,r,i);
@@ -147,7 +169,25 @@ export function craftedNeighborhood(T,root,origin=-2.26){
   }
  }
  batch(singleLeaf,'Folded individual maple leaves in foreground',leafMat,foreground);
- batch(oval,'Layered modeled leaves and ivy',foretleaves,foliage);
+ batch(oval,'Flattened canopy interiors and modeled ivy',foretleaves,foliage);
+ batch(spray,'Layered folded leaves on the garden hillside',sprigMat,sprigs);
+ // Foreground houses have a real alley between their separate lot lines.
+ const pave=day(0xa4a396,.94),darkFence=day(0x677367,.86);
+ for(let j=0;j<15;j++){
+  const t=j/14,z=-9.48-t*6.45,x=-.53-.70*t;
+  block('Poured walkway slab in the lane',pave,x,-2.919,Z(z),.79,.045,.454,.11);
+ }
+ for(const side of [-1,1]){
+  const x=side===-1?-1.72:1.02;
+  block('Low garden boundary concrete wall',b,x,-2.60,Z(-11.37),.19,.68,3.28);
+  block('Garden wall coping',trim,x,-2.24,Z(-11.37),.25,.08,3.34);
+  for(let k=0;k<10;k++)block('Garden boundary upright slat',darkFence,x,-2.04,Z(-12.976+k*.356),.078,.45,.071);
+  block('Boundary fence continuous top edge',darkFence,x,-1.84,Z(-11.37),.078,.049,3.28);
+ }
+ for(let j=0;j<11;j++){
+  const z=-14.42-j*.19,x=-.70+j*.065;
+  block('Individual mossy step beside terrace',j%3?pave:trim,x,-2.92+j*.114,Z(z),.84,.12,.215,-.16);
+ }
  batch(cube,'Mortared wall blocks and street paint',stone,boxes);
  batch(tilecap,'Round glazed ceramic cap rolls',day(0xffffff,.64),rooflets);
  const pole=day(0x92897d,.88),wire=day(0x495357,.92);
