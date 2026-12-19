@@ -69,7 +69,7 @@ void main(){
   if(uCloth>.5) c*=uSolid*smoothstep(0.,.12,e)*(1.+1.2*smoothstep(.3,.0,e));
   if(uCloth>.5){ float d=vX.w*.25, hem=smoothstep(.016,.019,d)*(1.-smoothstep(.026,.029,d))+.6*smoothstep(.033,.035,d)*(1.-smoothstep(.037,.039,d)); c.rgb+=mix(S_pale,S_gold,.35)*hem*.42*(.4+form); } // a woven edge
   float ring=exp(-e*26.); c.rgb+=mix(S_pale,S_gold,.65)*ring*1.7*step(uForm,2.2)+S_pale*ring*.5*uCloth; // the front burns as it runs
-  c.rgb*=uGain*mix(vec3(1.),uTint,uCloth>.5?1.:.4); gl_FragColor=c;
+  c.rgb*=uGain*mix(vec3(1.),uTint,uCloth>.5?1.:.4); gl_FragColor=vec4(c.rgb,min(c.a,1.)); // over 1 it would take away more than there is, and leave black
 }`;
 
 const DEPTH_FRAG = HEAD + /* glsl */ `void main(){ if(leaves()<0.) discard; gl_FragColor=vec4(0.); }`;
