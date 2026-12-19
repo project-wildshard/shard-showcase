@@ -69,6 +69,19 @@ def speak(folder):
     return out, lines
 
 
+def spoken(x, gap=.28):
+    """where there are words, (from, to) in samples: in a longer pause than `gap` the band comes back"""
+    k = int(.02 * SR)
+    e = np.sqrt((x[:len(x) // k * k].reshape(-1, k, 2) ** 2).mean((1, 2)))
+    on, out = np.flatnonzero(e > e.max() * .03), []
+    for i in on:
+        if out and i * k - out[-1][1] < gap * SR:
+            out[-1][1] = (i + 1) * k
+        else:
+            out.append([i * k, (i + 1) * k])
+    return out
+
+
 def main(work, version, voice=None):
     work = Path(work)
     music = assemble(work / 'score', M['score'] if voice else {k: v + M['alone'].get(k, 0) for k, v in M['score'].items()})
@@ -90,9 +103,11 @@ def main(work, version, voice=None):
         g = np.clip((t[a:z] - a) / (.05 * SR), 0, 1)
         music[a:z] *= (1 - (1 - db(d)) * g)[:, None]
     world = sum(np.fromfile(work / 'world' / f'world-{g}.f32', np.float32).reshape(-1, 2).astype(float) * db(v) for g, v in M['world'].items())
+    lean = db(np.interp(t / SR / B, *zip(*M['lean'])))[:, None]
+    music, world = music * lean, world * lean
     said, lines = speak(voice) if voice else (np.zeros((N, 2)), [])
     if lines:
-        g = ramp([(a - int(.02 * SR), z) for a, z in lines], .14, .35)[:, None]
+        g = ramp(spoken(said), .12, .3)[:, None]
         own, rest = db(-M['voice']['duck']), db(-M['voice']['duckRest'])
         for x in (music, world):
             low, up = lp(x, 260, 1), hp(x, 5200, 1)

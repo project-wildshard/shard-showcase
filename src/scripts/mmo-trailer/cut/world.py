@@ -544,7 +544,7 @@ def lap(w):
     w.put('moves', L(104), w.game('dunes-sand_gust', 0, 1, -.5), -23)
     # Brasscap: a horse, each hoof where it falls
     for k, q in enumerate(f['brassHooves']):
-        w.put('body', L(q), w.game('brass-hoof', k * 7 % 10, 1 + .07 * np.sin(k * 2.3), .16 * (-1) ** k), (-23 if q < 153 else -14.5) - 1.5 * (k % 4 in (1, 3)), 'field', .25, 'hoof' if q >= 153 else None)
+        w.put('body', L(q), w.game('brass-hoof', k * 7 % 10, 1 + .07 * np.sin(k * 2.3), .16 * (-1) ** k), (-22 if q < 153 else -13) - 1.5 * (k % 4 in (1, 3)), 'field', .25, 'hoof' if q >= 153 else None)
     w.put('beasts', L(163), w.game('brass-snort', 0), -23)
     w.put('body', L(171), w.game('nalati-tack_jingle', 1), -28)
     w.put('moves', L(176), w.game('brass-whistle', 0, 1, .7, cut=1.3), -25, 'sky', .9)
@@ -555,6 +555,8 @@ def lap(w):
     place(217, 290, wind(n, 'dive', 300, 2600, 3, .4) * np.interp(np.arange(n), [0, length(217, 250), length(217, 258), length(217, 272), n], [.7, 1.2, .7, .45, .3])[:, None], -23)
     w.put('hits', L(f['boardCaught']), skin(150, .9, 'board', .4, .3, 1, .5) + click(int(.4 * SR), rng('board'), 900, 6000, .008, .8)[:, None], -15, 'sky', .3, 'the board is caught')
     w.put('hits', L(f['boardCaught']) - int(.05 * SR), w.game('sky-catch', 0), -15, 'sky', .4)
+    m = L(f['boardCaught']) - L(f['boardSeen'])
+    w.put('moves', L(f['boardSeen']), whoosh(int(m * 1.4), 'board', .7, 250, 6500, 1, 2), -18, 'sky', .3)
     w.put('moves', L(f['boardCaught'] + 2), w.game('sky-board_boost', 0), -18, 'sky', .4)
     x = w.game('sky-whale_song', 1, 1.25, .2, cut=2.2)
     w.put('beasts', L(f['whale']) - int(.75 * SR), x, -18, 'sky', .7)
@@ -621,13 +623,18 @@ def still(w):
     for k, (d, lv) in enumerate([(.30, -26), (.36, -27), (.36, -28.5), (.42, -29), (.46, -31), (.6, -33)]):
         w.put('body', i, breath(int(d * SR), ('hero', k), 'in' if k % 2 == 0 else 'out', .85, .03 if k % 2 else 0), lv, 'near')
         i += int(d * SR * 1.08)
-    w.put('beasts', B_(30), w.game('moss-boar_snort', 2), -32, 'field', .3)
+    g0, g1 = (secs(q) for q in f['wind'])  # the wind gets up before it
+    w.put('place', B_(f['wind'][0]), wind(n - int(g0 * SR), 'gust', 220, 1900, 1.8, .4) * env(n - int(g0 * SR), (0, 0), (g1 - g0, 1), (n / SR - g0 - .1, .7), (n / SR - g0, 0))[:, None], -27, 'field', .2)
+    w.put('beasts', B_(f['shies'][0] - 8), w.game('moss-boar_snort', 2), -28, 'field', .3)
+    for k, q in enumerate(f['shies']):  # the boar shies, two hops
+        w.put('body', B_(q), w.game('moss-barrel_bump', k % 2, 1.1), -25 - k, 'field', .3, 'the boar shies')
+        w.put('body', B_(q), w.game('moss-step_grass', 5 + k), -27, 'field', .3)
     q0, q1 = B_(f['shadow'][0]), B_(f['shadow'][1])
     m = at('blows', 0) - q0
     u = np.linspace(0, 1, m)
     low = (lp(noise(m, 'shadow'), 85, 3) * 4 + bp(noise(m, 'shadow2'), 70, 300, 1) * .6) * (1 + .5 * np.sin(2 * np.pi * u * 2.2 - 1))[:, None]
     w.put('moves', q0, low * (u ** 1.8 * np.clip((1 - u) * 30, 0, 1))[:, None], -17)
-    w.put('moves', B_(f['flash']) - int(1.1 * SR), whoosh(int(1.5 * SR), 'wing', .7, 60, 700, 1, 1.8), -22, 'sky', .5)
+    w.put('moves', B_(f['over']) - int(1.05 * SR), whoosh(int(1.5 * SR), 'wing', .7, 60, 700, 1, 1.8), -22, 'sky', .5)
     w.put('beasts', B_(50), w.game('sky-whale_song', 0, .42, .3, cut=1.5), -23, 'sky', .9)
 
 
@@ -721,7 +728,7 @@ def card(w):
     w.put('hits', c, drop(int(1.8 * SR), 80, 27), -14, note='the title')
     f = F['card']
     for k in range(40):  # trails of light leave the village, cross into the eight zones and spread
-        w.put('light', at('card', f['leave'] + (f['edges'] - f['leave']) * (k / 40) ** .9), bar('glass', [74, 78, 81, 86, 90, 93, 98][k * 3 % 7], .5, ('road', k), np.sin(k * 2.4), 1.4), -33, 'sky', .6)
+        w.put('light', at('card', f['leave'] + (f['edges'] - f['leave']) * (k / 40) ** 1.5), bar('glass', [74, 78, 81, 86, 90, 93, 98][k * 3 % 7], .5, ('road', k), np.sin(k * 2.4), 1.4), -33, 'sky', .6)
     w.put('light', at('card', f['cross']) - int(.4 * SR), whoosh(int(1.6 * SR), 'cross', .3, 300, 5000, 0, 1.5), -24, 'sky', .4)
     n = N - c
     w.put('place', c, wind(n, 'end', 260, 1400, .6, .5) * env(n, (0, 0), (2.5, .2), (4.0, 1), (n / SR - .5, .8), (n / SR, 0))[:, None], -37)

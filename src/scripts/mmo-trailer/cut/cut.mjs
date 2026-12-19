@@ -73,7 +73,7 @@ async function picture() {
   const three = join(ROOMS, edit.rooms.sky, 'node_modules/three/build'), TYPES = { js: 'text/javascript', jpg: 'image/jpeg', png: 'image/png', woff2: 'font/woff2', html: 'text/html' };
   const server = createServer((req, res) => {
     if (req.method === 'POST') return receive(req, res, dir);
-    const [, kind, a, b, c] = req.url.split('/');
+    const [, kind, a, b, c] = req.url.split('?')[0].split('/');
     if (kind === 'plan.json') return res.end(plan);
     const file = { '': join(HERE, 'page.html'), 'scenes.js': join(HERE, 'scenes.js'), three: join(three, a ?? ''), fonts: join(FONTS, a ?? ''), take: c && join(takeDir(`${a}/${b}`), `${c.padStart(5, '0')}.jpg`), shot: real[a] && join(real[a].dir, real[a].names[Number(b)] ?? 'none') }[kind];
     if (!file || !existsSync(file)) { res.statusCode = 404; return res.end(); }
@@ -85,7 +85,11 @@ async function picture() {
   const t0 = Date.now(), url = `http://127.0.0.1:${server.address().port}/`;
   // in pieces, so a fault names the place and the page never grows old
   const pieces = ranges.flatMap(([a, z]) => Array.from({ length: Math.ceil((z - a) / 300) }, (_, i) => [a + i * 300, Math.min(z, a + i * 300 + 300)]));
-  try { for (const [a, z] of pieces) { await drive(url, 'film', `window.film(${a}, ${z})`, STILL.length && a !== pieces[0][0]); if (!STILL.length) console.log(`drawn ${a}-${z}  ${((Date.now() - t0) / 1000).toFixed(0)} s`); } } finally { server.close(); server.closeAllConnections(); try { await ab('close'); } catch { /* already gone */ } }
+  const fresh = (a, z) => Array.from({ length: z - a }, (_, i) => join(dir, `${String(a + i).padStart(5, '0')}.jpg`));
+  try { for (const [a, z] of pieces) { if (!STILL.length) for (const f of fresh(a, z)) rmSync(f, { force: true });
+    await drive(url, 'film', `window.film(${a}, ${z})`, STILL.length && a !== pieces[0][0]);
+    const gone = STILL.length ? [] : fresh(a, z).filter((f) => !existsSync(f)); if (gone.length) throw new Error(`${gone.length} of ${z - a} frames were not drawn, from ${gone[0]}`);
+    if (!STILL.length) console.log(`drawn ${a}-${z}  ${((Date.now() - t0) / 1000).toFixed(0)} s`); } } finally { server.close(); server.closeAllConnections(); try { await ab('close'); } catch { /* already gone */ } }
 }
 
 // --- sound: the mix per version, one gain to -14 LUFS, then a limiter with room for AAC's overshoot --------------
@@ -107,7 +111,7 @@ function sound(version) {
   console.log(`  master track ${JSON.stringify(is)}, ${gain.toFixed(1)} dB of gain`);
 }
 
-// --- encode: the picture once for each size, then each version's sound laid on it -------------------------------
+// --- encode: the picture once for each size, then each version's sound laid on it (Apple's AAC: ffmpeg's own overshoots on a blow)
 const run = (a) => new Promise((ok, no) => { spawn('ffmpeg', ['-v', 'error', '-y', ...a], { stdio: ['ignore', 'inherit', 'inherit'] }).on('exit', (c) => (c ? no(new Error(`ffmpeg ${c}: ${a.join(' ')}`)) : ok())); });
 async function encode() {
   const got = readdirSync(join(WORK, 'frames')).filter((f) => /^\d{5}\.jpg$/.test(f)).length; if (got !== TOTAL) throw new Error(`${got} frames drawn, the film needs ${TOTAL}: run the picture step`);
@@ -115,12 +119,12 @@ async function encode() {
   const x = (rate, max, preset) => ['-c:v', 'libx264', '-preset', preset, '-profile:v', 'high', '-b:v', rate, '-maxrate', max, '-bufsize', max, '-g', '60', '-color_range', 'tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709'];
   if (!process.argv.includes('--sound-only')) {
     const two = async (out, rate, max, preset) => { const log = join(WORK, `x264-${out}`); await run([...src, ...x(rate, max, preset), '-passlogfile', log, '-pass', '1', '-an', '-f', 'null', '-']); await run([...src, ...x(rate, max, preset), '-passlogfile', log, '-pass', '2', '-an', join(WORK, out)]); };
-    await Promise.all([two('master.mp4', '10M', '14M', 'medium'), two('web.mp4', '1930k', '4600k', 'slow')]); // two encodes: the Mac is shared
+    await Promise.all([two('master.mp4', '10M', '14M', 'medium'), two('web.mp4', '1830k', '4600k', 'slow')]); // two encodes: the Mac is shared
     ff(['-i', join(WORK, 'frames/00000.jpg'), '-q:v', '2', join(OUT, `${NAME}.jpg`)]);
   }
-  for (const v of VERSIONS) for (const [video, rate, end] of [['master.mp4', '256k', '-master'], ['web.mp4', '160k', '']]) {
+  for (const v of VERSIONS) for (const [video, rate, end] of [['master.mp4', '256k', '-master'], ['web.mp4', '256k', '']]) {
     const out = join(OUT, `${NAME}-${v}${end}.mp4`);
-    ff(['-i', join(WORK, video), '-i', join(WORK, `mix-${v}.wav`), '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', rate, '-t', String(TOTAL / FPS), '-movflags', '+faststart', out]);
+    ff(['-i', join(WORK, video), '-i', join(WORK, `mix-${v}.wav`), '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac_at', '-b:a', rate, '-t', String(TOTAL / FPS), '-movflags', '+faststart', out]);
     const mb = statSync(out).size / 1e6, is = volume(out); console.log(`${out}  ${mb.toFixed(1)} MB  ${JSON.stringify(is)}`); if (is.peak > -1) throw new Error(`${out} peaks at ${is.peak} dBTP: lower master.ceiling in mix.json`); if (!end && mb > 24) throw new Error(`${out} is over 24 MB`);
   }
 }
