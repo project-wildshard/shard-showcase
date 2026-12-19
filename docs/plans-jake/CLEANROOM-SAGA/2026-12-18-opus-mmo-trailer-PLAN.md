@@ -4,8 +4,10 @@
 
 > **State:** in progress, 2026-12-18. Jake: "Approved build that mmo
 > trailer" (A60), so the four questions stand as recommended until he
-> says otherwise. Open: MT1-MT17. He gets the proof at G1 and can stop
-> it; parts that don't depend on the proof are built meanwhile.
+> says otherwise. Done: MT1, MT4-MT10. Being built: MT2 (a new start, so
+> the runner is the spirit we met), MT3 with MT11 (the grid), MT12 in two
+> lanes, MT14 (two blows again). Open: the cold open, MT13, MT15-MT17.
+> He has had a first 90 s cut with the real shots (G1), and can stop it.
 > Coordinator: this session (Opus). Lanes work from
 > [the lane brief](support/trailers/mmo-lane-brief.md). Asks: A59, A60.
 
