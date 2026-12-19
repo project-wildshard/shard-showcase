@@ -3,7 +3,7 @@
 export function buildStyle(T,ctx){
  const room=ctx.room, ext=ctx.exterior??new T.Group();
  const surfaces=new Map(), cube=new T.BoxGeometry(1,1,1), cone=new T.IcosahedronGeometry(1,1);
- const crownGeo=new T.IcosahedronGeometry(1,0), cloudGeo=new T.SphereGeometry(1,16,11);
+ const crownGeo=new T.IcosahedronGeometry(1,0);
  let r=24117;
  const rnd=()=>((r=(Math.imul(1664525,r)+1013904223)>>>0)/4294967296);
  const mat=(c)=>{if(!surfaces.has(c))surfaces.set(c,new T.MeshStandardMaterial({color:c,roughness:.88,flatShading:true}));return surfaces.get(c);};
@@ -164,18 +164,8 @@ export function buildStyle(T,ctx){
    inst(crownGeo,x+d*Math.sin(a),y+.28+h*(j===0?.64:.44),z+d*Math.cos(a),size,h*(.55+.22*rnd()),size*(.76+rnd()*.26),pine[(rich+(j===0?1:0))%pine.length],rnd()*6.28,0,(rnd()-.5)*.26);
   }
  }
- // Lower one broken bank to fill the entrance framing instead of leaving
- // sky visible only in the close-up. Full overlapping ellipsoids remove
- // holes between the cloud base and its scalloped top.
- for(const [x,y,z,w] of [[-13.7,5.7,-35,2.65],[-9.0,6.27,-48,2.61],[-2.2,7.43,-51,2.91],[13.5,7.28,-54,2.95],[25.5,8.10,-55,3.25]]){
-  inst(cloudGeo,x,y,z,w*.87,.43,w*.35,0xdde4ee);
-  inst(cloudGeo,x,y+.32,z+.13,w*.70,.59,w*.37,0xfff2e5);
-  for(let i=0;i<8;i++){
-   const t=i/7,a=(t-.5)*w*1.66,r=.59+.27*rnd();
-   const lift=.21+(w*.24+.15*rnd())*Math.sin(t*Math.PI)**.86;
-   inst(cloudGeo,x+a,y+lift,z+(rnd()-.5)*.29,r*(1+.37*rnd()),r*(.65+.30*rnd()),r*.84,0xfff1dc);
-  }
- }
+ // Advance the sequence for reproducible grass positions after replacing cloud meshes.
+ for(let i=0;i<5*8*5;i++)rnd();
  // Cascading grasses bind the neighboring lots to retaining walls.
  for(let i=0;i<53;i++){
   const x=1.2+rnd()*14,y=(i%3===0?.93:-1.2)-rnd()*.65,z=i%3===0?-19.26:-13.74;
@@ -197,9 +187,9 @@ export function buildStyle(T,ctx){
   const paint=g===leaf||g===cone||g===crownGeo?new T.MeshStandardMaterial({
    color:0xffffff,roughness:.91,side:g===leaf?T.DoubleSide:T.FrontSide,flatShading:true,
    emissive:0x264f1e,emissiveIntensity:.38
-  }):g===cloudGeo?new T.MeshStandardMaterial({color:0xffffff,roughness:1,emissive:0xf2ecd9,emissiveIntensity:.65}):mat(0xffffff);
+  }):mat(0xffffff);
   const mesh=new T.InstancedMesh(g,paint,list.length);
-  mesh.name=g===cube?'Cel hillside • roofs, terrace stone and telephone hardware':'Cel hillside • vegetation and white cloud volumes';
+  mesh.name=g===cube?'Cel hillside • roofs, terrace stone and telephone hardware':'Cel hillside • vegetation';
   for(let i=0;i<list.length;i++){mesh.setMatrixAt(i,list[i][0]);mesh.setColorAt(i,tint.setHex(list[i][1]));}
   mesh.receiveShadow=true;mesh.instanceMatrix.needsUpdate=true;ext.add(mesh);
  }

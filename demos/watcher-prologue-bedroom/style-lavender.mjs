@@ -24,9 +24,7 @@ export function buildStyle(T,ctx){
   frame:M('Mauve-painted window casing',0x88849e), glass:M('Dust blue window reflections',0x829bb9,{roughness:.39}),
   shadow:M('Veranda timber slats',0x737180), cedar:M('Grey cedar branches',0x514454), line:M('Desaturated sky wire',0x687587),
   ivy:M('Individual modeled ivy and crown leaves',0xffffff,{side:T.DoubleSide,emissive:0x486542,emissiveIntensity:.09}),
-  blooms:M('Wisteria blossoms | per-cluster dye',0xffffff,{emissive:0x857199,emissiveIntensity:.16}), leaves:M('Sap green lobe | per-cluster dye',0xffffff,{emissive:0x427646,emissiveIntensity:.11}),
-  cloud:M('Blush cloud body',0xf6ebe9,{roughness:1,emissive:0xd4dbee,emissiveIntensity:.52}),
-  cloudShade:M('Lilac underside of cloud',0xd6dbea,{emissive:0x96a5d1,emissiveIntensity:.44})
+  blooms:M('Wisteria blossoms | per-cluster dye',0xffffff,{emissive:0x857199,emissiveIntensity:.16}), leaves:M('Sap green lobe | per-cluster dye',0xffffff,{emissive:0x427646,emissiveIntensity:.11})
  };
  function batch(name,g,x,y,z,w,h,d,m,rx=0,ry=0,rz=0,color=null){
   const key=g.id+'|'+m.id;
@@ -239,61 +237,6 @@ export function buildStyle(T,ctx){
  tree(-3.3,-5.6,-2.49,1.32,34,22,true);
  tree(5.9,-11.15,-.47,1.65,35,25,false);
  tree(-3.9,-13.74,-.12,1.64,31,25,false);
- // Smooth-union field of elliptical volume lobes, surfaced with marching
- // tetrahedra. Unlike overlapping spheres it has a single continuous skin.
- const cloudPuffy=M('Pearlescent cloud volume surface',0xffffff,{vertexColors:true,emissive:0xbccce7,emissiveIntensity:.32});
- function cloud(seed0,x0,y0,z0){
-  const lobes=Array.from({length:8},(_,j)=>{
-   const f=seed(j,seed0),u=j/7;
-   const heap=Math.max(0,1-Math.abs(u-.42)*2.2);
-   return [(u-.5)*5.55,.14+f*.38+heap*.91,(seed(j,44+seed0)-.50)*.67,1.08+f*.43,.42+f*.48,1.06+f*.38];
-  });
-  lobes.push([-.7,.11,.0,3.52,.42,1.12]);
-  const sdf=(x,y,z)=>{
-   let d=100;
-   for(const [a,b,c,w,h,l] of lobes){
-    const nd=Math.hypot((x-a)/w,(y-b)/h,(z-c)/l)-1,k=Math.max(0,.31-Math.abs(d-nd))/.31;
-    d=Math.min(d,nd)-k*k*.0775;
-   }
-   return d;
-  };
-  const nx=47,ny=20,nz=18,g=[],f=[];
-  for(let z=0;z<=nz;z++)for(let y=0;y<=ny;y++)for(let x=0;x<=nx;x++){
-   const p=[9.6*(x/nx-.5),3.2*(y/ny-.26),4.3*(z/nz-.5)];
-   g.push(p);f.push(sdf(...p));
-  }
-  const id=(x,y,z)=>x+y*(nx+1)+z*(nx+1)*(ny+1), pos=[], normal=[], clr=[];
-  const tets=[[0,1,3,7],[0,1,5,7],[0,2,3,7],[0,2,6,7],[0,4,5,7],[0,4,6,7]];
-  const edge=(a,b)=>{
-   const u=f[a]/(f[a]-f[b]);
-   return g[a].map((e,k)=>e+(g[b][k]-e)*u);
-  };
-  const grad=([x,y,z])=>vec(sdf(x+.018,y,z)-sdf(x-.018,y,z),sdf(x,y+.018,z)-sdf(x,y-.018,z),sdf(x,y,z+.018)-sdf(x,y,z-.018)).normalize();
-  const bottom=new T.Color(0xc7c5e0), top=new T.Color(0xfff3ed);
-  function tri(a,b,c){
-   if(vec(...b).sub(vec(...a)).cross(vec(...c).sub(vec(...a))).dot(grad(a))<0)[b,c]=[c,b];
-   for(const p of [a,b,c]){
-    const n=grad(p);pos.push(...p);normal.push(n.x,n.y,n.z);
-    clr.push(...bottom.clone().lerp(top,Math.min(1,Math.max(0,(p[1]+.43)/2.10))).toArray());
-   }
-  }
-  for(let z=0;z<nz;z++)for(let y=0;y<ny;y++)for(let x=0;x<nx;x++){
-   const nodes=[id(x,y,z),id(x+1,y,z),id(x,y+1,z),id(x+1,y+1,z),id(x,y,z+1),id(x+1,y,z+1),id(x,y+1,z+1),id(x+1,y+1,z+1)];
-   if(nodes.every(k=>f[k]>0)||nodes.every(k=>f[k]<=0))continue;
-   for(const ids of tets){
-    const p=ids.map(i=>nodes[i]),inSet=p.filter(k=>f[k]<0),out=p.filter(k=>f[k]>=0);
-    if(inSet.length===1)tri(...out.map(n=>edge(inSet[0],n)));
-    else if(out.length===1)tri(...inSet.map(n=>edge(out[0],n)));
-    else if(inSet.length===2) {
-     const a=edge(inSet[0],out[0]),b=edge(inSet[0],out[1]),c=edge(inSet[1],out[0]),d=edge(inSet[1],out[1]);
-     tri(a,b,c);tri(b,d,c);
-    }
-   }
-  }
-  const geo=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(pos,3)).setAttribute('normal',new T.Float32BufferAttribute(normal,3)).setAttribute('color',new T.Float32BufferAttribute(clr,3));
-  const o=new T.Mesh(geo,cloudPuffy);o.name='Continuous sculpted cloud bank';o.position.set(x0,y0,z0);group.add(o);
- }
- for(let i=0;i<4;i++)cloud(61+i,-14+i*8.7,9+(i%2)*1.68,-29-i*2.1);
  for(const [x,z,b] of [[-.40,-8,-2.35],[4.4,-16,-.25],[-7.8,-18,.3]]){
   batch('Slim neighborhood telegraph pole',roofTileG,x,b+2.23,z,.074,4.46,.073,mat.frame,0,0,.027);
   B('Offset pole crossbar',x,b+4.12,z,.91,.058,.093,mat.shadow,0,.16);

@@ -10,7 +10,7 @@ export function craftedNeighborhood(T,root,origin=-2.26){
   };
   return m;
  };
- const cube=new T.BoxGeometry(), oval=new T.IcosahedronGeometry(1,2), cap=new T.SphereGeometry(1,16,12), tilecap=new T.SphereGeometry(1,9,5), cyl=new T.CylinderGeometry(1,1,1,10);
+ const cube=new T.BoxGeometry(), oval=new T.IcosahedronGeometry(1,2), tilecap=new T.SphereGeometry(1,9,5), cyl=new T.CylinderGeometry(1,1,1,10);
  const o=new T.Object3D(), color=new T.Color();
  const rng=(n,k=0)=>{const f=Math.sin(n*73.93+k*17.451+12.33)*43863.781;return f-Math.floor(f);};
  const geo=(g,name,mat,x,y,z,sx,sy,sz,rx=0,ry=0,rz=0)=>{
@@ -18,7 +18,7 @@ export function craftedNeighborhood(T,root,origin=-2.26){
  };
  const block=(name,mat,x,y,z,w,h,d,ry=0)=>geo(cube,name,mat,x,y,z,w,h,d,0,ry);
  const b=day(0xb4a398),window=day(0x415b68,.3,{metalness:.1}),wood=day(0x624d3d),metal=day(0x353e45,.51),trim=day(0xb5b3a1);
- const stone=day(0xffffff,.99),terrain=day(0x60724c),road=day(0x525853),foretleaves=day(0xffffff,.96),cloud=day(0xfff7e8,.96,{emissive:0xceccbf,emissiveIntensity:.29});
+ const stone=day(0xffffff,.99),terrain=day(0x60724c),road=day(0x525853),foretleaves=day(0xffffff,.96);
  const boxes=[],foliage=[],rooflets=[];
  const put=(n,entry,col)=>n.push([...entry,col]);
  function batch(g,name,mat,list){
@@ -202,13 +202,6 @@ export function craftedNeighborhood(T,root,origin=-2.26){
   const pts=[[-13.4,3.24+j*.25,Z(-20.1)],[-6.8,2.39+j*.28,Z(-16.4)],[-1.08,2.73+j*.28,Z(-9.44)],[5.21,2.50+j*.27,Z(-14.28)],[10.1,3.23+j*.27,Z(-18.58)]];
   const curve=new T.CatmullRomCurve3(pts.map(p=>new T.Vector3(...p)));
   const q=new T.Mesh(new T.TubeGeometry(curve,36,.014,5,false),wire);q.name='Sagging overhead cable';root.add(q);
- }
- for(const [i,c] of [[0,[-19,11,-65]],[1,[-5.2,12.0,-63]],[2,[27,14,-67]]]){
-  const [x,y,z]=c;
-  for(let j=0;j<15;j++){
-   const dx=(j-7)*.76,sy=1.1+1.25*rng(i,j),lobe=Math.max(0,1-(dx/6)**2);
-   geo(cap,'Volumetric cumulus cloud lobe',cloud,x+dx,y+lobe*1.64+(rng(j,i)-.5)*.8,Z(z+(rng(j,44)-.5)*4),1.40+rng(j,i)*1.13,sy*lobe+.55,1.98,0,j,.2);
-  }
  }
  // The same standard material profile can share one batch. The original
  // objects are modeled as room-scale details; batching only changes draw cost.

@@ -1,3 +1,4 @@
+import {addStudyClouds} from './room-study-clouds.mjs';
 // Environment-only anime morning lighting. Leaf and window shadows originate
 // from real world-space mesh occluders, not a screen-space overlay.
 export function addMorningDepth(T,scene,room,style,haze,top){
@@ -12,6 +13,7 @@ export function addMorningDepth(T,scene,room,style,haze,top){
    }`
  }));
  sky.name='Morning angular sky gradient';sky.renderOrder=-100;scene.add(sky);
+ addStudyClouds(T,scene,style);
  const spill=new T.Group();spill.name='Near balcony vine | modeled leaves and directional-shadow occluders';room.add(spill);
  const corner=style===1?-1:1;
  const rand=(a,b)=>{const s=Math.sin(a*36.2+b*17.63+1.943)*49417.98;return s-Math.floor(s);};

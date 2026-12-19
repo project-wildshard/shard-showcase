@@ -229,15 +229,6 @@ export function buildStyle(T,ctx) {
  instances(G,'Geometric multi-layer hillside canopies',leafGeo,tagmat,forest);
  const ridge=mat(0x577369);
  for(let i=0;i<18;i++){const x=-42+i*4.91,height=2.8+1.05*Math.sin(i*.52)+rnd(i,12)*1.1;mesh(G,'Distant volumetric forested summit',ballg,ridge,x,4.1,-60-rnd(i,22)*13,8.1,height,8.2);}
- const clouds=[],cloudMat=mat(0xf7ead5,{emissive:0x9cb1d4,emissiveIntensity:.74});
- for(const [id,x,y,z] of [[1,-12,10.5,-63],[2,7.5,11.1,-66],[3,23.6,10.3,-71]]){
-  for(let j=0;j<14;j++){
-   const dx=j*.73-4.8,dy=Math.sin(j/14*Math.PI)*1.13+rnd(j,id)*.84;
-   clouds.push({p:[x+dx,y+dy,z+rnd(j,id+4)*1.6],s:[1.68+rnd(j,id+6)*.75,.60+rnd(j,id+2)*.88,1.25],r:[.33,0,.32]});
-  }
- }
- const cloudBatch=instances(G,'Sculpted distant cumulus volume',new T.IcosahedronGeometry(1,2),cloudMat,clouds);
- cloudBatch.castShadow=false;cloudBatch.receiveShadow=false;
  // Phone lines are all in world space and occlude the street through parallax.
  const poles=[[-.42,-1.30,-7.38],[5.91,-.40,-14.96],[11.46,1.08,-22.92],[-10.81,-1.20,-12.32]];
  for(const [x,y,z] of poles){
