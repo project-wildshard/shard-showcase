@@ -47,3 +47,7 @@ the eight rooms' own trailers.
 
 Nobody has listened to it: the balance is set from numbers. It is not
 published. Jake watches it first.
+
+The second blind review gave it 8/10, narrowly: three of the one-beat
+boss blows still strain. It went to Jake as it is, since the pass mark
+is his and his ears are the check it has not had.
