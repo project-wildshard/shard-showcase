@@ -1,14 +1,11 @@
 {
-  "out": [0.35, 0.8, 1],
-  "in": [1, 0.75, 0.45, 0.2],
-  "blows": [
-    { "zone": "pine-hollow", "name": "Pine Hollow: the Hollow King", "frames": 54, "lead": 36, "swing": 5 },
-    { "zone": "cratefall", "name": "Cratefall: the Titan", "frames": 36, "lead": 20, "swing": 3 },
-    { "zone": "signal-dunes", "name": "Signal Dunes: the Sleeper", "frames": 54, "lead": 38, "swing": 5 },
-    { "zone": "brasscap", "name": "Brasscap: the Silver Queen", "frames": 36, "lead": 20, "swing": 11 },
-    { "zone": "sky-reach", "name": "Sky Reach: Zephra", "frames": 54, "lead": 38, "swing": 2 },
-    { "zone": "driftwood", "name": "Driftwood Isle: Old Hunger", "frames": 54, "lead": 38, "swing": 2 },
-    { "zone": "nalati", "name": "Nalati: Altyn Khan", "frames": 36, "lead": 20, "swing": 4 },
-    { "zone": "mossgate", "name": "Mossgate: Old Hush", "frames": 36, "lead": 20, "swing": 4 }
+  "out": [0.4, 0.9],
+  "in": [1, 0.7, 0.35],
+  "fights": [
+    { "zone": "pine-hollow", "name": "Pine Hollow: the Hollow King", "cuts": [27, 45], "lands": null, "down": 64 },
+    { "zone": "brasscap", "name": "Brasscap: the Silver Queen", "cuts": [27, 45], "lands": null, "down": null },
+    { "zone": "sky-reach", "name": "Sky Reach: Zephra", "cuts": [27, 45], "lands": 62, "down": null },
+    { "zone": "driftwood", "name": "Driftwood Isle: Old Hunger", "cuts": [27, 45], "lands": 61, "down": 67 },
+    { "zone": "mossgate", "name": "Mossgate: Old Hush", "cuts": [27, 45, 63], "lands": 61, "down": 66 }
   ]
 }
