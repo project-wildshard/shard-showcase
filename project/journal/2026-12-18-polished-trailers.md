@@ -133,3 +133,7 @@ the zip line and a wolf runs on the spot. Round five touches only those.
 
 Driftwood went from 6 to 7.5 in one round. One shot stands between it and
 a pass: the hero in the vent, holding a glider that isn't there.
+
+Brasscap passed: 4, 6, 7, 8. Half the rooms are through. Its Silver Queen
+is dressed up for the camera beyond what the game shows, so Jake gets to
+say whether that stays.
