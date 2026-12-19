@@ -10,7 +10,7 @@ import { reel, texture } from './files.js';
 import { PITCH } from './zones.js';
 
 /** the frame each square starts to open, and how long that takes; from LAST on the table is gone */
-export const OPEN = { village: 18, side: 27, corner: 36, long: 30, slab: 44, slabLong: 34 };
+export const OPEN = { village: 18, side: 27, corner: 36, long: 30, slab: 54, slabLong: 26 };
 /** how much of the light in the gaps is the signs' own colours; it ends as the village's teal */
 export const SIGNS = { value: 0 };
 export const LAST = OPEN.slab + OPEN.slabLong + 1;
@@ -35,7 +35,7 @@ export async function stones(root, ctx, finish, take) {
         float on=smoothstep(6.,-2.,out1), p=mix(slab,past,on), wide=mix(22.+.10*out1,11.,on);
         float a=smoothstep(wide,-wide*.4,p);
         // the sign flares just ahead of the front; the front itself is a thin bright line
-        float ahead=exp(-max(-p,0.)/60.)*step(0.,-p+wide)*mix(1.,smoothstep(-4.,-34.,max(abs(l.x),abs(l.y))-250.),on), line=exp(-p*p/(wide*wide*.35));
+        float ahead=exp(-max(-p,0.)/60.)*step(0.,-p+wide)*mix(smoothstep(2.,46.,out1),smoothstep(-2.,-34.,max(abs(l.x),abs(l.y))-250.),on), line=exp(-p*p/(wide*wide*.35));
         vec3 hot=mix(vec3(.55,1.2,1.15),col,max(on,smoothstep(70.,10.,out1)*.8)); float heat=mix(uSlab>0.?.5:0.,uHeat[k],on);
         vec3 c3=stone*(1.+ahead*heat*1.2)+hot*ahead*heat*.35; vec3 glow=hot*line*heat*mix(.5,2.6,on)+vec3(1.)*line*line*heat*on*1.1;
         gl_FragColor=vec4(c3*a+glow,a); }` }));
