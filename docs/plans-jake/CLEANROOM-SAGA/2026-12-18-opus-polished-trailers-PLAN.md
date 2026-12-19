@@ -102,9 +102,9 @@ blind reviewer. That is five Opus agents, Jake's cap
   - in each room: the `t30-` shots, the `trailer-30` edit,
     `design-30.json`, `TRAILER-30.md` and the new files in
     `docs/media/trailer/`.
-- The old trailer shots and edits stay as they are until PT9, so
-  [the hype cut](../../../src/scripts/hype-trailer/cut.mjs), which
-  reads `<room>-30s.mp4`, is untouched.
+- The old trailer shots and edits stay as they are until PT9. The
+  hype cut that read `<room>-30s.mp4` is gone: the
+  [60 s reel](../../../src/scripts/showcase-reel/cut.mjs) replaced it.
 - **FrankenThreeD** (A53) and **HundredX** touch room render and sim
   code. Neither is built yet. The lanes shoot from a committed HEAD,
   so a later change to a room changes nothing already shot.

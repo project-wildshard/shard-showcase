@@ -1,0 +1,114 @@
+<!doctype html>
+<meta charset="utf8">
+<title>The reel's type and its end card, drawn on a canvas and posted back a frame at a time</title>
+<style>
+  @font-face { font-family: Display; src: url(/fonts/big-shoulders-display-800.woff2); font-weight: 800; }
+  @font-face { font-family: Inter; src: url(/fonts/inter.woff2); font-weight: 100 900; }
+  body { margin: 0; background: #444; font-family: Display, Inter; }
+</style>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script type="module">
+  const W = 1920, H = 1080, AMBER = '#ffb547', FG = '#f4efe4', BG = '#0e1118';
+  const cv = document.getElementById('c'), g = cv.getContext('2d');
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const out3 = (x) => 1 - (1 - clamp(x)) ** 3;
+  const post = async (name, type) => {
+    const blob = await new Promise((ok) => cv.toBlob(ok, type, 0.96));
+    await fetch(`/out/${name}`, { method: 'POST', body: blob });
+  };
+  const load = async (src) => { const i = new Image(); i.src = src; await i.decode(); return i; };
+  async function fonts() {
+    await Promise.all([document.fonts.load('800 200px Display', 'WILDSHARD'), document.fonts.load('600 40px Inter', 'Eight worlds.')]);
+    if (!document.fonts.check('800 200px Display') || !document.fonts.check('600 40px Inter')) throw new Error('the site fonts did not load');
+  }
+  /** text at a letter spacing, optionally in runs of [text, colour]; returns its width */
+  function text(runs, x, y, font, spacing, align = 'left') {
+    g.font = font; g.letterSpacing = `${spacing}px`; g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+    const w = runs.map(([t]) => g.measureText(t).width), all = w.reduce((a, b) => a + b, 0) - spacing;
+    if (align === 'center') x -= all / 2;
+    runs.forEach(([t, col], i) => { g.fillStyle = col; g.fillText(t, x, y); x += w[i]; });
+    return all;
+  }
+  const shadow = (c, blur, y = 0) => { g.shadowColor = c; g.shadowBlur = blur; g.shadowOffsetY = y; };
+
+  /** one zone's name, bottom left, on a transparent frame */
+  window.label = async (name, file) => {
+    await fonts();
+    g.clearRect(0, 0, W, H);
+    const dark = g.createRadialGradient(330, 1010, 0, 330, 1010, 760);
+    dark.addColorStop(0, 'rgba(14,17,24,.62)'); dark.addColorStop(1, 'rgba(14,17,24,0)');
+    g.fillStyle = dark; g.fillRect(0, 0, W, H);
+    shadow('rgba(8,10,16,.75)', 18, 2);
+    g.fillStyle = AMBER; g.fillRect(112, 902, 10, 70);
+    text([[name.toUpperCase(), FG]], 146, 971, '800 96px Display', 2.5);
+    shadow('transparent', 0);
+    await post(file, 'image/png');
+    return '{}';
+  };
+
+  /**
+   * The end card: eight shards of eight worlds drop in over the last shot, one a sixteenth, then the
+   * name lands, the line and the address. `c` is edit.json's card with each shard's `frames` as URLs.
+   */
+  window.card = async (c, spb, fps) => {
+    await fonts();
+    const n = c.n, sl = 150, gap = 7, w = W / 8;
+    const under = await Promise.all(c.under.map(load));
+    for (const s of c.shards) s.img = await Promise.all(s.frames.map(load));
+    const beat = (f) => f / fps / spb;
+    for (let f = 0; f < n; f++) {
+      const b = beat(f);
+      g.globalAlpha = 1; shadow('transparent', 0);
+      g.drawImage(under[Math.min(f, under.length - 1)], 0, 0, W, H);
+      c.shards.forEach((s, i) => {
+        const k = (b - c.order.indexOf(i) * 0.22 + 0.2) / 0.42;
+        if (k <= 0) return;
+        const dy = (1 - out3(k)) * (i % 2 ? H : -H) * 1.05;
+        const x0 = i * w, a = i === 0 ? -400 : x0 + gap / 2, z = i === 7 ? W + 400 : x0 + w - gap / 2;
+        g.save();
+        g.translate(0, dy);
+        // its dark edge first, so the gaps between shards are the page's ink and not the shot under them
+        g.fillStyle = BG;
+        g.beginPath(); g.moveTo(a + sl / 2 - gap, 0); g.lineTo(z + sl / 2 + gap, 0); g.lineTo(z - sl / 2 + gap, H); g.lineTo(a - sl / 2 - gap, H); g.closePath(); g.fill();
+        g.beginPath(); g.moveTo(a + sl / 2, 0); g.lineTo(z + sl / 2, 0); g.lineTo(z - sl / 2, H); g.lineTo(a - sl / 2, H); g.closePath(); g.clip();
+        // played slow: two neighbours blended, so a slow drift stays smooth
+        const at = Math.min(s.img.length - 1.001, f * s.speed), lo = Math.floor(at), fr = at - lo;
+        const zoom = (s.zoom ?? 1) * (1 + 0.03 * (f / n)), iw = W * zoom, ih = H * zoom, cx = x0 + w / 2;
+        const ox = cx - s.cx * iw, oy = H / 2 - (s.cy ?? 0.5) * ih;
+        const X = Math.min(a - sl / 2 < 0 ? 0 : a - sl / 2, ox), Y = Math.min(0, Math.max(H - ih, oy));
+        g.drawImage(s.img[lo], X, Y, iw, ih); g.globalAlpha = fr; g.drawImage(s.img[lo + 1], X, Y, iw, ih); g.globalAlpha = 1;
+        const flash = clamp(1 - (k - 1) / 1.4) * (k >= 1 ? 0.28 : 0);
+        if (flash > 0) { g.fillStyle = `rgba(255,255,255,${flash})`; g.fillRect(-W, 0, 3 * W, H); }
+        g.restore();
+      });
+      // the worlds step back as the name lands
+      const t = b - c.title, dim = out3((t + 0.25) / 0.6);
+      if (dim > 0) {
+        g.fillStyle = `rgba(14,17,24,${0.34 * dim})`; g.fillRect(0, 0, W, H);
+        const r = g.createLinearGradient(0, 220, 0, 960);
+        r.addColorStop(0, 'rgba(14,17,24,0)'); r.addColorStop(0.3, `rgba(14,17,24,${0.5 * dim})`); r.addColorStop(0.75, `rgba(14,17,24,${0.6 * dim})`); r.addColorStop(1, 'rgba(14,17,24,0)');
+        g.fillStyle = r; g.fillRect(0, 0, W, H);
+      }
+      if (t > -0.17) {
+        const k = out3((t + 0.17) / 0.32), z = 1.55 - 0.55 * k + 0.012 * Math.max(0, t) / 4;
+        g.save(); g.globalAlpha = clamp((t + 0.17) / 0.12); g.translate(W / 2, 560); g.scale(z, z);
+        shadow('rgba(6,8,14,.7)', 46, 8);
+        text([['WILD', FG], ['SHARD', AMBER]], 0, 0, '800 372px Display', 10, 'center');
+        g.restore(); g.globalAlpha = 1;
+        const fl = clamp(1 - t / 0.5) * (t >= 0 ? 0.35 : 0);
+        if (fl > 0) { g.fillStyle = `rgba(255,244,220,${fl})`; g.fillRect(0, 0, W, H); }
+      }
+      const line = (at, dy, draw) => { const k = out3((b - at) / 0.55); if (k <= 0) return; g.save(); g.globalAlpha = k; g.translate(W / 2, dy + (1 - k) * 26); shadow('rgba(6,8,14,.85)', 22, 2); draw(); g.restore(); };
+      line(c.line, 682, () => text([[c.text, FG]], 0, 0, '600 56px Inter', 0, 'center'));
+      line(c.url, 812, () => {
+        g.font = '700 50px Inter'; g.letterSpacing = '1px';
+        const tw = g.measureText(c.address).width;
+        g.fillStyle = AMBER; g.beginPath(); g.roundRect(-tw / 2 - 44, -60, tw + 88, 92, 46); g.fill();
+        shadow('transparent', 0);
+        text([[c.address, '#14171f']], 0, 0, '700 50px Inter', 1, 'center');
+      });
+      await post(`card-${String(f).padStart(5, '0')}.jpg`, 'image/jpeg');
+    }
+    return JSON.stringify({ frames: n });
+  };
+</script>

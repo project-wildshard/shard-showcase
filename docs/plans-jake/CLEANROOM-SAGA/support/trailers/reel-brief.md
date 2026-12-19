@@ -58,8 +58,8 @@ Hollow, Mossgate, Signal Dunes. Not Nine Dragon.
 - The cutter: `src/scripts/showcase-reel/` in shard-showcase, the edit
   as data, so a room's new footage can be re-cut with one command. It
   fails clearly when a frame it needs is missing.
-- It replaces `src/scripts/hype-trailer/`, whose source files are being
-  deleted. Remove that folder in the same commit.
+- It replaced the old nine-room hype cut, whose source files are being
+  deleted; that script went in the same commit.
 - Output and pieces: `tmp/showcase-reel/` (git-ignored, with an
   `.owner` file). Videos are never committed here.
 - It is **not** published anywhere. Jake watches it first.
