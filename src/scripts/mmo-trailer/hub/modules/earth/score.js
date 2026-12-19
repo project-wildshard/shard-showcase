@@ -83,6 +83,16 @@ export function you(body, T) {
   return { seen: true, cut: 0.62 - d };
 }
 
+/** you, leaning over the water, as the water sees you: from below and in front, the head over the shoulders */
+export function reflected(body, from, T) {
+  const q = (x, y = 0, z = 0) => new THREE.Quaternion().setFromEuler(new THREE.Euler(x * Math.PI / 180, y * Math.PI / 180, z * Math.PI / 180, 'YXZ')), g = pf(T), sway = Math.sin(T * 5.2) * (1 - ease(4, 34, g)), gasp = ease(54, 60, g) * (1 - ease(70, 90, g));
+  const arm = (o) => ({ ahead: 6, out: 12 + o, bend: 14, curl: [0.3, 0.3, 0.35, 0.4, 0.45] }), y = body.h('foot_l').y;
+  body.pose({ pelvis: { p: body.h('pelvis').clone(), q: q(0) }, feet: { l: { at: vec(0.1, y, 0), pitch: 0 }, r: { at: vec(-0.1, y, 0), pitch: 0 } }, back: q(2), chest: q(8, 0, sway * 1.5), neck: q(18, 3), head: q(26 - 5 * gasp, 8 + 2 * Math.sin(T * 0.9), 3 + sway * 2), arms: { l: arm(0), r: arm(3) } });
+  body.push(vec(0, 0, 0), 0);
+  const h = body.where('head'); from.position.set(h.x + 0.05, h.y - 0.75, h.z + 2.2); from.lookAt(h.x, h.y - 0.17, h.z - 0.02); from.fov = 30; from.updateProjectionMatrix(); from.updateMatrixWorld(true);
+  return { at: h.add(vec(0, 0.062, 0.038)), turn: body.r.head };
+}
+
 // ---- the puddle and the nine squares
 const r01 = (i, k) => { const s = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return s - Math.floor(s); };
 export function puddleState(T) {
@@ -93,7 +103,13 @@ export function puddleState(T) {
     const loose = ease(74 + r01(i, 5) * 8, 88, g), a = Math.max(0, g - 89 - r01(i, 6) * 3.2 - (cz === 1 ? 1.4 : 0)) / 30;
     const p = vec(PUDDLE[0] + cx * 0.5, -0.035 - loose * (0.006 + 0.022 * r01(i, 1)) - 0.5 * 29 * a * a, PUDDLE[2] + cz * 0.5);
     p.x += (cx * 0.55 + s(7) * 0.25) * a * a * 4; p.z += (cz * 0.45 + s(8) * 0.25) * a * a * 4;
-    const tip = loose * 2.4 + a * a * 260, q = new THREE.Quaternion().setFromAxisAngle(vec(s(2), s(3) * 0.4, s(4)).normalize(), tip * (0.5 + 0.5 * r01(i, 9)) * Math.PI / 180);
+    // then the air gets under them, one after another, and they come up past you (in the next shot), never through you
+    const b = Math.max(0, g - 103 - 9 * ((i * 5 + 2) % 9) / 9) / 30;
+    if (b > 0) {
+      const e = eye(T).p; p.y += 0.5 * 34 * b * b; const dx = p.x - e.x, dz = p.z - e.z, r = Math.hypot(dx, dz) + 1e-3, out = Math.hypot(r, 1.5 * ease(0, 0.5, b)) / r;
+      p.x = e.x + dx * out; p.z = e.z + dz * out;
+    }
+    const tip = loose * 2.4 + (a < 0.6 ? a * a : 0.36 + 1.2 * (a - 0.6)) * 260, q = new THREE.Quaternion().setFromAxisAngle(vec(s(2), s(3) * 0.4, s(4)).normalize(), tip * (0.5 + 0.5 * r01(i, 9)) * Math.PI / 180);
     tiles.push({ p, q });
   }
   const glow = 0.16 * ease(54, 57, g) + 0.22 * ease(60, 72, g) + 0.40 * ease(72, 88, g) + 0.10 * ease(88, 93, g), lightUp = glow + 0.10;
@@ -101,16 +117,27 @@ export function puddleState(T) {
   return {
     rip: 1 - ease(34, 48, g), step: [1.08, 0, 0.60, step * (g < 34 ? 1 : 1)], lines: [run(54), run(60), run(66), run(69)], frame: run(71, 8), glow, broken: g > 73.5, show: 1,
     light: [1.0, 0.74, 0.42].map((c) => c * (0.16 + 1.5 * lightUp)), tiles,
-    up: [T * 10, 900, -T * 16], tip: Math.atan2(eye(T).p.y + drop(T), Math.max(0.05, eye(T).p.z - PUDDLE[2])) + lerp(-0.34, 0.02, ease(1.7, 2.9, T)), down: [-150, 4300 + (108 - g) * 6, 430],
+    up: [T * 10, 900, -T * 16], ...mirrorOf(T), me: [PUDDLE[0] + lerp(0.10, 0.06, ease(1.2, 3.2, T)) + 0.012 * Math.sin(T * 5.2) * (1 - ease(4, 34, g)), PUDDLE[2] + 0.60 + 0.46 * (1 - ease(1.0, 2.75, T)), 0.60, 1 - ease(86, 89, g)], down: [-150, fallen(108 - g), 430],
     sky: (k) => goldenSky(k, T),
   };
 }
 
+/** From far off a puddle shows a sliver of sky, and a sliver of sky is a flat colour. This one shows as much as it will
+ * when you stand over it: `wide` is how much its picture is opened up, `tip` which way up that picture is */
+function mirrorOf(T) {
+  const { p } = eye(T), h = p.y + drop(T), z = Math.max(0.05, p.z - PUDDLE[2]), g = pf(T), across = Math.atan(PUDDLE[3] / Math.hypot(h, z));
+  return { tip: Math.atan2(h, z) + lerp(0.035, 0.02, ease(1.6, 3.0, T)), wide: lerp(Math.max(1, Math.tan(0.46) / Math.tan(across)), 1, ease(20, 72, g)) };
+}
+
+/** how high you seem to be over the lands, n frames before the fall: it gathers speed until the fall carries on with it */
+const fallen = (n) => 4300 + (n < 16 ? 29 * n - 23 * n * n / 32 : 184 + 6 * n);
+
+export const GOLDEN = { uSunC: [6.0, 3.9, 2.0], uTop: [0.10, 0.34, 0.78], uLow: [0.98, 0.66, 0.40], uGold: [1.9, 1.05, 0.42] };
 /** late light: what the puddle holds, and what you drop into */
 export function goldenSky(k, T) {
-  k.uSunD.value.set(0.821, 0.438, -0.366).normalize(); k.uSunC.value.set(6.0, 3.9, 2.0);
-  k.uTop.value.set(0.13, 0.36, 0.68); k.uLow.value.set(1.02, 0.66, 0.36); k.uGold.value.set(1.9, 1.05, 0.42);
-  k.uDeck.value.set(60, 1020, 0.50, 0.022); k.uDrift.value.set(T * 10 + 2500, 0, -T * 6 + 6100); k.uAir.value = 0.00006;
+  k.uSunD.value.set(0.821, 0.438, -0.366).normalize(); k.uSunC.value.set(...GOLDEN.uSunC);
+  for (const n of ['uTop', 'uLow', 'uGold']) k[n].value.set(...GOLDEN[n]);
+  k.uDeck.value.set(60, 1020, 0.50, 0.022); k.uDrift.value.set(T * 42 + 2410, 0, -T * 20 + 6140); k.uAir.value = 0.00006; k.uDeep.value = 1;
   const isles = [[-40, 905, -330, 52], [150, 950, -560, 56], [-190, 985, -640, 44], [330, 900, -900, 70], [-420, 900, -1000, 84], [60, 1010, -1250, 60]];
   isles.forEach(([x, y, z, r], i) => k.uIsle.value[i].set(x + T * (14 - i * 5), y + Math.sin(T * 0.6 + i) * 3, z + T * 4, r)); k.uIsles.value = isles.length;
 }

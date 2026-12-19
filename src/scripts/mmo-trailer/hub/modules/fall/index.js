@@ -1,11 +1,12 @@
-// The fall: through nine panes of sky, into cloud, out over the broken grid,
+// The fall: from under the broken road, through three panes of glass, into cloud, out over the broken grid,
 // and into soft light. You hang at the origin and the world comes up past you,
 // so the hub's own sun and shadows can light your hands.
 import * as THREE from 'three';
 import { Body, loadPeople } from '../earth/people.js';
 import { AIR_FRAG } from './air.js';
 import { photographs } from './land.js';
-import { hands, look, MOTES, paneAt, place, shine } from './score.js';
+import { glass } from './glass.js';
+import { hands, join, look, MOTES, place, shine } from './score.js';
 import { noiseBlock, skyUniforms } from './sky.js';
 
 const val = (value) => ({ value });
@@ -47,12 +48,14 @@ export default {
 
     const R = {
       ...U, tLand: val(null), uPlate: val(new THREE.Matrix4()), uSea: val(0), uInvP: val(new THREE.Matrix4()), uCamW: val(new THREE.Matrix4()), uSeed: val(0), uN: val(1), uWhite: val(0), uFog: val(0), uWhiteC: val(new THREE.Vector3(1.25, 1.2, 1.02)),
-      uPane: val([...Array(9)].map(() => new THREE.Vector4())), uPaneX: val([...Array(9)].map(() => new THREE.Vector4())), uPaneT: val([...Array(9)].map(() => new THREE.Vector3())),
+      uJoin: val(0), tBend: val(null),
     };
     const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }', fragmentShader: AIR_FRAG, uniforms: R, depthTest: false, depthWrite: false }));
     quad.frustumCulled = false; quad.renderOrder = -500; quad.userData.sky = true; root.add(quad);
+    const panes = glass(root, ctx, U); R.tBend.value = panes.bend;
     let first = 1;
-    quad.onBeforeRender = (_gl, _s, eye) => {
+    quad.onBeforeRender = (gl, _s, eye) => {
+      panes.draw(gl, eye);
       const seed = ctx.hub.uHubSeed.value; first = Math.min(first, seed); R.uSeed.value = seed; R.uN.value = Math.max(1, Math.round(0.5 / first));
       R.uInvP.value.copy(eye.projectionMatrixInverse); R.uCamW.value.copy(eye.matrixWorld);
       // the hub's camera only shakes about the origin; the world is seen from where you really are
@@ -98,7 +101,7 @@ export default {
     // the cloud you are in, between you and your own hands
     const mist = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ uniforms: { uA: val(0), uC: val(new THREE.Vector3()) }, transparent: true, depthTest: false, depthWrite: false, vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }', fragmentShader: 'varying vec2 vUv; uniform float uA; uniform vec3 uC; void main(){ gl_FragColor=vec4(uC,uA); }' }));
     mist.frustumCulled = false; mist.renderOrder = 30; root.add(mist);
-    Object.assign(this, { land, U, R, body, HU, MU, mist, at: new THREE.Vector3() });
+    Object.assign(this, { panes, developed: { exposure: ctx.look.exposure, contrast: ctx.look.contrast, bloom: ctx.look.bloom }, land, U, R, body, HU, MU, mist, at: new THREE.Vector3() });
     return this;
   },
 
@@ -106,7 +109,9 @@ export default {
     const { land, U, R, body, HU, MU, mist } = this;
     look(U, f); this.at.copy(place(f)); R.uSea.value = ctx.smooth(60, 74, f);
     const shown = land(f, ctx); R.tLand.value = shown.picture; R.uPlate.value.copy(shown.matrix);
-    for (let i = 0; i < 9; i++) { const p = paneAt(i, f, this.at); R.uPane.value[i].set(...p.at); R.uPaneX.value[i].set(...p.x); R.uPaneT.value[i].set(...p.tint); }
+    this.panes.update(f);
+    // the puddle was developed for a night street; go over from its exposure to this shot's own
+    const j = join(f), own = this.developed; R.uJoin.value = j; for (const k in own) ctx.look[k] = ctx.lerp(own[k], { exposure: 1.12, contrast: 1.06, bloom: 0.15 }[k], 1 - ctx.smooth(1, 27, f));
     const s = shine(f); R.uWhite.value = s.white; R.uFog.value = s.fog; R.uWhiteC.value.set(...s.whiteC); mist.material.uniforms.uA.value = s.mist; mist.material.uniforms.uC.value.set(...s.mistC); mist.visible = s.mist > 0.001;
     hands(body, f, ctx); HU.uTurn.value = s.turn; HU.uPulse.value = f * 0.05;
     MU.uF.value = f; MU.uFell.value = place(0).y - this.at.y; MU.uStep.value = Math.max(0.02, 1.5 / 48 * 0.5 * 29); MU.uSpark.value = s.spark; MU.uBead.value = s.bead; MU.uSplint.value = s.splint;

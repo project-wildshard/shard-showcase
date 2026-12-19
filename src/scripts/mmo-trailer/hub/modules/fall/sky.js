@@ -41,23 +41,27 @@ export function noiseBlock(size = 128) {
   return t;
 }
 
+/** the deep of the sky at the moment you drop through the road: the puddle ends on it, the fall begins with it */
+export const DEEP = 'const vec3 DEEP=vec3(.30,.40,.66), DEEPLAND=vec3(1.12,1.00,.82); const float DEEPSEE=.70,DEEPDIM=.76;';
+
 /** the numbers a sky is drawn with; a shot may change any of them */
 export const skyUniforms = () => ({
   uNoise: { value: null },
   uSunD: { value: new THREE.Vector3(0.5, 0.55, 0.4).normalize() }, uSunC: { value: new THREE.Vector3(4.6, 3.9, 2.9) },
   uTop: { value: new THREE.Vector3(0.12, 0.30, 0.70) }, uLow: { value: new THREE.Vector3(0.75, 0.80, 0.86) }, uGold: { value: new THREE.Vector3(1.5, 1.05, 0.62) },
   uDeck: { value: new THREE.Vector4(900, 2100, 0.52, 0.030) }, // bottom, top, cover, thickness
-  uDrift: { value: new THREE.Vector3() }, uAir: { value: 0.00007 }, uHeap: { value: new THREE.Vector3() },
+  uDrift: { value: new THREE.Vector3() }, uAir: { value: 0.00007 }, uDeep: { value: 0 }, uHeap: { value: new THREE.Vector3() },
 });
 
 export const SKY_WORLD = /* glsl */ `
+${DEEP}
 precision highp sampler3D;
-uniform sampler3D uNoise; uniform vec3 uSunD,uSunC,uTop,uLow,uGold,uDrift; uniform vec4 uDeck; uniform float uAir; uniform vec3 uHeap; // a tower of cloud on your way: x, z, how much
+uniform sampler3D uNoise; uniform vec3 uSunD,uSunC,uTop,uLow,uGold,uDrift; uniform vec4 uDeck; uniform float uAir,uDeep; uniform vec3 uHeap; // a tower of cloud on your way: x, z, how much
 // from high up: 1 on one of the nine squares, a little in the gaps between them, 0 outside
 float squares(vec2 p){ vec2 q=p-562.5*clamp(floor(p/562.5+.5),-1.,1.); float n=textureLod(uNoise,vec3(p/420.,.23),0.).r-.45, on=1.-smoothstep(248.,276.,max(abs(q.x),abs(q.y))+40.*n), all=1.-smoothstep(780.,830.,max(abs(p.x),abs(p.y))+60.*n); return max(on,.38*all); }
 vec3 clearSky(vec3 d){
-  float h=clamp(d.y,0.,1.), s=max(dot(d,uSunD),0.); vec3 c=mix(uLow,uTop,1.-pow(1.-h,2.4)); c=mix(c,uLow*.92,smoothstep(0.,-.4,d.y));
-  float az=dot(normalize(d.xz+1e-5),normalize(uSunD.xz))*.5+.5; c=mix(c,uGold,pow(az,2.5)*exp(-abs(d.y)*3.)*.75);
+  float h=clamp(d.y,0.,1.), s=max(dot(d,uSunD),0.); vec3 c=mix(uLow,uTop,1.-pow(1.-h,mix(2.4,8.,uDeep))); c=mix(c,uLow*.92,smoothstep(0.,-.4,d.y));
+  float az=dot(normalize(d.xz+1e-5),normalize(uSunD.xz))*.5+.5; c=mix(c,uGold,pow(az,2.5)*exp(-abs(d.y)*mix(3.,9.,uDeep))*.75);
   return c+uGold*(pow(s,6.)*.22+pow(s,60.)*.55+pow(s,900.)*3.);
 }
 vec4 DK; // the layer in hand: set before any call

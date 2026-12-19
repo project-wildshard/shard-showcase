@@ -13,7 +13,7 @@ varying vec2 vUv;
 uniform sampler2D tWet,tSee,tSeeZ,tMir,tMirZ; uniform mat4 uInvP,uCamW,uWide; uniform vec3 uEye; uniform vec2 uNF,uRes; uniform float uSeed,uN;
 uniform float uRainT,uRip,uTime; uniform vec4 uPud; uniform vec3 uPudC; uniform vec4 uStep;
 uniform vec4 uLine; uniform float uFrame,uCrack,uBroken; uniform vec3 uTileP[9]; uniform mat3 uTileR[9];
-uniform vec3 uUpEye,uDownEye; uniform float uTip,uNearWet; uniform vec3 uHead; uniform vec4 uDeckD; uniform vec3 uDriftD; uniform float uShow; uniform sampler2D tLand; uniform mat4 uPlate; uniform float uLand;
+uniform vec3 uUpEye,uDownEye; uniform float uTip,uNearWet; uniform vec3 uHead; uniform vec4 uDeckD; uniform vec3 uDriftD; uniform float uShow; uniform sampler2D tLand; uniform mat4 uPlate; uniform float uLand,uBlur,uWideSky; uniform vec4 uMe; uniform sampler2D tMe; // how far its picture is opened up; you in it: x, z, size, how much
 ${LIGHT_GLSL}
 ${SHADOW_GLSL}
 ${SKY_WORLD}
@@ -80,13 +80,15 @@ vec3 roadLight(vec2 p,vec3 P,mat3 turn,vec3 rd,float far,bool loose){
   for(int i=0;i<${12};i++){ if(i>=uLN) break; vec3 l; float d; vec3 e=lamp(i,P,l,d); float nl=dot(n,l); if(nl<=0.) continue;
     vec3 hh=normalize(l+v); float D=min(ggx(max(dot(n,hh),0.),a),900.)*smithV(max(dot(n,v),.02),nl,a)*schlick(.022,max(dot(v,hh),0.)); vec3 k=e*nl; float w=max(k.r*(.318*s.alb.r+D),0.); if(w<2e-4) continue;
     float c=clearTo(P+vec3(0.,.004,0.),l,d-.15); dif+=k*c; if(i<6||s.water<.5) spec+=min(k*D*c,vec3(30.)); }
-  dif+=vec3(.030,.052,.080)+uPudC*3.0/(dot(P-uPud.xyz,P-uPud.xyz)*2.0+.22)*(1.-s.wrong)*step(uPud.w*.8,length(P.xz-uPud.xz)+.35);
+  dif+=vec3(.030,.052,.080)+uPudC*4.5/(dot(P-uPud.xyz,P-uPud.xyz)*2.0+.22)*(1.-s.wrong)*step(uPud.w*.8,length(P.xz-uPud.xz)+.35);
   col+=s.alb*dif*.318*(1.-s.wrong)+spec*(1.-.75*s.wrong);
-  if(s.wrong>.01){ vec3 rr=reflect(normalize(P-uHead),n); /* from the middle of the lens: that sky stays sharp */ float ct=cos(uTip), st=sin(uTip); vec3 sk=normalize(vec3(rr.x,-st*rr.z-ct*rr.y,ct*rr.z-st*rr.y)); vec3 q=skyWorld(uUpEye,sk,x.z,34); // tipped and the right way up: the land drifts level in the middle of it
-    // you are in it too: the street side of the mirror still sees who stands there
-    vec4 c=uWide*vec4(P.x,-P.y,P.z,1.); vec3 H=P+rr*1.4; vec4 c2=uWide*vec4(H.x,-H.y,H.z,1.); vec2 uv=c2.xy/c2.w*.5+.5; float z=farOf(texture2D(tMirZ,uv).r); float me=step(z,c2.w+2.2)*step(.0,uv.x)*step(uv.x,1.)*step(0.,uv.y)*step(uv.y,1.);
-    q=mix(q,texture2D(tMir,uv).rgb*.25+q*.05,me);
-    float rim=smoothstep(.10,.0,pudShape(p)); q*=1.-.35*rim; col+=q*s.wrong*.46; }
+  if(s.wrong>.01){ vec3 wn=normalize(vec3(n.x/uWideSky,n.y,n.z/uWideSky)), rr=reflect(normalize(P-uHead),loose?n:wn); /* from the middle of the lens: that sky stays sharp */
+    float ct=cos(uTip), st=sin(uTip); vec3 sk=vec3(rr.x,-st*rr.z-ct*rr.y,ct*rr.z-st*rr.y); // tipped and the right way up: the land drifts level in the middle of it
+    sk=normalize(vec3(sk.xy*mix(uWideSky,1.,step(0.,sk.z)),sk.z)); vec3 q=skyWorld(uUpEye,sk,x.z,34);
+    // you are in it too, looking down
+    vec2 mp=vec2(p.x-uMe.x,uMe.y-p.y)/uMe.z+n.xz*vec2(.35,-.35); vec2 mu=vec2(mp.x+.5,mp.y); if(mu.x>0.&&mu.x<1.&&mu.y>-.2&&mu.y<1.){ vec4 k=texture2D(tMe,vec2(mu.x,max(mu.y,.002))); q=mix(q,k.rgb,clamp(k.a,0.,1.)*uMe.w); }
+    float pd=pudShape(p), lip=exp(-pow((pd-.010)/.0055,2.))*smoothstep(.25,.8,hubNoise(p*5.+2.)+.35*smoothstep(.3,-.5,p.y-uPud.z)), shallow=smoothstep(.13,.0,pd); float fr=schlick(.30,abs(dot(v,n))); // the thin water at its edge lets the road through, and its lip catches the light
+    q*=mix(1.,.45+.55*fr,shallow); q+=vec3(1.25,1.,.70)*lip*.42; col+=q*s.wrong*.46*mix(1.35,1.,smoothstep(1.4,1.,uWideSky)); }
   return col; }
 
 // ---- the nine squares
@@ -103,25 +105,32 @@ bool tileHit(int i,vec3 ro,vec3 rd,float tm,out float t,out vec3 lp,out vec3 ln)
   mat3 R=uTileR[i]; vec3 o=(ro-uTileP[i])*R, d=rd*R; vec3 b=vec3(TILE*.5-.004,.035,TILE*.5-.004); vec3 m=1./d, k=abs(m)*b, t1=-m*o-k, t2=-m*o+k; float a=max(max(t1.x,t1.y),t1.z), z=min(min(t2.x,t2.y),t2.z);
   if(a>z||z<0.||a<.02||a>tm) return false; t=a; lp=o+d*a; ln=-sign(d)*step(t1.yzx,t1.xyz)*step(t1.zxy,t1.xyz); return true; }
 
+vec3 tileLight(int id,vec3 H,vec3 lp,vec3 ln,vec3 rd,float t){ vec3 col; vec2 cell=vec2(float(id%3)-1.,float(id/3)-1.)*TILE; vec2 rest=uPud.xz+cell+lp.xz; mat3 R=uTileR[id];
+  if(ln.y>.5){ col=roadLight(rest,H,R,rd,t,true); vec2 e=TILE*.5-abs(lp.xz); float ed=min(e.x,e.y); return col+vec3(1.,.82,.55)*uCrack*(1.8*exp(-ed/.006)+.25*exp(-ed/.03)); }
+  float g=hubNoise(vec2(lp.x+lp.z,lp.y)*90.); vec3 nn=R*ln; return vec3(.10,.09,.08)*(.5+g)*(1.+max(dot(nn,uSunD),0.)*6.)+vec3(1.,.8,.5)*uCrack*(.35+1.6*smoothstep(.0,-.035,lp.y)); }
+
 void main(){
   if(uHubPass!=0){ gl_FragColor=hubPassOut(1.); return; }
   vec4 c=uInvP*vec4(vUv*2.-1.,1.,1.); vec3 vd=c.xyz/c.w; vd/=-vd.z; vec3 rd=mat3(uCamW)*vd; float vz=1./length(rd); rd*=vz; // vz: view depth per metre
+  #ifdef TILES
+  { vec4 z=rnd(5.); float w=z.x*6.28318, r=sqrt(z.y)*uBlur; vec3 eye=uEye+mat3(uCamW)*vec3(cos(w)*r,sin(w)*r,0.); // the puddle's lens, sharp on what is far below
+    float best=1e5; int id=-1; vec3 lp,ln; for(int i=0;i<9;i++){ float k; vec3 a,b; if(tileHit(i,eye,rd,best,k,a,b)){ best=k; id=i; lp=a; ln=b; } }
+    if(id<0){ gl_FragColor=vec4(0.); return; } gl_FragColor=vec4(tileLight(id,eye+rd*best,lp,ln,rd,best),1.); return; }
+  #endif
   vec4 jr=rnd(0.); float zS=farOf(texture2D(tSeeZ,vUv).r)/vz; vec3 col=vec3(0.); float t=zS; bool under=uEye.y<0.;
   if(zS<9e4) col=texture2D(tSee,vUv).rgb; else if(!under) col=nightSky(rd);
   float tG=(rd.y<-1e-4&&!under)?-uEye.y/rd.y:1e6; bool sky=false; vec2 q=vec2(9.);
   if(tG<zS+.001||under){
     vec3 P=uEye+rd*min(tG,1e5); q=P.xz-uPud.xz; bool inside=under||(uBroken>0.&&max(abs(q.x),abs(q.y))<HALF);
     if(inside){ float best=zS; int id=-1; vec3 lp,ln; for(int i=0;i<9;i++){ float k; vec3 a,b; if(tileHit(i,uEye,rd,best,k,a,b)){ best=k; id=i; lp=a; ln=b; } }
-      if(id>=0){ t=best; vec3 H=uEye+rd*t; vec2 cell=vec2(float(id%3)-1.,float(id/3)-1.)*TILE; vec2 rest=uPud.xz+cell+lp.xz; mat3 R=uTileR[id];
-        if(ln.y>.5){ col=roadLight(rest,H,R,rd,t,true); vec2 e=TILE*.5-abs(lp.xz); float ed=min(e.x,e.y); col+=vec3(1.,.82,.55)*uCrack*(1.8*exp(-ed/.006)+.25*exp(-ed/.03)); }
-        else { float g=hubNoise(vec2(lp.x+lp.z,lp.y)*90.); vec3 nn=R*ln; col=vec3(.10,.09,.08)*(.5+g)*(1.+max(dot(nn,uSunD),0.)*6.)+vec3(1.,.8,.5)*uCrack*(.35+1.6*smoothstep(.0,-.035,lp.y)); }
+      if(id>=0){ t=best; col=tileLight(id,uEye+rd*t,lp,ln,rd,t);
       } else if(zS<9e4){ t=zS; } else { // through the hole: the edge of the road, then the sky
         float tw=1e6; if(!under){ vec2 e=(sign(rd.xz)*HALF-q)/rd.xz; tw=min(e.x,e.y); } vec3 W=P+rd*tw;
         if(!under&&W.y>-.075){ t=tG+tw; float g=hubNoise(vec2(W.x+W.z,W.y)*70.); col=vec3(.12,.10,.085)*(.5+g)*(.6+uCrack*3.*smoothstep(-.0,-.075,W.y)); }
-        else { sky=true; t=tG; vec3 de=uDownEye+uDriftD-uDrift; vec4 cl=clouds(uDeckD,de,rd,30000.,jr.z,40); vec3 down=vec3(.34,.37,.52);
+        else { sky=true; t=tG; vec3 de=uDownEye+uDriftD-uDrift; vec4 cl=clouds(uDeckD,de,rd,30000.,jr.z,46); vec3 down=DEEP;
           if(uLand>0.&&rd.y<-.05){ vec3 p=uDownEye-rd*uDownEye.y/rd.y; vec4 w=uPlate*vec4(p,1.); vec2 uv=w.xy/w.w*.5+.5; // the squares you are about to fall toward (the shot fall-land), through the air of the fall's first frame
-            down=mix(down,texture2D(tLand,uv).rgb*vec3(1.15,.85,.54),.56*squares(p.xz)); }
-          col=cl.rgb+cl.a*down; }
+            down=mix(down,texture2D(tLand,uv).rgb*DEEPLAND,DEEPSEE*squares(p.xz)); }
+          col=(cl.rgb+cl.a*down)*DEEPDIM; }
       } }
     else { t=tG; col=roadLight(P.xz,P,mat3(1.),rd,tG,false); col+=crackLight(q); }
   } else if(zS<9e4&&uCrack>0.) col+=vec3(0.);

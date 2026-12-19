@@ -6,11 +6,12 @@ import { reel, texture } from '../grid/files.js';
 import { finisher } from '../grid/finish.js';
 import { wide } from './score.js';
 
+export const TAKEN = { exposure: 0.69, contrast: 1.22 }; // how `fall-land` and the fall itself are developed
 const FOLDER = '../../mt8/land'; // seen from the grid's layers
 
 /** at: which frame of the land goes with frame f of this shot */
 export async function photographs(ctx, at = (f) => Math.min(143, Math.max(0, Math.round(f)))) {
-  const get = await reel([(f) => `${FOLDER}/${String(at(f)).padStart(5, '0')}.jpg`]), finish = finisher(ctx.look);
+  const get = await reel([(f) => `${FOLDER}/${String(at(f)).padStart(5, '0')}.jpg`]), finish = finisher(TAKEN);
   const rt = new THREE.WebGLRenderTarget(2560, 1440, { type: THREE.HalfFloatType, depthBuffer: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
   const u = { tPic: { value: null }, ...finish.uniforms({ sat: 1.10, gamma: 1.12, gain: 0.97 }) }, scene = new THREE.Scene(), flat = new THREE.Camera(), matrix = new THREE.Matrix4(); let pic, last = -1;
   const m = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ uniforms: u, depthTest: false, depthWrite: false, blending: THREE.NoBlending,
