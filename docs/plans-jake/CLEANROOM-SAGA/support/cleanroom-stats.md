@@ -25,7 +25,8 @@
 > in a login shell (`zsh -lc`): it needs Homebrew's python3 and cloc.
 > Both machines, for sharing: the Clean-room usage dashboard
 > (https://claude.ai/artifact/RfLNzqaWVdWbNm9rHdkcxK, public: Jake,
-> 2026-12-18, *"yes should be public"*; the private copy on his other
+> 2026-12-18, *"yes should be public"*, though
+> its numbers need a Claude sign-in; the private copy on his other
 > account, 5rjKXDM6t8uKcQZpkGYtxQ, stops at 12-18),
 > dollars and weeklies per room with each room's version. Its data
 > comes from `python3 -I cleanroom-usage-dashboard.py <dir>` over the

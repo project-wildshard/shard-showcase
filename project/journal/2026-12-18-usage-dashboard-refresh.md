@@ -18,3 +18,7 @@ dashboard there. The old one can't be reached from the new account, so
 it was rebuilt from the saved page and data under a new link. It came
 out public; Jake was asked first and said it should be. The numbers are
 the same.
+
+On the way out I opened the public link in a browser with no account:
+it asks for a Claude sign-in and shows no numbers. Public here means
+anyone signed in. That is row CS6 of the stats plan.
