@@ -13,14 +13,19 @@ import {buildExterior} from './exterior.mjs';
 import {finishRoom} from './atmosphere.mjs';
 import {buildAnimeLook} from './anime-look.mjs';
 import {createOpening} from './opening.mjs';
+import {buildStudyLayout} from './room-studies-layout.mjs';
+import {buildStyle as buildCrafted} from './style-crafted.mjs';
+import {addMorningDepth} from './room-studies-sun.mjs';
 
+const options=new URLSearchParams(location.search);
+const commute=options.has('commute')||document.body.dataset.entry==='commute';
 const view=document.getElementById('view'),message=document.getElementById('status');
 const renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));renderer.outputColorSpace=T.SRGBColorSpace;
 renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.20;
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
 view.append(renderer.domElement);
-const scene=new T.Scene(),camera=new T.PerspectiveCamera(54,1,.035,90);
+const scene=new T.Scene(),camera=new T.PerspectiveCamera(54,1,.035,commute?145:90);
 const composer=new EffectComposer(renderer),renderPass=new RenderPass(scene,camera);
 composer.addPass(renderPass);
 const ambientOcclusion=new GTAOPass(scene,camera,980,640);
@@ -31,20 +36,38 @@ composer.addPass(ambientOcclusion);composer.addPass(new OutputPass());
 scene.background=new T.Color(0xbfd6e9);
 scene.fog=new T.FogExp2(0xc9dbe1,.022);
 const pm=new T.PMREMGenerator(renderer),image=new RoomEnvironment(),env=pm.fromScene(image,.08);scene.environment=env.texture;scene.environmentIntensity=.27;image.dispose();pm.dispose();
-const {room,book,ceilingShell}=buildRoom();scene.add(room);
-const bed=buildBed(T,room,{rug:true});
-const study=buildStudy(T);study.rotation.y=-Math.PI/2;study.position.z=-1.81;room.add(study);
-study.getObjectByName('School daypack | twill & webbing')?.removeFromParent();
-const dressing=buildDressing(T);room.add(dressing);
-const shelf=dressing.getObjectByName('Low ash-veneer three-bay bookcase');
-if(shelf){shelf.position.z=1.17;shelf.scale.x=.72;}
-const coat=dressing.getObjectByName('Wall peg and hung navy school jacket');
-if(coat){coat.position.z=.38;}
-const bag=dressing.getObjectByName('Sewn navy school backpack');
-if(bag){bag.position.x=-.52;bag.position.z=-1.74;bag.rotation.y=.23;}
-const curtains=buildCurtains(T);curtains.position.z+=.121;room.add(curtains);
-finishRoom(room);
-const exterior=buildExterior(T);scene.add(exterior);
+let room,book,ceilingShell,curtains,exterior,morning;
+if(commute){
+ room=new T.Group();exterior=new T.Group();morning=new T.Group();
+ const palette={wood:0xf1bc87,wall:0xd7b494,duvet:0x32446d,curtain:0x1d4d55,sheer:0xffe8c4,rug:0x4d6d74,chair:0x55566b,metal:0x69594e};
+ const mat=(color,roughness=.8)=>new T.MeshStandardMaterial({color,roughness});
+ const rng=seed=>{let n=Math.sin(seed*127.1+19.19)*43758.5453;return n-Math.floor(n);};
+ const box=(name,w,h,d,x,y,z,m,parent=room)=>{
+  const a=new T.Mesh(new T.BoxGeometry(w,h,d),m);a.name=name;a.position.set(x,y,z);a.castShadow=true;a.receiveShadow=true;parent.add(a);return a;
+ };
+ const style=buildCrafted(T,{room,exterior,palette,box,mat,rng});
+ exterior.traverse(o=>{if(o.isMesh)o.castShadow=false;});
+ buildStudyLayout(T,room,palette,1);
+ addMorningDepth(T,morning,room,1,style.haze,0x3d93da);
+ book=room.getObjectByName('Watcher | The unmarked book');
+ ceilingShell=room.getObjectByName('Ceiling structure').material;
+ curtains=new T.Group();scene.add(room,exterior,morning);
+}else{
+ ({room,book,ceilingShell}=buildRoom());scene.add(room);
+ buildBed(T,room,{rug:true});
+ const study=buildStudy(T);study.rotation.y=-Math.PI/2;study.position.z=-1.81;room.add(study);
+ study.getObjectByName('School daypack | twill & webbing')?.removeFromParent();
+ const dressing=buildDressing(T);room.add(dressing);
+ const shelf=dressing.getObjectByName('Low ash-veneer three-bay bookcase');
+ if(shelf){shelf.position.z=1.17;shelf.scale.x=.72;}
+ const coat=dressing.getObjectByName('Wall peg and hung navy school jacket');
+ if(coat)coat.position.z=.38;
+ const bag=dressing.getObjectByName('Sewn navy school backpack');
+ if(bag){bag.position.x=-.52;bag.position.z=-1.74;bag.rotation.y=.23;}
+ curtains=buildCurtains(T);curtains.position.z+=.121;room.add(curtains);
+ finishRoom(room);
+ exterior=buildExterior(T);scene.add(exterior);
+}
 const anime=buildAnimeLook(scene,room,exterior);
 const sun=new T.DirectionalLight(0xffc58e,4.5);
 sun.position.set(-4.77,2.50,-6.12);sun.target.position.set(-.64,.15,.23);
@@ -68,9 +91,8 @@ const modes={
 };
 let dirty=true,night=false,walking=false,current='door',yaw=0,pitch=0,read=false,last=0,frame=0,drag=null;
 const keys=new Set(),axis=new T.Vector3(),ahead=new T.Vector3(),right=new T.Vector3();
-const options=new URLSearchParams(location.search);
-const playMode=options.has('play')||document.body.dataset.entry==='play';
-document.getElementById('start-opening').onclick=()=>{options.set('play','');location.search=options.toString();};
+const playMode=commute||options.has('play')||document.body.dataset.entry==='play';
+document.getElementById('start-opening').onclick=()=>{options.set('commute','');location.search=options.toString();};
 if(options.has('clean'))document.body.classList.add('clean');
 function resize(){renderer.setSize(view.clientWidth,view.clientHeight,false);composer.setSize(view.clientWidth,view.clientHeight);ambientOcclusion.setSize(Math.min(1040,view.clientWidth),Math.min(680,view.clientHeight));camera.aspect=view.clientWidth/Math.max(1,view.clientHeight);camera.updateProjectionMatrix();dirty=true;}
 new ResizeObserver(resize).observe(view);resize();
@@ -184,12 +206,26 @@ function tick(t){
  if(dirty){if(opening)renderer.shadowMap.needsUpdate=true;composer.render();dirty=false;frame++;}
  requestAnimationFrame(tick);
 }
-setStyle(!options.has('natural'));
+setStyle(!commute&&!options.has('natural'));
 setShot(Object.hasOwn(modes,options.get('shot'))?options.get('shot'):'door');
+if(commute){
+ sun.position.set(-3.36,5.28,-6.66);sun.target.position.set(.18,.56,.50);sun.color.set(0xffc98e);sun.intensity=5.05;
+ sky.intensity=.49;sky.color.set(0xffe0b8);sky.groundColor.set(0xae834f);scene.fog.density=.010;
+ broad.intensity=.28;bounce.intensity=.57;curtainBounce.intensity=0;ambientOcclusion.blendIntensity=.78;
+ const oldSky=scene.getObjectByName('Procedural day-to-night anime sky');if(oldSky){oldSky.visible=false;oldSky.scale.setScalar(1.4);}
+}
 if(playMode){
  const manual=options.has('manual');
- opening=createOpening({scene,camera,room,exterior,book,view,manual,render:()=>dirty=true,coverSun:(outside)=>{
-  if(outside){sun.position.set(-11,15,-22);sun.target.position.set(0,0,-12);Object.assign(sun.shadow.camera,{left:-17,right:17,top:19,bottom:-19,near:1,far:62});sun.shadow.camera.updateProjectionMatrix();scene.fog.density=.013;scene.environmentIntensity=.29;sky.intensity=.85;scene.background.set(0x8bb7e1);}
+ opening=createOpening({scene,camera,room,exterior,book,view,manual,commute,render:()=>dirty=true,coverSun:(outside)=>{
+  if(outside&&commute){
+   if(morning)morning.visible=false;
+   const oldSky=scene.getObjectByName('Procedural day-to-night anime sky');if(oldSky)oldSky.visible=true;
+   sun.position.set(-38,24,-13);sun.target.position.set(-14,0,-16);
+   sun.color.set(0xffd3a0);sun.intensity=3.75;sky.color.set(0xc6ddef);sky.intensity=.71;
+   broad.intensity=0;bounce.intensity=0;curtainBounce.intensity=0;
+   Object.assign(sun.shadow.camera,{left:-40,right:40,top:40,bottom:-40,near:1,far:88});sun.shadow.camera.updateProjectionMatrix();
+   scene.fog.color.set(0xb1c7d5);scene.fog.density=.009;scene.background.set(0x95bcda);scene.environmentIntensity=.26;
+  }else if(outside){sun.position.set(-11,15,-22);sun.target.position.set(0,0,-12);Object.assign(sun.shadow.camera,{left:-17,right:17,top:19,bottom:-19,near:1,far:62});sun.shadow.camera.updateProjectionMatrix();scene.fog.density=.013;scene.environmentIntensity=.29;sky.intensity=.85;scene.background.set(0x8bb7e1);}
   renderer.shadowMap.needsUpdate=true;dirty=true;
  }});
  if(!options.has('actorControl'))anime.addActor(opening.actor);

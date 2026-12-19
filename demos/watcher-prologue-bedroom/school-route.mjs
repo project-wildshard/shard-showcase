@@ -1,8 +1,9 @@
+import {commuteLayout,addCommuteNeighborhood} from './school-route-neighborhood.mjs';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 
 // Separate ordinary-world map. Geometry in meters; -Z follows the walk to school.
 // The camera can cross the entire lane while all houses are real lit facades.
-export function buildSchoolRoute(T) {
+export function buildSchoolRoute(T,extended=false) {
  const root=new T.Group();root.name='Watcher / ordinary world / school route';
  const obstacles=[];
  const palette=new Map(),geo=new Map();
@@ -177,6 +178,7 @@ export function buildSchoolRoute(T) {
   for(const [i,v] of vox.entries()){const [x,y,z,w,h,k]=v;dummy.position.set(x,y,z);dummy.scale.set(w,h,w*.88);dummy.rotation.set(k*.72,k*.29,k*.93);dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix);}
   mesh.castShadow=true;mesh.receiveShadow=true;root.add(mesh);
  });
+ const campusFrom=root.children.length, campusBoxes=obstacles.length;
  // A real school entrance, with gate posts, parked-side sliding fence and landscaping.
  const hillTexture=mat('Distant verdant hillside',0x94aa76);
  for(let i=0;i<20;i++){
@@ -212,6 +214,15 @@ export function buildSchoolRoute(T) {
   const tx=new T.CanvasTexture(c);tx.colorSpace=T.SRGBColorSpace;const label=new T.Mesh(new T.PlaneGeometry(.267,.784),new T.MeshBasicMaterial({map:tx}));
   label.name='Aoba High School enamel typography';label.position.set(-1.83,1.468,-27.03);root.add(label);
  }
+ if(extended){
+  for(const o of root.children.slice(campusFrom)){o.position.x-=30;o.position.z-=9;}
+  for(const b of obstacles.slice(campusBoxes)){b.x0-=30;b.x1-=30;b.z0-=9;b.z1-=9;}
+  addCommuteNeighborhood(T,root,{mat,box,tube,cylinder,seed,asphalt,pavement,paint,curb,bronze,steel,white,slate,soil});
+  // The local lane ends after the turn; railroad-height retaining is decorative.
+  box('Old lane end retaining wall',0,1.12,-17.70,8.42,2.24,.32,castConcrete);
+  for(let k=0;k<17;k++)box('Retaining seam',-4.1+k*.51,1.10,-17.527,.017,2.10,.006,inlay,false);
+  box('Coping above old lane',0,2.26,-17.72,8.50,.08,.44,curb);
+ }
  // Static pieces batch by material without losing the separate instanced greens.
  // Obstacle shapes and interaction anchors above remain independent of draw meshes.
  const groups=new Map();
@@ -232,5 +243,5 @@ export function buildSchoolRoute(T) {
   }
   packed.forEach(g=>g.dispose());
  }
- return {root,entrance:{x:0,z:2,y:0},bike:{x:1.2,z:1.2,y:0},school:{x:0,z:-27,y:0},bounds:{minX:-5,maxX:5,minZ:-30,maxZ:4},obstacles};
+ return {root,entrance:{x:0,z:2,y:0},bike:{x:1.2,z:1.2,y:0},school:{x:0,z:-27,y:0},bounds:{minX:-5,maxX:5,minZ:-30,maxZ:4},obstacles,...(extended?commuteLayout:{})};
 }

@@ -33,7 +33,7 @@ See [art direction and references](ART-DIRECTION.md).
 
 ## Third-person morning opening
 
-Choose **Play opening**, or add `?play` to the front page URL. This mode uses
+Add `?play` to the front page URL for the original short opening. This mode uses
 the original Watcher protagonist and live in-engine HUD. The 4.65-second
 wake-up lets the student lie, sit with feet planted, then stand. Use WASD
 or the onscreen directions to move, drag to orbit, and E or the active prompt
@@ -74,8 +74,31 @@ node bundle.mjs review/Watcher-Four-Rooms.html --studies
 
 The bundled file opens on its own in a WebGL browser. Choose **01 Urban**, **02 Crafted**, **03 Lavender**, or **04 Cel**, then choose Doorway, Desk, Window or Reverse. Drag to turn; use WASD to move. The four studies share room dimensions and prop placement for comparison, with distinct chair/bed construction, textiles, color and lighting, and separately modeled Japanese neighborhoods. Houses, vegetation, roofs, utility wires, terraces and cloud volumes are real geometry, not backdrop images. There are no characters in the comparison, and it does not replace `index.html?play`.
 
-The art review test captures all 16 room/angle combinations:
+The art review test captures all 20 room/angle combinations:
 
 ```sh
 node verify-room-studies.mjs "http://localhost:16447/room-studies.html" review/four-rooms
 ```
+
+## Playable neighborhood commute
+
+**Play opening** launches the expanded commute. Direct URL: `index.html?commute`.
+It starts in Room 02 (Crafted Oak), then cuts directly from the bedroom door
+to the same doorstep for both choices. Take the bicycle or walk out without
+mounting. Turn left at the Asahi corner shop, right at the pocket park, and
+follow the school lane to Aoba High School. This is one continuous, roughly
+67-metre street route, with no cut between the doorstep and the school gate.
+The gate interaction ends this slice. The school interior and bookstore are
+not part of it. The four character-free studies and the older `?play` test route
+are still available separately.
+
+```sh
+node bundle.mjs review/Watcher-Walk-or-Cycle-to-School.html --commute
+node verify-commute.mjs http://localhost:16447/index.html review/commute-proof
+```
+
+Use WASD / arrow keys, or touch arrows on a phone; drag to look. Press E or
+tap the prompt to leave, mount or dismount, and arrive at the gate. The
+single-file HTML needs a browser with WebGL 2. The test loads the real viewer,
+follows both turns with the normal movement controller, and checks independent
+on-foot and bicycle arrivals using the visible gate interaction.

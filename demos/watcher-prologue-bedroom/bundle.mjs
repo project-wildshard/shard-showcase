@@ -28,7 +28,8 @@ const license=(await fs.readFile('node_modules/three/LICENSE','utf8')).replace(/
 let html=await fs.readFile(studies?'room-studies.html':'index.html','utf8');
 const css=await fs.readFile('opening.css','utf8');
 html=html.replace('<link rel="stylesheet" href="./opening.css">',()=>'<style>'+css+'</style>');
-if(process.argv.includes('--play'))html=html.replace('<body>','<body data-entry="play">');
+if(process.argv.includes('--commute'))html=html.replace('<body>','<body data-entry="commute">');
+else if(process.argv.includes('--play'))html=html.replace('<body>','<body data-entry="play">');
 html=html.replace(/<script type="importmap">[^<]*<\/script>/,'');
 const bootstrap=`<!-- Three.js license\n${license}\n-->
 <script>

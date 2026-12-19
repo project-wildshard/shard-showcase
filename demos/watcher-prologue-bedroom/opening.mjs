@@ -24,8 +24,8 @@ const initYaw=Math.PI;
 const damp=(a,b,r,dt)=>lerp(a,b,1-Math.exp(-r*dt));
 function angleDamp(a,b,r,dt){return a+Math.atan2(Math.sin(b-a),Math.cos(b-a))*(1-Math.exp(-r*dt));}
 
-export function createOpening({scene,camera,room,exterior,book,coverSun,view,render,manual=false}){
- const actor=buildProtagonist(T),route=buildSchoolRoute(T),bike=buildBicycle(T);
+export function createOpening({scene,camera,room,exterior,book,coverSun,view,render,manual=false,commute=false}){
+ const actor=buildProtagonist(T),route=buildSchoolRoute(T,commute),bike=buildBicycle(T);
  scene.add(actor.root,route.root);route.root.add(bike.root);
  actor.root.name='Visible protagonist';route.root.visible=false;book.visible=false;
  const ui=document.querySelector('#game-hud'),prompt=document.querySelector('#interact-zone'),promptLabel=document.querySelector('#interact-label');
@@ -38,7 +38,7 @@ export function createOpening({scene,camera,room,exterior,book,coverSun,view,ren
   {id:'bike',x:bikeSpot.x,z:bikeSpot.z,reach:1.31,label:'Ride the bicycle'},
   {id:'school',x:school.x,z:school.z,reach:2.5,label:'Arrive at school'}
  ];
- const state={area:'room',phase:'wake',time:0,walkTime:0,bodyYaw:initYaw,camYaw:initYaw,pitch:0,inspect:null,inspectTime:0,rides:false,mountTime:0,bikeRiderOffset:0,reached:false,seen:new Set(),interaction:null,paused:false};
+ const state={area:'room',phase:'wake',waypoint:0,time:0,walkTime:0,bodyYaw:initYaw,camYaw:initYaw,pitch:0,inspect:null,inspectTime:0,rides:false,mountTime:0,bikeRiderOffset:0,reached:false,seen:new Set(),interaction:null,paused:false};
  const keys=new Set(),from=new T.Vector3(),look=new T.Vector3(),desired=new T.Vector3(),ray=new T.Vector3();let drag=null,lastPointer=0,first=true;
  const p=new T.Vector3();
  function drawNote(info){
@@ -70,13 +70,17 @@ export function createOpening({scene,camera,room,exterior,book,coverSun,view,ren
  function uiSync(){
   objective.textContent=curObjective();
   place.textContent=state.area==='room'?'HOME':state.reached?'SCHOOL GATE':'NEIGHBORHOOD';
-  hint.textContent=state.phase==='wake'?'Monday morning':state.rides?'WASD · Ride':'WASD · Move  /  Drag · Look';
+  if(commute&&state.area==='route'&&!state.reached){
+   const next=route.waypoints[state.waypoint];
+   hint.textContent=next[2]+' · '+Math.round(Math.hypot(p.x-next[0],p.z-next[1]))+' m';
+  }else hint.textContent=state.phase==='wake'?'Monday morning':state.rides?'WASD · Ride':'WASD · Move  /  Drag · Look';
   const next=pick();state.interaction=next?.id??null;prompt.hidden=!next;
   if(next){promptLabel.textContent=next.label;prompt.dataset.target=next.id;}
  }
  function canMove(x,z,ride=false){
   const a=ride?.30:.19,roomMin=-2.08,roomMax=2.08;
   if(state.area==='room')return x>roomMin+a&&x<roomMax-a&&z>-2.14+a&&z<2.115-a&&!insideBlocks.some(o=>x>o.x0-a&&x<o.x1+a&&z>o.z0-a&&z<o.z1+a);
+  if(route.streets&&!route.streets.some(([x0,x1,z0,z1])=>x>x0+a*.4&&x<x1-a*.4&&z>z0+a*.4&&z<z1-a*.4))return false;
   return x>B.minX+a&&x<B.maxX-a&&z>B.minZ+a&&z<B.maxZ-a&&!(route.obstacles??[]).some(o=>x>o.x0-a&&x<o.x1+a&&z>o.z0-a&&z<o.z1+a);
  }
  function physics(dx,dz){
@@ -132,7 +136,13 @@ export function createOpening({scene,camera,room,exterior,book,coverSun,view,ren
    // Orbital offset keeps feet, facing and the usable prop visible without a snap.
    desired.set(p.x-Math.sin(n)*distance+Math.cos(n)*offset,p.y+height+state.pitch,p.z-Math.cos(n)*distance-Math.sin(n)*offset);
    look.set(p.x+Math.sin(n)*.50+Math.cos(n)*.23,p.y+(near?1.12:1.22)+state.pitch*.68,p.z+Math.cos(n)*.50-Math.sin(n)*.23);
-   if(!near)desired.z=Math.min(3.55,desired.z);
+   if(!near){
+    desired.z=Math.min(3.55,desired.z);
+    if(commute&&p.z>-.7&&Math.abs(p.x)<2.5&&desired.z>2.75){
+     // Frame the player and the parked bicycle from below the entry canopy.
+     desired.y=Math.min(2.21,desired.y);
+    }
+   }
    if(near){desired.x=clamp(desired.x,-1.949,1.949);desired.z=clamp(desired.z,-2.035,2.005);}
   }
   if(first||cut||manual){camera.position.copy(desired);from.copy(look);first=false;}
@@ -163,6 +173,10 @@ export function createOpening({scene,camera,room,exterior,book,coverSun,view,ren
    const speed=state.rides?4.65:(keys.has('ShiftLeft')?2.78:1.52);
    const x=p.x,z=p.z;physics(wx*speed*n,wz*speed*n);
    const actual=Math.hypot(p.x-x,p.z-z);
+   if(commute&&state.area==='route'){
+    if(state.waypoint===0&&p.x<-5.0&&p.z<-10.94&&p.z>-14.37)state.waypoint=1;
+    if(state.waypoint===1&&p.x<-25.7&&p.z<-15.3)state.waypoint=2;
+   }
    state.walkTime+=n;
    if(state.rides){
     bike.root.position.x=p.x;bike.root.position.z=p.z;bike.root.rotation.y=state.bodyYaw;
@@ -210,7 +224,7 @@ export function createOpening({scene,camera,room,exterior,book,coverSun,view,ren
   const k=b.dataset.gameMove;b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);keys.add(k);};
   b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>keys.delete(k);
  }
- const data=()=>({area:state.area,phase:state.phase,time:state.time,position:p.toArray(),camera:camera.position.toArray(),prompt:state.interaction,rides:state.rides,reached:state.reached,seen:[...state.seen],inspect:state.inspect?.id??null,shown:actor.root.visible,bikePosition:bike.root.position.toArray()});
+ const data=()=>({area:state.area,phase:state.phase,time:state.time,position:p.toArray(),camera:camera.position.toArray(),prompt:state.interaction,rides:state.rides,reached:state.reached,seen:[...state.seen],inspect:state.inspect?.id??null,shown:actor.root.visible,waypoint:state.waypoint,bikePosition:bike.root.position.toArray()});
  const test=manual?{
   advance:(n,x=0,z=0)=>{for(let k=0;k<n;k++)simulate(1/30,[x,z],true);return data();},
   viewAt:(yaw,pitch=0)=>{state.camYaw=yaw;state.pitch=pitch;follow(1/30,true);render();return data();},
