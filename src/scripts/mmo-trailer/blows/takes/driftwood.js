@@ -10,7 +10,7 @@ T.shots.push(S({ name: 'mmo-blow', dur: 3, async setup(M, A) {
   // his own bite opens and shuts in one frame: both are put on his bones after the game has posed him
   cr.update = (dt, st) => {
     upd(dt, st); const n = B.now(), k = kick(n), s = v.root.scale.z;
-    jaw.rotation.x = n < HIT ? 0.16 + 0.34 * B.ease((n - 4) / 20) : 0.5 - 0.48 * Math.min(1, (n - HIT) / 2.5);
+    jaw.rotation.x = n < HIT ? 0.16 + 0.34 * B.ease((n - 4) / 20) : 0.5 - 0.3 * Math.min(1, (n - HIT) / 2.5) * (0.6 + 0.4 * Math.exp((HIT - n) / 9));
     body.position.z += (1.4 * B.ease(n / HIT) - 4.2 * k) / s; body.rotation.x -= 0.17 * k; body.rotation.z += 0.07 * k;
   };
   const where = (n) => {

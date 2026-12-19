@@ -36,7 +36,9 @@ for (const zone of zones) {
     const shots = src(ROOT, 'tmp/mmo-trailer/rooms', ROOMS[zone].room, 'tools/media/trailer/shots.js'), end = shots.lastIndexOf('})();');
     await room.P.eval(`${src(HERE, 'kit.js')}\n${shots.slice(0, end)}\n;{ const ZONE = window.MMO_ZONES[${JSON.stringify(zone)}], B = window.BLOW, HIT = B.HIT;\n${take}\n}\n${shots.slice(end)}\n1`);
     const o = { zone, take: 'blow', dir: '.', frames, want, look: JSON.parse(src(HERE, '../layers/light.json')), offset: room.offset, camera: null };
-    const r = await room.P.eval(`MMO_REC.run(${JSON.stringify(o)}).catch((e) => ({ error: String(e && e.stack || e) }))`, 900000);
+    // an error in a take stops the game's clock, and the recording would wait for ever
+    let watch; const stuck = new Promise((_, no) => { let n = 0; watch = setInterval(() => { if (room.errors.some((e) => /Error/.test(e)) && ++n > 15) no(new Error('page: ' + [...new Set(room.errors)].slice(0, 5).join('\n'))); }, 2000); });
+    const r = await Promise.race([stuck, room.P.eval(`MMO_REC.run(${JSON.stringify(o)}).catch((e) => ({ error: String(e && e.stack || e) }))`, 900000)]).finally(() => clearInterval(watch));
     if (r.error) throw new Error(r.error + (room.errors.length ? '\npage: ' + room.errors.slice(0, 5).join('\n') : ''));
     console.log(`${zone}: ${r.frames} frames in ${((Date.now() - t0) / 1000).toFixed(0)} s ${r.log.join(' ; ').slice(0, 1500)}`);
     if (room.errors.length) console.log(`page errors (${room.errors.length}): ${[...new Set(room.errors)].slice(0, 4).join(' | ').slice(0, 900)}`);

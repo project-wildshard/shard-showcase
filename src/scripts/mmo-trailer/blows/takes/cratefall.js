@@ -15,7 +15,7 @@ T.shots.push({ name: 'mmo-blow', dur: 3, async setup(M, { G, g }) {
   m.rig.sockets.muzzle.getWorldPosition(K); K.z += 1.1;
   T.note(`core ${K.toArray().map((v) => v.toFixed(2))} titan ${tp.toArray().map((v) => v.toFixed(2))}`);
   pl.invuln = 900;
-  const PLATES = [0x565950, 0x816b4e, 0xc77a3a], X = K.x + 1.1, feet = [X, K.y - 0.9, K.z + 0.75]; // where he is when it lands
+  const PLATES = [0x565950, 0x816b4e, 0xc77a3a], X = K.x + 1.1, feet = [X, K.y - 0.9, K.z + 0.55]; // where he is when it lands
   const where = (n) => {
     if (n <= HIT) { const k = Math.max(0, n) / HIT; return [X, feet[1] - 2.6 * (1 - k) ** 2, feet[2] + 10 * (1 - k)]; }
     const k = (n - HIT) / 30; return [X, feet[1] + 0.9 * Math.sin(k * 2.4) * (1 - k * 0.4) - 1.2 * k * k, feet[2] + 2.6 * (1 - Math.exp(-k * 2.2))];
@@ -25,8 +25,8 @@ T.shots.push({ name: 'mmo-blow', dur: 3, async setup(M, { G, g }) {
     const p = where(n); P.set(...p); pl.vel.set(0, 0, 0); pl.grounded = false; pl.yaw = PI - 0.75; pl.root.rotation.y = pl.yaw;
     g.combat.swing = s; g.combat.swingHit = true;
     const land = s.hitAt + 0.03;
-    g.combat.swingT = n <= HIT ? s.holdAt * Math.min(1, Math.max(0.3, n / 14)) + (land - s.holdAt) * B.ease((n - 22) / 8)
-      : n < HIT + 16 ? land + (n - HIT) * 0.012 : s.holdAt * B.ease((n - HIT - 16) / 10);
+    g.combat.swingT = n <= HIT ? s.holdAt * Math.min(1, Math.max(0.3, n / 14)) + (land - s.holdAt) * B.ease((n - 23) / 9)
+      : n < HIT + 16 ? land - (land - s.holdAt) * 0.13 * Math.max(0, 1 - (n - HIT) / 2) + (n - HIT) * 0.012 : s.holdAt * B.ease((n - HIT - 16) / 10);
     if (n >= HIT) g.arena.poseOv = { action: 'death', t: 0.10 + 0.16 * (1 - Math.exp((HIT - n) / 6)) };
     if (n >= HIT) m.pos.z = tp.z - 1.4 * (1 - Math.exp((HIT - n) / 5)); // and shoved back off his blow
   });
