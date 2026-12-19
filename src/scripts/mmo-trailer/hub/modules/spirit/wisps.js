@@ -110,7 +110,7 @@ export class Trails {
     const g = new THREE.BufferGeometry(), at = [], b = [], seed = [], idx = []; let k = 0;
     bones.forEach((name) => { const i = figure.body.bones.indexOf(name), s = r(); for (let j = 0; j <= steps; j++) for (const e of [-1, 1]) { at.push(e, j / steps, 0); b.push(i, ...figure.body.h(name).toArray()); seed.push(s); if (j < steps && e < 0) idx.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); k++; } });
     g.setAttribute('position', new THREE.Float32BufferAttribute(at, 3)); g.setAttribute('b_', new THREE.Float32BufferAttribute(b, 4)); g.setAttribute('s_', new THREE.Float32BufferAttribute(seed, 1)); g.setIndex(idx);
-    this.U = { ...history.uniforms, uF: val(0), uLast: val(last), uWidth: val(width), uBright: val(glow), uStart: val(0), uHue: val(hue), uLeast: val(least) };
+    this.U = { ...history.uniforms, uF: val(0), uLast: val(last), uWidth: val(width), uBright: val(glow), uStart: val(0), uHue: val(hue), uLeast: val(least), uWorld: val(new THREE.Vector4(1, 1, 1, 0)) };
     this.mesh = mesh(root, g, new THREE.ShaderMaterial({
       uniforms: this.U, ...OVER, depthWrite: false, side: THREE.DoubleSide, polygonOffset: !!ground, polygonOffsetFactor: -3, polygonOffsetUnits: -60, defines: ground ? { GROUND: 1 } : {}, // ground: it lies on the land, as light thrown there
       vertexShader: `#include <common>
@@ -127,12 +127,12 @@ export class Trails {
           gl_Position=projectionMatrix*viewMatrix*vec4(p+s*position.x*wide*(1.-.4*vU),1.); }`,
       fragmentShader: `#include <common>
         #include <hub_pars>
-        varying float vU,vE,vK,vT; uniform float uBright,uHue,uF,uStart; ${RECIPE}
+        varying float vU,vE,vK,vT; uniform float uBright,uHue,uF,uStart; uniform vec4 uWorld; ${RECIPE}
         void main(){ if(uHubPass!=0) discard; float a=exp(-vE*vE*5.)*vK*pow(max(1.-vU,0.),1.2)*smoothstep(1.,.9,vT);
           #ifdef GROUND
             a=(a*smoothstep(0.,.3,vT)-.0067)*smoothstep(1.,.6,vT)*smoothstep(16.,46.,uF-uStart); if(a<=0.) discard; // too short at first to be more than a box
           #endif
-          vec3 c=mix(mix(S_body*1.5,S_rose,uHue),mix(S_pale,S_gold,uHue),exp(-vU*3.2)); gl_FragColor=vec4(c*a*3.*uBright,a*.55*uBright); }`,
+          vec3 c=mix(mix(S_body*1.5,S_rose,uHue),mix(S_pale,S_gold,uHue),exp(-vU*3.2)); c=mix(c,max(c.r,max(c.g,c.b))*uWorld.rgb*(1.+.35*exp(-vU*9.)),uWorld.a); gl_FragColor=vec4(c*a*3.*uBright,a*.55*uBright); }`,
     }), order);
   }
   update(f) { this.U.uF.value = f; }

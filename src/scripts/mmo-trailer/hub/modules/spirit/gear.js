@@ -28,6 +28,14 @@ class Sheet {
 const GEAR = {
   hat: ['head', (m, { info }) => { const { c, k } = skull(info), y = 0.034 * k; m.lathe(c, [[0.215, y - 0.014, 0.8], [0.19, y - 0.004, 0.5], [0.15, y + 0.004, 0.45], [0.108, y + 0.01, 0.1], [0.106, y + 0.034, 0.1], [0.104, y + 0.036, 0.55], [0.095, y + 0.10, 0.55], [0.075, y + 0.125, 0.7], [0.03, y + 0.118, 0.5], [0, y + 0.115, 0.5]].map(([r, h, q]) => [r * k, h, q]), 32, -0.12); }],
   cone: ['head', (m, { info }) => { const { c, k } = skull(info), y = 0.02 * k; m.lathe(c, [[0.25, y - 0.01, 0.85], [0.24, y, 0.3], [0.18, y + 0.052, 0.55], [0.12, y + 0.104, 0.4], [0.06, y + 0.155, 0.6], [0, y + 0.195, 0.6]].map(([r, h, q]) => [r * k, h, q]), 32, -0.1); }],
+  cap: ['head', (m, { info }) => { const { c, k } = skull(info), y = 0.030 * k; // a tall soft point, bent over at its end, on a wide brim
+    m.lathe(c, [[0.185, y - 0.020, 0.85], [0.165, y - 0.004, 0.4], [0.120, y + 0.008, 0.2], [0.112, y + 0.030, 0.75], [0.098, y + 0.085, 0.5], [0.074, y + 0.145, 0.55], [0.050, y + 0.20, 0.5], [0.030, y + 0.245, 0.55]].map(([r, h, q]) => [r * k, h * (h > 0.05 ? k : 1), q]), 30, -0.16);
+    m.tube([[0, 0.235, -0.045], [0, 0.275, -0.066], [0, 0.295, -0.105], [0, 0.285, -0.145], [0, 0.26, -0.165]].map(([x, h, z]) => [c.x + x, c.y + (h + 0.03) * k, c.z + z * k]), 0.028 * k, 10, { mark: 0.6 });
+  }],
+  rifle: ['hand_r', (m, { J, k }) => { // carried at the trail: the hand round it where it balances, the barrel ahead
+    const h = J('hand_r'), i = J('index_01_r'), p = J('pinky_01_r'), up = i.clone().sub(p).normalize(), n = i.clone().sub(h).cross(p.clone().sub(h)).normalize(), c = J('middle_01_r').clone().addScaledVector(n, 0.030 * k), d = i.clone().sub(h).normalize(), at = (y, b = 0) => c.clone().addScaledVector(up, y * k).addScaledVector(d, b * k).toArray();
+    m.tube([at(-0.06), at(0.1), at(0.4), at(0.74), at(0.76)], 0.011 * k, 8, { mark: 0.9 }); m.tube([at(-0.20, 0.004), at(-0.1, 0.006), at(0.12, 0.012), at(0.34, 0.012), at(0.36, 0.012)], 0.021 * k, 9, { mark: 0.35 }); m.tube([at(-0.16, 0.006), at(-0.24, 0.022), at(-0.36, 0.040), at(-0.50, 0.052), at(-0.51, 0.052)], 0.034 * k, 10, { mark: 0.5 });
+  }],
   hood: ['head', (m, { info }) => {
     const { c, k } = skull(info); m.grid(26, 14, (u, v) => { // open at the face, drawn to a soft point behind
       const open = 0.62 - 0.12 * v, a = open + u * (6.2832 - 2 * open), up = Math.cos(v * 2.05), out = Math.sin(Math.min(v * 2.05, 1.75)), back = (1 - Math.cos(a)) / 2, R = (0.112 + 0.035 * smooth(0.65, 1, v)) * out; const tip = 0.06 * back * smooth(0.75, 0.2, v) * out;

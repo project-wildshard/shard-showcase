@@ -68,7 +68,7 @@ function shape({ pack, shapes }, name) {
 
 export class Figure {
   /** o: name (who, in spirit.bin), size, own (its own copy of the face, so it can make one), strands: width of a hair */
-  constructor(set, root, { name = 'you', size = 1, own = false, hair = 0.0011, shade = 0.3, cloth = true, style, tint, wears = [] } = {}) {
+  constructor(set, root, { name = 'you', size = 1, own = false, hair = 0.0011, shade = 0.3, cloth = true, style, tint, wears = [], hero = [] } = {}) {
     const info = set.pack.meta.people[name], s = shape(set, name); this.info = info; this.size = size; this.shade = shade; this.shape = s; this.name = name;
     this.body = new Frame(set.pack.meta.bones, info.joints); this.U = numbers(); if (tint) this.U.uTint.value.set(...tint); this.U.uTall.value = info.tall * size; { const { l, r } = info.eyes; this.U.uMouth.value.set(0, (l.at[1] + r.at[1]) / 2 - 1.06 * (l.at[0] - r.at[0]), l.at[2] + 0.2 * (l.at[0] - r.at[0])); } this.parts = [];
     const add = (mesh, order) => { mesh.frustumCulled = false; mesh.matrixAutoUpdate = false; mesh.userData.order = order; this.parts.push(mesh); root.add(mesh); return mesh; };
@@ -84,6 +84,7 @@ export class Figure {
     this.brow = add(new THREE.Mesh(this.mine?.brow ?? s.brow, browMaterial(this.U, set.brow)), 3);
     if (cloth) { worn(s.cloth.trunk, C.depth, 4); worn(s.cloth.trunk, C.light, 5); }
     if (wears.length) { const W = bodyMaterials(this.U, { cloth: true, swing: 1 }); for (const k of wears) { const g = gear(k, name, this.body, info); worn(g, W.depth, 5.3); worn(g, W.light, 5.6); } }
+    this.hero = []; if (hero.length) { const W = bodyMaterials(this.U, { cloth: true, swing: 1 }); for (const k of hero) { const g = gear(k, name, this.body, info); this.hero.push(worn(g, W.depth, 5.3), worn(g, W.light, 5.6)); } } // what they will wear where they are going
     add(new THREE.Mesh(s.hair(style), hairMaterial(this.U, { width: hair })), 6);
     worn(skin.arms, M.depth, 7); worn(skin.arms, M.light, 8); if (cloth) { worn(s.cloth.arms, C.depth, 9); worn(s.cloth.arms, C.light, 10); }
     this.casts = [worn(skin.all, M.cast, 0), cloth && worn(s.cloth.all, C.cast, 0)].filter(Boolean); for (const m of this.casts) { m.layers.disable(0); this.parts.splice(this.parts.indexOf(m), 1); }
@@ -110,7 +111,7 @@ export class Figure {
     }
     this.dark[0].material.uniforms.uFlat.value.copy(flat);
   }
-  show(on) { for (const m of this.parts) m.visible = on; for (const m of this.casts) m.visible = on; }
+  show(on, hero = false) { for (const m of this.parts) m.visible = on; for (const m of this.hero) m.visible = on && hero; for (const m of this.casts) m.visible = on; }
 
   /** after body.push(): t seconds, look (a place in the world for the eyes), face { blink, smile... } */
   settle({ t, look, face, form = 9, gone = 0, gain = 1, lag, pulse = 0 }) {

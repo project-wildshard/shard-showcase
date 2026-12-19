@@ -39,7 +39,9 @@ const HEAD = /* glsl */ `
 #include <common>
 #include <hub_pars>
 varying vec3 vN,vP,vQ; varying vec4 vX;
-uniform vec3 uHeart,uFace,uMouth; uniform float uT,uTall,uForm,uGone,uCloth,uGain,uSolid,uPulse,uChest; uniform vec3 uTint;
+uniform vec3 uHeart,uFace,uMouth; uniform float uT,uTall,uForm,uGone,uCloth,uGain,uSolid,uPulse,uChest; uniform vec3 uTint; uniform vec4 uWorld;
+// the colour of the world they belong to takes over: light stays light, only its hue goes
+vec3 ofWorld(vec3 c){ float l=max(c.r,max(c.g,c.b)); return mix(c,(uWorld.rgb*(.5+.65*l)+.10*l*l)*l,uWorld.a); }
 ${RECIPE}
 ${THREADS}
 // the body comes and goes by a front that runs out from the heart
@@ -69,7 +71,7 @@ void main(){
   if(uCloth>.5) c*=uSolid*smoothstep(0.,.12,e)*(1.+1.2*smoothstep(.3,.0,e));
   if(uCloth>.5){ float d=vX.w*.25, hem=smoothstep(.016,.019,d)*(1.-smoothstep(.026,.029,d))+.6*smoothstep(.033,.035,d)*(1.-smoothstep(.037,.039,d)); c.rgb+=mix(S_pale,S_gold,.35)*hem*.42*(.4+form); } // a woven edge
   float ring=exp(-e*26.); c.rgb+=mix(S_pale,S_gold,.65)*ring*1.7*step(uForm,2.2)+S_pale*ring*.5*uCloth; // the front burns as it runs
-  c.rgb*=uGain*mix(vec3(1.),uTint,uCloth>.5?1.:.4); gl_FragColor=vec4(c.rgb,min(c.a,1.)); // over 1 it would take away more than there is, and leave black
+  c.rgb=ofWorld(c.rgb*uGain*mix(vec3(1.),uTint,uCloth>.5?1.:.4)); gl_FragColor=vec4(c.rgb,min(c.a,1.)); // over 1 it would take away more than there is, and leave black
 }`;
 
 const DEPTH_FRAG = HEAD + /* glsl */ `void main(){ if(leaves()<0.) discard; gl_FragColor=vec4(0.); }`;
@@ -78,7 +80,7 @@ const val = (value) => ({ value });
 /** the numbers one spirit's materials share */
 export const numbers = () => ({
   uHeart: val(new THREE.Vector3()), uFace: val(new THREE.Vector3()), uMouth: val(new THREE.Vector3()), uT: val(0), uTall: val(1.7), uForm: val(9), uGone: val(0), uGain: val(1), uPulse: val(0), uChest: val(1), uHubWindV: val(new THREE.Vector2(0.9, -0.42)),
-  uHeadM: val(new THREE.Matrix4()), uLag: val(new THREE.Vector3()), uSun: val(0), uTint: val(new THREE.Vector3(1, 1, 1)),
+  uHeadM: val(new THREE.Matrix4()), uLag: val(new THREE.Vector3()), uSun: val(0), uTint: val(new THREE.Vector3(1, 1, 1)), uWorld: val(new THREE.Vector4(1, 1, 1, 0)),
 });
 
 export function bodyMaterials(U, { cloth = false, swing = 0 } = {}) {
@@ -134,10 +136,12 @@ export function hairMaterial(U, { width = 0.0011 } = {}) {
         vK=sqrt(max(0.,1.-pow(dot(t,normalize(normalize(vec3(.42,.66,.62))*mat3(viewMatrix)+V)),2.))); vU=u; vS=s; vP=p; vec3 c=(uHeadM*vec4(position,1.)).xyz-uHeadM[3].xyz; vG=0.; p+=side*at_.x*w; gl_Position=projectionMatrix*viewMatrix*vec4(p,1.); }`,
     fragmentShader: `#include <common>
       #include <hub_pars>
-      varying float vU,vS,vK,vG; varying vec3 vP; uniform float uForm,uGain,uGone,uT; uniform vec3 uTint;
+      varying float vU,vS,vK,vG; varying vec3 vP; uniform float uForm,uGain,uGone,uT; uniform vec3 uTint; uniform vec4 uWorld;
+      // the colour of the world they belong to takes over: light stays light, only its hue goes
+      vec3 ofWorld(vec3 c){ float l=max(c.r,max(c.g,c.b)); return mix(c,(uWorld.rgb*(.5+.65*l)+.10*l*l)*l,uWorld.a); }
       ${RECIPE}
       void main(){ if(uHubPass!=0) discard; float grow=smoothstep(.30,.80,uForm)*(1.-smoothstep(.3,.9,uGone)); if(vU>grow) discard;
         float shine=pow(vK,14.), back=pow(max(dot(normalize(vP-cameraPosition),uSunDir),0.),5.); vec3 c=mix(S_deep*2.4,S_body*1.05,.2+.6*vS); c=mix(c,S_pale,.18+shine*.8*vS+.35*vU); c+=mix(S_pale,S_gold,.5)*(shine*.45+pow(vU,2.5)*1.1)+S_gold*uSunCol*back*(.06+.22*vU)*(.4+.9*vS);
-        float a=(.50-.26*vU)*smoothstep(1.,.66,vU)*(.45+.55*vS)+.02; gl_FragColor=vec4(c*uGain*uTint*a,a); }`,
+        float a=(.50-.26*vU)*smoothstep(1.,.66,vU)*(.45+.55*vS)+.02; gl_FragColor=vec4(ofWorld(c*uGain*uTint)*a,a); }`,
   });
 }
