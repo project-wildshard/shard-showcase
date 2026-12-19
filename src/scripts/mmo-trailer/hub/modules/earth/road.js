@@ -13,7 +13,7 @@ varying vec2 vUv;
 uniform sampler2D tWet,tSee,tSeeZ,tMir,tMirZ; uniform mat4 uInvP,uCamW,uWide; uniform vec3 uEye; uniform vec2 uNF,uRes; uniform float uSeed,uN;
 uniform float uRainT,uRip,uTime; uniform vec4 uPud; uniform vec3 uPudC; uniform vec4 uStep;
 uniform vec4 uLine; uniform float uFrame,uCrack,uBroken; uniform vec3 uTileP[9]; uniform mat3 uTileR[9];
-uniform vec3 uUpEye,uDownEye; uniform float uTip,uNearWet; uniform vec4 uDeckD; uniform vec3 uDriftD; uniform float uShow;
+uniform vec3 uUpEye,uDownEye; uniform float uTip,uNearWet; uniform vec3 uHead; uniform vec4 uDeckD; uniform vec3 uDriftD; uniform float uShow;
 ${LIGHT_GLSL}
 ${SHADOW_GLSL}
 ${SKY_WORLD}
@@ -82,7 +82,7 @@ vec3 roadLight(vec2 p,vec3 P,mat3 turn,vec3 rd,float far,bool loose){
     float c=clearTo(P+vec3(0.,.004,0.),l,d-.15); dif+=k*c; if(i<6||s.water<.5) spec+=min(k*D*c,vec3(30.)); }
   dif+=vec3(.030,.052,.080)+uPudC*3.0/(dot(P-uPud.xyz,P-uPud.xyz)*2.0+.22)*(1.-s.wrong)*step(uPud.w*.8,length(P.xz-uPud.xz)+.35);
   col+=s.alb*dif*.318*(1.-s.wrong)+spec*(1.-.75*s.wrong);
-  if(s.wrong>.01){ vec3 rr=reflect(rd,n); float ct=cos(uTip), st=sin(uTip); vec3 sk=normalize(vec3(rr.x,-st*rr.z-ct*rr.y,ct*rr.z-st*rr.y)); vec3 q=skyWorld(uUpEye,sk,x.z,34); // tipped and the right way up: the land drifts level in the middle of it
+  if(s.wrong>.01){ vec3 rr=reflect(normalize(P-uHead),n); /* from the middle of the lens: that sky stays sharp */ float ct=cos(uTip), st=sin(uTip); vec3 sk=normalize(vec3(rr.x,-st*rr.z-ct*rr.y,ct*rr.z-st*rr.y)); vec3 q=skyWorld(uUpEye,sk,x.z,34); // tipped and the right way up: the land drifts level in the middle of it
     // you are in it too: the street side of the mirror still sees who stands there
     vec4 c=uWide*vec4(P.x,-P.y,P.z,1.); vec3 H=P+rr*1.4; vec4 c2=uWide*vec4(H.x,-H.y,H.z,1.); vec2 uv=c2.xy/c2.w*.5+.5; float z=farOf(texture2D(tMirZ,uv).r); float me=step(z,c2.w+2.2)*step(.0,uv.x)*step(uv.x,1.)*step(0.,uv.y)*step(uv.y,1.);
     q=mix(q,texture2D(tMir,uv).rgb*.25+q*.05,me);

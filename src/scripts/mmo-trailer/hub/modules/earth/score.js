@@ -7,6 +7,9 @@ const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ease = (a, b, x)
 export const P0 = 72 / 30, pf = (T) => (T - P0) * 30; // frames into the puddle shot
 export const PUDDLE = [1.0, 0, 0, 0.70];              // where it lies, and how big
 
+/** from a (moving at va a second) to rest at b, in n frames: so the look down carries on from the walk */
+const settle = (g, n, a, va, b) => { const u = clamp(g / n), w = 1 - u; return a * w * w * (1 + 2 * u) + va * n / 30 * u * w * w + b * u * u * (3 - 2 * u); };
+
 /** how the hub takes the picture at night: none of its own sun or sky, a slow lens, more glow */
 export const NIGHT = { sun: { base: 'day', power: 0 }, sky: { base: 'day', light: 0, exposure: 1.12, bloom: 0.15 }, near: 0.06, far: 420, shutter: 0.5, shadow: { near: 1, far: 2 } };
 
@@ -38,9 +41,9 @@ const knock = (T, at) => { const a = T - at; return a < 0 ? 0 : Math.exp(-a * 13
 export function eye(T) {
   const g = pf(T), p = vec(1.02, 1.64, 0);
   const still = 1 - ease(4, 34, g), beat = (T - 0.3) / STEP; // heels at 9, 27, 45, 63 and, in the puddle shot, 9
-  p.z = g < 0 ? 4.75 - 1.25 * T : 0.66 + 0.80 * (1 - clamp(g / 34)) ** 2;
-  let pitch = g < 0 ? lerp(-2.5, -31, ease(1.15, 2.75, T) * 1.0) : lerp(-34, -64, ease(-4, 25, g)), yaw = g < 0 ? lerp(5.5, 0.5, ease(0.2, 2.3, T)) : lerp(0.5, 0, ease(0, 20, g)), roll = 0;
-  let fov = g < 0 ? 47 : 56;
+  p.z = g < 0 ? 4.75 - 1.25 * T : settle(g, 24, 1.75, -1.25, 0.66);
+  let pitch = g < 0 ? lerp(-2.5, -31, ease(1.15, 2.75, T) * 1.0) : settle(g, 26, -27.5, -18.3, -64), yaw = g < 0 ? lerp(5.5, 0.5, ease(0.2, 2.3, T)) : lerp(0.5, 0, ease(0, 20, g)), roll = 0;
+  let fov = lerp(47, 56, ease(0, 26, g));
   // weight: up over the standing leg, down between steps, and a lean from foot to foot
   p.y += still * (0.021 * -Math.cos(beat * 2 * Math.PI) - 0.004); p.x += still * 0.019 * Math.cos(beat * Math.PI); roll += still * 0.55 * Math.cos(beat * Math.PI + 0.4); yaw += still * 0.45 * Math.sin(beat * Math.PI + 0.3);
   for (const k of [9, 27, 45, 63, 81]) { const n = knock(T, k / 30); p.y -= n * 0.011; pitch -= n * 0.55; roll += n * 0.2 * (k % 4 === 1 ? 1 : -1); }
@@ -56,6 +59,12 @@ export function eye(T) {
 /** how far you have fallen */
 export const drop = (T) => { const a = Math.max(0, pf(T) - 90.5) / 30; return 0.5 * 25 * a * a; };
 
+/** what the eye is sharp on: the people, then, as you notice it, the puddle; after the drop, what lies below */
+export function focus(T) {
+  const g = pf(T), { p } = eye(Math.min(T, P0 + 3)), reach = Math.hypot(p.y, p.z);
+  return g < 95 ? lerp(6.6 - T * 0.9, reach, ease(44, 70, T * 30)) : reach + (g - 95) ** 2 * 0.25;
+}
+
 /** a shot's camera as a list the hub can read */
 export const frames = (from, count) => [...Array(count + 1)].map((_, f) => { const { p, q, fov } = eye((from + f) / 30); return { p: p.toArray(), q: q.toArray(), fov }; });
 
@@ -64,8 +73,9 @@ export function you(body, T) {
   const g = pf(T); if (g < 0) return { seen: false, cut: 0 };
   const a = clamp((g + 4) / 13), y0 = body.h('foot_l').y, s = a * a * (3 - 2 * a), still = ease(-2, 16, g), d = drop(T);
   const swing = vec(-0.10, y0 + 0.11 * Math.sin(Math.PI * a) ** 1.3 * (1 - a * 0.5), lerp(-0.62, 0.0, s)), lean = lerp(5, 17, ease(0, 30, g)), q = (x, y = 0, z = 0) => new THREE.Quaternion().setFromEuler(new THREE.Euler(x * Math.PI / 180, y * Math.PI / 180, z * Math.PI / 180, 'YXZ'));
+  const b = clamp((g - 9) / 12), sb = b * b * (3 - 2 * b); // the left foot comes up beside the right one
   const k = ease(90, 104, g), kick = Math.sin(T * 9) * k;
-  const feet = { l: { at: vec(0.10, y0 + 0.05 * k, -0.05 - 0.16 * k), pitch: 24 * k, yaw: 9 }, r: { at: swing.add(vec(0, 0.1 * k, 0.02 - 0.05 * k + 0.05 * kick)), pitch: lerp(lerp(35, -16, ease(0.1, 0.75, a)), 0, ease(0.93, 1, a)) + 18 * k, yaw: -8 } };
+  const feet = { l: { at: vec(0.10, y0 + 0.05 * k + 0.07 * Math.sin(Math.PI * b), lerp(-0.60, -0.05, sb) - 0.16 * k), pitch: 24 * k + 22 * (1 - sb), yaw: 9 }, r: { at: swing.add(vec(0, 0.1 * k, 0.02 - 0.05 * k + 0.05 * kick)), pitch: lerp(lerp(35, -16, ease(0.1, 0.75, a)), 0, ease(0.93, 1, a)) + 18 * k, yaw: -8 } };
   const pel = body.h('pelvis').clone().add(vec(0.02 * (1 - still), -0.02 - 0.03 * (1 - still) - 0.03 * k, lerp(-0.33, -0.03, still)));
   const arm = { ahead: 8 + 30 * k, out: 11 + 35 * k, bend: 24, curl: [0.3, 0.3, 0.35, 0.4, 0.45] };
   body.pose({ pelvis: { p: pel, q: q(3) }, feet, back: q(0), chest: q(lean), neck: q(lean + 14), head: q(lean + 30), arms: { l: { ...arm }, r: { ...arm, ahead: 4 + 34 * k } } });
