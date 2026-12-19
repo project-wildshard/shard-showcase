@@ -2,11 +2,13 @@
 // the clouds. It brings its own sky, so a shot lists { name: 'sky',
 // clouds: false } before it. options:
 //   near   f => 0..1   0 standing back, 1 bent over us
+//   reach  f => 1..0.7  their faces closer still
 //   eyes   f => [[lid, blaze] x 8] in the order of GODS; left out: shut
 //   gloom  f => 0..1   day to dark
 //   veil   f => 0..1.5 cloud round their waists
+//   bare   f => 0..1   how far the cloud has drawn off their faces by day
 //   up, fear   f => 0..1 how the people on the road take it; watchers: false
-//          leaves them out
+//          leaves them out; clear: names in the village to hide from this lens
 import * as THREE from 'three';
 import { hub } from '../../core/chunks.js';
 import { figure } from './figures.js';
@@ -48,7 +50,7 @@ void main(){
   vec3 c=base*(uLit*nl*.75+uShade*(.55+.45*N.y)*1.3)+uLit*edge*behind*.16*(1.-.45*uGloom);
   for(int i=0;i<5;i++){ if(uEyeAt[i].w<=0.) continue; vec3 e=(uEyeAt[i].xyz-vAt)/sqrt(uEyeAt[i].w); c*=1.-.78*exp(-dot(e.xy,e.xy)*.55)*step(0.,vAt.z-1.); }
   // what its own eyes throw on its own face
-  for(int i=0;i<5;i++){ if(uEyeAt[i].w<=0.||uOpen.y<=0.) continue; vec3 e=uEyeAt[i].xyz-vAt; float r=length(e*vec3(1.,1.,.8)); c+=uStone*vC*uTint*uOpen.y*uEyeAt[i].w*(2.6/(.5+r*r*.55))*(.55+.8*fine); }
+  for(int i=0;i<5;i++){ if(uEyeAt[i].w<=0.||uOpen.y<=0.) continue; vec3 e=uEyeAt[i].xyz-vAt; float r=length(e*vec3(1.,1.,.8)); c+=uStone*vC*uTint*uOpen.y*smoothstep(.08,.7,uOpen.x)*uEyeAt[i].w*(1.7/(.5+r*r*.6))*(.55+.8*fine); }
   if(vGlow>0.) c=mix(c,mix(uTint,vec3(1.,.9,.7),.35*smoothstep(1.4,3.,vGlow))*vGlow*vGlow*.34*(.25+1.5*pow(hubNoise3(vec3(vAt.x*1.4,vAt.y*.8-uT*3.4,vAt.z*1.4+uId)),1.6)),clamp(vGlow*2.,0.,1.));
   // the air: what is behind it shows through, more of it low down and far off, with mist drifting across
   vec3 d=-V; vec3 v=(uInv*vec4(d,0.)).xyz; vec2 uv=v.xy/max(-v.z,1e-3)/uHalf*.5+.5; vec3 air=textureLod(tBack,uv,5.5).rgb*.6+textureLod(tBack,uv,7.5).rgb*.4;
@@ -65,22 +67,23 @@ const EYE_FRAG = /* glsl */ `
 varying vec2 vE; varying vec3 vP; varying float vK; uniform vec3 uTint; uniform float uT,uId,uFix,uPass0; uniform vec2 uOpen,uGaze;
 #include <common>
 #include <hub_pars>
-void main(){ float o=uOpen.x; if(o<=.001) discard; vec2 e=vE; float lidU=sqrt(max(1.-e.x*e.x,0.)); float heavy=vK<.5?.9:.72; float top=vK>2.5?(abs(e.x)<.98?.7:0.):lidU*heavy, bot=vK>2.5?(abs(e.x)<.98?.82:0.):lidU*.84; float y=e.y+.05*(hubNoise(vec2(e.x*4.,uId*3.))-.5); if(y>top*o||y<-bot*o) discard;
+void main(){ float o=uOpen.x; if(o<=.001) discard; vec2 e=vE; float lidU=sqrt(max(1.-e.x*e.x,0.)); float heavy=vK<.5?.6+.12*e.x*e.x:.72; float top=vK>2.5?(abs(e.x)<.98?.7:0.):lidU*heavy, bot=vK>2.5?(abs(e.x)<.98?.82:0.):lidU*.84; float y=e.y+.05*(hubNoise(vec2(e.x*4.,uId*3.))-.5); if(y>top*o||y<-bot*o) discard;
+  if(vK>2.5&&o<.4&&abs(e.x)>.7) discard;
   if(uHubPass!=0){ gl_FragColor=hubPassOut(1.); return; }
   vec2 g=e-uGaze; float asp=vK>2.5?1.3:vK>1.5?1.45:vK>.5?1.75:1.12; vec2 q=vec2(g.x*asp,g.y); float r=length(q), a=atan(q.y,q.x);
   float fib=hubNoise(vec2(a*9.,r*3.-uT*.7))*.55+hubNoise(vec2(a*25.,r*2.))*.45; float iris=smoothstep(.98,.86,r); float shrink=mix(1.,.72,uFix);
   float pup=vK>2.5?length(vec2(g.x*1.75,g.y))/.5:vK>1.5?pow(pow(abs(q.x)/.66,3.)+pow(abs(q.y)/.24,3.),.333):vK>.5?length(q/vec2(.15+.05*abs(q.y),.95)):r/.36; pup/=shrink; float hole=smoothstep(.8,1.3,pup), rim=exp(-pow((pup-1.35)*2.6,2.));
-  vec3 hot=mix(uTint,vec3(1.,.97,.9),.3); float ember=smoothstep(1.,.3,r); vec3 c=uTint*(.22+1.5*fib*fib)*iris*(.55+.9*ember)*(vK>2.5?.25+.75*smoothstep(.1,.26,abs(fract(e.y*3.2)-.5)):1.)+hot*rim*1.25*iris+uTint*(vK>2.5?.03:.12)*(1.-iris); float lidS=smoothstep(0.,.3,min(top*o-y,y+bot*o)); c*=(.3+.7*lidS); c*=mix(.015,1.,hole); c+=uTint*.05;
-  gl_FragColor=vec4(c*uOpen.y*3.8,1.); }`;
+  vec3 hot=mix(uTint,vec3(1.,.97,.9),.3); float ember=smoothstep(1.,.3,r); vec3 c=uTint*(.13+1.75*fib*fib)*iris*(.55+.9*ember)*(vK>2.5?.25+.75*smoothstep(.1,.26,abs(fract(e.y*3.2)-.5)):1.)+hot*rim*1.25*iris+uTint*(vK>2.5?.006:.12)*(1.-iris); float lidS=smoothstep(0.,.3,min(top*o-y,y+bot*o)); c*=(.3+.7*lidS); c*=mix(.015,1.,hole); c+=uTint*(vK>2.5?.0:.05);
+  gl_FragColor=vec4(c*uOpen.y*3.1,1.); }`;
 
 // a fire the size of a hill: slow tongues, hot at the root, torn off at the top
 const FIRE_FRAG = /* glsl */ `
 varying vec2 vE; varying vec3 vP; varying float vK; uniform vec3 uTint; uniform float uT,uId,uGloom,uThin;
 #include <common>
 #include <hub_pars>
-void main(){ if(uHubPass!=0) discard; float x=vE.x*1.25,v=vE.y*.5+.5; float t=uT*.55+vK; float n=hubFbm(vec2(x*1.5+vK,v*2.1-t))*.9+hubNoise(vec2(x*4.+3.,v*5.-t*2.3))*.22; float lean=(hubNoise(vec2(v*1.4-t*.7,vK+9.))-.5)*v*1.3;
-  float body=1.05*pow(max(1.-v,0.),.62)*smoothstep(0.,.09,v+.02)-abs(x+lean)*(1.15+.3*v)+(n-.52)*(.35+1.5*v); float k=smoothstep(0.,.55,body); if(k<=.002) discard;
-  vec3 c=mix(vec3(1.,.16,.03),vec3(1.,.5,.1),smoothstep(.05,.5,k)); c=mix(c,vec3(1.,.83,.45),smoothstep(.45,1.,k)); gl_FragColor=vec4(c*k*mix(1.5,2.6,uGloom)*(1.-.4*uThin),1.); }`;
+void main(){ if(uHubPass!=0) discard; float x=vE.x*1.8,v=vE.y*.5+.5; float t=uT*.55+vK; float n=hubFbm(vec2(x*1.5+vK,v*2.1-t))*.9+hubNoise(vec2(x*4.+3.,v*5.-t*2.3))*.22; float lean=(hubNoise(vec2(v*1.4-t*.7,vK+9.))-.5)*v*1.3;
+  float body=1.05*pow(max(1.-v,0.),.62)*smoothstep(0.,.09,v+.02)-abs(x+lean)*(1.35+.5*v)+(n-.52)*(.6+2.2*v); float k=smoothstep(0.,.55,body); if(k<=.002) discard;
+  vec3 c=mix(vec3(1.,.16,.03),vec3(1.,.5,.1),smoothstep(.05,.5,k)); c=mix(c,vec3(1.,.72,.28),smoothstep(.45,1.,k)*(.35+.9*n)); float lick=smoothstep(.3,.75,hubFbm(vec2((x+lean)*3.2+vK,v*2.6-t*1.3))); gl_FragColor=vec4(c*k*(.16+1.15*lick*lick)*(1.15-.7*v)*mix(.95,.6,uGloom)*(1.-.4*uThin),1.); }`;
 
 export default {
   async build(scene, ctx) {
@@ -98,7 +101,7 @@ export default {
       const eg = new THREE.BufferGeometry(); eg.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); eg.setAttribute('aEye', new THREE.Float32BufferAttribute(e, 4)); eg.setIndex(ix);
       const lamp = new THREE.Mesh(eg, new THREE.ShaderMaterial({ uniforms, vertexShader: EYE_VERT, fragmentShader: EYE_FRAG, side: THREE.DoubleSide }));
       const parts = [body, lamp];
-      if (fires.length) { const fp = [], fe = [], fi = []; fires.forEach(([x, y, z, w, h], k) => { const n = fp.length / 3; for (const [u, v] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { fp.push(x + u * w * 1.25, y + (v * 0.5 + 0.5) * h, z); fe.push(u, v, k * 7.3 + id, 0); } fi.push(n, n + 1, n + 2, n, n + 2, n + 3); });
+      if (fires.length) { const fp = [], fe = [], fi = []; fires.forEach(([x, y, z, w, h], k) => { const n = fp.length / 3; for (const [u, v] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { fp.push(x + u * w * 1.8, y + (v * 0.5 + 0.5) * h, z); fe.push(u, v, k * 7.3 + id, 0); } fi.push(n, n + 1, n + 2, n, n + 2, n + 3); });
         const fg = new THREE.BufferGeometry(); fg.setAttribute('position', new THREE.Float32BufferAttribute(fp, 3)); fg.setAttribute('aEye', new THREE.Float32BufferAttribute(fe, 4)); fg.setIndex(fi);
         parts.push(new THREE.Mesh(fg, new THREE.ShaderMaterial({ uniforms, vertexShader: EYE_VERT, fragmentShader: FIRE_FRAG, side: THREE.DoubleSide, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor }))); }
       for (const m of parts) { m.frustumCulled = false; m.userData.sky = true; m.userData.maskSolid = true; m.name = g.zone; m.renderOrder = m === parts[2] ? -890 : -900; scene.add(m); }
@@ -115,12 +118,12 @@ export default {
       const day = { lit: [1.5, 1.26, 0.96], shade: [0.12, 0.17, 0.265], high: [0.045, 0.115, 0.3], low: [0.3, 0.39, 0.5], hot: [1.9, 1.45, 0.95] }, dark = { lit: [0.36, 0.4, 0.52], shade: [0.016, 0.022, 0.04], high: [0.01, 0.016, 0.036], low: [0.03, 0.04, 0.066], hot: [0.55, 0.6, 0.78] };
       for (const [k, q] of [['uLit', 'lit'], ['uShade', 'shade'], ['uHigh', 'high'], ['uLow', 'low'], ['uHot', 'hot']]) s[k].value.fromArray(mix3(day[q], dark[q], gloom));
       gods.forEach((g, i) => {
-        const [up, off, bent] = mix3(g.far, g.near, near), e = up * RAD, w = g.own; w.uHead.value.set(off * Math.cos(e), off * Math.sin(e), e, bent * e / FACE); w.uThin.value = lerp(0.44, 0.22, Math.max(gloom, near * 0.5));
+        const [up, off, bent] = mix3(g.far, g.near, near), e = up * RAD, w = g.own; const away = off * (o.reach?.(f) ?? 1); w.uHead.value.set(away * Math.cos(e), away * Math.sin(e), e, bent * e / FACE); w.uThin.value = lerp(lerp(0.46, 0.2, o.bare?.(f) ?? 0), 0.22, Math.max(gloom, near * 0.5));
         const [lid, fire, fix = 0] = lids?.[i] ?? [0, 0]; w.uOpen.value.set(lid, fire); w.uFix.value = fix; w.uGaze.value.set(0, 0);
         // where the eyes are, in the world: the face is square to us, so it lies flat across the line of sight
         const a = g.az * RAD, c = Math.cos(w.uRoll.value), d = Math.sin(w.uRoll.value), x0 = g.middle[0], y0 = g.middle[1] - 27.5, x = x0 * c - y0 * d, y = x0 * d + y0 * c + 27.5 - FACE, z = g.middle[2];
         const inward = y * Math.sin(e) + z * Math.cos(e), rise = y * Math.cos(e) - z * Math.sin(e), R = w.uHead.value.x - inward; P.set(Math.cos(a) * x + Math.sin(a) * R, w.uHead.value.y + rise, Math.sin(a) * x - Math.cos(a) * R).multiplyScalar(UNIT);
-        shapes.eye[i].set(P.x, P.y, P.z, fire * lid); P.normalize(); shapes.face[i].set(P.x, P.y, P.z, lerp(o.clear ?? 0.05, 0.22, lid));
+        shapes.eye[i].set(P.x, P.y, P.z, fire * lid); P.normalize(); shapes.face[i].set(P.x, P.y, P.z, lerp(0.03 + 0.13 * (o.bare?.(f) ?? 0), 0.22, Math.min(1, lid * 1.5)));
       });
     };
     // the light on the land: each sub-frame is lit by one lamp, the veiled sun or one god's eyes, so each throws its own true shadows
@@ -131,10 +134,11 @@ export default {
       for (const q of Object.keys(DARK)) L[q] = mix3(MOOD[q], DARK[q], g); L.light = look0.light;
       for (const [u, q] of [['uZenith', 'zenith'], ['uHorizon', 'horizon'], ['uHorizonSun', 'horizonSun'], ['uGlow', 'glow'], ['uBelow', 'below'], ['uBounce', 'bounce']]) hub[u].value.fromArray(L[q]);
       hub.uFloor.value.w = lerp(0.8, 0.25, g);
-      if (!lids0(f) || n < 24) { S.dir.copy(sun0.dir); S.color = mix3(sun0.color, [0.6, 0.7, 1], g); S.power = lerp(sun0.power * (o.sun ?? 0.6), 0.1, g); S.size = sun0.size; return; }
-      if (!own) { S.dir.copy(sun0.dir); S.color = [0.6, 0.7, 1]; S.power = 3 * lerp(sun0.power * (o.sun ?? 0.6), 0.1, g); S.size = 3; return; }
-      S.dir.set(shapes.eye[k].x, shapes.eye[k].y, shapes.eye[k].z).normalize(); S.color = [...GODS[k].color]; S.power = 12 * (o.throw ?? 0.1) * shapes.eye[k].w; S.size = 1.4;
+      if (g < 0.2 || !lids0(f) || n < 24) { S.dir.copy(sun0.dir); S.color = mix3(sun0.color, [0.6, 0.7, 1], g); S.power = lerp(sun0.power * (o.sun ?? 0.55), 0.1, g); S.size = sun0.size; return; }
+      if (!own) { S.dir.copy(sun0.dir); S.color = [0.6, 0.7, 1]; S.power = 3 * lerp(sun0.power * (o.sun ?? 0.55), 0.1, g); S.size = 3; return; }
+      S.dir.set(shapes.eye[k].x, shapes.eye[k].y, shapes.eye[k].z).normalize(); S.color = [...GODS[k].color]; S.power = 12 * (o.throw ?? 2) * shapes.eye[k].w / (1 + 1.3 * shapes.eye.reduce((q, w) => q + w.w, 0)); S.size = 1.4;
     };
+    for (const name of o.clear ?? []) scene.parent.traverse((m) => { if (m.name === name) m.visible = false; }); // things of the village that would stand too near the lens
     const lids0 = (f) => o.eyes && o.eyes(f).some((q) => q[0] > 0);
     const crowd = o.watchers === false ? null : await watchers(scene, ctx);
     return { gods, set, lamps, crowd, paint: sky.paint, uniforms: s, eye: shapes.eye, tint: shapes.tint };

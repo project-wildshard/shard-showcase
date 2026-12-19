@@ -102,12 +102,12 @@ const make = {
     // the crown: tower cranes, one of them snapped
     const crane = (x, z, h, jib, dir, broken) => { const y0 = 35, top = [x + dir * 0.25, y0 + h, z]; lattice(m, [x, y0 - 0.6, z], top, 0.72, C, Math.round(h * 1.3)); if (broken) { lattice(m, top, [top[0] + dir * 2, top[1] - 2.2, z + 0.4], 0.6, C, 4, 0.4); return; }
       const t = [top[0], top[1] + 1.5, z], e = [top[0] + dir * jib, top[1] + 0.5, z], k = [top[0] - dir * jib * 0.38, top[1] + 0.1, z]; lattice(m, top, e, 0.55, C, Math.round(jib * 1.4), 0.5); lattice(m, top, k, 0.55, C, 4); m.beam(top, t, 0.3, 0.3, C); m.beam(t, e, 0.1, 0.1, C); m.beam(t, k, 0.1, 0.1, C); m.box(k[0], k[1] - 0.5, z, 0.6, 0.65, 0.5, C);
-      const hx = top[0] + dir * jib * 0.8, l = 1.2 + h * 0.28; m.beam([hx, top[1] + 0.3, z], [hx, top[1] - l, z], 0.09, 0.09, C); m.box(hx, top[1] - l - 0.45, z, 0.55, 0.45, 0.5, C, { bevel: 0.05 }); m.box(top[0], top[1] + 1.7, z, 0.16, 0.16, 0.16, C, { extra: 1 }); };
+      const hx = top[0] + dir * jib * 0.8, l = 1.2 + h * 0.28; m.beam([hx, top[1] + 0.3, z], [hx, top[1] - l, z], 0.09, 0.09, C); m.box(hx, top[1] - l - 0.45, z, 0.55, 0.45, 0.5, C, { bevel: 0.05 }); m.box(top[0], top[1] + 1.7, z, 0.1, 0.1, 0.1, C, { extra: 0.9 }); };
     crane(-3.4, 0, 4.4, 5.6, -1); crane(-1.1, -0.8, 7.6, 5, -1); crane(1.5, 0.2, 5.8, 6.4, 1); crane(3.6, -0.4, 3.2, 4.6, 1, true); crane(3.9, 0.8, 2.4, 5, 1);
     // arms: booms, jointed, ending in hooks and claws, two a side and one from the back
     const boom = (a, b, c, hook) => { m.box(...a, 1.3, 1.3, 1.3, DIM, { bevel: 0.2 }); lattice(m, a, b, 1.5, C, 7); m.box(...b, 1, 1, 1, DIM, { bevel: 0.2 }); lattice(m, b, c, 1.15, C, 7, 0.6); m.box(...c, 0.6, 0.6, 0.6, C); if (hook) { const y = c[1] - hook; m.beam(c, [c[0], y, c[2]], 0.14, 0.14, C); m.box(c[0], y - 1.2, c[2], 1.5, 1.1, 1.2, C, { bevel: 0.1 }); } else for (const s of [-1, 0, 1]) limb(m, [[c[0] + s * 0.4, c[1], c[2], 0.28], [c[0] + s * 1.5, c[1] - 1.1, c[2] + 0.4, 0.26], [c[0] + s * 0.9, c[1] - 2.6, c[2] + 0.5, 0.05]], { sides: 6, steps: 4 }); };
     boom([12.5, 23, 0], [17.4, 30, 1], [13.6, 37, 4], 4.2); boom([-12, 22, 0], [-14.8, 15.5, 2], [-11.6, 22.5, 6]); boom([-10.4, 24, -2], [-13.6, 27, 0], [-9.6, 18.5, 5]); boom([11.5, 19, 1], [17, 14.5, 3], [13.5, 21.5, 7]);
-    for (let i = 0; i < 18; i++) m.box(r.range(-8, 8), r.range(10, 24), 4.2, 0.22, 0.13, 0.2, C, { extra: 0.8 });
+    for (let i = 0; i < 12; i++) m.box(r.range(-8, 8), r.range(14, 24), 4.2, 0.12, 0.07, 0.2, C, { extra: 0.6 });
     return { eyes: [{ at: [1.9, 32.1, 3.75], w: 1.4, h: 0.82, kind: 3, roll: 0.16 }, { at: [-1.95, 31.6, 3.75], w: 1.25, h: 0.78, kind: 3, roll: -0.16 }] };
   },
 
@@ -115,13 +115,13 @@ const make = {
   'signal-dunes'(m, r) {
     const rock = (x, y, z, a, b, c, seed, col = C) => lump(m, [x, y, z], [a, b, c], (d) => { const f = 1 / (abs(d[0]) ** 3.2 + abs(d[1]) ** 3.2 + abs(d[2]) ** 3.2) ** (1 / 3.2); return f * 0.88 * craggy(seed, 0.13)(d) * (1 + 0.012 * sin(d[1] * 11 + 3 * noise2(d[0] * 2, seed))); }, col, 80);
     rock(0.5, 2.4, -1, 8.6, 4, 7, 1); rock(-0.9, 10.2, -1, 6.6, 3, 6, 2); rock(0.9, 16.2, -0.6, 7.6, 2.5, 5.6, 3); rock(-0.2, 22.9, -0.2, 9.2, 3.3, 5, 5); // body
-    rock(0.3, 27.2, 0.4, 2.5, 0.62, 2.2, 6); rock(0, 31, 0.6, 4.7, 2.9, 3.6, 7); rock(-0.5, 34.95, 0.2, 5.6, 0.72, 3.8, 8); rock(0.4, 36.6, 0, 3.1, 0.55, 2.6, 9); // neck, face, brow, cap
+    m.stone(0.3, 27.1, 0.4, 3, 0.7, 2.6, C, { seed: 6, detail: 3, sharp: 0.7 }); rock(0, 31, 0.6, 4.7, 2.9, 3.6, 7); m.stone(-0.5, 34.8, 0.4, 6.8, 1, 4.8, C, { seed: 8, detail: 3, sharp: 0.7 }); m.stone(0.4, 36.5, 0, 3.8, 0.75, 3.2, C, { seed: 9, detail: 3, sharp: 0.7 }); // neck, face, brow, cap
     for (const s of [-1, 1]) { rock(s * 11.8, 21.4, 0.5, 2, 2.5, 2, 11 + s); rock(s * 13, 15.8, 2, 1.8, 2.4, 1.8, 14 + s); rock(s * 12, 10.6, 4.4, 2.1, 1.9, 1.8, 17 + s); for (let k = 0; k < 4; k++) rock(s * (10.2 + k * 1.15), 7.2 - 0.5 * abs(k - 1.5), 5.4, 0.46, 1.1, 0.5, 20 + k * 3 + s); }
     // the fire: a bowl, and tongues of flame
     m.tube([[0.4, 37.1, 0, 1.2], [0.4, 38, 0, 2.3], [0.4, 38.15, 0, 2]], 22, DIM);
     // what its halo was: slabs, in a broken round, tumbling
     for (let i = 0; i < 46; i++) { const a = i / 46 * TAU + r.range(-0.05, 0.05); if (a > 4 && a < 5.5) continue; const R = 10.6 + r.range(-0.8, 0.9) + (i % 7 === 0 ? 1.6 : 0), s = r.range(0.35, 1.05); m.stone(cos(a) * R, 33 + sin(a) * R * 0.92, -2.5 + r.range(-1, 1), s * 1.2, s * 0.8, s, C, { seed: i * 2.1, detail: 2, sharp: 1.1 }); }
-    return { eyes: [{ at: [0, 31, 4.15], w: 2, h: 1.25, kind: 0, roll: 0 }], fires: [[0.4, 37.4, 0.5, 2.7, 8.6]] };
+    return { eyes: [{ at: [0, 31, 4.15], w: 2, h: 1.25, kind: 0, roll: 0 }], fires: [[0.4, 37.4, 0.5, 1.7, 5.4]] };
   },
 
   // the brim of a hat as wide as a town, cracked, and a railway that goes nowhere round it
@@ -133,13 +133,13 @@ const make = {
     sheet(m, 44, 12, (u, v) => { const a = u * PI; return [cos(a) * mix(3.5, 1.1, v ** 2), mix(30.2, 25.4, v) + 0.25 * sin(u * 25), 0.6 + sin(a) * mix(3.4, 3, v) + 0.12 * sin(u * 40 + v * 4)]; }, C, { round: false }); // a cloth over the mouth
     // hat: brim, dented crown like a mesa, a piece gone out of it
     const edge = (a) => 1 + 0.035 * noise2(cos(a) * 3, sin(a) * 3) - 0.34 * Math.exp(-(((a - 5.35 + TAU) % TAU) ** 2) / 0.012);
-    for (const [dy, c] of [[0, C], [-0.35, DIM]]) sheet(m, 170, 14, (u, v) => { const a = u * TAU, R = mix(2.6, 11.6, v) * (v > 0.5 ? mix(1, edge(a), (v - 0.5) * 2) : 1), x = cos(a) * R, z = -sin(a) * R * 0.66; return [x, 33.2 + dy + 0.035 * max(0, abs(x) - 3) ** 2 * (0.8 + 0.2 * sin(a)) - 0.05 * max(0, z) * v * 2.4, z + 0.4]; }, c);
+    for (const [dy, c] of [[0, C], [-0.35, DIM]]) sheet(m, 170, 14, (u, v) => { const a = u * TAU, R = mix(2.6, 11.6, v) * (v > 0.5 ? mix(1, edge(a), (v - 0.5) * 2) : 1), x = cos(a) * R, z = -sin(a) * R * 0.66; return [x, 33.6 + dy + 0.035 * max(0, abs(x) - 3) ** 2 * (0.8 + 0.2 * sin(a)) + 0.36 * z, z + 0.4]; }, c);
     sheet(m, 90, 34, (u, v) => { const a = u * TAU, y = mix(33, 40.6, v), w = mix(4.3, 3.1, v) * (1 + 0.05 * noise2(cos(a) * 4, v * 7)) * (v > 0.93 ? mix(1, 0, (v - 0.93) / 0.07) : 1) * (1 + 0.03 * sin(v * 40)), x = cos(a) * w; return [x, y - 1.5 * ease(0.55, 1, v) * Math.exp(-x * x * 0.8) + 0.3 * noise2(x, a), 0.3 - sin(a) * w * 0.8]; }, C);
     m.tube([[0, 33.7, 0.3, 4.45], [0, 34.7, 0.3, 4.3]], 40, PALE);
     // the line: out of the coat, round the head, over the top, and off into nothing
     const way = (t) => { const a = -2.5 + t * 7.6, R = 12.8 + 1.7 * sin(t * 9) + t * 2.4; return [cos(a) * R, 31 + sin(a) * R * 0.62 + t * 4.5, -3.4 + 5.6 * sin(a * 0.5 + 0.4)]; }, n = 190;
     for (let i = 0; i < n; i++) { const p = way(i / n), q = way((i + 1.06) / n), d = hypot(q[0] - p[0], q[1] - p[1]) || 1, nx = -(q[1] - p[1]) / d, ny = (q[0] - p[0]) / d; for (const s of [-0.48, 0.48]) m.beam([p[0] + nx * s, p[1] + ny * s, p[2]], [q[0] + nx * s, q[1] + ny * s, q[2]], 0.17, 0.2, C); if (i % 2 === 0) m.beam([p[0] - nx * 0.8, p[1] - ny * 0.8, p[2]], [p[0] + nx * 0.8, p[1] + ny * 0.8, p[2]], 0.2, 0.16, DIM); if (i % 9 === 4) lattice(m, p, [p[0] * 0.8, p[1] - 4 - 2 * r(), p[2] - 1], 0.6, DIM, 5, 0.6); }
-    for (let k = 0; k < 9; k++) { const p = way(0.6 + k * 0.0165), q = way(0.6 + (k + 0.86) * 0.0165); m.beam(p, q, 1.15, 1.3, k ? C : DIM, { bevel: 0.12 }); if (k < 8) m.box((p[0] + q[0]) / 2, (p[1] + q[1]) / 2, p[2] + 0.7, 0.3, 0.2, 0.06, C, { extra: 1.3 }); }
+    for (let k = 0; k < 9; k++) { const p = way(0.6 + k * 0.0165), q = way(0.6 + (k + 0.86) * 0.0165); m.beam(p, q, 1.15, 1.3, k ? C : DIM, { bevel: 0.12 }); if (k < 8) m.box((p[0] + q[0]) / 2, (p[1] + q[1]) / 2, p[2] + 0.7, 0.16, 0.12, 0.06, C, { extra: 0.6 }); }
     arm(m, [-10, 22.4, 0], [-15.4, 17, 2.4], [-13, 24, 6], [0.5, 1, 0.2], 1.1, { r: 1.25, seed: 5 });
     return { eyes: [{ at: [1.45, 31.5, 3.3], w: 1.15, h: 0.46, kind: 1, roll: -0.24 }, { at: [-1.45, 31.5, 3.3], w: 1.15, h: 0.46, kind: 1, roll: 0.24 }] };
   },
@@ -155,9 +155,9 @@ const make = {
     for (const s of [-1, 1]) { wing(s, [s * 3, 25, -1.6], 0.5, 17, 24, 2, 1.15); wing(s, [s * 4.4, 22.4, -1], 0.02, 19, 26, 3, 0.45); wing(s, [s * 3.4, 18, -0.4], -0.55, 14, 19, 4, -0.5); }
     sheet(m, 70, 54, (u, v) => { const a = u * TAU, y = mix(26.8, 35.4, v), w = 2.7 * Math.sqrt(max(0, 1 - ((y - 31.8) / (y < 31.8 ? 5.2 : 3.7)) ** 2)), f = -sin(a); return [cos(a) * w, y, 0.6 + f * w * 0.9 + (f > 0 ? 1.7 * Math.exp(-((cos(a) * 2.6) ** 2) - ((y - 29.6) / 1.6) ** 2) : 0)]; }); // a smooth mask
     sheet(m, 26, 22, (u, v) => { const a = PI * (0.5 + (u - 0.5) * 0.34), l = mix(3.1, 8.6 - 9 * (u - 0.5) ** 2 - (0.9 * abs(sin(u * PI * 5))), v); return [cos(a) * l, 32 + sin(a) * l, 1.2 - v * 1.4 + 0.2 * sin(u * 31)]; }, PALE, { round: false }); // a fan of a crest
-    for (const s of [-1, 1]) { m.tube([[s * 0.2, 31.2, 3.9, 0.42], [s * 1.7, 33.1, 3, 0.4], [s * 3.4, 35.4, 1, 0.3], [s * 5, 38.2, -0.6, 0.04]], 10, PALE); }
+    for (const s of [-1, 1]) { m.tube([[s * 0.35, 33.5, 3.1, 0.3], [s * 1.9, 33.9, 2.7, 0.42], [s * 3.6, 35.6, 1, 0.34], [s * 5.4, 38.4, -0.6, 0.04]], 10, PALE); }
     const cut = [[0.25, 1.5], [1.75, 2.5], [2.8, 4.05], [4.35, 5.3], [5.5, 6.2]]; cut.forEach(([a, b], k) => { const x = k % 2 ? 0.8 : -0.4, y = 32.2 + (k === 1 ? 1.5 : k === 3 ? -1.2 : 0.2); arc(m, [x, y, -2.4], 7.6, a, b, 0.85, 0.5, PALE); arc(m, [x, y, -2.7], 8.7, a + 0.06, b - 0.1, 0.22, 0.3, PALE, 0.35); for (let i = 0; i < (b - a) * 5.5; i++) { const q = a + 0.1 + i / 5.5; m.tilt([0, 0, 0], () => m.beam([x + cos(q) * 8, y + sin(q) * 8, -2.4], [x + cos(q) * 9.7, y + sin(q) * 9.7, -2.4], 0.34, 0.3, PALE)); } });
-    return { eyes: [{ at: [1.18, 32.2, 2.95], w: 0.98, h: 0.58, kind: 0, roll: 0.22 }, { at: [-1.18, 32.2, 2.95], w: 0.98, h: 0.58, kind: 0, roll: -0.22 }, { at: [0, 34, 2.45], w: 0.52, h: 0.62, kind: 0, roll: 1.57 }] };
+    return { eyes: [{ at: [1.36, 31.9, 2.95], w: 1.25, h: 0.85, kind: 0, roll: -0.34 }, { at: [-1.36, 31.9, 2.95], w: 1.25, h: 0.85, kind: 0, roll: 0.34 }] };
   },
 
   // a shell for a skull, arms for a beard, and more eyes than it needs

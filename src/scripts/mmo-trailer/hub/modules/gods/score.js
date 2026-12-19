@@ -37,5 +37,21 @@ export function blaze(zone, f) {
   const all = f > ALL ? 0.5 * Math.exp(-(f - ALL) / 9) + 0.35 * smooth(FIX, FIX + 4, f) : 0;
   return smooth(1, 8, t) * (1 + 0.9 * Math.exp(-Math.max(0, t - 7) / 7) + all);
 }
+/** how far they have bent over us: a slow lean, then a lunge once their eyes have found us */
+export const lean = (f) => 0.72 + 0.26 * f / 108;
+export const reach = (f) => 1 - 0.05 * smooth(ALL, ALL + 10, f) - 0.15 * smooth(FIX - 4, 118, f); // how much nearer their faces come
+const buzz = (f, k) => Math.sin(f * 2.31 + k * 5.1) * 0.6 + Math.sin(f * 3.77 + k * 1.7) * 0.4;
+/** the ground shakes as each eye opens, and hardest when they all do: degrees, for axis k */
+export const quake = (f, k) => [...new Set(Object.values(OPENS))].reduce((a, t) => a + (f > t ? (t === ALL ? 0.42 : 0.13) * smooth(0, 3, f - t) * Math.exp(-(f - t) / 9) : 0), 0.05 * smooth(FIX, 108, f)) * buzz(f, k);
+
+/** a camera file's frames: the lens lies in the north road and looks `up` degrees, `side` degrees off north */
+export function lens(n, at) {
+  return Array.from({ length: n }, (_, f) => {
+    const { p, up, side = 0, roll = 0, fov } = at(f), a = up * Math.PI / 360, b = -side * Math.PI / 360, c = roll * Math.PI / 360;
+    const [sa, ca, sb, cb, sc, cc] = [Math.sin(a), Math.cos(a), Math.sin(b), Math.cos(b), Math.sin(c), Math.cos(c)]; // turn, then tilt, then roll
+    return { p, fov, q: [sa * cb * cc + ca * sb * sc, ca * sb * cc - sa * cb * sc, ca * cb * sc - sa * sb * cc, ca * cb * cc + sa * sb * sc] };
+  });
+}
+export const ROAD = [0.15, 0.5, -5.2];
 /** how dark the sky is */
 export const gloom = (f) => 0.35 + 0.65 * smooth(0, 26, f);

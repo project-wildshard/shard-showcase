@@ -64,7 +64,7 @@ const SHAFT = /* glsl */ `${PARS}
 uniform sampler2D tBack,tShape; uniform mat4 uInv; uniform float uBeam;
 vec2 at(vec3 d){ vec3 v=(uInv*vec4(d,0.)).xyz; return v.xy/max(-v.z,1e-3)/uHalf*.5+.5; }
 void main(){ vec3 d=look(); vec3 v=(uInv*vec4(uSunAt,0.)).xyz; float on=smoothstep(.02,.3,-v.z); vec3 c=vec3(0.);
-  if(on>0.){ vec2 s=at(uSunAt); float j=hubHash(gl_FragCoord.xy); vec2 to=(s-vUv); float w=0.; for(int i=0;i<52;i++){ float k=(float(i)+j)/52.; vec2 q=vUv+to*k*.9; float g=1.-k*.75; vec3 b=texture2D(tBack,clamp(q,0.,1.)).rgb*(1.-texture2D(tShape,clamp(q,0.,1.)).r); float l=max(b.r,max(b.g,b.b)); c+=b*smoothstep(.45,1.8,l)*g; w+=g; } c*=on/w; }
+  if(on>0.){ vec2 s=at(uSunAt); float j=hubHash(gl_FragCoord.xy); vec2 to=(s-vUv); float w=0.; for(int i=0;i<52;i++){ float k=(float(i)+j)/52.; vec2 q=vUv+to*k*.9; float g=1.-k*.75; w+=g; vec2 in2=smoothstep(vec2(0.),vec2(.1),q)*smoothstep(vec2(0.),vec2(.1),1.-q); g*=in2.x*in2.y; if(g<=0.) continue; vec3 b=texture2D(tBack,q).rgb*(1.-texture2D(tShape,q).r); float l=max(b.r,max(b.g,b.b)); c+=b*smoothstep(.45,1.8,l)*g; } c*=on/w*exp(-1.1*length(to*vec2(1.6,1.))); }
   vec3 e=vec3(0.);
   for(int k=0;k<8;k++){ float p=uEye[k].w; if(p<=.001) continue; vec3 f=normalize(uEye[k].xyz); float ca=dot(d,f), an=acos(clamp(ca,-1.,1.)); vec3 u=normalize(cross(f,vec3(.01,1.,.02))),w=cross(f,u); float th=atan(dot(d,w),dot(d,u));
     float ray=hubNoise(vec2(th*2.3+float(k)*9.,uT*.3+float(k)))*.72+hubNoise(vec2(th*7.+float(k)*5.,uT*.5))*.28; ray=smoothstep(.42,.95,ray);
