@@ -29,11 +29,11 @@ export default function walkIn(root, ctx) {
   };
   const pose = (f) => { now = f; walk(body, w, f / 30); };
   const was = new History(g, pose, A, B), lag = trail((f) => { pose(f); return V(0, 0.12, 0).add(body.p.head).applyMatrix4(body.world); }, A, B, { most: 0.12 });
-  const off = new Drift(root, g, was, r, { count: 1500, size: 0.0019, life: 1.5, wind: [0.2, -0.09], rise: 0.12 }), lamp = new THREE.PointLight(0xffc37a, 1.1, 4), pool = new Pool(root, ctx.heightAt), alone = ctx.options.holdout; root.add(lamp);
+  const off = new Drift(root, g, was, r, { count: 700, size: 0.0018, life: 1.5, wind: [0.2, -0.09], rise: 0.12 }), lamp = new THREE.PointLight(0xffc37a, 1.1, 4), pool = new Pool(root, ctx.heightAt, { cover: 0.55, warm: 0.8, reach: 1.5 }), alone = ctx.options.holdout; root.add(lamp);
   return { update(f) {
     pose(f); const eye = ctx.camera(f).p, k = clamp((turn(f) - 60) / 30), woman = V(-55, ctx.heightAt(-55, 67.3) + 1.5, 67.3), near = clamp((turn(f) - 12) / 14), far = body.where('head').add(V(WALK.dir[0] * 12, -1, WALK.dir[1] * 12)), look = far.lerp(woman, near).lerp(eye, k);
     g.settle({ t: f / 30, look, lag: lag(f), pulse: Math.sin(f / 30 * 2.2), face: { blink: lids(f), smile: glad(f), browIn: 0.3, part: 0.2 } });
-    g.cast(ctx.sample); off.update(f); const at = g.heart(); lamp.position.copy(at); pool.update(at.x, at.z, 0.13);
-    if (alone) { const e = 0.5, h = ctx.heightAt, up = V(h(at.x - e, at.z) - h(at.x + e, at.z), 2 * e, h(at.x, at.z - e) - h(at.x, at.z + e)).normalize(); g.shadeOn(root, V(at.x, h(at.x, at.z), at.z), up, ctx.sun.dir); }
+    g.cast(ctx.sample); off.update(f); const at = g.heart(); lamp.position.copy(at); pool.update(at.x, at.z, 1.0);
+    if (alone) { const e = 0.5, h = ctx.heightAt, up = V(h(at.x - e, at.z) - h(at.x + e, at.z), 2 * e, h(at.x, at.z - e) - h(at.x, at.z + e)).normalize(); g.shadeOn(root, V(at.x, h(at.x, at.z), at.z), up, ctx.sun.dir, 0.24); }
   } };
 }
