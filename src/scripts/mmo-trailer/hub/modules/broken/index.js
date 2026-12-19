@@ -102,7 +102,7 @@ function crack(root) {
   const on = (x, z) => heightAt(x, z) + 0.10;
   add(strip((x, z, w, nx, nz, e) => [x + nx * e * (w * 0.5 + 0.35), on(x + nx * e * w * 0.5, z + nz * e * w * 0.5), z + nz * e * (w * 0.5 + 0.35)]), { polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -40 }, `
       float half_=vP.z*.5+.35, q=abs(vP.y)*half_, rag=(hubNoise(vec2(vP.x*1.7,vP.y*.6+3.))-.5)*.5+(hubNoise(vec2(vP.x*5.1,vP.y+8.))-.5)*.22, open=vP.z*.5-q+rag*min(vP.z,1.);
-      float a=smoothstep(-.12,.02,open); if(a<=0.) discard; float wall=smoothstep(.0,.5*vP.z,open), deep=pow(wall,3.)*smoothstep(.35,.85,hubNoise(vec2(vP.x*.35,uHubTime*.4))); vec3 c=mix(vec3(.12,.075,.045),vec3(.018,.02,.024),smoothstep(0.,.35,wall))*(.6+hubNoise(vW.xz*6.))+vec3(.05,.40,.46)*deep; gl_FragColor=vec4(c*a,a);`, 3);
+      float a=smoothstep(-.12,.02,open); if(a<=0.) discard; float wall=smoothstep(.0,.5*vP.z,open), deep=pow(wall,8.)*smoothstep(.45,.9,hubNoise(vec2(vP.x*.35,uHubTime*.4))); vec3 c=mix(vec3(.15,.092,.052),vec3(.012,.012,.014),smoothstep(0.,.35,wall))*(.6+hubNoise(vW.xz*6.))+vec3(.03,.20,.23)*deep; gl_FragColor=vec4(c*a,a);`, 3);
 }
 
 /** light out of the gap: sheets of it along the tear, one behind the other */
