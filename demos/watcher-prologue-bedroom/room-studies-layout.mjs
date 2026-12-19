@@ -231,10 +231,43 @@ export function buildStudyLayout(T, room, p, i){
   b('One shallow stationery drawer, not a second pedestal',.57,.104,.48,1.564,.662,-.102,trim,room,.004);
   b('Stationery drawer flush face',.019,.092,.46,1.269,.664,-.102,wood,room,.004);
   b('Floating desk back stretcher',.045,.059,2.48,2.067,.57,-.451,iron,room,.003);
+ }else if(i===0){
+  const graphite=mat(0x384352,.48,{metalness:.32}),feet=mat(0x222a33,.92);
+  b('Urban graphite desk | thin painted-plywood slab',.826,.034,2.56,1.681,.761,-.446,graphite,room,.005);
+  b('Exposed amber laminate surface',.82,.013,2.553,1.679,.776,-.445,trim,room,.002);
+  for(const z of [-1.59,.70]){
+   // Long punched corner posts and open floor, rather than a wooden cabinet at each end.
+   for(const x of [1.314,2.026]){
+    b('Urban square-section folded steel leg',.034,.697,.040,x,.382,z,graphite,room,.004);
+    b('Rubber vibration isolator',.048,.021,.049,x,.023,z,feet,room,.005);
+   }
+   for(const y of [.693,.19])b('Urban end frame welded cross tube',.73,.031,.035,1.668,y,z,graphite,room,.004);
+  }
+  b('Urban floating steel drawer casing',.62,.275,.531,1.713,.562,.365,graphite,room,.008);
+  for(let j=0;j<2;j++){
+   const y=.500+j*.123;
+   b('Industrial shadow-gap drawer front',.024,.108,.492,1.387,y,.365,graphite,room,.006);
+   b('Bright pressed drawer inlay',.012,.031,.18,1.371,y+.013,.365,feet,room,.004);
+  }
+  b('Under-desk rear cable chase',.077,.088,2.19,2.018,.633,-.48,graphite,room,.007);
+ }else if(i===2){
+  const ash=mat(0xd3ae8d,.74,{map:woodTex}),panel=mat(0xbeadbc,.83);
+  const top=new T.Shape();
+  top.moveTo(1.36,-1.727);top.lineTo(2.099,-1.727);top.lineTo(2.099,.838);top.lineTo(1.504,.838);
+  top.quadraticCurveTo(1.26,.838,1.26,.632);top.lineTo(1.26,-1.499);top.quadraticCurveTo(1.26,-1.711,1.36,-1.727);
+  const g=new T.ExtrudeGeometry(top,{depth:.04,bevelEnabled:true,bevelSegments:3,steps:1,bevelSize:.006,bevelThickness:.006,curveSegments:20});
+  g.rotateX(Math.PI/2);
+  solid('Lavender rounded-end writing desk',g,ash,0,.766,0);
+  for(const z of [-1.39,.575])for(const x of [1.384,1.972]){
+   const v=x-1.68,w=z+.43;post('Lavender tapered splayed dowel',[x+v*.16,.016,z+w*.065],[x,.744,z],.018,ash);
+  }
+  b('Pale floating stationery drawer',.57,.143,.503,1.72,.670,.420,panel,room,.020);
+  b('Rounded lip grip on stationery drawer',.022,.025,.242,1.427,.669,.42,ash,room,.009);
+  b('Lavender thin rear apron',.035,.122,1.99,2.018,.699,-.452,ash,room,.015);
  }else{
-  b('Solid wood desk top',.83,.055,2.57,1.681,.746,-.446,wood,room,n);
+  b('Crafted solid assembled oak top',.83,.055,2.57,1.681,.746,-.446,wood,room,n);
   for(const z of [-1.34,.552]){
-   b('Desk cabinet frame',.738,.68,.66,1.719,.351,z,trim,room,n);
+   b('Crafted cabinet frame',.738,.68,.66,1.719,.351,z,trim,room,n);
    for(let q=0;q<4;q++){
     const y=.127+q*.150;
     b('Dovetail drawer face',.024,.136,.609,1.337,y,z,wood,room,n*.7);
@@ -389,25 +422,68 @@ export function buildStudyLayout(T, room, p, i){
   const z=-.97+j*.012,x=1.63+j*.025;
   const o=b('Desk stack school book',.207,.016,.259,x,.778+j*.020,z,books[(j*3+i)%books.length],room,.002);o.rotation.y=.13*j;
  }
- // Four chair construction treatments, not just a palette swap.
- const chair=new T.Group();chair.position.set(.92,0,-.02);chair.rotation.y=-Math.PI/2-.17;room.add(chair);
- const chairFrame=i===1?trim:rail,seat=mat(p.chair,.98,{map:fabric});
- const seatY=.434,seatW=i===1?.444:.418,backAngle=i===2?.19:.10;
- const slant=i===0?.05:i===1?.032:.070;
- for(const x of [-.17,.17])for(const z of [-.154,.14])post('Chair leg',[x,.021,z],[x*.89,seatY,x*x+z*.79],i===1?.015:.011,chairFrame,chair).position.x+=x*slant;
- b('Jointed seat plate',seatW,.043,.397,0,.417,0,wood,chair,i===1?.023:.011);
- const pad=b('Piped woven chair pad',seatW-.025,i===1?.057:.044,.365,0,.458,-.014,seat,chair,.021);
- if(i===0||i===2){
-  const stripe=mat(i===0?0xd0c7a3:0xa68bb5,.98,{map:fabric});
-  for(const x of [-.129,.101,.127])b('Woven seat textile stripe',i===0?.019:.008,.001,.31,x,.481,-.012,stripe,chair,.0004);
+ // Four chair silhouettes drawn as separate furniture, in a matched footprint.
+ const chair=new T.Group();chair.name=['Swivel task chair','Spindle side chair','Shell writing chair','Pressed school chair'][i];
+ chair.position.set(.92,0,-.02);chair.rotation.y=-Math.PI/2-[.29,.11,.23,.17][i];room.add(chair);
+ const woven=mat(p.chair,.88,{map:i===1||i===2?fabric:null});
+ const alloy=mat(0x374454,.49,{metalness:.27}),black=mat(0x272432,.90),ash=mat(0xd0ab87,.77,{map:woodTex});
+ const prof=(name,path,depth,x,y,z,m,edge=.011)=>{
+  const shape=new T.Shape();path(shape);
+  const g=new T.ExtrudeGeometry(shape,{depth,bevelEnabled:true,bevelThickness:edge,bevelSize:edge,bevelSegments:3,curveSegments:16});
+  return solid(name,g,m,x,y,z,chair);
+ };
+ const round=(name,w,d,x,y,z,m,r)=>solid(name,new T.CylinderGeometry(w,w,d,r),m,x,y,z,chair);
+ if(i===0){
+  round('Swivel lift cylinder',.028,.287,0,.267,0,alloy,14);
+  round('Task chair wheel hub',.057,.048,0,.098,0,black,12);
+  for(let j=0;j<5;j++){
+   const a=j*2*Math.PI/5+.23,x=Math.sin(a)*.212,z=Math.cos(a)*.212;
+   post('Five-arm caster spar',[0,.103,0],[x,.063,z],.016,alloy,chair);
+   const wheel=round('Inset rubber caster',.034,.021,x,.037,z,black,12);wheel.rotation.z=Math.PI/2;wheel.rotation.y=a;
+  }
+  b('Molded seat frame on lift',.427,.047,.391,0,.426,-.027,black,chair,.029);
+  b('Olive molded seat fabric',.403,.058,.364,0,.464,-.031,woven,chair,.028);
+  for(const x of [-.169,.169])post('Exposed task-chair rear steel strut',[x,.415,.12],[x,.630,.191],.014,alloy,chair);
+  const back=prof('Squared upholstered task back',s=>{s.moveTo(-.19,0);s.lineTo(.19,0);s.lineTo(.204,.234);s.quadraticCurveTo(.205,.267,.160,.275);s.lineTo(-.16,.275);s.quadraticCurveTo(-.205,.263,-.204,.232);s.closePath();},.018,0,.595,.166,woven,.018);
+  back.rotation.x=.16;
+  for(const x of [-.209,.209]){
+   post('Padded armrest post',[x,.443,.073],[x,.605,.024],.013,alloy,chair);
+   b('Flat polymer armrest pad',.053,.023,.184,x,.607,.004,black,chair,.011);
+  }
+ }else if(i===1){
+  const sculpt=mat(0xb78459,.72,{map:woodTex});
+  for(const x of [-.183,.183])for(const z of [-.17,.15]){
+   post('Rounded oak side-chair leg',[x,.016,z],[x*.88,.443,z*.82],.022,sculpt,chair);
+  }
+  for(const x of [-.168,.168]){
+   post('Traditional fitted lower stretcher',[x,.230,-.145],[x,.230,.16],.014,wood,chair);
+   post('Tall curved back upright',[x,.415,.145],[x*.93,.885,.24],.025,sculpt,chair);
+  }
+  b('Wood chair shaped seat rail',.439,.055,.425,0,.414,-.002,wood,chair,.027);
+  b('Thick piped chair cushion',.408,.073,.371,0,.473,-.017,woven,chair,.034);
+  for(let j=-2;j<=2;j++)post('Turned oak inset spindle',[j*.066,.474,.157],[j*.063,.814,.221],.011,sculpt,chair);
+  prof('Curved silhouette of shaped oak crown',s=>{s.moveTo(-.192,0);s.quadraticCurveTo(0,.024,.192,0);s.lineTo(.197,.038);s.quadraticCurveTo(0,.097,-.197,.038);s.closePath();},.028,0,.829,.215,wood,.013);
+ }else if(i===2){
+  const shell=mat(0xd6bfdc,.74),stave=mat(0xe6c6a1,.68);
+  for(const x of [-.184,.184])for(const z of [-.164,.158])post('Splayed birch shell chair leg',[x*1.20,.012,z*1.23],[x*.78,.417,z*.77],.015,stave,chair);
+  const seatRound=round('Pale bent shell seat',.211,.044,0,.432,-.018,shell,42);seatRound.scale.z=.93;
+  const seatPad=round('Lavender wool pad following shell seat',.196,.025,0,.461,-.025,woven,42);seatPad.scale.z=.90;
+  post('Single shell seat back flexure',[0,.421,.131],[0,.600,.193],.023,ash,chair);
+  const back=prof('Oval molded chair shell back',s=>{s.moveTo(0,0);s.bezierCurveTo(-.225,-.019,-.243,.273,0,.291);s.bezierCurveTo(.243,.273,.225,-.019,0,0);s.closePath();},.028,0,.559,.157,shell,.017);
+  back.rotation.x=.19;
+ }else{
+  for(const x of [-.17,.17]){
+   post('School chair forward bent angle leg',[x,.019,-.177],[x,.418,-.13],.013,alloy,chair);
+   post('School chair integral rear leg',[x,.020,.181],[x,.419,.133],.013,alloy,chair);
+   post('School chair separated flat back support',[x,.413,.133],[x,.808,.206],.012,alloy,chair);
+   post('School chair tube foot stretcher',[x,.203,-.155],[x,.203,.158],.010,alloy,chair);
+  }
+  b('School chair flat seat block',.420,.052,.396,0,.425,0,ash,chair,.009);
+  b('Pressed cobalt vinyl seat',.394,.036,.358,0,.462,-.012,woven,chair,.013);
+  const back=prof('Angular pressed ash back with clipped corners',s=>{s.moveTo(-.185,0);s.lineTo(.175,0);s.lineTo(.194,.045);s.lineTo(.167,.197);s.lineTo(-.155,.197);s.lineTo(-.195,.135);s.closePath();},.023,0,.642,.166,ash,.009);
+  back.rotation.x=.12;
+  for(const x of [-.148,.148])solid('Flush black school-chair rivet',new T.SphereGeometry(.009,10,8),black,x,.735,.147,chair).scale.z=.52;
  }
- for(const x of [-.155,.155]){
-  post('Back rest support',[x,.397,.140],[x,i===1?.829:.794,.221],i===1?.021:.012,chairFrame,chair);
-  const screw=solid('Flush chair back screw',new T.CylinderGeometry(.007,.007,.003,10),rail,x,.737,.216,chair);screw.rotation.x=Math.PI/2;
- }
- b('Steam-bent backrest',.383,.202,.040,0,.733,.196,wood,chair,i===1?.031:.012).rotation.x=backAngle;
- if(i===1){for(const x of [-.162,.162])post('Chair lower stretcher',[x,.217,-.139],[x,.217,.130],.012,trim,chair);}
- if(i===2){for(const z of [-.16,.15])post('Wide lavender stool crossbar',[-.16,.16,z],[.16,.16,z],.010,rail,chair);}
  // A woven pattern with uneven dyed yarn rather than stripes floating
  // over the rug. The four treatments differ at player scale.
  const rugMapCanvas=document.createElement('canvas');rugMapCanvas.width=192;rugMapCanvas.height=384;
