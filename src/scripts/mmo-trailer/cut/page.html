@@ -71,6 +71,7 @@
     const d = g.createLinearGradient(0, 700, 0, H); d.addColorStop(0, 'rgba(10,12,18,0)'); d.addColorStop(1, 'rgba(10,12,18,.62)'); g.fillStyle = d; g.fillRect(0, 700, W, H - 700);
     shadow('rgba(6,8,14,.85)', 26, 3); text([[words, FG]], W / 2, 964 + (1 - out3(f / 9)) * 22, '800 112px Display', 5 + 3 * (1 - out3(f / 14)), 'center'); g.restore();
   }
+  const NAMED = 16; // frames from the body's change to the name: the new world is round it by then
   /** the nine squares, the one just entered lit, with its zone's name */
   function mark(i, since, name) {
     const x = 96, y = 872, s = 30, gap = 6, k = out3(since / 8);
@@ -210,7 +211,7 @@
     else if (s.name === 'border-1' || s.name === 'lap') await run(F);
     else { const i = e.stand.findLastIndex(([at]) => at <= f), [at, src] = e.stand[i]; g.drawImage(await scene(src, f - at), 0, 0, W, H); }
     if (e.column && !url) { const [x, y] = e.column; for (const [w, a] of [[90, 0.2], [34, 0.35], [8, 0.9]]) { const l = g.createLinearGradient(0, 0, 0, y * H); l.addColorStop(0, `rgba(255,236,190,${a * 0.5})`); l.addColorStop(1, `rgba(255,236,190,${a})`); g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = l; g.filter = `blur(${w / 5}px)`; g.fillRect(x * W - w / 2, 0, w, y * H); g.restore(); } }
-    const lit = borders.findLastIndex((b) => F >= b.at); if (lit >= 0 && F < 110 * BEAT) { const home = F >= 108 * BEAT; mark(home ? 8 : lit, home ? F - 108 * BEAT : F - borders[lit].at, home ? '' : edit.zones[borders[lit].zone]); }
+    const shut = time.shots.find((q) => q.name === 'breath').start, lit = borders.findLastIndex((b) => F >= b.at + NAMED); if (lit >= 0 && F < shut + 2 * BEAT) { const home = F >= shut; mark(home ? 8 : lit, home ? F - shut : F - borders[lit].at - NAMED, home ? '' : edit.zones[borders[lit].zone]); }
     for (const t of time.text) { const hold = edit.text[t.words]; if (hold && F >= t.at && F < t.at + hold) story(t.words, F - t.at, hold); }
     if (s.name === 'card') card(f);
     if (e.caption && !url && P.captions) caption(e.caption);

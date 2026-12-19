@@ -1,4 +1,5 @@
 {
+  "about": "`clock`: the film frame a shot's wind, clouds and sea are drawn for, when it has moved since its first render. Without it, its start.",
   "fps": 30,
   "bpm": 100,
   "framesPerBeat": 18,
@@ -187,51 +188,55 @@
       "name": "grid",
       "beats": [
         51,
-        70
+        66
       ],
       "start": 918,
-      "end": 1260,
+      "end": 1188,
       "what": "Nine stones become the land; all nine squares"
     },
     {
       "name": "border-1",
       "beats": [
-        70,
-        80
+        66,
+        76
       ],
-      "start": 1260,
-      "end": 1440,
-      "what": "The village into Pine Hollow: spirit to hunter"
+      "start": 1188,
+      "end": 1368,
+      "what": "The village into Pine Hollow: spirit to hunter",
+      "clock": 1260
     },
     {
       "name": "lap",
       "beats": [
-        80,
-        108
+        76,
+        104
       ],
-      "start": 1440,
-      "end": 1944,
-      "what": "Seven more borders, one unbroken shot"
+      "start": 1368,
+      "end": 1872,
+      "what": "Seven more borders, one unbroken shot",
+      "clock": 1440
     },
     {
       "name": "breath",
       "beats": [
-        108,
-        113
+        104,
+        109
       ],
-      "start": 1944,
-      "end": 2034,
-      "what": "Mossgate; the lap closes; the sky moves"
+      "start": 1872,
+      "end": 1962,
+      "what": "Mossgate; the lap closes; the sky moves",
+      "clock": 1944
     },
     {
       "name": "blows",
       "beats": [
-        113,
+        109,
         129
       ],
-      "start": 2034,
+      "start": 1962,
       "end": 2322,
-      "what": "One attack through eight bodies, 2 beats each"
+      "what": "One attack through eight bodies, 2 or 3 beats each",
+      "clock": 2034
     },
     {
       "name": "eyes",
@@ -270,7 +275,7 @@
       "words": "EARTH"
     },
     {
-      "at": 432,
+      "at": 422,
       "words": "YOU WAKE WITHOUT A SHAPE"
     },
     {
@@ -278,15 +283,15 @@
       "words": "MAD GODS BROKE THIS LAND"
     },
     {
-      "at": 960,
+      "at": 930,
       "words": "EIGHT GODS. EIGHT WORLDS."
     },
     {
-      "at": 1110,
+      "at": 1092,
       "words": "CROSS A BORDER. BECOME SOMEONE."
     },
     {
-      "at": 1950,
+      "at": 1878,
       "words": "EACH GOD LEFT A CHALLENGE"
     },
     {
@@ -308,11 +313,11 @@
       "words": "Eight gods. Eight worlds, each with its own rules, its own sun."
     },
     {
-      "at": 1110,
+      "at": 1092,
       "words": "Cross a border, and you become who that world needs."
     },
     {
-      "at": 1950,
+      "at": 1878,
       "words": "They left a challenge in every one."
     },
     {

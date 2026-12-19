@@ -50,7 +50,7 @@ const job = {
   keep: names(o.mask ?? o.only), hide: names(o.hide), sky_off: Boolean(o['no-sky'] || o.alpha || o.only || o.black),
   haze: !o['no-haze'], bloom: !o['no-bloom'], nolens: Boolean(o['no-lens']),
   shutter: o.shutter === undefined ? undefined : Number(o.shutter), sun: o.sun, sky: o.sky,
-  timeline: timeline && { start: timeline.start, frames: timeline.end - timeline.start },
+  timeline: timeline && { start: timeline.clock ?? timeline.start, frames: timeline.end - timeline.start },
 };
 const out = resolve(o.out ?? join(repo, 'tmp/mmo-trailer/hub', shot + (pass === 'beauty' ? '' : '-' + pass)));
 if (pass !== 'camera') mkdirSync(out, { recursive: true });
