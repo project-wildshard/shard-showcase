@@ -147,3 +147,6 @@ are through.
 
 Cratefall passed: 6.5, 7.5, 8. Six of eight are through, with Signal Dunes
 in review and Driftwood on its vent shot.
+
+Signal Dunes stayed at 7. The sound is fixed, but the hero stands like a
+mannequin while a Finback swims through his legs. Round three.

@@ -81,7 +81,7 @@ Each room row (PT1-PT8) is one lane, with
 | PT5 | Nalati, `nalati-clean-room`, `nalati`. | room cut on origin main, `review.mjs` green, B1-B30 pass in its `TRAILER-30.md`, blind review >= 8/10 | done (2026-12-18): `0766363`, blind review 3 8/10 (`blind/nalati-r3.md`) |
 | PT6 | Pine Hollow, `pine-hollow-clean-room`, `pine-hollow`. | room cut on origin main, `review.mjs` green, B1-B30 pass in its `TRAILER-30.md`, blind review >= 8/10 | done (2026-12-18): `3fe33a9`, blind review 5 8/10 (`blind/pine-hollow-r5.md`) |
 | PT7 | Mossgate, `mossgate-clean-room`, `mossgate`. | room cut on origin main, `review.mjs` green, B1-B30 pass in its `TRAILER-30.md`, blind review >= 8/10 | done (2026-12-18): `0b5036e`, blind review 3 8/10 (`blind/mossgate-r3.md`) |
-| PT8 | Signal Dunes, `signal-dunes-clean-room`, `signal-dunes`. | room cut on origin main, `review.mjs` green, B1-B30 pass in its `TRAILER-30.md`, blind review >= 8/10 | open: round 2 shipped `b31d189`, blind review 2 running |
+| PT8 | Signal Dunes, `signal-dunes-clean-room`, `signal-dunes`. | room cut on origin main, `review.mjs` green, B1-B30 pass in its `TRAILER-30.md`, blind review >= 8/10 | open: blind review 2 7/10 on `b31d189` (`blind/signal-dunes-r2.md`), lane 8 on round 3 |
 | PT9 | Jake watches all eight; his notes become fixes in the same lanes; then each room's old trailers are retired, one commit per room (README lists, `floors.json`). | Jake approves each cut and the old cuts are gone from each room's origin main. | waiting on Jake |
 
 Load: four lanes at once (each with at most two browsers), plus one
