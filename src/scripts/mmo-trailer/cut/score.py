@@ -432,7 +432,7 @@ def compose():
     p.boom(106, .9, 0); p.beat(104, 'X.xxX.xxX.xxXXXX', TAIKO, 1, 4); p.beat(104, 'X...X...X...X.X.', BIG, 1, 3); p.beat(104, '....X.......X.XX', fr('clap'), .9, 2); p.beat(104, 'XxxxXxxxXxxxXxxx', fr('tek', .3), .7, 1); p.roll(106, 2, 45, .2, 1, 1); p.swell(108, 2, 1, 2)
 
     # === b109 the blows, 2 2 3 2 3 3 2 2 beats apart: hit, get out of the way, limp, run up, hit
-    hits = [after('blows', F['blows'][z][2]) for z in ['pine', 'crate', 'dunes', 'brass', 'sky', 'drift', 'nalati', 'moss']]
+    hits = [after('blows', F['blows'][z][1]) for z in ['pine', 'crate', 'dunes', 'brass', 'sky', 'drift', 'nalati', 'moss']]
     plan = [('Dm', 38, (62, 69, 70), 69), ('Bb', 34, (65, 69, 70), 74), ('Gm', 31, (67, 70, 72), 74), ('A', 33, (69, 73, 74), 76), ('Dm', 38, (69, 74, 76), 77), ('F', 41, (72, 76, 77), 79), ('A', 33, (73, 76, 79), 81), ('D5', 26, (74, 81, 82), 81)]
     b0 = START['blows'] / FPB
     for i, (ch, r, pick, top) in enumerate(plan):

@@ -1,6 +1,6 @@
 {
  "about": "The frames the sound is hung on, counted from each shot's start (lap: lap frames). Change a number here and run `cut.mjs --only sound,mix`: world.py places every effect from this table, score.py leans on a few, and check.py measures that each is heard where it says. `late` names what is still a guess.",
- "late": ["blows: runs, leaps and swings, before the render", "fall: road (by guess, 4 to 22), panes, shards and white, before the render"],
+ "late": ["fall: road (by guess, 4 to 22)", "blows: the steps between a landing and a take-off are spaced evenly, not read"],
  "open": {"crosses": {"face": [0, 8], "back": [12, 30], "rump": [30, 56], "tail": [56, 70]}, "free": 70, "quickens": [73, 84], "hooves": [73.5, 76.5, 78.5, 80, 81, 81.8, 83, 83.6, 84.3, 85.5, 86.1], "passes": 83, "wall": [78, 89]},
  "earth": {"steps": [9, 27, 45, 63, 81]},
  "puddle": {"rainSlows": [30, 43], "ripplesStop": 48, "cracks": [54, 60, 66, 69], "frame": [71, 79], "drop": 90},
@@ -25,8 +25,12 @@
  "breath": {"boarLast": 9, "stands": 24, "looksUp": [26, 56], "wind": [32, 54], "shies": [44, 53], "shadow": [36, 84], "over": 73},
  "blows": {
   "cuts": [0, 52, 88, 142, 178, 232, 286, 322],
-  "pine": [28, 32, 36], "crate": [65, 69, 72], "dunes": [119, 123, 126], "brass": [152, 158, 162], "sky": [209, 213, 216], "drift": [263, 267, 270], "nalati": [300, 303, 306], "moss": [336, 339, 342],
-  "leaps": [24, 114, 204, 258], "run": [97, 113], "jaw": [250, 262], "land": 6, "hearth": 354
+  "pine": [31, 36], "crate": [69, 72], "dunes": [121, 126], "brass": [151, 162], "sky": [214, 216], "drift": [268, 270], "nalati": [302, 306], "moss": [338, 342],
+  "lands": {"crate": 59, "dunes": 98, "brass": 152, "sky": 188, "drift": 242, "nalati": 293, "moss": 329},
+  "leaps": {"pine": 23, "crate": 63, "dunes": 113, "sky": 203, "drift": 257, "nalati": 297, "moss": 333},
+  "after": {"pine": 41, "crate": 76, "dunes": 131, "sky": 221, "drift": 275, "nalati": 308, "moss": 348},
+  "springs": {"pine": 46, "crate": 82, "dunes": 136, "brass": 172, "sky": 226, "drift": 280, "nalati": 316},
+  "gallop": [0, 35], "climbs": [52, 64], "levelled": 156, "jaw": [250, 262, 271], "khan": [286, 304], "falls": 354
  },
  "eyes": {"dark": 12, "opens": {"pine": 18, "crate": 27, "dunes": 36, "brass": 45, "sky": 54, "drift": 54, "nalati": 54, "moss": 54}, "pupils": 72},
  "scatter": {"first": 20, "leave": [23, 36], "lift": 36, "star": 75},

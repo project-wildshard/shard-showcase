@@ -715,8 +715,8 @@ def blows(w):
     f = F['blows']
     Q = lambda q: at('blows', q)
     for k, z in enumerate(NAMES):  # the swing is heard from when the weapon moves to when it lands
-        s, m, c = f[z]
-        n = int(secs(c - s + 3) * SR)
+        s, c = f[z]
+        n = int(secs(max(8, (c - s) / .86) if z != 'brass' else 8) * SR)
         lv = -16 + .5 * k
         w.put('moves', Q(c) - int(n * .86), whoosh(n, ('blow', z), .86, 160, 5200, 1, 2.2), lv - 3)
         w.put('hits', Q(c), boom(.95, ('blow', z), 44 - k, 1.1), -15.5 + .65 * k + 1.2 * (k == 7), note=f'blow {z}')
@@ -726,33 +726,50 @@ def blows(w):
         w.put('light', Q(c + 2), bar('bell', MARKS[k + 1] + 24, .7, ('cut', k), .4 * (-1) ** k), -23, 'sky', .6)
         w.put('light', Q(c - 3), grains(int(.35 * SR), ('cut', k), 260, 2500, 10000, .014) * np.linspace(1, 0, int(.35 * SR))[:, None], -24, 'sky', .5)
     cry = lambda q, name, lv, take=0, rate=1.0, seat=.35, room='arena', wet=.5, **o: w.put('beasts', Q(q), w.game(name, take, rate, seat, **o), lv, room, wet)
-    p, c, d, b, s, t, n, m = (f[z][2] for z in NAMES)
+    p, c, d, b, s, t, n, m = (f[z][1] for z in NAMES)
     hit(f['pine'][0] - 6, 'pine-lever_cycle', -21, seat=-.4, room='wood'); hit(p, 'pine-lever_fire', -10, seat=-.4, room='wood', wet=.6); hit(p, 'brass-shot_buffalo', -13, seat=-.2, room='wood'); hit(p + 1, 'pine-impact_crit', -15, seat=.4, room='wood')
     cry(p + 3, 'pine-boss_roar', -17, 0, 1.15, room='wood', cut=.95); cry(p + 4, 'nalati-horse_rear', -20, 0, .7, room='wood', cut=.8)
-    hit(c - 4, 'crate-swing_heavy', -19, seat=-.2); hit(c, 'crate-hit_metal_heavy', -11); hit(c, 'crate-explosion_big', -13); hit(c, 'crate-sentry_zap', -15); hit(c + 2, 'crate-sparks', -19, 1); w.put('hits', Q(c), metal(1.4, 1, 'titan', 1.6, .2), -14, 'arena', .5); cry(c + 5, 'crate-titan_roar', -19, 0, 1.25, cut=.85)
-    hit(d - 7, 'dunes-swing_maul', -18, seat=-.2); hit(d, 'dunes-golem_shatter', -11); hit(d, 'dunes-rock_break', -13); hit(d + 1, 'dunes-glass_shatter', -14, 1); hit(d + 3, 'dunes-boss_core_break', -17, cut=1.0); cry(d + 7, 'dunes-boss_groan', -20, 1, 1.8, cut=.8)
-    hit(b - 8, 'brass-hammer_cock', -22, seat=-.4); hit(b, 'brass-shot_lever', -10, seat=-.3, room='sky', wet=.4); hit(b, 'brass-shot_buffalo', -12, rate=1.1, seat=-.2, room='sky'); hit(b + 1, 'brass-glass_break', -14, 1); hit(b + 1, 'brass-ricochet', -20, seat=.6); cry(b + 4, 'brass-queen_roar', -17, 1, 1.5, room='sky', cut=.8)
+    hit(f['crate'][0], 'crate-swing_heavy', -19, seat=-.2); hit(c, 'crate-hit_metal_heavy', -11); hit(c, 'crate-explosion_big', -13); hit(c, 'crate-sentry_zap', -15); hit(c + 2, 'crate-sparks', -19, 1); w.put('hits', Q(c), metal(1.4, 1, 'titan', 1.6, .2), -14, 'arena', .5); cry(c + 5, 'crate-titan_roar', -19, 0, 1.25, cut=.85)
+    hit(f['dunes'][0], 'dunes-swing_maul', -18, seat=-.2); hit(d, 'dunes-golem_shatter', -11); hit(d, 'dunes-rock_break', -13); hit(d + 1, 'dunes-glass_shatter', -14, 1); hit(d + 3, 'dunes-boss_core_break', -17, cut=1.0); cry(d + 7, 'dunes-boss_groan', -20, 1, 1.8, cut=.8)
+    hit(f['levelled'], 'brass-hammer_cock', -22, seat=-.4); hit(b, 'brass-shot_lever', -10, seat=-.3, room='sky', wet=.4); hit(b, 'brass-shot_buffalo', -12, rate=1.1, seat=-.2, room='sky'); hit(b + 1, 'brass-glass_break', -14, 1); hit(b + 1, 'brass-ricochet', -20, seat=.6); cry(b + 2, 'brass-queen_roar', -17, 1, 1.5, room='sky', cut=.8)
     hit(s - 7, 'sky-gale_draw', -20, seat=-.2, room='sky'); hit(s, 'sky-gale_burst', -10, room='sky'); hit(s, 'sky-fan_hit', -12, room='sky'); hit(s, 'sky-thunder', -14, rate=1.2, room='sky', cut=1.0); hit(s + 4, 'sky-chain_break', -17, seat=.5, room='sky'); cry(s + 5, 'sky-boss_roar', -18, 0, 1.2, room='sky', cut=.9)
-    hit(t - 4, 'drift-swing_heavy', -18, seat=-.2, room='cave'); hit(t, 'drift-hit_crit', -10, room='cave'); hit(t, 'drift-hit_flesh', -12, room='cave'); hit(t, 'drift-splash_big', -14, 0, .8, room='cave'); cry(t + 3, 'drift-boss_roar', -16, 0, 1.2, room='cave', cut=1.0)
-    hit(n - 5, 'nalati-swing_heavy', -18, seat=-.2, room='sky'); hit(n, 'nalati-parry', -10, room='sky'); hit(n, 'nalati-parry', -12, 1, .85, room='sky'); hit(n, 'nalati-hit_armor', -14, room='sky'); w.put('hits', Q(n), metal(.6, 1, 'sabre', 1.4, .1, 1.4), -13, 'sky', .5); cry(n + 2, 'nalati-horse_rear', -18, 0, 1.05, room='sky', cut=.8)
-    hit(m - 5, 'moss-swing_staff', -17, seat=-.3, room='cave'); hit(m, 'moss-ember_burst', -10, room='cave', wet=.6); hit(m, 'moss-hit_crit', -10, room='cave', wet=.6); hit(m, 'crate-explosion', -11, rate=.8, room='cave', wet=.6); hit(m, 'moss-fire_ignite', -11, rate=.8, seat=-.1, room='cave')
+    hit(f['drift'][0], 'drift-swing_heavy', -18, seat=-.2, room='cave'); hit(t, 'drift-hit_crit', -10, room='cave'); hit(t, 'drift-hit_flesh', -12, room='cave'); hit(t, 'drift-splash_big', -14, 0, .8, room='cave'); cry(t + 3, 'drift-boss_roar', -16, 0, 1.2, room='cave', cut=1.0)
+    hit(f['nalati'][0], 'nalati-swing_heavy', -18, seat=-.2, room='sky'); hit(n, 'nalati-parry', -10, room='sky'); hit(n, 'nalati-parry', -12, 1, .85, room='sky'); hit(n, 'nalati-hit_armor', -14, room='sky'); w.put('hits', Q(n), metal(.6, 1, 'sabre', 1.4, .1, 1.4), -13, 'sky', .5); cry(n + 2, 'nalati-horse_rear', -18, 0, 1.05, room='sky', cut=.8)
+    hit(f['moss'][0], 'moss-swing_staff', -17, seat=-.3, room='cave'); hit(m, 'moss-ember_burst', -10, room='cave', wet=.6); hit(m, 'moss-hit_crit', -10, room='cave', wet=.6); hit(m, 'crate-explosion', -11, rate=.8, room='cave', wet=.6); hit(m, 'moss-fire_ignite', -11, rate=.8, seat=-.1, room='cave')
     w.put('hits', Q(m), w.game('moss-beacon_light', 0, 1), -17, 'cave', .5)
     # before the long ones: what is coming, out of the dark, until the weapon moves
     for k, u in enumerate([0, .16, .24, .42, .52, .58, .72, .79, .84, .93, .98]):  # the King, at a gallop, nearer
-        w.put('body', Q(u * (f['pine'][0] - 1)), w.game('nalati-hoof_dirt', k % 6, .72, .5 - .4 * u), -27 + 12 * u, 'wood', .5)
-    hit(f['leaps'][0] - 1, 'pine-treant_groan', -23, 1, 1.4, .3, 'wood', cut=.5)
-    r0, r1 = f['run']
-    w.put('moves', Q(f['cuts'][2]), stone(Q(d - 9) - Q(f['cuts'][2]), 'sleeper', .3), -20, 'arena', .6); cry(f['cuts'][2] + 2, 'dunes-boss_groan', -21, 0, .8, cut=.9)
-    for k in range(5):
-        w.put('body', Q(r0 + (r1 - r0) * k / 4), w.game('dunes-step_sand', k % 4, 1, -.3), -22 + k, 'arena', .3)
-    cry(f['cuts'][4] + 2, 'sky-boss_roar', -20, 1, .55, .5, 'sky', cut=.95)
-    w.put('moves', Q(f['cuts'][4]), whoosh(Q(f['leaps'][2]) - Q(f['cuts'][4]), 'zephra', .8, 120, 1600, 1, 1.5), -21, 'sky', .4)
-    w.put('moves', Q(f['cuts'][5]), whoosh(Q(f['jaw'][1]) - Q(f['cuts'][5]), 'hunger', .85, 90, 1100, -1, 1.5), -19, 'cave', .5); cry(f['jaw'][0], 'drift-boss_roar', -19, 1, .6, .3, 'cave', cut=.5)
-    for k, q in enumerate(f['leaps']):
-        w.put('body', Q(q), step(('leap', k), 'dirt', 1.2, -.3), -21, 'arena', .3); w.put('body', Q(q), breath(int(.22 * SR), ('leap', k), 'in', .9, .05), -24)
-    for k, q in enumerate((p, c, d, b, s, t, n, m)):
-        w.put('body', Q(q + f['land']), step(('land', k), 'dirt', 1.0, -.25), -24, 'arena', .3)
-    i = Q(f['hearth'] - 6)  # the hearth takes, and it is quiet enough to hear it: mix.py's hush leaves this group alone
+        w.put('body', Q(f['gallop'][0] + u * (f['gallop'][1] - f['gallop'][0])), w.game('nalati-hoof_dirt', k % 6, .72, .5 - .4 * u), -27 + 12 * u, 'wood', .5)
+    hit(f['leaps']['pine'] - 1, 'pine-treant_groan', -23, 1, 1.4, .3, 'wood', cut=.5)
+    q0, q1 = f['climbs']  # the Titan, out of the floor: iron dragged over stone, and a hand down
+    w.put('moves', Q(q0), stone(Q(q1) - Q(q0), 'titan', .3), -20, 'arena', .5); hit(q0 + 5, 'crate-titan_step', -19, 0, .9, .3)
+    w.put('moves', Q(f['cuts'][2]), stone(Q(f['leaps']['dunes'] + 4) - Q(f['cuts'][2]), 'sleeper', .3), -20, 'arena', .6); cry(f['cuts'][2] + 2, 'dunes-boss_groan', -21, 0, .8, cut=.9)
+    cry(f['cuts'][4] + 2, 'sky-boss_roar', -22, 1, .55, .5, 'sky', cut=.95)
+    w.put('moves', Q(f['cuts'][4]), whoosh(Q(f['leaps']['sky']) - Q(f['cuts'][4]), 'zephra', .8, 120, 1600, 1, 1.5), -20, 'sky', .4)
+    j0, j1, shut = f['jaw']
+    w.put('moves', Q(f['cuts'][5]), whoosh(Q(j1) - Q(f['cuts'][5]), 'hunger', .85, 90, 1100, -1, 1.5), -19, 'cave', .5); cry(j0, 'drift-boss_roar', -19, 1, .6, .3, 'cave', cut=.5)
+    hit(shut, 'drift-enemy_bite', -15, 0, .6, .3, 'cave')
+    h0, h1 = f['khan']
+    for k, u in enumerate([0, .2, .3, .5, .7, .8, 1]):  # the Khan, two strides and a bit
+        w.put('body', Q(h0 + u * (h1 - h0)), w.game('nalati-hoof_grass', k, .85, .5 - .4 * u), -24 + 8 * u, 'sky', .35)
+    GROUND = dict(pine=('pine-footstep_ground', 8), crate=('moss-step_stone', 4), dunes=('dunes-step_sand', 4), brass=('moss-step_stone', 4), sky=('moss-step_stone', 4), drift=('moss-step_stone', 4), nalati=('moss-step_grass', 8), moss=('moss-step_stone', 4))
+    for z in NAMES:  # the hero, one path each time: down, run, up, strike, down, and off again. Every world has its own ground
+        g, many = GROUND[z]
+        foot = lambda q, lv, heavy: (w.put('body', Q(q), w.game(g, int(q) % many, 1.1 - .15 * heavy, -.3), lv, 'arena', .3), w.put('body', Q(q), step(('foot', z, q), 'dirt', heavy, -.3), lv - 3, 'arena', .2))
+        l, up = f['lands'].get(z, f['cuts'][0]), f['leaps'].get(z)
+        if z != 'pine':
+            foot(l, -19, 1.3)
+        if up:
+            many_steps = max(1, round((up - l) / 5))
+            for k in range(0 if z == 'pine' else 1, many_steps):
+                foot(l + (up - l) * k / many_steps, -23 + k, .8)
+            foot(up, -19, 1.2); w.put('body', Q(up), breath(int(.22 * SR), ('leap', z), 'in', .9, .05), -24)
+        if z in f['after']:
+            foot(f['after'][z], -22, 1.2)
+        if z in f['springs']:
+            foot(f['springs'][z], -23, 1.0)
+    w.put('quiet', Q(f['falls']), w.game('moss-giant_step', 0, .6, .3, low=500), -27, 'cave', .7)  # Old Hush, down on his back
+    i = Q(m + 4)  # lit by the blow  # the hearth takes, and it is quiet enough to hear it: mix.py's hush leaves this group alone
     k = at('eyes', 20) - i
     u = np.arange(k) / SR
     fire = lp(noise(k, 'fire'), 420) * (1 + .5 * wander(k, 11, rng('fire')))[:, None] * 1.5 + grains(k, 'crackle', 45, 1200, 6000, .004)

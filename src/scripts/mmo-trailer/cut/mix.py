@@ -92,7 +92,7 @@ def main(work, version, voice=None):
     for a, z, go in M['gate']:
         i0, i1 = sample(START[a]), sample(START[z]) - int(.004 * SR)
         music *= np.where(t < i0, 1, np.where(t < i1, np.clip(1 - (t - i0) / (go * SR), 0, 1) ** 2, 1))[:, None]
-    blows = [START['blows'] + F['blows'][z][2] for z in ('pine', 'crate', 'dunes', 'brass', 'sky', 'drift', 'nalati', 'moss')]
+    blows = [START['blows'] + F['blows'][z][1] for z in ('pine', 'crate', 'dunes', 'brass', 'sky', 'drift', 'nalati', 'moss')]
     borders = [START['border-1'] + F['border-1']['through']] + [START['lap'] + b[1] for b in F['lap']['borders'].values()]
     step = M['punch']
     for kind, hits in (('border', borders), ('blow', blows)):
