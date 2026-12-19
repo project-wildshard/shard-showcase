@@ -8,10 +8,10 @@ export const PITCH = 562.5, HALF = 250;
 // open: from where to where, along its south side, a canyon runs out and there is no edge
 // cap: our rock starts no higher than this, under the room's own
 // stand: what is higher than this at the edge is not bitten
-// ghost: the room has an invisible thing that covers
+// ghost: the room has an invisible thing that covers; black: higher than this, pure black is that too
 // leaf: the green of trees the room draws too pale, and from how high up; rock: the cliff under its edge; worn: how deep, in metres, the edge is bitten; deep: how far down the cliff goes
 export const ZONES = [
-  { zone: 'pine-hollow', cell: [0, -1], gain: 1.35, gamma: 0.82, sat: 1.06, tint: [0.98, 1.02, 0.98], rock: [0x5f5a4a, 0x3f3c30], worn: 0, turf: 0x6e6a2e, roof: 24, leaf: [0.40, 0.60, 0.20, 16], gates: { w: -11, e: -11 } },
+  { zone: 'pine-hollow', cell: [0, -1], gain: 1.35, gamma: 0.82, sat: 1.06, tint: [0.98, 1.02, 0.98], rock: [0x5f5a4a, 0x3f3c30], worn: 0, turf: 0x6e6a2e, roof: 24, black: 48, leaf: [0.40, 0.60, 0.20, 16], gates: { w: -11, e: -11 } },
   { zone: 'cratefall', cell: [-1, -1], ghost: true, gain: 1, gamma: 1, sat: 1.05, tint: [1, 1, 1], rock: [0x8f8f88, 0x5d6066], worn: 9, stand: 3, turf: 0x7c8264 },
   { zone: 'signal-dunes', cell: [-1, 0], gain: 0.95, gamma: 1, sat: 1.06, tint: [1, 1, 1], rock: [0xb08a62, 0x7d5d45], worn: 9, stand: 12, cap: 12, turf: 0xc79a66 },
   { zone: 'brasscap', cell: [-1, 1], gain: 1.35, gamma: 0.8, sat: 1, tint: [1, 1, 1], rock: [0x9a4f30, 0x642e1e], worn: 9, stand: 12, cap: 5, open: [-8, 222], turf: 0x9a4526 },
