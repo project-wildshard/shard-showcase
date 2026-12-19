@@ -615,9 +615,15 @@ def lap(w):
     w.put('beasts', L(163), w.game('brass-snort', 0), -23)
     w.put('body', L(171), w.game('nalati-tack_jingle', 1), -28)
     w.put('moves', L(176), w.game('brass-whistle', 0, 1, .7, cut=1.3), -25, 'sky', .9)
-    place(149, 214, wind(length(149, 214), 'mesa', 260, 1500, 1.5), -31)
+    # the last stride is a leap: both hind feet at once, heavier than any step, and then no hoof at all
+    w.put('body', L(f['pushOff']), w.game('brass-hoof', 3, .72), -9, 'field', .3, 'the horse leaps')
+    w.put('body', L(f['pushOff']), skin(95, .9, 'push', .25, .4, 1, .4) + click(int(.25 * SR), rng('push'), 900, 5000, .008, 1)[:, None], -13, 'field', .25)
+    w.put('moves', L(f['pushOff']), whoosh(L(f['borders']['sky'][1]) - L(f['pushOff']), 'leap', .5, 200, 2400, 1, 1.6), -23, 'field', .3)
+    place(149, 220, wind(length(149, 220), 'mesa', 260, 1500, 1.5), -31)
     # Sky Reach: she falls, the board, the whale, and time slows
     w.put('moves', L(f['dive']), w.game('sky-dive_start', 0), -17, 'sky', .4)
+    a0, a1, a2 = f['air']  # lines of air tear past her, hardest in the middle
+    w.put('moves', L(a0), whoosh(length(a0, a2), 'air', (a1 - a0) / (a2 - a0), 500, 7500, -1, 1.8), -17, 'sky', .3)
     n = length(217, 290)
     place(217, 290, wind(n, 'dive', 300, 2600, 3, .4) * np.interp(np.arange(n), [0, length(217, 250), length(217, 258), length(217, 272), n], [.7, 1.3, .5, .4, .3])[:, None], -19)
     w.put('hits', L(f['boardCaught']), skin(150, .9, 'board', .4, .3, 1, .5) + click(int(.4 * SR), rng('board'), 900, 6000, .008, .8)[:, None], -15, 'sky', .3, 'the board is caught')
