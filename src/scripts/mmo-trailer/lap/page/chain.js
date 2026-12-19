@@ -8,6 +8,9 @@
 //   noBack, noBody  worlds whose picture, or whose hero, is never seen: they take no texture
 //   world.risen     [[frame, 0-1], ...]  when its `lift` comes
 //   wall.rise [from, to]  frames over which it comes up: none of its light before
+//   wall.drawn [from, to]  frames over which it is drawn away behind the hero, in place of `shut`: its far end comes running in, one
+//             upright edge of light that crosses the picture from right to left with the new world behind it. It keeps its height to the end
+//   press     [[frame, 0-1], ...]  the dark under each foot of the first hero as it comes down, where the room's sun throws the shadow elsewhere
 //   ring      how bright the ripple is where a wall is touched (0.46)
 //   contact   how hot the line is where a wall stands on the ground (1; less on bright sand)
 //   near      metres on both sides of a wall over which its light comes up as the lens goes through it: without it the picture jumps in one frame
@@ -29,8 +32,10 @@
     ['lit = f <= S.through ? 1 : 1 - smooth(S.through, S.sparkGone, f);', 'lit = S.lit ? line(S.lit, f) : f <= S.through ? 1 : 1 - smooth(S.through, S.sparkGone, f);'],
     ['v * (0.12 + 0.88 * smooth(S.hit, S.through + 4, f))', 'v * (S.daylight ? line(S.daylight, f) : 0.12 + 0.88 * smooth(S.hit, S.through + 4, f))'],
     ['((o.w.lift ?? 1) - 1) * smooth(S.through, S.through + 26, f)', '((o.w.lift ?? 1) - 1) * (o.w.risen ? line(o.w.risen, f) : smooth(S.through, S.through + 26, f))'],
-    ['const shut = (w) => (w.shut ? 1 - smooth(...w.shut, f) : 1), power = (w) => (w.power ?? 1) * shut(w) * ', 'const risen = (w) => (w.rise ? smooth(...w.rise, f) : 1), shut = (w) => (w.shut ? 1 - smooth(...w.shut, f) : 1), power = (w) => (w.power ?? 1) * shut(w) * risen(w) * '],
+    ['const shut = (w) => (w.shut ? 1 - smooth(...w.shut, f) : 1), power = (w) => (w.power ?? 1) * shut(w) * ', 'const risen = (w) => (w.rise ? smooth(...w.rise, f) : 1), shut = (w) => (w.drawn ? Number(f < w.drawn[1]) : w.shut ? 1 - smooth(...w.shut, f) : 1), power = (w) => (w.power ?? 1) * (w.drawn ? 1 - smooth(...w.drawn, f) : shut(w)) * risen(w) * '],
     ['uDim: S.walls.map((w) => 1 - 0.85 * smooth(hit(w), ends(w) + 2, f))', 'uDim: S.walls.map((w) => risen(w) * (1 - 0.85 * smooth(hit(w), ends(w) + 2, f)))'],
+    ['uHeight: S.walls.map(', 'uDrawn: S.walls.flatMap((w) => LAP_CHAIN.drawn(w, f, shutter, cam)), uHeight: S.walls.map('],
+    ['uHero: [hero.at[0], 0, hero.at[2]],', 'uHero: [hero.at[0], 0, hero.at[2]], uStep: LAP_CHAIN.steps(S, f, worlds), uPress: S.press ? line(S.press, f) : 0,'],
     ['T = { vel: target(W, H, true),', 'T = { none: target(1, 1), vel: target(W, H, true),'],
     ['tPlayed: o.back, tBare: o.bare, tMask: o.mask, uRes: res }, T.clean)', 'tPlayed: o.mask ? o.back : o.bare, tBare: o.bare, tMask: o.mask ?? T.none.t, uRes: res, uTrace: o.w.trace ? line(o.w.trace, f) : 1 }, T.clean)'], // past its end a take has no mask: its hero must not stay in the picture
     ['uFlash: flash', 'uFlash: flash * (S.flash ?? 1)'],
@@ -61,6 +66,15 @@ void main(){ vec4 a=texture(tA,uv), b=texture(tB,uv); vec2 q=(uv-uHeart)*vec2(uR
   /** a hero's shadow goes with him: `trace` 0 is the place as if he had never been there */
   const clean = (text) => graft(text, [['uniform vec2 uRes;', 'uniform vec2 uRes; uniform float uTrace;'], ['step(.02,m))', 'max(step(.02,m),1.-uTrace))']]);
 
+  /** where a wall's edge is while it is drawn away: the angle from straight back, and how far it goes while the shutter is open. The picture's own right side to its left */
+  const drawn = (w, f, shutter, cam) => {
+    if (!w.drawn || f < w.drawn[0] - 1) return [9, 0]; const back = cam.axes[2], to = (g) => { const k = Math.max(0, Math.min(1, (g - w.drawn[0]) / (w.drawn[1] - w.drawn[0]))); return 1 - 2 * (k * 0.55 + k * k * 0.45); };
+    const middle = Math.atan2(Math.abs(back[2]), back[0]), half = Math.atan(cam.tan[0]) * 1.12, at = (g) => middle + half * to(g); return [at(f), (at(f + shutter / 2) - at(f - shutter / 2)) * 0.3]; // a shorter shutter than the rooms': a line, and not a band
+  };
+
+  /** the feet of the hero the sheet's `press` is for: where they are along and across, and how high */
+  const steps = (S, f, worlds) => { const o = S.press && worlds.find((w) => w.w.as === 'played' && w.hero?.bones?.footL); return o ? ['footL', 'footR'].flatMap((n) => { const p = o.hero.bones[n]; return [p[0], p[2], Math.max(0, p[1])]; }) : [0, 0, 9, 0, 0, 9]; };
+
   /** dust hanging before the last wall, blown back through it: behind the hero, in every world but the last */
   const dust = ({ tint, amount = 0.3, reach = 5, high = 4, speed = 5 }) => `if(i<N-1){ float a=max(z0,uBodyZ[i]-.4), b=min(min(zb,ze),a+20.), tau=0.; if(b>a){ for(int j=0;j<8;j++){ vec3 X=C+D*mix(a,b,(float(j)+.5)/8.); float d=max(uWall[W-1]-X.x,0.);
         tau+=exp(-d/${reach.toFixed(2)})*exp(-max(X.y+.5,0.)/${high.toFixed(2)})*smoothstep(.28,.68,fbm(vec2((X.x+uTime*${speed.toFixed(2)})*.42,X.y*.75+X.z*.3-uTime*.5))); } tau*=(b-a)/8.*length(D)*${amount.toFixed(3)}*uPower[W-1]; c+=T*vec3(${tint.map((v) => v.toFixed(3))})*(1.-exp(-tau)); T*=exp(-tau); } }
@@ -84,6 +98,16 @@ float stripZ(int i,vec3 C,vec3 D){ float e=endOf(i,C,D); return e>0.?e+1.:uZKind
       ['(exp(-d/.07)*1.1+', `(exp(-d/.07)*${(1.1 * (S.contact ?? 1)).toFixed(3)}+`], ['(exp(-d/.07)*1.6+', `(exp(-d/.07)*${(1.6 * (S.contact ?? 1)).toFixed(3)}+`],
       ['*h*.46*uPower[k]', `*h*${(S.ring ?? 0.46).toFixed(3)}*uPower[k]`],
     ]);
+    if (S.press) text = graft(text, [
+      ['uniform vec3 uTint[W];', 'uniform vec3 uTint[W]; uniform vec3 uStep[2]; uniform float uPress;'],
+      ['  if(ground){ float s=shadeOf(P)', '  if(ground&&uPress>0.&&uSpirit[i]<.5) for(int k=0;k<2;k++){ vec2 q=(P.xz-uStep[k].xy-vec2(.07,0.))/vec2(.32,.19); mul*=1.-uPress*(.88*exp(-dot(q,q))*exp(-max(uStep[k].z-.10,0.)/.14)+.24*exp(-dot(q,q)*.14)); }\n  if(ground){ float s=shadeOf(P)']]);
+    if (S.walls.some((w) => w.drawn)) text = graft(text, [
+      ['uniform vec3 uTint[W];', 'uniform vec3 uTint[W]; uniform vec2 uDrawn[W];'],
+      ['float cov=cover(k,q);', `float cov=cover(k,q); if(uDrawn[k].x<8.){ // the edge is torn a little and hangs, and the light in the cloth runs down to it
+        float by=atan(abs(D.z),-D.x), step1=abs(uDrawn[k].y)/float(SUB), edge=uDrawn[k].x+uDrawn[k].y*((float(s)+.5)/float(SUB)-.5)+.034*(noise(vec2(by*3.+D.y/length(D.xz)*2.2,uTime*1.3))-.5), in1=edge-by, w=max(.0016,step1*.7);
+        float fold=pow(noise(vec2(in1*130.,q.y*.05+uTime)),3.)*1.4+pow(noise(vec2(in1*47.+4.,q.y*.03)),2.)*.6, on=smoothstep(0.,.25,cov);
+        if(k==W-1) g+=T*on*(mix(uTint[k],vec3(1.,.98,.94),.8)*exp(-in1*in1/(w*w))*3.2+mix(uTint[k],vec3(1.),.45)*(in1>0.?exp(-in1/.05)*(.10+.75*fold):exp(in1/.006)*.35));
+        cov*=smoothstep(-w,w,in1); }`]]);
     return cut(cut(text, ['tBackZ', 'tBack'], S.noBack), ['tBodyZ', 'tBody'], S.noBody);
   };
 
@@ -109,5 +133,5 @@ float stripZ(int i,vec3 C,vec3 D){ float e=endOf(i,C,D); return e>0.?e+1.:uZKind
       put(pos(Math.max(0, age - K.trail)), pos(age + 0.2), b.tint, Math.min(1, age / 1.5) * (1 - q) ** 1.3 * K.bright, b.size * 3, b.size * 3);
     }
   };
-  globalThis.LAP_CHAIN = { MORPH, clean, border, join, spill, keeps: (no = []) => (_, i) => !no.includes(i) };
+  globalThis.LAP_CHAIN = { MORPH, clean, drawn, steps, border, join, spill, keeps: (no = []) => (_, i) => !no.includes(i) };
 })();

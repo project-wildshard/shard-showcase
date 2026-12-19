@@ -51,12 +51,16 @@ void main(){ vec2 p=uv*AS; float t=smoothstep(.04,.96,uT), m=mix(uMetre[0],uMetr
   const joints = (t, i) => {
     const F = t.frames[i], l = Math.hypot(...t.way), w = t.way.map((v) => v / l), o = t.frames[t.cross].world, own = (p) => [(p[0] - o[0]) * w[0] + (p[2] - o[2]) * w[1], p[1] - F.world[1], -(p[0] - o[0]) * w[1] + (p[2] - o[2]) * w[0]];
     if (F.person) return Object.fromEntries(Object.entries(F.person).map(([k, v]) => [k, own(v)]));
-    const L = F.bones.handL, R = F.bones.handR, hips = [(L[0] + R[0]) / 2 - 0.18, (L[1] + R[1]) / 2 + 0.01, (L[2] + R[2]) / 2], on = (x, y, z) => [hips[0] + x, hips[1] + y, hips[2] + z], s = L[2] > R[2] ? 1 : -1;
+    const b = F.bones; if (b.footL && b.footR && b.chest) { // no more than chest, head, hands and feet (border-1's hunter): the joints between them, a little bent
+      const mid = (p, q, k, ahead = 0, down = 0) => p.map((v, i) => v + (q[i] - v) * k + (i === 0 ? ahead : i === 1 ? -down : 0)), up = mid(b.chest, b.head, 0.6), hip = mid(b.chest, b.head, -0.75);
+      return { hips: hip, neck: up, head: mid(b.chest, b.head, 1.25), handL: b.handL, handR: b.handR, elbowL: mid(up, b.handL, 0.5, -0.05, 0.1), elbowR: mid(up, b.handR, 0.5, -0.05, 0.1), kneeL: mid(hip, b.footL, 0.5, 0.12), kneeR: mid(hip, b.footR, 0.5, 0.12), footL: b.footL, footR: b.footR };
+    }
+    const L = b.handL, R = b.handR, hips = [(L[0] + R[0]) / 2 - 0.18, (L[1] + R[1]) / 2 + 0.01, (L[2] + R[2]) / 2], on = (x, y, z) => [hips[0] + x, hips[1] + y, hips[2] + z], s = L[2] > R[2] ? 1 : -1;
     return { hips, neck: on(0.13, 0.46, 0), head: on(0.25, 0.62, 0), handL: L, handR: R, elbowL: on(0.22, 0.20, 0.26 * s), elbowR: on(-0.06, 0.12, -0.26 * s), kneeL: on(0.05, -0.30, 0.30 * s), kneeR: on(0.05, -0.30, -0.30 * s), footL: on(-0.07, -0.69, 0.34 * s), footR: on(-0.07, -0.69, -0.34 * s) };
   };
   const spot = (t, f, cam, onScreen) => { const i = Math.max(0, Math.min(t.frames.length - 1, f - t.start)), J = joints(t, i), P = JOINTS.map((n) => onScreen(cam, J[n]) ?? [0.5, 0.5, 8]); return { at: P.flatMap((p) => [p[0] * W / H, p[1]]), metre: 1 / 2 / cam.tan[1] / P[at('hips')][2] * (t.size ?? 1), chest: t.frames[i].chest }; };
   /** how far what they ride stands out from the rider, metres; and the change itself: page/border.js eases it, here it runs evenly */
-  const REACH = { rim: 1.9, leap: 0.7, reef: 3, wild: 1.9, charge: 1.1 }, even = (o, f, S) => Math.max(0, Math.min(1, (f - S.mid) / (o.w.change ?? 5) / 2 + 0.5));
+  const REACH = { hunter: 0.8, wire: 1.4, razor: 0.9, rim: 1.9, leap: 0.7, reef: 3, wild: 1.9, charge: 1.1 }, even = (o, f, S) => Math.max(0, Math.min(1, (f - S.mid) / (o.w.change ?? 5) / 2 + 0.5));
   // the parts of him still in the old world, and already in the new, go and come with the rest
   const CUT = (text) => graft(text, [['uniform vec2 uRes; out vec4 o;', `uniform vec2 uRes; out vec4 o; uniform vec2 uStand[11]; uniform vec3 uLimb[10]; uniform float uScale,uKeep;${SHAPE}`], ['o=vec4(c,a); }', 'if(uKeep<90.) a*=1.-smoothstep(uKeep-.10,uKeep+.02,outside(uv*AS,uStand,uScale,.27)+ragged(uv*AS)); o=vec4(c,a); }']]);
   const kept = ({ o, f, S, cam, onScreen, takes }) => {

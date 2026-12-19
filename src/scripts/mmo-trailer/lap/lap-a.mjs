@@ -41,13 +41,13 @@ const shift = (keys, by) => (Array.isArray(keys) ? keys.map(([f, v]) => [f - by,
 
 // start: the lap frame on which the take begins; cross: the lap frame on which its hero is between the walls it comes in by
 const TAKES = {
-  wire: { in: 'lap-1-cratefall', zone: 'cratefall', start: -24, frames: 126, cross: 0, way: [0.124, 0.992], from: -114, soft: 1, bones: ['head', 'chest', 'hand_L', 'hand_R', 'foot_L', 'foot_R'] },
-  razor: { in: 'lap-2-signal-dunes', zone: 'signal-dunes', start: 46, frames: 126, cross: 72, way: [1, 0], from: [-167, 160], edgeAt: [-148.5, 160], soft: 0.9 },
+  wire: { in: 'lap-1-cratefall', zone: 'cratefall', start: -24, frames: 126, cross: 0, way: [0.124, 0.992], from: -66, soft: 1, moves: { swing: [[-24, 0.1], [0, 0.1], [18, -0.30], [36, 0.16], [54, -0.34], [68, 0.05], [80, 0]], twist: [[14, 0], [30, -0.5], [48, -0.4], [64, 0]], look: [[16, 0], [27, -0.9], [44, -0.9], [54, -0.2], [64, 0]], nod: [[18, 0], [30, -0.12], [48, -0.12], [64, 0]] } },
+  razor: { in: 'lap-2-signal-dunes', zone: 'signal-dunes', start: 46, frames: 126, cross: 72, way: [1, 0], from: [-167, 160], edgeAt: [-148.5, 160], soft: 0.9, moves: { carve: [[72, 0], [88, 0], [100, -2], [116, -1.6], [127, 0.8], [136, 0.2], [146, 0]], tuck: [[72, 0.1], [88, 0.1], [95, 0.45], [104, 0], [118, 0], [126, 0.35], [136, 0.1]], turn: [[88, 0], [102, -0.4], [116, -0.3], [128, 0.1], [140, 0]], look: [[90, 0], [99, -0.9], [115, -0.9], [123, 0], [140, 0]], nod: [[90, 0], [100, -0.1], [115, -0.1], [123, 0]] } },
   rim: { in: 'lap-3-brasscap', zone: 'brasscap', start: 118, frames: 134, cross: 144, way: [-0.788, -0.616], from: [134, 124], bones: ['head', 'chest', 'handL', 'handR', 'flp', 'frp', 'hlp', 'hrp', 'tail3'] },
 };
 const sheetOf = (name) => {
-  const { in: _, start, cross, ...t } = TAKES[name];
-  return { ...t, base: name, defs: 'zones-a.js', tall: 1.75, start, cross: cross - start, edge: { at: [0, 0, 0], dir: [0, -1] }, pace: shift(PACE, start), lens: Object.fromEntries(Object.entries(LENS).map(([k, v]) => [k, shift(v, start)])) };
+  const { in: _, start, cross, moves, ...t } = TAKES[name];
+  return { ...t, base: name, defs: 'zones-a.js', tall: 1.75, start, cross: cross - start, edge: { at: [0, 0, 0], dir: [0, -1] }, pace: shift(PACE, start), moves: moves && Object.fromEntries(Object.entries(moves).map(([k, v]) => [k, shift(v, start)])), lens: Object.fromEntries(Object.entries(LENS).map(([k, v]) => [k, shift(v, start)])) };
 };
 const folder = (name) => join(LAP, TAKES[name].in, name);
 
@@ -63,14 +63,14 @@ const REACH = { hunter: [0.1, 0.15], wire: [0.1, 0.1], razor: [0.1, 0.25], rim: 
 /** a border between two takes; by: what is added to a lap frame to get the sheet's */
 const border = (about, { old, next, by = 0, at, oldTake, tints, strip, powers = [0.85, 0.85], more = {}, oldWorld, newWorld, spill, dust, glow = 1, contact = 1 }) => {
   const N = sheetOf(next), w = [touch(oldTake.dir, oldTake.way, oldTake.cross, -2, REACH[old]).map((f) => f + oldTake.start + by), touch(folder(next), N.way, N.cross, 2, REACH[next]).map((f) => f + N.start + by)], mid = at + by;
-  const walls = w.map(([hit, through], i) => ({ at: i ? 2 : -2, hit, through, height: 15, rise: more.rise ?? [w[0][0] - 26, w[0][0] - 14], shut: [w[1][1] + 3 + (i ? 0 : -2), w[1][1] + 17], tint: tints[i], power: powers[i] }));
+  const walls = w.map(([hit, through], i) => ({ at: i ? 2 : -2, hit, through, height: 400, rise: more.rise ?? [w[0][0] - 26, w[0][0] - 14], drawn: [w[1][1] + 1, w[1][1] + 14], tint: tints[i], power: powers[i] }));
   const born = ({ wall, from, to, ...s }) => ({ ...s, wall: wall + (more.walls?.length ?? 0), from: w[wall][0] + from, to: w[wall][1] + to });
   return {
     about, hit: w[0][0], half: mid, mid, through: w[1][1], sparkGone: w[1][1] + 14, shutter: 0.5, startsAt: 1440 - by,
     lit: [[w[0][0], 0], [w[0][0] + 4, glow], [w[1][0] + 2, glow], [w[1][1] + 8, 0]], contact,
     takes: { [old]: oldTake.sheet, [next]: { ...N, start: N.start + by } }, camera: [old, next],
     worlds: [...(more.worlds ?? []), { take: old, body: old, as: 'played', trace: [[w[0][1] - 1, 1], [w[0][1] + 5, 0]], ...oldWorld }, { strip, body: [old, next], as: 'light', change: 7, ground: strip === 'stone' }, { take: next, body: next, as: 'played', trace: [[w[1][0] - 4, 0], [w[1][1], 1]], ...newWorld }],
-    walls: [...(more.walls ?? []), ...walls], sunlight: more.sunlight ?? [0, 0, 0], daylight: more.daylight, noBack: [(more.worlds?.length ?? 0) + 1], noBody: more.noBody, ring: 0.2, near: 3, flash: more.flash, floor: strip === 'air' ? -9 : undefined, dust, spill: spill?.map(born),
+    walls: [...(more.walls ?? []), ...walls], sunlight: more.sunlight ?? [0, 0, 0], daylight: more.daylight, noBack: [(more.worlds?.length ?? 0) + 1], noBody: more.noBody, ring: 0.2, near: 3, flash: more.flash, press: more.press, floor: strip === 'air' ? -9 : undefined, dust, spill: spill?.map(born),
   };
 };
 const mine = (name, at) => { const s = sheetOf(name); return { dir: folder(name), way: s.way, cross: at - s.start, start: s.start, sheet: { ...s, cross: at - s.start } }; };
@@ -80,24 +80,24 @@ const SHEETS = {
   'lap-1-cratefall': () => {
     const B = json(join(HERE, 'borders/border-1.json')), hunter = B.takes.hunter, run = { ...hunter, cross: 180 }, F = json(join(LAP, 'border-1/hunter/take.json')).frames, on = ((F[180].world[0] - F[hunter.cross].world[0]) * hunter.way[0] + (F[180].world[2] - F[hunter.cross].world[2]) * hunter.way[1]) / Math.hypot(...hunter.way);
     return border('Pine Hollow into Cratefall, on border-1\'s own numbers (180 is lap frame 0). Written by lap-a.mjs.', {
-      old: 'hunter', next: 'wire', by: 180, at: 0, strip: 'stone', tints: [[0.2, 0.55, 1], [0.16, 0.6, 1]], powers: [0.5, 0.5], glow: 0.6,
+      old: 'hunter', next: 'wire', by: 180, at: 0, strip: 'stone', tints: [[0.2, 0.55, 1], [0.16, 0.6, 1]], powers: [0.5, 0.5], glow: 0.45,
       oldTake: { dir: join(LAP, 'border-1/hunter'), way: hunter.way, cross: 180, start: -180, sheet: run },
       // border-1's own wall is still sinking behind her, `on` metres back
-      more: { worlds: [B.worlds[0]].map(({ before: _, ...w }) => w), walls: [{ ...B.walls[0], at: B.walls[0].at - on, hit: B.hit, through: B.through }], sunlight: B.sunlight, daylight: 1, noBody: [0], rise: [156, 166] },
-      oldWorld: { ...B.worlds[1], risen: 1 }, newWorld: { ground: false, clear: 60, haze: [0.03, 0.05, 0.1] },
+      more: { worlds: [B.worlds[0]].map(({ before: _, ...w }) => w), walls: [{ ...B.walls[0], at: B.walls[0].at - on, hit: B.hit, through: B.through }], sunlight: B.sunlight, daylight: 1, press: [[156, 0], [160, 1], [171, 1], [176, 0]], noBody: [0], rise: [156, 166] },
+      oldWorld: { ...B.worlds[1], risen: 1 }, newWorld: { ground: false, clear: 1e5, lift: 1.45, risen: 1 },
       spill: [{ wall: 1, kind: 'sparks', from: -6, to: 10, n: 420 }],
     });
   },
   'lap-2-signal-dunes': () => border('Cratefall into Signal Dunes, in lap frames. Written by lap-a.mjs.', {
-    old: 'wire', next: 'razor', at: 72, strip: 'air', tints: [[1, 0.62, 0.28], [1, 0.7, 0.4]], powers: [0.4, 0.45], contact: 0.4, glow: 0.8, oldTake: mine('wire', 72),
-    oldWorld: { ground: false, clear: 60, haze: [0.03, 0.05, 0.1] }, newWorld: { ground: false, clear: 90, haze: [0.75, 0.62, 0.55] },
-    spill: [{ wall: 0, kind: 'sand', from: -12, to: 4, n: 1600 }, { wall: 1, kind: 'sand', from: -10, to: 6, n: 1600 }, { wall: 1, kind: 'dust', tints: [[1, 0.66, 0.36]], from: -14, to: 4, n: 60 }],
+    old: 'wire', next: 'razor', at: 72, strip: 'air', tints: [[1, 0.62, 0.28], [1, 0.7, 0.4]], powers: [0.4, 0.45], contact: 0.4, glow: 0.55, oldTake: mine('wire', 72),
+    oldWorld: { ground: false, clear: 60, haze: [0.03, 0.05, 0.1], lift: 1.45, risen: 1 }, newWorld: { ground: false, clear: 1e5 },
+    spill: [{ wall: 0, kind: 'sand', from: -12, to: 4, n: 650 }, { wall: 1, kind: 'sand', from: -10, to: 6, n: 900 }, { wall: 1, kind: 'dust', tints: [[1, 0.66, 0.36]], from: -14, to: 4, n: 60 }],
   }),
   'lap-3-brasscap': () => border('Signal Dunes into Brasscap, in lap frames. Written by lap-a.mjs.', {
     old: 'razor', next: 'rim', at: 144, strip: 'air', tints: [[1, 0.42, 0.22], [1, 0.36, 0.2]], powers: [0.6, 0.6], contact: 0.15, glow: 0.55, oldTake: mine('razor', 144),
-    oldWorld: { ground: false, clear: 90, haze: [0.75, 0.62, 0.55] }, newWorld: { ground: false, clear: 90, haze: [0.6, 0.3, 0.25] },
+    oldWorld: { ground: false, clear: 90, haze: [0.75, 0.62, 0.55] }, newWorld: { ground: false, clear: 1e5 },
     spill: [{ wall: 0, kind: 'embers', from: -12, to: 6, n: 700 }, { wall: 1, kind: 'embers', from: -10, to: 8, n: 700 }],
-    more: { flash: 0.4 }, dust: { tint: [0.5, 0.13, 0.045], amount: 0.45, reach: 5, high: 3.5, speed: 5 },
+    more: { flash: 0.4 }, dust: { tint: [0.5, 0.13, 0.045], amount: 0.14, reach: 5, high: 3.5, speed: 5 },
   }),
 };
 
@@ -135,8 +135,8 @@ if (all || o.join || o.restyle) {
     const site = await serve(ROOT, put), p = await browser(o.session + '-join'), t0 = Date.now();
     try {
       await p.P.open(`${site.url}/__mmo/blank`);
-      const chain = {}; new Function('globalThis', src('chain.js'))(chain);
-      await p.P.eval([src('path.js'), src('glsl.js'), src('chain.js'), chain.LAP_CHAIN.border(src('border.js'))].join('\n') + '\n1');
+      const chain = {}; new Function('globalThis', src('chain.js') + '\n' + src('form.js'))(chain);
+      await p.P.eval([src('path.js'), src('glsl.js'), src('chain.js'), src('form.js'), chain.LAP_CHAIN.border(src('border.js'))].join('\n') + '\n1');
       const run = async (code) => { const r = await p.P.eval(`(async () => { try { return { ok: ${code} }; } catch (e) { return { error: String(e && e.stack || e) }; } })()`, 300000); if (r.error) throw new Error(r.error); return r.ok; };
       await run(`await LAP.setup(${JSON.stringify(S)}, ${JSON.stringify(relative(ROOT, work))}, ${Number(o.sub)})`);
       for (const f of list) await run(`await LAP.frame(${f})`);

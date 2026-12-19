@@ -62,8 +62,20 @@
     return n;
   };
 
+  /** what he does on the way, `moves` in the sheet: keys on the take's frames */
+  const move = (name, f = now()) => { const k = window.LAP_SHEET.moves?.[name]; return k ? window.LAP_PATH.line(k, f) : 0; };
+  /** where his joints are, in every frame's record (frame.person): page/form.js bends one hero into the next by them. names: elbow, hand, knee and foot without their L or R */
+  const person = (root, [elbow, hand, knee, foot]) => {
+    const was = window.LAP_EXTRA, find = (n) => { let b = null; root.traverse((o) => { if (!b && o.name === n) b = o; }); if (!b) throw new Error('no bone ' + n); return b; }, B = { hips: find('hips'), head: find('head') };
+    for (const s of ['L', 'R']) Object.assign(B, { ['elbow' + s]: find(elbow + s), ['hand' + s]: find(hand + s), ['knee' + s]: find(knee + s), ['foot' + s]: find(foot + s) });
+    window.LAP_EXTRA = (q) => {
+      was(q); const P = Object.fromEntries(Object.entries(B).map(([k, b]) => [k, [...b.matrixWorld.elements.slice(12, 15)]])), up = P.head.map((v, i) => v - P.hips[i]);
+      P.neck = P.hips.map((v, i) => v + up[i] * 0.80); P.head = P.head.map((v, i) => v + up[i] * 0.10 / Math.hypot(...up)); q.f.person = P;
+    };
+  };
+
   // -------------------------------------------------------------- Cratefall
-  // Rook on the long wire at night: the Blast Wall under his boots, the Great Coil and the lit yards behind.
+  // Rook on the long wire at night, its last stretch: past the arcade and over the roofs and lamps of the gate.
   Z.cratefall.takes.wire = {
     hour: 21.4, warm: 0.05,
     async setup(M, { G, g }, T) {
@@ -74,7 +86,14 @@
       const far = 330, v = village([-45, -90], S.way, -20, 40, S.column ?? -13, far); column(g.scene, v.foot, parts(g.scene), { to: v.to, gain: 0.5, tint: [0.3, 0.62, 1], white: 0.3, wide: 12 * far / 795 });
       while (P.z < (S.from ?? -126)) await M.frames(1);
     },
-    async action(M, { g }) { pace(() => g.player.vel.length()); },
+    async action(M, { g }) {
+      pace(() => g.player.vel.length()); const rig = g.player.rig, was = rig.update, grip = [-0.06, 1.87, 0.04]; person(rig.root, ['armF_', 'hand_', 'shin_', 'foot_']);
+      // he swings under the trolley by the hand that holds it, and looks round
+      rig.update = function (...a) {
+        const P = g.player.pose; P.lookYaw = move('look'); P.lookPitch = move('nod'); const out = was.apply(this, a), R = rig.root, [x, y, z] = grip;
+        R.rotation.set(move('swing'), move('twist'), 0); const v = R.position.clone().set(x, y, z).applyEuler(R.rotation); R.position.set(x - v.x, y - v.y, z - v.z); return out;
+      };
+    },
   };
 
   // ----------------------------------------------------------- Signal Dunes
@@ -99,14 +118,15 @@
         if (!down) { Object.getPrototypeOf(anim).update.call(anim, dt, d); return; }
         const { x, z } = m.pos, r = 0.45; n.set(hy(x - r, z) - hy(x + r, z), 2 * r, hy(x, z - r) - hy(x, z + r)).normalize(); soft = soft ? soft.lerp(n, 0.2).normalize() : n.clone();
         const y0 = hy(x, z); if (ys === null) { ys = y0; v = m.vel.y * dt; } else { v += (y0 - last - v) * 0.15; ys = y0 + Math.max(0, Math.min((ys + v - y0) * 0.82, 0.07)); } last = y0;
-        if (m.pos.y - ys < 0.6) { d.mode = 'slide'; d.land = 0; if (m.state === 'slide') keep = [d.tuck, d.slope, d.carve]; else [d.tuck, d.slope, d.carve] = keep; d.tuck = Math.min(d.tuck, S.tuck ?? 0.1); /* upright, or the hood hides his face */ rig.group.position.y = ys; }
-        rig.group.quaternion.setFromUnitVectors(up, soft).multiply(turn.setFromAxisAngle(up, face)); Object.getPrototypeOf(anim).update.call(anim, dt, d);
+        if (m.pos.y - ys < 0.6) { d.mode = 'slide'; d.land = 0; if (m.state === 'slide') keep = [d.tuck, d.slope, d.carve]; else [d.tuck, d.slope, d.carve] = keep; d.tuck = move('tuck'); d.carve = move('carve'); d.lookYaw = move('look'); d.lookPitch = move('nod'); /* upright, or the hood hides his face */ rig.group.position.y = ys; }
+        rig.group.quaternion.setFromUnitVectors(up, soft).multiply(turn.setFromAxisAngle(up, face + move('turn'))); Object.getPrototypeOf(anim).update.call(anim, dt, d);
       };
       const c = village([-140, 161], S.way, -60, 40, S.column ?? 12); column(g.scene, c.foot, { ...parts(g.scene) }, { to: c.to, gain: 0.5, tint: [0.7, 0.9, 1] });
       A.hideClutter();
       every(T, () => { const x = (m.pos.x - S.edgeAt[0]) * w[0] + (m.pos.z - S.edgeAt[1]) * w[1]; if (!down && x >= 0) { down = true; A.hold('slide', true); A.hold('dash', false); } }); // over the edge, and down
     },
     async action(M, A) {
+      person(A.g.playerRig.group, ['fore', 'hand', 'shin', 'foot']);
       const m = A.g.motor, v = () => Math.hypot(m.vel.x, m.vel.z); pace(v);
       for (let f = 6; f < window.LAP_SHEET.frames; f += 12) { while (now() < f) await M.frames(1); M.notes.push(`${f} ${m.state} ${v().toFixed(1)}`); } // for take.json: what he was doing, and how fast
     },
