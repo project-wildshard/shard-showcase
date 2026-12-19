@@ -36,7 +36,7 @@
       if (S.sun) for (const q of Object.values(g.MOODS)) { q.sunAz = S.sun[0]; q.sunEl = S.sun[1]; }
       // the square's edge is no wall here
       const move = m.moveCC, extras = m.extras; m.rescue = () => {}; m.safetyNet = () => {};
-      m.moveCC = function (...d) { const go = Math.hypot(d[0], d[2]), v0 = Math.hypot(m.vel.x, m.vel.z); if (!T.up && go && v0 > 5) T.step = go / v0; if (T.up && go) { const h = Math.atan2(S.way[S.way.length - 1][0] - m.pos.x, S.ahead ?? 12), s = line(S.pace, now()) * T.step; d[0] = Math.sin(h) * s; d[2] = Math.cos(h) * s; } const p = this.center.clone(); move.apply(this, d); const q = this.cc.computedMovement(); this.center.set(p.x + q.x, p.y + q.y, p.z + q.z); this.syncBody(); };
+      m.moveCC = function (...d) { const go = Math.hypot(d[0], d[2]), v0 = Math.hypot(m.vel.x, m.vel.z); if (!T.up && go && v0 > 5) T.step = go / v0; if (T.up && go) { const h = Math.atan2(S.way[S.way.length - 1][0] - m.pos.x, S.ahead ?? 12), s = line(S.pace, now()) * T.step * Math.min(3, T.owed); T.owed = 0; d[0] = Math.sin(h) * s; d[2] = Math.cos(h) * s; } const p = this.center.clone(); move.apply(this, d); const q = this.cc.computedMovement(); this.center.set(p.x + q.x, p.y + q.y, p.z + q.z); this.syncBody(); };
       m.extras = function (...a) { const v = this.vel.clone(); extras.apply(this, a); this.vel.copy(v); this.exX = this.exZ = 0; };
       Object.assign(m.tuning, { muHard: 0.07, muSalt: 0.07, carveRateLow: 2.6, carveRateHigh: 1.9, carveBleed: 0.01, launchAccel: S.launch ?? 60 });
       for (const b of [g.fx?.dust, g.fx?.glow]) b?.mesh.layers.disableAll(); // clear puffs would carry this sky with them; the joiner's trail.js does the dust
@@ -61,6 +61,7 @@
           if (m.pos.y - ground(x, z) < 0.6) { d.mode = 'slide'; d.land = 0; [d.tuck, d.slope, d.carve] = keep; }
           d.lookYaw = 0; rig.group.quaternion.setFromUnitVectors(up, soft).multiply(turn.setFromAxisAngle(up, m.yaw));
         }
+        if (T.up) { T.lean = Math.min(1, (T.lean ?? 0) + 1 / 14); d.mode = 'ground'; d.sprint = 1; d.speed = Math.max(d.speed, 11.5); rig.group.quaternion.setFromAxisAngle(up, m.yaw).multiply(turn.setFromAxisAngle(new V(1, 0, 0), (S.lean ?? 0.24) * T.lean)); } // all he has
         Object.getPrototypeOf(anim).update.call(anim, dt, d);
       };
       const start = () => { on = true; A.hold('slide', true); A.hold('dash', false); };
@@ -68,7 +69,7 @@
       // how fast he is on the film: he is held to the sheet's pace
       every(T, () => { const v = Math.hypot(m.vel.x, m.vel.z), f = now(); if (f < 0 || !S.pace || v < 1) return; const want = line(S.pace, f); if (T.up) { const h = Math.atan2(way[k][0] - m.pos.x, S.ahead ?? 12); m.vel.x = Math.sin(h) * want; m.vel.z = Math.cos(h) * want; return; } m.vel.x *= 1 + (want / v - 1) * 0.35; m.vel.z *= 1 + (want / v - 1) * 0.35; });
       // on the level he gets up and runs
-      if (S.rise) every(T, () => { if (on && !T.up && m.pos.z > S.rise) { T.up = true; A.hold('slide', false); A.hold('dash', true); } });
+      if (S.rise) every(T, () => { T.owed = (T.owed ?? 0) + 1; /* a step the motor left out is made up for in the next */ if (on && !T.up && m.pos.z > S.rise) { T.up = true; T.owed = 1; A.hold('slide', false); } }); // no dash here: at this speed it is a dodge roll
       if (S.hop) every(T, () => { if (S.hop.includes(Math.round(now() * 2) / 2)) A.hold('jump', true); else A.hold('jump', false); });
       for (const s of S.wait ? [S.wait] : []) await M.secs(s);
       A.hideClutter();

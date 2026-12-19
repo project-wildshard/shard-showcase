@@ -39,6 +39,7 @@ async function load(job, renderer) {
     shot, look, sun, frames: shot.frames ?? job.timeline?.frames ?? 180, start: job.timeline?.start ?? 0,
     camera: cameraTrack(job.camera ?? shot.camera),
     parts: {}, // what each module's build returned, by name, in the order of the list
+    before: [], // what must have come in before a frame is drawn: functions of the frame, awaited
     log, renderer, sample: 0, samples: 1, // which sub-frame this is
   };
   const live = [];
@@ -86,6 +87,7 @@ async function main() {
       cams.push({ p: c.p.toArray(), q: c.q.toArray(), fov: c.fov });
       continue;
     }
+    for (const w of ctx.before) await w(f);
     const t = performance.now();
     const px = await pipe.frame(scene, f, opts, ctx.camera, (ff, i, n) => { for (const u of live) u(ff, i, n); });
     let body = px, kind = job.pass === 'depth' ? 'grey16' : 'rgba8';

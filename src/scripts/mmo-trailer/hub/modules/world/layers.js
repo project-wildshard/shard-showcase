@@ -32,7 +32,7 @@ void main(){ ivec2 p=ivec2(gl_FragCoord.xy); float a=cov(p), raw=a;
 const PANE = /* glsl */ `
 #include <common>
 #include <hub_pars>
-uniform sampler2D tCol,tFar,tEdge; uniform mat4 uFlownVP,uFlownWorld,projectionMatrixP,viewMatrixP; uniform vec2 uFlownTan; uniform vec3 uCentre,uLightCol; uniform float uRim; uniform vec4 uWear; uniform float uDice,uHero,uLight,uThin,uFeet,uRise,uGhost; uniform vec4 uLeaf;
+uniform sampler2D tCol,tFar,tEdge; uniform mat4 uFlownVP,uFlownWorld,projectionMatrixP,viewMatrixP; uniform vec2 uFlownTan; uniform vec3 uCentre,uLightCol,uHeart; uniform float uRim; uniform vec4 uWear; uniform float uDice,uHero,uLight,uThin,uFeet,uRise,uGhost; uniform vec4 uLeaf;
 float far(vec2 uv){ return texelFetch(tFar,clamp(ivec2(uv*vec2(${W}.,${H}.)),ivec2(0),ivec2(${W - 1},${H - 1})),0).r; }
 vec3 flown(vec2 uv,float d){ return (uFlownWorld*vec4((uv*2.-1.)*uFlownTan*d,-d,1.)).xyz; }
 vec3 ray,fwd;
@@ -60,9 +60,10 @@ void main(){
   if(uLeaf.w>0.){ float hi=max(col.r,max(col.g,col.b)), l=dot(col,vec3(.3,.59,.11)), grey=1.-(hi-min(col.r,min(col.g,col.b)))/max(hi,1e-4); col=mix(col,l*uLeaf.rgb,smoothstep(.22,.5,grey)*smoothstep(.08,.22,l)*smoothstep(uLeaf.w,uLeaf.w+14.,wp.y)); }
   if(uHero>.5){ vec4 s=viewMatrixP*vec4(uSunDir,0.); vec2 to=normalize(s.xy)*vec2(1.,1.78); float r=0.; for(int k=1;k<=3;k++) r+=texture2D(tCol,uv+to*.0011*float(k)).a; col+=uSunCol*max(0.,c.a-r/3.)*uRim*(.25+2.*col)*smoothstep(.9,1.,c.a); } // the sun along his edge
   float light1=uLight*smoothstep(uRise-.12,uRise+.12,(wp.y-uFeet)/2.8); // his own colours come up from the ground
-  if(light1>0.){ // the body as light: its own light and dark, and a bright edge
-    float l=dot(col,vec3(.3,.59,.11)), in1=0.; for(int k=0;k<8;k++){ float a=float(k)*.785; in1+=texture2D(tCol,uv+vec2(cos(a),sin(a)*1.78)*.0032).a; } float edge=1.-in1/8.;
-vec3 own=mix(vec3(.20,.50,1.05),uLightCol,smoothstep(.30,.5,(wp.y-uFeet)/2.8)*(1.-smoothstep(.62,.8,(wp.y-uFeet)/2.8)*.5)); col=mix(col,own*(.16+1.25*pow(l,.6))+(own*.5+.35)*edge*1.1,light1); }
+  if(light1>0.){ // the body as light, the spirit's: blue at its ends, a warm heart, clear toward its edges
+    float l=dot(col,vec3(.3,.59,.11)), in1=0.; for(int k=0;k<8;k++){ float a=float(k)*.785; in1+=texture2D(tCol,uv+vec2(cos(a),sin(a)*1.78)*.0045).a; } float edge=1.-in1/8.;
+    float heart=length((wp-uHeart)*vec3(1.,.9,1.)); vec3 blue=mix(vec3(.10,.30,.80),vec3(.34,.44,.95),smoothstep(0.,1.6,wp.y-uFeet)), own=blue*(.30+1.2*pow(l,.6))+uLightCol*1.1*exp(-heart*heart*5.)+uLightCol*.35*exp(-heart*heart*1.1)+vec3(.45,.65,1.)*edge*.9;
+    col=mix(col,own,light1); if(roll>mix(1.,.62+.5*exp(-heart*heart*2.)+.25*edge,light1)) discard; }
   else if(uHero<.5) col*=mix(1.,hubCloudShade(wp.xz),.7);
   gl_FragColor=vec4(hubHaze(col,wp),1.); }`;
 
@@ -78,7 +79,7 @@ function edges(i, land) {
 /** o: { name, range: [first, last], hero, land } */
 export async function layer(root, ctx, finish, o) {
   const zone = o.name.replace(/-hero$/, ''), i = ZONES.findIndex((z) => z.zone === zone), Z = ZONES[i], dir = `${ctx.options.layers}/${o.name}`, pad = (f) => String(f).padStart(5, '0'), C = ctx.options.sheet.change, G = { gain: Z.gain, gamma: Z.gamma, sat: Z.sat, tint: Z.tint, ...ctx.options.grades?.[o.name] ?? ctx.options.grades?.[zone] };
-  const spans = Array.isArray(o.range[0]) ? o.range : [o.range], out = (f) => !spans.some(([a, b]) => f >= a && f <= b), [cam0, get] = await Promise.all([json(`${ctx.options.layers}/camera.json`), reel([(f) => `${dir}/played/${pad(f)}.jpg`, (f) => `${dir}/depth/${pad(f)}.png`], out)]);
+  const spans = Array.isArray(o.range[0]) ? o.range : [o.range], out = (f) => !spans.some(([a, b]) => f >= a && f <= b), [cam0, get] = await Promise.all([json(`${ctx.options.layers}/camera.json`), reel([(f) => `${dir}/played/${pad(f)}.jpg`, (f) => `${dir}/depth/${pad(f)}.png`], out)]); ctx.before.push(get.ready);
   const target = new THREE.WebGLRenderTarget(W, H, { count: 2, depthBuffer: false, generateMipmaps: false, type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
   const far = target.textures[1]; far.type = THREE.FloatType; far.format = THREE.RedFormat; far.minFilter = far.magFilter = THREE.NearestFilter;
   const u = { tPic: { value: null }, tDep: { value: null }, uFill: { value: Z.water ? 0.9 : 0.99 }, uGhost: { value: Z.ghost ? 1 : 0 }, ...finish.uniforms(G) };
@@ -86,7 +87,7 @@ export async function layer(root, ctx, finish, o) {
   const bites = !o.hero && ctx.options.bites !== false;
   const v = {
     tCol: { value: target.textures[0] }, tFar: { value: far }, tEdge: { value: bites ? edges(i, o.land) : null }, uFlownVP: { value: new THREE.Matrix4() }, uFlownWorld: { value: new THREE.Matrix4() }, uFlownTan: { value: new THREE.Vector2() },
-    uCentre: { value: new THREE.Vector3(Z.centre[0], 0, Z.centre[1]) }, uWear: { value: new THREE.Vector4(bites ? Z.worn : 0, Z.stand ?? 1e4, ctx.options.bitten?.[zone] ?? 1, Z.black && !o.hero ? Z.black : 1e4) }, uDice: { value: 0 }, uHero: { value: o.hero ? 1 : 0 }, uLight: { value: 0 }, uThin: { value: 0 }, uGhost: { value: Z.ghost ? 1 : 0 }, uLeaf: { value: new THREE.Vector4(...(Z.leaf ?? [0, 0, 0, 0])) }, uFeet: { value: 0 }, uRise: { value: -1 }, uRim: { value: ctx.options.rim ?? 0.07 }, uLightCol: { value: new THREE.Vector3(...(C.tint ?? [1.15, 0.82, 0.5])) },
+    uCentre: { value: new THREE.Vector3(Z.centre[0], 0, Z.centre[1]) }, uWear: { value: new THREE.Vector4(bites ? Z.worn : 0, Z.stand ?? 1e4, ctx.options.bitten?.[zone] ?? 1, Z.black && !o.hero ? Z.black : 1e4) }, uDice: { value: 0 }, uHero: { value: o.hero ? 1 : 0 }, uLight: { value: 0 }, uThin: { value: 0 }, uGhost: { value: Z.ghost ? 1 : 0 }, uLeaf: { value: new THREE.Vector4(...(Z.leaf ?? [0, 0, 0, 0])) }, uHeart: { value: new THREE.Vector3() }, uFeet: { value: 0 }, uRise: { value: -1 }, uRim: { value: ctx.options.rim ?? 0.07 }, uLightCol: { value: new THREE.Vector3(...(C.tint ?? [1.15, 0.82, 0.5])) },
     projectionMatrixP: { value: new THREE.Matrix4() }, viewMatrixP: { value: new THREE.Matrix4() },
   };
   const mat = new THREE.ShaderMaterial({ uniforms: v, vertexShader: quad, fragmentShader: PANE });
@@ -102,7 +103,7 @@ export async function layer(root, ctx, finish, o) {
     v.uFlownVP.value.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); v.uFlownWorld.value.copy(cam.matrixWorld); const t = Math.tan(angle * Math.PI / 360); v.uFlownTan.value.set(t * FILM[0] / FILM[1], t);
     if (o.hero) { // he goes over into light before the change; after it the next one comes out of it, his own colours from the ground up
       const k = n - C.frame, first = o.range[1] <= C.frame + 20, u1 = (a, b) => Math.max(0, Math.min(1, (k - a) / (b - a)));
-      v.uFeet.value = feet[n]?.[1] ?? 0; if (first) { v.uLight.value = u1(-5, -1); v.uRise.value = -1; v.uThin.value = u1(-1, 2); } else { v.uLight.value = 1 - u1(17, 20); v.uRise.value = -0.2 + 1.4 * u1(7, 18); v.uThin.value = 1 - u1(4, 9); }
+      const at = feet[n] ?? [0, 0, 0]; v.uFeet.value = at[1]; v.uHeart.value.set(at[0], at[1] + (first ? 1.25 : 1.75), at[2] + (first ? 0.1 : 0)); if (first) { v.uLight.value = u1(-5, -1); v.uRise.value = -1; v.uThin.value = u1(-1, 2); } else { v.uLight.value = 1 - u1(13, 15); v.uRise.value = -0.2 + 1.4 * u1(6, 14); v.uThin.value = 1 - u1(4, 8); }
       if (v.uThin.value >= 1) mesh.visible = false;
     }
     const r = ctx.renderer, was = r.getRenderTarget(); r.setRenderTarget(target); r.render(studio, flat); r.setRenderTarget(was);

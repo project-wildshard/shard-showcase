@@ -16,7 +16,7 @@ export function kerbs(scene, ctx, ground) {
     for (const t of [-1, 1]) {
       const q = t < 0 ? g.low : g.high, run1 = (s0, s1) => line((s) => point(g, s, t * mid), s0, s1, step);
       if (!q) { run1(-SIDE, SIDE); continue; } run1(-SIDE, -TURN); run1(TURN, SIDE);
-      for (const s of [-TURN - 0.14, TURN + 0.14]) line((u) => point(g, s, t * u), mid + 0.16, GAP - 1, step, (u) => ground.heightOn(g, s, t * u));
+      for (const s of [-TURN - 0.14, TURN + 0.14]) line((u) => point(g, s, t * u), mid + 0.16, GAP - 1, step, (u) => ground.heightOn(g, 0, t * u));
     }
   }
   const arc = (at, r, a0, a1) => line((a) => [at[0] + Math.cos(a) * r, at[1] + Math.sin(a) * r], a0, a1, 1.25 / r);

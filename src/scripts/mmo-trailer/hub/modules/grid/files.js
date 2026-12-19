@@ -16,19 +16,22 @@ export const texture = (image, smooth) => {
 
 const AHEAD = 5;
 /** pictures of numbered frames: get(n) is there at once for the frames render.mjs was asked for, in their order */
-export async function reel(paths, skip = () => false) {
+export async function reel(paths, skip = () => false, ahead = AHEAD) {
   const { list } = await (await fetch('/__hub/job')).json(), have = new Map(); let failed = null;
-  const want = (f) => { if (have.has(f) || skip(f)) return undefined; const slot = {}; have.set(f, slot); return Promise.all(paths.map((p) => picture(p(f)))).then((v) => { slot.pictures = v; }).catch((e) => { failed = e; }); };
+  const want = (f) => { if (have.has(f) || skip(f)) return undefined; const slot = {}; have.set(f, slot); return slot.coming = Promise.all(paths.map((p) => picture(p(f)))).then((v) => { slot.pictures = v; }).catch((e) => { failed = e; }); };
   const frame = (f) => list.includes(f) ? f : list.reduce((a, b) => (Math.abs(b - f) < Math.abs(a - f) ? b : a));
-  await Promise.all(list.slice(0, AHEAD).map(want)); if (failed) throw failed;
-  return (f) => {
+  await Promise.all(list.slice(0, ahead).map(want)); if (failed) throw failed;
+  const get = (f) => {
     const n = frame(Math.round(f)), k = list.indexOf(n);
-    for (let i = 1; i < AHEAD; i++) if (list[k + i] !== undefined) want(list[k + i]);
+    for (let i = 1; i < ahead; i++) if (list[k + i] !== undefined) want(list[k + i]);
     for (const [old, slot] of have) if (list.indexOf(old) < k) { slot.pictures?.forEach((p) => p.close()); have.delete(old); }
     if (failed) throw failed;
     const got = have.get(n); if (got && !got.pictures) throw new Error(`frame ${n} was not read in time`);
     return got?.pictures ?? null;
   };
+  /** waits for a frame's pictures (ctx.before in core/app.js) */
+  get.ready = async (f) => { const n = frame(Math.round(f)); want(n); await have.get(n)?.coming; };
+  return get;
 }
 
 /** the recorded top view of a zone as heights on a 1 m grid: at(x, z) from its middle; NaN where there is no land */

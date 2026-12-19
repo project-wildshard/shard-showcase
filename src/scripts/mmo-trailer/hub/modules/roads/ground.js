@@ -10,29 +10,42 @@ import { HALF, ZONES } from '../grid/zones.js';
 import { FLAT, GAP, JUNCTIONS, point, SEGMENTS, SIDE, slope } from './layout.js';
 
 /** each land's ground as it comes to its edge, and how much of it blows over the road */
-const EDGE = { 'pine-hollow': [0x4a4a22, 0.2], cratefall: [0x6a6c5e, 0.35], 'signal-dunes': [0xffbb7a, 1], brasscap: [0xc0603a, 0.85], 'sky-reach': [0x8a6a44, 0.3], driftwood: [0xd8c08a, 0.7], nalati: [0x7b8a36, 0.2], mossgate: [0x7f8a40, 0.2], village: [0x6f8032, 0.2], none: [0x6c6860, 0.3] };
-const ACROSS = [0, 3.5, 7.5, 8.2, 10, 12.5, 15, 17.5, 20, 22.5, 25, 27.5, 29.5, GAP, GAP + 14], LOW = -18, HIGH = 15, VOID = -60;
+const EDGE = { 'pine-hollow': [0x4a4a22, 0.2], cratefall: [0x6a6c5e, 0.35], 'signal-dunes': [0xffbe86, 1], brasscap: [0xc0603a, 0.85], 'sky-reach': [0x8a6a44, 0.3], driftwood: [0xd8c08a, 0.7], nalati: [0x7b8a36, 0.2], mossgate: [0x7f8a40, 0.2], village: [0x6f8032, 0.2], none: [0x6c6860, 0.3] };
+const ACROSS = [0, 3.5, 7.5, 8.2, 10, 12.5, 15, 17.5, 20, 22.5, 25, 27.5, 29.5, GAP, GAP + 0.8, GAP + 2, GAP + 3.5, GAP + 5.5, GAP + 8, GAP + 14], OVER = 8, LOW = -18, HIGH = 15, VOID = -60;
+
+/** the sand itself, to its crest; what stands on it left out */
+const bare = (land, x, z) => { const lo = land.low(x, z, 1), y = land.at(x, z); return Number.isNaN(lo) || Number.isNaN(y) || y - lo > 1.6 ? lo : y; };
+
+/** a height read from the recorded room, where the map from above has it wrong */
+const bank = (banks, q, side, t) => { const b = banks?.[`${q?.zone}:${side}`]; if (!b || t < b[0][0] || t > b[b.length - 1][0]) return null; const k = Math.max(1, b.findIndex((p) => p[0] >= t)); return lerp(b[k - 1][1], b[k][1], (t - b[k - 1][0]) / (b[k][0] - b[k - 1][0])); };
 
 /** height of a square's land at its edge (side n e s w, t along it); VOID where there is none */
-function edges(lands, ends) {
+function edges(lands, ends, banks) {
   const memo = new Map();
   const one = (q, side, t) => {
     const at = (d) => ({ n: [t, -HALF + d], s: [t, HALF - d], w: [-HALF + d, t], e: [HALF - d, t] })[side]; if (q.zone === 'village') return heightAt(...at(16));
-    const i = ZONES.findIndex((z) => z.zone === q.zone), y = lands[i].low(...at(1.5), 1); return Number.isNaN(y) || y < LOW * 1.6 ? VOID : y;
+    const i = ZONES.findIndex((z) => z.zone === q.zone), y = EDGE[q.zone][1] < 0.85 ? lands[i].low(...at(1.5), 1) : bare(lands[i], ...at(1)); return Number.isNaN(y) || y < LOW * 1.6 ? VOID : y;
   };
   return (q, side, t) => {
-    if (!q) return VOID; const key = `${q.zone}:${side}:${Math.round(t * 4)}`; if (memo.has(key)) return memo.get(key);
-    const gate = ends[`${q.zone}:${side}`] ?? (q.zone === 'village' || q.zone === 'sky-reach' ? 0 : one(q, side, 0)), near = smooth(16, 6, Math.abs(t)); let s = 0, w = 0, none = 0;
-    for (let k = -4; k <= 4; k++) { const y = one(q, side, Math.max(-248, Math.min(248, t + k * 0.6))); if (y === VOID) none++; else { s += y; w++; } }
+    if (!q) return VOID; const b = bank(banks, q, side, t); if (b !== null) return b; const key = `${q.zone}:${side}:${Math.round(t * 4)}`; if (memo.has(key)) return memo.get(key);
+    const gate = ends[`${q.zone}:${side}`] ?? (q.zone === 'village' || q.zone === 'sky-reach' ? 0 : one(q, side, 0)), near = smooth(EDGE[q.zone][1] < 0.85 ? 16 : 9.5, 6, Math.abs(t)); let s = 0, w = 0, none = 0;
+    for (let k = -4; k <= 4; k++) { const y = one(q, side, Math.max(-248, Math.min(248, t + k * (EDGE[q.zone]?.[1] >= 0.85 ? 0.2 : 0.6)))); if (y === VOID) none++; else { s += y; w++; } }
     const y = none > 4 && near < 0.5 ? VOID : lerp(w ? s / w : 0, gate > LOW ? gate : 0, near); memo.set(key, y); return y;
   };
 }
 
+/** sand and dust lie on over the land's own ground for OVER metres and thin out, so that its edge is no cut: the height there */
+function within(lands, q, side, s, h, banked) {
+  if (!q || EDGE[q.zone][1] < 0.85 || h <= VOID) return null; const land = lands[ZONES.findIndex((z) => z.zone === q.zone)], s1 = Math.max(-248, Math.min(248, s)); let last = h, d0 = 0;
+  if (banked) return (d) => (d > OVER ? h - 3 : h - 0.06 * d + 0.12 * smooth(0, 1.5, d));
+  return (d) => { const D = HALF - Math.max(d, 1), y = bare(land, ...{ n: [s1, -D], s: [s1, D], w: [-D, s1], e: [D, s1] }[side]), on = Number.isNaN(y) || Math.abs(y - last) > 0.5 + 1.1 * (d - d0) ? last : y; last = on; d0 = d; return d > OVER ? on - 2 : lerp(h, on + 0.16, smooth(0, 2, d)); };
+}
+
 /** the rows over the ground: height u metres from the road's middle toward a side whose edge is at H */
-const across = (u, H, x, z) => {
-  const bump = 0.22 * smooth(FLAT, 20, u) * smooth(GAP + 2, 26, u);
+const across = (u, H, x, z, rough = 1) => {
+  const bump = 0.22 * rough * smooth(FLAT, 20, u) * smooth(GAP + 2, 26, u);
   if (H <= VOID) { const lip = 21 + 5 * noise2(x * 0.06, z * 0.06) + 3 * cell(Math.floor((x + z) / 5), 3); return u < lip ? -0.6 * smooth(FLAT, 24, u) + bump * noise2(x * 0.13, z * 0.13) : lerp(-2, -46, smooth(lip, lip + 9, u)); }
-  return Math.max(LOW, Math.min(HIGH, H)) * slope(u) + bump * (noise2(x * 0.13, z * 0.13) + 0.5 * noise2(x * 0.41, z * 0.41)) - (u > GAP ? 0.45 : 0);
+  return Math.max(LOW, Math.min(HIGH, H)) * slope(u) + bump * (noise2(x * 0.13, z * 0.13) + 0.5 * noise2(x * 0.41, z * 0.41)) - (u > GAP ? 0.5 + 0.06 * (u - GAP) ** 1.2 : 0);
 };
 
 const SHADER = /* glsl */ `
@@ -50,7 +63,7 @@ const SHADER = /* glsl */ `
   vec2 dw=fwidth(vec2(rt,rs))*.7+1e-4; float dr=fwidth(rr)*.7+1e-4;
   #define LN(x,c,w,a) (clamp(((w)*.5+(a)-abs((x)-(c)))/(2.*(a)),0.,1.)*min(1.,(w)/(a)))
   float yellow=0., white=0.;
-  if(!cross1){ if(at1<7.6){ yellow=LN(at1,.17,.12,dw.x); float ph=mod(rs,12.); white=LN(at1,3.55,.12,dw.x)*LN(ph,1.5,3.,dw.y); float edge=LN(at1,7.,.15,dw.x); if(as1<4.) edge*=LN(mod(rs,2.),.5,1.,dw.y); white=max(white,edge); }
+  if(!cross1){ if(at1<7.6){ yellow=LN(at1,.17,.12,dw.x); float ph=mod(rs-5.,12.); white=LN(at1,3.55,.12,dw.x)*LN(ph,1.5,3.,dw.y); float edge=LN(at1,7.,.15,dw.x); if(as1<4.) edge*=LN(mod(rs,2.),.5,1.,dw.y); white=max(white,edge); }
     else white=LN(as1,3.9,.15,dw.y)*step(at1,46.); }
   else { float out1=max(ru,rv), in1=min(ru,rv), aa=dw.x+dw.y; float arm=step(18.5,rr);
     yellow=LN(in1,.17,.12,aa)*arm; white=max(LN(in1,3.55,.12,aa)*LN(mod(out1,12.),1.5,3.,aa)*arm,LN(in1,7.,.15,aa)*step(16.,rr)); if(in1>7.) white=max(white,LN(rr,15.,.15,dr)); white=max(white,LN(rr,6.45,.15,dr));
@@ -66,19 +79,20 @@ const SHADER = /* glsl */ `
   vec3 gr=mix(grit,landC,own); gr*=1.-.3*peb*(1.-own*.6)*(n4-.3)*fine;
   // ---- sand and dust on the road: from the kerb inward, in tongues with the wind, thick in the turn-in
   float tongue=hubFbm(vec2(dot(rp,vec2(.92,.39))*.16,dot(rp,vec2(-.39,.92))*1.5)), kerb=smoothstep(3.2,7.6,at1)*(cross1?0.:1.);
-  float cover=vBlow*clamp(.95*smoothstep(.70,1.08,tongue*.5+n1*.14+kerb*.62-.10*wear)+.10+.10*smoothstep(.45,.75,tongue)*(1.-wear*.6),0.,1.); if(at1>7.5||cross1) cover=max(cover,vBlow*(.30+.62*smoothstep(.35,.95,n1*.25+tongue*.35+smoothstep(12.,28.,side2)*.75)));
+  float cover=vBlow*mix(.45,1.,smoothstep(.86,.98,vBlow))*clamp(.95*smoothstep(.70,1.08,tongue*.5+n1*.14+kerb*.62-.10*wear)+.10+.10*smoothstep(.45,.75,tongue)*(1.-wear*.6),0.,1.); if(at1>7.5||cross1) { float dune=smoothstep(.86,.98,vBlow); cover=max(cover,vBlow*(mix(.04,.52,dune)+mix(.55,.45,dune)*smoothstep(.35,.95,n1*.2+tongue*.3+smoothstep(mix(20.,12.,dune),mix(33.,27.,dune),side2)*.8))); }
   // it lies as grains, thicker and thinner, not as a stain
   cover=mix(cover,smoothstep(.34,.66,cover+(n3-.5)*.34+(n4-.5)*.5*fine+(n5-.5)*.3*fine),vBlow*mid*.8)*(.86+.14*n4); vec3 sandC=vEdge*(.74+.22*n1+.16*n3+.14*rip*fine);
   float isTar=clamp(.5-tar/max(fwidth(tar),.01),0.,1.); vec3 c1=mix(gr,mix(tarC,sandC,cover*.93),isTar);
   if(cross1&&rr<6.) c1=mix(vec3(.055,.085,.022),vec3(.14,.16,.05),n2)*(.6+.8*n4);
   // rock where it falls away
   float bed=hubNoise(vec2(vGround.y*1.3+n1*2.,(rp.x+rp.y)*.05)); c1=mix(c1,mix(vec3(.10,.075,.055),vec3(.30,.235,.175),bed*.7+n3*.3),smoothstep(.62,.45,vGroundN.y));
+  if(!cross1&&at1>31.25&&vBlow>.84){ float roll=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))+uDice); if(1.-smoothstep(1.,7.,at1-31.25+(n1-.5)*5.)<=roll) discard; }
   diffuseColor.rgb=c1;
   float hG=mix((n3*.014+n4*.007*fine+rip*.02*vBlow*own+n1*.10)*1.,(n4*.0035+n5*.0025)*fine-crack*.008-patch1*.004,isTar); hG=mix(hG,n3*.01+rip*.012+cover*.02,isTar*cover*.8);
   float smoothTar=isTar*(1.-cover);`;
 
 export function groundOf(scene, ctx, lands) {
-  const o = ctx.options, H = edges(lands, o.ends ?? {}), P = [], C = [], B = [], I = [], col = (q) => EDGE[q?.zone ?? 'none'], SIDES = { z: ['e', 'w'], x: ['s', 'n'] };
+  const o = ctx.options, H = edges(lands, o.ends ?? {}, o.banks), P = [], C = [], B = [], I = [], col = (q) => EDGE[q?.zone ?? 'none'], SIDES = { z: ['e', 'w'], x: ['s', 'n'] };
   const put = (x, y, z, e) => { P.push(x, y, z); C.push(...e.c); B.push(e.b); return P.length / 3 - 1; }, look = (q) => { const [c, b] = col(q); return { c: hex(c), b }; };
   const corner = (J, qx, qz, q) => { if (!q) return VOID; const a = H(q, qx < 0 ? 'e' : 'w', qz < 0 ? 247 : -247), b = H(q, qz < 0 ? 's' : 'n', qx < 0 ? 247 : -247); return a <= VOID || b <= VOID ? VOID : (a + b) / 2; };
   const nx = ACROSS.length;
@@ -88,7 +102,8 @@ export function groundOf(scene, ctx, lands) {
       const q = t < 0 ? g.low : g.high, side = SIDES[g.axis][t < 0 ? 0 : 1], e = look(q), base = P.length / 3, ends = [-1, 1].map((d) => { const J = JUNCTIONS.find((j) => { const p = point(g, d * (SIDE + GAP), 0); return Math.hypot(j.at[0] - p[0], j.at[1] - p[1]) < 1; }), [qx, qz] = g.axis === 'z' ? [t, -d] : [-d, t]; return corner(J, qx, qz, q); });
       for (let j = 0; j <= rows; j++) {
         const s = -SIDE + j * step; let h = H(q, side, s); const k = smooth(SIDE - 40, SIDE, Math.abs(s)), end = ends[s < 0 ? 0 : 1]; if (k > 0) h = h <= VOID || end <= VOID ? (k > 0.5 ? end : h) : lerp(h, end, k);
-        for (const u of ACROSS) { const [x, z] = point(g, s, t * u), inside = u > GAP && Math.abs(s) > SIDE - 1; put(x, across(u, h, x, z) - (inside ? 3 : 0), z, e); }
+        const over = Math.abs(s) > SIDE - 1 ? null : within(lands, q, side, s, h, bank(o.banks, q, side, s) !== null);
+        for (const u of ACROSS) { const [x, z] = point(g, s, t * u), inside = u > GAP && Math.abs(s) > SIDE - 1; put(x, u > GAP && over ? over(u - GAP) : across(u, h, x, z, smooth(6, 13, Math.abs(s))) - (inside ? 3 : 0), z, e); }
       }
       const flip = (t > 0) === (g.axis === 'z'); for (let j = 1; j <= rows; j++) for (let i = 1; i < nx; i++) { const a = base + (j - 1) * nx + i - 1, b = a + 1, c = a + nx, d = c + 1; if (flip) I.push(a, c, b, b, c, d); else I.push(a, b, c, b, d, c); }
     }
@@ -100,13 +115,15 @@ export function groundOf(scene, ctx, lands) {
   }
   const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); geo.setAttribute('edge', new THREE.Float32BufferAttribute(C, 3)); geo.setAttribute('blow', new THREE.Float32BufferAttribute(B, 1)); geo.setIndex(I); geo.computeVertexNormals();
   const mat = new THREE.MeshStandardMaterial({ roughness: 0.92, side: THREE.DoubleSide });
+  const dice = { value: 0 };
   ctx.patch(mat, 'roads-ground', (s) => {
+    s.uniforms.uDice = dice;
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 edge; attribute float blow; varying vec3 vGround,vGroundN,vEdge; varying float vBlow;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvGround=position; vGroundN=normal; vEdge=edge; vBlow=blow;');
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vGround,vGroundN,vEdge; varying float vBlow;').replace('#include <map_fragment>', SHADER).replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor=mix(.95,.62+.2*n3,smoothTar);')
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vGround,vGroundN,vEdge; varying float vBlow; uniform float uDice;').replace('#include <map_fragment>', SHADER).replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor=mix(.95,.62+.2*n3,smoothTar);')
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
         { vec3 px3=dFdx(vGround),py3=dFdy(vGround),nn=normalize(vGroundN); vec3 r1=cross(py3,nn),r2=cross(nn,px3); float det=dot(px3,r1); vec3 gr3=sign(det)*(dFdx(hG)*r1+dFdy(hG)*r2); vec3 wn=normalize(abs(det)*nn-gr3*smoothstep(70.,12.,far1)); normal=normalize((viewMatrix*vec4(wn,0.)).xyz); }`);
   });
   const m = new THREE.Mesh(geo, mat); m.name = 'roads-ground'; m.receiveShadow = m.castShadow = true; m.frustumCulled = false; scene.add(m);
   /** height of the drawn ground on a strip, for what stands on it */
-  return { edge: H, heightOn: (g, s, t) => { const h = H(t < 0 ? g.low : g.high, SIDES[g.axis][t < 0 ? 0 : 1], s); return across(Math.abs(t), h, ...point(g, s, t)); } };
+  return { edge: H, dice: (i) => { dice.value = (i * 0.6180339887) % 1; }, heightOn: (g, s, t) => { const h = H(t < 0 ? g.low : g.high, SIDES[g.axis][t < 0 ? 0 : 1], s); return across(Math.abs(t), h, ...point(g, s, t), smooth(6, 13, Math.abs(s))); } };
 }

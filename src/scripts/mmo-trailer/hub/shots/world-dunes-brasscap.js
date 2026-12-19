@@ -4,9 +4,9 @@ import sheet from '../../world/sheets/dunes-brasscap.mjs';
 
 export default {
   frames: sheet.frames,
-  modules: [{ name: 'sky', clouds: false, shadow: 0 }, ...VILLAGE.filter((m) => m !== 'mist'), { name: 'roads', ends: sheet.ends, near: [-562.5, 281.25] }, {
+  modules: [{ name: 'sky', clouds: false, shadow: 0 }, ...VILLAGE.filter((m) => m !== 'mist'), { name: 'roads', ends: sheet.ends, banks: sheet.banks, near: [-562.5, 281.25] }, {
     name: 'world', sheet, layers: '../../mt19/layers/dunes-brasscap',
-    grades: { 'signal-dunes': { gain: 1.12, gamma: 0.96, sat: 1.15 }, brasscap: { gain: 1, gamma: 1, sat: 1 }, 'brasscap-hero': { gain: 1.35, gamma: 0.85 } },
+    grades: { 'signal-dunes': { gain: 1.12, gamma: 0.96, sat: 1.15 }, brasscap: { gain: 1, gamma: 1, sat: 1 }, 'brasscap-hero': { gain: 1.6, gamma: 0.82, sat: 1.08 } },
     bites: false, border: { power: 0.6 },
     sea: { level: -84, glow: 0.8, lit: [0.075, 0.058, 0.05], shade: [0.2, 0.2, 0.34] },
     air: { skies: ['signal-dunes', 'brasscap'], from: sheet.change.at, way: [0, 1], reach: 200, wide: 170, storms: [{ at: [-562, -562], tint: [0.16, 0.2, 0.42], deep: 0.95, wide: 46, high: 0.9 }, { at: [30, 560], tint: [0.5, 0.46, 0.72], deep: 0.8, wide: 34, high: 0.75 }] },

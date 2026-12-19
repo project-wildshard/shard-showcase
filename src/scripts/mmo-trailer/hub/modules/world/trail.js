@@ -15,7 +15,7 @@ export async function trail(root, ctx) {
   // ---- the shadow
   const solid = new THREE.ShaderMaterial({ side: THREE.DoubleSide, vertexShader: 'void main(){ gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }', fragmentShader: '#include <common>\n#include <hub_pars>\nvoid main(){ if(uHubPass==0) discard; gl_FragColor=vec4(1.); }' });
   const ball = new THREE.SphereGeometry(1, 14, 10), body = (list) => { const g = new THREE.Group(); for (const [x, y, z, a, b, c, tilt = 0] of list) { const m = new THREE.Mesh(ball, solid); m.position.set(x, y, z); m.scale.set(a, b, c); m.rotation.x = tilt; m.castShadow = true; m.frustumCulled = false; g.add(m); } root.add(g); return g; };
-  const one = body([[0, 0.95, 0.1, 0.24, 0.42, 0.2, 0.35], [0, 1.5, 0.28, 0.15, 0.17, 0.15], [0.42, 1.1, 0.1, 0.32, 0.07, 0.07], [-0.42, 1.1, 0.1, 0.32, 0.07, 0.07], [0.14, 0.4, 0.2, 0.1, 0.45, 0.1, -0.5], [-0.14, 0.4, -0.15, 0.1, 0.45, 0.1, 0.5], [0, 0.7, -0.3, 0.2, 0.45, 0.12, 0.6]]);
+  const one = body([[0, 1.1, 0.06, 0.24, 0.42, 0.2, 0.25], [0, 1.62, 0.2, 0.14, 0.16, 0.15], [0.25, 1.15, 0.12, 0.08, 0.3, 0.08, 0.5], [-0.25, 1.15, -0.02, 0.08, 0.3, 0.08, -0.5], [0, 0.75, -0.12, 0.2, 0.35, 0.12, 0.4], [0.1, 0.45, 0, 0.09, 0.47, 0.1], [-0.1, 0.45, 0, 0.09, 0.47, 0.1]]);
   const two = body([[0, 1.15, 0, 0.3, 0.34, 0.85], [0, 1.55, 0.95, 0.15, 0.5, 0.2, 0.7], [0, 1.85, 1.3, 0.12, 0.15, 0.32, 0.5], [0, 1.95, -0.1, 0.24, 0.45, 0.2, 0.2], [0, 2.5, 0, 0.26, 0.15, 0.26], [0.17, 0.5, 0.6, 0.07, 0.55, 0.08], [-0.17, 0.5, 0.7, 0.07, 0.55, 0.08], [0.17, 0.5, -0.6, 0.08, 0.55, 0.09], [-0.17, 0.5, -0.7, 0.08, 0.55, 0.09]]);
 
   // ---- the dust
@@ -32,6 +32,7 @@ export async function trail(root, ctx) {
 
   return (f) => {
     const p = feet(f), mine = f < C.frame; one.visible = mine && p[2] > from - 2; two.visible = !mine && p[2] < to + 3; const b = mine ? one : two, q = feet(f + 0.5); b.position.set(...p); b.rotation.y = Math.atan2(q[0] - p[0], q[2] - p[2]);
+    if (mine) [5, 6].forEach((k, i) => { const a = 0.75 * Math.sin(f * 0.42 + i * Math.PI), l = one.children[k]; l.rotation.x = a; l.position.set(i ? -0.1 : 0.1, 0.92 - 0.47 * Math.cos(a), -0.47 * Math.sin(a)); }); // legs from the hip
     if (!mine) [5, 6, 7, 8].forEach((k, i) => { two.children[k].rotation.x = 0.7 * Math.sin(f * 0.62 + i * 1.6); });
     const now = Math.floor(f); let k = 0;
     for (let j = 0; j < LIFE; j++) for (let e = 0; e < o.every; e++, k++) {
