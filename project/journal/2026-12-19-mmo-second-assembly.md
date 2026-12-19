@@ -14,3 +14,6 @@
   The bosses were too quick and the explaining too long, so four beats
   moved from the grid to the blows. Shots that moved keep a `clock` in
   timeline.json, so wind and sea in old and new frames still agree.
+- The first crossing's last 24 frames had a newer render waiting in
+  `border-1-tail/`; the film's copy still showed two bodies in one.
+  Copied in, and the join at 155/156 still can't be seen.

@@ -4,10 +4,13 @@
 
 > **State:** in progress, 2026-12-18. Jake: "Approved build that mmo
 > trailer" (A60), so the four questions stand as recommended until he
-> says otherwise. Done: MT1, MT4-MT10. Being built: MT2 (a new start, so
-> the runner is the spirit we met), MT3 with MT11 (the grid), MT12 in two
-> lanes, MT14 (two blows again). Open: the cold open, MT13, MT15-MT17.
-> He has had a first 90 s cut with the real shots (G1), and can stop it.
+> says otherwise. Every shot and the sound have had a full version. The
+> first blind review of the whole film gave 6/10 (pass mark 8), see
+> [its faults](support/trailers/blind/mmo-film-r1.md). In rework: MT14
+> (bosses), MT3 (a shorter grid), MT9 (the gods), MT12 (manta, dive),
+> MT15 (sound). Next: MT7 (face, crowd), MT8 (puddle, the fall's join).
+> Then the next review, MT16, and G2: nothing is public before Jake has
+> watched the final cut and said so.
 > Coordinator: this session (Opus). Lanes work from
 > [the lane brief](support/trailers/mmo-lane-brief.md). Asks: A59, A60.
 
