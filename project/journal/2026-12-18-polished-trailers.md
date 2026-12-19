@@ -144,3 +144,6 @@ Hollow's lane found it by comparing every encoded frame with its source.
 
 Pine Hollow passed on its fifth review: 7, 7, 7, 7.5, 8. Five of eight
 are through.
+
+Cratefall passed: 6.5, 7.5, 8. Six of eight are through, with Signal Dunes
+in review and Driftwood on its vent shot.
