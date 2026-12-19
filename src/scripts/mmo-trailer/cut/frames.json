@@ -27,5 +27,5 @@
  },
  "eyes": {"dark": 12, "opens": {"pine": 18, "crate": 27, "dunes": 36, "brass": 45, "sky": 54, "drift": 54, "nalati": 54, "moss": 54}, "pupils": 72},
  "scatter": {"first": 20, "leave": [23, 36], "lift": 36, "star": 75},
- "card": {"title": 0, "leave": 0, "cross": 36, "middles": [65, 75], "edges": 140}
+ "card": {"title": 0, "leave": 0, "cross": 16, "middles": [50, 90], "edges": 140}
 }
