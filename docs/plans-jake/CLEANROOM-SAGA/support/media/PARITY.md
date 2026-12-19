@@ -35,7 +35,7 @@ standalone etc. no back links."*
 | `combat/`   | Weapons, skills, enemies, elites, bosses    | 20 shots|
 | `features/` | One showcase per system                     | 20 shots|
 | `clips/`    | Frame-stepped gameplay videos               | 15      |
-| `trailer/`  | 30 s and 15 s, landscape and portrait       | 4       |
+| `trailer/`  | One 30 s trailer: master, web copy, loop    | 3 files |
 
 - **A still floor counts shots,** and every shot has three takes (see
   "Three views"). Each view also has a floor of its own: at least the
@@ -76,15 +76,15 @@ landscape ? Show all three for each ?"*
   phone can show the map's edge or lose its subject on a wide screen;
   the kit takes per-view lens overrides for that (`kit/README.md`,
   "Three views").
-- **Clips and trailers are unchanged:** a clip keeps its own views,
-  portrait when it names none.
+- **Clips and the trailer are unchanged:** a clip keeps its own views,
+  portrait when it names none; the trailer is landscape only.
 - **Shown together:** each section README puts a shot's takes in one
   row at one height, portrait, landscape, desktop, each linked to its
   full-size file.
 - **Size:** a desktop take is about 135 KB on a HUD frame and up to
   about 200 KB on busy scenery, against 55 to 70 KB for a phone take.
-  A room's library grows by roughly 40 MB, to about 110 MB, so the
-  folder's cap is now 120 MB (it was 80 MB).
+  A room's library grows by roughly 40 MB. With the one trailer at up
+  to 77 MB in three files, the folder's cap is 160 MB.
 
 ## Formats
 
@@ -100,17 +100,29 @@ checker reads them from the room.
   desktop 960x600. A poster JPEG sits beside each, at still size.
 - **Clip timing:** the game is frozen, then stepped two simulation
   frames per video frame.
-- **Trailers:** 30 s and 15 s, each at 1920x1080 and 1080x1920. They
-  are H.264 High, yuv420p, 30 fps, with AAC 160k at -16 LUFS and
-  `+faststart`, under 15 MB each. Each has `<file>-poster.jpg` at the
-  same size.
+- **The trailer:** one, 30 s, landscape, 30 fps, H.264 High, yuv420p,
+  `+faststart` (Jake, 2026-12-18, A55 and A57; it replaces the four cuts
+  of 30 s and 15 s, landscape and portrait). Three files and a poster:
+
+  | File                            | Size      | Sound | Cap   |
+  |---------------------------------|-----------|-------|-------|
+  | `<name>-trailer-30s.mp4`        | 1920x1080 | yes   | 45 MB |
+  | `<name>-trailer-30s-web.mp4`    | 1920x1080 | yes   | 24 MB |
+  | `<name>-trailer-30s-loop.mp4`   | 1280x720  | none  | 8 MB  |
+  | `<name>-trailer-30s-poster.jpg` | 1920x1080 |       |       |
+
+  The web copy is what a site plays (static hosts often cap a file at
+  25 MiB). The loop is the shots before the title card only. The shared
+  website reads these names, so they are fixed.
 - **Trailer content:** the frames are the game's canvas only, and the
-  soundtrack is the game's own audio, rendered offline.
-- **The `trailer-30` exception** (Jake, 2026-12-18, A55): each room's
-  polished 30 s cut is landscape only, about 10 Mbps (45 MB cap), and
-  may carry a synthesized sound-design layer (`trailer/polish.mjs`)
-  under the game's audio. Its bar is
+  soundtrack is the game's own audio, rendered offline, at -14 LUFS. A
+  synthesized sound-design layer (`trailer/polish.mjs`) may sit under
+  it. The bar is
   [../trailers/TRAILER-BAR.md](../trailers/TRAILER-BAR.md).
+- **One command** (`shoot.mjs trailer`) records the edit's shots and
+  card and remakes all four files; `trailer/make.mjs` is the part after
+  recording. How a room moves to it:
+  [../trailers/retire-brief.md](../trailers/retire-brief.md).
 - **Shooting:** from a production build of a committed HEAD, made with
   `git archive` in a scratch copy. Every shot starts from a fresh save
   on a seeded RNG, at the phone quality tier.

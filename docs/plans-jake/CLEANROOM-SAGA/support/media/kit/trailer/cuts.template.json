@@ -1,23 +1,20 @@
 {
-  "about": "The trailer edits as data, read by trailer/cut.mjs and trailer/audio.ts. bpm is the soundtrack's tempo; every length is in beats. A shot takes `beats` beats of frames from recorded shot `shot` starting at frame `in`, in the landscape or portrait take; `pin` overrides `in` for the portrait take. `card: true` is the title card. `music` lists score states by the beat they start on; `cues` are the game's own sound effects by beat.",
+  "about": "The trailer's edit as data, read by trailer/edit.mjs (shoot.mjs, make.mjs), cut.mjs and audio.ts. bpm is the tempo; every length is in beats, and the edit's own `bpm` wins over the file's. A shot takes `beats` beats of frames from recorded shot `shot` starting at frame `in`; `rest` fills the edit (last shot only). `card: true` is the title card, `card: \"<variant>\"` one of the adapter's trailer.cards. `grid` lands every cut on the frame nearest its beat. `poster` is the beat of the poster frame. `file` names the files. `music` lists score states by the beat they start on; `cues` are the game's own sound effects by beat. The sound design over it is design-30.json (or the edit's `design`).",
   "fps": 30,
-  "bpm": 150,
+  "bpm": 120,
   "name": "game",
   "edits": {
-    "30": {
-      "beats": 75,
+    "trailer-30": {
+      "file": "game-trailer-30s",
+      "beats": 60,
+      "crf": 16,
+      "maxrate": "11M",
+      "bufsize": "22M",
+      "poster": 0,
+      "grid": true,
       "shots": [
-        { "shot": "establish", "in": 0, "beats": 65 },
-        { "card": true, "beats": 10 }
-      ],
-      "music": [{ "at": 0, "state": "title" }],
-      "cues": []
-    },
-    "15": {
-      "beats": 37.5,
-      "shots": [
-        { "shot": "establish", "in": 0, "beats": 27.5 },
-        { "card": true, "beats": 10 }
+        { "shot": "establish", "in": 0, "beats": 52 },
+        { "card": true, "beats": "rest" }
       ],
       "music": [{ "at": 0, "state": "title" }],
       "cues": []

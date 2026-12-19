@@ -163,3 +163,12 @@ Jake approved all eight, and asked for four more things: the website,
 the rooms' tooling, the old cuts gone, and a 60 s reel. The catch is
 size: the site's host takes 25 MiB a file and these are about 40 MB, so
 each room also keeps a web copy and a short silent loop.
+
+The kit now makes a trailer in one command. `make.mjs` holds every step
+after recording, which eight READMEs had each written out by hand with
+their own typed list of cut times. `edit.mjs` works those times out from
+the edit, and matched all eight lists. Recording now takes the edit's shots
+only, landscape only, and nothing is published unless the review is green.
+Re-encoding never gives the same bytes twice (x264's rate control is
+threaded), so the approved masters stay as files, not as something to
+rebuild.

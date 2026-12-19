@@ -25,10 +25,11 @@ caption says so and starts "Weak:".
 | [combat/](combat/README.md)     | Weapons, skills, enemies, elites      |
 | [features/](features/README.md) | One showcase per system               |
 | [clips/](clips/README.md)       | Gameplay videos, 10 s or less         |
-| [trailer/](trailer/README.md)   | Two trailers, landscape and portrait  |
+| [trailer/](trailer/README.md)   | The 30 s trailer, with sound          |
 
 In all: N stills (zone N, golden N, HUD N, combat N, features N), N
-clips with their posters and 4 trailers, about N MB.
+clips with their posters and one trailer (the master, a web copy and a
+silent loop), about N MB.
 
 ## What is not here yet
 
@@ -91,22 +92,20 @@ ln -s "$PWD/node_modules" "$TMPDIR/media-build/node_modules"
 node tools/media/serve.mjs --dir "$TMPDIR/media-build/dist" \
   --out "$TMPDIR/media-frames" --port 5211 &
 
-# 2. shoot (--workers N browsers, default 8, closed at the end)
+# 2. shoot (--workers N browsers, default 3, closed at the end)
 node tools/media/shoot.mjs list            # every id
 node tools/media/shoot.mjs zone/ hud/bag   # sections and/or ids
 node tools/media/shoot.mjs --view d zone/  # one view of a section
-node tools/media/shoot.mjs all             # everything, trailer cut too
+node tools/media/shoot.mjs all             # everything, the trailer too
 
 # 3. captions: edit shots.js / clips.js after looking, then
 node tools/media/readme.mjs
 
-# 4. trailers: record both aspects, the card, the sound, then cut
-node tools/media/trailer/shoot.mjs l all
-node tools/media/trailer/shoot.mjs p all
-node tools/media/trailer/shoot.mjs l --frames "$TMPDIR/media-frames" card
-node tools/media/trailer/shoot.mjs p --frames "$TMPDIR/media-frames" card
-node tools/media/trailer/render.mjs
-node tools/media/trailer/cut.mjs "$TMPDIR/media-frames" docs/media/trailer
+# 4. the trailer: records its shots and card, then the score, the cut,
+#    the sound design, the review, the web copy and the loop
+node tools/media/shoot.mjs trailer
+#    again from the same frames, with no recording:
+node tools/media/trailer/make.mjs --from "$TMPDIR/media-frames"
 
 # 5. check, then clean up
 node tools/media/check.mjs
@@ -118,5 +117,5 @@ frame, a clipped hero, debug overlays, or a frame that does not show
 what its caption says.
 
 Sizes: this folder is in git, so keep stills at phone resolution (JPEG
-q80), clips under about 3 MB each, trailers under 15 MB, and the whole
-folder under 120 MB.
+q80), clips under about 3 MB each, the trailer's three videos under the
+caps in `tools/media/floors.json`, and the whole folder under 160 MB.

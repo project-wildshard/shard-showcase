@@ -1,0 +1,9 @@
+{
+  "about": "The sound-design layer under the trailer's score, in seconds on the trailer's clock; copy to design-30.json. polish.mjs lays it: booms [t, gain] on the act changes, risers [t, secs] that end at t, whooshes ending on the cuts, hits [t, gain] on the blows that land, the sting under the title card. levels.mjs rides `levels` ([t, dB], straight lines between) over the finished mix; leave it out for an even one. Optional: `duck` [t0, t1, dB] lowers the score, `lufs` is the loudness polish.mjs aims for (default -14), `scoreTrim` cuts seconds off the front of the score when its beats sound late.",
+  "booms": [[0, 0.9], [8, 1.0]],
+  "risers": [[8, 1.6]],
+  "whooshes": [2, 4, 6],
+  "hits": [[16, 0.8]],
+  "sting": 26,
+  "levels": [[0, -1.5], [7.5, -1.5], [8, 0], [30, 0]]
+}

@@ -8,7 +8,7 @@
 // It builds a room-shaped folder in --out (a git repo of its own): the kit's
 // check.mjs and readme.mjs, the floors template as floors.json, a shots.js
 // with every still section at its floor, two `single` shots listed under
-// "Single-view shots", 15 clips and 4 trailers. Every still gets its three
+// "Single-view shots", 15 clips and the trailer's three files. Every still gets its three
 // takes as flat colour JPEGs at the real sizes (portrait blue, landscape
 // green, desktop orange). Then it runs:
 //
@@ -18,7 +18,8 @@
 //      the still (a take deleted, a take at the wrong size, an old one-view
 //      file left over, a single shot missing from the README, a README reason
 //      that differs, a shot naming fewer views without `single`, a README
-//      entry with no shot and no file);
+//      entry with no shot and no file), or the trailer file (the web copy
+//      missing, the loop over its cap, the loop with sound, an old cut left);
 //   4. a one-view still from tooling outside shots.js passes once the README
 //      lists it as single, and fails once it does not.
 //
@@ -96,15 +97,15 @@ for (const c of clips) {
   copyFileSync(base('p', SIZE.p), n + '.jpg');
 }
 mkdirSync(join(MEDIA, 'trailer'), { recursive: true });
-for (const secs of FLOORS.trailers.lengths) {
-  for (const size of FLOORS.trailers.sizes) {
-    const n = join(MEDIA, 'trailer', `fixture-${secs}s-${size}`);
-    ff('-f', 'lavfi', '-i', `color=c=0x444444:s=${size}:r=30:d=${secs}`, '-f', 'lavfi', '-i', `sine=frequency=220:duration=${secs}`,
-      '-c:v', 'libx264', '-preset', 'ultrafast', '-tune', 'stillimage', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '64k', '-shortest', '-movflags', '+faststart', n + '.mp4');
-    ff('-f', 'lavfi', '-i', `color=c=0x444444:s=${size}`, '-frames:v', '1', '-q:v', '5', n + '-poster.jpg');
-  }
+const TRAILER = Object.keys(FLOORS.trailers.files);
+const WEB = TRAILER.find((n) => n.endsWith('-web.mp4')), LOOP = TRAILER.find((n) => n.endsWith('-loop.mp4'));
+for (const [name, w] of Object.entries(FLOORS.trailers.files)) {
+  const n = join(MEDIA, 'trailer', name);
+  ff('-f', 'lavfi', '-i', `color=c=0x444444:s=${w.size}:r=30:d=${w.secs}`, ...(w.audio ? ['-f', 'lavfi', '-i', `sine=frequency=220:duration=${w.secs}`, '-c:a', 'aac', '-b:a', '64k'] : []),
+    '-c:v', 'libx264', '-preset', 'veryfast', '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-t', String(w.secs), '-movflags', '+faststart', n);
+  if (w.poster) ff('-f', 'lavfi', '-i', `color=c=0x444444:s=${w.size}`, '-frames:v', '1', '-q:v', '5', n.replace(/\.mp4$/, '-poster.jpg'));
 }
-writeFileSync(join(MEDIA, 'trailer', 'README.md'), '# Trailers\n\nFixture trailers, one per length and size.\n');
+writeFileSync(join(MEDIA, 'trailer', 'README.md'), '# Trailers\n\nA fixture trailer: the master, its web copy and its loop.\n');
 const ROOT_README = [
   '# Fixture media library', '',
   'A made-up library: three takes for every still, two single-view shots.', '',
@@ -178,6 +179,20 @@ const breaks = [
   ['a README single entry with no shot and no file', 'lists golden/no-such-frame, which has no shot and no file', () => {
     writeFileSync(join(MEDIA, 'README.md'), ROOT_README.replace('## Hooks added', '- `golden/no-such-frame`: A frame that was never shot.\n\n## Hooks added'));
     return () => writeFileSync(join(MEDIA, 'README.md'), ROOT_README);
+  }],
+  ['the web copy missing', `${WEB} is missing`, () => {
+    const f = join(MEDIA, 'trailer', WEB); renameSync(f, f + '.off'); return () => renameSync(f + '.off', f);
+  }],
+  ['the loop over its cap', `${LOOP}: 9.0 MB, over 8 MB`, () => {
+    const f = join(MEDIA, 'trailer', LOOP); const keep = readFileSync(f);
+    writeFileSync(f, Buffer.concat([keep, Buffer.alloc(9e6 - keep.length)])); return () => writeFileSync(f, keep);
+  }],
+  ['a loop with sound, at the wrong size', `${LOOP}: has an audio track`, () => {
+    const f = join(MEDIA, 'trailer', LOOP); const keep = readFileSync(f);
+    copyFileSync(join(MEDIA, 'trailer', WEB), f); return () => writeFileSync(f, keep);
+  }],
+  ['an old cut left in the folder', "fixture-15s.mp4: not one of the trailer's files", () => {
+    const f = join(MEDIA, 'trailer/fixture-15s.mp4'); copyFileSync(join(MEDIA, 'trailer', LOOP), f); return () => rmSync(f);
   }],
 ];
 {
