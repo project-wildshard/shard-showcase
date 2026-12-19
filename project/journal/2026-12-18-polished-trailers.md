@@ -117,3 +117,6 @@ close-up is now the worst shot in the cut, at the climax.
 Mossgate's lane found its own frames were 1680x945, enlarged to 1080p by
 the cut. I measured all eight rooms: only Mossgate had it, and it has
 re-shot everything.
+
+Cratefall is at 7.5, one clip from passing: the Big Pallet counter, where
+Rook's back is to us. The Titan fight finally reads as a fight.
