@@ -31,6 +31,16 @@ it looks, metres behind and above him, degrees down, width. Places are
 village metres: x east, z south, 0 is road level; a hero's own path is in
 his room's.
 
+- `change.frame`: one body becomes the next. `step: { left, frames, off,
+  lean }` puts our spirit in the first one's stride: the frame his left
+  foot is foremost, frames to a stride, his hips from the path (left, up,
+  ahead), radians forward. `lift`: metres up into a saddle.
+- `heroes[0].spirit`: the first one is our spirit himself, on the line
+  `run`; the hub draws him, so there is nothing to record.
+- `lens.fly`: begins in another shot's last place and motion, so that
+  there is no cut between the two (`village-pine` goes on with `grid`).
+- `page`: more takes for this sheet, beside `page/heroes.js`.
+
 ## How it works
 
 1. `page/heroes.js` plays a hero in his own game, with its own motor, on
@@ -53,8 +63,19 @@ his room's.
 | `air.js`                  | one sky out of two, and the haze  |
 | `border.js`               | the sheet of light                |
 | `trail.js`                | a hero's shadow and dust          |
+| `wipe.js`                 | one body for another, by height   |
+
+Options of the module, all off unless named: `fill` (light on a hero's
+face), `trail.more` (dust), `salt` (a white flat takes the colour of
+sand). Of `roads`: `ends`, `banks`, `near`, `calm`, `meadow`.
 
 ## Traps
+
+- A page script that asks for the hero must bear his not being there yet:
+  Pine Hollow draws shadows while it loads, and an error there stops the
+  game for good, without a word.
+- Outside her square the hunter counts as lost and is put back, so
+  `village-pine` carries her along its line. Her stride is her own.
 
 - On a slope the land behind a hero is higher than he is. Keep the lens
   above it, or sand hides him.

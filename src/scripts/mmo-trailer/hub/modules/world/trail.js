@@ -11,7 +11,8 @@ const LIFE = 26;
 
 export async function trail(root, ctx) {
   const S = ctx.options.sheet, C = S.change, o = { dust: [[0.60, 0.43, 0.27], [0.50, 0.19, 0.09]], every: 9, ...ctx.options.trail }, { walk } = await json(`${ctx.options.layers}/camera.json`);
-  const last = S.frames - 1, from = S.road.from[2], to = S.road.to[2];
+  const foot = !S.change.lift, rider = S.change.mounted; // the next one is on foot too, not on a horse; mounted: the first one is the rider
+  const last = S.frames - 1, dir = Math.sign(S.road.to[2] - S.road.from[2]), from = S.road.from[2] * dir, to = S.road.to[2] * dir, drawn = S.heroes[0].spirit; // along the way he goes
   const feet = (f) => { const g = Math.max(0, Math.min(last, f)), i = Math.floor(g), j = Math.min(last, i + 1), w = walk[g < C.frame ? 0 : 1], a = w[i], b = w[j] ?? a; return a.map((v, k) => lerp(v, b[k], g - i)); };
 
   // ---- the shadow
@@ -33,15 +34,15 @@ export async function trail(root, ctx) {
   m.frustumCulled = false; m.renderOrder = 5; m.name = 'world-dust'; root.add(m);
 
   return (f) => {
-    const p = feet(f), mine = f < C.frame; one.visible = mine && p[2] > from - 2; two.visible = !mine && p[2] < to + 3; const b = mine ? one : two, q = feet(f + 0.5); b.position.set(...p); b.rotation.y = Math.atan2(q[0] - p[0], q[2] - p[2]);
-    if (mine) [5, 6].forEach((k, i) => { const a = 0.75 * Math.sin(f * 0.42 + i * Math.PI), l = one.children[k]; l.rotation.x = a; l.position.set(i ? -0.1 : 0.1, 0.92 - 0.47 * Math.cos(a), -0.47 * Math.sin(a)); }); // legs from the hip
-    if (!mine) [5, 6, 7, 8].forEach((k, i) => { two.children[k].rotation.x = 0.7 * Math.sin(f * 0.62 + i * 1.6); });
+    const p = feet(f), mine = f < C.frame; const tall = mine ? rider : !foot; one.visible = !tall && (drawn || p[2] * dir > from - 2) && p[2] * dir < to + 3; two.visible = tall && p[2] * dir < to + 3; const b = tall ? two : one, q = feet(f + 0.5); b.position.set(...p); b.rotation.y = Math.atan2(q[0] - p[0], q[2] - p[2]);
+    if (!tall) [5, 6].forEach((k, i) => { const a = 0.75 * Math.sin(f * 0.42 + i * Math.PI), l = one.children[k]; l.rotation.x = a; l.position.set(i ? -0.1 : 0.1, 0.92 - 0.47 * Math.cos(a), -0.47 * Math.sin(a)); }); // legs from the hip
+    if (tall) [5, 6, 7, 8].forEach((k, i) => { two.children[k].rotation.x = 0.7 * Math.sin(f * 0.62 + i * 1.6); });
     const now = Math.floor(f); let k = 0;
     for (let j = 0; j < LIFE; j++) for (let e = 0; e < o.every; e++, k++) {
       const born = now - j + cell(now - j, e + 3), age = f - born; if (age <= 0 || age >= LIFE || born < 0) { look.setX(k, 0); continue; }
-      const w = feet(born), id = now - j, t = age / LIFE, on = smooth(4, 12, born) * (1 - 0.6 * smooth(to - 2, to + 12, w[2])) * (born > C.frame ? 0.7 : 1) * line(o.more ?? [[0, 1]], born), r1 = cell(id, e + 20) - 0.5, r2 = cell(id, e + 40), r3 = cell(id, e + 60), heavy = born < C.frame ? 1 : 0.85;
-      at.setXYZW(k, w[0] + r1 * (0.7 + 3.4 * Math.sqrt(t)) + 1.1 * t, w[1] + 0.08 + (0.25 + 1.1 * r2) * Math.sqrt(t) * heavy, w[2] + (r3 - 0.5) * 0.7 + 1.8 * (1 - (1 - t) ** 2), (0.1 + 0.85 * Math.sqrt(t) * (0.5 + r3)) * heavy);
-      look.setXYZW(k, on * 0.26 * smooth(0, 0.06, t) * (1 - t) ** 1.5 * (0.5 + r2), smooth(0.25, 0.75, (w[2] - from) / (to - from)), cell(id, e + 80), 0);
+      const w = feet(born), id = now - j, t = age / LIFE, on = smooth(4, 12, born) * (1 - 0.6 * smooth(to - 2, to + 12, w[2] * dir)) * (born > C.frame ? 0.7 : 1) * line(o.more ?? [[0, 1]], born), r1 = cell(id, e + 20) - 0.5, r2 = cell(id, e + 40), r3 = cell(id, e + 60), heavy = born < C.frame ? 1 : 0.85;
+      at.setXYZW(k, w[0] + r1 * (0.7 + 3.4 * Math.sqrt(t)) + 1.1 * t, w[1] + 0.08 + (0.25 + 1.1 * r2) * Math.sqrt(t) * heavy, w[2] + (r3 - 0.5) * 0.7 + 1.8 * dir * (1 - (1 - t) ** 2), (0.1 + 0.85 * Math.sqrt(t) * (0.5 + r3)) * heavy);
+      look.setXYZW(k, on * 0.26 * smooth(0, 0.06, t) * (1 - t) ** 1.5 * (0.5 + r2), smooth(0.25, 0.75, (w[2] * dir - from) / (to - from)), cell(id, e + 80), 0);
     }
     at.needsUpdate = look.needsUpdate = true;
   };

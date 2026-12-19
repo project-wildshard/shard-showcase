@@ -34,7 +34,7 @@ void main(){ ivec2 p=ivec2(gl_FragCoord.xy); float a=cov(p), raw=a;
 const PANE = /* glsl */ `
 #include <common>
 #include <hub_pars>
-uniform sampler2D tCol,tFar,tEdge; uniform mat4 uFlownVP,uFlownWorld,projectionMatrixP,viewMatrixP; uniform vec2 uFlownTan; uniform vec3 uCentre,uLightCol,uHeart; uniform float uRim; uniform vec4 uWear; uniform vec2 uSpan; uniform float uFill; uniform float uDice,uHero,uLight,uThin,uFeet,uRise,uGhost; uniform vec4 uLeaf;
+uniform sampler2D tCol,tFar,tEdge; uniform mat4 uFlownVP,uFlownWorld,projectionMatrixP,viewMatrixP; uniform vec2 uFlownTan; uniform vec3 uCentre,uLightCol,uHeart; uniform float uRim; uniform vec4 uWear; uniform vec2 uSpan; uniform float uSalt; uniform float uFill; uniform float uDice,uHero,uLight,uThin,uFeet,uRise,uGhost; uniform vec4 uLeaf;
 float far(vec2 uv){ return texelFetch(tFar,clamp(ivec2(uv*vec2(${W}.,${H}.)),ivec2(0),ivec2(${W - 1},${H - 1})),0).r; }
 vec3 flown(vec2 uv,float d){ return (uFlownWorld*vec4((uv*2.-1.)*uFlownTan*d,-d,1.)).xyz; }
 vec3 ray,fwd;
@@ -61,6 +61,7 @@ void main(){
   if(uHubPass==2){ gl_FragColor=vec4(d,0.,0.,1.); return; } if(uHubPass!=0){ gl_FragColor=hubPassOut(1.); return; }
   vec3 col=c.rgb;
   if(uLeaf.w>0.){ float hi=max(col.r,max(col.g,col.b)), l=dot(col,vec3(.3,.59,.11)), grey=1.-(hi-min(col.r,min(col.g,col.b)))/max(hi,1e-4); col=mix(col,l*uLeaf.rgb,smoothstep(.22,.5,grey)*smoothstep(.08,.22,l)*smoothstep(uLeaf.w,uLeaf.w+14.,wp.y)); }
+  if(uSalt>0.){ float hi=max(col.r,max(col.g,col.b)), lo=min(col.r,min(col.g,col.b)), k=uSalt*smoothstep(.62,.85,lo/max(hi,1e-4))*smoothstep(.22,.5,hi); vec2 s=wp.xz*.11+1.3*vec2(hubNoise(wp.xz*.05),hubNoise(wp.zx*.05+7.)); float crack=max(smoothstep(.05,.0,abs(hubNoise(s)-.5)),.6*smoothstep(.04,.0,abs(hubNoise(s*2.7+11.)-.5))); col*=mix(vec3(1.),vec3(1.,.80,.57)*(1.-.45*crack)*(.90+.2*hubNoise(wp.xz*.02)),k); } // a salt flat, not snow
   if(uHero>.5){ vec4 s=viewMatrixP*vec4(uSunDir,0.); vec2 to=normalize(s.xy)*vec2(1.,1.78); float r=0.; for(int k=1;k<=3;k++) r+=texture2D(tCol,uv+to*.0011*float(k)).a; col+=uSunCol*max(0.,c.a-r/3.)*uRim*(.25+2.*col)*smoothstep(.9,1.,c.a); } // the sun along his edge
   float light1=uLight*smoothstep(uRise-.12,uRise+.12,(wp.y-uFeet)/2.8); // his own colours come up from the ground
   if(light1>0.){ // the body as light, the spirit's: blue at its ends, a warm heart, clear toward its edges
@@ -91,7 +92,7 @@ export async function layer(root, ctx, finish, o) {
   const bites = !o.hero && ctx.options.bites !== false;
   const v = {
     tCol: { value: target.textures[0] }, tFar: { value: far }, tEdge: { value: bites ? edges(i, o.land) : null }, uFlownVP: { value: new THREE.Matrix4() }, uFlownWorld: { value: new THREE.Matrix4() }, uFlownTan: { value: new THREE.Vector2() },
-    uCentre: { value: new THREE.Vector3(Z.centre[0], 0, Z.centre[1]) }, uWear: { value: new THREE.Vector4(bites ? Z.worn : 0, Z.stand ?? 1e4, ctx.options.bitten?.[zone] ?? 1, Z.black && !o.hero ? Z.black : 1e4) }, uDice: { value: 0 }, uHero: { value: o.hero ? 1 : 0 }, uLight: { value: 0 }, uThin: { value: 0 }, uGhost: { value: Z.ghost ? 1 : 0 }, uLeaf: { value: new THREE.Vector4(...(Z.leaf ?? [0, 0, 0, 0])) }, uHeart: { value: new THREE.Vector3() }, uSpan: { value: new THREE.Vector2(-1e4, 1e4) }, uFill: { value: 0 }, uFeet: { value: 0 }, uRise: { value: -1 }, uRim: { value: ctx.options.rim ?? 0.07 }, uLightCol: { value: new THREE.Vector3(...(C.tint ?? [1.15, 0.82, 0.5])) },
+    uCentre: { value: new THREE.Vector3(Z.centre[0], 0, Z.centre[1]) }, uWear: { value: new THREE.Vector4(bites ? Z.worn : 0, Z.stand ?? 1e4, ctx.options.bitten?.[zone] ?? 1, Z.black && !o.hero ? Z.black : 1e4) }, uDice: { value: 0 }, uHero: { value: o.hero ? 1 : 0 }, uLight: { value: 0 }, uThin: { value: 0 }, uGhost: { value: Z.ghost ? 1 : 0 }, uLeaf: { value: new THREE.Vector4(...(Z.leaf ?? [0, 0, 0, 0])) }, uHeart: { value: new THREE.Vector3() }, uSpan: { value: new THREE.Vector2(-1e4, 1e4) }, uFill: { value: 0 }, uSalt: { value: o.hero ? 0 : ctx.options.salt?.[zone] ?? 0 }, uFeet: { value: 0 }, uRise: { value: -1 }, uRim: { value: ctx.options.rim ?? 0.07 }, uLightCol: { value: new THREE.Vector3(...(C.tint ?? [1.15, 0.82, 0.5])) },
     projectionMatrixP: { value: new THREE.Matrix4() }, viewMatrixP: { value: new THREE.Matrix4() },
   };
   const mat = new THREE.ShaderMaterial({ uniforms: v, vertexShader: quad, fragmentShader: PANE });

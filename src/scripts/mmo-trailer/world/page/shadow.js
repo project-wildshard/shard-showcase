@@ -7,7 +7,8 @@
   for (const r of window.MMO.renderers) {
     const s = r.shadowMap; if (!s || typeof s.render !== 'function') continue; const was = s.render;
     s.render = function (...a) {
-      const on = []; for (const h of cfg.hero()) if (h) h.traverse((o) => { if ((o.isMesh || o.isPoints) && !(o.layers.mask & 1)) { o.layers.enable(0); on.push(o); } });
+      let who = []; try { who = cfg.hero(); } catch { /* a game that draws while it still loads has no hero yet */ }
+      const on = []; for (const h of who) if (h) h.traverse((o) => { if ((o.isMesh || o.isPoints) && !(o.layers.mask & 1)) { o.layers.enable(0); on.push(o); } });
       try { return was.apply(this, a); } finally { for (const o of on) o.layers.disable(0); }
     };
   }

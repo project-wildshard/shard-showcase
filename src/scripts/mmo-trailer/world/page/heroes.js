@@ -104,6 +104,34 @@
     async action() { clock(W.hero.clock); },
   };
 
+  // ------------------------------------------------------------ Pine Hollow
+  // The hunter at a flat sprint, in over the south edge and under the giants. Her room holds her inside its square, so
+  // she is carried along the sheet's line; the stride, the lean and the cloak are her own, made from that speed.
+  Z['pine-hollow'].takes.world = {
+    warm: 0.3, ...fly, swaps: W.mode === 'room' ? Z['pine-hollow'].takes.fly?.swaps : undefined,
+    async setup(M, A, T) {
+      const G = A.g, pl = G.player, S = W.hero, V = G.THREE.Vector3;
+      A.progress('mq3_barrow', 4); A.clear(); A.clean(true);
+      if (W.mode === 'hero') { let v = G.gfx.exposure; Object.defineProperty(G.gfx, 'exposure', { configurable: true, get: () => v * 1.5, set: (x) => { v = x; } }); }
+      road(() => {}); // only its heights: nothing here needs a solid
+      const at = (f) => { const x = line(S.run.x, f) + W.off[0], z = line(S.run.z, f) + W.off[2]; return [x, z > 249 ? W.road(z) : A.ground(x, z), z]; };
+      const a = at(0), b = at(1), yaw = Math.atan2(a[0] - b[0], a[2] - b[2]); A.place(0, 240, yaw); G.arsenal.equip(null);
+      // the trees keep one level of detail for the whole run: the game swaps their models as the lens passes
+      const F = G.world.forest, up = F.update.bind(F); F.near0 = 90; F.near1 = 240; up(new V(0, 4, 225), true); F.update = () => {};
+      // the feet find the road where the room has no ground
+      const was = G.avatar.ground; G.avatar.ground = (x, z, y, n) => { if (z > 249) { n?.set(0, 1, 0); return W.road(z); } return was.call(G.avatar, x, z, y, n); };
+      const k = S.clock ?? 1;
+      pl.update = function () {
+        const f = Math.max(-30, now() < 0 ? -1 : now()), p = at(f), q = at(f + 1), v = [0, 1, 2].map((i) => (q[i] - p[i]) * 30 / k);
+        this.body.teleport(...p); this.velocity.set(...v); this.grounded = true; this.sprinting = true; this.swimming = this.crouching = false; Object.assign(this.events, { jumped: false, landed: 0, footstep: false, splash: false });
+      };
+      pl.teleport = () => {}; // outside her square she counts as lost, and would be put back
+      every(T, () => { G.rig.yaw = yaw; });
+      A.stick({ my: 1, sprint: true }); await M.secs(0.9);
+    },
+    async action() { clock(W.hero.clock && [[0, W.hero.clock]]); },
+  };
+
   // a room's own sky, all round, from so high that nothing stands in it (record.mjs <sheet> sky)
   for (const z of Object.values(Z)) if (z.takes) z.takes.sky = { warm: 1, clip: { far: 9000 }, hour: z.takes.world?.hour, async setup(M, A) { if (A.clean) A.clean(true); A.clear(); if (W.sun) for (const q of Object.values(A.g.MOODS)) { q.sunAz = W.sun[0]; q.sunEl = W.sun[1]; } } };
 })();

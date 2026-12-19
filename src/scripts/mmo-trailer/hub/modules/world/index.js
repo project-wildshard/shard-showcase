@@ -5,6 +5,7 @@
 // options: sheet (../../../world/sheets), layers (the recordings' folder),
 // grades: { zone: { gain, gamma, sat, tint } }, sky: [[frame, 0..1], ...]
 // (0: the first world's, 1: the second's), air: { density, ... } (air.js),
+// salt: { zone: 0..1 } (its white ground takes the colour of sand, and cracks),
 // fill: { zone: [[frame, 0..1], ...] } (light from the lens on a hero, most on his face),
 // border: {...} (border.js), trail: {...} (trail.js),
 // bitten: { zone: 0..1 } (how much of the bites in ../grid/zones.js its land takes)
@@ -24,17 +25,17 @@ import { figure, lines } from './wipe.js';
 export default {
   async build(root, ctx) {
     const o = ctx.options, live = [], finish = finisher(ctx.look), S = o.sheet;
-    live.push(await air(root, ctx, finish));
+    if (o.air) live.push(await air(root, ctx, finish));
     const lands = await Promise.all(ZONES.map((Z) => ground(Z.zone)));
     if (o.sea !== false) sea(root, ctx);
     for (const zone of Object.keys(S.rooms)) live.push(await layer(root, ctx, finish, { name: zone, range: S.rooms[zone], land: lands[ZONES.findIndex((Z) => Z.zone === zone)] }));
-    for (const h of S.heroes) live.push(await layer(root, ctx, finish, { name: h.zone + '-hero', hero: true, range: [(h.frame ?? -6) - (S.change.before ?? 4), h.until ? S.change.frame + (S.change.after ?? 4) : S.frames - 1] }));
+    for (const h of S.heroes) if (!h.spirit) live.push(await layer(root, ctx, finish, { name: h.zone + '-hero', hero: true, range: [(h.frame ?? -6) - (S.change.before ?? 4), h.until ? S.change.frame + (S.change.after ?? 4) : S.frames - 1] }));
     if (o.column !== false) live.push(wake(root, ctx, { column: [-60, 1e5], high: 620 })); // the village's light
     live.push(border(root, ctx), await trail(root, ctx));
     if (o.spirit !== false) { // the one who goes over: the spirit, in full run, between the two bodies
       const g = new THREE.Group(), own = { ...ctx, options: { size: 1.06, loop: 25, glance: [[0, 0]], face: { smile: 0.3 }, ...o.spirit } }; root.add(g); await runner.build(g, own);
       const C = S.change, show = figure(g), { walk } = await json(`${o.layers}/camera.json`);
-      live.push((f) => { const n = Math.round(f), l = lines(n - C.frame), y = walk[n < C.frame ? 0 : 1][n]?.[1] ?? 0; g.visible = l.one > 0 && l.two < 2.9; show(l.two > 0 ? y + l.two : -1e4, l.one < 2.4 ? y + l.one : 1e4); if (g.visible) runner.update(f, own); });
+      live.push((f) => { const n = Math.round(f), l = { ...lines(n - C.frame), ...(S.heroes[0].spirit && { one: 1e4 }) }, y = walk[n < C.frame ? 0 : 1][n]?.[1] ?? 0; g.visible = l.one > 0 && l.two < 2.9; show(l.two > 0 ? y + l.two : -1e4, l.one < 2.4 ? y + l.one : 1e4); if (g.visible) runner.update(f, own); });
     }
     o.live = live;
   },

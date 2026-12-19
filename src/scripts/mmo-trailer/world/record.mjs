@@ -76,7 +76,7 @@ async function run(sheet, zone, mode, frames, list, { out, session }) {
     // a hero's game runs from the first frame of the film and only some of it is kept; a room without one draws just those
     const all = Boolean(hero), n = mode === 'path' ? (hero.until ?? sheet.frames) : all ? Math.max(...list) + 1 : list.length;
     await b.P.eval(`MMO_REC.names = ${JSON.stringify(all ? null : list)}; { const keep = new Set(${JSON.stringify(list)}); MMO_REC.skip = ${all} ? (i) => !keep.has(i) : null; } 1`);
-    const near = (p) => mode === 'hero' ? 0.4 : Math.min(40, Math.max(0.12, gapTo(p, r.centre) * 0.6));
+    const near = (p) => mode === 'hero' ? 0.4 : Math.min(40, Math.max(0.12, (gapTo(p, r.centre) - (sheet.reach?.[zone] ?? 0)) * 0.6));
     const cam = mode === 'path' ? null : (all ? frames.slice(0, n) : list.map((f) => frames[f])).map((f) => ({ ...f, fov: mode === 'room' ? Math.atan(Math.tan(f.fov * Math.PI / 360) * OVER) * 360 / Math.PI : f.fov, near: near(f.p), p: f.p.map((v, i) => v + off[i]) }));
     const want = mode === 'path' ? {} : sky ? { played: true } : { played: true, mask: true };
     const res = await b.P.eval(`MMO_REC.run(${JSON.stringify({ zone, take, dir: '.', frames: n, want, offset: off, camera: cam })}).catch((e) => ({ error: String(e && e.stack || e) }))`, 3600000);
@@ -86,14 +86,21 @@ async function run(sheet, zone, mode, frames, list, { out, session }) {
   } finally { await b.close(); site.close(); }
 }
 
+/** where a hero goes whom the hub draws: the spirit, on the sheet's own line (run) and ground */
+const drawn = (sheet, h) => Array.from({ length: sheet.frames }, (_, f) => { const x = globalThis.LAP_PATH.line(h.run.x, f), z = globalThis.LAP_PATH.line(h.run.z, f); return [x, sheet.ground(x, z), z]; });
+
 /** the traveller as the spirit: his path with the stride of a runner, for hub/modules/runner */
 function stride(sheet, paths) {
   const one = JSON.parse(src(join(HERE, 'stride.json'))).frames, feet = walk(sheet, paths);
   // in step with the one he comes from (change.step: his left foot is foremost on frame `left`, a stride is `frames` long, `off`: where his hips are from his path), and up into a saddle (change.lift, metres)
-  const C = sheet.change, { left = 3, frames: long = 12.5, off = [0, 0, 0] } = C.step ?? {}, n = one.length;
-  const joints = (f) => { const p = (((3 + (f - left) * 12.5 / long) % n) + n) % n, i = Math.floor(p), a = one[i], b = one[(i + 1) % n], k = p - i; return Object.fromEntries(Object.keys(a).map((j) => [j, a[j].map((v, c) => v + (b[j][c] - v) * k)])); };
+  const C = sheet.change, { left = 3, frames: long = 12.5, off = [0, 0, 0], lean = 0 } = C.step ?? {}, n = one.length;
+  // the way he runs at the change, degrees from south to the east; `off` is to his left, up, ahead
+  const to = feet[C.frame + 2], at0 = feet[C.frame - 2], way = Math.atan2(to[0] - at0[0], to[2] - at0[2]), yaw = Math.abs(way) < 0.02 ? 0 : way * 180 / Math.PI, sy = Math.sin(yaw / 180 * Math.PI), cy = Math.cos(yaw / 180 * Math.PI);
+  // leaning: all that is above the hips turns forward about them
+  const legs = /^(root|hips|thigh|knee|shin|foot|toe)/, s = Math.sin(lean), c = Math.cos(lean), bend = (j, hips) => [0, 3, 6, 9].flatMap((k) => { const o = k ? [0, 0, 0] : hips, y = j[k + 1] - o[1], z = j[k + 2] - o[2]; return [j[k], o[1] + y * c - z * s, o[2] + z * c + y * s]; });
+  const joints = (f) => { const p = (((3 + (f - left) * 12.5 / long) % n) + n) % n, i = Math.floor(p), a = one[i], b = one[(i + 1) % n], k = p - i; const J = Object.fromEntries(Object.keys(a).map((j) => [j, a[j].map((v, m) => v + (b[j][m] - v) * k)])); if (lean) for (const j of Object.keys(J)) if (!legs.test(j)) J[j] = bend(J[j], J.hips); return J; };
   const up = (f) => { const t = Math.max(0, Math.min(1, (f - C.frame - 3) / 4)); return (C.lift ?? 0) * t * t * (3 - 2 * t); };
-  return { yaw: 0, frames: feet.slice(0, C.frame + 24).map((at, f) => ({ at: [at[0] + off[0], at[1] + off[1] + up(f), at[2] + off[2]], joints: joints(f) })) };
+  return { yaw, frames: feet.slice(0, C.frame + 24).map((at, f) => ({ at: [at[0] + off[0] * cy + off[2] * sy, at[1] + off[1] + up(f), at[2] + off[2] * cy - off[0] * sy], joints: joints(f) })) };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
@@ -103,11 +110,11 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const sheet = (await import(join(HERE, 'sheets', name + '.mjs'))).default, base = resolve(outAt ?? join(ROOT, 'tmp/mmo-trailer/mt19/layers', name)), file = join(base, 'path.json');
   mkdirSync(base, { recursive: true });
   const paths = existsSync(file) ? JSON.parse(src(file)) : [];
-  if (what === 'path') for (const [i, h] of sheet.heroes.entries()) if (!only || only === h.zone) { paths[i] = await run(sheet, h.zone, 'path', null, [], { out: join(base, 'path-' + h.zone), session }); writeFileSync(file, JSON.stringify(paths)); }
+  if (what === 'path') for (const [i, h] of sheet.heroes.entries()) if (!only || only === h.zone) { paths[i] = h.spirit ? drawn(sheet, h) : await run(sheet, h.zone, 'path', null, [], { out: join(base, 'path-' + h.zone), session }); writeFileSync(file, JSON.stringify(paths)); }
   if (what === 'sky') {
     // twelve pictures, 60 degrees apart, at two heights; sky.py lays them out as one
     const D = Math.PI / 360, all = [20, 64].flatMap((up) => [0, 60, 120, 180, 240, 300].map((az) => { const y = -az * D, x = up * D; return { p: [sheet.change.at[0], 1600, sheet.change.at[1]], q: [Math.cos(y) * Math.sin(x), Math.sin(y) * Math.cos(x), -Math.sin(y) * Math.sin(x), Math.cos(y) * Math.cos(x)], fov: 60 }; }));
-    for (const h of sheet.heroes) if (!only || only === h.zone) { const dir = join(base, 'sky-' + h.zone); await run(sheet, h.zone, 'sky', all, all.map((_, i) => i), { out: dir, session }); execFileSync('python3', [join(HERE, 'sky.py'), dir], { stdio: 'inherit' }); }
+    for (const h of sheet.heroes) if (!h.spirit && (!only || only === h.zone)) { const dir = join(base, 'sky-' + h.zone); await run(sheet, h.zone, 'sky', all, all.map((_, i) => i), { out: dir, session }); execFileSync('python3', [join(HERE, 'sky.py'), dir], { stdio: 'inherit' }); }
     process.exit(0);
   }
   const frames = lens(sheet, paths); writeFileSync(join(base, 'camera.json'), JSON.stringify({ fps: 30, width: 1920, height: 1080, over: OVER, frames, walk: paths, stride: stride(sheet, paths) }));
