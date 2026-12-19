@@ -414,6 +414,90 @@ export function buildStudyLayout(T, room, p, i){
    o.castShadow=false;o.rotation.y=.11*(hash(j,1)-.5);
   }
  }
+ // Door side: complete the view from the window, not just the composed
+ // entrance shot. Storage is shallow enough not to eat circulation space.
+ const entryZ=2.132,edgeWood=mat(i===0?0x473834:i===1?0xb48258:i===2?0x8a7a83:0x775238,.78,{map:woodTex});
+ const paper=mat(i===3?0xf3e2af:0xdfd4b7,.98),pin=mat(i===0?0xc86453:i===1?0x396555:0x675889,.68);
+ for(const x of [-1.365,1.365])b('Room-facing baseboard behind entry',1.59,.083,.019,x,.045,entryZ-.017,trim);
+ for(const x of [-.547,.547])b('Trim return around doorway reveal',.046,2.118,.040,x,1.055,entryZ-.006,edgeWood,room,.004);
+ b('Horizontal door casing',1.15,.067,.046,0,2.127,entryZ-.006,edgeWood,room,.005);
+ b('Switchplate beside entrance',.075,.116,.018,.68,1.144,entryZ-.011,white,room,.003);
+ b('Single narrow light switch rocker',.026,.043,.009,.68,1.144,entryZ-.025,rail,room,.002);
+ const wardrobe=(label,w,h,y,type)=>{
+  const x=1.40,z=1.966;
+  b(label+' | shallow carcass',w,h,.307,x,y,z,trim,room,.013);
+  for(const side of [-1,1])b(label+' | solid end board',.041,h+.018,.321,x+side*w*.50,y,z,edgeWood,room,.009);
+  const railMaterial=type===0?rail:edgeWood;
+  for(const q of [-1,1]){
+   const panelX=x+q*w*.25,nz=1.803+q*.012;
+   b(label+' | individual door',w*.493,h-.096,.038,panelX,y,nz,wood,room,.008);
+   if(type===1||type===3){
+    b('Framed inset panel',w*.424,h-.27,.013,panelX,y,nz-.029,edgeWood,room,.005);
+    b('Fine woodgrain insert',w*.384,h-.31,.011,panelX,y,nz-.036,wood,room,.004);
+   }
+   if(type===0){
+    b('Powder coated recessed steel pull',.027,.21,.018,panelX-q*w*.178,y,nz-.023,rail,room,.004);
+    for(let j=0;j<6;j++)b('Recessed closet ventilation slot',w*.306,.012,.009,panelX,y+h*.34+j*.024,nz-.025,rail);
+   }else{
+    solid('Turned walnut closet knob',new T.SphereGeometry(.013,12,8),railMaterial,panelX-q*w*.168,y+.02,nz-.049);
+   }
+  }
+  b(label+' | shaped bottom rail',w+.060,.068,.341,x,y-h*.50+.019,z,edgeWood,room,.009);
+ };
+ const notice=(label,x,y,w,h,rot,frame)=>{
+  const g=new T.Group();g.name=label;g.position.set(x,y,entryZ-.037);g.rotation.z=rot;room.add(g);
+  b(label+' panel',w,h,.022,0,0,0,frame,g,.006);
+  return g;
+ };
+ const card=(g,x,y,w,h,r,c)=>{
+  const q=new T.Group();q.position.set(x,y,-.028);q.rotation.z=r;g.add(q);
+  b('Individual pinned paper',w,h,.003,0,0,0,c,q,.001);
+  b('Header printed on paper',w*.67,.009,.001,0,h*.275,-.002,pin,q);
+  for(let k=0;k<4;k++)b('Handwritten line on study card',w*(.38+hash(k,x*7)*.34),.0024,.001,-w*.055,h*.132-k*h*.14,-.002,edgeWood,q);
+  solid('Tiny colored pushpin',new T.SphereGeometry(.006,9,6),pin,0,h*.443,-.007,q);
+ };
+ if(i===0){
+  wardrobe('Indigo sliding school wardrobe',1.02,1.94,1.055,0);
+  const g=notice('Graphite school schedule rail',-1.39,1.54,.66,.43,-.03,rail);
+  card(g,-.13,-.012,.218,.30,.053,paper);card(g,.115,.041,.19,.236,-.068,white);
+  b('Low angled entry sneaker bench',.76,.072,.35,-1.49,.25,1.79,wood,room,.014);
+  for(const x of [-1.79,-1.22])b('Square sneaker bench support',.062,.24,.31,x,.12,1.79,edgeWood);
+ }else if(i===1){
+  wardrobe('Warm oak inset-door wardrobe',1.06,2.07,1.10,1);
+  const g=notice('Cork pinboard in a rounded oak frame',-1.44,1.57,.79,.57,.012,wood);
+  b('Pressed cork center',.738,.518,.011,0,0,-.012,mat(0xbf946b,.99),g,.006);
+  card(g,-.201,.060,.212,.288,-.10,paper);card(g,.072,-.006,.229,.344,.042,white);card(g,.258,.121,.105,.156,-.084,paper);
+  b('Peg rail under noticeboard',.79,.094,.049,-1.44,1.134,entryZ-.036,wood,room,.016);
+  for(const x of [-1.69,-1.50,-1.31,-1.12])post('Turned oak clothes peg',[x,1.126,2.058],[x,1.142,1.992],.014,edgeWood);
+ }else if(i===2){
+  const slat=mat(0xcdc3d4,.80);
+  b('Low lavender birch entry dresser',1.11,.70,.319,1.376,.39,1.93,wood,room,.013);
+  for(let j=0;j<3;j++){
+   const y=.213+j*.187;
+   b('Pale dresser drawer with a frame',1.055,.163,.036,1.376,y,1.762,slat,room,.009);
+   b('Slim brass bow drawer pull',.113,.016,.018,1.376,y+.021,1.737,edgeWood,room,.004);
+  }
+  const mirror=new T.MeshPhysicalMaterial({color:0x8896ac,metalness:1,roughness:.29,envMapIntensity:.85,clearcoat:.5});
+  const g=new T.Group();g.name='Oval silver-and-birch mirror';g.position.set(1.38,1.57,entryZ-.037);room.add(g);
+  solid('Oval birch mirror frame',new T.SphereGeometry(1,32,16),edgeWood,0,0,-.019,g).scale.set(.289,.437,.031);
+  solid('Brushed silver oval mirror glass',new T.SphereGeometry(1,32,16),mirror,0,0,-.046,g).scale.set(.269,.414,.006);
+  const bb=notice('Lavender postcards on pale ash clip rail',-1.48,1.57,.73,.31,.012,slat);
+  card(bb,-.193,.013,.151,.223,.10,paper);card(bb,.006,-.019,.168,.226,-.040,white);card(bb,.196,.024,.146,.221,.076,paper);
+ }else{
+  wardrobe('Cobalt and ash half-height school cabinet',1.06,1.31,.78,3);
+  const paint=mat(0x42547d,.88);
+  b('High cobalt storage shelf',.99,.045,.24,1.41,1.815,1.978,paint,room,.006);
+  for(const x of [1.09,1.73])post('Triangular above-cabinet bracket',[x,1.65,2.095],[x,1.805,1.869],.010,rail);
+  b('Compact paper lidded box',.392,.164,.207,1.35,1.928,1.996,wood,room,.007);
+  b('Contrasting box lid',.416,.046,.223,1.35,2.02,1.993,edgeWood,room,.006);
+  const g=notice('Large cream route print',-1.48,1.52,.62,.81,.025,edgeWood);
+  b('Ivory route paper',.564,.749,.005,0,0,-.015,paper,g,.002);
+  const route=[[ -.20,-.24],[-.09,-.20],[-.11,.04],[.03,.13],[.16,.13],[.22,.261]];
+  for(let j=1;j<route.length;j++){
+   const [a,b]=route[j-1],[x,y]=route[j];post('Drawing of a hillside route on paper',[a,b,-.02],[x,y,-.02],.008,paint,g);
+  }
+  for(const [x,y] of route)solid('Colored hillside route stop',new T.SphereGeometry(.016,9,6),pin,x,y,-.026,g).scale.z=.25;
+ }
  const print=new T.MeshBasicMaterial({map:illustration('poster'),side:T.FrontSide});
  if(i!==3){const poster=solid('Print: Hills beyond town',new T.PlaneGeometry(.416,.577),print,-2.132,1.77,-1.05);poster.rotation.y=Math.PI/2;poster.castShadow=false;}
  const smaller=solid('Pinned photograph',new T.PlaneGeometry(.246,.169),new T.MeshBasicMaterial({map:illustration('neighborhood')}),-2.129,1.306,-1.067);smaller.rotation.set(.07,Math.PI/2,0);smaller.castShadow=false;
