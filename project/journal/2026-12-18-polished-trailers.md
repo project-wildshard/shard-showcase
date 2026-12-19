@@ -84,3 +84,6 @@ A usage limit stopped all five agents mid-work; all resumed, nothing lost.
 Mossgate opened at 7, the best first cut with Nalati and Pine Hollow. The
 later lanes start higher because the brief carries what the early ones got
 wrong.
+
+Nalati passed: 8/10 on its third review, the first room through. What got
+it there was making every blow touch, and cutting the one that never would.
