@@ -9,6 +9,8 @@ export const MOTES = 5400;
 export const PANES = [26, 36, 48]; // the frame each pane of glass breaks on
 /** 1 where the puddle leaves off, 0 once the fall is its own: the lens, the sky and the way the picture is developed all go over together */
 export const join = (f) => 1 - ease(2, 40, f);
+/** how far the land below has gone over to the one with roads: the puddle still shows it without */
+export const roads = (f) => ease(1, 24, f);
 const DECK = [1750, 2560];
 
 /** how high you are, in metres: a steady drop, faster as the village comes up, then the light catches you */

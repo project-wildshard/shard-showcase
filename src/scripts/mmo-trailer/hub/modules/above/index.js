@@ -29,13 +29,15 @@ function shore(land) {
   return { far, top, mid };
 }
 
-function gorge(root, Z, land) {
+/** on: how far the gorge goes on past the square's edge, in metres: under the ground with the roads */
+function gorge(root, Z, land, on = 0) {
   const { far, top, mid } = shore(land), g = new THREE.PlaneGeometry(500, 500, N - 1, N - 1).rotateX(-Math.PI / 2), p = g.attributes.position, river = new Float32Array(N * N);
   for (let k = 0; k < N * N; k++) {
     const x = p.getX(k), z = p.getZ(k), d = Math.max(0, far[k] + 9 * noise2(x * 0.05, z * 0.05) * Math.min(1, far[k] / 8));
     const s = Math.min(1, d / (40 + 16 * noise2(x * 0.012 + 3, z * 0.012))), ledge = s + 0.06 * Math.sin(s * 15 + 2 * noise2(x * 0.02, z * 0.02 + 7)), floor = -DEEP + 10 * fbm(x * 0.02, z * 0.02, 3), from = Math.min(top[k], -60);
     p.setY(k, far[k] === 0 ? from - 25 : from + (floor - from) * Math.min(1, Math.max(0, ledge)) ** 0.75); river[k] = mid[k];
   }
+  for (let k = 0; k < N * N; k++) { const i = k % N, j = Math.floor(k / N); if (i === 0 || i === N - 1) p.setX(k, p.getX(k) + Math.sign(p.getX(k)) * on); if (j === 0 || j === N - 1) p.setZ(k, p.getZ(k) + Math.sign(p.getZ(k)) * on); }
   g.setAttribute('river', new THREE.BufferAttribute(river, 1)); g.computeVertexNormals();
   const m = new THREE.Mesh(g, new THREE.ShaderMaterial({ side: THREE.DoubleSide,
     vertexShader: 'attribute float river; varying float vR; varying vec3 vW,vN; void main(){ vR=river; vN=normal; vW=(modelMatrix*vec4(position,1.)).xyz; gl_Position=projectionMatrix*viewMatrix*vec4(vW,1.); }',
@@ -69,20 +71,26 @@ function throat(root, Z) {
 export default {
   build(root, ctx) {
     const scene = root.parent, find = (zone) => ZONES.findIndex((Z) => Z.zone === zone), b = find('brasscap'), [cx, cz] = ZONES[b].centre;
-    gorge(root, ZONES[b], ctx.parts.grid.lands[b]); throat(root, ZONES[find('driftwood')]);
+    const cliffs = scene.getObjectByName('grid-cliffs'), roads = !cliffs; // ../grid/edge.js has others
+    gorge(root, ZONES[b], ctx.parts.grid.lands[b], roads ? 50 : 0); throat(root, ZONES[find('driftwood')]);
 
     const change = (name, pairs) => {
       const o = scene.getObjectByName(name); if (!o) throw new Error('above: the grid has no ' + name);
       let s = o.material.fragmentShader; for (const [from, to] of pairs) { if (s.split(from).length !== 2) throw new Error(`above: ${name} has changed, not found once: ${from}`); s = s.replace(from, () => to); }
       o.material.fragmentShader = s; o.material.needsUpdate = true;
     };
-    change('grid-sea', [['if(uHubPass!=0){', `{ vec2 g=abs(vW.xz-vec2(${cx.toFixed(2)},${cz.toFixed(2)})); if(max(g.x,g.y)<250.) discard; } if(uHubPass!=0){`]]);
+    change('grid-sea', [['if(uHubPass!=0){', `{ vec2 g=abs(vW.xz-vec2(${cx.toFixed(2)},${cz.toFixed(2)})); if(max(g.x,g.y)<${roads ? 281 : 250}.) discard; } if(uHubPass!=0){`]]);
     // a square has its own lens: the first guess cannot be the same place in the picture, so it starts on the level of the road and walks further
     for (const Z of ZONES) change(Z.zone, [['vec2 uv=gl_FragCoord.xy/uHubRes; float f=far(uv); if(f>0.) d=dot(flown(uv,f)-uHubEye,fwd);\n  for(int i=0;i<4;i++)', 'vec2 uv; float f=0.;\n  for(int i=0;i<8;i++)'], ...(Z.zone === 'brasscap' ? [['c.a*=smoothstep(-72.,-40.,wp.y);', 'c.a*=max(smoothstep(-150.,-125.,wp.y)*step(max(abs(q.x),abs(q.y)),249.),smoothstep(-72.,-40.,wp.y));'], [',wp),1.); }', ',vec3(wp.x,max(wp.y,20.),wp.z)),1.); }']] : [])]);
 
     // under a tall corner the cliffs' feet stand far outside their square, and some faces are drawn out into
     // slivers: nobody sees that from the side, everybody from above. Back under the edge with them
-    const p = scene.getObjectByName('grid-cliffs').geometry.attributes.position, v = [0, 1, 2].map(() => new THREE.Vector3());
+    if (roads) { // the walls round the gorge go down into shadow like it, not into white mist
+      const C = THREE.ShaderChunk, was = 'float m=uFloor.x*smoothstep(uFloor.y,uFloor.z,wp.y); col=mix(col,hubFloorCol(wp),m);'; if (C.hub_pars.split(was).length !== 2) throw new Error('above: core/chunks.js has changed, not found once: ' + was);
+      C.hub_pars = C.hub_pars.replace(was, `vec2 gg=abs(wp.xz-vec2(${cx.toFixed(2)},${cz.toFixed(2)})); float m=uFloor.x*smoothstep(uFloor.y,uFloor.z,wp.y); if(max(gg.x,gg.y)<281.) col=mix(col,vec3(.105,.034,.019)*(.55+.9*hubFbm(vec2((wp.x+wp.z)*.05,wp.y*.07))),smoothstep(-6.,-34.,wp.y)); else col=mix(col,hubFloorCol(wp),m);`);
+      return {};
+    }
+    const p = cliffs.geometry.attributes.position, v = [0, 1, 2].map(() => new THREE.Vector3());
     const under = (x) => { const c = Math.round(x / PITCH) * PITCH, d = x - c, over = Math.abs(d) - HALF - 4; return over > 0 ? c + Math.sign(d) * (HALF + 4 + over * 0.15) : x; };
     for (let k = 0; k < p.count; k += 3) {
       v.forEach((q, j) => { q.fromBufferAttribute(p, k + j); q.x = under(q.x); q.z = under(q.z); });

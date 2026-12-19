@@ -6,9 +6,12 @@ export const AIR_FRAG = /* glsl */ `
 #include <common>
 #include <hub_pars>
 varying vec2 vUv; uniform sampler2D tLand; uniform mat4 uInvP,uCamW,uPlate; uniform vec3 uEye; uniform float uSea; uniform vec4 uDeck2; uniform float uSeed,uN,uWhite,uFog; uniform vec3 uWhiteC;
+uniform float uRoads; // 1 once there are roads between the squares
 uniform float uJoin; uniform sampler2D tBend; // 1 where the puddle leaves off; how the glass bends each ray
 ${SKY_WORLD}
 float ign(vec2 p){ return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715)))); }
+// with roads it is one land: 1 as far as its broken edge
+float whole(vec2 p){ float n=textureLod(uNoise,vec3(p/420.,.23),0.).r-.45; return 1.-smoothstep(868.,896.,max(abs(p.x),abs(p.y))+50.*n); }
 void main(){
   if(uHubPass!=0){ gl_FragColor=hubPassOut(1.); return; }
   vec4 c=uInvP*vec4(vUv*2.-1.,1.,1.); vec3 vd=c.xyz/c.w; vec3 rd=normalize(mat3(uCamW)*vd); vec3 ro=uEye; float jit=fract(ign(gl_FragCoord.xy)+floor(uSeed*uN)*.61803399);
@@ -18,7 +21,7 @@ void main(){
   { float a=(-300.-ro.y)/min(rd.y,-.02); vec3 p=ro+rd*a; float n=textureLod(uNoise,vec3(p.xz/1700.,.5),0.).r; col=mix(col,uLow*.95+uGold*.12,smoothstep(.22,.62,n)*.75); col=mix(col,DEEP,uJoin); }
   if(rd.y<-.05){ // the land, photographed by the lens without its shaking: where does this ray meet it?
     float a=-ro.y/rd.y; vec3 p=ro+rd*a; vec4 w=uPlate*vec4(p,1.); vec2 uv=w.xy/w.w*.5+.5; vec2 in2=min(uv,1.-uv);
-    float here=max(uSea,squares(p.xz))*smoothstep(0.,.012,min(in2.x,in2.y)); // from high up only the squares, later the whole sea of cloud round them
+    float here=max(uSea,mix(squares(p.xz),whole(p.xz),uRoads))*smoothstep(0.,.012,min(in2.x,in2.y)); // from high up only the squares, later the whole sea of cloud round them
     if(here>0.){ DK=uDeck2; vec3 q=p+uSunD*(DK.x/uSunD.y); float t=0.; for(int i=0;i<4;i++) t+=cloudAt(q+uSunD*(float(i)+.5)*(DK.y-DK.x)/uSunD.y*.25,0.); // the shadow of the cloud over it
       col=mix(col,texture2D(tLand,uv).rgb*mix(uSunC/vec3(5.2,4.6,3.7)*mix(1.,.62,smoothstep(0.,1.2,t)),DEEPLAND,uJoin),here*mix(1.,DEEPSEE,uJoin)); far=a; } }
   vec3 airc=clearSky(normalize(vec3(rd.x,.06,rd.z)))*.92; col=mix(airc,col,exp(-min(far,ro.y/max(-rd.y,.05))*uAir*1.35*(1.-uJoin)));

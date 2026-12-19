@@ -6,7 +6,7 @@ import { Body, loadPeople } from '../earth/people.js';
 import { AIR_FRAG } from './air.js';
 import { photographs } from './land.js';
 import { glass } from './glass.js';
-import { hands, join, look, MOTES, place, shine } from './score.js';
+import { hands, join, look, MOTES, place, roads, shine } from './score.js';
 import { noiseBlock, skyUniforms } from './sky.js';
 
 const val = (value) => ({ value });
@@ -44,11 +44,11 @@ export default {
   async build(root, ctx) {
     const sky = skyUniforms(), U = { ...sky, uEye: val(new THREE.Vector3()), uIsle: val([...Array(6)].map(() => new THREE.Vector4())), uIsles: val(0), uDeck2: val(new THREE.Vector4()) };
     sky.uNoise.value = noiseBlock(); look(U, 40);
-    const land = await photographs(ctx);
+    const land = await photographs(ctx, undefined, roads);
 
     const R = {
       ...U, tLand: val(null), uPlate: val(new THREE.Matrix4()), uSea: val(0), uInvP: val(new THREE.Matrix4()), uCamW: val(new THREE.Matrix4()), uSeed: val(0), uN: val(1), uWhite: val(0), uFog: val(0), uWhiteC: val(new THREE.Vector3(1.25, 1.2, 1.02)),
-      uJoin: val(0), tBend: val(null),
+      uJoin: val(0), uRoads: val(0), tBend: val(null),
     };
     const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }', fragmentShader: AIR_FRAG, uniforms: R, depthTest: false, depthWrite: false }));
     quad.frustumCulled = false; quad.renderOrder = -500; quad.userData.sky = true; root.add(quad);
@@ -108,7 +108,7 @@ export default {
   update(f, ctx) {
     const { land, U, R, body, HU, MU, mist } = this;
     look(U, f); this.at.copy(place(f)); R.uSea.value = ctx.smooth(60, 74, f);
-    const shown = land(f, ctx); R.tLand.value = shown.picture; R.uPlate.value.copy(shown.matrix);
+    const shown = land(f, ctx); R.tLand.value = shown.picture; R.uPlate.value.copy(shown.matrix); R.uRoads.value = roads(f);
     this.panes.update(f);
     // the puddle was developed for a night street; go over from its exposure to this shot's own
     const j = join(f), own = this.developed; R.uJoin.value = j; for (const k in own) ctx.look[k] = ctx.lerp(own[k], { exposure: 1.12, contrast: 1.06, bloom: 0.15 }[k], 1 - ctx.smooth(1, 27, f));
