@@ -1,44 +1,84 @@
-// Pine Hollow, the first: the Hollow King rears over the hunter; she leaps at him,
-// throws the Thunderbore down from over her head and fires it into his chest. He
-// goes back on his haunches, and she swings it up again.
-T.shots.push(S({ name: 'mmo-blow', exposure: 1.1, react: { stagger: 1.5, from: 20, k: 3.4, r: 0.8, at: 0.52, light: 90, blast: 60, tint: [1, 0.7, 0.25] }, dur: 3, async setup(M, A, T2, c) {
+// Pine Hollow, the first: the Hollow King comes out of the low sun with his crown
+// down; she leaps at him, throws the Thunderbore down from over her head and fires
+// it into his brow. His head goes back, he rears, and the light comes out of him.
+// Shot low and straight into the sun. The room has one hour, a bright morning: here
+// its sky and haze are brought down to the last light, so the wood stands dark
+// against the glow, and lamps from the lens's side show the two faces.
+T.shots.push(S({ name: 'mmo-blow', exposure: 0.8, react: { stagger: 0, k: 2, r: 0.8, at: 0.52, light: 90, blast: 60, tint: [1, 0.7, 0.25] }, dur: 3, async setup(M, A, T2, c) {
   A.progress('mq9_king', 14);
-  const p = A.at('crown'), D = 5.2, f = await fight(M, A, p.x + 1, p.z - 3, p.x + 11, p.z - 3, 'thunderbore', [['bs_king', D, 0, { y: p.y }]], { y: p.y, at: 0.5 });
-  c.f = f; const g = A.g, e = f.es[0], P = g.player, B0 = P.body.position, [fx, fz] = fwd(f.yaw), [rx, rz] = rgt(f.yaw), bx = B0.x, by = B0.y, bz = B0.z;
-  cue(A, e, [[-1, 'king_stomp', 1.6]]); supple(A, e, 1, 0.3);
+  const p = A.at('crown'), SUN = 0.69, F = [Math.cos(SUN), Math.sin(SUN)], x0 = p.x - F[0] * 3 - F[1] * 1.6, z0 = p.z - F[1] * 3 + F[0] * 1.6;
+  const f = await fight(M, A, x0, z0, x0 + F[0] * 10, z0 + F[1] * 10, 'thunderbore', [['bs_king', 9, 0, { y: p.y }]], { y: p.y, at: 0.5 });
+  c.f = f; const g = A.g, V3 = g.THREE.Vector3, e = f.es[0], P = g.player, B0 = P.body.position, [fx, fz] = fwd(f.yaw), [rx, rz] = rgt(f.yaw), bx = B0.x, by = B0.y, bz = B0.z;
+  cue(A, e, []);
+  // the hour
+  g.gfx.scene.traverse((o) => { const m = o.material; if (m && m.uniforms && m.uniforms.uScatter && m.uniforms.uSun && !m.__late) { m.__late = true; m.fragmentShader = m.fragmentShader.replace('gl_FragColor = vec4( sky, 1.0 );', 'sky *= mix( vec3( 0.1, 0.14, 0.26 ), vec3( 1.5, 0.82, 0.4 ), pow( s, 7.0 ) ); gl_FragColor = vec4( sky, 1.0 );'); m.needsUpdate = true; } });
+  const sunward = new V3(0.46, 0.56, -0.79).normalize(), draw = g.gfx.render.bind(g.gfx), fill = g.gfx.scene.children.find((o) => o.isDirectionalLight && o !== g.gfx.sun);
+  g.gfx.render = (dt) => { const X = g.gfx; X.hemi.intensity *= 0.22; X.fog.color.setRGB(0.07, 0.09, 0.14); X.fog.near = 0.35; X.sun.intensity *= 0.3; if (fill) fill.intensity *= 0.15; X.fx.bloom = 1.3; X.fx.rays = 0.15;
+    for (const u of g.avatar.hoodU) u.value.copy(sunward); // (her hood shuts out every light when the sun is behind her, the lamp too)
+    return draw(dt); };
   const where = (n) => {
     const k = Math.max(0, n) / HIT, s = (n - HIT) / 30;
-    const a = n <= HIT ? -5 * (1 - k) : -1.6 * (1 - Math.exp(-s * 2.2)), h = n <= HIT ? 1.1 - 1.3 * (1 - k) ** 2 : 1.1 + 0.7 * Math.sin(s * 2.4) - 1.5 * s * s;
+    const a = n <= HIT ? -3.4 * (1 - k) : -1.8 * (1 - Math.exp(-s * 2.2)), h = n <= HIT ? 1.8 - 1.9 * (1 - k) ** 2 : 1.8 + 0.7 * Math.sin(s * 2.4) - 1.6 * s * s;
     return [bx + fx * a, by + Math.max(0, h), bz + fz * a];
   };
-  // he does not walk: the blow alone moves him
+  // where he is, and which way his head points: out of the depth of the picture, at her and a little past her to the lens
+  const D = 4.4, turned = (n) => B.val([[0, 1.25], [26, 0.6]], n), from = (a) => [-fx * Math.cos(a) + rx * Math.sin(a), -fz * Math.cos(a) + rz * Math.sin(a)];
+  const king = (n) => {
+    const run = 0.22 * Math.max(0, HIT - n), b = n < HIT ? 0 : 1 - Math.exp((HIT - n) / 5), way = from(1), [dx, dz] = from(turned(n)), d = D + 0.5 * b, l = -1 - 1.3 * b;
+    return [bx + fx * d + rx * l - way[0] * run, by, bz + fz * d + rz * l - way[1] * run, Math.atan2(dx, dz)];
+  };
   B.every((n) => {
-    const k = n < HIT + 1 ? 0 : 1 - Math.exp((HIT + 1 - n) / 6), a = D + 1.5 * k; e.pos.x = bx + fx * a; e.pos.z = bz + fz * a;
-    const q = where(n); P.teleport(...q); if (P.vel) P.vel.set(0, 0.5, 0); P.grounded = false;
+    const k = king(n); e.pos.x = k[0]; e.pos.z = k[2]; e.yaw = k[3];
+    P.teleport(...where(n)); if (P.vel) P.vel.set(0, 0.5, 0); P.grounded = false;
   });
-  aimLine(A, f.yaw - 0.32, e, 0.5);
+  aimLine(A, f.yaw - 0.4, e, 0.5);
+  // he runs at her with his crown down, and when it lands he is thrown up off his forefeet, his head back
+  const cr = g.creatures, crUp = cr.update.bind(cr); let v0 = null;
+  cr.update = (dt, ...a) => {
+    const v = cr.views.get(e.id);
+    if (v && v !== v0) {
+      v0 = v; const pose = v.rig.pose.bind(v.rig);
+      v.rig.pose = (q) => {
+        const n = B.now(), o = { ...q, aggro: true, dying: 0, hit: 0 };
+        if (n < HIT) Object.assign(o, { state: 'attack', atk: 'charge', t: 0.5, dur: 1, pace: 1.1, gait: n * 0.36 }); else Object.assign(o, { state: 'windup', atk: 'slam', dur: 1, t: 1 - Math.exp((HIT - n) / 2.6), pace: 0 });
+        pose(o);
+        const k = n < HIT ? 0 : (1 - Math.exp((HIT - n) / 1.6)), by2 = Object.fromEntries(v.rig.mesh.skeleton.bones.map((b) => [b.name, b]));
+        if (n < HIT) { by2.neck.rotation.x += 0.2; by2.head.rotation.x -= 0.1; }
+        else { by2.neck.rotation.x -= 0.4 * k; by2.head.rotation.x -= 0.5 * k; by2.jaw.rotation.x += 0.6 * k; by2.root.rotation.z += 0.16 * k; by2.root.rotation.x -= 0.22 * k; by2.root.position.y += 0.1 * k; }
+      };
+    }
+    crUp(dt, ...a); if (!v) return;
+    v.rig.u.uGlowAmt.value = 1.7 * B.val([[0, 0.3], [28, 0.45], [31, 0.9], [44, 0.5]], B.now());
+    const k = king(B.now()), m = v.rig.mesh; m.position.set(k[0], k[1], k[2]); m.rotation.set(0, k[3], 0); m.updateMatrixWorld(true);
+  };
+  supple(A, e, 1, 0.5);
   // the gun is brought down from over her head and, after the shot, swung up again: both arms turned about the line of her shoulders
-  const up = A.hangOn.bind(A), Q = g.THREE.Quaternion, V3 = g.THREE.Vector3, b = g.avatar.person.bone, axis = new V3(rx, 0, rz), r = new Q(), pw = new Q();
+  const up = A.hangOn.bind(A), Q = g.THREE.Quaternion, b = g.avatar.person.bone, axis = new V3(rx, 0, rz), r = new Q(), pw = new Q();
   const turn = (o, ang2) => { o.parent.getWorldQuaternion(pw); r.setFromAxisAngle(axis, ang2); o.quaternion.premultiply(pw.clone().invert().multiply(r).multiply(pw)); o.updateMatrixWorld(true); };
   A.hangOn = () => {
     up(); const n = B.now(), hi = n < HIT ? B.ease((n + 8) / 24) * (1 - B.ease((n - 20) / 8)) : B.ease((n - HIT - 13) / 12), k = n <= HIT ? 0 : Math.exp((HIT + 1 - n) / 4);
     turn(b.chest, 0.35 * hi + 0.22 * k); turn(b.upperR, 1.25 * hi + 0.25 * k); turn(b.upperL, 1.25 * hi + 0.25 * k); g.avatar.group.updateMatrixWorld(true);
   };
-  // she is turned a little to the lens, so her slug would go by him: the shot is the gun's own, the hit is put on his chest
+  const brow = () => { const v = cr.views.get(e.id), o = new V3(); if (v) v.rig.head.getWorldPosition(o); return o; };
   B.on(HIT, () => {
-    const V = g.THREE.Vector3, m = new V(), at = new V(e.pos.x - fx * 1.3 + rx * 0.5, e.pos.y + 2.5, e.pos.z - fz * 1.3 + rz * 0.5), dir = new V(fx, 0.2, fz).normalize();
+    const m = new V3(), at = brow(), dir = new V3(fx, 0.1, fz).normalize(); at.x -= fx * 0.5; at.z -= fz * 0.5;
     if (!g.avatar.muzzle(m)) m.set(B0.x + fx * 0.9, B0.y + 1.5, B0.z + fz * 0.9);
-    g.fx.muzzle(m, dir, 2, [2.6, 1.5, 0.5], false, 0.6);
+    g.fx.muzzle(m, dir, 2, [2.6, 1.5, 0.5], false, 0.4);
     for (let i = 1; i < 60; i++) g.fx.glow(m.clone().lerp(at, i / 60), 0.2, 0.06, 0.07 + i * 0.001, [5, 2.6, 0.6]);
     g.sim.damage(e, 300, { dir: { x: fx, y: 0, z: fz }, point: at, part: 'body' });
-    g.fx.glow(at, 1.6, 4, 0.2, [6, 3.2, 0.9]); g.fx.burst(at, 120, 13, 0.7, 0.2, [6, 2.8, 0.5], 2, 8); g.fx.burst(at, 30, 6, 0.9, 0.2, [0.9, 1.6, 0.3], 2, 8); g.fx.light(at, 0xffb060, 160, 0.3, 18);
+    g.fx.glow(at, 1.2, 3.4, 0.2, [6, 3.2, 0.9]); g.fx.burst(at, 320, 17, 0.7, 0.04, [12, 6, 1.2], 2, 8); g.fx.burst(at, 90, 10, 0.9, 0.035, [3, 6, 0.8], 2, 8); g.fx.light(at, 0xffb060, 200, 0.3, 18);
   });
-  // and he is thrown back on his haunches by it
-  const cr = g.creatures, crUp = cr.update.bind(cr);
-  cr.update = (dt, ...a) => { crUp(dt, ...a); const n = B.now(), v = cr.views.get(e.id); if (!v || n < HIT) return; const k = (1 - Math.exp((HIT - n) / 2.2)) * Math.exp((HIT - n) / 26); v.rig.mesh.rotation.order = 'YXZ'; v.rig.mesh.rotation.x = -0.34 * k; v.rig.mesh.rotation.z = 0.1 * k; v.rig.mesh.position.y += 0.55 * k; v.rig.mesh.updateMatrixWorld(true); };
-  lampOn(A, () => [B0.x + rx * 2 + fx * 1.8, B0.y + 2.2, B0.z + rz * 2 + fz * 1.8], 0xfff0d8, 46, 9);
-  lampOn(A, () => [e.pos.x + rx * 4 - fx * 4, e.pos.y + 3.5, e.pos.z + rz * 4 - fz * 4], 0xfff0d8, 70, 16);
-  ZONE.takes.blow.lens = () => B.lens({ at: () => where(B.now()), face: [fx, fz], turn: -0.45, fill: 0.36, x: 0.31, y: 0.62, fov: 62, pitch: 0.2, tall: 1.75 });
+  // the light comes out of the wound in shafts, longer and thinner as it goes
+  const SHAFTS = [0.1, 0.75, 1.3, 2.0, 2.6, 3.3, 3.9, 4.7, 5.5];
+  for (let i = 0; i < 24; i++) B.on(HIT + i, () => {
+    const at = brow(), w = Math.exp(-i / 7); g.fx.glow(at, 1.3 * w, 0.9 * w, 0.05, [7, 4, 1.1]); g.fx.burst(at, 30, 10, 0.6, 0.035, [12, 6, 1.2], 2, 8);
+    SHAFTS.forEach((a, j) => { const l = (1.5 + (j * 7 % 4) * 0.6) * (1 - Math.exp(-(i + 1) / 2.5)), q = a + i * 0.02, u = [fx * Math.cos(q) + rx * 0.3, Math.sin(q), fz * Math.cos(q) + rz * 0.3]; for (let m = 1; m < 70; m++) { const t = m / 70, z = 0.26 * w * (1 - t) + 0.045; g.fx.glow(new V3(at.x + u[0] * l * t, at.y + u[1] * l * t, at.z + u[2] * l * t), z, z, 0.04, [5 * w * (1 - t), 2.8 * w * (1 - t), 0.7 * w * (1 - t)]); } });
+  });
+  lampOn(A, () => [B0.x + rx * 1.9 + fx * 2, B0.y + 1.2, B0.z + rz * 1.9 + fz * 2], 0xffe2c0, 34, 8);
+  lampOn(A, () => [B0.x - rx * 2.2 + fx * 0.6, B0.y + 2.6, B0.z - rz * 2.2 + fz * 0.6], 0xffa050, 110, 4.5);
+  lampOn(A, () => { const q = brow(); return [q.x - rx * 3.5 + fx * 2, q.y + 1.5, q.z - rz * 3.5 + fz * 2]; }, 0xffa050, 80, 9);
+  lampOn(A, () => { const q = brow(); return [q.x + rx * 3 - fx * 2.5, q.y + 0.5, q.z + rz * 3 - fz * 2.5]; }, 0xffe2c0, 26, 12);
+  ZONE.takes.blow.lens = () => B.lens({ at: () => where(B.now()), face: [fx, fz], turn: 0, fill: 0.36, x: 0.31, y: 0.62, fov: 62, pitch: 0.42, tall: 1.75 });
   await M.secs(0.3);
 }, async action(M, A, T2, c) { await cadence(M, A, c.f.es, [HIT], 24, null); } }));
 ZONE.takes.blow = { shot: 'mmo-blow' };

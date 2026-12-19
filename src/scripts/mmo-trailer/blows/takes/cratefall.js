@@ -15,7 +15,7 @@ T.shots.push({ name: 'mmo-blow', dur: 3, async setup(M, { G, g }) {
   m.rig.sockets.muzzle.getWorldPosition(K); K.z += 1.1;
   T.note(`core ${K.toArray().map((v) => v.toFixed(2))} titan ${tp.toArray().map((v) => v.toFixed(2))}`);
   pl.invuln = 900;
-  const PLATES = [0x565950, 0x816b4e, 0xc77a3a], X = K.x + 1.1, feet = [X, K.y - 0.9, K.z + 0.55]; // where he is when it lands
+  const PLATES = [0x565950, 0x816b4e], X = K.x + 1.1, feet = [X, K.y - 0.9, K.z + 0.55]; // where he is when it lands
   const where = (n) => {
     if (n <= HIT) { const k = Math.max(0, n) / HIT; return [X, feet[1] - 2.6 * (1 - k) ** 2, feet[2] + 10 * (1 - k)]; }
     const k = (n - HIT) / 30; return [X, feet[1] + 0.9 * Math.sin(k * 2.4) * (1 - k * 0.4) - 1.2 * k * k, feet[2] + 2.6 * (1 - Math.exp(-k * 2.2))];
@@ -33,7 +33,7 @@ T.shots.push({ name: 'mmo-blow', dur: 3, async setup(M, { G, g }) {
   B.on(HIT, () => {
     const at = new V(K.x + 0.7, K.y + 0.1, K.z - 0.7);
     g.fx.explosion(at, 1.1, 0x7ff0ff); g.fx.explosion(at, 0.7, 0xffb060); g.fx.flash(at, 0x9ff3ff, 70, 22, 0.3); g.fx.ring(at, 3.6, 0x9ff3ff, 0.4, 2);
-    g.fx.chunks(at, 14, PLATES, 9, 0.22, undefined, 'plate');
+    g.fx.chunks(at, 14, PLATES, 6, 0.07, undefined, 'plate'); // small: near the lens a big one hides the blow
   });
   ZONE.takes.blow.lens = () => B.lens({ at: () => where(B.now()), face: [0, -1], turn: -0.34, fill: 0.36, x: 0.33, y: 0.6, fov: 56, pitch: 0.1, tall: 1.8 });
 } });
