@@ -119,7 +119,8 @@
       const eyes = Array.from({ length: S.samples }, (_, i) => main(f + ((i + 0.5) / S.samples - 0.5) * shutter).eye.map((v, k) => v)), a = S.near?.sun ?? { az: 128, el: 42 }, rad = Math.PI / 180, way = chief.edge.dir;
       const to = [Math.sin(a.az * rad) * Math.cos(a.el * rad), Math.sin(a.el * rad), -Math.cos(a.az * rad) * Math.cos(a.el * rad)], sun = [to[0] * way[0] + to[2] * way[1], to[1], -to[0] * way[1] + to[2] * way[0]];
       const hit = (w) => w.hit ?? S.hit, ends = (w) => w.through ?? S.through, lit = f <= S.through ? 1 : 1 - smooth(S.through, S.sparkGone, f);
-      const shut = (w) => (w.shut ? 1 - smooth(...w.shut, f) : 1), power = (w) => (w.power ?? 1) * shut(w) * (0.8 + 0.2 * smooth(0, 60, f) + 0.25 * smooth(hit(w) - 22, hit(w), f) * (1 - smooth(ends(w), ends(w) + 24, f)) + 0.5 * smooth(ends(w) + 4, ends(w) + 30, f) + (f >= hit(w) ? 0.7 * Math.exp(-(f - hit(w)) / 4) : 0) + (f >= ends(w) ? 0.4 * Math.exp(-(f - ends(w)) / 6) : 0));
+      const strike = (h, fall) => (S.ease ? smooth(h - 1, h + S.ease, f) * Math.exp(-Math.max(0, f - h - S.ease / 2) / fall) : f >= h ? Math.exp(-(f - h) / fall) : 0); // the flash of the first touch: at once, or over `ease` frames
+      const shut = (w) => (w.shut ? 1 - smooth(...w.shut, f) : 1), power = (w) => (w.power ?? 1) * shut(w) * (0.8 + 0.2 * smooth(0, 60, f) + 0.25 * smooth(hit(w) - 22, hit(w), f) * (1 - smooth(ends(w), ends(w) + 24, f)) + 0.5 * smooth(ends(w) + 4, ends(w) + 30, f) + 0.7 * strike(hit(w), 4) + (f >= ends(w) ? 0.4 * Math.exp(-(f - ends(w)) / 6) : 0));
       // the ripple goes by the game's own slowed clock, though never below two fifths, so that it opens while the lens comes round to see it
       const keys = chief.speed ?? [[0, 1]], rate = (x) => { const n = keys.findIndex((k) => k[0] > x); if (n < 0) return keys.at(-1)[1]; if (n === 0) return keys[0][1]; const [a0, v0] = keys[n - 1], [a1, v1] = keys[n]; return v0 + (v1 - v0) * (x - a0) / (a1 - a0); };
       const since = (h) => { if (f < h) return (f - h) / 30; let t = 0.02; for (let x = h; x < f; x++) t += Math.max(0.4, rate(x + 0.5 - chief.start)) / 30; return t; };
@@ -143,7 +144,7 @@
       }
       let from = T.join.tex[1];
       for (const [x, y] of T.b) { run(P.copy, { tA: from }, x); for (let i = 0; i < 2; i++) { run(P.blur, { tA: x.t, uDir: [1 / x.w, 0] }, y); run(P.blur, { tA: y.t, uDir: [0, 1 / y.h] }, x); } from = x.t; }
-      const flash = S.walls.reduce((m, w) => m + (f >= hit(w) ? Math.exp(-(f - hit(w)) / 3) : 0), 0);
+      const flash = S.walls.reduce((m, w) => m + strike(hit(w), 3), 0);
       run(P.finish, { tBase: T.join.tex[0], tGlow: T.join.tex[1], tB0: T.b[0][0].t, tB1: T.b[1][0].t, tB2: T.b[2][0].t, tB3: T.b[3][0].t, uBloom: S.bloom ?? 0.36, uFlash: flash, uRes: res }, null);
       const e = gl.getError(); if (e) throw new Error('WebGL error ' + e);
       if (globalThis.LAP_AFTER) await globalThis.LAP_AFTER({ gl, cv, f, S, cam, hero, any, worlds, at: main, onScreen, H, W }); // a lane may draw on the finished picture
@@ -183,8 +184,8 @@
           const p = pos(age); if (!spirit(p[0])) continue; const k = age / m.life; put(pos(Math.max(0, age - 0.25)), pos(age + 0.25), m.gold ? GOLD : PALE, smooth(0, 0.12, k) * (1 - k) ** 1.4 * 1.7, m.size * 4, m.size * 4);
         }
         for (const q of ribbons) { // each limb's path through the air
-          const last = 11, n = 26; let was = null;
-          for (let j = 0; j <= n; j++) { const age = (j / n) ** 1.3 * last, g = f + off - age, at = bone(t, q.name, g); if (!at || g < 0) break; const s = age / 30, w = swirl(at.map((v) => v * 0.8 + q.s), f / 30), p = at.map((v, k) => v + w[k] * 0.10 * s * 2 + (k === 1 ? 0.1 * s : 0)); if (!spirit(p[0])) { was = null; continue; } if (was) { const u = j / n, c = onScreen(cam, was), d = onScreen(cam, p); if (c && d) { const px = H / 2 / cam.tan[1] / d[2] / 1000, wide = (1 - u * 0.75) * (q.name === 'chest' || q.name === 'head' ? 60 : 34) * px, hue = mix(GOLD, PALE, q.name.startsWith('foot') ? 0.9 : 0.25 + 0.5 * u); out.push([c[0], c[1], d[0], d[1], ...hue, 0.42 * (1 - u) ** 1.5 * smooth(0, 0.1, u), wide, wide]); } } was = p; }
+          const last = 11, n = 26, soft = S.ribbon ?? 0, path = (g) => { if (!soft) return bone(t, q.name, g); let sum = null, all = 0; for (let k = -6; k <= 6; k++) { const p = bone(t, q.name, Math.max(0, g + k / 2)), w = Math.exp(-((k / 2 / soft) ** 2)); if (!p) return null; sum = sum ? sum.map((v, c) => v + p[c] * w) : p.map((v) => v * w); all += w; } return sum.map((v) => v / all); }; let was = null; // `ribbon`: frames the path is averaged over, so that it bends where a hand turns back
+          for (let j = 0; j <= n; j++) { const age = (j / n) ** 1.3 * last, g = f + off - age, at = path(g); if (!at || g < 0) break; const s = age / 30, w = swirl(at.map((v) => v * 0.8 + q.s), f / 30), p = at.map((v, k) => v + w[k] * 0.10 * s * 2 + (k === 1 ? 0.1 * s : 0)); if (!spirit(p[0])) { was = null; continue; } if (was) { const u = j / n, c = onScreen(cam, was), d = onScreen(cam, p); if (c && d) { const px = H / 2 / cam.tan[1] / d[2] / 1000, wide = (1 - u * 0.75) * (q.name === 'chest' || q.name === 'head' ? 60 : 34) * px, hue = mix(GOLD, PALE, q.name.startsWith('foot') ? 0.9 : 0.25 + 0.5 * u); const k = 0.42 * (1 - u) ** 1.5 * smooth(0, 0.1, u); if (!soft) out.push([c[0], c[1], d[0], d[1], ...hue, k, wide, wide]); else { const long = Math.hypot((c[0] - d[0]) * W, (c[1] - d[1]) * H), many = Math.ceil(long / (wide * 0.4)); for (let m = 0; m < many; m++) { const e = mix(c, d, (m + 0.5) / many); out.push([e[0], e[1], e[0], e[1], ...hue, -k * long / many / (wide * 0.8), wide, wide]); } } /* round dabs, so a bend has no corners */ } } was = p; }
         }
       }
       for (const b of woven) { // sparks off the thread ends, while one body becomes the other

@@ -17,9 +17,10 @@
   Z.takes[S.take] = {
     ...base, side: { dir }, cross: S.cross, edge: S.edge,
     lens() {
-      let y = null;
+      let y = null, hood = null;
       return () => {
         const p = Z.feet(), f = at(), g = H.now(), k = y === null ? 1 : 1 - Math.pow(1 - (S.soft ?? 0.12), Math.max(0, (g - y.t) / H.step));
+        if (S.hood) (hood ??= window.LAP_HOOD(Z.hero()[0]))(line(S.hood, f)); // hood.js: the cloth moves before the room draws it
         y = { v: y === null ? p.y : y.v + (p.y - y.v) * k, t: g }; // bumps in the ground stay out of the lens
         return lens(S.lens, f, { x: p.x, y: y.v, z: p.z }, dir, S.tall ?? Z.tall);
       };

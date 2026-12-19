@@ -6,6 +6,7 @@
 //   size: 1.04              the spirit's height, for legs as long as the hero's
 //   loop: 25                frames in one full stride, for the time before frame 0
 //   glance: [[f, 0..1]...]  how far the face is turned from the way ahead to the lens
+//   eyes: the same for the eyes, which lead the face; left out, they go with it
 //   face: { smile: 0.6 ... }, or keys for each; blinks: [f, ...]
 import * as THREE from 'three';
 import { Figure, load, Q, V } from '../spirit/figure.js';
@@ -35,7 +36,7 @@ function dress(g) {
 export default {
   async build(root, ctx) {
     const { stride } = (await (await fetch('/__hub/job')).json()).camera ?? {}; if (!stride) throw new Error('runner: the camera file has no stride in it (lap/stride.mjs)');
-    const { size = 1.04, loop = 25, glance = [[0, 0]], face = {}, blinks = [], gain = 1 } = ctx.options, F = stride.frames, last = F.length - 1;
+    const { size = 1.04, loop = 25, glance = [[0, 0]], eyes = null, face = {}, blinks = [], gain = 1 } = ctx.options, F = stride.frames, last = F.length - 1;
     const g = new Figure(await load(), root, { name: 'you', own: true, hair: 0.0012, size, shade: 0 }), { body } = g, h = (b) => body.h(b);
     dress(g);
     const raw = (i) => { let back = 0; while (i < 0) { i += loop; back++; } i = Math.min(i, last); return { f: F[i], at: V(...F[i].at).add(V(...F[0].at).sub(V(...F[loop].at)).multiplyScalar(back)) }; };
@@ -56,7 +57,7 @@ export default {
     return (ctx.options.live = { g, update(f) {
       const at = (k) => (typeof k === 'number' ? k : line(k, f)), w = look(f); pose(f);
       const ahead = V(...stride.frames[Math.min(last, Math.max(0, Math.floor(f)))].at).add(V(Math.sin(stride.yaw / DEG) * 14, 1.6, Math.cos(stride.yaw / DEG) * 14));
-      g.settle({ t: f / 30, look: ahead.lerp(ctx.camera(f).p, w), lag: lag(f), pulse: Math.sin(f / 30 * 2.2), gain: at(gain), face: { ...Object.fromEntries(Object.entries(face).map(([n, k]) => [n, at(k)])), blink: Math.max(0.03, ...blinks.map((b) => Math.exp(-(((f - b) / 1.8) ** 2)))) } });
+      g.settle({ t: f / 30, look: ahead.lerp(ctx.camera(f).p, eyes ? at(eyes) : w), lag: lag(f), pulse: Math.sin(f / 30 * 2.2), gain: at(gain), face: { ...Object.fromEntries(Object.entries(face).map(([n, k]) => [n, at(k)])), blink: Math.max(0.03, ...blinks.map((b) => Math.exp(-(((f - b) / 1.8) ** 2)))) } });
     } });
   },
   update(f, ctx) { ctx.options.live.update(f); },

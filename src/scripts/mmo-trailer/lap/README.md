@@ -68,6 +68,8 @@ All frame numbers are the shot's own.
 | `sunlight` | daylight that comes through behind the runner |
 | `fall` | m/s the world rushes up, for a dive |
 | `before` | another body before the change, below; leave it out |
+| `ease` | frames the flash at `hit` takes to come; without it, one |
+| `ribbon` | frames a limb's trail is smoothed over; without it, none |
 
 A wall: `at` metres along the way in, `tint`, `height`, `power`, its own
 `hit` and `through` when there are two, and `shut`, `[from, to]`: the
@@ -89,6 +91,8 @@ A take:
 | `soft` | 1 for anything that falls, dives or climbs |
 | `tall` | metres that fill `lens.fill` of the frame |
 | `skeleton` | true: keep every joint of every frame, for `before` |
+| `defs` | a file in `page/` to load before the takes |
+| `hood` | keys, with `"defs": "hood.js"`: 1 blown back, 0 as it was |
 
 A world is `{ "near": true }` (the hub), `{ "take": ... }`, or
 `{ "strip": "stone" }` / `{ "strip": "air" }`, the bit between two
@@ -100,6 +104,15 @@ seen through a wall, and the colour), `gain` for the picture, `lift` for
 the hero once through, `sun`, how much `sunlight` falls in it, and
 `feather`, how wide a streak of the background is against its length
 (0.07 takes the comb out of ferns that rush by; without it, none).
+
+## Pine Hollow's hood
+
+The room's hood is up and drawn forward: from the side, a tube with no
+face in it. `page/hood.js` moves the points of that cloth as the take is
+recorded, back to the hairline and behind the cheek, so light, cloth,
+outline and shadow are all of the one shape. In `border-1` it is back
+until 128 and forward again by 150, where the lap takes over with the
+room's own.
 
 ## One body becoming another in mid-run
 
@@ -118,7 +131,7 @@ ever one body. It is off unless the sheet asks for it.
 | `limbs` | at most 16: `[joint, joint, frame, frame]` |
 | `over` | frames the change takes at any one place |
 | `sparks` | how many fly off each limb |
-| the rest | options of `hub/modules/runner`: `glance`, `face`... |
+| the rest | options of `hub/modules/runner`: `glance`, `eyes`... |
 
 Each limb has its own time, from its first joint to its second: threads
 where the new shape will be, then the new light behind them. A pixel

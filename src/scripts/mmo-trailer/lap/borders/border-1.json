@@ -1,9 +1,9 @@
 {
   "about": "The village into Pine Hollow. Every frame number is the shot's own (0 is film frame 1260). README.md explains the fields.",
-  "frames": 180, "hit": 108, "half": 116, "through": 126, "sparkGone": 142, "shutter": 0.5,
+  "frames": 180, "hit": 108, "half": 116, "through": 126, "sparkGone": 142, "shutter": 0.5, "ease": 5, "ribbon": 1.6,
   "takes": {
     "hunter": {
-      "zone": "pine-hollow", "base": "sprint", "frames": 216, "skeleton": true, "way": [-0.992, -0.127],
+      "zone": "pine-hollow", "base": "sprint", "frames": 216, "skeleton": true, "defs": "hood.js", "hood": [[0, 1], [128, 1], [150, 0]], "way": [-0.992, -0.127],
       "cross": 116, "edge": { "at": [0, 0, -225], "dir": [0, -1] },
       "speed": [[92, 1], [106, 0.2], [122, 0.2], [136, 1]],
       "lens": {
@@ -16,9 +16,10 @@
   "camera": "hunter",
   "before": {
     "shot": "border-1-spirit", "to": 104, "size": 1.04, "loop": 25,
-    "glance": [[0, 0.25], [8, 0.3], [20, 1], [46, 1], [60, 0.05], [70, 0]],
-    "face": { "smile": [[0, 0.35], [24, 0.8], [46, 0.9], [62, 0.35]], "browIn": 0.2, "part": [[0, 0.3], [30, 0.35], [60, 0.45]] },
-    "blinks": [11, 52],
+    "glance": [[0, 0.12], [7, 0.25], [20, 1], [44, 1], [60, 0.05], [70, 0]],
+    "eyes": [[0, 0], [5, 0], [10, 1], [43, 1], [48, 0]],
+    "face": { "smile": [[0, 0.06], [12, 0.12], [28, 0.56], [44, 0.54], [60, 0.14]], "browIn": 0.25, "browUp": [[0, 0.05], [12, 0.25], [44, 0.2], [60, 0.05]], "part": [[0, 0.22], [30, 0.12], [44, 0.14], [60, 0.3]] },
+    "blinks": [8, 28, 46],
     "over": 9, "sparks": 60,
     "limbs": [
       ["upperL", "elbowL", 72, 70], ["elbowL", "handL", 70, 66], ["upperR", "elbowR", 73, 71], ["elbowR", "handR", 71, 67],
