@@ -1,19 +1,16 @@
 {
- "about": "The mix as data; times are film beats (0-150). `master` is the tone and the ceiling put on the finished mix. `score` sets each stretch of the score to a loudness (LUFS-like, measured, then one gain to -14 for the whole film); `mute` is where it stops, with how long it takes to go, in seconds. `beds` are long sounds made in mix.mjs, where the single ones are too. `fx` sets each stretch of a zone's stem to a loudness. `cues` are that game's own effects, [beat, effect, gain, pitch], played by its own audio code (sound.mjs).",
- "master": {"eq": "equalizer=f=118:t=q:w=1:g=-2.2,equalizer=f=1100:t=q:w=0.8:g=1.5,highshelf=f=7000:g=-1.5", "ceiling": -2.9},
- "voice": {"level": -18, "duck": 7, "room": -19},
- "score": [[0, 5, -13], [5, 9, -24], [15, 23, -16], [23, 33, -24.5], [33, 46, -24], [46, 51, -18], [51, 58, -22.5], [58, 62, -17], [62, 66, -20], [66, 70, -18], [70, 76, -16], [76, 80, -14.6], [80, 84, -14.2], [84, 88, -13.8], [88, 92, -13.4], [92, 96, -12.9], [96, 100, -12.4], [100, 104, -11.8], [104, 108, -11], [110, 113, -23], [113, 121, -12], [121, 129, -11], [129, 133, -18.5], [133, 135, -13.5], [135, 138.5, -23], [138.5, 140, -15.5], [140, 150, -10.5]],
- "mute": [[9, 15, 0.35], [108, 110, 0.07]],
- "beds": [["rain", 5, 12.2, -22.5], ["fall", 14.6, 23, -19], ["meadow", 23, 51, -33], ["rumble", 46, 51, -22], ["high", 51, 72, -31], ["meadow", 70, 76, -31], ["high", 108.9, 113, -36], ["rumble", 129, 135, -22], ["meadow", 135, 140, -31]],
- "fx": [["pine", 76, 80, -22], ["crate", 80, 84, -21], ["dunes", 84, 88, -21], ["brass", 88, 92, -20], ["sky", 92, 96, -20], ["drift", 96, 100, -20], ["nalati", 100, 104, -20], ["moss", 104, 108, -19], ["pine", 113, 115, -16], ["crate", 115, 117, -16], ["dunes", 117, 119, -16], ["brass", 119, 121, -16], ["sky", 121, 123, -16], ["drift", 123, 125, -16], ["nalati", 125, 127, -16], ["moss", 127, 129, -15]],
- "cues": {
-  "pine": [[76.3, "horse_whinny", 0.7], [76.5, "hoof_gallop_ground"], [77, "hoof_gallop_ground"], [77.5, "hoof_gallop_ground"], [78, "hoof_gallop_ground"], [78.5, "hoof_gallop_ground"], [79, "hoof_gallop_ground"], [79.5, "hoof_gallop_ground"], [113.1, "lever_cycle"], [113.5, "boss_roar", 0.7], [114, "lever_fire"], [114, "impact_crit"]],
-  "crate": [[80, "zip_start"], [115.1, "sentry_zap"], [116, "explosion"], [116, "explosion_big", 0.7]],
-  "dunes": [[84, "slide_start"], [84.4, "sand_pour"], [85.6, "sand_pour"], [86.8, "sand_gust", 0.8], [117, "boss_groan", 0.6], [118, "slam"], [118, "golem_slam"], [118.1, "rockfall", 0.7]],
-  "brass": [[88, "whistle"], [89.6, "steam_burst", 0.7], [90.6, "coupler_clank", 0.8], [91.2, "coupler_clank", 0.7], [119.4, "hammer_cock"], [120, "shot_lever"], [120, "impact_rock", 0.8], [120.2, "queen_roar", 0.9]],
-  "sky": [[92, "dive_start"], [93.4, "gust", 0.7], [94, "catch"], [94.2, "board_boost"], [94.6, "whale_song", 0.7], [121, "boss_roar"], [122, "gale_burst"], [122, "fan_hit"]],
-  "drift": [[96, "manta_call"], [96.3, "bubbles"], [97.6, "bubbles", 0.8], [98.8, "bubbles", 0.8], [123, "boss_roar"], [124, "hit_crit"], [124, "wave_cast", 0.8]],
-  "nalati": [[100, "neigh"], [102, "whinny_far", 0.8], [125.3, "swing_heavy"], [126, "parry"], [126.04, "hit_flesh_heavy"]],
-  "moss": [[104, "boar_charge"], [105.2, "boar_snort", 0.8], [106.2, "boar_squeal", 0.8], [127.4, "swing_staff"], [128, "hit_crit"], [128.1, "boss_roar", 0.8]]
- }
+ "about": "The balance as data. `score`: the loudness each part of score.py is set to, in LUFS before the film's one gain to -14; this list is the film's curve. `alone`: dB added to a part when no elder speaks over it. `gate`: where music is cut dead, [beat, beat, seconds it takes]. `holds`: the breath before a hit, [beat of the hit, beats it lasts, dB]. `world`: dB put on each group of world.py. `voice`: its level, dB for a line that has more to speak over, how far the band makes way under it in the voice's own range and outside it, and how much of the place is heard round it. `master`: the tone and the ceiling of the finished mix.",
+ "score": {
+  "open": -13, "earth": -30, "cracks": -23, "fall": -16.5, "waking": -25, "walk-in": -23.5, "elder": -25, "gods": -15.5,
+  "grid-1": -27, "grid-2": -19, "grid-3": -17, "run": -16, "slow": -21, "pine": -13.5, "crate": -14.5, "dunes": -15.5,
+  "brass": -14.2, "sky": -15, "drift": -14.5, "nalati": -13, "moss": -11.6,
+  "blow-1": -15, "blow-2": -14.6, "blow-3": -14.2, "blow-4": -13.6, "blow-5": -13.2, "blow-6": -12.8, "blow-7": -11.6, "blow-8": -8,
+  "eyes-1": -21, "eyes-2": -19.5, "crowd": -25, "lift": -18.5, "title": -9.5, "home": -16.5
+ },
+ "alone": {"waking": 4, "walk-in": 4, "elder": 5, "grid-1": 3, "crowd": 2},
+ "gate": [[108, 113, 0.012]],
+ "holds": [[70, 0.25, -9], [80, 0.25, -10], [84, 0.25, -10], [88, 0.25, -10], [92, 0.25, -12], [96, 0.25, -8], [100, 0.25, -10], [104, 0.25, -12], [114, 0.2, -10], [116, 0.2, -10], [118, 0.2, -10], [120, 0.2, -10], [122, 0.2, -10], [124, 0.2, -10], [126, 0.2, -10], [128, 0.3, -14], [140, 0.3, -12], [145, 0.2, -8]],
+ "world": {"place": 0, "body": 0, "hits": 0, "moves": 0, "beasts": 0, "light": 0},
+ "voice": {"level": -17.8, "lift": [0, 0, 0, 1.5, 0, 1], "duck": 10, "duckRest": 4, "room": -20},
+ "master": {"eq": "equalizer=f=260:t=q:w=0.9:g=-2,treble=g=-2.5:f=7500", "ceiling": -2.2}
 }

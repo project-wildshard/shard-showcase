@@ -1,15 +1,14 @@
-// Renders the trailer's sound sources offline, in one browser, from the rooms' own audio code: the score (score.js,
-// on Pine Hollow's instruments and reverb) and, per zone, a stem of that game's effects at the beats mix.json gives.
-// Made after src/scripts/showcase-reel/sound.mjs. A room is only read: its Vite serves its source from here with the
-// cache in our own folder, and the page and the cue list come from memory.
+// Renders the games' own effects, each one alone, through that game's own sound code in one browser: kit.json says
+// which. A room is only read: its Vite serves its source from here with the cache in our own folder, and the page
+// and the cue list come from memory. world.py puts the sounds on frames, so moving one never needs the browser.
 import { execFile } from 'node:child_process';
-import { writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
 
-const HERE = dirname(fileURLToPath(import.meta.url)), SESSION = 'mt4-cut';
+const HERE = dirname(fileURLToPath(import.meta.url)), SESSION = 'mt15-cut', LEAD = 0.25; // LEAD: seconds of quiet before a sound, which are cut off again
 
 // never the sync kind: this process is also the server the page loads from
 const run = promisify(execFile);
@@ -62,28 +61,48 @@ async function serveRoom(roomDir, cache, out, files) {
 }
 const page = (src) => `<!doctype html><meta charset=utf8><title>mmo</title><script type=module src="${src}"></script>`;
 
+// Pine Hollow's trailer page always plays the forest under its effects, so it gets a page of its own, with the same
+// engine and the forest silent. It answers to the same call.
+const PINE = `import { AudioEngine } from '/src/audio/audio.ts';
+window.renderEdit = async (id, post) => {
+  const e = (await (await fetch('./cuts.json')).json()).edits[id], SR = 48000, ctx = new OfflineAudioContext(2, SR * e.beats, SR), audio = AudioEngine.offline(ctx);
+  audio.setVolumes({ master: 1, sfx: 1, music: 0, ambience: 0 });
+  audio.setListener({ x: 0, y: 0, z: 0 }, { x: 0, y: 0, z: -1 }, { x: 0, y: 1, z: 0 });
+  for (const c of e.cues) audio.play(c.sfx, { volume: c.gain, delay: c.at, pitch: c.pm });
+  const buf = await ctx.startRendering(); audio.dispose();
+  const out = new Int16Array(22 + buf.length * 2); for (const c of [0, 1]) { const x = buf.getChannelData(c); for (let i = 0; i < x.length; i++) out[22 + i * 2 + c] = Math.max(-1, Math.min(1, x[i])) * 32767; }
+  await fetch(post, { method: 'POST', body: new Blob([out.buffer]) });
+  return JSON.stringify({});
+};`;
+
 /**
- * @param {object} film edit, time, and cues: {zone: [[beat, the game's own effect, gain, pitch], ...]}
+ * @param {Record<string, string>} dirs each room's folder name, from edit.json
  * @param {string} rooms the folder of clean rooms
- * @param {string} out where the stems go: score.f32 (stereo float) and <zone>.wav
- * @param {string[]} only names to render ('score' or a zone); all when empty
+ * @param {string} out where the sounds go: <room>-<effect>-<take>.f32, stereo float at 48 kHz, starting at the sound
+ * @param {string[]} only rooms to render; all when empty
  */
-export async function renderSound({ edit, time, cues }, rooms, out, only = []) {
-  const want = (n) => !only.length || only.includes(n), beats = time.frames / time.framesPerBeat;
+export async function renderKit(dirs, rooms, out, only = []) {
+  const kit = JSON.parse(readFileSync(join(HERE, 'kit.json'), 'utf8'));
+  mkdirSync(out, { recursive: true });
   try {
-    if (want('score')) {
-      const { server, url } = await serveRoom(join(rooms, edit.rooms.pine), join(out, 'vite-score'), out, { '/mmo/': page(`/@fs${HERE}/score.js`) });
-      try { console.log('score', JSON.stringify(await drive(`${url}/mmo/`, 'renderScore', `window.renderScore('/mmo/out/')`))); } finally { await server.close(); }
-    }
-    for (const [zone, dir] of Object.entries(edit.rooms)) {
-      if (!want(zone) || !cues[zone]?.length) continue;
-      const cuts = JSON.stringify({ bpm: time.bpm, edits: { mmo: { bpm: time.bpm, beats, music: [], cues: cues[zone].map(([at, sfx, gain = 1, pm = 1]) => ({ at, sfx, gain, pm })) } } });
-      const { server, url } = await serveRoom(join(rooms, dir), join(out, `vite-${zone}`), out, { '/mmo/': page('/tools/media/trailer/audio.ts'), '/mmo/cuts.json': cuts });
+    for (const [room, dir] of Object.entries(dirs)) {
+      if (only.length && !only.includes(room)) continue;
+      const list = Object.entries(kit[room]).flatMap(([sfx, n]) => Array.from({ length: n[0] ?? n }, (_, i) => ({ sfx, i, pm: n[i + 1] ?? 1 })));
+      const files = { '/mmo/': room === 'pine' ? `<!doctype html><script type=module>${PINE}</script>` : page('/tools/media/trailer/audio.ts') };
+      const { server, url } = await serveRoom(join(rooms, dir), join(out, `vite-${room}`), out, files);
       try {
-        const r = await drive(`${url}/mmo/`, 'renderEdit', `window.renderEdit('mmo', '/mmo/out/${zone}.wav')`);
-        console.log(zone, JSON.stringify(r));
-        if (r.missing?.length) throw new Error(`${zone}: the game has no effect called ${r.missing.join(', ')}`);
+        // one render for each sound: some engines forget a cue when they are given a later one
+        for (const [k, c] of list.entries()) {
+          files['/mmo/cuts.json'] = JSON.stringify({ bpm: 60, edits: { mmo: { bpm: 60, beats: kit.gap, music: [], cues: [{ at: LEAD, sfx: c.sfx, gain: 0.8, pm: c.pm }] } } });
+          const r = await drive(`${url}/mmo/`, 'renderEdit', `window.renderEdit('mmo', '/mmo/out/one.wav')`, k > 0);
+          if (r.missing?.length) throw new Error(`${room}: the game has no effect called ${c.sfx}`);
+          const pcm = readFileSync(join(out, 'one.wav')).subarray(44), all = new Float32Array(pcm.length / 2); let top = 0;
+          for (let i = 0; i < all.length; i++) { all[i] = pcm.readInt16LE(i * 2) / 32768; top = Math.max(top, Math.abs(all[i])); }
+          if (top < 0.003) throw new Error(`${room}: ${c.sfx} came out silent`);
+          writeFileSync(join(out, `${room}-${c.sfx}-${c.i}.f32`), Buffer.from(all.slice(LEAD * 96000).buffer));
+        }
       } finally { await server.close(); }
+      console.log(`${room}: ${list.length} sounds`);
     }
   } finally { try { await ab('close'); } catch { /* already gone */ } }
 }

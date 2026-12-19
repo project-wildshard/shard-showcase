@@ -52,5 +52,5 @@
 
  "card": {"line": "Eight zones. Play them now in your browser.", "address": "showcase.wildshard.io", "small": "Zones are from the games. The world that joins them is a concept.", "at": {"line": 2, "address": 3.5, "small": 5}},
 
- "voice": {"about": "Frames to move a line by, against timeline.json", "nudge": [0, 0, 0, 0, 0, -18]}
+ "voice": {"about": "Frames to move a line by, against timeline.json", "nudge": [0, 0, 0, 0, 4, -22]}
 }

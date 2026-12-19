@@ -3,8 +3,10 @@
   ~/ml/speech/drama-3/.venv/bin/python check.py [out folder] [--mix] [--name animatic] [--words]
 
 --mix measures work/mix-<version>.wav, before any encode. --words also has Whisper read the voice versions back.
-It prints: length, size, LUFS and true peak; the loudness every 0.1 s and its holes; the balance by octave against
-the eight zones' 30 s trailers; tones that stand out of their neighbours; the voice over everything else."""
+It prints: length, size, LUFS and true peak; the loudness by shot, its loudest moment, and its holes; the balance by
+octave against the eight zones' 30 s trailers; tones that stand out of their neighbours; the voice over everything
+else; whether each sound that frames.json names starts on its frame; the music's silence at the dead stop; what one
+speaker (mono) and a phone's speaker leave of it; and steps that are the same recording twice."""
 import json, re, subprocess, sys, tempfile
 from pathlib import Path
 import numpy as np
@@ -23,7 +25,7 @@ SR = 48000
 TIME = json.loads((HERE.parent / 'timeline.json').read_text())
 EDIT = json.loads((HERE / 'edit.json').read_text())
 BEAT = 60 / TIME['bpm']
-HOLES = [(6.6, 7.85), (64.75, 66.0)]  # the two written ones: as the rain goes before the crack, and after the lap
+HOLES = [(6.6, 7.2), (64.8, 67.8)]  # the rain stops; the music stops
 OCT = [63, 125, 250, 500, 1000, 2000, 4000, 8000]
 
 
@@ -85,6 +87,40 @@ def wrong(said, want):
     return int(d[-1, -1])
 
 
+HOP = 240  # 5 ms
+
+
+def flux(x, lo=0, hi=SR / 2):
+    """how much louder each 5 ms is than the 20 ms before it, in any part of the spectrum: an onset is a peak"""
+    m, w = x.mean(1) if x.ndim == 2 else x, np.hanning(960)
+    m = np.pad(m, (480, 960))
+    s = np.abs(np.fft.rfft(np.lib.stride_tricks.sliding_window_view(m, 960)[::HOP] * w, axis=1))
+    s = np.log1p(s[:, int(lo / 50):int(hi / 50)] * 4)
+    f = np.zeros(len(s))
+    f[4:] = np.maximum(s[4:] - s[:-4], 0).sum(1)
+    return f
+
+
+def placed(x, events, frames=2.5):
+    """how many frames each event's onset is from where it was written: the steepest rise near it"""
+    f, out = flux(x), []
+    for what, at in events:  # no further than half way to the next one, or it finds that
+        near = min([abs(q - at) for _, q in events if abs(q - at) > .01] + [9]) * .5 * 30
+        i, r = int(at * SR / HOP), int(max(1.0, min(frames, near)) / 30 * SR / HOP)
+        a = f[max(0, i - r):i + r + 1]
+        if len(a) and a.max() > 1.25 * np.median(f[max(0, i - 60):i + 60]):
+            out.append((what, at, (np.argmax(a) + max(0, i - r) - i) * HOP / SR * 30))
+        else:
+            out.append((what, at, None))
+    return out
+
+
+def moment(x, n=int(.4 * SR)):
+    """the loudest 0.4 s: (seconds, dB)"""
+    e = np.convolve((weight(x) ** 2).mean(1), np.ones(n) / n, 'valid')[::480]
+    return round(float(np.argmax(e) * 480 / SR), 2), round(float(10 * np.log10(e.max())), 1)
+
+
 refs = [next((ROOMS / r / 'docs/media/trailer').glob('*-trailer-30s.mp4')) for r in EDIT['rooms'].values()]
 REF = [load(r) for r in refs]
 want = np.mean([octaves(x) for x in REF], axis=0)
@@ -119,6 +155,11 @@ for v in ['voice-a', 'voice-b', 'text-only']:
     for a, b in runs:
         ok = any(a / 10 >= s - .05 and (b + 1) / 10 <= e + .05 for s, e in HOLES)
         print(f'   quiet {a / 10:.1f}-{(b + 1) / 10:.1f} s, lowest {curve[a:b + 1].min():.0f} dB', 'as written' if ok else '** NOT WRITTEN **')
+    print('   by shot      ', ' '.join(f"{s['name']} {level(x[int(s['start'] / 30 * SR):int(s['end'] / 30 * SR)]):.1f}" for s in TIME['shots']))
+    tops = sorted(((moment(x[int(s['start'] / 30 * SR):int(s['end'] / 30 * SR)]), s) for s in TIME['shots']), key=lambda q: -q[0][1])[:4]
+    print('   loudest 0.4 s', ', '.join(f"{s['name']} {s['start'] / 30 + at:.2f} s ({d})" for (at, d), s in tops))
+    one = np.repeat(x.mean(1)[:, None], 2, 1)
+    print('   mono loses   ', f'{level(x) - level(one):.1f} dB; by octave', ' '.join(f'{o}:{a:.1f}' for o, a in zip(OCT, 10 * np.log10([(sosfilt(butter(2, [o / 2**.5, o * 2**.5], "band", fs=SR, output="sos"), x, axis=0) ** 2).mean() / (sosfilt(butter(2, [o / 2**.5, o * 2**.5], "band", fs=SR, output="sos"), x.mean(1)) ** 2).mean() for o in OCT]))))
     got = octaves(x)
     print('   balance off  ', ' '.join(f'{o}:{d:+.1f}{"*" if abs(d) > 3 else ""}' for o, d in zip(OCT, got - want)))
     print('   loudest tones over their neighbours', tones(x))
@@ -142,3 +183,37 @@ for v in ['voice-a', 'voice-b', 'text-only']:
                 t = subprocess.run(['whisper-cli', '-m', str(Path.home() / '.cache/whisper/ggml-medium.en.bin'), '-nt', '-np', '-f', str(w)], capture_output=True, text=True).stdout.strip()
             text = line['words']
             print(f'   {a:5.1f} s  {wrong(words(t), words(text))} wrong  "{" ".join(t.split())}"')
+
+# ---------------------------------------------------------------- the frames, in the version with the fewest covers
+v = WORK / 'mix-text-only'
+if v.with_suffix('.wav').exists():
+    x, music = load(v.with_suffix('.wav')), np.fromfile(f'{v}-music.f32', np.float32).reshape(-1, 2).astype(float)
+    world = np.fromfile(f'{v}-rest.f32', np.float32).reshape(-1, 2) - music
+    events = json.loads((WORK / 'world/events.json').read_text())
+    phone = sosfilt(butter(4, [380, 9000], 'band', fs=SR, output='sos'), x.mean(1))
+    print('\n== on the frame (frames early or late; the effects alone, then the whole mix, then through a phone)')
+    for kind, y in (('effects', world), ('mix', x), ('phone', phone)):
+        r = placed(y, events)
+        d = np.array([q[2] for q in r if q[2] is not None])
+        print(f'   {kind:8s} {len(d)} of {len(r)} heard; {(abs(d) <= 1.01).sum()} within 1 frame; middle {np.median(d):+.2f}, worst {d[np.argmax(abs(d))]:+.1f}')
+        if kind != 'phone':
+            for what, at, q in r:
+                if q is None or abs(q) > 1.01:
+                    print(f'      {at:6.2f} s {what}: {"covered" if q is None else f"{q:+.1f}"}')
+        if kind != 'effects':
+            print('      blows:', ' '.join('-' if q is None else f'{q:+.1f}' for what, _, q in r if what.startswith('blow ')), ' borders:', ' '.join('-' if q is None else f'{q:+.1f}' for what, _, q in r if what.startswith('border ')))
+    a, z = int(64.815 * SR), int(67.79 * SR)
+    print(f'   dead stop: music {20 * np.log10(abs(music[a:z]).max() + 1e-9):.0f} dBFS at most, {64.815}-67.79 s; all of it {level(x[a:z]):.0f} dB against {level(x[a - 3 * SR:a]):.0f} before')
+    for kind, y in (('mix', x), ('phone', phone)):  # is the beat there: rises on the half beats against rises between
+        f = flux(y)
+        for s, e, what in ((42, 64.8, 'run'), (67.8, 77.4, 'blows')):
+            at = lambda o: np.mean([f[int((b + o) * SR / HOP) - 4:int((b + o) * SR / HOP) + 5].max() for b in np.arange(s, e - .3, BEAT)])
+            print(f'   beat, {kind}, {what}: {at(0) / np.mean([at(.11), at(.19), at(.41), at(.49)]):.2f} times as strong as between')
+    steps = [at for what, at in events if what in ('footfall', 'hoof', 'footstep in the rain', 'the boar lands')]
+    cut = [world[int(at * SR):int(at * SR) + 4800].mean(1) for at in steps]
+    same = []
+    for i in range(len(cut)):
+        for j in range(i + 1, len(cut)):
+            c = np.fft.irfft(np.fft.rfft(cut[i], 16384) * np.conj(np.fft.rfft(cut[j], 16384)))
+            same.append((round(float(c.max() / np.linalg.norm(cut[i]) / np.linalg.norm(cut[j])), 2), round(steps[i], 2), round(steps[j], 2)))
+    print('   steps most alike (1 is the same recording):', sorted(same, reverse=True)[:5])

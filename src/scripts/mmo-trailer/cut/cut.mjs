@@ -3,7 +3,9 @@
 //   node src/scripts/mmo-trailer/cut/cut.mjs [--only picture,sound,mix,encode]
 //     [--shots border-1,grid]   redraw only these shots (and the frames a border's wall reaches past them)
 //     [--still 45,1368]         draw these film frames into <out>/stills, and stop
-//     [--versions voice-a,voice-b,text-only] [--stems score,pine,...] [--no-captions]
+//     [--versions voice-a,voice-b,text-only] [--no-captions]
+//     [--kit pine,moss]         render these games' effects again (all of them when there are none yet)
+//     [--parts title,home]      play only these parts of the score again (score.py lists them)
 //     [--from <dir>]            take the shots' folders from here instead of tmp/mmo-trailer/shots
 //     [--rooms <dir>] [--out <dir>] [--name animatic]
 //
@@ -15,9 +17,11 @@
 //   <name>-<version>-master.mp4   ~10 Mbps
 //   <name>.jpg                    the poster: the first frame
 //
-// Steps, each kept in <out>/work so it can be run again alone: picture (page.html and scenes.js draw every
-// frame in one browser), sound (score.js and each zone's own effects, sound.mjs), mix (mix.mjs, then one gain to
-// -14 LUFS), encode. The elder's lines are made apart, by voice/voice.sh. check.py measures the result.
+// Steps, each kept in <out>/work so it can be run again alone: picture (page.html and scenes.js draw every frame in
+// one browser), sound (the score, played by score.py and band.py; the games' own effects, one by one, by sound.mjs;
+// and world.py, which puts them and what it makes itself on the frames in frames.json), mix (mix.py and mix.json, then
+// one gain to -14 LUFS), encode. A frame moved or a level changed needs only `--only sound,mix --parts none`: 25 s.
+// The elder's lines are made apart, by voice/voice.sh. check.py measures the result.
 // Needs ffmpeg and agent-browser. Rooms are only read.
 import { execFileSync, spawn, spawnSync } from 'node:child_process';
 import { createReadStream, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
@@ -25,8 +29,7 @@ import { createServer } from 'node:http';
 import { homedir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { mix } from './mix.mjs';
-import { ab, drive, receive, renderSound } from './sound.mjs';
+import { ab, drive, receive, renderKit } from './sound.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url)), ROOT = resolve(HERE, '../../../..');
 const arg = (n, d) => { const i = process.argv.indexOf(`--${n}`); return i > 0 ? process.argv[i + 1] : d; };
@@ -36,11 +39,12 @@ const OUT = resolve(arg('out', join(ROOT, 'tmp/mmo-trailer/mt4'))), WORK = join(
 const FONTS = resolve(arg('fonts', join(ROOT, '../showcase.wildshard.io/src/site/public/fonts')));
 const VERSIONS = list('versions', 'voice-a,voice-b,text-only'), STILL = list('still').map(Number), ONLY = list('only');
 const step = (n) => (STILL.length ? n === 'picture' : !ONLY.length || ONLY.includes(n));
-for (const d of ['frames', 'sound']) mkdirSync(join(WORK, d), { recursive: true });
+for (const d of ['frames', 'score', 'world']) mkdirSync(join(WORK, d), { recursive: true });
 
 const time = JSON.parse(readFileSync(join(HERE, '../timeline.json'), 'utf8')), edit = JSON.parse(readFileSync(join(HERE, 'edit.json'), 'utf8'));
 const FPS = time.fps, TOTAL = time.frames, SHOTS = resolve(ROOT, arg('from', edit.shotsDir));
 const takeDir = (take) => { const [zone, name] = take.split('/'); return join(ROOMS, edit.rooms[zone], 'tmp/trailer30/frames', `t30-${name}-l`); };
+const PY = join(homedir(), 'ml/speech/drama-3/.venv/bin/python'), py = (file, ...a) => execFileSync(PY, ['-B', join(HERE, file), ...a], { stdio: 'inherit' });
 const ff = (a) => execFileSync('ffmpeg', ['-v', 'error', '-y', ...a], { stdio: 'inherit' });
 
 // --- what there is to show, checked before any work --------------------------------------------------
@@ -59,8 +63,8 @@ for (const s of time.shots) {
   names.forEach((f, i) => { if (Number(f.slice(0, 5)) !== i) problems.push(`${dir}: ${f} is out of order, expected number ${i}`); });
   if (names.length) real[s.name] = { at, count: names.length, dir, names };
 }
-if (problems.length) { console.error(`mmo-trailer/cut:\n  ${[...new Set(problems)].slice(0, 20).join('\n  ')}`); process.exit(1); }
-for (const s of time.shots) { const r = real[s.name], n = s.end - s.start; console.log(`${(s.start / FPS).toFixed(1).padStart(5)} s  ${s.name.padEnd(9)} ${r ? `${Math.min(r.count, n - r.at)} of ${n} frames from ${r.dir}` : 'stand-in'}`); }
+if (problems.length && step('picture')) { console.error(`mmo-trailer/cut:\n  ${[...new Set(problems)].slice(0, 20).join('\n  ')}`); process.exit(1); }
+if (step('picture')) for (const s of time.shots) { const r = real[s.name], n = s.end - s.start; console.log(`${(s.start / FPS).toFixed(1).padStart(5)} s  ${s.name.padEnd(9)} ${r ? `${Math.min(r.count, n - r.at)} of ${n} frames from ${r.dir}` : 'stand-in'}`); }
 
 // --- picture: every frame drawn in the browser ----------------------------------------------------------
 async function picture() {
@@ -92,11 +96,11 @@ const volume = (file, extra = []) => {
 function sound(version) {
   const raw = join(WORK, `mix-${version}.f32`), wav = join(WORK, `mix-${version}.wav`), F32 = ['-f', 'f32le', '-ar', '48000', '-ac', '2'];
   const who = /^voice-(.)$/.exec(version)?.[1];
-  console.log(`${version}:`, mix({ time, edit, stems: join(WORK, 'sound'), voice: who && join(OUT, 'voice', who), out: raw }).join('  '));
+  py('mix.py', WORK, version, ...(who ? [join(OUT, 'voice', who)] : [])); console.log(`${version}:`);
   const tone = readFileSync(join(HERE, 'mix.json'), 'utf8'), { eq, ceiling } = JSON.parse(tone).master;
   let gain = -14 - volume(raw, F32).lufs, is;
   for (let i = 0; i < 6; i++) {
-    ff([...F32, '-i', raw, '-af', `highpass=f=28,${eq},volume=${gain.toFixed(2)}dB,acompressor=threshold=-11dB:ratio=1.6:attack=15:release=160:knee=6dB,aresample=192000,alimiter=limit=${ceiling}dB:attack=2:release=60:level=false,aresample=48000`, '-c:a', 'pcm_s24le', wav]);
+    ff([...F32, '-i', raw, '-af', `highpass=f=28,${eq},volume=${gain.toFixed(2)}dB,aresample=192000,alimiter=limit=${ceiling}dB:attack=2:release=60:level=false,aresample=48000`, '-c:a', 'pcm_s24le', wav]);
     is = volume(wav); if (Math.abs(is.lufs + 14) < 0.1) break;
     gain += (-14 - is.lufs) * 1.15;
   }
@@ -123,7 +127,12 @@ async function encode() {
 
 if (STILL.length) rmSync(join(OUT, 'stills'), { recursive: true, force: true });
 if (step('picture')) await picture();
-if (step('sound')) await renderSound({ edit, time, cues: JSON.parse(readFileSync(join(HERE, 'mix.json'), 'utf8')).cues }, ROOMS, join(WORK, 'sound'), list('stems'));
+if (step('sound')) {
+  const kit = join(WORK, 'kit'), again = list('kit'), parts = list('parts');
+  if (again.length || !existsSync(join(kit, 'done'))) { await renderKit(edit.rooms, ROOMS, kit, again); writeFileSync(join(kit, 'done'), ''); }
+  if (parts[0] !== 'none') py('score.py', join(WORK, 'score'), ...parts);
+  py('world.py', kit, join(WORK, 'world'));
+}
 if (step('mix')) for (const v of VERSIONS) sound(v);
 if (step('encode')) await encode();
 writeFileSync(join(WORK, 'cuts.txt'), `${time.shots.slice(1).map((s) => (s.start / FPS).toFixed(3)).join(',')}\n`);

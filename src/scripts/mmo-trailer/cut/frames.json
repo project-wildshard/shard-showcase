@@ -1,0 +1,31 @@
+{
+ "about": "The frames the sound is hung on, counted from each shot's start (lap: lap frames). Change a number here and run `cut.mjs --only sound,mix`: world.py places every effect from this table, score.py leans on a few, and check.py measures that each is heard where it says. `late` names what is still a guess.",
+ "late": [],
+ "earth": {"steps": [9, 27, 45, 63, 81]},
+ "puddle": {"rainSlows": [30, 43], "ripplesStop": 48, "cracks": [54, 60, 66, 69], "frame": [71, 79], "drop": 90},
+ "fall": {"panes": [7, 14, 20, 26, 31, 36, 40, 44, 48], "cloud": [[57, 67], [79, 91]], "hands": [58, 104], "wash": [122, 143]},
+ "waking": {"firstLight": 10, "burst": 24, "formed": 68, "hands": 76, "rise": [108, 139], "turn": 154, "eyes": 160},
+ "walk-in": {"steps": [4, 19, 34, 49, 64, 79, 94]},
+ "elder": {"stones": {"pine": 27, "crate": 36, "dunes": 45, "brass": 54, "sky": 63, "drift": 72, "nalati": 81, "moss": 90, "village": 102}},
+ "gods": {"tilt": [6, 56], "seams": 52},
+ "grid": {"stones": [30, 64], "openUp": 66, "waves": {"crate": 84, "pine": 90, "moss": 96, "dunes": 102, "nalati": 108, "brass": 114, "drift": 120, "sky": 126}, "wide": 112, "column": [140, 156], "race": [156, 196], "dive": 240, "fastest": 290, "near": [270, 286, 293], "settle": 330},
+ "border-1": {"left": [5, 17, 30, 42, 55, 67, 80, 92, 126, 141, 154, 166, 179], "right": [11, 24, 36, 49, 61, 74, 86, 100, 135, 148, 160, 173], "forms": [66, 101], "full": [74, 90], "slow": [92, 136], "touch": 108, "half": 116, "through": 126, "sparkGone": 142, "sinks": [144, 176]},
+ "lap": {
+  "borders": {"crate": [-10, 0, 11], "dunes": [65, 72, 80], "brass": [138, 144, 153], "sky": [205, 216, 221], "drift": [282, 285, 298], "nalati": [350, 360, 367], "moss": [424, 432, 439]},
+  "pineFeet": [5],
+  "wire": [8, 65], "wireGone": 73, "sand": [78, 139],
+  "brassHooves": [146, 148, 155, 156, 160, 161, 169, 170, 174, 175, 183, 184, 187, 189, 196, 198, 201, 203, 210, 211],
+  "dive": 217, "boardCaught": 253, "whale": 266, "slow": [270, 305],
+  "seaMeets": 300, "seaCloses": 303, "seaOpens": 343, "mantaClear": 347,
+  "nalatiLands": 372, "nalatiLead": [380, 393, 406, 419], "herd": [356, 436],
+  "boar": [438, 448, 459, 469, 479, 490, 500]
+ },
+ "breath": {"boarLast": 9, "stands": 24, "looksUp": [26, 48], "shadow": [27, 78], "flash": 76},
+ "blows": {
+  "cuts": [0, 43, 79, 115, 151, 187, 223, 256],
+  "pine": [8, 10, 18], "crate": [47, 51, 54], "dunes": [83, 84, 90], "brass": [116, 118, 126], "sky": [155, 159, 162], "drift": [191, 194, 198], "nalati": [228, 230, 234], "moss": [264, 266, 270]
+ },
+ "eyes": {"dark": 12, "opens": {"pine": 18, "crate": 27, "dunes": 36, "brass": 45, "sky": 54, "drift": 54, "nalati": 54, "moss": 54}, "pupils": 72},
+ "scatter": {"first": 20, "leave": [23, 36], "lift": 36, "star": 75},
+ "card": {"title": 0, "leave": 7, "cross": 36, "middles": [65, 75], "edges": 100}
+}
