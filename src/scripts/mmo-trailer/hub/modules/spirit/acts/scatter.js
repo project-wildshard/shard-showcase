@@ -21,7 +21,7 @@ function route(pts) {
   return (s) => { const o = [0, 0]; for (const d of [-3, -1.5, 0, 1.5, 3]) raw(Math.max(0, s + d * Math.min(1, s / 4))).forEach((v, c) => { o[c] += v / 5; }); return o; }; // corners are cut as a runner cuts them
 }
 /** metres run, t seconds after the first step: a push, a run, and then more than a run */
-const far = (t) => (t <= 0 ? 0 : 4.2 * t * t / (1 + 0.16 * t) + 75 * Math.max(0, t - 0.6) ** 2.5);
+const far = (t) => (t <= 0 ? 0 : 1.7 * t + 3.4 * t * t / (1 + 0.16 * t) + 75 * Math.max(0, t - 0.6) ** 2.5);
 
 export default function scatter(root, ctx) {
   const r = ctx.rng('scatter'), names = ['tall', 'small', 'broad', 'child', 'old', 'strong'], ways = CROWD.ways.map(route), all = [], spots = [];
@@ -45,7 +45,9 @@ export default function scatter(root, ctx) {
     const pose = (f) => {
       const k = step(go - 3, go + 9, f), low = step(go - 12, go - 1, f) * (1 - k), [x, z, d] = place(f), p = place(f - 0.6), q = place(f + 0.6), heading = Math.hypot(q[0] - p[0], q[1] - p[1]) > 0.02 ? Math.atan2(q[0] - p[0], q[1] - p[1]) * DEG : road;
       const turned = step(go - 13, go + 5, f), yaw = face + bend(heading - face) * turned, seen = step(notice, notice + 11, f), ahead = clamp(bend(road - yaw), -70, 70), look = [(peer[0] * (1 - seen) + clamp(bend(toLens - yaw), -60, 60) * 0.35 * seen) * (1 - step(go - 22, go - 10, f)) + ahead * step(go - 22, go - 10, f) * (1 - k), (peer[1] * (1 - 0.6 * seen) + 2 * drift(f, seed)) * (1 - k)];
-      let one; if (k < 1) { body.then = (o) => (one = o); const lift = { l: { ...arms.l }, r: { ...arms.r } }; for (const s of 'lr') lift[s].ahead += 2.5 * drift(f, seed + (s === 'l' ? 3 : 5)) + (s === 'l' ? -22 : 14) * low; stand(body, f, seed, { ...still, bend: 0.055 * low, lean: still.lean + 13 * low, look, arms: lift }); }
+      let one; if (k < 1) { body.then = (o) => { // turning round is done in three steps: one foot, the other, the first again
+        const u = clamp((f - go + 13) / 18), D = bend(heading - face), part = (a) => step(a, a + 1, u * 3), air = (a) => Math.sin(Math.PI * clamp(u * 3 - a)) * clamp(Math.abs(D) / 50), to = { l: D * (0.6 * part(0) + 0.4 * part(2)), r: D * part(1) }, up = { l: air(0) + air(2), r: air(1) };
+        for (const s of 'lr') { const q = o.feet[s], by = clamp(to[s] - D * turned, -75, 75); q.at.applyAxisAngle(V(0, 1, 0), by / DEG).y += 0.07 * up[s]; q.yaw += by; q.pitch += 24 * up[s]; } return (one = o); }; const lift = { l: { ...arms.l }, r: { ...arms.r } }; for (const s of 'lr') lift[s].ahead += 2.5 * drift(f, seed + (s === 'l' ? 3 : 5)) + (s === 'l' ? -22 : 14) * low; stand(body, f, seed, { ...still, bend: 0.055 * low, lean: still.lean + 13 * low, look, arms: lift }); }
       const t = (f - go) / 30; if (k > 0) { body.then = (o) => { o.arms.l.ahead *= 1.05; if (d > 1) { o.chest.premultiply(new THREE.Quaternion().setFromAxisAngle(V(1, 0, 0), 0.14 * clamp(t))); } return one ? mix(one, o, k) : o; }; run(body, { from: [0, 0], dir: [0, 1], speed: 1, step: 1.02 + 0.5 * clamp(d / 9), phase: seed % 1, look: [0, 0] }, 0.35 * 0 + d / size); }
       body.push(V(x, heightAt(x, z), z), yaw, size);
     };

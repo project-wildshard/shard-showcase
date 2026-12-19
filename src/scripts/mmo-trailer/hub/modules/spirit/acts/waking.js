@@ -62,9 +62,9 @@ export default async function waking(root, ctx) {
     fragmentShader: `#include <common>
       #include <hub_pars>
       varying vec2 vC; uniform float uK,uT; ${RECIPE}
-      void main(){ if(uHubPass!=0) discard; float d=length(vC), a=atan(vC.y,vC.x), ray=.7+.6*hubNoise(vec2(a*5.,uT*1.4)); float g=exp(-d*d*60.)*7.+exp(-d*7.)*1.1*ray; g*=smoothstep(1.,.5,d); vec3 c=mix(S_warm,S_gold,clamp(g*.8,0.,1.)); gl_FragColor=vec4(c*g*uK,clamp(g*.55*uK,0.,.96)); }` }));
+      void main(){ if(uHubPass!=0) discard; float d=length(vC), a=atan(vC.y,vC.x), ray=.7+.6*hubNoise(vec2(a*5.,uT*1.4)); float ed=smoothstep(1.,.45,d), core=exp(-d*d*420.), halo=exp(-d*5.5)*ed*(.45+.75*ray*ray); vec3 c=mix(S_rose*.8+S_warm*.3,mix(S_warm,S_gold,.45),smoothstep(.1,.6,halo))*halo*1.15+S_gold*(core*9.+exp(-d*16.)*1.5); gl_FragColor=vec4(c*uK,clamp((halo*.85+core)*uK,0.,.97)); /* it dims the day round itself, so that it can be bright */ }` }));
   fire.frustumCulled = false; fire.renderOrder = 4002; root.add(fire);
-  const burn = K([[ignite - 8, 0], [ignite - 3, 0.5], [ignite, 1.2], [ignite + 8, 1.5], [burst, 1.6], [burst + 5, 1.3], [burst + 20, 0.4], [formed - 14, 0]]), shine = K([[ignite - 6, 0], [ignite, 0.5], [burst, 0.8], [burst + 8, 1.2], [formed, 1.2], [rise, 1], [B, 0.9]]);
+  const burn = K([[ignite - 8, 0], [ignite - 3, 0.5], [ignite, 0.85], [ignite + 8, 0.95], [burst, 1.05], [burst + 5, 1.0], [burst + 20, 0.4], [formed - 14, 0]]), shine = K([[ignite - 6, 0], [ignite, 0.5], [burst, 0.8], [burst + 8, 1.2], [formed, 1.2], [rise, 1], [B, 0.9]]);
   const lids = K([[0, 1], [eyes, 1], [eyes + 5, 0.62], [eyes + 8, 0.7], [eyes + 15, 0.05], [hands + 18, 0.05], [hands + 21, 1], [hands + 25, 0.05], [rise + 8, 0.1], [rise + 11, 1], [rise + 15, 0.05], [look - 3, 0.05], [look, 1], [look + 5, 0], [look + 25, 0], [B, 0]]);
   const wonder = S([[eyes, 0], [hands + 4, 1], [rise, 0.7], [up, 0.35], [look + 6, 0.75], [B, 0.6]], 2, 1), glad = S([[hands, 0], [hands + 20, 0.3], [rise, 0.15], [look + 4, 0.1], [look + 16, 0.6], [B, 0.75]], 2, 1), gaze = S([[hands - 4, 0], [up - 12, 0], [up - 8, 1], [look - 7, 1], [look - 4, 2], [B, 2]], 7, 1);
 
@@ -79,7 +79,7 @@ export default async function waking(root, ctx) {
     g.settle({ t: f / 30, look: to, form: form(f), lag: lag(f), pulse: breath(f), gain: 1 + 0.15 * Math.exp(-n * n * 3), face: { blink: lids(f), browIn: 0.6 * wonder(f), browUp: 0.3 * wonder(f), wide: 0.25 * wonder(f) * (1 - lids(f)), part: 0.35 * wonder(f), jaw: 0.10 * wonder(f), smile: 1.0 * glad(f) } });
     if (f < burst + 2) for (const c of g.casts) c.visible = false; else for (const c of g.casts) c.visible = true;
     g.cast(ctx.sample); gather.update(f, g.heart()); off.update(f, form(f) - 0.2); lamp.position.copy(g.heart()).add(V(0, 0.02, 0)); lamp.intensity = shine(f) * (1 + 0.06 * Math.sin(f * 0.6) + 0.05 * Math.sin(f * 1.7));
-    const u = fire.material.uniforms; u.uAt.value.copy(g.heart()); u.uK.value = burn(f); u.uT.value = f / 30; u.uR.value = 0.34;
+    const u = fire.material.uniforms; u.uAt.value.copy(g.heart()); u.uK.value = burn(f); u.uT.value = f / 30; u.uR.value = 0.46 + 0.02 * Math.sin(f * 0.7);
   } };
 }
 

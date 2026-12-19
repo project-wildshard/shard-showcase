@@ -94,7 +94,7 @@ export class Gather {
           float T=34.+26.*s_.x, u=clamp((f-(due_-T))/T,0.,1.), e=u*u*(1.6-.6*u); vec3 goal=skinAt(at_,ix_,w_,max(f,due_-6.)); vec3 rel=from_; float a=(2.2+1.4*s_.y)*(1.-pow(1.-u,1.7))*(s_.z>.2?1.:-1.); rel.xz=mat2(cos(a),sin(a),-sin(a),cos(a))*rel.xz;
           vec3 c=mix(uCore,goal,smoothstep(.55,1.,u)); vec3 p=c+rel*(1.-e)*(1.-.35*u); p+=swirl(p*1.3,f/30.)*.10*(1.-e)*smoothstep(0.,.2,u); return mix(p,goal,smoothstep(.86,1.,u)); }
         void main(){ float T=34.+26.*s_.x, u=(uF-(due_-T))/T; vec3 b=way(uF),a=way(uF-.8); vS=s_.w; vC=position.xy;
-          vA=smoothstep(0.,.22,u)*(1.-smoothstep(1.,1.06,u)); float d=length(b-a); gl_Position=streak(a,b,position.xy,uSize*(.35+1.1*s_.w*s_.w)*(1.+.6*smoothstep(.8,1.,u))); vA*=min(1.,.35+uSize*9./(d+uSize*9.)); if(vA<=0.||u>1.06) gl_Position=vec4(2.,2.,2.,1.); }`,
+          vA=smoothstep(0.,.22,u)*(1.-smoothstep(1.,1.06,u)); float d=length(b-a); gl_Position=streak(a,b,position.xy,uSize*(.35+1.1*s_.w*s_.w)*(1.+.6*smoothstep(.8,1.,u))); vA*=min(1.,.35+uSize*9./(d+uSize*9.))*smoothstep(.35,1.3,distance(cameraPosition,b)); if(vA<=0.||u>1.06) gl_Position=vec4(2.,2.,2.,1.); }`,
       fragmentShader: `#include <common>
         #include <hub_pars>
         varying vec2 vC; varying float vA,vS; ${RECIPE}${SOFT}
@@ -127,10 +127,10 @@ export class Trails {
           gl_Position=projectionMatrix*viewMatrix*vec4(p+s*position.x*wide*(1.-.4*vU),1.); }`,
       fragmentShader: `#include <common>
         #include <hub_pars>
-        varying float vU,vE,vK,vT; uniform float uBright,uHue; ${RECIPE}
+        varying float vU,vE,vK,vT; uniform float uBright,uHue,uF,uStart; ${RECIPE}
         void main(){ if(uHubPass!=0) discard; float a=exp(-vE*vE*5.)*vK*pow(max(1.-vU,0.),1.2)*smoothstep(1.,.9,vT);
           #ifdef GROUND
-            a=(a*smoothstep(0.,.3,vT)-.0067)*smoothstep(1.,.6,vT); if(a<=0.) discard;
+            a=(a*smoothstep(0.,.3,vT)-.0067)*smoothstep(1.,.6,vT)*smoothstep(16.,46.,uF-uStart); if(a<=0.) discard; // too short at first to be more than a box
           #endif
           vec3 c=mix(mix(S_body*1.5,S_rose,uHue),mix(S_pale,S_gold,uHue),exp(-vU*3.2)); gl_FragColor=vec4(c*a*3.*uBright,a*.55*uBright); }`,
     }), order);
