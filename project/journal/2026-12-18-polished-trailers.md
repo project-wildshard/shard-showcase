@@ -137,3 +137,7 @@ a pass: the hero in the vent, holding a glider that isn't there.
 Brasscap passed: 4, 6, 7, 8. Half the rooms are through. Its Silver Queen
 is dressed up for the camera beyond what the game shows, so Jake gets to
 say whether that stays.
+
+The kit's cut also put the title card up one frame early: its JPEGs had
+another pixel format, and ffmpeg loses a frame at the change. Pine
+Hollow's lane found it by comparing every encoded frame with its source.
