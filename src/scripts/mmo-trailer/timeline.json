@@ -199,37 +199,44 @@
       "clock": 918
     },
     {
-      "name": "border-1",
+      "name": "world-village-pine",
       "beats": [
         59,
         69
       ],
       "start": 1062,
       "end": 1242,
-      "what": "The village into Pine Hollow: spirit to hunter",
-      "clock": 1260
+      "what": "The village over the road into Pine Hollow: spirit to hunter"
     },
     {
-      "name": "lap",
+      "name": "world-dunes-brasscap",
       "beats": [
         69,
-        97
+        82
       ],
       "start": 1242,
-      "end": 1746,
-      "what": "Seven more borders, one unbroken shot",
-      "clock": 1440
+      "end": 1476,
+      "what": "Signal Dunes over the road into Brasscap: courier to rider"
     },
     {
-      "name": "breath",
+      "name": "world-sky-driftwood",
       "beats": [
-        97,
+        82,
+        92
+      ],
+      "start": 1476,
+      "end": 1656,
+      "what": "Sky Reach over the road into Driftwood: windrider to the beach boy"
+    },
+    {
+      "name": "world-nalati-mossgate",
+      "beats": [
+        92,
         102
       ],
-      "start": 1746,
+      "start": 1656,
       "end": 1836,
-      "what": "Mossgate; the lap closes; the sky moves",
-      "clock": 1944
+      "what": "Nalati over the road into Mossgate: rider to the small one; the music stops at 1746"
     },
     {
       "name": "play",
