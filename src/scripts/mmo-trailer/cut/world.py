@@ -353,9 +353,18 @@ def fall(w):
         cut += [(secs(c0 - 2), 7000), (secs(c0 + 2), 800), (secs(c1 - 2), 700), (secs(c1 + 2), 7000)]
     cut += [(secs(f['white'][0]), 7000), (secs(f['white'][1]), 900)]
     w.put('place', a, sweep_lp(x, cut) * env(n, (0, .7), (.2, 1), (secs(f['white'][0]), .9), (secs(f['white'][1]), .35), (n / SR, 0))[:, None], -20)
-    for k, q in enumerate(f['road']):  # pieces of the street fall on past: heavy, soft, gone
-        m = int(.8 * SR)
-        w.put('moves', at('fall', q) - int(.55 * m), whoosh(m, ('road', k), .55, 110, 1300, (-1) ** k, 2.2), -20 - k, 'sky', .3)
+    # pieces of the street fall on past: (seconds, seconds before it is level with you, low, high, seat, dB); the near ones are short and bright
+    PIECE = dict(large=(.9, .16, 80, 1500, .8, -16), far=(.6, .22, 130, 1200, -.6, -23), two=(.3, .1, 300, 9000, -.3, -8), close=(.3, .11, 300, 8000, .6, -10), last=(.6, .2, 120, 1000, -.5, -25))
+    for k, (q, size) in enumerate(f['road']):
+        m, lead, low, high, seat, lv = PIECE[size]
+        x = whoosh(int(m * SR), ('road', k), lead / m, low, high, 1 if seat < 0 else -1, 2.2)
+        w.put('moves', at('fall', q) - int(lead * SR), pan(x.mean(1), seat), lv, 'sky', .3)
+        if size in ('large', 'two', 'close'):  # you feel the weight of it, and the near ones shed grit
+            w.put('hits', at('fall', q), skin(48, .8, ('road', k), .3, .3, 1, .05, seat * .4), -18)
+        if size in ('two', 'close'):
+            w.put('hits', at('fall', q), pan(click(int(.25 * SR), rng('grit', k), 1200, 8000, .03, 1.4), seat), lv - 7, 'sky', .3, 'stone goes by')
+        if size == 'two':  # the second of the pair, on the other side
+            w.put('moves', at('fall', q) - int((lead - .02) * SR), pan(whoosh(int(m * SR), ('pair', k), lead / m, low * 1.3, high * 1.2, -1, 2.2).mean(1), -seat * 3), lv - 2, 'sky', .3)
     for k, q in enumerate(f['panes']):  # glass that breaks round you, and its pieces going by
         i, s = at('fall', q), .3 * (-1) ** k
         m = int(.4 * SR)
