@@ -14,9 +14,10 @@
   "elder": {"caption": "Rough: the elder at the stone table", "stand": [[0, {"scene": "elder"}]]},
   "gods": {"caption": "Rough: eight shapes behind the clouds", "stand": [[0, {"scene": "gods"}]]},
   "grid": {"caption": "Rough: the table's stones become the land", "stand": [[0, {"scene": "grid"}]]},
-  "border-1": {"caption": "Rough: a drawn village, then an old Pine Hollow take", "stand": [[0, {"scene": "road"}]]},
-  "lap": {"caption": "Rough: old takes; the final is one unbroken run", "stand": []},
-  "breath": {"caption": "Rough: old Mossgate take", "stand": [[0, {"take": "moss/ridge", "in": 0, "speed": 1}]], "column": [0.69, 0.60]},
+  "world-village-pine": {"caption": "Rough: the village over the road into Pine Hollow", "stand": [[0, {"scene": "road"}], [108, {"take": "pine/horse", "in": 0}]]},
+  "world-dunes-brasscap": {"caption": "Rough: Signal Dunes over the road into Brasscap", "stand": [[0, {"take": "dunes/slide", "in": 2}], [126, {"take": "brass/drive", "in": 20}]]},
+  "world-sky-driftwood": {"caption": "Rough: Sky Reach over the road into Driftwood", "stand": [[0, {"take": "sky/dive", "in": 0}], [90, {"take": "drift/skimmer", "in": 0, "speed": 0.47}]]},
+  "world-nalati-mossgate": {"caption": "Rough: Nalati over the road into Mossgate", "stand": [[0, {"take": "nalati/herd", "in": 4}], [54, {"take": "moss/boar", "in": 8}], [90, {"take": "moss/ridge", "in": 0}]]},
   "play": {"caption": "Rough: the games as they are played", "stand": [[0, {"take": "crate/ult", "in": 0}], [42, {"take": "dunes/stomp", "in": 20}], [84, {"take": "nalati/khan", "in": 10}]]},
   "blows": {"caption": "Rough: old takes; the final passes one blow along", "stand": [
    [0, {"take": "pine/hero", "in": 44, "hit": [18, 1]}],
@@ -32,24 +33,23 @@
   "card": {"stand": [[0, {"scene": "card"}]]}
  },
 
- "borders": {
-  "about": "The eight borders. `beat` is when the wall crosses the body in the middle of the frame; it enters on the right and leaves on the left, as everyone runs left to right past a wall that stands still (`wipe` -1; 1 turns it round). `half` is frames from the edge to the middle. `strip` is how far apart the two walls stand, in pixels: between them the runner is light. While lap frames from a real folder cover a border, its wall is not drawn, only its mark and name.",
-  "wipe": -1, "half": 11, "strip": 210,
+ "run": {
+  "about": "Where the spirit is, in the lower left: nine squares, and the zone's name. `at` is a frame of the film; the name comes `wait` frames later (a body that changes on the road needs a moment before its world is round it; after a cut it is there at once). All of it is gone by `until`, when the music stops.",
+  "until": 1746,
   "list": [
-   {"zone": "pine", "beat": 65, "move": {"take": "pine/horse", "in": 0}},
-   {"zone": "crate", "beat": 69, "move": {"take": "crate/zip", "in": 0}},
-   {"zone": "dunes", "beat": 73, "move": {"take": "dunes/slide", "in": 2}},
-   {"zone": "brass", "beat": 77, "move": {"take": "brass/drive", "in": 20}},
-   {"zone": "sky", "beat": 81, "move": {"take": "sky/dive", "in": 0, "flip": true}},
-   {"zone": "drift", "beat": 85, "move": {"take": "drift/skimmer", "in": 0, "speed": 0.47}},
-   {"zone": "nalati", "beat": 89, "move": {"take": "nalati/herd", "in": 4}},
-   {"zone": "moss", "beat": 93, "move": {"take": "moss/boar", "in": 8}}
+   {"zone": "pine", "at": 1170, "wait": 12},
+   {"zone": "dunes", "at": 1242, "wait": 3},
+   {"zone": "brass", "at": 1368, "wait": 12},
+   {"zone": "sky", "at": 1476, "wait": 3},
+   {"zone": "drift", "at": 1566, "wait": 12},
+   {"zone": "nalati", "at": 1656, "wait": 3},
+   {"zone": "moss", "at": 1710, "wait": 10}
   ]
  },
 
  "rider": [0.493, 0.64],
 
- "top": ["EIGHT GODS. EIGHT WORLDS."],
+ "top": ["EIGHT GODS. EIGHT WORLDS.", "EACH GOD LEFT A CHALLENGE"],
  "text": {"EARTH": 50, "YOU WAKE WITHOUT A SHAPE": 66, "MAD GODS BROKE THIS LAND": 72, "EIGHT GODS. EIGHT WORLDS.": 96, "CROSS A BORDER. BECOME SOMEONE.": 96, "EACH GOD LEFT A CHALLENGE": 78},
 
  "card": {"line": "Eight zones. Play them now in your browser.", "address": "showcase.wildshard.io", "small": "Eight games you can play today. The one world around them is a concept.", "at": {"line": 1.2, "address": 2, "small": 3.4}},

@@ -71,31 +71,25 @@
     const up = edit.top.includes(words), d = up ? g.createLinearGradient(0, 380, 0, 0) : g.createLinearGradient(0, 700, 0, H); d.addColorStop(0, 'rgba(10,12,18,0)'); d.addColorStop(1, 'rgba(10,12,18,.62)'); g.fillStyle = d; g.fillRect(0, up ? 0 : 700, W, 380);
     shadow('rgba(6,8,14,.85)', 26, 3); text([[words, FG]], W / 2, (up ? 196 : 964) + (1 - out3(f / 9)) * 22, '800 112px Display', 5 + 3 * (1 - out3(f / 14)), 'center'); g.restore();
   }
-  const NAMED = 12; // frames from the body's change, when the old name goes, to the new one: its world is round the body by then
-  /** the nine squares, the one just entered lit, with its zone's name */
-  function mark(i, since, name) {
-    const x = 96, y = 872, s = 30, gap = 6, k = out3(Math.max(0, since - NAMED) / 8);
-    g.save(); const d = g.createRadialGradient(260, 930, 0, 260, 930, 620); d.addColorStop(0, 'rgba(10,12,18,.6)'); d.addColorStop(1, 'rgba(10,12,18,0)'); g.fillStyle = d; g.fillRect(0, 300, 1000, 780);
+  /** the nine squares, the one the spirit is in lit, with its zone's name */
+  function mark(F) {
+    const run = edit.run.list, i = run.findLastIndex((r) => F >= r.at), left = edit.run.until - F; if (i < 0 || left <= 0) return;
+    const { zone, at: from, wait } = run[i], since = F - from, seen = run.slice(0, i).map((r) => r.zone), name = edit.zones[zone];
+    const x = 96, y = 872, s = 30, gap = 6, k = out3(Math.max(0, since - wait) / 8);
+    g.save(); g.globalAlpha = clamp(left / 6); const d = g.createRadialGradient(260, 930, 0, 260, 930, 620); d.addColorStop(0, 'rgba(10,12,18,.6)'); d.addColorStop(1, 'rgba(10,12,18,0)'); g.fillStyle = d; g.fillRect(0, 300, 1000, 780);
     for (const n of ['village', ...ORDER]) {
-      const [cx, cz] = n === 'village' ? [0, 0] : ZONES[n], at = ORDER.indexOf(n), on = at >= 0 && at <= i, now = at === i || (n === 'village' && i >= 8), z = now ? 1 + 0.5 * Math.exp(-since / 4) : 1;
+      const [cx, cz] = n === 'village' ? [0, 0] : ZONES[n], now = n === zone, on = n === 'village' || seen.includes(n), z = now ? 1 + 0.5 * Math.exp(-since / 4) : 1;
       const px = x + (cx + 1) * (s + gap) + s / 2, py = y + (cz + 1) * (s + gap) + s / 2;
       g.fillStyle = now ? AMBER : on ? 'rgba(255,181,71,.5)' : 'rgba(244,239,228,.26)'; if (now) shadow('rgba(255,181,71,.9)', 22); else shadow('transparent', 0);
       g.fillRect(px - s / 2 * z, py - s / 2 * z, s * z, s * z);
     }
-    shadow('rgba(6,8,14,.8)', 18, 2); g.globalAlpha = k; if (name && k > 0) text([[name.toUpperCase(), FG]], x + 136 - (1 - k) * 40, y + 78, '800 80px Display', 2.5);
+    shadow('rgba(6,8,14,.8)', 18, 2); g.globalAlpha = k * clamp(left / 6); if (k > 0) text([[name.toUpperCase(), FG]], x + 136 - (1 - k) * 40, y + 78, '800 80px Display', 2.5);
     g.restore();
-  }
-  function wall(x, k = 1) {
-    g.save(); g.globalCompositeOperation = 'lighter';
-    const b = g.createLinearGradient(x - 190, 0, x + 190, 0); b.addColorStop(0, 'rgba(120,220,255,0)'); b.addColorStop(0.5, `rgba(150,225,255,${0.34 * k})`); b.addColorStop(1, 'rgba(120,220,255,0)'); g.fillStyle = b; g.fillRect(x - 190, 0, 380, H);
-    g.fillStyle = `rgba(235,252,255,${0.95 * k})`; g.fillRect(x - 4, 0, 8, H); g.restore();
   }
 
   // --- what fills a shot
   const shotAt = (F) => time.shots.find((s) => F >= s.start && F < s.end);
   const realAt = (shot, f) => { const r = real[shot.name]; return r && f >= r.at && f < r.at + r.count ? `/shot/${shot.name}/${f - r.at}` : null; };
-  const borders = edit.borders.list.map((b) => ({ ...edit.borders, ...b, at: b.beat * BEAT }));
-  const owner = (b) => shotAt(b.at), reach = (b) => b.half * (1 + b.strip / W) + 1;
   async function scene(s, f) {
     if (s.take) return recorded(s, f, s);
     if (s.scene === 'open') return opening(f);
@@ -104,26 +98,6 @@
     const dark = { earth: 0.75, eyes: 0.7, card: 0.55, waking: 0.4, scatter: 0.12 }[s.scene] ?? 0.2;
     return bloom(draw(s.scene, f), dark);
   }
-  /** the run: the world behind border i (-1 is the village), at film frame F */
-  async function world(i, F) {
-    const b = borders[Math.max(0, i)], first = time.shots.find((s) => s.name === 'border-1');
-    if (i <= 0 && real['border-1']) { const r = real['border-1']; return load(`/shot/border-1/${Math.min(r.count - 1, Math.max(0, F - first.start - r.at))}`); }
-    if (i < 0) return scene({ scene: 'road' }, F - first.start);
-    return recorded(b.move, F - Math.floor(b.at - reach(b)));
-  }
-  async function run(F) {
-    let i = -1; borders.forEach((b, k) => { if (F >= b.at) i = k; });
-    const b = borders.find((x) => Math.abs(F - x.at) < reach(x) && !realAt(owner(x), x.at - owner(x).start));
-    if (!b) { g.drawImage(await world(i, F), 0, 0, W, H); return; }
-    const k = borders.indexOf(b), x = W / 2 + b.wipe * (F - b.at) / b.half * (W / 2), x1 = x - b.strip / 2, x2 = x + b.strip / 2, side = (a, z, f) => { if (z <= 0 || a >= W) return; g.save(); g.beginPath(); g.rect(a, 0, z - a, H); g.clip(); f(); g.restore(); };
-    const before = layer('old'); before.drawImage(await world(k - 1, F), 0, 0, W, H); const after = layer('new'); after.drawImage(await world(k, F), 0, 0, W, H);
-    const [left, right] = b.wipe < 0 ? [before, after] : [after, before];
-    side(0, Math.max(0, x1), () => g.drawImage(left.canvas, 0, 0)); side(x2, W, () => g.drawImage(right.canvas, 0, 0));
-    // between the walls the runner is light: both worlds at once, washed out, warm in the middle
-    side(x1, x2, () => { g.drawImage(before.canvas, 0, 0); g.globalAlpha = 0.5; g.drawImage(after.canvas, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'multiply'; g.fillStyle = '#4a6f9c'; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'screen'; g.fillStyle = 'rgba(50,120,190,.42)'; g.fillRect(0, 0, W, H); const r = g.createRadialGradient(W / 2, 540, 20, W / 2, 540, 420); r.addColorStop(0, 'rgba(255,205,130,.55)'); r.addColorStop(1, 'rgba(255,214,150,0)'); g.fillStyle = r; g.fillRect(0, 0, W, H); });
-    wall(x1); wall(x2);
-  }
-
   // --- the two pictures that are drawn over recorded frames
   /** the half of horse and rider that is still light, traced over the take (1400 wide, mirrored) and lit from inside */
   function lightHalf(o, f, z) {
@@ -207,12 +181,11 @@
   async function frame(F) {
     const s = shotAt(F), f = F - s.start, e = edit.shots[s.name];
     g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; shadow('transparent', 0); g.fillStyle = BG; g.fillRect(0, 0, W, H);
-    const url = realAt(s, f), nearWall = borders.some((b) => Math.abs(F - b.at) < reach(b) && !realAt(owner(b), b.at - owner(b).start));
-    if (url && !nearWall) g.drawImage(await load(url), 0, 0, W, H);
-    else if (s.name === 'border-1' || s.name === 'lap') await run(F);
+    const url = realAt(s, f);
+    if (url) g.drawImage(await load(url), 0, 0, W, H);
     else { const i = e.stand.findLastIndex(([at]) => at <= f), [at, src] = e.stand[i]; g.drawImage(await scene(src, f - at), 0, 0, W, H); }
     if (e.column && !url) { const [x, y] = e.column; for (const [w, a] of [[90, 0.2], [34, 0.35], [8, 0.9]]) { const l = g.createLinearGradient(0, 0, 0, y * H); l.addColorStop(0, `rgba(255,236,190,${a * 0.5})`); l.addColorStop(1, `rgba(255,236,190,${a})`); g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = l; g.filter = `blur(${w / 5}px)`; g.fillRect(x * W - w / 2, 0, w, y * H); g.restore(); } }
-    const shut = time.shots.find((q) => q.name === 'breath').start, lit = borders.findLastIndex((b) => F >= b.at); if (lit >= 0 && F < shut + 2 * BEAT) { const home = F >= shut; mark(home ? 8 : lit, home ? F - shut : F - borders[lit].at, home ? '' : edit.zones[borders[lit].zone]); }
+    mark(F);
     for (const t of time.text) { const hold = edit.text[t.words]; if (hold && F >= t.at && F < t.at + hold) story(t.words, F - t.at, hold); }
     if (s.name === 'card') card(f);
     if (e.caption && !url && P.captions) caption(e.caption);

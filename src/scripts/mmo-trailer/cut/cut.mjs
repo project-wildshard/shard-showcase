@@ -1,7 +1,7 @@
 // The MMO trailer's cutter: timeline.json and edit.json in, the 90.0 s film out (1920x1080, 30 fps).
 //
 //   node src/scripts/mmo-trailer/cut/cut.mjs [--only picture,sound,mix,encode]
-//     [--shots gods,grid]       redraw only these shots (and the frames a border's wall reaches past them)
+//     [--shots gods,grid]       redraw only these shots
 //     [--still 45,1368]         draw these film frames into <out>/stills, and stop
 //     [--versions voice-a,voice-b,text-only] [--no-captions]
 //     [--kit pine,moss]         render these games' effects again (all of them when there are none yet)
@@ -50,7 +50,7 @@ const ff = (a) => execFileSync('ffmpeg', ['-v', 'error', '-y', ...a], { stdio: '
 // --- what there is to show, checked before any work --------------------------------------------------
 const faces = [['pine/heartpine', 70], ['crate/coil', 30], ['dunes/sight', 40], ['brass/butte', 40], ['moss/ridge', 60], ['sky/reach', 50], ['drift/zone', 60], ['nalati/valley', 40], ['moss/hollow', 60]];
 const takes = {}, problems = [];
-for (const t of new Set([...Object.values(edit.shots).flatMap((s) => s.stand.map(([, x]) => x.take)), ...edit.borders.list.map((b) => b.move.take), ...faces.map(([t]) => t), 'brass/gallop', 'dunes/sight', 'sky/reach'])) {
+for (const t of new Set([...Object.values(edit.shots).flatMap((s) => s.stand.map(([, x]) => x.take)), ...faces.map(([t]) => t), 'brass/gallop', 'dunes/sight', 'sky/reach'])) {
   if (!t) continue;
   takes[t] = existsSync(takeDir(t)) ? readdirSync(takeDir(t)).filter((f) => /^\d{5}\.jpg$/.test(f)).length : 0;
   if (!takes[t]) problems.push(`no recorded frames for ${t} in ${takeDir(t)}`);
