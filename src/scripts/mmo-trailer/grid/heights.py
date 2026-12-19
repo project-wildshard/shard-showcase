@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Reads the top-down pictures of all eight zones (record.mjs top all) and
-writes what the hub builds round them: ../hub/modules/grid/land.json.
+"""A check: prints how high each zone's road ends stand against the village's
+road, from the top-down pictures (record.mjs top all). Writes nothing; the hub
+reads the same pictures itself (../hub/modules/grid/files.js).
 
-  python3 heights.py [--show]    --show prints the heights of the road ends
+  python3 heights.py
 
 Heights are in village metres: 0 is road level."""
 import json, math, os, sys

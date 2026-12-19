@@ -23,7 +23,7 @@ function outline(i, land) {
   // where a tree hides the ground, carry on from one side to the other; where there is none, the land has gone down into the cloud
   const n = y.length, covered = pts.map(([x, z], k) => Number.isNaN(y[k]) && land.low(x * 0.985, z * 0.985, 1) > roof);
   for (let k = 0; k < n; k++) if (covered[k]) { let a = 1, b = 1; while (a < n && covered[(k - a + n) % n]) a++; while (b < n && covered[(k + b) % n]) b++; const u = y[(k - a + n) % n], v = y[(k + b) % n]; y[k] = lerp(Number.isNaN(u) ? v : u, Number.isNaN(v) ? u : v, a / (a + b)); }
-  return pts.map(([x, z], k) => [x, z, Number.isNaN(y[k]) ? -95 : y[k]]);
+  return pts.map(([x, z], k) => [x, z, Number.isNaN(y[k]) || y[k] > (Z.own ?? 1e4) ? -95 : Math.min(y[k], Z.cap ?? 1e4)]);
 }
 
 function cliff(m, i, pts) {
@@ -156,6 +156,6 @@ function wisps(root, r) {
       #include <common>
       #include <hub_pars>
       void main(){ float n=hubFbm(vUv*vec2(2.6,1.7)+vD.xy*40.+uHubTime*.02), d=length(vUv), a=smoothstep(1.,.1,d+(n-.5)*1.3)*.6*smoothstep(40.,160.,length(vW-uHubEye)); if(a<.003) discard;
-        vec3 c=(vec3(.36,.46,.68)+uSunCol*.085)*(.74+.5*n+.14*vUv.y); gl_FragColor=vec4(hubHaze(c,vec3(vW.x,20.,vW.z))*a,a); }` }));
+        vec3 c=hubFloorCol(vW)*(.80+.42*n+.14*vUv.y); gl_FragColor=vec4(hubHaze(c,vec3(vW.x,20.,vW.z))*a,a); }` }));
   m.frustumCulled = false; m.renderOrder = 5; m.name = 'grid-wisps'; root.add(m);
 }

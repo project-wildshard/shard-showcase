@@ -11,10 +11,12 @@ import { PITCH } from './zones.js';
 
 /** the frame each square starts to open, and how long that takes; from LAST on the table is gone */
 export const OPEN = { village: 18, side: 27, corner: 36, long: 30, slab: 44, slabLong: 34 };
+/** how much of the light in the gaps is the signs' own colours; it ends as the village's teal */
+export const SIGNS = { value: 0 };
 export const LAST = OPEN.slab + OPEN.slabLong + 1;
 
 export async function stones(root, ctx, finish, take) {
-  const pad = (f) => String(f).padStart(5, '0'), get = await reel([(f) => `${take}/table/${pad(f)}.jpg`], (f) => f >= LAST);
+  const pad = (f) => String(f).padStart(5, '0'), get = await reel([(f) => `${take}/table/${pad(f + 125)}.jpg`], (f) => f >= LAST);
   const colour = Array.from({ length: 9 }, () => new THREE.Vector3()), start = new Float32Array(9);
   for (const s of STONES) { const k = (s.cell[1] + 1) * 3 + s.cell[0] + 1, n = Math.abs(s.cell[0]) + Math.abs(s.cell[1]); colour[k].set(...s.color); start[k] = [OPEN.village, OPEN.side, OPEN.corner][n]; }
   const u = { tTable: { value: null }, uCol: { value: colour }, uFront: { value: new Float32Array(9) }, uHeat: { value: new Float32Array(9) }, uSlab: { value: 0 }, ...finish.uniforms({}) };
@@ -34,13 +36,14 @@ export async function stones(root, ctx, finish, take) {
         float a=smoothstep(wide,-wide*.4,p);
         // the sign flares just ahead of the front; the front itself is a thin bright line
         float ahead=exp(-max(-p,0.)/60.)*step(0.,-p+wide)*mix(1.,smoothstep(-4.,-34.,max(abs(l.x),abs(l.y))-250.),on), line=exp(-p*p/(wide*wide*.35));
-        vec3 hot=mix(vec3(.55,1.2,1.15),col,on); float heat=mix(uSlab>0.?.5:0.,uHeat[k],on);
+        vec3 hot=mix(vec3(.55,1.2,1.15),col,max(on,smoothstep(70.,10.,out1)*.8)); float heat=mix(uSlab>0.?.5:0.,uHeat[k],on);
         vec3 c3=stone*(1.+ahead*heat*1.2)+hot*ahead*heat*.35; vec3 glow=hot*line*heat*mix(.5,2.6,on)+vec3(1.)*line*line*heat*on*1.1;
         gl_FragColor=vec4(c3*a+glow,a); }` }));
   m.frustumCulled = false; m.renderOrder = 60; m.name = 'stones'; root.add(m);
   let pic = null;
   return (f) => {
     for (let k = 0; k < 9; k++) { const t = (f - start[k]) / OPEN.long; u.uFront.value[k] = t <= 0 ? -90 : -90 + 520 * (0.35 * t + 0.65 * t * t); u.uHeat.value[k] = smooth(-0.35, 0.1, t) * (1 - smooth(0.95, 1.25, t)); }
+    SIGNS.value = 1 - smooth(70, 150, f);
     const s = (f - OPEN.slab) / OPEN.slabLong; u.uSlab.value = s <= 0 ? -80 * (1 + Math.min(1, -s)) : -80 + 100 * s + 2900 * s ** 2.4;
     if (ctx.sample) return;
     const got = get(Math.round(f)); m.visible = Boolean(got); if (!got) return;

@@ -7,8 +7,8 @@
 // distance along the view axis x 12 in red (high byte) and green (low), and the
 // square's coverage in blue. With depth the hub can stand village, cloud, haze
 // and shadow between and over the squares, and blur them as the lens moves.
-// `top` looks straight down on the zone by itself: heights.py reads roads,
-// edges and ground from it.
+// `top` looks straight down on the zone by itself: the hub takes
+// its ground and edges from that, and heights.py its road ends.
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -42,6 +42,9 @@ function recorder() {
         MMO.noBlend(gl, true); draw(flat, MMO.MODE.depth, false); MMO.noBlend(gl, false); const d = out.depth = read(flat, 'depth'); for (let i = 0; i < d.length; i += 4) d[i + 2] = m[i];`);
   return swap(t, "for (const k of ['mask', 'seen',", "for (const k of ['mask', 'seen', 'depth',");
 }
+
+/** was this recorded with the lens asked for now? a path that has changed is flown again */
+const sameLens = (a, b) => a.length === b.length && a.every((c, i) => Math.abs(c.fov - b[i].fov) < 1e-3 && c.p.every((v, k) => Math.abs(v - b[i].p[k]) < 0.01) && c.q.every((v, k) => Math.abs(v - b[i].q[k]) < 1e-4));
 
 export async function fly(zone, frames, { out, session, every = 1 }) {
   const r = ROOMS[zone], root = join(ROOT, 'tmp/mmo-trailer/rooms', r.room), kit = join(root, 'tools/media'), take = 'fly';
@@ -79,7 +82,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   for (const zone of list[0] === 'all' ? Object.keys(ZONES) : list) {
     const out = join(base, zone), [x, , z] = ROOMS[zone].centre, h = Math.SQRT1_2;
     const frames = path === 'top' ? [{ p: [x, 3000, z], q: [-h, 0, 0, h], fov: 2 * Math.atan(270 / 3000) * 180 / Math.PI }] : JSON.parse(src(resolve(path))).frames.filter((_, i) => i % every === 0);
-    if (!again && existsSync(join(out, 'take.json')) && readdirSync(join(out, 'depth')).length === frames.length) { console.log(`${zone}: already there`); continue; }
+    if (!again && existsSync(join(out, 'step.json')) && readdirSync(join(out, 'depth')).length === frames.length && sameLens(JSON.parse(src(join(out, 'camera.json'))).frames, frames)) { console.log(`${zone}: already there`); continue; }
     for (let k = 1; ; k++) { try { await fly(zone, frames, { out, session: `${session}-${zone}`, every }); break; } catch (e) { console.error(`${zone}, try ${k}: ${e.message ?? e}`); if (k === 2) { bad++; break; } } }
   }
   process.exit(bad ? 1 : 0);

@@ -18,10 +18,10 @@ if [ "$shot" = top ]; then
   node $code/hub/render.mjs grid-top --frames 0 --size 3840x2160 --png --out "$tmp/above" --session $session
   mv "$tmp/above/00000.png" "$tmp/top.png"; rmdir "$tmp/above"; exit
 fi
-node $code/hub/render.mjs "$shot" --write-camera "$tmp/$shot.json" --session $session
+node $code/grid/camera.mjs "$shot" "$tmp/$shot.json"
 if [ "$again" = --record ]; then node $code/grid/record.mjs "$tmp/$shot.json" all --again; else node $code/grid/record.mjs "$tmp/$shot.json" all; fi
-if [ "$shot" = grid ] && { [ "$again" = --record ] || [ ! -f "$layers/grid/table/00080.jpg" ]; }; then
-  node $code/hub/render.mjs grid-table --frames 0-80 --out "$layers/grid/table" --session $session
+if [ "$shot" = grid ] && { [ "$again" = --record ] || [ ! -f "$layers/grid/table/00205.jpg" ]; }; then
+  node $code/hub/render.mjs grid-table --frames 125-205 --out "$layers/grid/table" --session $session
 fi
 node $code/hub/render.mjs "$shot" --out "tmp/mmo-trailer/shots/$shot" --session $session
 ffmpeg -v error -y -framerate 30 -i "tmp/mmo-trailer/shots/$shot/%05d.jpg" -c:v libx264 -crf 14 -preset slow -pix_fmt yuv420p -movflags +faststart "$tmp/$shot.mp4"

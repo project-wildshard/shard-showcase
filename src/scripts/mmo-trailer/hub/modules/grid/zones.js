@@ -5,12 +5,16 @@ import { cell, noise2, smooth } from '../../core/rng.js';
 export const PITCH = 562.5, HALF = 250;
 // gain, gamma (under 1 lifts the dark), saturation, tint: the small grade that lets eight pictures stand side by side.
 // turf: its ground, for the land bridges; gates: road ends whose height the top view cannot see; roof: higher than this is a tree
-// rock: the cliff under its edge; worn: how deep, in metres, the edge is bitten; deep: how far down the cliff goes
+// own: land higher than this at its edge has rock of its own below it, and gets none of ours
+// cap: our rock starts no higher than this, under the room's own
+// stand: what is higher than this at the edge is not bitten
+// ghost: the room has an invisible thing that covers
+// leaf: the green of trees the room draws too pale, and from how high up; rock: the cliff under its edge; worn: how deep, in metres, the edge is bitten; deep: how far down the cliff goes
 export const ZONES = [
-  { zone: 'pine-hollow', cell: [0, -1], gain: 1.35, gamma: 0.82, sat: 1.06, tint: [0.98, 1.02, 0.98], rock: [0x5f5a4a, 0x3f3c30], worn: 8, turf: 0x6e6a2e, roof: 24, gates: { w: -11, e: -11 } },
-  { zone: 'cratefall', cell: [-1, -1], gain: 1, gamma: 1, sat: 1.05, tint: [1, 1, 1], rock: [0x8f8f88, 0x5d6066], worn: 9, turf: 0x7c8264 },
-  { zone: 'signal-dunes', cell: [-1, 0], gain: 0.95, gamma: 1, sat: 1.06, tint: [1, 1, 1], rock: [0xb08a62, 0x7d5d45], worn: 9, turf: 0xc79a66 },
-  { zone: 'brasscap', cell: [-1, 1], gain: 1.35, gamma: 0.8, sat: 1, tint: [1, 1, 1], rock: [0x9a4f30, 0x642e1e], worn: 9, turf: 0x9a4526 },
+  { zone: 'pine-hollow', cell: [0, -1], gain: 1.35, gamma: 0.82, sat: 1.06, tint: [0.98, 1.02, 0.98], rock: [0x5f5a4a, 0x3f3c30], worn: 0, turf: 0x6e6a2e, roof: 24, leaf: [0.40, 0.60, 0.20, 16], gates: { w: -11, e: -11 } },
+  { zone: 'cratefall', cell: [-1, -1], ghost: true, gain: 1, gamma: 1, sat: 1.05, tint: [1, 1, 1], rock: [0x8f8f88, 0x5d6066], worn: 9, stand: 3, turf: 0x7c8264 },
+  { zone: 'signal-dunes', cell: [-1, 0], gain: 0.95, gamma: 1, sat: 1.06, tint: [1, 1, 1], rock: [0xb08a62, 0x7d5d45], worn: 9, stand: 12, cap: 12, turf: 0xc79a66 },
+  { zone: 'brasscap', cell: [-1, 1], gain: 1.35, gamma: 0.8, sat: 1, tint: [1, 1, 1], rock: [0x9a4f30, 0x642e1e], worn: 9, own: 24, turf: 0x9a4526 },
   { zone: 'sky-reach', cell: [0, 1], gain: 1.1, gamma: 0.95, sat: 1.05, tint: [1, 1, 1], rock: null, worn: 0, turf: 0xb0703c, gates: { w: 0, e: 0 } },
   { zone: 'driftwood', cell: [1, 1], gain: 1, gamma: 1, sat: 0.8, tint: [1, 1, 1], rock: [0x8c7a62, 0x5a4c40], water: true, worn: 4, turf: 0xd8c08a },
   { zone: 'nalati', cell: [1, 0], gain: 1, gamma: 1, sat: 0.9, tint: [1, 1, 1], rock: [0x8d8268, 0x5d5646], worn: 9, turf: 0x7f9a34 },
