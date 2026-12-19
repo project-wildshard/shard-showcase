@@ -40,24 +40,21 @@ function through(count, keys, r) {
   }
   return orbit(count, { ...o, r });
 }
-/** 30.6-39.6 s: down from the stones' own view, across before the volcano and Sky Reach, up the gap beside Brasscap's towers, then in over the village to its north road */
+/** 28.2-35.4 s: down from the stones' own view, round to the south-east, and in between the volcano and Sky Reach, where nothing tall hides the village; over it to its north road */
 // the first frame is the last lens of the elder's shot (tmp/mmo-trailer/mt6/elder.camera.json), from the table to the land
-export const grid = () => through(270, [
+export const grid = () => through(216, [
   [0, [11, 3422, 1087], [0, 0, 26], 34.05],
-  [26, [10, 3262, 1140], [0, 0, 40], 34.05],
-  [58, [190, 2060, 1500], [0, 0, 105], 40],
-  [82, [560, 1180, 1480], [30, 0, 225], 48],
-  [102, [700, 790, 1390], [60, 0, 270], 50],
-  [118, [560, 560, 1270], [30, 0, 220], 50],
-  [134, [320, 430, 1130], [-30, 0, 150], 50],
-  [150, [40, 355, 970], [-90, 0, 90], 50],
-  [164, [-190, 318, 795], [-165, 0, 40], 50],
-  [178, [-280, 288, 600], [-185, 0, 0], 50],
-  [192, [-288, 246, 440], [-135, 0, -40], 50],
-  [205, [-256, 208, 345], [-65, 0, -75], 50],
-  [220, [-180, 160, 270], [-10, 0, -105], 50],
-  [241, [-100, 98, 160], [0, 2, -137], 50],
-  [269, [-23, 37, -4], [0, 4, -190], 50],
+  [20, [10, 3262, 1140], [0, 0, 40], 34.05],
+  [46, [240, 2420, 1720], [0, 0, -85], 40],
+  [70, [560, 1480, 1720], [40, 0, -50], 46],
+  [92, [790, 980, 1460], [50, 0, 0], 50],
+  [112, [780, 640, 1070], [30, 0, -50], 50],
+  [132, [610, 415, 715], [0, 20, -90], 50],
+  [150, [430, 275, 475], [0, 20, -90], 50],
+  [168, [265, 170, 290], [0, 5, -95], 50],
+  [186, [110, 100, 150], [0, 0, -125], 50],
+  [202, [15, 60, 55], [0, 3, -160], 50],
+  [215, [-23, 37, -4], [0, 4, -190], 50],
 ], 9);
 /** 84.0-90.0 s: low and near from the south-south-east, the land in the lower half, the sky above it left for the title; it backs away and up, slowly */
 export const card = () => through(180, [

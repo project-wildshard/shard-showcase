@@ -2,7 +2,7 @@
 # Makes the grid shots from committed files. Recorded layers are kept and used
 # again; give --record to fly the rooms afresh (after a change to path.js).
 #
-#   grid/make.sh grid            30.6-39.6 s, into tmp/mmo-trailer/shots/grid
+#   grid/make.sh grid            28.2-35.4 s, into tmp/mmo-trailer/shots/grid
 #   grid/make.sh card            84.0-90.0 s, into tmp/mmo-trailer/shots/card
 #   grid/make.sh top             all nine squares from straight above: mt3/top.png
 #   grid/make.sh grid --record

@@ -10,7 +10,7 @@ import { reel, texture } from './files.js';
 import { PITCH } from './zones.js';
 
 /** the frame each square starts to open, and how long that takes; from LAST on the table is gone */
-export const OPEN = { village: 15, side: 23, corner: 31, long: 28, slab: 47, slabLong: 25 };
+export const OPEN = { village: 11, side: 18, corner: 25, long: 24, slab: 37, slabLong: 20 };
 /** how much of the light in the gaps is the signs' own colours; it ends as the village's teal */
 export const SIGNS = { value: 0 };
 export const LAST = OPEN.slab + OPEN.slabLong + 1;
@@ -43,7 +43,7 @@ export async function stones(root, ctx, finish, take) {
   let pic = null;
   return (f) => {
     for (let k = 0; k < 9; k++) { const t = (f - start[k]) / OPEN.long; u.uFront.value[k] = t <= 0 ? -90 : -90 + 520 * (0.35 * t + 0.65 * t * t); u.uHeat.value[k] = smooth(-0.35, 0.1, t) * (1 - smooth(0.95, 1.25, t)); }
-    SIGNS.value = 1 - smooth(62, 130, f);
+    SIGNS.value = 1 - smooth(50, 106, f);
     const s = (f - OPEN.slab) / OPEN.slabLong; u.uSlab.value = s <= 0 ? -80 * (1 + Math.min(1, -s)) : -80 + 100 * s + 2900 * s ** 2.4;
     if (ctx.sample) return;
     const got = get(Math.round(f)); m.visible = Boolean(got); if (!got) return;
