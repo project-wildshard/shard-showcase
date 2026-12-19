@@ -269,11 +269,11 @@ def widest(y, get): d = py - y; return (get * np.exp(-np.where(d > 0, d ** 2 / 6
 for k, i in enumerate(core):
     rx, front_, back_ = widest(py[k], abs(px)), widest(py[k], pz), widest(py[k], -pz); c, s_ = np.sin(an[k]), np.cos(an[k]); rz = front_ if s_ > 0 else back_; R = 1 / ((abs(c) / rx) ** 2.3 + (abs(s_) / rz) ** 2.3) ** (1 / 2.3)
     low = np.clip((J['spine_03'][0][1] + .8 - py[k]) / 2, 0, 1); R = (R if py[k] < J['upperarm_l'][0][1] - .5 else max(rr[k], R * .9)) * (1 + low * (.034 * np.sin(an[k] * 11 + 1.5 * np.sin(py[k])) + .018 * np.sin(an[k] * 23 + py[k]))); hung[i, 0], hung[i, 2] = c * R, s_ * R + cz
-worn, rf = garment(robe, hung, (TORSO + UPPER + NECK > .6) & ((arms < .5) | (along < .3)) & (v[:, 1] < J['neck_01'][0][1] + .25) & (v[:, 1] > J['thigh_l'][0][1] - .4) & (THIGH < .5), .20, '6d5f4a', 12)
+worn, rf = garment(robe, hung, (TORSO + UPPER + NECK > .6) & ((arms < .5) | (along < .3)) & (v[:, 1] < J['neck_01'][0][1] - .35) & (v[:, 1] > J['thigh_l'][0][1] - .4) & (THIGH < .5), .20, '6d5f4a', 12)
 skirt(robe, v, J, waist + .4, J['foot_l'][0][1] + .3, '6d5f4a', ease=.5, flare=1.4, folds=11, seg=144, rows=60, long=True)
 # a dark wrap round the neck and the back of the head: nothing shows between scarf and hood
-m_ = lambda p: np.asarray(p) / scale + [0, floor, 0]; seg = 48; a_ = np.linspace(0, 2 * np.pi, seg, endpoint=False); lv = [(1.27, .096, .055, -.022), (1.33, .098, .055, -.022), (1.39, .101, .055, -.022), (1.45, .107, .058, -.026), (1.51, .104, .050, -.034), (1.56, .091, .038, -.045)]
-o = np.concatenate([np.c_[np.sin(a_) * rx, np.full(seg, y), zc + np.cos(a_) * rz] for y, rx, rz, zc in lv]); w_ = np.zeros((len(o), len(BONES))); up = np.repeat([0, .3, .8, 1, 1, 1], seg); w_[:, BONES.index('head')] = up; w_[:, BONES.index('neck_01')] = 1 - up; robe.add(m_(o), [q[::-1] for q in rings(len(lv), seg)], rgb('2b251f'), w_, 1)
+m_ = lambda p: np.asarray(p) / scale + [0, floor, 0]; seg = 48; a_ = np.linspace(0, 2 * np.pi, seg, endpoint=False); lv = [(1.35, .066, .050, -.026), (1.39, .070, .052, -.024), (1.45, .076, .054, -.026), (1.50, .078, .048, -.034)]
+o = np.concatenate([np.c_[np.sin(a_) * rx, np.full(seg, y), zc + np.cos(a_) * rz] for y, rx, rz, zc in lv]); w_ = np.zeros((len(o), len(BONES))); up = np.repeat([0, .4, .9, 1], seg); w_[:, BONES.index('head')] = up; w_[:, BONES.index('neck_01')] = 1 - up; robe.add(m_(o), [q[::-1] for q in rings(len(lv), seg)], rgb('2b251f'), w_, 1)
 rp, rn, rc, rw = (np.concatenate(x) for x in (robe.v, robe.n, robe.c, robe.w))
 
 pack = Pack(); pack.meta = dict(tall=TALL, bones=BONES, parents=[RIG[b]['parent'] for b in BONES], joints={b: [metre(a).round(5).tolist(), metre(e).round(5).tolist()] for b, (a, e) in J.items()}, morphs=list(MORPHS), eyes=eye)
