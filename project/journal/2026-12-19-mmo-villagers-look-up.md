@@ -10,3 +10,6 @@
 - The stand-ins stay in `gods/watchers.js`, off with `watchers: false`.
 - A first 90 s cut with the real shots went to Jake. The blows read as
   one swing; Pine Hollow and Nalati go back for another take.
+- `walk-in` now has the spirit in the picture. Laid over as a layer, it
+  had no shadow and lit nothing; drawn in, it does both. The layer shot
+  `walk-in-spirit` still works, for redoing the spirit alone.
