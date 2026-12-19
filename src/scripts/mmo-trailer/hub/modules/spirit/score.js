@@ -1,7 +1,7 @@
 // Places and moments the spirit's shots and their cameras share. Frames are
 // the shot's own; a beat is 18.
 
-// --- waking (180 frames): in the tall grass, a little right of the middle
+// --- waking (144 frames): in the tall grass, a little right of the middle
 export const AT = [-100.46, 111.04];
 export const YAW = -7; // facing just past the lens, toward the sun
 export const BEATS = {
@@ -9,10 +9,10 @@ export const BEATS = {
   burst: 24, // the body starts out from the heart
   formed: 68, // fingertips and toes are there
   eyes: 58, // the lids begin to open
-  hands: 76, // both hands are up, held against the light
-  rise: 108, // weight goes onto the front foot
-  up: 139, // on both feet
-  turn: 154, // the head turns; the eyes are on you by 160
+  hands: 74, // one look at the hands, on the way up
+  rise: 82, // weight goes onto the front foot
+  turn: 104, // still rising, the head comes round; the eyes are on you by 115
+  up: 108, // on both feet
 };
 
 // --- walk-in (108 frames): down the path ahead of the lens, which gains on it
