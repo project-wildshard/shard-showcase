@@ -1,0 +1,14 @@
+{
+  "out": [0.35, 0.8, 1],
+  "in": [1, 0.75, 0.45, 0.2],
+  "blows": [
+    { "zone": "pine-hollow", "name": "Pine Hollow: the Hollow King", "lead": 18, "swing": 1 },
+    { "zone": "cratefall", "name": "Cratefall: the Titan", "lead": 11, "swing": 7 },
+    { "zone": "signal-dunes", "name": "Signal Dunes: the Sleeper", "lead": 11, "swing": 7 },
+    { "zone": "brasscap", "name": "Brasscap: the Silver Queen", "lead": 11, "swing": 1 },
+    { "zone": "sky-reach", "name": "Sky Reach: Zephra", "lead": 11, "swing": 7 },
+    { "zone": "driftwood", "name": "Driftwood Isle: Old Hunger", "lead": 11, "swing": 7 },
+    { "zone": "nalati", "name": "Nalati: Altyn Khan", "lead": 11, "swing": 6 },
+    { "zone": "mossgate", "name": "Mossgate: Old Hush", "lead": 14, "swing": 6 }
+  ]
+}
