@@ -1,8 +1,13 @@
-// The sky: clear air and the sun's disc. Drawn first, behind everything.
+// The sky: clear air, the sun's disc, and clouds. Drawn behind everything:
 //   -1000 clear sky      -900 anything that stands between sky and clouds
 //   -800 clouds          0 the world
+// options: cover 0..1, drift m/s, shift [x, z] metres to move the clouds along,
+// clouds: false
+import { clouds } from './clouds.js';
+
 export default {
-  build(scene, { THREE }) {
+  build(scene, ctx) {
+    const { THREE } = ctx;
     const dome = new THREE.Mesh(new THREE.SphereGeometry(4000, 48, 24), new THREE.ShaderMaterial({
       side: THREE.BackSide, depthWrite: false, depthTest: false,
       vertexShader: 'varying vec3 vDir; void main(){ vDir=position; vec4 p=projectionMatrix*vec4(mat3(viewMatrix)*position,1.); gl_Position=p.xyww; }',
@@ -14,5 +19,7 @@ export default {
     }));
     dome.frustumCulled = false; dome.renderOrder = -1000; dome.userData.sky = true;
     scene.add(dome);
+    return { paint: ctx.options.clouds === false ? null : clouds(scene, ctx) };
   },
+  update(f, ctx) { ctx.parts.sky.paint?.(f); },
 };

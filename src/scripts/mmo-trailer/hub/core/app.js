@@ -14,9 +14,9 @@ const shots = import.meta.glob('../shots/*.js');
 
 const post = (path, body, headers) => fetch('/__hub/' + path, { method: 'POST', body, headers });
 const log = (...a) => post('log', a.map((x) => (typeof x === 'string' ? x : JSON.stringify(x))).join(' '));
+const said = new Map(); // the same complaint from every draw is said twice, not a million times
 for (const k of ['error', 'warn']) {
-  const was = console[k].bind(console);
-  console[k] = (...a) => { was(...a); log(k + ': ' + a.map(String).join(' ').slice(0, 3000)); };
+  console[k] = (...a) => { const key = String(a[0]).slice(0, 200), n = (said.get(key) ?? 0) + 1; said.set(key, n); if (n < 3) log(k + ': ' + a.map(String).join(' ').slice(0, 3000)); };
 }
 
 const preset = (table, v, what) => {
@@ -25,7 +25,7 @@ const preset = (table, v, what) => {
   return { ...table[name], ...(typeof v === 'object' ? v : {}) };
 };
 
-async function load(job) {
+async function load(job, renderer) {
   const path = `../shots/${job.shot}.js`;
   if (!shots[path]) throw new Error(`no shot ${job.shot}; there are: ${Object.keys(shots).map((p) => p.slice(9, -3)).join(', ')}`);
   const shot = (await shots[path]()).default;
@@ -38,7 +38,7 @@ async function load(job) {
     shot, look, sun, frames: shot.frames ?? job.timeline?.frames ?? 180, start: job.timeline?.start ?? 0,
     camera: cameraTrack(job.camera ?? shot.camera),
     parts: {}, // what each module's build returned, by name, in the order of the list
-    log,
+    log, renderer, sample: 0, samples: 1, // which sub-frame this is
   };
   const live = [];
   const hidden = job.hide ?? [];
@@ -51,8 +51,8 @@ async function load(job) {
     const t = performance.now(), mod = (await find()).default;
     const root = new THREE.Group(); root.name = name; scene.add(root);
     const mine = { ...ctx, options };
-    ctx.parts[name] = mine.parts[name] = await mod.build(root, mine);
-    if (mod.update) live.push((f) => mod.update(f, mine));
+    ctx.parts[name] = await mod.build(root, mine);
+    if (mod.update) live.push((f, i, n) => { mine.sample = i; mine.samples = n; mod.update(f, mine); });
     log(`built ${name} in ${Math.round(performance.now() - t)} ms`);
   }
   return { shot, scene, ctx, live, look, sun };
@@ -60,11 +60,10 @@ async function load(job) {
 
 async function main() {
   const job = await (await fetch('/__hub/job')).json();
-  const { shot, scene, ctx, live, look, sun } = await load(job);
   const pipe = new Pipeline(job);
+  const { shot, scene, ctx, live, look, sun } = await load(job, pipe.renderer);
   const gl = pipe.renderer.getContext(), info = gl.getExtension('WEBGL_debug_renderer_info');
   log('gpu: ' + (info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : '?'));
-  ctx.renderer = pipe.renderer;
   const L = shot.lens;
   const focusAt = (f, cam) => {
     const v = typeof L.focus === 'function' ? L.focus(f) : L.focus;
@@ -87,7 +86,7 @@ async function main() {
       continue;
     }
     const t = performance.now();
-    const px = await pipe.frame(scene, f, opts, ctx.camera, (ff, i, n) => { ctx.sample = i; ctx.samples = n; for (const u of live) u(ff); });
+    const px = await pipe.frame(scene, f, opts, ctx.camera, (ff, i, n) => { for (const u of live) u(ff, i, n); });
     let body = px, kind = job.pass === 'depth' ? 'grey16' : 'rgba8';
     if (job.jpeg && job.pass === 'beauty') {
       const cv = new OffscreenCanvas(job.width, job.height);

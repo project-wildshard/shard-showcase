@@ -18,7 +18,7 @@ const target = (w, h, type, opts = {}) => new THREE.WebGLRenderTarget(w, h, {
 
 export class Pipeline {
   constructor({ width, height }) {
-    this.w = width; this.h = height;
+    this.w = width; this.h = height; hub.uHubRes.value.set(width, height);
     const r = this.renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true, powerPreference: 'high-performance' });
     r.setPixelRatio(1); r.setSize(width, height, false);
     r.autoClear = false; r.shadowMap.enabled = false; r.info.autoReset = false;

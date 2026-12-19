@@ -33,20 +33,21 @@ export function sunVector({ az, el }) {
 }
 
 export const SUNS = {
-  day: { az: 128, el: 42, color: [1.0, 0.91, 0.76], power: 5.2, size: 0.6 },
+  day: { az: 128, el: 42, color: [1.0, 0.9, 0.74], power: 5.0, size: 0.6 },
   dawn: { az: 84, el: 9, color: [1.0, 0.62, 0.34], power: 3.6, size: 0.9 },
 };
 
-// radiance; light = gain of the sky as a lamp (clouds fill it in), bounce = light off the ground
+// radiance; light = gain of the sky as a lamp, bounce = light off the ground,
+// haze = density, 1/height it thins over, metres before it starts, most it may hide
 export const SKIES = {
   day: {
-    zenith: [0.11, 0.27, 0.66], horizon: [0.62, 0.8, 1.0], horizonSun: [0.95, 0.93, 0.88],
-    glow: [1.0, 0.86, 0.62], below: [0.7, 0.8, 0.92], light: 1.25, bounce: [0.5, 0.52, 0.26],
-    haze: [0.00075, 1 / 55, 12, 0.93], exposure: 0.82, cloud: 0.5,
+    zenith: [0.075, 0.205, 0.56], horizon: [0.5, 0.7, 0.95], horizonSun: [0.92, 0.88, 0.8],
+    glow: [1.0, 0.84, 0.58], below: [0.6, 0.72, 0.88], light: 0.72, bounce: [0.34, 0.34, 0.17],
+    haze: [0.0006, 1 / 60, 14, 0.93], exposure: 0.72, cloud: 0.5, cloudLit: [1.75, 1.62, 1.42], cloudShade: [0.4, 0.5, 0.68],
   },
   dawn: {
-    zenith: [0.13, 0.2, 0.45], horizon: [0.5, 0.45, 0.62], horizonSun: [1.35, 0.72, 0.42],
-    glow: [1.5, 0.75, 0.32], below: [0.42, 0.4, 0.56], light: 1.1, bounce: [0.3, 0.22, 0.16],
-    haze: [0.0016, 1 / 28, 8, 0.93], exposure: 1.05, cloud: 0.45,
+    zenith: [0.1, 0.17, 0.42], horizon: [0.42, 0.4, 0.6], horizonSun: [1.35, 0.68, 0.36],
+    glow: [1.5, 0.75, 0.32], below: [0.42, 0.4, 0.56], light: 0.85, bounce: [0.22, 0.16, 0.11],
+    haze: [0.0016, 1 / 28, 8, 0.93], exposure: 0.95, cloud: 0.46, cloudLit: [1.9, 0.98, 0.56], cloudShade: [0.3, 0.27, 0.44],
   },
 };
