@@ -1,0 +1,227 @@
+<!doctype html>
+<meta charset="utf8">
+<title>The MMO trailer's frames, put together on a canvas and posted back one at a time</title>
+<style>
+  @font-face { font-family: Display; src: url(/fonts/big-shoulders-display-800.woff2); font-weight: 800; }
+  @font-face { font-family: Inter; src: url(/fonts/inter.woff2); font-weight: 100 900; }
+  body { margin: 0; background: #444; font-family: Display, Inter; }
+</style>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script type="module">
+  import { ORDER, ZONES, clamp, draw, ease, lerp, rng, start, texture } from '/scenes.js';
+  const W = 1920, H = 1080, AMBER = '#ffb547', FG = '#f4efe4', BG = '#0e1118';
+  const cv = document.getElementById('c'), g = cv.getContext('2d');
+  const out3 = (x) => 1 - (1 - clamp(x)) ** 3;
+  const P = await (await fetch('/plan.json')).json(), { edit, time, real } = P, BEAT = time.framesPerBeat;
+  start();
+
+  // --- pictures, loaded ahead and dropped when the film has gone past them
+  const cache = new Map();
+  const load = (url) => {
+    let e = cache.get(url);
+    if (!e) { e = (async () => { const i = new Image(); i.src = url; await i.decode(); return i; })(); cache.set(url, e); if (cache.size > 90) cache.delete(cache.keys().next().value); }
+    return e;
+  };
+  const takeUrl = (take, n) => `/take/${take}/${Math.min(n, P.takes[take] - 1)}`;
+  /** frame `f` of a recorded source, between two frames when it is slowed down */
+  async function recorded(s, f, opt = {}) {
+    const at = Math.max(0, (s.in ?? 0) + f * (s.speed ?? 1)), lo = Math.floor(at + 1e-6), fr = at - lo;
+    const a = await load(takeUrl(s.take, lo)), b = fr > 0.02 ? await load(takeUrl(s.take, lo + 1)) : null;
+    const c = layer('rec'); c.save(); if (s.flip) { c.translate(W, 0); c.scale(-1, 1); }
+    c.drawImage(a, 0, 0, W, H); if (b) { c.globalAlpha = fr; c.drawImage(b, 0, 0, W, H); } c.restore();
+    if (opt.hit) punch(opt.hit, f);
+    return layers.rec.canvas;
+  }
+  /** a blow: a push in, a shake and a flash, gone in a third of a second */
+  function punch([at, k], f) {
+    const t = f - at; if (t < 0 || t > 14) return;
+    const c = layers.rec, z = 1.0005 + 0.06 * k * Math.exp(-t / 4.5), o = layer('punch');
+    o.drawImage(c.canvas, -(W * z - W) / 2 * (1 + 0.75 * Math.sin(f * 2.6)), -(H * z - H) / 2 * (1 + 0.75 * Math.cos(f * 3.3)), W * z, H * z);
+    c.drawImage(o.canvas, 0, 0); const fl = 0.42 * k * Math.exp(-t / 1.6); c.fillStyle = `rgba(255,246,226,${fl})`; c.fillRect(0, 0, W, H);
+  }
+  const layers = {};
+  function layer(name, w = W, h = H) { const c = (layers[name] ??= Object.assign(document.createElement('canvas'), { width: w, height: h }).getContext('2d')); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; c.filter = 'none'; c.clearRect(0, 0, w, h); return c; }
+  /** the bright parts of a drawn scene bleed a little */
+  function bloom(src, k) {
+    const s = layer('bloom', 480, 270); s.filter = 'brightness(.82) contrast(2.6) blur(7px)'; s.drawImage(src, 0, 0, 480, 270);
+    const o = layer('scene'); o.drawImage(src, 0, 0); o.globalCompositeOperation = 'screen'; o.globalAlpha = k; o.drawImage(s.canvas, 0, 0, W, H);
+    return o.canvas;
+  }
+
+  // --- type
+  async function fonts() {
+    await Promise.all([document.fonts.load('800 200px Display', 'WILDSHARD'), document.fonts.load('600 40px Inter', 'Eight zones.')]);
+    if (!document.fonts.check('800 200px Display') || !document.fonts.check('600 40px Inter')) throw new Error('the site fonts did not load');
+  }
+  const shadow = (c, blur, y = 0) => { g.shadowColor = c; g.shadowBlur = blur; g.shadowOffsetY = y; };
+  function text(runs, x, y, font, spacing, align = 'left') {
+    g.font = font; g.letterSpacing = `${spacing}px`; g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+    const w = runs.map(([t]) => g.measureText(t).width), all = w.reduce((a, b) => a + b, 0) - spacing;
+    if (align === 'center') x -= all / 2; if (align === 'right') x -= all;
+    runs.forEach(([t, col], i) => { g.fillStyle = col; g.fillText(t, x, y); x += w[i]; });
+    return all;
+  }
+  const caption = (words) => {
+    g.save(); g.font = '600 24px Inter'; g.letterSpacing = '0px'; const w = g.measureText(words).width; g.fillStyle = 'rgba(14,17,24,.62)'; g.beginPath(); g.roundRect(W - 48 - w - 32, 44, w + 32, 44, 8); g.fill();
+    text([[words, 'rgba(244,239,228,.9)']], W - 64, 74, '600 24px Inter', 0, 'right'); g.restore();
+  };
+  function story(words, f, hold) {
+    const k = out3(f / 9) * (1 - ease((f - hold + 8) / 8)); if (k <= 0) return;
+    g.save(); g.globalAlpha = k;
+    const d = g.createLinearGradient(0, 700, 0, H); d.addColorStop(0, 'rgba(10,12,18,0)'); d.addColorStop(1, 'rgba(10,12,18,.62)'); g.fillStyle = d; g.fillRect(0, 700, W, H - 700);
+    shadow('rgba(6,8,14,.85)', 26, 3); text([[words, FG]], W / 2, 964 + (1 - out3(f / 9)) * 22, '800 112px Display', 5 + 3 * (1 - out3(f / 14)), 'center'); g.restore();
+  }
+  /** the nine squares, the one just entered lit, with its zone's name */
+  function mark(i, since, name) {
+    const x = 96, y = 872, s = 30, gap = 6, k = out3(since / 8);
+    g.save(); const d = g.createRadialGradient(260, 930, 0, 260, 930, 620); d.addColorStop(0, 'rgba(10,12,18,.6)'); d.addColorStop(1, 'rgba(10,12,18,0)'); g.fillStyle = d; g.fillRect(0, 300, 1000, 780);
+    for (const n of ['village', ...ORDER]) {
+      const [cx, cz] = n === 'village' ? [0, 0] : ZONES[n], at = ORDER.indexOf(n), on = at >= 0 && at <= i, now = at === i || (n === 'village' && i >= 8), z = now ? 1 + 0.5 * Math.exp(-since / 4) : 1;
+      const px = x + (cx + 1) * (s + gap) + s / 2, py = y + (cz + 1) * (s + gap) + s / 2;
+      g.fillStyle = now ? AMBER : on ? 'rgba(255,181,71,.5)' : 'rgba(244,239,228,.26)'; if (now) shadow('rgba(255,181,71,.9)', 22); else shadow('transparent', 0);
+      g.fillRect(px - s / 2 * z, py - s / 2 * z, s * z, s * z);
+    }
+    shadow('rgba(6,8,14,.8)', 18, 2); g.globalAlpha = k; if (name) text([[name.toUpperCase(), FG]], x + 136 - (1 - k) * 40, y + 78, '800 80px Display', 2.5);
+    g.restore();
+  }
+  function wall(x, k = 1) {
+    g.save(); g.globalCompositeOperation = 'lighter';
+    const b = g.createLinearGradient(x - 190, 0, x + 190, 0); b.addColorStop(0, 'rgba(120,220,255,0)'); b.addColorStop(0.5, `rgba(150,225,255,${0.34 * k})`); b.addColorStop(1, 'rgba(120,220,255,0)'); g.fillStyle = b; g.fillRect(x - 190, 0, 380, H);
+    g.fillStyle = `rgba(235,252,255,${0.95 * k})`; g.fillRect(x - 4, 0, 8, H); g.restore();
+  }
+
+  // --- what fills a shot
+  const shotAt = (F) => time.shots.find((s) => F >= s.start && F < s.end);
+  const realAt = (shot, f) => { const r = real[shot.name]; return r && f >= r.at && f < r.at + r.count ? `/shot/${shot.name}/${f - r.at}` : null; };
+  const borders = edit.borders.list.map((b) => ({ ...edit.borders, ...b, at: b.beat * BEAT }));
+  const owner = (b) => shotAt(b.at), reach = (b) => b.half * (1 + b.strip / W) + 1;
+  async function scene(s, f) {
+    if (s.take) return recorded(s, f, s);
+    if (s.scene === 'open') return opening(f);
+    if (s.scene === 'puddle') return puddle(f);
+    if (s.scene === 'fall') { const t = window.zoneTex ??= (await Promise.all(P.faces.map(([take, n]) => load(takeUrl(take, n))))).map(texture); return bloom(draw('fall', f, t), 0.25); }
+    const dark = { earth: 0.75, eyes: 0.7, card: 0.55, waking: 0.4, scatter: 0.12 }[s.scene] ?? 0.2;
+    return bloom(draw(s.scene, f), dark);
+  }
+  /** the run: the world behind border i (-1 is the village), at film frame F */
+  async function world(i, F) {
+    const b = borders[Math.max(0, i)], first = time.shots.find((s) => s.name === 'border-1');
+    if (i <= 0 && real['border-1']) { const r = real['border-1']; return load(`/shot/border-1/${Math.min(r.count - 1, Math.max(0, F - first.start - r.at))}`); }
+    if (i < 0) return scene({ scene: 'road' }, F - first.start);
+    return recorded(b.move, F - Math.floor(b.at - reach(b)));
+  }
+  async function run(F) {
+    let i = -1; borders.forEach((b, k) => { if (F >= b.at) i = k; });
+    const b = borders.find((x) => Math.abs(F - x.at) < reach(x) && !realAt(owner(x), x.at - owner(x).start));
+    if (!b) { g.drawImage(await world(i, F), 0, 0, W, H); return; }
+    const k = borders.indexOf(b), x = W / 2 + b.wipe * (F - b.at) / b.half * (W / 2), x1 = x - b.strip / 2, x2 = x + b.strip / 2, side = (a, z, f) => { if (z <= 0 || a >= W) return; g.save(); g.beginPath(); g.rect(a, 0, z - a, H); g.clip(); f(); g.restore(); };
+    const before = layer('old'); before.drawImage(await world(k - 1, F), 0, 0, W, H); const after = layer('new'); after.drawImage(await world(k, F), 0, 0, W, H);
+    const [left, right] = b.wipe < 0 ? [before, after] : [after, before];
+    side(0, Math.max(0, x1), () => g.drawImage(left.canvas, 0, 0)); side(x2, W, () => g.drawImage(right.canvas, 0, 0));
+    // between the walls the runner is light: both worlds at once, washed out, warm in the middle
+    side(x1, x2, () => { g.drawImage(before.canvas, 0, 0); g.globalAlpha = 0.5; g.drawImage(after.canvas, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'multiply'; g.fillStyle = '#4a6f9c'; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'screen'; g.fillStyle = 'rgba(50,120,190,.42)'; g.fillRect(0, 0, W, H); const r = g.createRadialGradient(W / 2, 540, 20, W / 2, 540, 420); r.addColorStop(0, 'rgba(255,205,130,.55)'); r.addColorStop(1, 'rgba(255,214,150,0)'); g.fillStyle = r; g.fillRect(0, 0, W, H); });
+    wall(x1); wall(x2);
+  }
+
+  // --- the two pictures that are drawn over recorded frames
+  /** the half of horse and rider that is still light, traced over the take (1400 wide, mirrored) and lit from inside */
+  function lightHalf(o, f, z) {
+    const X = (x) => W / 2 + (x / 1400 - 1 + P.rider[0]) * W * z, Y = (y) => H / 2 + 60 + (y / 788 - P.rider[1]) * H * z, st = f * 0.21, bob = 3 * Math.sin(st * 2);
+    const path = (pts) => { const p = new Path2D(); pts.forEach(([x, y], i) => p[i ? 'lineTo' : 'moveTo'](X(x), Y(y + bob))); p.closePath(); return p; };
+    const leg = (hx, hy, a) => { const t = 0.5 * Math.sin(st + a), u = t - 0.35 - 0.45 * Math.max(0, Math.cos(st + a)), kx = hx + Math.sin(t) * 52, ky = hy + Math.cos(t) * 52, fx = kx + Math.sin(u) * 62, fy = ky + Math.cos(u) * 62; return path([[hx - 17, hy - 12], [hx + 19, hy - 4], [kx + 7, ky], [fx + 6, fy - 4], [fx + 13, fy + 5], [fx - 5, fy + 5], [kx - 8, ky + 3]]); };
+    const w = 5 * Math.sin(st * 2 + 1), parts = [
+      [leg(676, 556, 2.2), 0.55], [path([[643, 492], [624, 508 + w], [600, 544 + w * 2], [613, 546 + w * 2], [634, 528 + w], [650, 516]]), 0.7],
+      [path([[640, 490], [664, 480], [730, 478], [730, 572], [700, 568], [672, 570], [648, 556], [637, 522]]), 0.85], [leg(660, 552, 0), 0.9],
+      [path([[643, 448], [684, 446], [688, 486], [645, 488], [635, 470]]), 0.75], [path([[690, 398], [704, 384], [730, 382], [730, 470], [700, 474], [687, 452]]), 1],
+      [path([[700, 458], [730, 458], [722, 500], [708, 552], [690, 566], [684, 558], [696, 520]]), 0.95], [path([[702, 358], [730, 356], [730, 388], [708, 386]]), 1], [path([[690, 354], [704, 356], [706, 343], [716, 340], [730, 343], [730, 366], [704, 364]]), 1]];
+    const l = o.createRadialGradient(X(712), Y(430), 10, X(700), Y(470), 560); l.addColorStop(0, '#ffdf9a'); l.addColorStop(0.2, '#f7b964'); l.addColorStop(0.5, '#7fd0f5'); l.addColorStop(1, '#4aa5e0');
+    for (const [blur, a] of [[40, 0.2], [9, 0.16]]) { o.save(); o.globalCompositeOperation = 'lighter'; o.filter = `blur(${blur}px)`; o.globalAlpha = a; o.fillStyle = l; for (const [p] of parts) o.fill(p); o.restore(); }
+    o.save(); o.fillStyle = l; o.strokeStyle = 'rgba(255,255,255,.75)'; o.lineWidth = 2.5; o.lineJoin = 'round'; for (const [p, a] of parts) { o.globalAlpha = 0.62 + 0.3 * a; o.fill(p); o.globalAlpha = 0.8; o.stroke(p); } o.restore();
+    const r = rng(9); o.save(); o.globalCompositeOperation = 'lighter'; for (let i = 0; i < 70; i++) { const a = (f / 34 + r()) % 1, x = 600 + r() * 110 - a * 60, y = 380 + r() * 240 - a * 14; o.fillStyle = `rgba(190,236,255,${0.85 * (1 - a) * Math.min(1, a * 6)})`; o.beginPath(); o.arc(X(x), Y(y), 2 + 5 * r(), 0, 7); o.fill(); } o.restore();
+  }
+  async function opening(f) {
+    const o = layer('open'), n = 112 + Math.floor(f * 0.42), horse = await load(takeUrl('brass/gallop', n)), sand = await load(takeUrl('dunes/sight', 10 + Math.floor(f * 0.5)));
+    // the rider is at 0.387 of the old frame; mirrored and moved so that he rides right, across the middle
+    const z = 1.9 + f * 0.0012, cx = P.rider, flipped = (c, dx = 0) => { c.save(); c.translate(W / 2 + dx, H / 2 + 60); c.scale(-z, z); c.drawImage(horse, -cx[0] * W, -cx[1] * H, W, H); c.restore(); };
+    o.drawImage(sand, -60 - f * 0.5, -40, W * 1.1, H * 1.1);
+    const shade = o.createLinearGradient(W / 2 - 620, 0, W / 2, 0); shade.addColorStop(0, 'rgba(16,30,62,0)'); shade.addColorStop(1, 'rgba(16,30,62,.62)'); o.fillStyle = shade; o.fillRect(0, 0, W / 2, H);
+    o.save(); o.beginPath(); o.rect(0, 0, W / 2, H); o.clip(); lightHalf(o, f, z); o.restore();
+    o.save(); o.beginPath(); o.rect(W / 2, 0, W / 2, H); o.clip(); flipped(o); o.restore();
+    const r = rng(6); o.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 60; i++) { const a = (f / 40 + r()) % 1, x = W / 2 + (r() - 0.5) * 160 * (0.3 + a), y = H * (1.05 - a * 1.1), s = 2 + r() * 5; o.fillStyle = `rgba(190,240,255,${0.8 * (1 - a)})`; o.beginPath(); o.arc(x, y, s, 0, 7); o.fill(); }
+    const b = o.createLinearGradient(W / 2 - 260, 0, W / 2 + 260, 0); b.addColorStop(0, 'rgba(120,220,255,0)'); b.addColorStop(0.5, 'rgba(150,220,255,.2)'); b.addColorStop(1, 'rgba(120,220,255,0)'); o.fillStyle = b; o.fillRect(0, 0, W, H); o.fillStyle = 'rgba(240,253,255,.95)'; o.fillRect(W / 2 - 4, 0, 8, H);
+    return o.canvas;
+  }
+  let asphalt;
+  function ground() {
+    const c = Object.assign(document.createElement('canvas'), { width: W, height: 1500 }), o = c.getContext('2d'), r = rng(2); o.fillStyle = '#161a22'; o.fillRect(0, 0, W, 1500);
+    for (let i = 0; i < 26000; i++) { const v = 18 + r() * 34; o.fillStyle = `rgba(${v},${v + 4},${v + 12},.7)`; o.fillRect(r() * W, r() * 1500, 1 + r() * 3, 1 + r() * 2); }
+    for (const [x, c2] of [[260, '255,190,110'], [1500, '120,170,255'], [1750, '255,90,90']]) { const l = o.createRadialGradient(x, 120, 0, x, 120, 520); l.addColorStop(0, `rgba(${c2},.28)`); l.addColorStop(1, `rgba(${c2},0)`); o.fillStyle = l; o.fillRect(0, 0, W, 800); }
+    o.fillStyle = 'rgba(190,198,210,.5)'; for (const x of [-60, 420, 900, 1380, 1860]) { o.beginPath(); o.moveTo(x, 0); o.lineTo(x + 210, 0); o.lineTo(x + 190, 330); o.lineTo(x - 50, 330); o.fill(); }
+    return c;
+  }
+  async function puddle(f) {
+    const o = layer('puddle'), crack = edit.shots.puddle.crack, dive = clamp((f - crack) / 36), sky = await load(takeUrl('sky/reach', 8 + Math.floor(f * 0.9))); asphalt ??= ground();
+    const tilt = ease((f + 6) / 24), z = 1 + 0.06 * f / crack + 4.2 * dive ** 2.4, cx = 960, cy = lerp(1000, 560, tilt), r = rng(31);
+    o.fillStyle = '#12161e'; o.fillRect(0, 0, W, H); o.save(); o.translate(cx, cy); o.scale(z, z); o.translate(-cx, -cy); o.drawImage(asphalt, 0, cy - 800);
+    const pts = []; for (let i = 0; i < 40; i++) { const a = i / 40 * Math.PI * 2, q = 1 + 0.08 * Math.sin(a * 3 + 1) + 0.05 * Math.sin(a * 5 + 2) + 0.03 * Math.sin(a * 9); pts.push([cx + Math.cos(a) * 640 * q, cy + Math.sin(a) * 300 * q]); }
+    const shape = new Path2D(); pts.forEach(([x, y], i) => { const n = pts[(i + 1) % 40], m = [(x + n[0]) / 2, (y + n[1]) / 2]; if (!i) { const l = pts[39]; shape.moveTo((l[0] + x) / 2, (l[1] + y) / 2); } shape.quadraticCurveTo(x, y, ...m); }); shape.closePath();
+    const other = ease((f - 22) / 26);
+    const inside = (dx = 0, dy = 0) => {
+      o.fillStyle = '#1a2030'; o.fillRect(cx - 800, cy - 420, 1600, 840);
+      const rr = rng(77); for (let i = 0; i < 46; i++) { o.fillStyle = ['rgba(255,205,130,.5)', 'rgba(150,190,255,.4)', 'rgba(255,120,110,.35)'][i % 3]; o.fillRect(cx - 640 + rr() * 1280 + Math.sin(f * 0.5 + i) * 4, cy - 300 + rr() * 420, 14, 46 + rr() * 60); }
+      o.globalAlpha = other; o.save(); o.translate(cx + dx, cy + dy); o.scale(1, -1); o.drawImage(sky, -860, -484, 1720, 968); o.restore(); o.globalAlpha = 1;
+    };
+    if (f < crack) {
+      o.save(); o.clip(shape); inside();
+      const calm = 1 - ease((f - 18) / 30); for (let i = 0; i < 16; i++) { const t0 = r() * 40, t = (f + t0) % 40 / 40, x = cx - 560 + r() * 1120, y = cy - 220 + r() * 440; o.strokeStyle = `rgba(230,242,255,${0.6 * (1 - t) * calm})`; o.lineWidth = 2.5; o.beginPath(); o.ellipse(x, y, 10 + t * 110, 5 + t * 52, 0, 0, 7); o.stroke(); }
+      // one last drop, and the sky settles
+      const t = (f - 48) / 22; if (t > 0 && t < 1) for (const q of [1, 0.7, 0.4]) { o.strokeStyle = `rgba(255,255,255,${0.7 * (1 - t)})`; o.lineWidth = 3; o.beginPath(); o.ellipse(cx, cy, 620 * t * q, 290 * t * q, 0, 0, 7); o.stroke(); } o.restore();
+    } else {
+      o.save(); o.clip(shape); o.fillStyle = '#eafcff'; o.fillRect(0, cy - 420, W, 840); o.restore();
+      const sw = 430, sh = 205; for (let i = 0; i < 9; i++) { const a = i % 3 - 1, b = ((i / 3) | 0) - 1, q = r(), k = dive ** 1.4, dx = a * 46 * k, dy = b * 24 * k; o.save(); o.translate(cx + a * sw + dx, cy + b * sh + dy); o.rotate((q - 0.5) * 0.22 * k); const s = 1 - 0.14 * k; o.scale(s, s); o.translate(-cx - a * sw, -cy - b * sh); o.beginPath(); o.rect(cx + a * sw - sw / 2 + 3, cy + b * sh - sh / 2 + 3, sw - 6, sh - 6); o.clip(); o.clip(shape); inside(); o.restore(); }
+    }
+    o.strokeStyle = 'rgba(210,226,255,.35)'; o.lineWidth = 3; o.stroke(shape);
+    for (const x of [-1, 1]) { o.save(); o.translate(cx + x * 118, cy + 436); o.rotate(x * 0.07); o.fillStyle = '#0a0c11'; o.beginPath(); o.ellipse(0, 0, 66, 168, 0, 0, 7); o.fill(); o.fillStyle = '#2b303c'; o.beginPath(); o.ellipse(0, -24, 50, 126, 0, 0, 7); o.fill(); o.strokeStyle = '#c8ccd6'; o.lineWidth = 5; for (let i = 0; i < 4; i++) { o.beginPath(); o.moveTo(-22, -70 + i * 26); o.lineTo(22, -62 + i * 26); o.stroke(); } o.restore(); }
+    o.restore();
+    const wet = 1 - ease((f - 20) / 26); for (let i = 0; i < 150; i++) { const x = r() * W, y = (r() * H + f * 62) % (H + 80) - 40; o.fillStyle = `rgba(190,208,240,${0.22 * wet})`; o.fillRect(x, y, 1.6, 34); }
+    if (dive > 0) { const fl = Math.exp(-(f - crack) / 4) * 0.7 + ease((dive - 0.72) / 0.28); o.fillStyle = `rgba(240,252,255,${clamp(fl)})`; o.fillRect(0, 0, W, H); }
+    return o.canvas;
+  }
+
+  // --- the end card, over whatever the shot shows
+  function card(f) {
+    const c = edit.card, b = f / BEAT, dim = out3((b + 0.1) / 0.6);
+    const r = g.createLinearGradient(0, 150, 0, H); r.addColorStop(0, 'rgba(14,17,24,0)'); r.addColorStop(0.3, `rgba(14,17,24,${0.3 * dim})`); r.addColorStop(0.7, `rgba(14,17,24,${0.6 * dim})`); r.addColorStop(1, `rgba(14,17,24,${0.45 * dim})`); g.fillStyle = r; g.fillRect(0, 0, W, H);
+    const k = out3((b + 0.17) / 0.32), z = 1.45 - 0.45 * k + 0.02 * b / 10; g.save(); g.translate(W / 2, 520); g.scale(z, z); shadow('rgba(6,8,14,.75)', 46, 8); text([['WILD', FG], ['SHARD', AMBER]], 0, 0, '800 372px Display', 10, 'center'); g.restore();
+    const fl = clamp(1 - b / 0.7) * 0.55; if (fl > 0) { g.fillStyle = `rgba(255,244,220,${fl})`; g.fillRect(0, 0, W, H); }
+    const line = (at, y, d) => { const q = out3((b - at) / 0.55); if (q <= 0) return; g.save(); g.globalAlpha = q; g.translate(W / 2, y + (1 - q) * 26); shadow('rgba(6,8,14,.85)', 22, 2); d(); g.restore(); };
+    line(c.at.line, 644, () => text([[c.line, FG]], 0, 0, '600 54px Inter', 0, 'center'));
+    line(c.at.address, 774, () => { g.font = '700 50px Inter'; g.letterSpacing = '1px'; const tw = g.measureText(c.address).width; g.fillStyle = AMBER; g.beginPath(); g.roundRect(-tw / 2 - 44, -60, tw + 88, 92, 46); g.fill(); shadow('transparent', 0); text([[c.address, '#14171f']], 0, 0, '700 50px Inter', 1, 'center'); });
+    line(c.at.small, 900, () => text([[c.small, 'rgba(244,239,228,.92)']], 0, 0, '500 32px Inter', 0, 'center'));
+  }
+
+  // --- one frame of the film
+  async function frame(F) {
+    const s = shotAt(F), f = F - s.start, e = edit.shots[s.name];
+    g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; shadow('transparent', 0); g.fillStyle = BG; g.fillRect(0, 0, W, H);
+    const url = realAt(s, f), nearWall = borders.some((b) => Math.abs(F - b.at) < reach(b) && !realAt(owner(b), b.at - owner(b).start));
+    if (url && !nearWall) g.drawImage(await load(url), 0, 0, W, H);
+    else if (s.name === 'border-1' || s.name === 'lap') await run(F);
+    else { const i = e.stand.findLastIndex(([at]) => at <= f), [at, src] = e.stand[i]; g.drawImage(await scene(src, f - at), 0, 0, W, H); }
+    if (e.column && !url) { const [x, y] = e.column; for (const [w, a] of [[90, 0.2], [34, 0.35], [8, 0.9]]) { const l = g.createLinearGradient(0, 0, 0, y * H); l.addColorStop(0, `rgba(255,236,190,${a * 0.5})`); l.addColorStop(1, `rgba(255,236,190,${a})`); g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = l; g.filter = `blur(${w / 5}px)`; g.fillRect(x * W - w / 2, 0, w, y * H); g.restore(); } }
+    const lit = borders.findLastIndex((b) => F >= b.at); if (lit >= 0 && F < 110 * BEAT) { const home = F >= 108 * BEAT; mark(home ? 8 : lit, home ? F - 108 * BEAT : F - borders[lit].at, home ? '' : edit.zones[borders[lit].zone]); }
+    for (const t of time.text) { const hold = edit.text[t.words]; if (hold && F >= t.at && F < t.at + hold) story(t.words, F - t.at, hold); }
+    if (s.name === 'card') card(f);
+    if (e.caption && !url && P.captions) caption(e.caption);
+  }
+  /** frames [a, b) of the film, posted as JPEG; a few at once, as the encoder runs beside the drawing */
+  window.film = async (a, b) => {
+    await fonts(); const busy = new Set();
+    for (let F = a; F < b; F++) {
+      await frame(F); const blob = await new Promise((ok) => { cv.toBlob(ok, 'image/jpeg', 0.95); });
+      const p = fetch(`/out/${String(F).padStart(5, '0')}.jpg`, { method: 'POST', body: blob }).then(() => busy.delete(p)); busy.add(p); if (busy.size > 5) await Promise.race(busy);
+    }
+    await Promise.all(busy); return JSON.stringify({ frames: b - a });
+  };
+</script>

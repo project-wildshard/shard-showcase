@@ -1,0 +1,25 @@
+{
+ "about": "The two elders. Both are invented: each voice was designed by VoxCPM2 from the words in design.json (`ref` is the take chosen there), never from a recording of a person. `how` are the ways each line is asked for; `pitch` (Hz) and `pace` (words a second) are what a take is measured against; `slots` is how long each line may run and `pauses` how long a silence inside it may be (a longer one is cut down), in seconds.",
+ "slots": [4.4, 5.9, 5.6, 4.6, 2.6, 2.3],
+ "pauses": [0.65, 0.65, 0.55, 0.5, 0.4, 0.45],
+ "a": {
+  "what": "An old man: low, warm, a little husky",
+  "ref": "a_elder__t1.wav",
+  "pitch": 110,
+  "pace": 2.8,
+  "how": [
+   "An old village elder, warm and wise, quietly amused, speaking kindly and unhurried to a newcomer",
+   "A kind old grandfather telling a story by the fire, a smile in his voice, calm and clear"
+  ]
+ },
+ "b": {
+  "what": "An old woman: clear, weathered, dry",
+  "ref": "b_elder__t1.wav",
+  "pitch": 186,
+  "pace": 2.8,
+  "how": [
+   "An old village elder, warm and wise, quietly amused, speaking kindly and unhurried to a newcomer",
+   "A kind old grandmother telling a story by the fire, a smile in her voice, calm and clear"
+  ]
+ }
+}

@@ -1,0 +1,22 @@
+[
+ {
+  "id": "a_elder",
+  "text": "Well now, look at you. Sit down by the wall, out of the wind. There is no hurry here, and you have come a long way.",
+  "instruct": "A man in his seventies, a village elder. Warm, low, slightly husky voice, wise and gently amused, relaxed storytelling at an unhurried but steady pace, soft British accent, close to the microphone, clean recording, no music"
+ },
+ {
+  "id": "a_elder2",
+  "text": "Well now, look at you. Sit down by the wall, out of the wind. There is no hurry here, and you have come a long way.",
+  "instruct": "An old grandfather with a deep, kind, weathered voice, smiling as he speaks, patient and a little playful, natural conversational delivery, light Irish accent, clean studio recording"
+ },
+ {
+  "id": "b_elder",
+  "text": "Well now, look at you. Sit down by the wall, out of the wind. There is no hurry here, and you have come a long way.",
+  "instruct": "A woman in her seventies, a village elder. Warm, clear, weathered alto voice, wise, dry humour, a smile in the voice, speaking kindly to a child, natural pace, soft Scottish accent, clean studio recording, no music"
+ },
+ {
+  "id": "b_elder2",
+  "text": "Well now, look at you. Sit down by the wall, out of the wind. There is no hurry here, and you have come a long way.",
+  "instruct": "An old grandmother with a rich, gentle, slightly husky voice, amused and knowing, calm and intimate storytelling, natural conversational pace, light British accent, clean studio recording"
+ }
+]
