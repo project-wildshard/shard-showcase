@@ -160,6 +160,13 @@ Driftwood shipped first. Read its `tools/media/trailer/shots.js` (the
     crosses.
   - Shrink the foe's collision radius for the shot, since the flash is
     drawn at that radius.
+- **Signal Dunes's lessons (`71eecd2`):**
+  - Log the weapon tip's path, then pick a foe whose body it crosses. A
+    chest-high cut can never hit a jackal.
+  - Stop big foes winding up attacks, or their horns go through the
+    hero.
+  - Check loudness second by second. A 2 dB sag passes the overall
+    check.
 - **Watch legs against ground speed across the whole shot.** A foe held
   in place can keep its run cycle going and gallop on the spot
   (Mossgate's Thorn Queen). A still frame never shows it.
