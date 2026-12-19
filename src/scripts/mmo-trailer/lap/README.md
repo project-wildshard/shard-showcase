@@ -91,7 +91,7 @@ A take:
 | `soft` | 1 for anything that falls, dives or climbs |
 | `tall` | metres that fill `lens.fill` of the frame |
 | `skeleton` | true: keep every joint of every frame, for `before` |
-| `defs` | a file in `page/` to load before the takes |
+| `defs` | a file in `page/`, or a list, to load before the takes |
 | `hood` | keys, with `"defs": "hood.js"`: 1 blown back, 0 as it was |
 
 A world is `{ "near": true }` (the hub), `{ "take": ... }`, or
