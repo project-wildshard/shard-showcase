@@ -181,9 +181,15 @@ nearly all of it the elder's cloth):
 bash src/scripts/mmo-trailer/hub/modules/people/make/make.sh [villagers|elder|cloth]
 ```
 
-The elder's cloth is simulated on the movement in `score.js`: change how
-the elder moves, and `make.sh cloth` must be run again. The lens, the
-eyes, the face and the stones can change without it.
+The elder's cloth is simulated on the movement in `score.js` and on the
+robe in `elder.bin`: change how the elder moves, or the robe, and
+`make.sh cloth` must be run again. The lens, the eyes, the face and the
+stones can change without it.
+
+Blender's cloth does not repeat itself: two runs on the same body put
+the folds about 1 cm apart, and a corner of the mantle up to 14 cm. So
+`elder-cloth.bin` is the original, not a copy to remake. Frames made from
+it repeat. After a new run, look at the whole shot again.
 
 ## A module
 
