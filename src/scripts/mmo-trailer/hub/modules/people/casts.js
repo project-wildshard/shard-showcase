@@ -11,7 +11,7 @@ export const CASTS = {
     { who: 'hoe', act: 'hoe', at: [-46.8, 71.6], yaw: -62, seed: 0.6 },
     { who: 'sheaf', act: 'sheaf', from: [-35.5, 38.8], dir: [0.86, -0.5], speed: 1.2, step: 0.68, phase: 0.1, seed: 5 },
     { who: 'washer', act: 'hang', at: [-25, 45.5], yaw: 200, seed: 1.9 },
-    { who: 'mend', act: 'mend', at: [-46.4, 44.6], yaw: -25, seed: 2.6 },
+    { who: 'mend', act: 'mend', at: [-44.2, 63.5], yaw: -35, seed: 2.6 },
     { who: 'water', act: 'draw', at: [10.74, 7.25], yaw: 28.6, seed: 4.2 },
   ],
   /** behind the elder: far enough to be soft, near enough to be people */

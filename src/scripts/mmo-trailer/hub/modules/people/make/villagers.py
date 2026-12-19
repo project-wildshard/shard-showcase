@@ -68,7 +68,7 @@ CAST = {
     'hoe': dict(tall=1.74, skin_='middleage_asian_male', body_=dict(male=1, age=.55, race=MIX(.3, .6, .1), muscle=.2), shirt=CREAM, vest=BROWN, legs=GREY, tunic=.5, hat_=True, hair=('short02', '2a211a'), rolled=True),
     'water': dict(tall=1.66, skin_='middleage_caucasian_female', body_=dict(male=0, age=.5, race=MIX(.5, .1, .4), weight=.3), shirt=WELD, skirt_=BROWN, apron=CREAM, scarf_=RUST, rolled=True),
     'mend': dict(tall=1.70, skin_='old_caucasian_male', body_=dict(male=1, age=.85, race=MIX(.7, .2, .1), weight=.2), shirt='8d8570', vest=MOSS, legs=DARK, tunic=.4, hair=('short03', 'b6b0a4')),
-    'child': dict(tall=1.18, skin_='young_caucasian_female', body_=dict(male=.5, age=-.75, race=MIX(.5, .3, .2)), shirt=RUST, legs=CREAM, tunic=.2, hair=('short02', '7a5a34')),
+    'child': dict(tall=1.18, skin_='young_caucasian_female', body_=dict(male=.5, age=-.75, race=MIX(.5, .3, .2)), shirt=RUST, legs=BROWN, tunic=.2, hair=('short02', '7a5a34')),
     'sheaf': dict(tall=1.80, skin_='young_african_male', body_=dict(male=1, age=.15, race=MIX(.1, .1, .8), muscle=.25), shirt=MOSS, legs=CREAM, tunic=.1, hair=('short01', '17120f'), rolled=True),
     'washer': dict(tall=1.68, skin_='young_asian_female', body_=dict(male=0, age=.2, race=MIX(.3, .7, 0)), shirt='c2b597', skirt_=MADDER, vest=WOAD, hair=('braid01', '1e1712'), rolled=True),
 }

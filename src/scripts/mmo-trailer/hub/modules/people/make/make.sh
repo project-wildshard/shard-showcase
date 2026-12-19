@@ -12,5 +12,6 @@ if [[ $part == all || $part == elder ]]; then python3 elder.py; fi
 if [[ $part == all || $part == cloth ]]; then
   scratch=$(mktemp -d); trap 'rm -r "$scratch"' EXIT
   node moves.mjs "$scratch/moves.json"
-  "$blender" -b --factory-startup -P cloth.py -- "$scratch/moves.json" ../elder-cloth.bin
+  "$blender" -b --factory-startup -P cloth.py -- "$scratch/moves.json" "$scratch/cloth.npz"
+  python3 press.py "$scratch/cloth.npz" ../elder-cloth.bin
 fi

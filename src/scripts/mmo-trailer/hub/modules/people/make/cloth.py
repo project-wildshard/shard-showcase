@@ -1,11 +1,11 @@
 """Dresses the elder: hood and cape in one piece, a scarf, two wide sleeves.
 
     node moves.mjs /tmp/moves.json
-    blender -b --factory-startup -P cloth.py -- /tmp/moves.json ../elder-cloth.bin
+    blender -b --factory-startup -P cloth.py -- /tmp/moves.json /tmp/cloth.npz
+    python3 press.py /tmp/cloth.npz ../elder-cloth.bin
 
 Blender's cloth falls on the body while it does its 126 frames, so every fold
-comes from the movement under it. The result is kept as a mean shape and the
-few dozen ways it moves.
+comes from the movement under it. press.py irons the result and packs it.
 """
 import bpy, gzip, json, os, struct, sys, tempfile, time
 import numpy as np
@@ -159,32 +159,9 @@ crown = np.clip((v[:, 1] - 1.50) / .07, 0, 1); edge = np.clip(1 - rows / 5, 0, 1
 pin = np.maximum(.92 * crown, 0); side = (rows == 0) & (v[:, 1] > 1.42); pin = np.where(side, np.maximum(pin, .35), pin)
 hold = (rows < 12) & (v[:, 1] < 1.36); pin = np.where(hold, .6, pin)  # sewn to the robe under the scarf
 yoke = (abs(v[:, 1] - 1.37) < .02) & (v[:, 2] < .08); pin = np.where(yoke, np.maximum(pin, .45), pin)  # and it sits on the shoulders
+lie = (v[:, 1] < 1.40) & (rows > 20); pin = np.where(lie, np.maximum(pin, np.interp(v[:, 2], [-.06, .06], [.4, .12])), pin)  # held a little, or the back flips up over the hood as the elder sits down
 ob = mesh('cape', v, tube(ROWS, SEG), w); cloth(ob, pin, mass=.3, stiff=22, bend=4, gap=.004, selfgap=.005, quality=7); parts['cape'] = (ob, SEG, ROWS, True)
 
 fall(['cape'])
 
-if os.environ.get('RAW'): np.savez(os.environ['RAW'], **{k: got[k] for k in got}, **{k + '-base': parts[k][0] for k in parts})
-
-
-def iron(A, seg, rows, n=5):
-    """takes out the buckles one thread wide that a solver leaves, and keeps the folds"""
-    G = A.reshape(len(A), rows, seg, 3)
-    for k in (.5, -.52) * n:
-        up, dn = np.concatenate([G[:, :1], G[:, :-1]], 1), np.concatenate([G[:, 1:], G[:, -1:]], 1); L = (np.roll(G, 1, 2) + np.roll(G, -1, 2)) / 2 - G; L[:, 1:-1] = (L[:, 1:-1] + (up + dn)[:, 1:-1] / 2 - G[:, 1:-1]) / 2; G = G + k * L
-    return G.reshape(A.shape)
-
-
-from pack import Pack  # noqa: E402
-pack = Pack(); pack.meta = dict(first=-1, parts={})
-for k, (ob, seg, rows, closed) in parts.items():
-    A = iron(got[k].astype(np.float64), seg, rows); mean = A.mean(0); D = (A - mean).reshape(len(A), -1); U, Sv, Vt = np.linalg.svd(D, full_matrices=False)
-    for m in range(4, len(Sv)):
-        err = np.abs(D - (U[:, :m] * Sv[:m]) @ Vt[:m]).max()
-        if err < .0006 or m >= 32: break
-    base = ob; g = base.reshape(rows, seg, 3)
-    # cloth's own measure, for its weave: metres along the sheet both ways
-    u = np.concatenate([np.zeros((rows, 1)), np.cumsum(np.linalg.norm(np.diff(np.concatenate([g, g[:, :1]], 1), axis=1), axis=2), 1)], 1).mean(0)[:seg]; vv = np.concatenate([np.zeros((1, seg)), np.cumsum(np.linalg.norm(np.diff(g, axis=0), axis=2), 0)], 0)
-    pack.meta['parts'][k] = dict(seg=seg, rows=rows, modes=m, gain=[float(x) for x in Sv[:m]], round=float(u[-1] + u[1]))
-    pack.add(k + '.mean', mean, 'q16'); pack.add(k + '.modes', Vt[:m], 'q16'); pack.add(k + '.time', U[:, :m], '<f4'); pack.add(k + '.v', vv, 'q16')
-    print(k, len(mean), 'points', m, 'ways of moving, off by', round(err * 1000, 2), 'mm at worst')
-pack.write(OUT)
+np.savez(OUT, **got, **{k + '-base': parts[k][0] for k in parts}, **{k + '-grid': np.array(parts[k][1:3]) for k in parts})
