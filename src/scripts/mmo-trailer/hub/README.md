@@ -55,7 +55,7 @@ one shot to the next.
 
 ```js
 export default {
-  modules: ['land', { name: 'people', crowd: 40 }], // extra keys: ctx.options
+  modules: [...VILLAGE, { name: 'people', crowd: 40 }], // extra keys: ctx.options
   sun: 'day',   // 'day', 'dawn', or { base: 'day', az: 60, el: 30 }
   sky: 'day',   // 'day', 'dawn', or { base: 'day', exposure: 0.9 }
   camera: { hand: 0.02, keys: [
@@ -63,13 +63,81 @@ export default {
     { f: 180, p: [-90, 1.7, 104], look: [0, 4, 0], fov: 40 } ] },
   lens: { aperture: 0.02, focus: 6 }, // metres; focus may be [x, y, z] or f => n
   shadow: { near: 45, far: 400 },     // radius of the sharp and wide maps
-  near: 0.1, far: 6000, shutter: 0.5,
+  near: 0.1, far: 6000, shutter: 0.5, samples: 48, wind: 1,
 };
 ```
 
 `az` is degrees clockwise from north, `el` degrees up. Add your own shot
 file; several shots may use the same land. Give `shadow.at: [x, y, z]`
 to hold the sharp shadow map still on a subject.
+
+## The village land
+
+`import { VILLAGE } from '../core/sets.js'` gives a shot the whole land:
+
+| Module | What it is | Options |
+| --- | --- | --- |
+| `sky` | air, sun, clouds; always there | `cover`, `drift`, `shift`, `shadow` |
+| `mist` | sea of cloud below, wisps at the rim | `glow`, `wisps: false` |
+| `land` | ground, roads, cracks, cliffs, shards | `glow`, `veil` |
+| `grass` | grass, wheat, flax, flowers | `only: ['wheat']` |
+| `trees` | woods, orchard, poplars, hedges | |
+| `village` | houses, mill, fences, crops, animals | |
+| `table` | the elder's stone table and seats | |
+| `life` | smoke, birds, butterflies, motes | `motes: 0` |
+
+To give `sky` options, list it yourself:
+`modules: [{ name: 'sky', shadow: 0 }, ...VILLAGE]`. `shadow` is how
+dark the clouds' shadows fall; set 0 when a shot must be in the sun.
+
+Three shots to copy from: `waking`, `walk-in`, `wide`. `dawn` shows the
+dawn light from four places, `look` eight close views by day.
+
+## Places
+
+Metres: x east, z south, y up, the crossroads 0, 0. Roads and the
+village are within 0.1 m of y = 0; elsewhere ask `heightAt(x, z)`. All
+of these are `PLACES` in `core/ground.js`.
+
+| Place | x, z | |
+| --- | --- | --- |
+| Waking spot | -101.5, 111.5 | y 3.9; grass to 0.9 m |
+| Walk-in path | -98, 114 to -13, 19 | nine points, `walkIn` |
+| Stone table | -15, 13.5 | top at y 0.75, radius 1.25 |
+| The oak over it | -25.5, 21.5 | |
+| First border | 0, -225 | wall across the north road |
+| Windmill | -104, -108 | on a knoll, 8 m up |
+
+From the waking spot the village is to the north-east: look at
+-60, 78. The sun of that shot is just right of it.
+
+**The north road.** It runs from the crossroads to z = -312.5, 5.4 m
+wide. The strip x -18 to 34, z -312 to -44 is level and has only short
+grass on it, so a wall at z = -225 has more than 25 m clear each side.
+West of the strip nothing taller than a bush stands before x = -50. A
+lens at x 10 to 30, looking west at a runner on the road, sees the mill
+and the woods behind.
+
+**Crowds of 40**, in a circle of this radius:
+
+| Where | x, z | radius |
+| --- | --- | --- |
+| Crossroads | 2, 0 | 9 |
+| The green, round the table | -15, 13.5 | 10 |
+| North meadow | 8, -74 | 13 |
+| South meadow | 24, 74 | 13 |
+
+**The eight ways out.** The square is 500 m; the next one is 562.5 m on.
+On the four sides the road goes all the way to the next square's edge,
+at 312.5. At the corners a path ends at the rim, and nine stones step
+out over the gap.
+
+| Way | x, z | Way | x, z |
+| --- | --- | --- | --- |
+| n | 0, -250 | s | 0, 250 |
+| ne | 236, -236 | sw | -236, 236 |
+| e | 250, 0 | w | -250, 0 |
+| se | 236, 236 | nw | -236, -236 |
 
 ## A module
 
@@ -111,10 +179,15 @@ export default {
   `hubHaze(colour, hubWorldPos())` puts it in the air.
 - **Light is in radiance.** A sunlit white wall is about 1.6. To glow,
   an emitter needs 3 or more.
+- **Added light** (a glow, a beam) needs `blending: CustomBlending` with
+  source and destination `OneFactor`, `blendSrcAlpha: ZeroFactor` and
+  `blendDstAlpha: OneFactor`. Plain `AdditiveBlending` fills the alpha
+  and leaves a black patch in layers without a sky.
 - Transparent things are left out of masks and depth, unless
   `userData.maskSolid = true`.
 - **Between sky and clouds** (the gods): give the object
-  `userData.sky = true`, `renderOrder = -900`, and no depth test.
+  `userData.sky = true`, `renderOrder = -900`, and no depth test. Don't
+  set `transparent`, or it is drawn after the land; set `blending`.
 
 ## Borrowing from a room
 

@@ -61,7 +61,7 @@ const GROUND = /* glsl */ `
   float bare=smoothstep(.2,.42,steep+(nB-.5)*.14);
   col=mix(col,rock,bare);
   // a crack: dark lips, then light from far below
-  float lip=smoothstep(.05,.45,grows.b+(nB-.5)*.12), core=smoothstep(.6,.97,grows.b+(nC-.5)*.1)*smoothstep(.45,.9,vLandN.y);
+  float lip=smoothstep(.05,.45,grows.b+(nB-.5)*.12), core=smoothstep(.6,.97,grows.b+(nC-.5)*.1)*smoothstep(.45,.9,vLandN.y)*smoothstep(1.,3.5,lie.y); lip*=smoothstep(.2,2.,lie.y);
   col=mix(col,rock*.62,lip*.85);
   diffuseColor.rgb=col;
 `;

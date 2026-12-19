@@ -47,7 +47,7 @@ const alpha = Boolean(o.alpha || o['no-sky'] || (o.only && !o.black));
 const job = {
   shot, list, width, height, pass, camera,
   samples: o.draft ? 8 : o.samples ? Number(o.samples) : undefined, alpha, black: Boolean(o.black), jpeg: !alpha && !o.black && !o.png,
-  keep: names(o.mask ?? o.only), hide: names(o.hide), sky_off: Boolean(o['no-sky'] || o.alpha || o.only),
+  keep: names(o.mask ?? o.only), hide: names(o.hide), sky_off: Boolean(o['no-sky'] || o.alpha || o.only || o.black),
   haze: !o['no-haze'], bloom: !o['no-bloom'], nolens: Boolean(o['no-lens']),
   shutter: o.shutter === undefined ? undefined : Number(o.shutter), sun: o.sun, sky: o.sky,
   timeline: timeline && { start: timeline.start, frames: timeline.end - timeline.start },

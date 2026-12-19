@@ -149,7 +149,7 @@ C.lights_fragment_end = /* glsl */ `
   { // the sun and the sky through a leaf: greener and warmer than off it
     vec3 tc=pow(diffuseColor.rgb,vec3(.8))*vec3(1.3,1.1,.5);
     float through=.35+.65*pow(clamp(dot(normalize(hubWp-uHubEye),uSunDir)*.5+.5,0.,1.),3.);
-    reflectedLight.directDiffuse+=BRDF_Lambert(tc)*(uSunCol*hubSun*through+uSkyCol*hubSky*.25)*HUB_TRANS;
+    reflectedLight.directDiffuse+=BRDF_Lambert(tc)*(uSunCol*hubSun*through+uSkyCol*hubSky*.25)*HUB_TRANS*HUB_AO;
   }
   #endif
   hubL.direction=normalize((viewMatrix*vec4(uSkyDir,0.)).xyz); hubL.color=uSkyCol*hubSky;

@@ -51,7 +51,7 @@ export function fields() {
     grows[k] = wheat * 255; grows[k + 1] = soil * 255; grows[k + 2] = crack * 255; grows[k + 3] = clamp(tall / 1.2) * 255;
     const flower = smooth(0.12, 0.42, fbm(x / 27 + 70, z / 27, 3)) * (1 - yard * 0.6);
     wear[k] = flax * 255; wear[k + 1] = yard * 255; wear[k + 2] = clamp(flower + wake * 0.35) * 255;
-    wear[k + 3] = clamp(0.5 + 0.9 * fbm(x / 48 - 20, z / 48, 3) - green * 0.5 + wake * 0.12 + hay * 0.35 + 0.14 * (1 - smooth(4, 30, rim))) * 255;
+    wear[k + 3] = clamp(0.5 + 0.9 * fbm(x / 48 - 20, z / 48, 3) - green * 0.5 + wake * 0.21 + hay * 0.35 + 0.14 * (1 - smooth(4, 30, rim))) * 255;
   }
   for (const [x, z, r] of shade) {
     const i0 = Math.floor(((x - r) / SPAN + 0.5) * SIZE), i1 = Math.ceil(((x + r) / SPAN + 0.5) * SIZE), j0 = Math.floor(((z - r) / SPAN + 0.5) * SIZE), j1 = Math.ceil(((z + r) / SPAN + 0.5) * SIZE);

@@ -244,7 +244,7 @@ export class Pipeline {
     const u = this.finish.uniforms;
     u.tA.value = this.sum.texture; u.tBloom.value = this.mips[0][0].texture;
     u.uBloom.value = opts.bloom && !plain ? (opts.look.bloom ?? 0.06) : 0;
-    u.uExposure.value = opts.look.exposure; u.uMask.value = plain ? 1 : 0; u.uAlpha.value = opts.alpha && !plain ? 1 : 0;
+    u.uExposure.value = opts.look.exposure; u.uContrast.value = opts.look.contrast ?? 1.06; u.uMask.value = plain ? 1 : 0; u.uAlpha.value = opts.alpha && !plain ? 1 : 0;
     u.uSharp.value = plain ? 0 : opts.sharp;
     this.blit(this.finish, this.out);
     const px = new Uint8Array(this.w * this.h * 4);

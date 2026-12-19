@@ -104,7 +104,7 @@ export function buildRim(scene, ctx, glow) {
   pts.forEach(([x, z], k) => { const a = Math.max(Math.abs(x), Math.abs(z)), o = a > 262 ? 1.004 : 1.02; for (const [j, y] of [[0, -38], [1, 13]]) { vp.push(x * o, y, z * o); vu.push(k * 1.1, j); } if (k) { const q = k * 2; vi.push(q - 2, q - 1, q, q, q - 1, q + 1); } });
   veil.setAttribute('position', new THREE.Float32BufferAttribute(vp, 3)); veil.setAttribute('uv', new THREE.Float32BufferAttribute(vu, 2)); veil.setIndex(vi);
   const light = new THREE.Mesh(veil, new THREE.ShaderMaterial({
-    uniforms: { ...glow, uLight: { value: ctx.options.veil ?? 1 } }, side: THREE.DoubleSide, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    uniforms: { ...glow, uLight: { value: ctx.options.veil ?? 1 } }, side: THREE.DoubleSide, transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor,
     vertexShader: 'varying vec2 vUv2; varying vec3 vW; void main(){ vUv2=uv; vW=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
     fragmentShader: `varying vec2 vUv2; varying vec3 vW; uniform vec3 uCrackGlow; uniform float uLight; uniform float uHubTime;
       #include <common>

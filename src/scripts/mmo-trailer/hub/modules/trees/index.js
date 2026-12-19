@@ -25,7 +25,7 @@ export const plan = (ctx) => {
   // single trees and bushes about the meadow
   for (let i = 0; i < 420; i++) {
     const x = r.range(-238, 238), z = r.range(-238, 238), big = i < 70;
-    if (rimDistance(x, z) < 5 || roadDistance(x, z) < 4 || pathDistance(x, z) < 1.8 || crop(x, z) > -1 || Math.hypot(x, z) < 58 || Math.hypot(x + 98, z - 114) < 16) continue;
+    if (rimDistance(x, z) < 5 || roadDistance(x, z) < 4 || pathDistance(x, z) < 1.8 || crop(x, z) > -1 || Math.hypot(x, z) < 72 || Math.hypot(x + 51, z - 46) < 13 || Math.hypot(x + 98, z - 114) < 16) continue;
     if (x > -24 && x < 44 && z < -30) continue; // the north road's level strip
     if (z < -60 && z > -312 && x < -18 && x > -50) continue; // and a clear view west of it
     if (x > -100 && x < -30 && z > 30 && z < 116 && big) continue; // the way in
@@ -37,7 +37,7 @@ export const plan = (ctx) => {
     const F = FIELDS[f], long = s % 2 ? F.half[1] : F.half[0];
     for (let t = -long; t <= long; t += 1.25) {
       const o = (s % 2 ? F.half[0] : F.half[1]) + 1.7, sign = s < 2 ? -1 : 1, [x, z] = s % 2 ? fromField(F, sign * o, t) : fromField(F, t, sign * o);
-      if (r() < 0.08 || roadDistance(x, z) < 1.5 || pathDistance(x, z) < 1.4 || rimDistance(x, z) < 3) continue;
+      if (r() < 0.08 || roadDistance(x, z) < 1.5 || pathDistance(x, z) < 1.4 || rimDistance(x, z) < 3 || Math.hypot(x + 51, z - 46) < 10) continue;
       add('bush', x + r.range(-0.3, 0.3), z + r.range(-0.3, 0.3), r.range(0.75, 1.1));
     }
   }

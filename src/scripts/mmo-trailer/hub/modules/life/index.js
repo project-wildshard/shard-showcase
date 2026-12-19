@@ -56,7 +56,7 @@ export default {
 
     // motes: lit most when they are between the lens and the sun
     const mg = new THREE.InstancedBufferGeometry().copy(new THREE.PlaneGeometry(2, 2)), nm = 520; mg.setAttribute('aDice', new THREE.InstancedBufferAttribute(new Float32Array(nm * 4).map(() => r()), 4)); mg.instanceCount = nm;
-    const motes = new THREE.Mesh(mg, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { uAmount: { value: ctx.options.motes ?? 1 } },
+    const motes = new THREE.Mesh(mg, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor, uniforms: { uAmount: { value: ctx.options.motes ?? 1 } },
       vertexShader: `attribute vec4 aDice; varying vec2 vUv; varying float vA; uniform float uAmount;
         #include <common>
         #include <hub_wind>
