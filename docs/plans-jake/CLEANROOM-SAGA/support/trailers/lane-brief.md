@@ -160,6 +160,14 @@ Driftwood shipped first. Read its `tools/media/trailer/shots.js` (the
     crosses.
   - Shrink the foe's collision radius for the shot, since the flash is
     drawn at that radius.
+- **Cratefall's round 3 (`fe309a5`):**
+  - Script a key blow: pin both bodies, drive the swing by hand and fire
+    the effects on one fixed frame. Timing is then an in-point change.
+  - Measure the contact on the encoded file. Average brightness per
+    frame showed a hit landing two frames early.
+  - Put the burst on the body, not the blade tip.
+  - Remove any debris between the lens and the hero's face.
+  - Look from above and pick bare ground before staging a fight.
 - **Brasscap's round 4 (`0826da9`):**
   - Turn off the game's hit-stop and slow motion for any kill that has
     to finish inside a short shot.
