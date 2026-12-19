@@ -87,3 +87,6 @@ wrong.
 
 Nalati passed: 8/10 on its third review, the first room through. What got
 it there was making every blow touch, and cutting the one that never would.
+
+Pine Hollow stayed at 7: old faults fixed, but the hero shot hid her face
+and Greybark stood with his back to the fight. Round three.
