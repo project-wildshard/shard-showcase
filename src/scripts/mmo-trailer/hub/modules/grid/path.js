@@ -40,23 +40,24 @@ function through(count, keys, r) {
   }
   return orbit(count, { ...o, r });
 }
-/** 30.6-42.0 s: down from the stones' own view, east past the volcano, low along the cloud's edge, then in over the village to its north road */
+/** 30.6-39.6 s: down from the stones' own view, across before the volcano and Sky Reach, up the gap beside Brasscap's towers, then in over the village to its north road */
 // the first frame is the last lens of the elder's shot (tmp/mmo-trailer/mt6/elder.camera.json), from the table to the land
-export const grid = () => through(342, [
+export const grid = () => through(270, [
   [0, [11, 3422, 1087], [0, 0, 26], 34.05],
-  [30, [10, 3262, 1140], [0, 0, 40], 34.05],
-  [66, [230, 2060, 1500], [0, 0, 105], 40],
-  [94, [680, 1180, 1480], [40, 0, 235], 48],
-  [118, [920, 790, 1370], [90, 0, 300], 50],
-  [144, [930, 520, 1200], [70, 0, 250], 50],
-  [168, [740, 395, 1140], [10, 0, 170], 50],
-  [192, [430, 335, 1150], [-50, 0, 110], 50],
-  [216, [90, 325, 1110], [-60, 0, 50], 50],
-  [240, [-230, 360, 960], [-20, 0, 10], 50],
-  [264, [-310, 365, 725], [0, 0, 0], 50],
-  [285, [-215, 226, 459], [0, 0, -50], 50],
-  [300, [-155, 146, 296], [0, 0, -90], 50],
-  [341, [-23, 37, -4], [0, 4, -190], 50],
+  [26, [10, 3262, 1140], [0, 0, 40], 34.05],
+  [58, [190, 2060, 1500], [0, 0, 105], 40],
+  [82, [560, 1180, 1480], [30, 0, 225], 48],
+  [102, [700, 790, 1390], [60, 0, 270], 50],
+  [118, [560, 560, 1270], [30, 0, 220], 50],
+  [134, [320, 430, 1130], [-30, 0, 150], 50],
+  [150, [40, 355, 970], [-90, 0, 90], 50],
+  [164, [-190, 318, 795], [-165, 0, 40], 50],
+  [178, [-280, 288, 600], [-185, 0, 0], 50],
+  [192, [-288, 246, 440], [-135, 0, -40], 50],
+  [205, [-256, 208, 345], [-65, 0, -75], 50],
+  [220, [-180, 160, 270], [-10, 0, -105], 50],
+  [241, [-100, 98, 160], [0, 2, -137], 50],
+  [269, [-23, 37, -4], [0, 4, -190], 50],
 ], 9);
 /** 84.0-90.0 s: low and near from the south-south-east, the land in the lower half, the sky above it left for the title; it backs away and up, slowly */
 export const card = () => through(180, [

@@ -59,14 +59,15 @@ export function wake(root, ctx, o) {
     const [from, there, gone] = o.borders; live.push((f) => { const t = (f - from) / (there - from); u.uFront.value = -20 + (half + 60) * (t < 0 ? 0 : 0.55 * t + 0.45 * t * t); u.uStay.value = 1 - 0.82 * smooth(there, gone, f); m.visible = f > from; });
   }
   if (o.wisps) {
+    // one sheet, moved along the line of sight by a different amount in every sub-sample: its pattern stands still, and what stands through it has no hard cut
     const under = 92, u = { uOn: { value: 0 }, uAt: { value: new THREE.Vector3() } }, [a, b, c, d] = o.wisps;
     const m = new THREE.Mesh(new THREE.PlaneGeometry(900, 900).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({ ...glow, blendDst: THREE.OneMinusSrcAlphaFactor, uniforms: u,
-      vertexShader: `varying vec3 vW; uniform vec3 uAt; void main(){ vW=position+uAt-vec3(0.,${under}.,0.); gl_Position=projectionMatrix*viewMatrix*vec4(vW,1.); }`,
+      vertexShader: `varying vec3 vW; uniform vec3 uAt; uniform float uHubSeed; void main(){ vec3 p=position-vec3(0.,${under}.,0.); vW=p+uAt; gl_Position=projectionMatrix*viewMatrix*vec4(uAt+p*(.45+1.1*uHubSeed),1.); }`,
       fragmentShader: `varying vec3 vW; uniform float uOn,uHubTime;
         #include <common>
         #include <hub_pars>
         void main(){ float d=length(vW.xz-uHubEye.xz), n=hubFbm(vW.xz*.011+3.), n2=hubFbm(vW.xz*.004+8.);
-          float a=smoothstep(235.,100.,d)*(.16+.74*smoothstep(.32,.68,n)*smoothstep(.25,.6,n2))*uOn; a=min(a,.86);
+          float a=smoothstep(330.,120.,d)*(.26+.64*smoothstep(.32,.68,n)*smoothstep(.25,.6,n2))*uOn; a=min(a,.86);
           gl_FragColor=vec4((uSunCol*.12+mix(uHorizon,uZenith,.5)*.40)*a,a); }` }));
     m.frustumCulled = false; m.renderOrder = 9; m.name = 'wisps'; root.add(m);
     // under the lens of this frame, not of each sample: the cloud stands still while the lens moves on
