@@ -1,5 +1,6 @@
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
-import {texture, illustration, hash, noise} from './materials.mjs';
+import {texture, hash, noise} from './materials.mjs';
+import {buildStudyStoryWall} from './room-study-wall-art.mjs';
 import {buildStudyBed} from './room-study-beds.mjs';
 import {buildStudy} from './study.mjs';
 import {buildDressing} from './dressing.mjs';
@@ -583,11 +584,8 @@ export function buildStudyLayout(T, room, p, i){
   }
   for(const [x,y] of route)solid('Colored hillside route stop',new T.SphereGeometry(.016,9,6),pin,x,y,-.026,g).scale.z=.25;
  }
- const print=new T.MeshBasicMaterial({map:illustration('poster'),side:T.FrontSide});
- if(i!==3){const poster=solid('Print: Hills beyond town',new T.PlaneGeometry(.416,.577),print,-2.132,1.77,-1.05);poster.rotation.y=Math.PI/2;poster.castShadow=false;}
- const smaller=solid('Pinned photograph',new T.PlaneGeometry(.246,.169),new T.MeshBasicMaterial({map:illustration('neighborhood')}),-2.129,1.306,-1.067);smaller.rotation.set(.07,Math.PI/2,0);smaller.castShadow=false;
- const rust=mat(0xb55f46);
- for(const [y,z] of i===3?[[1.39,-.96]]:[[2.054,-.855],[1.501,-1.25],[1.39,-.96]])b('Washi tape corner',.002,.034,.045,-2.128,y,z,rust).rotation.x=.21;
+ if(i===3)room.getObjectByName('Original countryside print • color-block relief')?.removeFromParent();
+ buildStudyStoryWall(T,room,i);
  // Small light houseplants frame the right edge without replacing the geometry outside.
  const dressing=buildDressing(T),coat=dressing.getObjectByName('Wall peg and hung navy school jacket');
  if(coat){room.add(coat);coat.position.set(2.057,1.67,1.15);coat.scale.setScalar(1.13);}
