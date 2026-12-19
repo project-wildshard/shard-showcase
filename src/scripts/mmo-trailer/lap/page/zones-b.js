@@ -52,6 +52,22 @@
     const was = q.onBeforeRender; Object.defineProperty(q, 'visible', { configurable: true, get: under, set() {} }); return was;
   };
 
+  // --------------------------------------------------------------- Brasscap
+  // The first half's gallop along the rim (zones-a.js), and then the horse gathers and jumps: the game's own jump.
+  Z.brasscap.takes.vault = {
+    warm: 0.4,
+    async setup(M, A, T, c) {
+      const S = window.LAP_SHEET, J = S.jump, soft = S.soft ?? 0.12; await Z.brasscap.takes.rim.setup(M, A, T, c); const h = A.g.horse, pose = h.pose; let hips = null;
+      A.g.gfx.scene.traverse((o) => { if (!hips && o.isBone && o.name === 'hips') hips = o; }); person(hips.parent, ['hips', 'head', 'fore', 'hand', 'shin', 'foot']);
+      every(T, () => { const f = now(); S.soft = f < J - 4 ? soft : 0.002; if (Math.round(f) === J && !T.up) { T.up = true; h.jumpQueued = 0.15; } }); // the lens stays by the ground while she flies
+      h.pose = function (dt, rise) { // down on her hocks before it, and up off them
+        pose.call(this, dt, rise); const f = now(), low = ease(J - 8, J - 2, f) * (1 - ease(J - 1, J + 2, f)), up = ease(J - 4, J + 3, f) * (1 - ease(J + 5, J + 14, f)), R = this.body.root;
+        if (low > 0 || up > 0) { R.position.y -= 0.14 * low; R.rotation.x -= 0.20 * up; R.updateMatrixWorld(true); }
+      };
+    },
+    async action(M, A, T, c) { await Z.brasscap.takes.rim.action(M, A, T, c); },
+  };
+
   // -------------------------------------------------------------- Sky Reach
   // Her body through the fall. The game has a dive and a board and nothing between them, and its dive shows the lens the
   // back of her head. So: the dive rolled over to the lens with the arms laid back, then a tuck in which she comes
@@ -62,7 +78,8 @@
   const flight = (g, way) => {
     const p = g.player, H1 = p.hero, rig = H1.rig, update = H1.update, root = rig.bone('root'), Q = root.quaternion.constructor, V = root.position.constructor, E = p.root.rotation.constructor;
     const eul = new E(), q = new Q(), tilt = new Q(), dive = new Q(), mid = new V(), a1 = new V(), b1 = new V(), up = new V(0, 1, 0), X = new V(1, 0, 0), from = new V(), to = new V(), P1 = new Q();
-    dive.setFromAxisAngle(X, 1.80).multiply(q.setFromAxisAngle(up, -0.95));
+    // out of the leap head first: rising, over the top, and down the way she falls
+    const FALL = [[16, 1.15], [23, 1.45], [30, 2.10], [38, 2.45], [46, 2.35]], aim = (f) => dive.setFromAxisAngle(X, window.LAP_PATH.line(FALL, Math.max(0, f))).multiply(q.setFromAxisAngle(up, -0.95));
     const pose = (set, k) => { if (k > 0) for (const [n, [x, y, z]] of Object.entries(set)) rig.bone(n).quaternion.slerp(q.setFromEuler(eul.set(x, y, z, 'YXZ')), k); };
     H1.update = function (dt, gait) {
       const f = now(), a = this.anim; if (f >= OUT + 2) { a.mode = 'board'; a.grounded = true; }
@@ -70,7 +87,7 @@
       const tuck = ease(OUT, OUT + 8, f), on = ease(OUT + 8, ON + 1, f);
       if (on < 1) { root.quaternion.slerp(q.identity(), 1 - on); pose(DIVE, 1 - on); pose(TUCK, tuck * (1 - on)); }
       // the whole body: turned about its middle, which goes from out in front to over the deck in one line
-      const body = p.bodyTilt, k = ease(OUT, ON - 1, f), B = p.boardMesh;
+      aim(f); const body = p.bodyTilt, k = ease(OUT, ON - 1, f), B = p.boardMesh;
       if (f < 60) { B.rotation.set(0, 0, 0); B.position.set(0, -0.06, 0); }
       tilt.copy(dive).slerp(B.quaternion, k); a1.set(0, 0.95, 0).applyQuaternion(dive).add(b1.set(0, 0.9, 0)); b1.set(0, 0.95, 0).applyQuaternion(B.quaternion); mid.copy(a1).lerp(b1, k); mid.y += 0.22 * Math.sin(Math.PI * k);
       body.quaternion.copy(tilt); body.position.copy(mid).sub(a1.set(0, 0.95, 0).applyQuaternion(tilt));
@@ -80,7 +97,7 @@
       p.root.updateMatrixWorld(true); const air = ease(OUT, ON, f), t = Math.max(0, f) / 30; rig.bone('chest').getWorldQuaternion(P1);
       ['sc1', 'sc2', 'sc3'].forEach((n, i) => {
         const flap = (0.10 + 0.10 * i) * Math.sin(t * 17 - i * 1.3), side = (0.06 + 0.08 * i) * Math.sin(t * 11 - i * 1.1);
-        to.set(-way[0] - way[1] * side, 0.85 - 0.65 * air + flap, -way[1] + way[0] * side).normalize().applyQuaternion(P1.clone().invert()); from.set(0, -0.04, -0.28).normalize();
+        to.set(-way[0] - way[1] * side, 1.25 - 1.05 * air + flap, -way[1] + way[0] * side).normalize().applyQuaternion(P1.clone().invert()); from.set(0, -0.04, -0.28).normalize();
         const b = rig.bone(n); b.quaternion.setFromUnitVectors(from, to); P1.multiply(b.quaternion);
       });
     };
@@ -135,9 +152,9 @@
       pin(W, (n) => { const t = Math.max(0, now()) / 30; n.position.set(94, -10.5 + 0.6 * Math.sin(t * 1.3), 151 - 7 * t); n.rotation.set(0.05 * Math.sin(t * 1.1), Math.PI, 0.05, 'YXZ'); });
       // through the breach Skimmer lies over towards the lens, near wing down and far wing up: his back is the picture, and
       // the rider stands clear on it. (Left alone he shows the lens his white belly, and the raised wing hides the boy.)
-      const fx = g.traversalFx, skim = fx.manta, boy = g.hero.root, roll = () => window.LAP_PATH.line([[0, 0], [20, 0.10], [40, 0.16], [56, 0.34], [70, 0.60], [84, 0.56], [100, 0.42], [130, 0.4]], Math.max(0, now())), E = skim.rotation.constructor, e1 = new E(), V = skim.position.constructor, v1 = new V();
-      pin(skim, (n) => { n.quaternion.setFromEuler(e1.set(-st.pitch, st.yaw, roll(), 'YXZ')); const k = ease(46, 66, now()); if (k > 0) { fx.wingR.rotation.z += (0.30 + 0.06 * Math.sin(now() * 0.2) - fx.wingR.rotation.z) * k; fx.wingL.rotation.z += (0.34 + 0.10 * Math.sin(now() * 0.2) - fx.wingL.rotation.z) * k; } });
-      pin(boy, (n) => { n.quaternion.setFromEuler(e1.set(-st.pitch * 0.3, st.yaw, roll() * 0.8, 'YXZ')); v1.set(0, SEAT, 0).applyQuaternion(n.quaternion); n.position.copy(st.pos).add(v1); });
+      const BIG = 0.86, fx = g.traversalFx, ray = window.LAP_SKIMMER(fx), beat = (f) => window.LAP_PATH.line([[0, 0.30], [26, 0.34], [38, 0.52], [66, 0.50], [78, 0.34], [90, 0.22], [130, 0.22]], f), skim = fx.manta, boy = g.hero.root, roll = () => window.LAP_PATH.line([[0, 0], [20, 0.10], [40, 0.16], [56, 0.34], [70, 0.60], [84, 0.56], [100, 0.42], [130, 0.4]], Math.max(0, now())), E = skim.rotation.constructor, e1 = new E(), V = skim.position.constructor, v1 = new V();
+      pin(skim, (n) => { n.quaternion.setFromEuler(e1.set(-st.pitch, st.yaw, roll(), 'YXZ')); n.scale.setScalar(BIG); const f = Math.max(0, now()), k = ease(46, 66, f); if (n.userData.at !== f) { n.userData.at = f; ray.move({ lift: [0.30 * k, -0.20 * k], beat: beat(f), t: f * 0.21 + 0.6 }); } });
+      pin(boy, (n) => { n.quaternion.setFromEuler(e1.set(-st.pitch * 0.3, st.yaw, roll() * 0.8, 'YXZ')); v1.set(0, SEAT * BIG, 0).applyQuaternion(n.quaternion); n.position.copy(st.pos).add(v1); });
       await M.secs(0.3);
     },
   };
@@ -150,6 +167,8 @@
       const g = a.g, w = unit([0.87, -0.5]), yaw = Math.atan2(...w), x0 = 166, z0 = -158, r = [-w[1], w[0]];
       a.progress('mq_stones'); a.clear(); a.clean(true); a.ride(x0, z0, yaw);
       person(g.cast.worn.body.root, ['hips', 'head', 'fore', 'hand', 'shin', 'foot']);
+      // blades in front of the hooves cut them to rags once the ground is blurred: the grass lies down under him, as the room lays it under its beasts
+      every(T, () => { const q = g.steed, y = g.steed.body.root.position.y; for (const d of [-0.5, 1.3]) g.world.push(q.x + w[0] * d + r[0] * -0.4, y, q.z + w[1] * d + r[1] * -0.4, 2.2, true); });
       const rig = g.rig, cy = yaw + Math.PI, s = g.steed, h = g.riding.herd, G = 12.5;
       for (const m of g.skyViews.bird.meshes) m.visible = false;
       a.stick({ moveY: 1, hold: ['sprint'] });
@@ -190,7 +209,7 @@
       b.update = function (dt) {
         const q = this.anim, keep = q.air, vy = q.vy, run = Math.max(0, Math.min(1, (q.speed - 5) / 4)), x = q.phase - 2.25, up = Math.max(0, Math.cos(x)) * run;
         q.phase -= q.speed * dt * (2.3 - 1.37); if (keep < 0.3) q.vy = -7 * Math.sin(x); q.air = Math.max(keep, 0.95 * up);
-        upd.call(this, dt); q.air = keep; q.vy = vy; if (keep < 0.3) { this.group.position.y += 0.32 * up; if (tr.riding) root.position.y += 0.32 * up; }
+        upd.call(this, dt); q.air = keep; q.vy = vy; if (keep < 0.3) { this.group.position.y += 0.10 * up; if (tr.riding) root.position.y += 0.10 * up; }
       };
       // the hill that walks the downs is far off on the other side today: his legs would stand between us and the light
       const hap = g.systems.find((q) => q && q.hillAtU); if (hap) { hap.hillAtU = (u, out) => out.set(-170, 0, 190 + (u % 1)); for (const l of hap.legs) { hap.hillPos.set(-170, 0, 190); hap.restSpot(l, 0, l.foot); l.foot.y = hap.groundY(l.foot.x, l.foot.z); l.t = -1; } }

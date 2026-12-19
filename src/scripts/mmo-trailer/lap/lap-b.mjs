@@ -13,7 +13,7 @@
 //     --only lap-5        one border, or with --takes one take (leap, reef, wild, charge)
 //     --frames 280-300    lap frames   --every 1   --sub 12   --out <dir> a try, beside the real ones
 //
-// lap-4 begins in Brasscap, whose rider lap-a.mjs records: run that first.
+// lap-4 begins in Brasscap: `vault` is the gallop lap-a.mjs records, with a leap at its end. Run that first.
 // One lens for the whole way, in lap frames (0 is film frame 1440): LENS.
 // Run it from the top of the repo.
 import { execFileSync } from 'node:child_process';
@@ -33,8 +33,9 @@ const all = !(o.takes || o.restyle || o.sheets || o.join || o.breath || o.clip),
 // ------------------------------------------------------------------ the lens
 const TALL = 1.75, AT = [216, 288, 360, 432]; // the lap frames on which the traveller is between two walls
 /** metres from the bottom of the picture to the top, and from the traveller's feet to the lens */
-const HIGH = [[192, 5.2], [226, 5.2], [246, 4.1], [256, 4.1], [274, 5.2], [298, 5.2], [316, 6.6], [328, 6.6], [346, 5.2], [442, 5.2], [462, 4.35], [498, 4.35], [526, 4.3], [552, 3.7], [590, 3.35]];
-const EYE = [[226, 1.3], [256, 1.1], [274, 0.95], [316, 0.9], [328, 0.9], [340, 0.62], [346, 0.62], [360, 1.15], [370, 1.15], [388, 1.3], [442, 1.3], [462, 1.45], [498, 1.45], [526, 1.4], [552, 1.1], [590, 0.95]];
+const HIGH = [[192, 5.2], [203, 5.2], [213, 4.6], [222, 3.5], [235, 3.5], [246, 4.1], [256, 4.1], [274, 5.2], [298, 5.2], [304, 5.6], [316, 6.8], [328, 6.8], [346, 5.2], [442, 5.2], [462, 4.35], [498, 4.35], [526, 4.3], [552, 3.7], [590, 3.35]];
+const EYE = [[200, 1.3], [213, 1.95], [221, 1.5], [232, 1.15], [256, 1.1], [274, 0.95], [316, 0.9], [328, 0.9], [340, 0.62], [346, 0.62], [360, 1.15], [370, 1.15], [388, 1.3], [442, 1.3], [462, 1.45], [498, 1.45], [526, 1.4], [552, 1.1], [590, 0.95]];
+const FALL = [[212, 0.02], [217, 0.06], [224, 0.42], [231, 0.72], [238, 0.80]]; // the same for `leap` alone: she comes in over our heads where the horse was, and falls through the picture
 const LENS = {
   fov: 32, up: 0.5, at: [[504, 0.465], [548, 0.38], [590, 0.36]],
   ahead: [[192, 24], ...AT.flatMap((b, i) => [[b + 10, 24], [b + 28, 40], ...(i < 3 ? [[b + 40, 40], [b + 58, 24]] : [])])],
@@ -45,15 +46,17 @@ const shift = (keys, by) => (Array.isArray(keys) ? keys.map(([f, v]) => [f - by,
 // ----------------------------------------------------------------- the takes
 // start: the lap frame on which the take begins; speed: the game's clock against the film's, in lap frames
 const TAKES = {
+  vault: { in: 'lap-4-vault', zone: 'brasscap', start: 118, frames: 134, cross: 216, jump: 203 }, // lap-a.mjs's gallop once more, from its own first frame
   leap: { in: 'lap-4-sky-reach', zone: 'sky-reach', start: 192, frames: 120, cross: 216, speed: [[270, 1], [281, 0.42], [295, 0.42], [305, 1]] },
   reef: { in: 'lap-5-driftwood', zone: 'driftwood', start: 264, frames: 120, cross: 288 },
   wild: { in: 'lap-6-nalati', zone: 'nalati', start: 336, frames: 120, cross: 360 },
   charge: { in: 'lap-7-mossgate', zone: 'mossgate', start: 408, frames: END + BREATH + 2 - 408, cross: 432 },
 };
-const table = {}; new Function('window', text(join(HERE, '../layers/page/rooms.js')) + '\n' + src('zones-b.js'))(table); // the ways are written where the takes are
+new Function(src('path.js'))(); const table = {}; new Function('window', text(join(HERE, '../layers/page/rooms.js')) + '\n' + src('zones-b.js'))(table); // the ways are written where the takes are
 const sheetOf = (name) => {
-  const { in: _, start, cross, speed, ...t } = TAKES[name], z = table.MMO_ZONES[t.zone].takes[name];
-  return { ...t, base: name, defs: 'zones-b.js', way: z.way, soft: z.soft, tall: TALL, start, cross: cross - start, edge: { at: [0, 0, 0], dir: [0, -1] }, ...(speed && { speed: shift(speed, start) }), lens: Object.fromEntries(Object.entries(LENS).map(([k, v]) => [k, shift(v, start)])) };
+  const { in: _, start, cross, speed, jump, ...t } = TAKES[name], z = table.MMO_ZONES[t.zone].takes[name], rim = name === 'vault' && json(join(HERE, 'borders/lap-3-brasscap.json')).takes.rim;
+  const own = name === 'leap' ? { ...LENS, rise: [...FALL, ...EYE.filter(([f]) => f > 238)].map(([f, v]) => [f, v - TALL / 2]) } : LENS;
+  return { ...(rim && { from: rim.from, bones: rim.bones, pace: rim.pace.map(([f, v]) => [f + rim.start - start, v]), jump: jump - start }), ...t, base: name, defs: rim ? ['zones-a.js', 'zones-b.js'] : name === 'reef' ? ['skimmer.js', 'zones-b.js'] : 'zones-b.js', way: rim ? rim.way : z.way, soft: z.soft, tall: TALL, start, cross: cross - start, edge: { at: [0, 0, 0], dir: [0, -1] }, ...(speed && { speed: shift(speed, start) }), lens: Object.fromEntries(Object.entries(own).map(([k, v]) => [k, shift(v, start)])) };
 };
 const folder = (name) => join(LAP, TAKES[name].in, name);
 
@@ -63,15 +66,14 @@ const touch = (dir, way, cross, at, [front, back]) => {
   const F = json(join(dir, 'take.json')).frames, l = Math.hypot(...way), x = (p) => ((p[0] - F[cross].world[0]) * way[0] + (p[2] - F[cross].world[2]) * way[1]) / l, ends = F.map((f) => { const b = [f.world, ...Object.values(f.bones ?? {})].map(x); return [Math.max(...b) + front, Math.min(...b) - back]; });
   return [ends.findIndex((e) => e[0] >= at), ends.findIndex((e) => e[1] > at)];
 };
-const REACH = { rim: [1.2, 1.1], leap: [0.3, 0.3], reef: [1.3, 1.6], wild: [1.2, 1.1], charge: [0.9, 0.8] };
+const REACH = { vault: [1.2, 1.1], leap: [0.3, 0.3], reef: [1.3, 1.6], wild: [1.2, 1.1], charge: [0.9, 0.8] };
 const SEA = { lift: 1.3, risen: [[300, 0], [312, 1], [336, 1], [344, 0]] }; // under the water a rider in his own colours is nearly as pale as the sand
 const MID = 72; // every sheet counts its own frames: the traveller is between the walls on this one
 const old = (name, at) => { // a take as the world that is left
-  if (name !== 'rim') { const s = sheetOf(name); return { dir: folder(name), start: s.start, sheet: { ...s, cross: at - s.start } }; }
-  const s = json(join(HERE, 'borders/lap-3-brasscap.json')).takes.rim; return { dir: join(LAP, 'lap-3-brasscap/rim'), start: s.start, sheet: { ...s, cross: at - s.start } };
+  const s = sheetOf(name); return { dir: folder(name), start: s.start, sheet: { ...s, cross: at - s.start } };
 };
 const BORDERS = {
-  'lap-4-sky-reach': { from: 'rim', to: 'leap', at: 216, turn: -1.5, enter: [191, 199], range: [192, 251], tints: [[1, 0.6, 0.42], [0.82, 0.72, 1]], power: 0.6, oldWorld: { clear: 30, haze: [0.30, 0.10, 0.14] }, newWorld: { clear: 1e5 },
+  'lap-4-sky-reach': { from: 'vault', to: 'leap', at: 216, turn: -1.5, hop: true, air: [[215, 0], [219, 0.8], [226, 1], [234, 0.7], [242, 0]], after: ['air.js'], enter: [191, 199], drawn: [214, 225], range: [192, 251], tints: [[1, 0.6, 0.42], [0.82, 0.72, 1]], power: 0.6, oldWorld: { clear: 30, haze: [0.30, 0.10, 0.14] }, newWorld: { clear: 1e5 },
     spill: [{ wall: 0, from: -12, to: 5, n: 380, tints: [[1, 0.9, 0.72], [1, 1, 1], [1, 0.78, 0.5]], up: [-1.6, 4.2], v: [-15, -7], lift: [0.2, 2.6], side: 1.6, fall: -0.6, drag: 0.8, life: [10, 22], size: [0.7, 1.7], bright: 0.9, trail: 2.4 }] }, // the wind off the rim
   'lap-5-driftwood': { from: 'leap', to: 'reef', at: 288, range: [252, 323], tints: [[0.35, 0.82, 1], [0.2, 0.74, 0.95]], oldWorld: { clear: 5.5, haze: [0.16, 0.13, 0.30] }, newWorld: { clear: 1e5, ...SEA }, fall: 14, turn: -2, drawn: [288, 299], after: ['water.js'], // the old sky is gone by the time the lens is under
     spill: [{ wall: 0, from: -10, to: 6, n: 1500, tints: [[0.75, 0.95, 1], [1, 1, 1], [0.45, 0.85, 1]], up: [-1.6, 2.6], v: [-10, -2], lift: [0.8, 6], side: 2.6, fall: 9, drag: 1, life: [12, 30], size: [3, 9], bright: 2.6, trail: 0.45 }, // the sea comes through first, as spray
@@ -82,12 +84,15 @@ const BORDERS = {
     spill: [{ wall: 0, from: -14, to: 6, n: 1000, tints: [[1, 0.42, 0.68], [1, 0.62, 0.82], [1, 0.82, 0.35], [0.75, 0.55, 1]], up: [0, 3.2], v: [-8, -2.5], lift: [0.1, 1.8], side: 2, fall: 0.9, drag: 1, life: [16, 38], size: [3.5, 9], bright: 2, trail: 0.35 }, // petals
       { wall: 1, from: -6, to: 10, n: 700, tints: [[1, 0.42, 0.68], [1, 0.62, 0.82], [1, 0.82, 0.35]], up: [0, 3], v: [-4, 5], lift: [0.2, 2], side: 2, fall: 0.9, drag: 1, life: [16, 34], size: [3.5, 8], bright: 1.8, trail: 0.35 }] },
 };
+/** how far over the old ground a take's hero is: one lens height over it for both of them, whatever each does */
+const hops = (name) => { const s = TAKES[name], eye = globalThis.LAP_PATH.line; return json(join(folder(name), 'camera-border.json')).frames.map((c, i) => (i + s.start < 200 ? 0 : eye(EYE, i + s.start) - c.p[1])); };
 const sheet = (name) => {
   const B = BORDERS[name], O = old(B.from, B.at), N = sheetOf(B.to), by = MID - B.at, f = (n) => n + by, own = (w) => (w.risen ? { ...w, risen: shift(w.risen, -by) } : w), on = B.walls ?? [-2, 2]; // where the walls stand, in metres from the middle
   const w = [touch(O.dir, O.sheet.way, O.sheet.cross, on[0], REACH[B.from]).map((n) => f(n + O.start)), touch(folder(B.to), N.way, N.cross, on[1], REACH[B.to]).map((n) => f(n + N.start))], last = w[1][1];
   return {
     about: `${O.sheet.zone} into ${N.zone}: ${MID} is lap frame ${B.at}. Written by lap-b.mjs.`, hit: w[0][0], half: MID, mid: MID + (B.turn ?? 0), through: last, sparkGone: last + 14, shutter: B.shutter ?? 0.5, startsAt: 1440 - by, lit: [[w[0][0], 0], [w[0][0] + 4, 1], [last, 1], [last + 14, 0]], ...(B.fall && { fall: B.fall }),
-    takes: { [B.from]: { ...O.sheet, start: f(O.start) }, [B.to]: { ...N, start: f(N.start) } }, camera: [B.from, B.to],
+    ...(B.air && { air: shift(B.air, -by) }),
+    takes: { [B.from]: { ...O.sheet, start: f(O.start) }, [B.to]: { ...N, start: f(N.start) }, ...(B.hop && Object.fromEntries([[B.from, { ...O.sheet, start: f(O.start), hop: hops(B.from) }], [B.to, { ...N, start: f(N.start), hop: hops(B.to) }]])) }, camera: [B.from, B.to],
     worlds: [{ take: B.from, body: B.from, as: 'played', ground: false, ...own(B.oldWorld) }, { strip: 'air', body: [B.from, B.to], as: 'light', ground: false, change: B.change ?? 4 }, { take: B.to, body: B.to, as: 'played', ground: false, ...own(B.newWorld) }],
     walls: w.map(([hit, through], i) => ({ at: on[i], hit, through, height: 400, drawn: B.drawn ? B.drawn.map(f) : [last + 1, last + 14], ...(B.enter && { enter: B.enter.map(f) }), tint: B.tints[i], power: B.power ?? 0.85 })),
     sunlight: [0, 0, 0], noBack: [1], ring: 0.2, near: 3, flash: 0.45, spill: B.spill.map(({ wall, from, to, ...s }) => ({ ...s, wall, from: w[wall][0] + from, to: w[wall][1] + to })),

@@ -50,7 +50,7 @@ void main(){ vec2 p=uv*AS; float t=smoothstep(.04,.96,uT), m=mix(uMetre[0],uMetr
   /** a rider's joints in the border's own space, on frame i of a take */
   const joints = (t, i) => {
     const F = t.frames[i], l = Math.hypot(...t.way), w = t.way.map((v) => v / l), o = t.frames[t.cross].world, own = (p) => [(p[0] - o[0]) * w[0] + (p[2] - o[2]) * w[1], p[1] - F.world[1], -(p[0] - o[0]) * w[1] + (p[2] - o[2]) * w[0]];
-    if (F.person) return Object.fromEntries(Object.entries(F.person).map(([k, v]) => [k, own(v)]));
+    if (F.person) { const up = hop(t, i); return Object.fromEntries(Object.entries(F.person).map(([k, v]) => { const p = own(v); p[1] += up; return [k, p]; })); }
     const b = F.bones; if (b.footL && b.footR && b.chest) { // no more than chest, head, hands and feet (border-1's hunter): the joints between them, a little bent
       const mid = (p, q, k, ahead = 0, down = 0) => p.map((v, i) => v + (q[i] - v) * k + (i === 0 ? ahead : i === 1 ? -down : 0)), up = mid(b.chest, b.head, 0.6), hip = mid(b.chest, b.head, -0.75);
       return { hips: hip, neck: up, head: mid(b.chest, b.head, 1.25), handL: b.handL, handR: b.handR, elbowL: mid(up, b.handL, 0.5, -0.05, 0.1), elbowR: mid(up, b.handR, 0.5, -0.05, 0.1), kneeL: mid(hip, b.footL, 0.5, 0.12), kneeR: mid(hip, b.footR, 0.5, 0.12), footL: b.footL, footR: b.footR };
@@ -60,7 +60,7 @@ void main(){ vec2 p=uv*AS; float t=smoothstep(.04,.96,uT), m=mix(uMetre[0],uMetr
   };
   const spot = (t, f, cam, onScreen) => { const i = Math.max(0, Math.min(t.frames.length - 1, f - t.start)), J = joints(t, i), P = JOINTS.map((n) => onScreen(cam, J[n]) ?? [0.5, 0.5, 8]); return { at: P.flatMap((p) => [p[0] * W / H, p[1]]), metre: 1 / 2 / cam.tan[1] / P[at('hips')][2] * (t.size ?? 1), chest: t.frames[i].chest }; };
   /** how far what they ride stands out from the rider, metres; and the change itself: page/border.js eases it, here it runs evenly */
-  const REACH = { hunter: 0.8, wire: 1.4, razor: 0.9, rim: 1.9, leap: 0.7, reef: 3, wild: 1.9, charge: 1.1 }, even = (o, f, S) => Math.max(0, Math.min(1, (f - S.mid) / (o.w.change ?? 5) / 2 + 0.5));
+  const REACH = { hunter: 0.8, wire: 1.4, razor: 0.9, rim: 1.9, vault: 1.9, leap: 0.7, reef: 3, wild: 1.9, charge: 1.1 }, even = (o, f, S) => Math.max(0, Math.min(1, (f - S.mid) / (o.w.change ?? 5) / 2 + 0.5));
   // the parts of him still in the old world, and already in the new, go and come with the rest
   const CUT = (text) => graft(text, [['uniform vec2 uRes; out vec4 o;', `uniform vec2 uRes; out vec4 o; uniform vec2 uStand[11]; uniform vec3 uLimb[10]; uniform float uScale,uKeep;${SHAPE}`], ['o=vec4(c,a); }', 'if(uKeep<90.) a*=1.-smoothstep(uKeep-.10,uKeep+.02,outside(uv*AS,uStand,uScale,.27)+ragged(uv*AS)); o=vec4(c,a); }']]);
   const kept = ({ o, f, S, cam, onScreen, takes }) => {
@@ -75,7 +75,10 @@ void main(){ vec2 p=uv*AS; float t=smoothstep(.04,.96,uT), m=mix(uMetre[0],uMetr
   /** wall.enter [from, to]  frames over which the world behind it slides in at the picture's right side, as far as straight aside. -9: all of it is there */
   const enter = (S, f, cam) => S.walls.map(({ enter: e }) => { if (!e || f >= e[1]) return -9; const back = cam.axes[2], right = Math.atan2(Math.abs(back[2]), back[0]) + Math.atan(cam.tan[0]) * 1.02, k = Math.max(0, (f - e[0]) / (e[1] - e[0])); return right + (Math.PI / 2 - 0.004 - right) * k; });
   const join = C.join; C.join = (text, S) => (S.walls.some((w) => w.enter) ? graft(join(text, S), [['uniform vec3 uTint[W];', 'uniform vec3 uTint[W]; uniform float uEnter[W];'], ['if(cov<.999){ vec3 w=relight', 'cov*=smoothstep(-.0015,.0015,atan(abs(D.z),-D.x)-uEnter[k]); if(cov<.999){ vec3 w=relight']]) : join(text, S));
-  const border = C.border; globalThis.LAP_FORM = { uniforms, heart, kept, CUT, enter };
+  /** take.hop: how far over the old ground a hero is, metres, for each of its frames. The walls stand on that ground, and not at the feet of one who leaps */
+  const hop = (s, i) => { if (!s.hop) return 0; const k = Math.max(0, Math.min(s.hop.length - 1.001, i)), n = Math.floor(k); return s.hop[n] + (s.hop[n + 1] - s.hop[n]) * (k - n); };
+  const over = (s, at) => (i) => { const c = at(i); c.eye[1] += hop(s, i); return c; };
+  const border = C.border; globalThis.LAP_FORM = { uniforms, heart, kept, CUT, enter, hop, over };
   C.MORPH = MORPH;
-  C.border = (text) => graft(border(text), [['uHeight: S.walls.map(', 'uEnter: LAP_FORM.enter(S, f, cam), uHeight: S.walls.map('], ['cut: program(VERT, G.CUT)', 'cut: program(VERT, LAP_FORM.CUT(G.CUT))'], ['run(P.cut, { tPlayed: o.body, tMask: o.mask, uRes: res }', 'run(P.cut, { tPlayed: o.body, tMask: o.mask, uRes: res, ...LAP_FORM.kept({ o, f, S, cam, onScreen, takes }) }'], ['uT: o.change, uRes: res,', 'uT: o.change, ...LAP_FORM.uniforms({ o, f, S, cam, onScreen, takes }), uRes: res,'], ['const heart = [...hero.chest, hero.off], d = [(hero.chest[0] * 2 - 1) * cam.tan[0], (1 - hero.chest[1] * 2) * cam.tan[1], -1]', 'const chest = LAP_FORM.heart({ worlds, hero, f, S, takes }), heart = [...chest, hero.off], d = [(chest[0] * 2 - 1) * cam.tan[0], (1 - chest[1] * 2) * cam.tan[1], -1]']]);
+  C.border = (text) => graft(border(text), [['p[1] - m.frames[i].world[1], -(p[0]', 'p[1] - m.frames[i].world[1] + LAP_FORM.hop(s, i), -(p[0]'], ['cams.push({ at: track(c, c.at, c.dir), start', 'cams.push({ at: LAP_FORM.over(S.takes[name], track(c, c.at, c.dir)), start'], ['uHeight: S.walls.map(', 'uEnter: LAP_FORM.enter(S, f, cam), uHeight: S.walls.map('], ['cut: program(VERT, G.CUT)', 'cut: program(VERT, LAP_FORM.CUT(G.CUT))'], ['run(P.cut, { tPlayed: o.body, tMask: o.mask, uRes: res }', 'run(P.cut, { tPlayed: o.body, tMask: o.mask, uRes: res, ...LAP_FORM.kept({ o, f, S, cam, onScreen, takes }) }'], ['uT: o.change, uRes: res,', 'uT: o.change, ...LAP_FORM.uniforms({ o, f, S, cam, onScreen, takes }), uRes: res,'], ['const heart = [...hero.chest, hero.off], d = [(hero.chest[0] * 2 - 1) * cam.tan[0], (1 - hero.chest[1] * 2) * cam.tan[1], -1]', 'const chest = LAP_FORM.heart({ worlds, hero, f, S, takes }), heart = [...chest, hero.off], d = [(chest[0] * 2 - 1) * cam.tan[0], (1 - chest[1] * 2) * cam.tan[1], -1]']]);
 })();
