@@ -179,6 +179,6 @@ steps for the other seven rooms are at the end of `retire-brief.md`,
 with what differs in each written down, so no lane finds it twice.
 
 All eight rooms hold one trailer and one command that remakes it, and
-showcase.wildshard.io plays them. Five approved masters bring their card
+showcase.wildshard.io plays them. Six approved masters bring their card
 up one frame early, so a 26 s loop flashed it; those loops end a frame
 sooner. Nine Dragon's pin stayed put, as its V2 is half built.
