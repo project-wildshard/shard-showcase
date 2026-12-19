@@ -1,0 +1,8 @@
+{
+  "film": 1836,
+  "clips": [
+    { "zone": "cratefall", "take": "fist", "in": 0, "frames": 36 },
+    { "zone": "signal-dunes", "take": "climb", "in": 0, "frames": 54 },
+    { "zone": "nalati", "take": "joust", "in": 0, "frames": 36 }
+  ]
+}
