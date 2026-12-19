@@ -1,3 +1,4 @@
+import {buildStudyEntry} from './room-study-entries.mjs';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {buildStudyCeiling} from './room-study-ceilings.mjs';
 import {texture, hash, noise} from './materials.mjs';
@@ -74,17 +75,7 @@ export function buildStudyLayout(T, room, p, i){
  b('Front left wall',1.66,2.60,.13,-1.365,1.30,2.20,wall);
  b('Front right wall',1.66,2.60,.13,1.365,1.30,2.20,wall);
  b('Front doorway header',1.08,.53,.13,0,2.335,2.20,wall);
- for(const x of [-.53,.53])b('Veneered doorway jamb',.043,2.083,.23,x,1.045,2.19,trim);
- const door=new T.Group();door.position.set(-.51,0,2.14);door.rotation.y=1.76;room.add(door);
- b('Slab door',.96,2.04,.045,.482,1.03,0,wood,door,.010);
- b('Recessed grain panel',.79,1.75,.015,.483,1.05,.025,trim,door,.006);
- b('Hall return wall',1.66,2.59,.12,-.01,1.296,2.96,mat(i===2?0xbeb2bc:0xa89584));
- b('Hall closet recessed panel',.53,1.99,.024,.16,1.00,2.89,wood,room,.010);
- b('Hall wood floor',1.62,.040,.78,0,-.020,2.57,trim);
- for(const x of [-.75,.75])b('Hall side reveal',.081,2.60,.82,x,1.304,2.58,wall);
- b('Hall threshold',1.06,.012,.052,0,.006,2.198,white);
- b('Steel lever plate',.044,.139,.016,.885,.98,.034,rail,door,.003);
- b('L-shaped door handle',.124,.022,.043,.841,.993,.073,rail,door,.007);
+ buildStudyEntry(T,room,i,{mat,b,post,solid,wood,trim,wall,rail,white,hash});
  // Each room looks onto its own neighborhood through a different assembly.
  // The surrounding wall aperture is a common dimension for matched cameras.
  const skins=[
@@ -506,8 +497,6 @@ export function buildStudyLayout(T, room, p, i){
  const entryZ=2.132,edgeWood=mat(i===0?0x473834:i===1?0xb48258:i===2?0x8a7a83:0x775238,.78,{map:woodTex});
  const paper=mat(i===3?0xf3e2af:0xdfd4b7,.98),pin=mat(i===0?0xc86453:i===1?0x396555:0x675889,.68);
  for(const x of [-1.365,1.365])b('Room-facing baseboard behind entry',1.59,.083,.019,x,.045,entryZ-.017,trim);
- for(const x of [-.547,.547])b('Trim return around doorway reveal',.046,2.118,.040,x,1.055,entryZ-.006,edgeWood,room,.004);
- b('Horizontal door casing',1.15,.067,.046,0,2.127,entryZ-.006,edgeWood,room,.005);
  b('Switchplate beside entrance',.075,.116,.018,.68,1.144,entryZ-.011,white,room,.003);
  b('Single narrow light switch rocker',.026,.043,.009,.68,1.144,entryZ-.025,rail,room,.002);
  const wardrobe=(label,w,h,y,type)=>{
