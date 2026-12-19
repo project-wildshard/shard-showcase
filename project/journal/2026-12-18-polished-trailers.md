@@ -154,3 +154,7 @@ mannequin while a Finback swims through his legs. Round three.
 Driftwood passed: 6, 6, 7.5, 8. Its last frame was a starved keyframe,
 smeared, and players hold on the last frame, so it was left off. Only
 Signal Dunes is still short of 8.
+
+Signal Dunes passed, so all eight are at a blind 8. It took 27 reviews.
+The lanes over-scored themselves nearly every time; a stranger with a
+list of fixed anchors did not. Next is Jake's own eye (PT9).

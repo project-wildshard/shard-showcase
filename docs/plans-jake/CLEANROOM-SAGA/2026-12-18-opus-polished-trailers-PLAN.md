@@ -3,9 +3,9 @@
 > Written by: Claude
 
 > **State:** in progress, 2026-12-18. Jake asked for the work (A55)
-> and answered its four picks the same day. PT0 is built. PT1-PT4
-> (Driftwood, Cratefall, Brasscap, Sky Reach) are in lanes; PT5-PT8
-> follow as those land. Coordinator: this session (Opus).
+> and answered its four picks the same day. PT0-PT8 are built: all
+> eight cuts passed a blind review at 8/10. Only PT9 is open, waiting on
+> Jake to watch them. Coordinator: this session (Opus).
 >
 > Ask: A55.
 
@@ -81,7 +81,7 @@ Each room row (PT1-PT8) is one lane, with
 | PT5 | Nalati, `nalati-clean-room`, `nalati`. | room cut on origin main, `review.mjs` green, B1-B30 pass in its `TRAILER-30.md`, blind review >= 8/10 | done (2026-12-18): `0766363`, blind review 3 8/10 (`blind/nalati-r3.md`) |
 | PT6 | Pine Hollow, `pine-hollow-clean-room`, `pine-hollow`. | room cut on origin main, `review.mjs` green, B1-B30 pass in its `TRAILER-30.md`, blind review >= 8/10 | done (2026-12-18): `3fe33a9`, blind review 5 8/10 (`blind/pine-hollow-r5.md`) |
 | PT7 | Mossgate, `mossgate-clean-room`, `mossgate`. | room cut on origin main, `review.mjs` green, B1-B30 pass in its `TRAILER-30.md`, blind review >= 8/10 | done (2026-12-18): `0b5036e`, blind review 3 8/10 (`blind/mossgate-r3.md`) |
-| PT8 | Signal Dunes, `signal-dunes-clean-room`, `signal-dunes`. | room cut on origin main, `review.mjs` green, B1-B30 pass in its `TRAILER-30.md`, blind review >= 8/10 | open: round 3 shipped `1742310`, blind review 3 running |
+| PT8 | Signal Dunes, `signal-dunes-clean-room`, `signal-dunes`. | room cut on origin main, `review.mjs` green, B1-B30 pass in its `TRAILER-30.md`, blind review >= 8/10 | done (2026-12-18): `1742310`, blind review 3 8/10 (`blind/signal-dunes-r3.md`) |
 | PT9 | Jake watches all eight; his notes become fixes in the same lanes; then each room's old trailers are retired, one commit per room (README lists, `floors.json`). | Jake approves each cut and the old cuts are gone from each room's origin main. | waiting on Jake |
 
 Load: four lanes at once (each with at most two browsers), plus one
