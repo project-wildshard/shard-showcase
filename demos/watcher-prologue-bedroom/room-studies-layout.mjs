@@ -1,5 +1,5 @@
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
-import {texture, illustration, hash} from './materials.mjs';
+import {texture, illustration, hash, noise} from './materials.mjs';
 import {buildBed} from './bed.mjs';
 import {buildStudy} from './study.mjs';
 import {buildDressing} from './dressing.mjs';
@@ -16,28 +16,54 @@ export function buildStudyLayout(T, room, p, i){
   const q=vec(...a),v=vec(...c),d=v.clone().sub(q),h=d.length(),center=q.clone().addScaledVector(d,.5);
   const o=solid(name,new T.CylinderGeometry(r,r,h,9),m,...center.toArray(),parent);o.quaternion.setFromUnitVectors(vec(0,1,0),d.normalize());return o;
  };
- const woodTex=texture('oak',256),woodFloor=woodTex.clone();woodFloor.needsUpdate=true;
- const colored=(hex,amount)=>new T.Color(hex).multiplyScalar(amount);
+ const canvas=(n,fn)=>{
+  const c=document.createElement('canvas');c.width=c.height=n;
+  const ctx=c.getContext('2d'),pixels=ctx.createImageData(n,n);
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+   const g=fn(x/n,y/n);const k=4*(x+y*n);
+   pixels.data[k]=pixels.data[k+1]=pixels.data[k+2]=g;pixels.data[k+3]=255;
+  }
+  ctx.putImageData(pixels,0,0);
+  const t=new T.CanvasTexture(c);t.anisotropy=8;return t;
+ };
+ const relative=(hex,amount)=>new T.Color(hex).multiplyScalar(amount);
+ const oakColor=()=>canvas(256,(u,v)=>{
+  const knot=Math.exp(-((u-.63)**2*106+(v-.48)**2*38));
+  const warped=v+.016*Math.sin(u*11)+.046*knot;
+  const stripe=noise(u*3.2,warped*54);
+  const pores=Math.pow(noise(u*23,warped*156),6);
+  return 205+28*stripe-37*pores+9*Math.sin(warped*188+noise(u*3,warped*24)*2);
+ });
+ const woodTex=i===1?oakColor():texture('oak',256),woodFloor=woodTex.clone();woodFloor.needsUpdate=true;
+ if(i===1)woodFloor.colorSpace=woodTex.colorSpace=T.SRGBColorSpace;
+ const woodBump=i===1?canvas(128,(u,v)=>136+48*noise(u*6,v*72)+23*noise(u*45,v*117)):null;
  const honey=new T.Color(p.wood).lerp(new T.Color(0xe8c49a),i===1?.21:.30);
- const wood=mat(honey,.66,{map:woodTex});
- const trim=mat(colored(p.wood,.72),.72,{map:woodTex});
- const wall=mat(p.wall,.94,{map:texture('wall',256)});
- const floorMat=Array.from({length:11},(_,j)=>mat(colored(honey,.69+j*.026),.74,{map:woodFloor}));
+ const wood=mat(honey,i===1?.63:.74,{map:i===3?null:woodTex,bumpMap:woodBump,bumpScale:.009});
+ const trim=mat(relative(p.wood,.72),.72,{map:i===3?null:woodTex});
+ const wall=mat(p.wall,.94,{map:i===0||i===3?null:texture('wall',256)});
+ const floorTone=[0x9c735d,0xc69a68,0xd6c1a5,0xbb8153][i];
+ const floorMat=Array.from({length:11},(_,j)=>mat(relative(floorTone,[.83,.76,.88,.78][i]+j*[.032,.040,.020,.040][i]),
+  [.61,.68,.86,.92][i],{map:i===3?null:woodFloor,bumpMap:woodBump,bumpScale:.006}));
  const rail=mat(p.metal,.54,{metalness:.31}),white=mat(0xd9d4bf,.72);
  const glass=new T.MeshBasicMaterial({color:0xbfd8e9,opacity:.027,transparent:true,depthWrite:false,side:T.DoubleSide});
  b('Floor structure',4.43,.13,4.50,0,-.087,0,trim);
- const step=.154;
- for(let a=0;a<28;a++){
+ const count=[34,19,26,13][i],step=4.38/count;
+ for(let a=0;a<count;a++){
   let z=-2.20,j=0;
-  while(z<2.20-.001){
-   const len=Math.min(2.20-z,.58+1.09*hash(a,j));
-   const o=b('Floorboard',step-.0014,.019,len-.0014,-2.143+step*(a+.5),-.010,z+len*.5,floorMat[Math.floor(hash(a+60,j)*11)]);
+  while(z<2.20-.003){
+   const len=Math.min(2.20-z,[.66,1.15,.46,1.62][i]+[.94,1.15,.82,1.24][i]*hash(a,j));
+   const g=hash(a+60,j),o=b('Floorboard',step-.0015,.019,Math.max(.001,len-.002),-2.19+step*(a+.5),-.010,z+len*.5,floorMat[Math.floor(g*11)]);
    o.castShadow=false;z+=len;j++;
   }
  }
  for(const x of [-2.20,2.20]){
   b('Full-depth interior side wall',.116,2.60,4.55,x,1.30,-.015,wall);
   b('Ash skirting',.021,.090,4.36,x*.972,.047,-.015,trim);
+  if(i===2){
+   const face=mat(0xd6cddb,.97),railMat=mat(0xe6dfe5,.83);
+   b('Lavender lower plaster panel',.009,.67,4.34,x*.972,.391,-.015,face);
+   b('Rounded birch dado cap',.028,.046,4.34,x*.969,.739,-.015,railMat,room,.009);
+  }
  }
  b('Rear sill wall',4.42,.87,.13,0,.435,-2.22,wall);
  b('Rear window header',4.42,.19,.13,0,2.505,-2.22,wall);
@@ -406,7 +432,7 @@ export function buildStudyLayout(T, room, p, i){
  const rw=i===2?1.28:1.05,rd=i===2?2.46:2.28;
  const rug=new T.Mesh(new RoundedBoxGeometry(rw,.017,rd,2,.007),mat(0xffffff,.99,{map:rugTex,bumpMap:fabric,bumpScale:.001}));
  rug.name='Handwoven floor runner';rug.position.set(-.25,.010,.20);rug.receiveShadow=true;room.add(rug);
- const hem=mat(colored(p.rug,.80),.94),fringe=mat(colored(p.rug,1.27),.94);
+ const hem=mat(relative(p.rug,.80),.94),fringe=mat(relative(p.rug,1.27),.94);
  for(const z of [.20-rd*.5,.20+rd*.5]){
   b('Bound end of rug',rw-.006,.012,.026,-.25,.010,z,hem,room,.002);
   if(i!==0)for(let j=0;j<23;j++){

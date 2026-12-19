@@ -9,18 +9,23 @@ try{
  const page=await browser.newPage({viewport:{width:1280,height:800}});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error'&&!m.text().includes('404'))errors.push(m.text());});
  await page.goto(base+'?clean&qa');await page.waitForFunction(()=>window.watcherRooms?.state().frame>0,null,{timeout:90000});
- let prior=0;const angles=['entrance','desk','window','reverse'];
+ let prior=0;const pipelines=new Set();const angles=['entrance','desk','window','reverse'];
  for(let i=0;i<4;i++){
   for(const v of angles){
    await page.evaluate(([i,v])=>{const s=window.watcherRooms;s.choose(i);s.spot(v);},[i,v]);
    await page.waitForFunction(f=>window.watcherRooms.state().frame>f,prior,{timeout:90000});
    const st=await page.evaluate(()=>window.watcherRooms.state());
    assert.equal(st.index,i);assert.equal(st.view,v);assert(st.roomMeshes>100);assert(st.exteriorMeshes>=20);
-   prior=st.frame;
+   pipelines.add(st.pipeline);prior=st.frame;
    await page.screenshot({path:out+'/'+(i+1)+'-'+v+'.jpg',type:'jpeg',quality:94});
    console.log(i+1,v,st.roomMeshes,st.exteriorMeshes,st.frame);
   }
  }
+ assert.equal(pipelines.size,4);
+ await page.evaluate(()=>document.querySelector('[data-mono]').click());
+ assert.equal(await page.locator('#stage canvas').evaluate(e=>getComputedStyle(e).filter),'grayscale(1)');
+ await page.evaluate(()=>document.querySelector('[data-mono]').click());
+ assert.equal(await page.locator('#stage canvas').evaluate(e=>getComputedStyle(e).filter),'none');
  // Exercise the UI camera with actual keyboard input, not a rotation or a
  // programmatic change of view. The world points and the angle must stay fixed.
  await page.evaluate(()=>{const s=window.watcherRooms;s.choose(3);s.spot('window');});

@@ -4,6 +4,7 @@ import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
 import {GTAOPass} from 'three/addons/postprocessing/GTAOPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {lookPipelines,lightMaterials,addGlow} from './room-study-pipelines.mjs';
 import {addMorningDepth} from './room-studies-sun.mjs';
 import {buildStudyLayout} from './room-studies-layout.mjs';
 import {buildStyle as urban} from './style-urban.mjs';
@@ -20,7 +21,7 @@ const cam=new T.PerspectiveCamera(55,1,.038,138);
 const pm=new T.PMREMGenerator(renderer),studio=new RoomEnvironment(),env=pm.fromScene(studio,.13);studio.dispose();pm.dispose();
 const scenes=[];
 const composite=new EffectComposer(renderer),output=new OutputPass();
-let cameraPass=null,contactPass=null;
+let cameraPass=null,contactPass=null,glowPass=null;
 const title=['Urban indigo','Warm crafted oak','Lavender daylight','Bold amber cel'];
 const entries=[urban,crafted,lavender,cel];
 const palettes=[
@@ -37,28 +38,6 @@ const cams={
 };
 const rng=seed=>{let n=Math.sin(seed*127.1+19.19)*43758.5453;return n-Math.floor(n);};
 function material(color,roughness=.8){return new T.MeshStandardMaterial({color,roughness});}
-function shade(root,strength,index){
- const done=new Set(),[sA,sB,sC]=index===3?[.14,.45,.72]:[.16,.49,.79];
- root.traverse(o=>{
-  if(!o.isMesh)return;
-  const mm=Array.isArray(o.material)?o.material:[o.material];
-  for(const m of mm){
-   if(!m?.isMeshStandardMaterial||m.transparent||done.has(m))continue;
-   done.add(m);
-   // Accent the three large planar values while retaining real projected
-   // window shadows, cloth normals, bounce lights and reflections.
-   const priorHook=m.onBeforeCompile,priorKey=m.customProgramCacheKey();
-   m.onBeforeCompile=shader=>{
-    shader.fragmentShader=shader.fragmentShader.replace('#include <lights_physical_pars_fragment>',T.ShaderChunk.lights_physical_pars_fragment.replace('vec3 irradiance = dotNL * directLight.color;',`
-    float ans=.29*smoothstep(${sA},${sA+.09},dotNL)+.33*smoothstep(${sB},${sB+.075},dotNL)+.38*smoothstep(${sC},${sC+.075},dotNL);
-    vec3 irradiance=mix(dotNL,ans,${strength.toFixed(3)})*directLight.color;
-    `));
-    priorHook?.call(m,shader);
-   };
-   m.customProgramCacheKey=()=>['watcher-studies',index,strength,priorKey].join('-');
-  }
- });
-}
 function make(n){
  const sc=new T.Scene(),room=new T.Group(),exterior=new T.Group();
  room.name=title[n]+' · room';exterior.name=title[n]+' · complete window exterior';sc.add(room,exterior);
@@ -73,9 +52,9 @@ function make(n){
  exterior.traverse(o=>{if(o.isMesh)o.castShadow=false;});
  if(n===0)exterior.position.y-=.31;
  buildStudyLayout(T,room,palette,n);
- shade(room,l.contrast??.60,n);shade(exterior,(l.contrast??.60)*.54,n);
+ lightMaterials(room,exterior,n);
  addMorningDepth(T,sc,room,n,l.haze??0xb9cde4,[0x2b77c5,0x3d93da,0x7899df,0x176fd8][n]);
- sc.environment=env.texture;sc.environmentIntensity=[.16,.25,.23,.14][n];
+ sc.environment=env.texture;sc.environmentIntensity=lookPipelines[n].env;
  sc.background=new T.Color(l.sky??0x85b5e8);sc.fog=new T.FogExp2(l.haze??0xb7ccdf,n===2?.022:.015);
  // Shoot a distinct sunrise through each real opening. Sideward in the
  // indigo opening, into the desk in the oak room, softer on the lilac
@@ -87,12 +66,13 @@ function make(n){
  key.position.fromArray(headings[n]);
  key.target.position.set(.18,.56,.50);key.castShadow=true;key.shadow.mapSize.set(2048,2048);
  Object.assign(key.shadow.camera,{left:-4.6,right:4.6,top:4.6,bottom:-4.6,near:.25,far:23});
- key.shadow.normalBias=.0057;key.shadow.bias=-.000075;key.shadow.radius=[1.75,3.45,4.35,1.35][n];
- const hemi=new T.HemisphereLight(l.fill??0xc5d6f4,n===1?0xae834f:0x847680,[.403,.52,.58,.375][n]);
+ key.shadow.normalBias=.0057;key.shadow.bias=-.000075;key.shadow.radius=[1.65,3.45,4.35,1.0][n];
+ const hemi=new T.HemisphereLight(l.fill??0xc5d6f4,n===1?0xae834f:0x847680,[.54,.52,.58,.92][n]);
  const bounce=new T.PointLight(n===1?0xffdcad:n===2?0xe2c5ff:0xffdbba,[.73,1.04,1.30,.71][n],5,2);
  bounce.position.set(-.49,.72,-1.55);
  const fill=new T.PointLight(l.fill??0x9bb8fb,.21,5,2);fill.position.set(.37,1.98,-1.86);
  sc.add(key,key.target,hemi,bounce,fill);
+ if(n===3)sc.add(new T.AmbientLight(0xe4eeff,.67));
  return {sc,room,exterior};
 }
 let index=0,view='entrance',dirty=true,last=0,drag=null,pitch=0,yaw=0;
@@ -102,15 +82,34 @@ function choose(n){
  index=T.MathUtils.clamp(Number(n)||0,0,3);if(!Number.isInteger(index))index=0;
  if(previous===index&&cameraPass)return;
  if(!scenes[index])scenes[index]=make(index);
- renderer.toneMappingExposure=[1.25,1.23,1.20,1.23][index];
- if(cameraPass){composite.removePass(cameraPass);composite.removePass(contactPass);composite.removePass(output);contactPass.dispose();}
+ const p=lookPipelines[index];
+ renderer.toneMapping=p.tone;
+ renderer.toneMappingExposure=p.ev;
+ const sharp=index===3||index===0;
+ const shadowType=sharp?T.PCFShadowMap:T.PCFSoftShadowMap;
+ if(renderer.shadowMap.type!==shadowType){
+  renderer.shadowMap.type=shadowType;
+  for(const scene of scenes)scene?.sc.traverse(o=>{
+   if(o.isLight&&o.shadow?.map){o.shadow.map.dispose();o.shadow.map=null;}
+   if(o.isMesh)for(const m of Array.isArray(o.material)?o.material:[o.material])m.needsUpdate=true;
+  });
+ }
+ if(cameraPass)composite.removePass(cameraPass);
+ if(contactPass){composite.removePass(contactPass);contactPass.dispose();contactPass=null;}
+ if(glowPass){composite.removePass(glowPass);glowPass.dispose();glowPass=null;}
+ composite.removePass(output);
  const active=scenes[index].sc;
  cameraPass=new RenderPass(active,cam);
- contactPass=new GTAOPass(active,cam,640,410);
- contactPass.updateGtaoMaterial({radius:.24,thickness:.55,distanceFallOff:.88,samples:8});
- contactPass.updatePdMaterial({samples:10,radius:4});
- contactPass.blendIntensity=.71;
- composite.addPass(cameraPass);composite.addPass(contactPass);composite.addPass(output);resize();
+ composite.addPass(cameraPass);
+ if(p.ao){
+  contactPass=new GTAOPass(active,cam,640,410);
+  contactPass.updateGtaoMaterial({radius:[.15,.25,.30,.0][index],thickness:.53,distanceFallOff:.88,samples:8});
+  contactPass.updatePdMaterial({samples:10,radius:4});
+  contactPass.blendIntensity=p.ao;
+  composite.addPass(contactPass);
+ }
+ glowPass=addGlow(p);if(glowPass)composite.addPass(glowPass);
+ composite.addPass(output);resize();
  renderer.shadowMap.needsUpdate=true;dirty=true;
  for(const el of document.querySelectorAll('[data-style]'))el.setAttribute('aria-pressed',String(Number(el.dataset.style)===index));
 }
@@ -121,8 +120,11 @@ function spot(name){
  for(const el of document.querySelectorAll('[data-camera]'))el.setAttribute('aria-pressed',String(el.dataset.camera===view));
 }
 let frame=0;
-function resize(){renderer.setSize(stage.clientWidth,stage.clientHeight,false);cam.aspect=stage.clientWidth/Math.max(1,stage.clientHeight);cam.updateProjectionMatrix();composite.setSize(stage.clientWidth,stage.clientHeight);contactPass?.setSize(Math.min(800,stage.clientWidth),Math.min(550,stage.clientHeight));dirty=true;}
+function resize(){renderer.setSize(stage.clientWidth,stage.clientHeight,false);cam.aspect=stage.clientWidth/Math.max(1,stage.clientHeight);cam.updateProjectionMatrix();composite.setSize(stage.clientWidth,stage.clientHeight);contactPass?.setSize(Math.min(800,stage.clientWidth),Math.min(550,stage.clientHeight));glowPass?.setSize(Math.min(840,stage.clientWidth),Math.min(580,stage.clientHeight));dirty=true;}
 new ResizeObserver(resize).observe(stage);
+const mono=document.querySelector('[data-mono]');
+function setMono(on){stage.classList.toggle('monochrome',on);mono.setAttribute('aria-pressed',String(on));}
+mono.onclick=()=>setMono(mono.getAttribute('aria-pressed')!=='true');setMono(q.has('mono'));
 document.querySelectorAll('[data-style]').forEach(x=>x.onclick=()=>choose(Number(x.dataset.style)));
 document.querySelectorAll('[data-camera]').forEach(x=>x.onclick=()=>spot(x.dataset.camera));
 document.querySelectorAll('[data-step]').forEach(x=>x.onclick=()=>translateCamera(0,.30*Number(x.dataset.step)));
@@ -144,7 +146,7 @@ function tick(t){
  if(dirty){composite.render();dirty=false;frame++;}
  requestAnimationFrame(tick);
 }
-window.watcherRooms={choose,spot,state:()=>({index,view,title:title[index],frame,roomMeshes:scenes[index].room.getObjectsByProperty('isMesh',true).length,exteriorMeshes:scenes[index].exterior.getObjectsByProperty('isMesh',true).length,camera:cam.position.toArray(),heading:cam.quaternion.toArray()})};
+window.watcherRooms={choose,spot,state:()=>({index,view,title:title[index],pipeline:lookPipelines[index].name,frame,roomMeshes:scenes[index].room.getObjectsByProperty('isMesh',true).length,exteriorMeshes:scenes[index].exterior.getObjectsByProperty('isMesh',true).length,camera:cam.position.toArray(),heading:cam.quaternion.toArray()})};
 if(q.has('qa'))window.watcherRooms.depthProbe=()=>{
  const {room,exterior}=scenes[index];cam.updateMatrixWorld();
  const rail=room.getObjectByName('Balcony powder-coated horizontal rail').getWorldPosition(new T.Vector3());
