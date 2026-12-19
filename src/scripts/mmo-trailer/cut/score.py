@@ -182,8 +182,10 @@ def compose():
     for b, ch, r, n in [(0, 'D', 38, 2), (2, 'G', 43, 2), (4, 'A', 45, 1)]:
         p.pad(b, ch, n, .8, -4); p.low(b, r, n, .9, 2); p.sing(b, [m + 12 for m in CH[ch][1:]], n, .8, 0)
     p.boom(2, .6, -3); p.boom(4, .75, -2); p.stab(4, 'A', .9, .95, 1)
-    p.spic(0, [50, 62, 57, 62, 50, 62, 57, 64] * 2 + [57, 64, 61, 64], .9, 0); p.spic(0, [38, 50, 38, 50, 38, 50, 38, 50] * 2 + [45, 57, 45, 57], .9, 1, 'celli')
-    p.beat(0, 'X..x..x.X..x..x.XxXx', TAIKO, .9, 3); p.beat(0, '..x...x...x...x.xxXX', TOM, .7, 0); p.swell(5, 1.6, .8, 0)
+    # the picture hangs at a sixteenth of its speed, so nothing here beats until the line lets go of him; then all of it
+    go = after('open', F['open']['free'])
+    p.spic(go, [57, 64, 61, 64, 69], .95, 2); p.spic(go, [45, 57, 45, 57, 45], .95, 3, 'celli')
+    p.beat(go, 'XxXXX', TAIKO, 1, 5); p.beat(go, 'x.xxX', TOM, .9, 3); p.swell(5, 1.1, .9, 2)
 
     # === b5 Earth: a piano in another room
     p = part('earth', 5, 12)

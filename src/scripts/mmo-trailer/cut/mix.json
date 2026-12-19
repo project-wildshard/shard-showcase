@@ -1,7 +1,7 @@
 {
  "about": "The balance as data. `score`: the loudness each part of score.py is set to, in LUFS before the film's one gain to -14; this list is the film's curve. `alone`: dB added to a part when no elder speaks over it. `gate`: where music is cut dead, [beat, beat, seconds it takes]. `holds`: the breath before a hit, [beat of the hit, beats it lasts, dB]. `lean`: dB on all but the voice, by beat, in straight lines: the fall goes into two clouds and breaks out of them. `world`: dB put on each group of world.py. `voice`: its level, dB for a line that has more to speak over, how far the band makes way under it in the voice's own range and outside it, and how much of the place is heard round it. `master`: the tone and the ceiling of the finished mix.",
  "score": {
-  "open": -13, "earth": -30, "cracks": -23, "fall": -16.5, "waking": -25, "walk-in": -22.5, "elder": -23, "gods": -15.5,
+  "open": -14, "earth": -30, "cracks": -23, "fall": -16.5, "waking": -25, "walk-in": -22.5, "elder": -23, "gods": -15.5,
   "grid-1": -27, "grid-2": -19, "grid-3": -17, "run": -16, "slow": -21, "pine": -13.5, "crate": -14.5, "dunes": -15.5,
   "brass": -16.2, "sky": -15.5, "drift": -14.5, "nalati": -13, "moss": -11.6,
   "blow-1": -15, "blow-2": -14.6, "blow-3": -14.2, "blow-4": -13.6, "blow-5": -13.2, "blow-6": -12.8, "blow-7": -11.6, "blow-8": -8,
@@ -10,7 +10,7 @@
  "alone": {"waking": 4, "walk-in": 3, "elder": 3, "grid-1": 3, "crowd": 2},
  "gate": [[108, 113, 0.012]],
  "holds": [[70, 0.25, -9], [80, 0.25, -10], [84, 0.25, -10], [88, 0.25, -10], [92, 0.25, -12], [96, 0.25, -8], [100, 0.25, -10], [104, 0.25, -12], [114, 0.2, -10], [116, 0.2, -10], [118, 0.2, -10], [120, 0.2, -10], [122, 0.2, -10], [124, 0.2, -10], [126, 0.2, -10], [128, 0.3, -14], [140, 0.3, -12], [145, 0.2, -8]],
- "lean": [[14.9, 0], [15, 2], [16.5, -1.5], [18, 0.5], [18.25, -5], [18.65, -5], [18.75, 2.5], [19.3, 1.5], [19.5, -6], [19.95, -6], [20.05, 3.5], [21.6, 1], [22.9, -3], [23, 0]],
+ "lean": [[0, 1.5], [1, 0], [3.8, 0], [3.95, -5], [4.5, -4], [4.9, -2.5], [5, 0], [14.9, 0], [15, 2], [16.5, -1.5], [18, 0.5], [18.25, -5], [18.65, -5], [18.75, 2.5], [19.3, 1.5], [19.5, -6], [19.95, -6], [20.05, 3.5], [21.6, 1], [22.9, -3], [23, 0]],
  "world": {"place": 0, "body": 0, "hits": 0, "moves": 0, "beasts": 0, "light": 0},
  "voice": {"level": -17.8, "lift": [0, 0, 0, 1.5, 0, 1], "duck": 10, "duckRest": 4, "room": -20},
  "master": {"eq": "equalizer=f=260:t=q:w=0.9:g=-2,treble=g=-2.5:f=7500", "ceiling": -2.2}

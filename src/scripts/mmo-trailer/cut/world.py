@@ -736,13 +736,40 @@ def card(w):
 
 
 def opening(w):
-    """a border, half crossed: its hum, sand on one side, a horse's world on the other"""
-    n = int(3 * SR)
-    x, i = curtain(int(.0 * SR), int(.3 * SR), int(.6 * SR), MARK['brass'], 'open')
-    w.put('light', i, x, -19, 'sky', .4)
-    w.put('place', 0, (wind(n, 'open', 300, 2200, 2.5, .5) + grains(n, 'sand0', 300, 2000, 7000, .003) * .5) * env(n, (0, 1), (2.9, 1), (3, 0))[:, None], -23)
+    """a rider half through a border, at a sixteenth of the speed: a cold night on the left, a hot day on the right. The
+    line lets go of him, the clock runs up to speed, he passes, and the wall opens white"""
+    f = F['open']
+    Q = lambda q: at('open', q)
+    n, free = Q(90), f['free']
+    t = np.arange(n) / SR
+    for s, key, low, high, lv in ((-.85, 'cold', 420, 2600, -27), (.85, 'hot', 150, 1100, -26)):
+        x = wind(n, key, low, high, .8, .5).mean(1)
+        if s > 0:
+            x = x + grains(n, 'sand0', 160, 2000, 7000, .003).mean(1) * .5
+        w.put('place', 0, pan(x * np.interp(t, [0, secs(free), n / SR - .02, n / SR], [1, 1, 1.5, 0]), s), lv)
+    m = Q(free)  # the line itself: there at the first sample, gone between two
+    u = np.arange(m) / SR
+    r = rng('line')
+    hum = sum(np.sin(2 * np.pi * hz(50) * k * u + 1.2 * wander(m, 2, r)) / k ** .8 for k in (1, 2, 3, 5, 8)) * (1 + .15 * np.sin(2 * np.pi * 50 * u))
+    hum = pan(np.tanh(hum * .6), 0) * .5 + hp(noise(m, 'line'), 3000) * (.10 + .10 * np.clip(wander(m, 18, r), 0, 2))[:, None]
+    w.put('light', 0, hum * np.clip((m - np.arange(m)) / (.006 * SR), 0, 1)[:, None], -24, 'sky', .3)
+    for k, (a, z) in enumerate(f['crosses'].values()):  # it spits a little more while it goes over him
+        k0 = Q(z) - Q(a)
+        w.put('light', Q(a), grains(k0, ('cross', k), 140, 2200, 9000, .012) * np.sin(np.pi * np.linspace(.04, 1, k0))[:, None] ** .6, -30, 'sky', .4)
+    w.put('light', Q(free), bar('glass', 98, .9, 'free', 0, 2) * .7, -22, 'sky', .7, 'the line lets go')
+    w.put('light', Q(free), pan(click(int(.1 * SR), rng('free'), 1800, 10000, .004, 1), 0), -20, 'sky', .4)
     w.put('hits', 0, drop(int(1.6 * SR), 85, 28), -15, note='frame 0')
-    w.put('moves', at('open', 90) - int(.62 * SR), whoosh(int(.72 * SR), 'cut0', .86, 250, 7000, -1, 2.5), -16)
+    w.put('body', Q(14), w.game('brass-hoof', 0, .22, .3, low=900), -21, 'sky', .5)  # one hoof, stretched
+    w.put('beasts', Q(30), w.game('brass-snort', 0, .28, .3, low=1500, cut=1.3), -22, 'sky', .5)
+    for k, q in enumerate(f['hooves']):
+        v = np.clip((q - f['quickens'][0]) / 10, 0, 1)
+        w.put('body', Q(q), w.game('brass-hoof', (k * 3 + 1) % 10, .75 + .25 * v, .1 + .8 * np.clip((q - 80) / 5, 0, 1)), -12 + 4 * v - 4 * max(0, q - 84) / 2, 'field', .2, 'hoof, gathering' if k < 5 else None)
+    c = Q(f['passes'])
+    w.put('moves', c - int(.4 * SR), whoosh(int(.62 * SR), 'rider', .64, 160, 5000, 1, 2.2), -17, 'sky', .2)
+    a, z = (Q(q) for q in f['wall'])
+    w.put('light', a, whoosh(int((z - a) * 1.08), 'wall', .92, 400, 10000, 0, 2), -15, 'sky', .25)
+    for k, g in enumerate([74, 81, 86, 90, 93, 98]):
+        w.put('light', a + int(k * (z - a) / 7), bar('glass', g, .6, ('wall', k), 0, 1), -25 + k, 'sky', .4)
 
 
 SCENES = [opening, earth, puddle, fall, waking, village, gods, grid, border_one, lap, still, blows, eyes, crowd, card]
