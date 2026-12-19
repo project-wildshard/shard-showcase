@@ -18,3 +18,6 @@ fly-over before anything else is built.
 I checked the draw distances, the live grid and the story search
 against the sources, and cut the time estimate from "one to two days" to
 6 to 10 hours, going by how long the day's lanes really took.
+
+Jake approved it the same evening (A60). The proof runs first, with the
+village, score and voices built beside it, as they are needed either way.

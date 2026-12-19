@@ -1,0 +1,323 @@
+{
+  "fps": 30,
+  "bpm": 100,
+  "framesPerBeat": 18,
+  "frames": 2700,
+  "pitch": 562.5,
+  "squares": [
+    {
+      "zone": "pine-hollow",
+      "cell": [
+        0,
+        -1
+      ],
+      "centre": [
+        0.0,
+        0,
+        -562.5
+      ]
+    },
+    {
+      "zone": "cratefall",
+      "cell": [
+        -1,
+        -1
+      ],
+      "centre": [
+        -562.5,
+        0,
+        -562.5
+      ]
+    },
+    {
+      "zone": "signal-dunes",
+      "cell": [
+        -1,
+        0
+      ],
+      "centre": [
+        -562.5,
+        0,
+        0.0
+      ]
+    },
+    {
+      "zone": "brasscap",
+      "cell": [
+        -1,
+        1
+      ],
+      "centre": [
+        -562.5,
+        0,
+        562.5
+      ]
+    },
+    {
+      "zone": "sky-reach",
+      "cell": [
+        0,
+        1
+      ],
+      "centre": [
+        0.0,
+        0,
+        562.5
+      ]
+    },
+    {
+      "zone": "driftwood",
+      "cell": [
+        1,
+        1
+      ],
+      "centre": [
+        562.5,
+        0,
+        562.5
+      ]
+    },
+    {
+      "zone": "nalati",
+      "cell": [
+        1,
+        0
+      ],
+      "centre": [
+        562.5,
+        0,
+        0.0
+      ]
+    },
+    {
+      "zone": "mossgate",
+      "cell": [
+        1,
+        -1
+      ],
+      "centre": [
+        562.5,
+        0,
+        -562.5
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "name": "open",
+      "beats": [
+        0,
+        5
+      ],
+      "start": 0,
+      "end": 90,
+      "what": "Half spirit, half gunslinger, at the Dunes/Brasscap border"
+    },
+    {
+      "name": "earth",
+      "beats": [
+        5,
+        9
+      ],
+      "start": 90,
+      "end": 162,
+      "what": "Earth: a crossing in the rain, first person"
+    },
+    {
+      "name": "puddle",
+      "beats": [
+        9,
+        15
+      ],
+      "start": 162,
+      "end": 270,
+      "what": "The puddle reflects another sky and cracks into nine"
+    },
+    {
+      "name": "fall",
+      "beats": [
+        15,
+        23
+      ],
+      "start": 270,
+      "end": 414,
+      "what": "Falling through cloud"
+    },
+    {
+      "name": "waking",
+      "beats": [
+        23,
+        33
+      ],
+      "start": 414,
+      "end": 594,
+      "what": "Light gathers into a body in tall grass"
+    },
+    {
+      "name": "walk-in",
+      "beats": [
+        33,
+        39
+      ],
+      "start": 594,
+      "end": 702,
+      "what": "Into the village through the fields"
+    },
+    {
+      "name": "elder",
+      "beats": [
+        39,
+        46
+      ],
+      "start": 702,
+      "end": 828,
+      "what": "The elder at the stone table"
+    },
+    {
+      "name": "gods",
+      "beats": [
+        46,
+        51
+      ],
+      "start": 828,
+      "end": 918,
+      "what": "Eight vast shapes behind the clouds"
+    },
+    {
+      "name": "grid",
+      "beats": [
+        51,
+        70
+      ],
+      "start": 918,
+      "end": 1260,
+      "what": "Nine stones become the land; all nine squares"
+    },
+    {
+      "name": "border-1",
+      "beats": [
+        70,
+        80
+      ],
+      "start": 1260,
+      "end": 1440,
+      "what": "The village into Pine Hollow: spirit to hunter"
+    },
+    {
+      "name": "lap",
+      "beats": [
+        80,
+        108
+      ],
+      "start": 1440,
+      "end": 1944,
+      "what": "Seven more borders, one unbroken shot"
+    },
+    {
+      "name": "breath",
+      "beats": [
+        108,
+        113
+      ],
+      "start": 1944,
+      "end": 2034,
+      "what": "Mossgate; the lap closes; the sky moves"
+    },
+    {
+      "name": "blows",
+      "beats": [
+        113,
+        129
+      ],
+      "start": 2034,
+      "end": 2322,
+      "what": "One attack through eight bodies, 2 beats each"
+    },
+    {
+      "name": "eyes",
+      "beats": [
+        129,
+        135
+      ],
+      "start": 2322,
+      "end": 2430,
+      "what": "The gods' eyes open"
+    },
+    {
+      "name": "scatter",
+      "beats": [
+        135,
+        140
+      ],
+      "start": 2430,
+      "end": 2520,
+      "what": "A crowd of spirits leaves by the eight roads"
+    },
+    {
+      "name": "card",
+      "beats": [
+        140,
+        150
+      ],
+      "start": 2520,
+      "end": 2700,
+      "what": "The grid alight, and the title"
+    }
+  ],
+  "text": [
+    {
+      "at": 108,
+      "words": "EARTH"
+    },
+    {
+      "at": 432,
+      "words": "YOU WAKE WITHOUT A SHAPE"
+    },
+    {
+      "at": 630,
+      "words": "MAD GODS BROKE THIS LAND"
+    },
+    {
+      "at": 960,
+      "words": "EIGHT GODS. EIGHT WORLDS."
+    },
+    {
+      "at": 1110,
+      "words": "CROSS A BORDER. BECOME SOMEONE."
+    },
+    {
+      "at": 1950,
+      "words": "EACH GOD LEFT A CHALLENGE"
+    },
+    {
+      "at": 2520,
+      "words": "WILDSHARD"
+    }
+  ],
+  "voice": [
+    {
+      "at": 450,
+      "words": "Easy, little light. Everyone arrives without a shape."
+    },
+    {
+      "at": 630,
+      "words": "This was one land. Then the gods went mad, and broke it between them."
+    },
+    {
+      "at": 930,
+      "words": "Eight gods. Eight worlds, each with its own rules, its own sun."
+    },
+    {
+      "at": 1110,
+      "words": "Cross a border, and you become who that world needs."
+    },
+    {
+      "at": 1950,
+      "words": "They left a challenge in every one."
+    },
+    {
+      "at": 2460,
+      "words": "So. Who will you be first?"
+    }
+  ]
+}

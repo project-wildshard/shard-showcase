@@ -2,9 +2,12 @@
 
 > Written by: Claude
 
-> **State:** ready for review, 2026-12-18. Nothing is built. Ask: A59.
-> Four questions wait for Jake at the end. Rows MT1-MT4 (the proof)
-> need only his go; everything after them waits for his look at G1.
+> **State:** in progress, 2026-12-18. Jake: "Approved build that mmo
+> trailer" (A60), so the four questions stand as recommended until he
+> says otherwise. Open: MT1-MT17. He gets the proof at G1 and can stop
+> it; parts that don't depend on the proof are built meanwhile.
+> Coordinator: this session (Opus). Lanes work from
+> [the lane brief](support/trailers/mmo-lane-brief.md). Asks: A59, A60.
 
 ## Why
 
@@ -346,7 +349,8 @@ in [the shot list](support/trailers/mmo-shot-list.md).
     every beat, in three versions: voice A, voice B, text only.
 
 **G1: Jake looks.** He gets the border, the grid and the animatic, and
-says yes or no. Nothing below starts before that. If the border fails,
+can stop it or change it. After his approval on 2026-12-18 the build
+does not wait for that look. If the border fails,
 the trailer drops to the hidden cut or stops. If only the grid fails,
 it uses relief models.
 
