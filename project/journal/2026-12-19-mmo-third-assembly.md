@@ -11,3 +11,7 @@
   "SKY REACH" standing over Driftwood's sea.
 - Sound still only measured. The next judge is a fresh blind reviewer,
   then Jake.
+- Second blind review: 6.5/10. Both reviewers asked for real play and
+  fewer, better fights, so three bosses move into a new `play` shot and
+  five fights get four beats each, paid for by a shorter middle. The
+  approved plan had eight equal blows; this is my call, told to Jake.

@@ -17,6 +17,7 @@
   "border-1": {"caption": "Rough: a drawn village, then an old Pine Hollow take", "stand": [[0, {"scene": "road"}]]},
   "lap": {"caption": "Rough: old takes; the final is one unbroken run", "stand": []},
   "breath": {"caption": "Rough: old Mossgate take", "stand": [[0, {"take": "moss/ridge", "in": 0, "speed": 1}]], "column": [0.69, 0.60]},
+  "play": {"caption": "Rough: the games as they are played", "stand": [[0, {"take": "crate/ult", "in": 0}], [42, {"take": "dunes/stomp", "in": 20}], [84, {"take": "nalati/khan", "in": 10}]]},
   "blows": {"caption": "Rough: old takes; the final passes one blow along", "stand": [
    [0, {"take": "pine/hero", "in": 44, "hit": [18, 1]}],
    [36, {"take": "crate/ult", "in": 0, "speed": 0.67, "hit": [18, 0.9]}],
@@ -35,22 +36,23 @@
   "about": "The eight borders. `beat` is when the wall crosses the body in the middle of the frame; it enters on the right and leaves on the left, as everyone runs left to right past a wall that stands still (`wipe` -1; 1 turns it round). `half` is frames from the edge to the middle. `strip` is how far apart the two walls stand, in pixels: between them the runner is light. While lap frames from a real folder cover a border, its wall is not drawn, only its mark and name.",
   "wipe": -1, "half": 11, "strip": 210,
   "list": [
-   {"zone": "pine", "beat": 72, "move": {"take": "pine/horse", "in": 0}},
-   {"zone": "crate", "beat": 76, "move": {"take": "crate/zip", "in": 0}},
-   {"zone": "dunes", "beat": 80, "move": {"take": "dunes/slide", "in": 2}},
-   {"zone": "brass", "beat": 84, "move": {"take": "brass/drive", "in": 20}},
-   {"zone": "sky", "beat": 88, "move": {"take": "sky/dive", "in": 0, "flip": true}},
-   {"zone": "drift", "beat": 92, "move": {"take": "drift/skimmer", "in": 0, "speed": 0.47}},
-   {"zone": "nalati", "beat": 96, "move": {"take": "nalati/herd", "in": 4}},
-   {"zone": "moss", "beat": 100, "move": {"take": "moss/boar", "in": 8}}
+   {"zone": "pine", "beat": 65, "move": {"take": "pine/horse", "in": 0}},
+   {"zone": "crate", "beat": 69, "move": {"take": "crate/zip", "in": 0}},
+   {"zone": "dunes", "beat": 73, "move": {"take": "dunes/slide", "in": 2}},
+   {"zone": "brass", "beat": 77, "move": {"take": "brass/drive", "in": 20}},
+   {"zone": "sky", "beat": 81, "move": {"take": "sky/dive", "in": 0, "flip": true}},
+   {"zone": "drift", "beat": 85, "move": {"take": "drift/skimmer", "in": 0, "speed": 0.47}},
+   {"zone": "nalati", "beat": 89, "move": {"take": "nalati/herd", "in": 4}},
+   {"zone": "moss", "beat": 93, "move": {"take": "moss/boar", "in": 8}}
   ]
  },
 
  "rider": [0.493, 0.64],
 
- "text": {"EARTH": 50, "YOU WAKE WITHOUT A SHAPE": 66, "MAD GODS BROKE THIS LAND": 72, "EIGHT GODS. EIGHT WORLDS.": 90, "CROSS A BORDER. BECOME SOMEONE.": 96, "EACH GOD LEFT A CHALLENGE": 78},
+ "top": ["EIGHT GODS. EIGHT WORLDS."],
+ "text": {"EARTH": 50, "YOU WAKE WITHOUT A SHAPE": 66, "MAD GODS BROKE THIS LAND": 72, "EIGHT GODS. EIGHT WORLDS.": 96, "CROSS A BORDER. BECOME SOMEONE.": 96, "EACH GOD LEFT A CHALLENGE": 78},
 
- "card": {"line": "Eight zones. Play them now in your browser.", "address": "showcase.wildshard.io", "small": "Zones are from the games. The world that joins them is a concept.", "at": {"line": 2, "address": 3.5, "small": 5}},
+ "card": {"line": "Eight zones. Play them now in your browser.", "address": "showcase.wildshard.io", "small": "Eight games you can play today. The one world around them is a concept.", "at": {"line": 1.2, "address": 2, "small": 3.4}},
 
  "voice": {"about": "Frames to move a line by, against timeline.json", "nudge": [0, 0, 0, 0, 4, -22]}
 }

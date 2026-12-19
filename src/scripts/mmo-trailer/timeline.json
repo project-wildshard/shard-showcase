@@ -148,84 +148,98 @@
       "name": "waking",
       "beats": [
         23,
-        33
+        31
       ],
       "start": 414,
-      "end": 594,
+      "end": 558,
       "what": "Light gathers into a body in tall grass"
     },
     {
       "name": "walk-in",
       "beats": [
-        33,
-        39
+        31,
+        35
       ],
-      "start": 594,
-      "end": 702,
-      "what": "Into the village through the fields"
+      "start": 558,
+      "end": 630,
+      "what": "Into the village through the fields",
+      "clock": 594
     },
     {
       "name": "elder",
       "beats": [
-        39,
-        46
+        35,
+        42
       ],
-      "start": 702,
-      "end": 828,
-      "what": "The elder at the stone table"
+      "start": 630,
+      "end": 756,
+      "what": "The elder at the stone table",
+      "clock": 702
     },
     {
       "name": "gods",
       "beats": [
-        46,
-        51
+        42,
+        47
       ],
-      "start": 828,
-      "end": 918,
-      "what": "Eight vast shapes behind the clouds"
+      "start": 756,
+      "end": 846,
+      "what": "Eight vast shapes behind the clouds",
+      "clock": 828
     },
     {
       "name": "grid",
       "beats": [
-        51,
-        66
+        47,
+        59
       ],
-      "start": 918,
-      "end": 1188,
-      "what": "Nine stones become the land; all nine squares"
+      "start": 846,
+      "end": 1062,
+      "what": "Nine stones become the land; all nine squares",
+      "clock": 918
     },
     {
       "name": "border-1",
       "beats": [
-        66,
-        76
+        59,
+        69
       ],
-      "start": 1188,
-      "end": 1368,
+      "start": 1062,
+      "end": 1242,
       "what": "The village into Pine Hollow: spirit to hunter",
       "clock": 1260
     },
     {
       "name": "lap",
       "beats": [
-        76,
-        104
+        69,
+        97
       ],
-      "start": 1368,
-      "end": 1872,
+      "start": 1242,
+      "end": 1746,
       "what": "Seven more borders, one unbroken shot",
       "clock": 1440
     },
     {
       "name": "breath",
       "beats": [
-        104,
-        109
+        97,
+        102
       ],
-      "start": 1872,
-      "end": 1962,
+      "start": 1746,
+      "end": 1836,
       "what": "Mossgate; the lap closes; the sky moves",
       "clock": 1944
+    },
+    {
+      "name": "play",
+      "beats": [
+        102,
+        109
+      ],
+      "start": 1836,
+      "end": 1962,
+      "what": "The games as they are played: their own cameras and their own interface"
     },
     {
       "name": "blows",
@@ -235,7 +249,7 @@
       ],
       "start": 1962,
       "end": 2322,
-      "what": "One attack through eight bodies, 2 or 3 beats each",
+      "what": "Five fights, four beats each, each from its own place",
       "clock": 2034
     },
     {
@@ -279,19 +293,19 @@
       "words": "YOU WAKE WITHOUT A SHAPE"
     },
     {
-      "at": 630,
+      "at": 768,
       "words": "MAD GODS BROKE THIS LAND"
     },
     {
-      "at": 930,
+      "at": 896,
       "words": "EIGHT GODS. EIGHT WORLDS."
     },
     {
-      "at": 1092,
+      "at": 1030,
       "words": "CROSS A BORDER. BECOME SOMEONE."
     },
     {
-      "at": 1878,
+      "at": 1752,
       "words": "EACH GOD LEFT A CHALLENGE"
     },
     {
@@ -301,23 +315,23 @@
   ],
   "voice": [
     {
-      "at": 450,
+      "at": 444,
       "words": "Easy, little light. Everyone arrives without a shape."
     },
     {
-      "at": 630,
+      "at": 566,
       "words": "This was one land. Then the gods went mad, and broke it between them."
     },
     {
-      "at": 930,
+      "at": 858,
       "words": "Eight gods. Eight worlds, each with its own rules, its own sun."
     },
     {
-      "at": 1098,
+      "at": 1030,
       "words": "Cross a border, and you become who that world needs."
     },
     {
-      "at": 1878,
+      "at": 1752,
       "words": "They left a challenge in every one."
     },
     {

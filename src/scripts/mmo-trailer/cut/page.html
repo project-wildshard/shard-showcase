@@ -68,8 +68,8 @@
   function story(words, f, hold) {
     const k = out3(f / 9) * (1 - ease((f - hold + 8) / 8)); if (k <= 0) return;
     g.save(); g.globalAlpha = k;
-    const d = g.createLinearGradient(0, 700, 0, H); d.addColorStop(0, 'rgba(10,12,18,0)'); d.addColorStop(1, 'rgba(10,12,18,.62)'); g.fillStyle = d; g.fillRect(0, 700, W, H - 700);
-    shadow('rgba(6,8,14,.85)', 26, 3); text([[words, FG]], W / 2, 964 + (1 - out3(f / 9)) * 22, '800 112px Display', 5 + 3 * (1 - out3(f / 14)), 'center'); g.restore();
+    const up = edit.top.includes(words), d = up ? g.createLinearGradient(0, 380, 0, 0) : g.createLinearGradient(0, 700, 0, H); d.addColorStop(0, 'rgba(10,12,18,0)'); d.addColorStop(1, 'rgba(10,12,18,.62)'); g.fillStyle = d; g.fillRect(0, up ? 0 : 700, W, 380);
+    shadow('rgba(6,8,14,.85)', 26, 3); text([[words, FG]], W / 2, (up ? 196 : 964) + (1 - out3(f / 9)) * 22, '800 112px Display', 5 + 3 * (1 - out3(f / 14)), 'center'); g.restore();
   }
   const NAMED = 12; // frames from the body's change, when the old name goes, to the new one: its world is round the body by then
   /** the nine squares, the one just entered lit, with its zone's name */
@@ -194,12 +194,13 @@
   function card(f) {
     const c = edit.card, b = f / BEAT, k = out3((b + 0.17) / 0.32), z = 1.45 - 0.45 * k + 0.02 * b / 10;
     const r = g.createLinearGradient(0, 0, 0, 440); r.addColorStop(0, `rgba(12,16,44,${0.42 * k})`); r.addColorStop(0.6, `rgba(12,16,44,${0.26 * k})`); r.addColorStop(1, 'rgba(12,16,44,0)'); g.fillStyle = r; g.fillRect(0, 0, W, 440);
+    const q = clamp((b - c.at.small) / 0.5), u = g.createLinearGradient(0, 860, 0, H); u.addColorStop(0, 'rgba(12,16,44,0)'); u.addColorStop(1, `rgba(12,16,44,${0.6 * q})`); g.fillStyle = u; g.fillRect(0, 860, W, H - 860);
     const fl = clamp(1 - b / 0.7) * 0.6; if (fl > 0) { const s = g.createRadialGradient(0, 0, 60, 0, 0, 1000); s.addColorStop(0, `rgba(255,236,200,${fl})`); s.addColorStop(1, 'rgba(255,236,200,0)'); g.save(); g.translate(W / 2, 170); g.scale(1, 0.34); g.fillStyle = s; g.fillRect(-W / 2, -500, W, 1500); g.restore(); }
     g.save(); g.translate(W / 2, 276); g.scale(z, z); shadow('rgba(8,10,28,.7)', 40, 6); text([['WILD', FG], ['SHARD', AMBER]], 0, 0, '800 272px Display', 8, 'center'); g.restore();
     const line = (at, y, d) => { const q = out3((b - at) / 0.55); if (q <= 0) return; g.save(); g.globalAlpha = q; g.translate(W / 2, y + (1 - q) * 22); shadow('rgba(8,10,28,.8)', 18, 2); d(); g.restore(); };
     line(c.at.line, 346, () => text([[c.line, FG]], 0, 0, '600 46px Inter', 0, 'center'));
     line(c.at.address, 422, () => { g.font = '700 44px Inter'; g.letterSpacing = '1px'; const tw = g.measureText(c.address).width; g.fillStyle = AMBER; g.beginPath(); g.roundRect(-tw / 2 - 38, -51, tw + 76, 76, 38); g.fill(); shadow('transparent', 0); text([[c.address, '#14171f']], 0, 0, '700 44px Inter', 1, 'center'); });
-    line(c.at.small, 1052, () => text([[c.small, 'rgba(244,239,228,.95)']], 0, 0, '500 30px Inter', 0, 'center'));
+    line(c.at.small, 1030, () => text([[c.small, FG]], 0, 0, '600 40px Inter', 0, 'center'));
   }
 
   // --- one frame of the film
