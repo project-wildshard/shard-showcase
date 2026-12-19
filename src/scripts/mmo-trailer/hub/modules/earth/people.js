@@ -127,7 +127,7 @@ export class Body {
 
   palmNormal(s) {
     const h = this.h('hand_' + s), i = this.h('index_01_' + s).clone().sub(h), k = this.h('pinky_01_' + s).clone().sub(h);
-    return i.cross(k).normalize().multiplyScalar(s === 'l' ? 1 : -1); // out of the palm
+    return i.cross(k).normalize().multiplyScalar(s === 'l' ? -1 : 1); // out of the palm
   }
 
   /** curl: thumb, index, middle, ring, little; 0 straight, 1 a fist */

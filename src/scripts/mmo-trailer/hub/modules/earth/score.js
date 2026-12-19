@@ -8,7 +8,7 @@ export const P0 = 72 / 30, pf = (T) => (T - P0) * 30; // frames into the puddle 
 export const PUDDLE = [1.0, 0, 0, 0.70];              // where it lies, and how big
 
 /** how the hub takes the picture at night: none of its own sun or sky, a slow lens, more glow */
-export const NIGHT = { sun: { base: 'day', power: 0 }, sky: { base: 'day', light: 0, exposure: 1.15, bloom: 0.10 }, near: 0.06, far: 420, shutter: 0.5, shadow: { near: 1, far: 2 } };
+export const NIGHT = { sun: { base: 'day', power: 0 }, sky: { base: 'day', light: 0, exposure: 1.12, bloom: 0.15 }, near: 0.06, far: 420, shutter: 0.5, shadow: { near: 1, far: 2 } };
 
 // ---- the strangers: from [x, z], dir, speed, and the hand with the umbrella
 const BLACK = { tint: [0.10, 0.10, 0.115], through: 0.10, r: 0.60 }, NAVY = { tint: [0.10, 0.16, 0.30], through: 0.35 }, RED = { tint: [0.62, 0.06, 0.05], through: 0.65, r: 0.55 }, PALE = { tint: [0.78, 0.82, 0.86], through: 0.95, r: 0.52 }, TEAL = { tint: [0.08, 0.36, 0.36], through: 0.55 };
@@ -86,21 +86,21 @@ export function puddleState(T) {
     const tip = loose * 2.4 + a * a * 260, q = new THREE.Quaternion().setFromAxisAngle(vec(s(2), s(3) * 0.4, s(4)).normalize(), tip * (0.5 + 0.5 * r01(i, 9)) * Math.PI / 180);
     tiles.push({ p, q });
   }
-  const glow = 0.16 * ease(54, 57, g) + 0.22 * ease(60, 72, g) + 0.62 * ease(72, 88, g) + 0.5 * ease(88, 93, g), lightUp = glow + 0.10;
+  const glow = 0.16 * ease(54, 57, g) + 0.22 * ease(60, 72, g) + 0.40 * ease(72, 88, g) + 0.10 * ease(88, 93, g), lightUp = glow + 0.10;
   const step = Math.max(0, T - (P0 + 9 / 30));
   return {
     rip: 1 - ease(34, 48, g), step: [1.08, 0, 0.60, step * (g < 34 ? 1 : 1)], lines: [run(54), run(60), run(66), run(69)], frame: run(71, 8), glow, broken: g > 73.5, show: 1,
-    light: [1.0, 0.74, 0.42].map((c) => c * (0.16 + 2.6 * lightUp)), tiles,
-    up: [T * 14, 420, T * 5], down: [200 + T * 10, 3650 - drop(T) * 22, 300],
+    light: [1.0, 0.74, 0.42].map((c) => c * (0.16 + 1.5 * lightUp)), tiles,
+    up: [T * 10, 900, -T * 16], tip: Math.atan2(eye(T).p.y + drop(T), Math.max(0.05, eye(T).p.z - PUDDLE[2])) + lerp(-0.14, 0.02, ease(1.9, 3.0, T)), down: [-150, 4300 + (108 - g) * 6, 430],
     sky: (k) => goldenSky(k, T),
   };
 }
 
 /** late light: what the puddle holds, and what you drop into */
 export function goldenSky(k, T) {
-  k.uSunD.value.set(-0.26, 0.30, -0.92).normalize(); k.uSunC.value.set(5.4, 4.0, 2.4);
-  k.uTop.value.set(0.17, 0.36, 0.68); k.uLow.value.set(0.98, 0.78, 0.56); k.uGold.value.set(1.9, 1.15, 0.5);
-  k.uDeck.value.set(150, 1350, 0.56, 0.030); k.uDrift.value.set(T * 10, 0, -T * 6 + 700); k.uAir.value = 0.00006;
-  const isles = [[-120, 620, -420, 62], [190, 590, -560, 84], [20, 900, -760, 70], [-420, 640, -900, 88], [430, 900, -700, 60], [-60, 560, -1500, 90]];
+  k.uSunD.value.set(0.821, 0.438, -0.366).normalize(); k.uSunC.value.set(6.0, 3.9, 2.0);
+  k.uTop.value.set(0.13, 0.36, 0.68); k.uLow.value.set(1.02, 0.66, 0.36); k.uGold.value.set(1.9, 1.05, 0.42);
+  k.uDeck.value.set(60, 1020, 0.50, 0.022); k.uDrift.value.set(T * 10 + 2500, 0, -T * 6 + 6100); k.uAir.value = 0.00006;
+  const isles = [[-40, 905, -330, 52], [150, 950, -560, 56], [-190, 985, -640, 44], [330, 900, -900, 70], [-420, 900, -1000, 84], [60, 1010, -1250, 60]];
   isles.forEach(([x, y, z, r], i) => k.uIsle.value[i].set(x + T * (14 - i * 5), y + Math.sin(T * 0.6 + i) * 3, z + T * 4, r)); k.uIsles.value = isles.length;
 }

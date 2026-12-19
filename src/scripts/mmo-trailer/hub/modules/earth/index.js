@@ -30,7 +30,7 @@ export default {
       const brolly = w.umbrella ? umbrella(U, w.umbrella) : null; if (brolly) S.add(brolly);
       return { w, body, brolly };
     });
-    const self = new Body(set, 'you', solid(U, { cloth: true })); S.add(self.mesh);
+    const self = new Body(set, 'you', solid(U, { cloth: true, tint: [0.4, 0.36, 0.33] })); S.add(self.mesh);
     self.mesh.material.onBeforeCompile = (shader) => { shader.uniforms.uCut = self.cut; shader.fragmentShader = shader.fragmentShader.replace('void main(){', 'uniform float uCut; void main(){ if(vP.y>uCut) discard;'); };
     self.mesh.material.customProgramCacheKey = () => 'you'; self.cut = val(9);
 
@@ -38,38 +38,38 @@ export default {
     const r = rng('rain'), rain = new THREE.InstancedBufferGeometry(), drops = new Float32Array(DROPS * 4); for (let i = 0; i < drops.length; i++) drops[i] = r();
     rain.setAttribute('position', new THREE.Float32BufferAttribute([-0.5, -0.5, 0, 0.5, -0.5, 0, 0.5, 0.5, 0, -0.5, 0.5, 0], 3)); rain.setIndex([0, 1, 2, 0, 2, 3]);
     rain.setAttribute('drop', new THREE.InstancedBufferAttribute(drops, 4)); rain.instanceCount = DROPS;
-    const rainU = { ...U, uFall: val(new THREE.Vector3(0.9, -8.2, 0.7)), uRate: val(1), uDt: val(1e-3), uPix: val(new THREE.Vector2()) };
+    const rainU = { ...U, uFall: val(new THREE.Vector3(0.9, -8.2, 0.7)), uRate: val(1), uNear: val(0), uDt: val(1e-3), uPix: val(new THREE.Vector2()) };
     const wet = new THREE.Mesh(rain, new THREE.ShaderMaterial({ vertexShader: RAIN_VERT, fragmentShader: RAIN_FRAG, uniforms: rainU, transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, side: THREE.DoubleSide }));
-    wet.frustumCulled = false; wet.renderOrder = 10; S.add(wet);
+    wet.frustumCulled = false; const sky1 = new THREE.Scene(); sky1.add(wet); // its own picture: the road is laid over the first one
 
     // ---- the road and the air, over the whole picture
     const sky = skyUniforms(); sky.uNoise.value = noiseBlock(); Object.assign(sky, { uIsle: val([...Array(6)].map(() => new THREE.Vector4())), uIsles: val(0) });
     const R = {
-      ...U, ...sky, tSee: val(null), tSeeZ: val(null), tMir: val(null), tMirZ: val(null), uInvP: val(new THREE.Matrix4()), uCamW: val(new THREE.Matrix4()), uWide: val(new THREE.Matrix4()), uNF: val(new THREE.Vector2()), uRes: val(new THREE.Vector2()), uSeed: val(0), uN: val(1),
+      ...U, ...sky, tSee: val(null), tSeeZ: val(null), tWet: val(null), tMir: val(null), tMirZ: val(null), uInvP: val(new THREE.Matrix4()), uCamW: val(new THREE.Matrix4()), uWide: val(new THREE.Matrix4()), uNF: val(new THREE.Vector2()), uRes: val(new THREE.Vector2()), uSeed: val(0), uN: val(1),
       uRip: val(1), uTime: val(0), uStep: val(new THREE.Vector4()), uLine: val(new THREE.Vector4()), uFrame: val(0), uCrack: val(0), uBroken: val(0),
-      uTileP: val([...Array(9)].map(() => new THREE.Vector3())), uTileR: val([...Array(9)].map(() => new THREE.Matrix3())), uUpEye: val(new THREE.Vector3()), uDownEye: val(new THREE.Vector3()), uShow: val(1),
+      uTileP: val([...Array(9)].map(() => new THREE.Vector3())), uTileR: val([...Array(9)].map(() => new THREE.Matrix3())), uUpEye: val(new THREE.Vector3()), uDownEye: val(new THREE.Vector3()), uShow: val(1), uTip: val(0), uNearWet: val(0.8), uDeckD: val(new THREE.Vector4()), uDriftD: val(new THREE.Vector3()),
       uBound: val([...Array(FOLK)].map(() => new THREE.Vector4())), uCapA: val([...Array(FOLK * CAPS)].map(() => new THREE.Vector4())), uCapB: val([...Array(FOLK * CAPS)].map(() => new THREE.Vector4())), uUmb: val([...Array(FOLK)].map(() => new THREE.Vector4())), uUmbN: val([...Array(FOLK)].map(() => new THREE.Vector4())), uFolk: val(0),
     };
     const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ vertexShader: ROAD_VERT, fragmentShader: ROAD_FRAG, uniforms: R, depthTest: false, depthWrite: false }));
     quad.frustumCulled = false; quad.renderOrder = -500; root.add(quad);
 
-    let see, mir, first = 1; const cam = new THREE.PerspectiveCamera(), up = new THREE.Matrix4().makeScale(1, -1, 1); cam.matrixAutoUpdate = false; cam.matrixWorldAutoUpdate = false;
+    let see, mir, drizzle, first = 1; const cam = new THREE.PerspectiveCamera(), up = new THREE.Matrix4().makeScale(1, -1, 1); cam.matrixAutoUpdate = false; cam.matrixWorldAutoUpdate = false;
     const target = (w, h) => new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthTexture: Object.assign(new THREE.DepthTexture(w, h, THREE.FloatType), { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter }) });
     quad.onBeforeRender = (gl, _scene, eye) => {
       const was = gl.getRenderTarget(), w = was?.width ?? 1920, h = was?.height ?? 1080;
-      if (!see) { see = target(w, h); mir = target(w, h); R.tSee.value = see.texture; R.tSeeZ.value = see.depthTexture; R.tMir.value = mir.texture; R.tMirZ.value = mir.depthTexture; R.uRes.value.set(w, h); }
+      if (!see) { see = target(w, h); mir = target(w, h); drizzle = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, depthTexture: see.depthTexture }); R.tWet.value = drizzle.texture; R.tSee.value = see.texture; R.tSeeZ.value = see.depthTexture; R.tMir.value = mir.texture; R.tMirZ.value = mir.depthTexture; R.uRes.value.set(w, h); }
       const seed = ctx.hub.uHubSeed.value; if (seed <= first || seed < 0.06) first = Math.min(first, seed); const N = Math.max(1, Math.round(0.5 / first));
       R.uSeed.value = seed; R.uN.value = N; rainU.uPix.value.set(2 / w, 2 / h); rainU.uDt.value = (ctx.shot.shutter ?? 0.5) / 30 / N;
       R.uInvP.value.copy(eye.projectionMatrixInverse); R.uCamW.value.copy(eye.matrixWorld); U.uEye.value.setFromMatrixPosition(eye.matrixWorld); R.uNF.value.set(eye.near, eye.far);
       S.updateMatrixWorld();
       const draw = (to) => { gl.setRenderTarget(to); gl.setClearColor(0, 1); gl.clear(true, true, false); gl.render(S, cam); };
       cam.near = eye.near; cam.far = eye.far; cam.matrixWorld.copy(eye.matrixWorld); cam.matrixWorldInverse.copy(eye.matrixWorldInverse); cam.projectionMatrix.copy(eye.projectionMatrix); cam.projectionMatrixInverse.copy(eye.projectionMatrixInverse);
-      self.cut.value = self.low; wet.visible = true; draw(see);
+      self.cut.value = self.low; draw(see); gl.setRenderTarget(drizzle); gl.clear(true, false, false); gl.render(sky1, cam);
       // upside down, and a little wider, so a rough road still finds what it mirrors
       const P = cam.projectionMatrix.elements; for (const k of [0, 4, 8, 12]) P[k] *= 0.78; for (const k of [1, 5, 9, 13]) P[k] *= 0.72;
       R.uWide.value.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse);
       cam.matrixWorldInverse.multiply(up); cam.matrixWorld.copy(cam.matrixWorldInverse).invert(); U.uEye.value.y *= -1; // the eye below the road
-      self.cut.value = 9; wet.visible = false; draw(mir); U.uEye.value.y *= -1;
+      self.cut.value = 9; draw(mir); U.uEye.value.y *= -1;
       gl.setRenderTarget(was);
     };
     Object.assign(this, { S, U, R, rainU, crowd, self, quad, sky });
@@ -78,7 +78,7 @@ export default {
 
   update(f, ctx) {
     const { U, R, rainU, crowd, self } = this, T = (ctx.start - 90 + f) / 30;
-    const [rt, rate] = rainClock(T); U.uRainT.value = rt; rainU.uRate.value = rate;
+    const [rt, rate] = rainClock(T); U.uRainT.value = rt; rainU.uRate.value = rate; rainU.uNear.value = T >= 72 / 30 - 1e-4 ? 1 : 0;
     // ---- people, their umbrellas, and what of them stands in the light
     let k = 0;
     const cap = (a, b, r) => { R.uCapA.value[k].set(a.x, a.y, a.z, r); R.uCapB.value[k++].set(b.x, b.y, b.z, 0); };
@@ -100,8 +100,8 @@ export default {
     if (me.seen) { const i = crowd.length; k = i * CAPS; cap(self.where('calf_l'), self.where('foot_l'), 0.06); cap(self.where('calf_r'), self.where('foot_r'), 0.06); cap(self.where('thigh_l'), self.where('calf_l'), 0.09); cap(self.where('thigh_r'), self.where('calf_r'), 0.09); cap(self.where('pelvis'), self.where('head'), 0.16); R.uBound.value[i].set(self.where('pelvis').x, 1, self.where('pelvis').z, 1.25); R.uUmb.value[i].set(0, 0, 0, 0); R.uFolk.value++; }
     // ---- the puddle
     const p = puddleState(T, ctx);
-    R.uRip.value = p.rip; R.uStep.value.set(...p.step); R.uLine.value.set(...p.lines); R.uFrame.value = p.frame; R.uCrack.value = p.glow; R.uBroken.value = p.broken ? 1 : 0; R.uShow.value = p.show;
+    R.uRip.value = p.rip; R.uStep.value.set(...p.step); R.uLine.value.set(...p.lines); R.uFrame.value = p.frame; R.uCrack.value = p.glow; R.uBroken.value = p.broken ? 1 : 0; R.uShow.value = p.show; R.uTip.value = p.tip;
     U.uPudC.value.set(...p.light); p.tiles.forEach((t, i) => { R.uTileP.value[i].copy(t.p); R.uTileR.value[i].setFromMatrix4(new THREE.Matrix4().makeRotationFromQuaternion(t.q)); });
-    R.uUpEye.value.set(...p.up); R.uDownEye.value.set(...p.down); p.sky(this.sky);
+    R.uUpEye.value.set(...p.up); R.uDownEye.value.set(...p.down); R.uDeckD.value.set(1750, 2560, 0.52, 0.028); R.uDriftD.value.set(900, 0, 3300); p.sky(this.sky);
   },
 };

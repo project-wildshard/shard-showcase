@@ -93,8 +93,11 @@ void main(){
     base*=1.-.45*w; rough=mix(rough,.28,w*.75);
     vec3 g=vec3(hubNoise3(vP*46.),hubNoise3(vP*46.+9.),hubNoise3(vP*46.+19.))-.5; n=normalize(n+g*.16); }
   #endif
+  #ifdef CLOTH
+  if(!gl_FrontFacing) base*=.12; // the inside of a coat is dark
+  #endif
   float a=max(rough*rough,.02), nv=max(dot(n,v),.03), f=schlick(.04,nv);
-  vec3 col=base*(vec3(.010,.015,.026)*(.6+.4*n.y)+vec3(.010,.009,.008)*(1.-abs(n.y)));
+  vec3 col=base*(vec3(.009,.017,.028)*(.6+.4*n.y)+vec3(.010,.009,.008)*(1.-abs(n.y)));
   vec3 r=reflect(-v,n);
   #ifdef GLASSY
   col+=streetEnv(r)*f*1.4;
@@ -167,8 +170,9 @@ void main(){
     float top=shop-1.15; vec3 tone=h<.45?vec3(1.,.74,.46):h<.75?vec3(1.,.90,.74):vec3(.70,.90,1.);
     if(u.y>.45&&u.y<top&&f>.04&&f<.96&&h2>.14){ glass=1.;
       vec2 w=vec2((f-.04)/.92,(u.y-.45)/(top-.45)); vec3 in3=room(w,r,vec2(cw*.92,top-.45),5.,h*57.,tone*mix(.45,1.35,h2));
-      vec2 g=vec2(w.x*cw*2.4,w.y*5.); float sh=hubHash(floor(g)+id*7.); // shelves and things on them
-      in3*=mix(1.,.35+1.1*sh,.75*step(w.y,.75)*step(.3,h2));
+      vec2 g=vec2(w.x*cw*7.,w.y*8.5); vec2 gi=floor(g), gf=fract(g); float sh=hubHash(gi+id*7.), tallg=.35+.5*hubHash(gi*1.7+3.); // shelves and things on them
+      float stock=step(w.y,.72)*step(.3,h2); vec3 hue=.5+.5*cos(6.28*(hubHash(floor(g*vec2(.34,1.))+9.)+vec3(0.,.33,.62))); vec3 thing=mix(vec3(1.,.92,.8),hue,.34)*(.35+2.6*sh*sh)*step(gf.y,tallg)*step(.08,gf.x)+vec3(.07);
+      in3*=mix(vec3(1.),thing*(1.-.6*smoothstep(.06,.0,gf.y)),stock); in3*=.35+.9*w.y*w.y; in3+=tone*1.6*smoothstep(.02,.0,abs(w.y-.93))*step(abs(fract(w.x*3.)-.5),.36); float who=smoothstep(.02,.0,length((w-vec2(.3+.4*h,.44))*vec2(cw,3.))-.14)+step(abs(w.x-.3-.4*h),.22/cw)*step(w.y,.40); in3*=1.-.93*min(who,1.)*step(.4,fract(h*7.));
       in3*=1.-.8*step(abs(fract(w.x*2.+h)-.5),.012); emit=in3; wall=vec3(.01);
       float poster=step(abs(w.x-.22),.1)*step(abs(w.y-.5),.24)*step(.5,h); emit=mix(emit,tone.zyx*.5*(.5+sh),poster);
     } else if(u.y>=top+.1&&u.y<shop-.15&&f>.06&&f<.94){ // the sign over the door
@@ -180,7 +184,7 @@ void main(){
   }
   vec3 v=-rd; float nv=max(dot(n,v),.03);
   col=wall*vec3(.010,.016,.028)*(.6+.8*exp(-u.y*.08));
-  col+=wall*(vec3(1.,.70,.42)*.20*exp(-max(u.y-2.,0.)*.22))*(.6+.4*grain); // the street's own light going up the wall
+  col+=wall*(vec3(1.,.70,.42)*.13*exp(-max(u.y-2.,0.)*.22))*(.6+.4*grain); // the street's own light going up the wall
   for(int i=0;i<${LIGHTS};i++){ if(i>=uLN) break; vec3 l; float d; vec3 e=lamp(i,vP,l,d); col+=wall*e*max(dot(n,l),0.)*.318; }
   col+=emit*mix(1.,.88,glass); if(glass>0.) col+=streetEnv(reflect(rd,n))*schlick(.05,nv)*.9;
   gl_FragColor=vec4(col,1.);
@@ -195,23 +199,23 @@ void main(){ float t=vU.x<0.?0.:texture2D(uWords,vU).r; gl_FragColor=vec4(mix(vB
 
 /** rain: each drop is a short bright line; frozen, it is a bead */
 export const RAIN_VERT = /* glsl */ `
-attribute vec4 drop; uniform vec3 uEye,uFall; uniform float uRainT,uRate,uDt; uniform vec2 uPix; varying vec3 vC; varying vec2 vQ;
+attribute vec4 drop; uniform vec3 uEye,uFall; uniform float uRainT,uRate,uDt,uNear; uniform vec2 uPix; varying vec3 vC; varying vec2 vQ; varying float vStill;
 uniform vec4 uPud; uniform vec3 uPudC;
 #include <common>
 ${LIGHT_GLSL}
 void main(){
-  vec3 B=vec3(12.,7.,17.); vec3 o=uEye+vec3(0.,.6,-6.5);
+  vec3 B=mix(vec3(12.,7.,17.),vec3(6.,4.2,7.),uNear); vec3 o=uEye+mix(vec3(0.,.6,-6.5),vec3(0.,.2,-2.),uNear);
   vec3 p=fract(drop.xyz+uFall*uRainT/B-o/B+.5)*B+o-B*.5;
-  vec3 v=uFall*uRate; float size=.0016+.0016*drop.w; float len=max(size*(uRate<.05?1.6:1.),length(v)*uDt*1.4);
+  vec3 v=uFall*uRate; float size=(.0016+.0016*drop.w)*mix(.95,1.,smoothstep(0.,.3,uRate)); float len=max(size*(uRate<.05?1.6:1.),length(v)*uDt*1.4);
   vec3 ax=uRate<.02?vec3(0.,1.,0.):normalize(v); vec3 a=p-ax*len*.5, b=p+ax*len*.5;
   vec4 ca=viewMatrix*vec4(a,1.), cb=viewMatrix*vec4(b,1.); float z=-cb.z;
   vec4 A=projectionMatrix*ca, C=projectionMatrix*cb; vec2 d=(C.xy/C.w-A.xy/A.w)/uPix; float dl=length(d); d=dl>1e-4?d/dl:vec2(0.,1.);
   float w=size/z*projectionMatrix[1][1]/uPix.y; float w2=max(w,.75); // half-width in pixels, never thinner than it can be drawn
   vec2 sd=vec2(-d.y,d.x); vec4 e=mix(A,C,position.y+.5); e.xy+=(sd*position.x*2.*w2+d*(position.y*2.)*w2)*uPix*e.w;
   gl_Position=(z<.25||ca.z>-.2||p.y<.02)?vec4(2.,2.,2.,1.):e; vQ=position.xy*2.;
-  vec3 view=normalize(p-uEye), c=vec3(.016,.020,.028);
+  vec3 view=normalize(p-uEye), c=vec3(.016,.022,.030);
   for(int i=0;i<${LIGHTS};i++){ if(i>=uLN) break; vec3 l; float dd; vec3 q=lamp(i,p,l,dd); float f=max(dot(l,view),0.); c+=q*(.035+1.1*pow(f,6.)+3.*pow(f,40.)); }
   vec3 g=uPud.xyz-p; float gd=dot(g,g); c+=uPudC*(.5+2.*pow(max(dot(normalize(g),view),0.),5.))/(gd+.15)*max(p.y,0.);
-  vC=c*min(w/w2,1.)*.30; if(uRate<.3) vC*=mix(1.,7.,1.-uRate/.3);
+  vC=c*min(w/w2,1.)*.30; if(uRate<.3) vC*=mix(1.,5.5,1.-uRate/.3)*(.35+1.3*drop.y*drop.y); vStill=1.-smoothstep(.0,.25,uRate);
 }`;
-export const RAIN_FRAG = /* glsl */ `varying vec3 vC; varying vec2 vQ; void main(){ float a=1.-vQ.x*vQ.x; gl_FragColor=vec4(vC*a,1.); }`;
+export const RAIN_FRAG = /* glsl */ `varying vec3 vC; varying vec2 vQ; varying float vStill; void main(){ float a=1.-vQ.x*vQ.x, r=dot(vQ,vQ); float bead=smoothstep(1.,.75,r)*(.25+1.1*smoothstep(.25,.9,r)*smoothstep(-.3,1.,-vQ.y)+2.2*exp(-dot(vQ-vec2(-.25,.35),vQ-vec2(-.25,.35))*14.)); gl_FragColor=vec4(vC*mix(a,bead,vStill),1.); }`;

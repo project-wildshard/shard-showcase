@@ -47,45 +47,46 @@ export const skyUniforms = () => ({
   uSunD: { value: new THREE.Vector3(0.5, 0.55, 0.4).normalize() }, uSunC: { value: new THREE.Vector3(4.6, 3.9, 2.9) },
   uTop: { value: new THREE.Vector3(0.12, 0.30, 0.70) }, uLow: { value: new THREE.Vector3(0.75, 0.80, 0.86) }, uGold: { value: new THREE.Vector3(1.5, 1.05, 0.62) },
   uDeck: { value: new THREE.Vector4(900, 2100, 0.52, 0.030) }, // bottom, top, cover, thickness
-  uDrift: { value: new THREE.Vector3() }, uAir: { value: 0.00007 },
+  uDrift: { value: new THREE.Vector3() }, uAir: { value: 0.00007 }, uHeap: { value: new THREE.Vector3() },
 });
 
 export const SKY_WORLD = /* glsl */ `
 precision highp sampler3D;
-uniform sampler3D uNoise; uniform vec3 uSunD,uSunC,uTop,uLow,uGold,uDrift; uniform vec4 uDeck; uniform float uAir;
+uniform sampler3D uNoise; uniform vec3 uSunD,uSunC,uTop,uLow,uGold,uDrift; uniform vec4 uDeck; uniform float uAir; uniform vec3 uHeap; // a tower of cloud on your way: x, z, how much
 vec3 clearSky(vec3 d){
   float h=clamp(d.y,0.,1.), s=max(dot(d,uSunD),0.); vec3 c=mix(uLow,uTop,1.-pow(1.-h,2.4)); c=mix(c,uLow*.92,smoothstep(0.,-.4,d.y));
   float az=dot(normalize(d.xz+1e-5),normalize(uSunD.xz))*.5+.5; c=mix(c,uGold,pow(az,2.5)*exp(-abs(d.y)*3.)*.75);
   return c+uGold*(pow(s,6.)*.22+pow(s,60.)*.55+pow(s,900.)*3.);
 }
+vec4 DK; // the layer in hand: set before any call
 float cloudAt(vec3 p,float fine){
-  float h=(p.y-uDeck.x)/(uDeck.y-uDeck.x); if(h<0.||h>1.) return 0.;
+  float h=(p.y-DK.x)/(DK.y-DK.x); if(h<0.||h>1.) return 0.;
   vec3 q=p+uDrift; float w=textureLod(uNoise,vec3(q.xz/9000.,.37),0.).a, w2=textureLod(uNoise,vec3(q.xz/3900.,.71).xzy,0.).a;
-  float cover=clamp(uDeck.z+(w-.5)*1.1+(w2-.5)*.7,0.,1.);
-  float tall=mix(.35,1.,smoothstep(.35,.8,w2)); float shape=smoothstep(0.,.10,h)*smoothstep(tall,tall*.35,h);
+  float cover=clamp(DK.z+(w-.5)*2.3+(w2-.5)*1.5+(DK.x<600.?smoothstep(700.,1300.,length(p.xz-vec2(0.,60.)))*.34-.10:uHeap.z*exp(-dot(p.xz-uHeap.xy,p.xz-uHeap.xy)/1.1e5)),0.,1.);
+  float tall=mix(.30,1.,smoothstep(.32,.68,w2)); float shape=smoothstep(0.,.10,h)*smoothstep(tall,tall*.35,h);
   vec4 n=textureLod(uNoise,q/vec3(1500.,1150.,1500.),0.); float b=n.r*.75+n.g*.25;
   float d=b*shape-(1.-cover)*.62; if(d<=0.) return 0.;
   if(fine>0.){ vec3 f=textureLod(uNoise,q/310.+vec3(0.,h*.2,0.),0.).gba; float e=f.x*.6+f.y*.4; d-=(1.-e)*.17*fine*(1.2-d); if(fine>1.){ float e2=textureLod(uNoise,q/67.,0.).g; d-=(1.-e2)*.06; } }
   return clamp(d*3.2,0.,1.);
 }
 float lit(vec3 p){ // how much sun is left at p
-  float t=0., s=38.; for(int i=0;i<5;i++){ vec3 q=p+uSunD*(s*.5+t); t+=cloudAt(q,i<2?.6:0.)*s; p+=uSunD*s; s*=1.8; } return t*uDeck.w; }
+  float t=0., s=38.; for(int i=0;i<5;i++){ vec3 q=p+uSunD*(s*.5+t); t+=cloudAt(q,i<2?.6:0.)*s; p+=uSunD*s; s*=1.8; } return t*DK.w; }
 float hg(float c,float g){ float g2=g*g; return .0796*(1.-g2)/pow(1.+g2-2.*g*c,1.5); }
 // rgb light gathered, a what still comes through; stops at far
-vec4 clouds(vec3 ro,vec3 rd,float far,float jit,int steps){
-  float a=(uDeck.x-ro.y)/rd.y, b=(uDeck.y-ro.y)/rd.y; if(a>b){ float q=a; a=b; b=q; }
-  if(abs(rd.y)<1e-4){ a=0.; b=far; if(ro.y<uDeck.x||ro.y>uDeck.y) return vec4(0.,0.,0.,1.); }
+vec4 clouds(vec4 deck,vec3 ro,vec3 rd,float far,float jit,int steps){ DK=deck;
+  float a=(DK.x-ro.y)/rd.y, b=(DK.y-ro.y)/rd.y; if(a>b){ float q=a; a=b; b=q; }
+  if(abs(rd.y)<1e-4){ a=0.; b=far; if(ro.y<DK.x||ro.y>DK.y) return vec4(0.,0.,0.,1.); }
   a=max(a,0.); b=min(b,min(far,16000.)); if(b<=a) return vec4(0.,0.,0.,1.);
   float T=1.; vec3 L=vec3(0.); float c=dot(rd,uSunD); float ph=mix(hg(c,.65),hg(c,-.18),.45)*12.566, t=a, near=a<1.?1.:0.;
   float span=b-a; float N=float(steps);
   for(int i=0;i<steps;i++){
     float x0=float(i)/N, x1=float(i+1)/N; float k=span>1500.?1.9:1.25; float t0=a+span*pow(x0,k), t1=a+span*pow(x1,k); float dt=t1-t0; t=mix(t0,t1,jit);
     vec3 p=ro+rd*t; float d=cloudAt(p,t<700.?2.:t<5000.?1.:.5); if(d<=.002) continue;
-    float od=d*uDeck.w*dt, h=clamp((p.y-uDeck.x)/(uDeck.y-uDeck.x),0.,1.); float s=lit(p);
+    float od=d*DK.w*dt, h=clamp((p.y-DK.x)/(DK.y-DK.x),0.,1.); float s=lit(p);
     // light that has bounced on inside keeps the shadowed side soft and warm
     float sun=exp(-s)*ph+.55*exp(-s*.32)*mix(1.,ph,.3)+.28*exp(-s*.09); float edge=1.-.55*exp(-d*7.);
-    vec3 amb=mix(uLow*.55+uGold*.10,uTop*.7+uLow*.5,h)*.62;
-    vec3 c0=uSunC*sun*.20*edge+amb; c0=mix(clearSky(normalize(vec3(rd.x,max(rd.y,.02),rd.z))),c0,exp(-t*uAir));
+    vec3 amb=mix(uLow*.30+uGold*.06,uTop*.75+uLow*.36,h)*.62;
+    vec3 c0=uSunC*sun*.30*edge+amb; c0=mix(clearSky(normalize(vec3(rd.x,max(rd.y,.02),rd.z))),c0,exp(-t*uAir));
     float q=exp(-od); L+=T*(1.-q)*c0; T*=q; if(T<.012){ T=0.; break; }
   }
   return vec4(L,T);
@@ -95,7 +96,8 @@ float isle(vec3 p,float r,float s){
   float a=atan(p.z,p.x), l=length(p.xz), e=r*(.82+.22*sin(a*2.+s)+.12*sin(a*5.+s*2.3)+.07*sin(a*9.+s*4.));
   float y=p.y/r; vec3 q=p/r; float n=textureLod(uNoise,q*.33+s,0.).g, n2=textureLod(uNoise,q*1.3+s,0.).b;
   float root=e*pow(clamp(1.+y*.78,0.,1.),.62)*(.62+.6*n); float side=y<0.?root:e*sqrt(clamp(1.-y*y*9.,0.,1.));
-  float d=l-side-(n2-.5)*r*.10*step(y,0.); float top=p.y-r*(.07+.16*n*smoothstep(1.,.2,l/e)); return max(max(d*.62,top),-p.y-r*1.32);
+  float n3=textureLod(uNoise,vec3(q.x,q.y*.35,q.z)*1.7+s,0.).b; float d=l-side-((n2-.5)*.14+(n3-.5)*.42)*r*step(y,0.); vec2 tc=p.xz/(r*.17); vec2 ti=floor(tc); float wood=0.; for(int j=0;j<4;j++){ vec2 c=ti+vec2(j&1,j>>1)-step(fract(tc),vec2(.5))*0.; vec2 h2=vec2(hubHash(c+s),hubHash(c.yx+s*3.)); float keep=step(.42,hubHash(c*1.3+s)); wood=max(wood,keep*sqrt(max(0.,1.-dot(tc-c-(h2-.5)*.5,tc-c-(h2-.5)*.5)*3.2))*(.10+.13*h2.x)); }
+  float top=p.y-r*(.05+.30*n*smoothstep(1.,.1,l/e)+wood*smoothstep(.98,.8,l/e)*step(0.,y+.1)); top*=.7; return max(max(d*.62,top),-p.y-r*1.32);
 }
 uniform vec4 uIsle[6]; uniform int uIsles;
 float isles(vec3 p,out int id){ float d=1e5; id=0; for(int i=0;i<6;i++){ if(i>=uIsles) break; vec3 q=p-uIsle[i].xyz; float r=uIsle[i].w, b=length(q+vec3(0.,r*.4,0.))-r*1.6; float k=b>r*.4?b:isle(q,r,float(i)*2.7+1.); if(k<d){ d=k; id=i; } } return d; }
@@ -106,14 +108,14 @@ vec4 drifting(vec3 ro,vec3 rd,float far){
   vec3 n=normalize(vec3(isles(p+vec3(e,0.,0.),j)-d0,isles(p+vec3(0.,e,0.),j)-d0,isles(p+vec3(0.,0.,e),j)-d0));
   vec3 q=p-uIsle[id].xyz; float r=uIsle[id].w; float turf=smoothstep(-.02,.03,q.y/r+(textureLod(uNoise,q/r*2.1,0.).b-.5)*.12);
   float lay=.75+.5*textureLod(uNoise,vec3(q.xz/r*.4,q.y/r*3.),0.).g; float bush=textureLod(uNoise,q/r*2.9,0.).g;
-  vec3 col=mix(vec3(.34,.24,.17)*lay,mix(vec3(.20,.34,.07),vec3(.08,.19,.05),smoothstep(.45,.75,bush)),turf);
+  float crag=textureLod(uNoise,vec3(q.x,q.y*.35,q.z)/r*1.7,0.).b; vec3 col=mix(mix(vec3(.13,.11,.11),vec3(.44,.37,.32),smoothstep(.3,.75,crag))*lay,mix(vec3(.19,.29,.06),vec3(.05,.12,.04),max(smoothstep(.45,.75,bush)*.7,smoothstep(.10,.20,q.y/r))),turf);
   float sh=0.; { float s=r*.04; int k; for(int i=0;i<10;i++){ float d=isles(p+n*e*2.+uSunD*s,k); sh=max(sh,1.-clamp(d/s*7.,0.,1.)); s+=max(d,r*.03); if(s>r*2.5) break; } }
   float nl=max(dot(n,uSunD),0.); vec3 c=col*(uSunC*nl*(1.-sh)*.318+mix(uLow*.55+uGold*.12,uTop*.9+uLow*.4,n.y*.5+.5)*.55);
   return vec4(mix(clearSky(normalize(vec3(rd.x,max(rd.y,.03),rd.z))),c,exp(-t*uAir*2.4)),t);
 }
 // the whole sky along a ray, from a place in it
 vec3 skyWorld(vec3 ro,vec3 rd,float jit,int steps){
-  vec4 land=drifting(ro,rd,6000.); vec4 c=clouds(ro,rd,min(land.w,30000.),jit,steps);
+  vec4 land=drifting(ro,rd,6000.); vec4 c=clouds(uDeck,ro,rd,min(land.w,30000.),jit,steps);
   vec3 back=land.w<9e4?land.rgb:clearSky(rd); return c.rgb+c.a*back;
 }
 `;

@@ -4,5 +4,5 @@ import { frames, NIGHT } from '../modules/earth/score.js';
 export default {
   ...NIGHT, modules: ['earth'],
   camera: { frames: frames(0, 72) },
-  lens: { aperture: 0.022, focus: 7.5 },
+  lens: { aperture: 0.048, focus: (f) => 6.6 - f * 0.03 },
 };

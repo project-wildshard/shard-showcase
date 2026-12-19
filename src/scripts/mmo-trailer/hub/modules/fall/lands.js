@@ -53,9 +53,9 @@ function countries({ fbm, noise2, clamp, smooth, rng }) {
       const [t, s] = tuft(x, z, 10, 23, (a, b, k) => k > 0.8); if (t && river > 0.1) { h += t * 0.7; c = mix(hex(0x6f7a3a), hex(0x8a8a44), s); } return [h, c, 1];
     },
     'sky-reach'(x, z) {
-      let best = -1e3, c = null; const list = [[-120, -110, 70, 60], [90, -60, 84, 30], [-30, 60, 62, 80], [150, 130, 66, 15], [-160, 120, 58, 40], [40, -180, 48, 90], [40, 180, 44, 5], [-210, -10, 36, 100], [200, 20, 34, 70], [210, -170, 34, 45]];
-      for (const [px, pz, r, y] of list) { const a = Math.atan2(z - pz, x - px), d = Math.hypot(x - px, z - pz), e = r * (0.85 + 0.2 * Math.sin(a * 3 + px) + 0.22 * fbm(x / 22, z / 22, 3)); if (d < e && y > best) { best = y + 6 * (1 - d / e) + fbm(x / 16, z / 16, 2) * 3; c = d > e - 4 ? hex(0xb08a78) : mix(hex(0x8fae4a), hex(0xc9b455), clamp(fbm(x / 26 + 3, z / 26, 3) + 0.4)); } }
-      if (!c) return [-160, hex(0xffffff), 0]; const [t, s] = tuft(x, z, 11, 29, (a, b, k) => k > 0.45); if (t) { best += t; c = s > 0.6 ? hex(0xe8a44a) : s > 0.35 ? hex(0xe9a9b4) : hex(0x6f9a3e); } return [best, c, 1];
+      let best = -1e3, c = null, rim = -99; const list = [[-120, -110, 70, 60], [90, -60, 84, 30], [-30, 60, 62, 80], [150, 130, 66, 15], [-160, 120, 58, 40], [40, -180, 48, 90], [40, 180, 44, 5], [-210, -10, 36, 100], [200, 20, 34, 70], [210, -170, 34, 45]];
+      for (const [px, pz, r, y] of list) { const a = Math.atan2(z - pz, x - px), d = Math.hypot(x - px, z - pz), e = r * (0.85 + 0.2 * Math.sin(a * 3 + px) + 0.22 * fbm(x / 22, z / 22, 3)); rim = Math.max(rim, e - d); if (e - d > -10 && y > best) { best = y + 6 * (1 - d / e) + fbm(x / 16, z / 16, 2) * 3; c = d > e - 4 ? hex(0xb08a78) : mix(hex(0x8fae4a), hex(0xc9b455), clamp(fbm(x / 26 + 3, z / 26, 3) + 0.4)); } }
+      if (!c) return [-160, hex(0xffffff), -99]; const [t, s] = tuft(x, z, 11, 29, (a, b, k) => k > 0.45); if (t && rim > 3) { best += t; c = s > 0.6 ? hex(0xe8a44a) : s > 0.35 ? hex(0xe9a9b4) : hex(0x6f9a3e); } return [best, c, rim];
     },
     driftwood(x, z) {
       const d = Math.hypot(x + 30, (z - 10) * 1.15), e = 105 + 34 * fbm(x / 60, z / 60, 4), isle2 = 30 - Math.hypot(x - 170, z + 150) + 12 * fbm(x / 20, z / 20, 2), isle3 = 22 - Math.hypot(x + 190, z - 190) + 9 * fbm(x / 20, z / 20, 2); const s = Math.max(e - d, isle2, isle3); let h, c;
@@ -79,18 +79,17 @@ function countries({ fbm, noise2, clamp, smooth, rng }) {
 export function buildLands(ctx, squares, sun) {
   const of = countries(ctx), geos = [], { fbm, clamp, smooth } = ctx;
   for (const { zone, centre } of [{ zone: 'village', centre: [0, 0, 0] }, ...squares]) {
-    const f = of[zone], n = N + 1, H = new Float32Array(n * n), C = new Float32Array(n * n * 3), G = new Uint8Array(n * n), pos = new Float32Array(n * n * 3), lit = new Float32Array(n * n * 2), seed = centre[0] * 0.013 + centre[2] * 0.027;
+    const f = of[zone], n = N + 1, H = new Float32Array(n * n), C = new Float32Array(n * n * 3), G = new Uint8Array(n * n), D = new Float32Array(n * n), pos = new Float32Array(n * n * 3), lit = new Float32Array(n * n * 2), seed = centre[0] * 0.013 + centre[2] * 0.027;
     for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
       const x = -HALF + i * STEP, z = -HALF + j * STEP, k = j * n + i; let [h, c, g] = f(x, z);
-      const edge = HALF - Math.max(Math.abs(x), Math.abs(z)), bite = 9 + 17 * (fbm(x / 34 + seed, z / 34, 4) + 0.35) + 6 * fbm(x / 7, z / 7 + seed, 2), gap = edge - bite; // the torn rim
-      if (g && gap < 0) g = 0; else if (g && gap < 5) { h -= (5 - gap) * 1.2; c = mix(c, hex(0x6d5a48), 0.7); }
+      g = g === 1 ? 999 : g; const edge = HALF - Math.max(Math.abs(x), Math.abs(z)), bite = 12 + 34 * Math.max(0, fbm(x / 46 + seed, z / 46, 4) + 0.22) + 7 * fbm(x / 11, z / 11 + seed, 3), gap = Math.min(g, edge - bite); // the torn rim
+      if (gap < 4 && gap > 0) { h -= (4 - gap) * 0.8; c = mix(c, hex(0x6d5a48), 0.6); } g = gap > 0 ? 1 : gap > -10 ? 2 : 0; D[k] = gap;
       H[k] = h; C.set(c, k * 3); G[k] = g;
     }
-    const bottom = (i, j) => -70 - 70 * (fbm(i / 22 + seed, j / 22, 3) + 0.5);
-    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
-      const k = j * n + i; let y = H[k];
-      if (!G[k]) { let near = false; for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) { const q = (j + b) * n + i + a; if (i + a >= 0 && i + a < n && j + b >= 0 && j + b < n && G[q]) near = true; } y = near ? bottom(i, j) + (zone === 'sky-reach' ? 70 : 0) : -999; C.set(hex(0x7a6350), k * 3); H[k] = -200; }
-      pos[k * 3] = centre[0] - HALF + i * STEP + (G[k] ? 0 : (i - N / 2) * -0.004); pos[k * 3 + 1] = y; pos[k * 3 + 2] = centre[2] - HALF + j * STEP;
+    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { // past the rim the rock goes down and under, so it hangs like a torn root
+      const k = j * n + i, x = -HALF + i * STEP, z = -HALF + j * STEP, over = G[k] === 2 ? -D[k] / 10 : 0; let y = G[k] ? H[k] : -999, px = x, pz = z;
+      if (over) { const deep = 60 + 90 * (fbm(x / 40 + seed, z / 40, 4) + 0.5); y = H[k] * (1 - over) - 4 - deep * over ** 0.8; const r = zone === 'sky-reach' ? 0 : 0.16 * over ** 1.6; px -= x * r; pz -= z * r; C.set(hex(0x7a6350), k * 3); H[k] = -200; }
+      pos[k * 3] = centre[0] + px; pos[k * 3 + 1] = y; pos[k * 3 + 2] = centre[2] + pz;
     }
     for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { // the sun's shadows, and how open each spot is
       const k = j * n + i; let s = 1, o = 0; const at = (a, b) => { const p = Math.round(a), q = Math.round(b); return p < 0 || q < 0 || p >= n || q >= n ? -200 : H[q * n + p]; };

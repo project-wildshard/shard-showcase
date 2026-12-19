@@ -152,7 +152,7 @@ export function buildStreet(scene, U, { rng }) {
     // the corner houses' other fronts, along the cross street
     let x = WALL; for (let j = 0; j < 4; j++) { const w = r.range(11, 16), h = r.range(17, 30), a = [side * x, -11.5], b = [side * (x + w), -11.5]; side > 0 ? front(a, b, h, [0, 0, 1]) : front(b, a, h, [0, 0, 1]); x += w; }
     // pavement and kerb
-    pile.box(60, 0.15, 240, side * (ROAD + 30), 0.075 - 0.0, -127, [0.17, 0.17, 0.18, 0.22]); pile.box(0.28, 0.17, 240, side * (ROAD + 0.12), 0.085, -127, [0.36, 0.36, 0.36, 0.3]);
+    pile.box(60, 0.15, 240, side * (ROAD + 30), 0.075 - 0.0, -127, [0.075, 0.077, 0.084, 0.22]); pile.box(0.28, 0.17, 240, side * (ROAD + 0.12), 0.085, -127, [0.17, 0.17, 0.18, 0.3]);
     // lamps down the road, far ones only glow
     for (let j = 0; j < 9; j++) {
       const lz = -9.2 - j * 22 - (side > 0 ? 9 : 0), lx = side * (ROAD + 0.7);
@@ -180,7 +180,7 @@ export function buildStreet(scene, U, { rng }) {
   heads.push(...bus(pile, 3.75, -13.9));
   sign([3.75, 2.64, -13.9 + 0.045], [1, 0, 0], [0, 1, 0], 1.5, 0.25, [0.06, 0, 0.38, 1 / 8], [3.4, 1.7, 0.3], [0.01, 0.01, 0.01]);
   for (const [x, z, p, o] of [[-4.2, -19.6, [0.10, 0.12, 0.2, 0.15]], [-0.5, -20.1, [0.5, 0.5, 0.5, 0.15]], [-4.4, -27, [0.32, 0.05, 0.05, 0.15]], [-0.3, -28.5, [0.06, 0.06, 0.07, 0.15], { taxi: true }], [3.9, -31, [0.4, 0.4, 0.42, 0.2]], [-4.1, -41, [0.2, 0.2, 0.22, 0.2]], [0, -46, [0.5, 0.36, 0.06, 0.2], { taxi: true }], [4, -44, [0.1, 0.1, 0.12, 0.2]], [-3.9, -62, [0.3, 0.3, 0.3, 0.2]], [0.4, -70, [0.3, 0.3, 0.3, 0.2]], [3.8, -66, [0.3, 0.3, 0.3, 0.2]], [-4, -95, [0.3, 0.3, 0.3, 0.2]], [0, -110, [0.3, 0.3, 0.3, 0.2]], [4, -100, [0.3, 0.3, 0.3, 0.2]]]) car(pile, x, z, p, { beam: 22, ...o });
-  heads.forEach((p, i) => lamps.unshift({ p, c: (i < 4 ? [64, 61, 54] : [58, 53, 45]), size: 0.07, d: [(i % 2 ? 0.03 : -0.03), -0.055, 1], cos: 0.62, head: true }));
+  heads.forEach((p, i) => lamps.unshift({ p, c: (i < 4 ? [62, 63, 62] : [54, 54, 50]), size: 0.07, d: [(i % 2 ? 0.03 : -0.03), -0.055, 1], cos: 0.62, head: true }));
   // wires over the street
   for (let k = 0; k < 7; k++) { const z = -16 - k * 13; for (let j = 0; j < 12; j++) { const a = j / 12, b = (j + 1) / 12, y = (t) => 10.5 - Math.sin(t * Math.PI) * 1.1, x = (t) => -WALL + t * WALL * 2; pile.tube(0.014, [x(a), y(a), z + a * 2], [x(b), y(b), z + b * 2], IRON, undefined, 5); } }
 

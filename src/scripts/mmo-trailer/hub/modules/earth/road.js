@@ -10,10 +10,10 @@ export const ROAD_FRAG = /* glsl */ `
 #include <common>
 #include <hub_pars>
 varying vec2 vUv;
-uniform sampler2D tSee,tSeeZ,tMir,tMirZ; uniform mat4 uInvP,uCamW,uWide; uniform vec3 uEye; uniform vec2 uNF,uRes; uniform float uSeed,uN;
+uniform sampler2D tWet,tSee,tSeeZ,tMir,tMirZ; uniform mat4 uInvP,uCamW,uWide; uniform vec3 uEye; uniform vec2 uNF,uRes; uniform float uSeed,uN;
 uniform float uRainT,uRip,uTime; uniform vec4 uPud; uniform vec3 uPudC; uniform vec4 uStep;
 uniform vec4 uLine; uniform float uFrame,uCrack,uBroken; uniform vec3 uTileP[9]; uniform mat3 uTileR[9];
-uniform vec3 uUpEye,uDownEye; uniform float uShow;
+uniform vec3 uUpEye,uDownEye; uniform float uTip,uNearWet; uniform vec4 uDeckD; uniform vec3 uDriftD; uniform float uShow;
 ${LIGHT_GLSL}
 ${SHADOW_GLSL}
 ${SKY_WORLD}
@@ -54,15 +54,15 @@ Road roadAt(vec2 p,float far){
   r.alb=mix(r.alb,vec3(.40,.40,.385)*(.8+.3*tone),bar*.9);
   // seams and old cuts
   float cut=smoothstep(.02,.0,abs(p.x+1.9+.06*sin(p.y*1.3)))+smoothstep(.02,0.,abs(p.y+3.2+.05*sin(p.x*2.1))); r.alb*=1.-.5*min(cut,1.);
-  float w=pool(p); float e=.005; vec2 gr=vec2(hubNoise((p+vec2(e,0.))*88.)-hubNoise((p-vec2(e,0.))*88.),hubNoise((p+vec2(0.,e))*88.)-hubNoise((p-vec2(0.,e))*88.));
-  vec2 rough=vec2(gr)*.11*clamp(.03/px,0.,1.)*(1.-bar*.5);
+  float w=pool(p); float e=.0026; vec2 gr=vec2(hubNoise((p+vec2(e,0.))*170.)-hubNoise((p-vec2(e,0.))*170.),hubNoise((p+vec2(0.,e))*170.)-hubNoise((p-vec2(0.,e))*170.));
+  vec2 rough=(gr+.6*vec2(hubNoise(p*61.+3.)-.5,hubNoise(p*61.+31.)-.5))*.10*clamp(.03/px,0.,1.)*(1.-bar*.5);
   float pd=pudShape(p); r.wrong=smoothstep(-.012,.02,pd)*uShow; w=max(w*(1.-smoothstep(.22,.05,-pd)*step(pd,0.)),smoothstep(-.03,.03,pd));
   float ripFade=clamp(.035/px,0.,1.);
   vec2 rp=vec2(0.); if(w>.01||far<9.) rp=rings(p,uRainT)*ripFade*uRip*mix(1.,.5,r.wrong)+stepRings(p)*w;
-  r.n=normalize(vec3(-mix(rough*(1.+.4*rp.x),rp,w).x-rp.x*.25*(1.-w),1.,-mix(rough,rp,w).y-rp.y*.25*(1.-w)));
-  r.a=mix(mix(.22,.30,patch_),.13,bar*.5); r.a=mix(r.a,.022+.05*(1.-ripFade)*uRip,w); r.alb*=mix(1.,.55,w); r.water=w; return r; }
+  float w1=smoothstep(0.,.55,w), w2=smoothstep(.45,1.,w); r.n=normalize(vec3(-mix(rough*(1.+.4*rp.x),rp,w1).x-rp.x*.25*(1.-w1),1.,-mix(rough,rp,w1).y-rp.y*.25*(1.-w1)));
+  r.a=mix(mix(.22,.30,patch_),.13,bar*.5); r.a=mix(r.a,.022+.05*(1.-ripFade)*uRip,w2); r.alb*=mix(1.,.55,w); r.water=w; return r; }
 
-vec3 nightSky(vec3 d){ float y=max(d.y,0.); return mix(vec3(.030,.034,.048),vec3(.004,.007,.014),smoothstep(0.,.55,y)); }
+vec3 nightSky(vec3 d){ float y=max(d.y,0.); return mix(vec3(.021,.034,.046),vec3(.003,.008,.014),smoothstep(0.,.55,y)); }
 vec3 mirrored(vec3 P,vec3 r,float t){ vec2 uv;
   for(int i=0;i<3;i++){ vec3 H=P+r*t; vec4 c=uWide*vec4(H.x,-H.y,H.z,1.); uv=c.xy/c.w*.5+.5; if(c.w<=0.||uv.x<.002||uv.x>.998||uv.y<.002||uv.y>.998) return streetEnv(r); float z=farOf(texture2D(tMirZ,uv).r); t=clamp(t+(z-c.w),.05,400.); }
   vec4 c=texture2D(tMir,uv); return min(c.rgb,vec3(60.)); }
@@ -80,13 +80,13 @@ vec3 roadLight(vec2 p,vec3 P,mat3 turn,vec3 rd,float far,bool loose){
   for(int i=0;i<${12};i++){ if(i>=uLN) break; vec3 l; float d; vec3 e=lamp(i,P,l,d); float nl=dot(n,l); if(nl<=0.) continue;
     vec3 hh=normalize(l+v); float D=min(ggx(max(dot(n,hh),0.),a),900.)*smithV(max(dot(n,v),.02),nl,a)*schlick(.022,max(dot(v,hh),0.)); vec3 k=e*nl; float w=max(k.r*(.318*s.alb.r+D),0.); if(w<2e-4) continue;
     float c=clearTo(P+vec3(0.,.004,0.),l,d-.15); dif+=k*c; if(i<6||s.water<.5) spec+=min(k*D*c,vec3(30.)); }
-  dif+=vec3(.020,.028,.045)+uPudC*.9*max(0.,1.)/(dot(P-uPud.xyz,P-uPud.xyz)*2.2+.22)*(1.-s.wrong)*step(uPud.w*.8,length(P.xz-uPud.xz)+.35);
+  dif+=vec3(.030,.052,.080)+uPudC*3.0/(dot(P-uPud.xyz,P-uPud.xyz)*2.0+.22)*(1.-s.wrong)*step(uPud.w*.8,length(P.xz-uPud.xz)+.35);
   col+=s.alb*dif*.318*(1.-s.wrong)+spec*(1.-.75*s.wrong);
-  if(s.wrong>.01){ vec3 rr=reflect(rd,n); vec3 sk=normalize(vec3(rr.x,rr.y*.809+rr.z*.588,rr.z*.809-rr.y*.588)); vec3 q=skyWorld(uUpEye,sk,x.z,30); // tipped, so the far edge holds the horizon
+  if(s.wrong>.01){ vec3 rr=reflect(rd,n); float ct=cos(uTip), st=sin(uTip); vec3 sk=normalize(vec3(rr.x,-st*rr.z-ct*rr.y,ct*rr.z-st*rr.y)); vec3 q=skyWorld(uUpEye,sk,x.z,34); // tipped and the right way up: the land drifts level in the middle of it
     // you are in it too: the street side of the mirror still sees who stands there
     vec4 c=uWide*vec4(P.x,-P.y,P.z,1.); vec3 H=P+rr*1.4; vec4 c2=uWide*vec4(H.x,-H.y,H.z,1.); vec2 uv=c2.xy/c2.w*.5+.5; float z=farOf(texture2D(tMirZ,uv).r); float me=step(z,c2.w+2.2)*step(.0,uv.x)*step(uv.x,1.)*step(0.,uv.y)*step(uv.y,1.);
     q=mix(q,texture2D(tMir,uv).rgb*.25+q*.05,me);
-    float rim=smoothstep(.10,.0,pudShape(p)); q*=1.-.35*rim; col+=q*s.wrong*.40; }
+    float rim=smoothstep(.10,.0,pudShape(p)); q*=1.-.35*rim; col+=q*s.wrong*.46; }
   return col; }
 
 // ---- the nine squares
@@ -107,7 +107,7 @@ void main(){
   if(uHubPass!=0){ gl_FragColor=hubPassOut(1.); return; }
   vec4 c=uInvP*vec4(vUv*2.-1.,1.,1.); vec3 vd=c.xyz/c.w; vd/=-vd.z; vec3 rd=mat3(uCamW)*vd; float vz=1./length(rd); rd*=vz; // vz: view depth per metre
   vec4 jr=rnd(0.); float zS=farOf(texture2D(tSeeZ,vUv).r)/vz; vec3 col=vec3(0.); float t=zS; bool under=uEye.y<0.;
-  if(zS<9e4) col=texture2D(tSee,vUv).rgb; else if(!under) col=nightSky(rd)+texture2D(tSee,vUv).rgb;
+  if(zS<9e4) col=texture2D(tSee,vUv).rgb; else if(!under) col=nightSky(rd);
   float tG=(rd.y<-1e-4&&!under)?-uEye.y/rd.y:1e6; bool sky=false; vec2 q=vec2(9.);
   if(tG<zS+.001||under){
     vec3 P=uEye+rd*min(tG,1e5); q=P.xz-uPud.xz; bool inside=under||(uBroken>0.&&max(abs(q.x),abs(q.y))<HALF);
@@ -118,21 +118,22 @@ void main(){
       } else if(zS<9e4){ t=zS; } else { // through the hole: the edge of the road, then the sky
         float tw=1e6; if(!under){ vec2 e=(sign(rd.xz)*HALF-q)/rd.xz; tw=min(e.x,e.y); } vec3 W=P+rd*tw;
         if(!under&&W.y>-.075){ t=tG+tw; float g=hubNoise(vec2(W.x+W.z,W.y)*70.); col=vec3(.12,.10,.085)*(.5+g)*(.6+uCrack*3.*smoothstep(-.0,-.075,W.y)); }
-        else { sky=true; t=tG; col=skyWorld(uDownEye,rd,jr.z,34); }
+        else { sky=true; t=tG; vec3 de=uDownEye+uDriftD-uDrift; vec4 cl=clouds(uDeckD,de,rd,30000.,jr.z,40); col=cl.rgb+cl.a*mix(uLow*.62+uGold*.04,uTop*1.1+uLow*.18,.5); }
       } }
     else { t=tG; col=roadLight(P.xz,P,mat3(1.),rd,tG,false); col+=crackLight(q); }
   } else if(zS<9e4&&uCrack>0.) col+=vec3(0.);
   // ---- the air: rain haze, and the lamps in it
-  if(!under){ float L=min(t,160.), sg=.0105, tr=exp(-t*sg); vec3 air=mix(vec3(.024,.030,.046),vec3(.005,.009,.018),smoothstep(0.,.5,rd.y)); air*=sky?0.:1.;
+  if(!under){ float L=min(t,160.), sg=.0105, tr=exp(-t*sg); vec3 air=mix(vec3(.018,.031,.044),vec3(.004,.010,.018),smoothstep(0.,.5,rd.y)); air*=sky?0.:1.;
     col=col*(sky?1.:tr)+air*(1.-tr);
     vec3 fog=vec3(0.); int n=min(uLN,16);
     for(int k=0;k<2;k++){ vec4 z=rnd(2.+float(k)); int i=int(z.x*float(n)); vec3 o=uLP[i].xyz; float b=dot(o-uEye,rd), D=max(length(uEye+rd*b-o),.06); // more samples where the lamp is near the ray
       float ta=atan(-b/D), tb=atan((L-b)/D), th=mix(ta,tb,z.y), s=b+D*tan(th); float pdf=D/((tb-ta)*(D*D+(s-b)*(s-b))); vec3 x=uEye+rd*s; if(x.y<.01) continue; vec3 l; float d; vec3 e=lamp(i,x,l,d);
       float mu=dot(-l,-rd); float ph=.10+1.2*pow(max(mu,0.),8.)+9.*pow(max(mu,0.),60.); float w=max(e.r,e.g)*ph/pdf; if(w<1e-4) continue; float c=clearTo(x,l,d-.12);
       fog+=min(e*ph*c*exp(-s*sg)/pdf,vec3(40.)); }
-    col+=fog*float(n)*.5*.0021;
+    col+=fog*float(n)*.5*.0015;
     // light standing up out of the cracks
     if(uCrack>0.&&rd.y<0.){ float a=(.75-uEye.y)/rd.y; a=max(a,0.); float b=min(t,tG); if(b>a) for(int k=0;k<3;k++){ float s=mix(a,b,(float(k)+jr.w)/3.); vec3 x=uEye+rd*s; vec2 p=x.xz-uPud.xz; float d=crackAt(p/(1.+x.y*.10)); col+=vec3(1.,.78,.46)*uCrack*exp(-d/(.012+x.y*.05))*exp(-x.y*3.2)*(b-a)/3.*1.5; } }
   }
+  if(!under) col+=texture2D(tWet,vUv).rgb*(uNearWet);
   gl_FragColor=vec4(col,1.);
 }`;
