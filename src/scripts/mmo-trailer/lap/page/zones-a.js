@@ -84,24 +84,32 @@
     async setup(M, A, T) {
       const g = A.g, m = g.motor, S = window.LAP_SHEET, w = unit(S.way), yaw = Math.atan2(-w[0], -w[1]), hy = (x, z) => g.terrain.heightAt(x, z);
       A.clean(true); A.story('main_04_bones'); A.clear();
-      every(T, () => { for (const c of g.camels.list) if (c.role === 'herd' && c.root) c.root.visible = false; g.cam.yaw = yaw; });
-      A.place(S.from[0], S.from[1], yaw); g.cam.yaw = yaw; A.stick({ x: 0, y: 1 }); A.hold('sprint', true); await M.secs(0.8); // at a run along the crest before it starts
+      every(T, () => {
+        for (const c of g.camels.list) if (c.role === 'herd' && c.root) c.root.visible = false;
+        // steered back to the line as a player would, by the way he faces: the crest falls off to both sides
+        const off = -(m.pos.x - S.edgeAt[0]) * w[1] + (m.pos.z - S.edgeAt[1]) * w[0], drift = -m.vel.x * w[1] + m.vel.z * w[0], a = Math.max(-1, Math.min(1, off * 0.35 + drift * 0.12)), c = Math.cos(a), q = Math.sin(a);
+        g.cam.yaw = Math.atan2(-(w[0] * c + w[1] * q), -(w[1] * c - w[0] * q));
+      });
+      A.place(S.from[0], S.from[1], yaw); g.cam.yaw = yaw; A.stick({ x: 0, y: 1 }); A.hold('dash', true); await M.secs(1); // held, the dash is a sprint: at full speed along the crest before it starts
       // the surf pose of the room's own trailer (its shots.js, `surf`): the body leans to the slope under both boots, and keeps the pose over a crease in the sand
       const rig = g.playerRig, anim = rig.anim, up = new g.THREE.Vector3(0, 1, 0), n = new g.THREE.Vector3(), turn = new g.THREE.Quaternion();
       let soft = null, keep = [1, 0, 0], ys = null, v = 0, last = 0, down = false;
+      const face = Math.atan2(-(w[0] * 0.83 - w[1] * 0.56), -(w[1] * 0.83 + w[0] * 0.56)); // his chest 34 degrees to the lens's side, whichever way he is steering
       anim.update = (dt, d) => {
         if (!down) { Object.getPrototypeOf(anim).update.call(anim, dt, d); return; }
         const { x, z } = m.pos, r = 0.45; n.set(hy(x - r, z) - hy(x + r, z), 2 * r, hy(x, z - r) - hy(x, z + r)).normalize(); soft = soft ? soft.lerp(n, 0.2).normalize() : n.clone();
         const y0 = hy(x, z); if (ys === null) { ys = y0; v = m.vel.y * dt; } else { v += (y0 - last - v) * 0.15; ys = y0 + Math.max(0, Math.min((ys + v - y0) * 0.82, 0.07)); } last = y0;
-        if (m.pos.y - ys < 0.6) { d.mode = 'slide'; d.land = 0; if (m.state === 'slide') keep = [d.tuck, d.slope, d.carve]; else [d.tuck, d.slope, d.carve] = keep; rig.group.position.y = ys; }
-        rig.group.quaternion.setFromUnitVectors(up, soft).multiply(turn.setFromAxisAngle(up, m.yaw)); Object.getPrototypeOf(anim).update.call(anim, dt, d);
+        if (m.pos.y - ys < 0.6) { d.mode = 'slide'; d.land = 0; if (m.state === 'slide') keep = [d.tuck, d.slope, d.carve]; else [d.tuck, d.slope, d.carve] = keep; d.tuck = Math.min(d.tuck, S.tuck ?? 0.1); /* upright, or the hood hides his face */ rig.group.position.y = ys; }
+        rig.group.quaternion.setFromUnitVectors(up, soft).multiply(turn.setFromAxisAngle(up, face)); Object.getPrototypeOf(anim).update.call(anim, dt, d);
       };
       const c = village([-140, 161], S.way, -60, 40, S.column ?? 12); column(g.scene, c.foot, { ...parts(g.scene) }, { to: c.to, gain: 0.5, tint: [0.7, 0.9, 1] });
       A.hideClutter();
-      every(T, () => { const x = (m.pos.x - S.edgeAt[0]) * w[0] + (m.pos.z - S.edgeAt[1]) * w[1]; if (!down && x >= 0) { down = true; A.hold('sprint', false); A.hold('slide', true); } }); // over the edge, and down
+      every(T, () => { const x = (m.pos.x - S.edgeAt[0]) * w[0] + (m.pos.z - S.edgeAt[1]) * w[1]; if (!down && x >= 0) { down = true; A.hold('slide', true); A.hold('dash', false); } }); // over the edge, and down
     },
-    note: (A) => A.g.motor.state + ' ' + Math.hypot(A.g.motor.vel.x, A.g.motor.vel.z).toFixed(1),
-    async action(M, A) { pace(() => Math.hypot(A.g.motor.vel.x, A.g.motor.vel.z)); },
+    async action(M, A) {
+      const m = A.g.motor, v = () => Math.hypot(m.vel.x, m.vel.z); pace(v);
+      for (let f = 6; f < window.LAP_SHEET.frames; f += 12) { while (now() < f) await M.frames(1); M.notes.push(`${f} ${m.state} ${v().toFixed(1)}`); } // for take.json: what he was doing, and how fast
+    },
   };
 
   // --------------------------------------------------------------- Brasscap
