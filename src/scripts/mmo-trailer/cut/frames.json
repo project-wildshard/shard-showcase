@@ -1,6 +1,6 @@
 {
  "about": "The frames the sound is hung on, counted from each shot's start. Change a number here and run `cut.mjs --only sound,mix`: world.py places every effect from this table, score.py leans on a few, and check.py measures that each is heard where it says. `late` names what is still a guess.",
- "late": ["world-village-pine, world-sky-driftwood and world-nalati-mossgate: their last frames are not drawn yet"],
+ "late": ["world-sky-driftwood and world-nalati-mossgate: their last frames are not drawn yet"],
  "open": {"crosses": {"face": [0, 8], "back": [12, 30], "rump": [30, 56], "tail": [56, 70]}, "free": 70, "quickens": [73, 84], "hooves": [73.5, 76.5, 78.5, 80, 81, 81.8, 83, 83.6, 84.3, 85.5, 86.1], "passes": 83, "wall": [78, 89]},
  "earth": {"steps": [9, 27, 45, 63, 81]},
  "puddle": {"rainSlows": [30, 43], "ripplesStop": 48, "cracks": [54, 60, 66, 69], "frame": [71, 79], "drop": 90},
@@ -11,14 +11,14 @@
  "gods": {"arrive": {"pine": 18, "crate": 27, "moss": 36, "dunes": 45, "nalati": 45, "brass": 54, "drift": 63, "sky": 72}, "shows": 11, "dark": [0, 26], "seams": 45},
  "grid": {"stones": [20, 48], "openUp": 47, "waves": {"crate": 50, "pine": 54, "moss": 57, "dunes": 61, "nalati": 64, "brass": 68, "drift": 71, "sky": 75}, "wide": 72, "column": [82, 98], "beam": [156, 190], "race": [88, 112], "dive": 114, "fastest": 156, "near": [124, 157], "borderLight": [128, 184], "sun": [193, 215], "settle": 203},
  "world-village-pine": {
-  "about": "from the 540p draft; asphalt: the side road and the road are one under the feet",
-  "lands": 54, "line": 108, "body": [112, 119], "asphalt": [52, 155], "tilt": [140, 179],
-  "spiritFeet": [53, 57.5, 62, 67, 71.5, 76, 81, 86, 90.5, 95, 100, 104.5, 109, 113.5], "feet": [119, 123, 128, 132.5, 137.5, 142, 147, 151.5, 156, 161, 166, 171, 176]
+  "about": "from the final frames and the hunter's gait clock; asphalt: the side road and the road are one under the feet",
+  "lands": 54, "light": [7, 52], "line": 108, "body": [112, 119], "asphalt": [52, 155], "tilt": [140, 179],
+  "spiritFeet": [53, 57.5, 62, 67, 71.5, 76, 81, 86, 90.5, 95, 100, 104.5, 109, 113.5], "feet": [119, 123.5, 128.5, 133, 137.5, 142, 147, 151.5, 156.5], "bow": 146, "crouch": 152, "wary": [161.5, 167.5, 176]
  },
  "world-dunes-brasscap": {
-  "about": "from the final frames", "slides": [[0, 42], [59.5, 77]], "hop": [42, 59.5], "gate": 68, "line": 126, "body": [118, 139], "asphalt": [113, 160],
-  "feet": [81, 85, 89, 93, 97, 101, 105, 109, 113, 118, 122], "spiritFeet": [126, 130], "horse": 131,
-  "hooves": [134, 141, 148.5, 156, 178, 186, 193.5, 201, 208.5, 216, 223, 230.5], "pushOff": 164, "bar": 170, "lands": 174, "face": [187, 206]
+  "about": "from the final frames and the horse's gait clock (hooves: the near hind)", "slides": [[0, 42], [59.5, 77]], "hop": [42, 59.5], "gate": 68, "line": 126, "body": [118, 139], "asphalt": [113, 157],
+  "feet": [81, 85, 89, 92.5, 96.5, 101, 105, 109, 113.5, 117.5], "spiritFeet": [122, 126, 130.5], "horse": 131,
+  "hooves": [131.5, 139, 146.5, 153.5, 161, 183.5, 190.5, 198, 205.5, 213, 220.5, 227.5], "pushOff": 163, "bar": 170, "lands": 176, "face": [187, 206]
  },
  "world-sky-driftwood": {
   "about": "from the sheet, the bones of the two paths and a draft", "runs": [2, 6], "leap": 10, "dive": 19, "board": 57, "line": 90, "body": [78, 97], "asphalt": [75, 101], "wet": [137, 146],

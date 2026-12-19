@@ -623,7 +623,7 @@ class Shot:
             self.w.put('body', self.at(q), pan(click(int(.08 * SR), rng('shoe', self.name, k), 1300, 6500, .005, 1), s), lv - 5, 'field', .15)
 
 
-def gallop(hooves, beats=(-1.3, 0, 1.2, 2.5)):
+def gallop(hooves, beats=(-.7, 0, 1.9, 2.7)):
     """the film's table has the foot one can see of each stride; a gallop is four beats and a gap"""
     return [(q + b, j) for q in hooves for j, b in enumerate(beats)]
 
@@ -646,9 +646,18 @@ def to_pine(w):
     s.road()
     s.change([('moss-step_grass', 1, .8, -26, 14)], 'pine')
     for k, q in enumerate(f['feet']):
-        s.foot(q, k, 'pine-footstep_ground', -16.5 if q < f['asphalt'][1] else -14, 1.2)
+        s.foot(q, k, 'pine-footstep_ground', -16.5 if q < f['asphalt'][1] else -15, 1.2)
+    for k, q in enumerate(f['wary']):
+        s.foot(q, 9 + k, 'pine-footstep_ground', -21 - k, .7)
+    a, z = f['light']  # she is a small light first, far down the road, with a trail behind her
+    n = s.span(a, z)
+    u = np.linspace(0, 1, n)
+    w.put('light', L(a), pan((grains(n, 'running light', 30 + 170 * u, 2400, 9000, .02)[:n].mean(1) + hp(whoosh(n, 'trail', .9, 900, 6000, 0, 1.6), 1500).mean(1) * .5) * np.clip((1 - u) * 12, 0, 1), .15), -27, 'sky', .6)
+    for k in range(6):
+        w.put('light', L(a + (z - a) * k / 6), bar('glass', [86, 88, 93, 90, 95, 98][k], .35, ('running', k), .15, .8), -34 + k * .6, 'sky', .7)
+    s.game('body', f['bow'], 'nalati-load_creak', -27, 0, 1.3, .1, 'wood', .4, cut=.4); s.game('body', f['bow'] - 2, 'nalati-cloth', -27, 0, 1.1, high=200, cut=.5)
     n = s.span(116, 180)
-    s.place(116, 180, wind(n, 'pines', 180, 900, .9, .5) + grains(n, 'needles', 160, 2500, 7000, .003) * .4, -25, 'wood', .4, go=.8)
+    s.place(116, 180, wind(n, 'pines', 180, 900, .9, .5) + grains(n, 'needles', 260, 2500, 7000, .003) * .15, -25, 'wood', .4, go=.8)
     t0, t1 = f['tilt']
     s.game('beasts', t0 - 4, 'pine-owl_screech', -29, 0, .8, .6, 'wood', 1.2, cut=.9)
     s.game('beasts', t0 + 8, 'pine-treant_groan', -27, 0, .9, -.4, 'wood', .9, cut=1.4)  # something as big as the trees
@@ -683,13 +692,13 @@ def to_brasscap(w):
     w.put('light', L(f['horse']), w.game('nalati-neigh', 0, 1.25, .2, high=700), -27, 'sky', .9)  # a horse of light first
     s.game('body', f['body'][1] - 4, 'nalati-tack_jingle', -24, 0, .9)
     for k, (q, j) in enumerate(gallop(f['hooves'])):
-        if q < f['horse'] or f['pushOff'] + .5 < q < f['lands'] - .5 or q > 233:
+        if q < f['horse'] or f['pushOff'] - .5 < q < f['lands'] or q > 233:
             continue
-        s.hoof(q, k, 'brass-hoof', -13.5 - [2, 0, 1.5, 2.5][j], 'hoof' if j == 1 else None)
+        s.hoof(q, k, 'brass-hoof', -13 - [4, 0, 5, 4][j], 'hoof' if j == 1 else None)
     s.game('body', f['pushOff'], 'brass-hoof', -12, 3, .9, note='the horse jumps'); w.put('body', L(f['pushOff']), skin(95, .8, 'push', .25, .3, 1, .5), -15, 'field', .2); s.game('body', f['bar'] - 4, 'nalati-cloth', -24, 0, 1.2, high=200, cut=.5)
     w.put('moves', L(f['pushOff']), whoosh(s.span(f['pushOff'], f['lands']), 'over the bar', .6, 200, 2600, 1, 1.5), -21, 'field', .3)
     w.put('moves', L(f['bar']) - int(.2 * SR), whoosh(int(.4 * SR), 'beam', .5, 160, 3800, -1, 2.8), -18, 'arena', .4)  # the gate's beam over the lens
-    for d, take, lv in ((0, 2, -11.5), (1.6, 5, -13)):
+    for d, take, lv in ((0, 2, -11.5), (1.9, 5, -13)):
         s.game('body', f['lands'] + d, 'brass-hoof', lv, take, .85, .1 * (1 - 2 * (d > 0)), note='the horse lands' if d == 0 else None)
     w.put('body', L(f['lands']), skin(95, .9, 'lands', .25, .4, 1, .4), -15, 'field', .25)
     s.game('beasts', f['lands'] + 4, 'brass-snort', -22); s.game('moves', f['face'][0] - 2, 'brass-whistle', -27, 0, 1, .7, 'sky', .9, cut=1.2)

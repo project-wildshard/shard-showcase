@@ -343,12 +343,13 @@ def compose():
     # === the run: four crossings, one piece. What goes through all of it is the thread of strings with the tune, a bar for each
     # world, and an ostinato that gains a player at each road. Each shot is written from its own first beat. On a road the
     # world that is left plays its last; the new one has the next bar on the beat the body changes
-    def world(p, b0, n, ch, r, k, tune, up=0, hit=0.0):
-        """what every bar has: a downbeat, a bass, the ostinato, and the thread that carries the tune under its new voice. `k` grows"""
+    def world(p, b0, n, ch, r, k, tune, up=0, hit=0.0, still=0.0):
+        """what every bar has: a downbeat, a bass, the ostinato, and the thread that carries the tune under its new voice. `k` grows;
+        the ostinato is gone for the last `still` beats"""
         p.boom(b0, .9, 1 + hit); p.crash(b0, .7, -1 + hit, 1.6); p.beat(b0, 'X', BIG, 1, 1 + hit); p.stab(b0, ch, .5, .9, -2 + hit)  # (world.py's crossing is the rest of the blow)
         p.line('violins', b0, tune, .6 + .04 * k, -2 + .8 * k, 'thread', up); p.line('horns', b0, tune, .6 + .05 * k, -3 + .9 * k, 'thread', up - 12)
         p.low(b0, r, n / 2, .8, 3); p.low(b0 + n / 2, r, n / 2, .8, 3); p.pad(b0, ch, n, .55 + .05 * k, -5 + .8 * k)
-        motor(p, b0, n, ch, k)
+        motor(p, b0, n - still, ch, k)
 
     def motor(p, b0, n, ch, k):
         """sixteenths that never stop while there is ground under somebody: violas, then celli, then violins too"""
@@ -388,11 +389,13 @@ def compose():
     p.line('violins', down, [(74, .5), (71, .5), (76, .5), (74, .5), (79, .5), (81, .5)], .75, 3); p.line('horns', down, [(59, 1), (62, 1), (64, 1)], .7, 1, 'brass', shape=[(0, .4), (1, 1)])
     p.swell(line, 1.4, .8, 1); p.roll(line - 2, 2, 45, .1, .9, 2); p.sing(down + 1, [57, 62, 64], 2, .75, 1, shape=[(0, .1), (1, 1)]); p.line('trumpets', line - 1, [(69, .5), (69, .25), (73, .25)], .8, 1, 'brass')
     p = part('pine', line, line + 4, v)
-    world(p, line, 4, 'D', 38, 1, TUNE[0], 12, 1)
+    still = round((line + 4 - W['crouch'] / FPB) * 4) / 4  # she crouches and looks up: no more drums, only horns and voices
+    world(p, line, 4, 'D', 38, 1, TUNE[0], 12, 1, still)
+    go = round((4 - still) * 4)
     p.line('horns', line, TUNE[0], 1, 6, 'lead'); p.line('horns', line, TUNE[0], .95, 4, 'lead', -12); p.line('bones', line, TUNE[0], .8, 1, 'lead', -12)
-    p.beat(line, 'X..x..x.X..x..xx', BIG, .85, 1); p.beat(line, '..x.x..x..x.x.xx', TOM, .7, 0); p.beat(line, 'x.x.x.x.x.x.x.x.', fr('wood', -.3), .5, -2)
+    p.beat(line, 'X..x..x.X..x..xx'[:go], BIG, .85, 1); p.beat(line, '..x.x..x..x.x.xx'[:go], TOM, .7, 0); p.beat(line, 'x.x.x.x.x.x.x.x.'[:go], fr('wood', -.3), .5, -2)
     t = W['tilt'][0] / FPB  # the lens goes up the trunks, and so do the voices
-    p.sing(line + 1, [62, 66, 69], t - line - 1, .6, -3); p.sing(t, [69, 74, 78], line + 4 - t, .85, 2, shape=[(0, .3), (.8, 1), (1, .9)]); p.line('violins', t, [(78, .6), (81, .6), (86, line + 2.8 - t)], .8, 2, shape=[(0, .4), (1, 1)])
+    p.sing(line + 1, [62, 66, 69], t - line - 1, .6, -3); p.sing(t, [69, 74, 78, 81], line + 4 - t, .9, 4, shape=[(0, .3), (.8, 1), (1, .9)]); p.line('violins', t, [(78, .6), (81, .6), (86, line + 2.8 - t)], .8, 2, shape=[(0, .4), (1, 1)]); p.boom(line + 4 - still, .8, 2, 36); p.low(line + 4 - still, 26 + 12, still, .9, 4)
 
     # --- Signal Dunes into Brasscap: Bm, then three beats on the sand with nothing but speed, and G as the horse is there
     V, W = 'world-dunes-brasscap', F['world-dunes-brasscap']
