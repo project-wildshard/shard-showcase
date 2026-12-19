@@ -1,14 +1,14 @@
 {
  "about": "The frames the sound is hung on, counted from each shot's start (lap: lap frames). Change a number here and run `cut.mjs --only sound,mix`: world.py places every effect from this table, score.py leans on a few, and check.py measures that each is heard where it says. `late` names what is still a guess.",
- "late": ["blows: runs, leaps and swings, before the render"],
+ "late": ["blows: runs, leaps and swings, before the render", "fall: road (by guess, 4 to 22), panes, shards and white, before the render"],
  "open": {"crosses": {"face": [0, 8], "back": [12, 30], "rump": [30, 56], "tail": [56, 70]}, "free": 70, "quickens": [73, 84], "hooves": [73.5, 76.5, 78.5, 80, 81, 81.8, 83, 83.6, 84.3, 85.5, 86.1], "passes": 83, "wall": [78, 89]},
  "earth": {"steps": [9, 27, 45, 63, 81]},
  "puddle": {"rainSlows": [30, 43], "ripplesStop": 48, "cracks": [54, 60, 66, 69], "frame": [71, 79], "drop": 90},
- "fall": {"panes": [7, 14, 20, 26, 31, 36, 40, 44, 48], "cloud": [[57, 67], [79, 91]], "hands": [58, 104], "wash": [122, 143]},
+ "fall": {"road": [6, 13, 20], "panes": [26, 36, 48], "shards": 10, "white": [135, 143], "cloud": [[57, 67], [79, 91]], "hands": [58, 104], "wash": [122, 143]},
  "waking": {"firstLight": 10, "burst": 24, "formed": 68, "hands": 76, "rise": [108, 139], "turn": 154, "eyes": 160},
  "walk-in": {"steps": [4, 19, 34, 49, 64, 79, 94]},
  "elder": {"stones": {"pine": 27, "crate": 36, "dunes": 45, "brass": 54, "sky": 63, "drift": 72, "nalati": 81, "moss": 90, "village": 102}},
- "gods": {"tilt": [6, 56], "seams": 52},
+ "gods": {"arrive": {"pine": 18, "crate": 27, "moss": 36, "dunes": 45, "nalati": 45, "brass": 54, "drift": 63, "sky": 72}, "shows": 11, "dark": [0, 26], "seams": 45},
  "grid": {"stones": [26, 58], "openUp": 58, "waves": {"crate": 63, "pine": 67, "moss": 72, "dunes": 76, "nalati": 81, "brass": 85, "drift": 90, "sky": 94}, "wide": 88, "column": [100, 116], "race": [108, 138], "dive": 170, "fastest": 195, "near": [189, 198], "settle": 255},
  "border-1": {"left": [5, 17, 30, 42, 55, 67, 80, 92, 126, 141, 154, 166, 179], "right": [11, 24, 36, 49, 61, 74, 86, 100, 135, 148, 160, 173], "forms": [66, 101], "full": [74, 90], "slow": [92, 136], "touch": 108, "half": 116, "through": 126, "sparkGone": 142, "sinks": [144, 176]},
  "lap": {

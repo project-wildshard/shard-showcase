@@ -48,6 +48,9 @@ TUNE = [[(62, 1), (69, 1.5), (71, .5), (69, 1)], [(67, 1), (64, .5), (66, .5), (
 HOOK = TUNE[0]
 MINOR = [(62, 1), (69, 1.5), (70, .5), (69, 1)]
 MARKS = [62, 64, 66, 67, 69, 71, 73, 74]
+GODS = {  # each god's players (who, up, dB) and its note, two octaves under the one its eyes open on
+    'pine': ([('horns', 0, 2)], 38), 'crate': ([('bones', 0, 2), ('growl', -12, -4)], 39), 'dunes': ([('duduk', 12, 2), ('celli', 0, 0)], 45), 'brass': ([('growl', 0, 3), ('trumpets', 12, -4)], 46),
+    'sky': ([('choir', 12, 2), ('bones', -12, 4), ('horns', 0, 3)], 51), 'drift': ([('basso', 0, 5), ('basses', -12, 1)], 52), 'nalati': ([('fiddle', 0, 1), ('basso', -12, 2)], 57), 'moss': ([('pipes', 12, -2), ('violas', 0, 1)], 58)}
 
 
 # The run is written as if its first beat were 70, and moves whole with the shot: written beat + RUN = the film's beat
@@ -278,16 +281,27 @@ def compose():
         p.pick('harp', v + (q - 38) * .004, q, .55, 0, secs=3)
     p.pick('piano', v, 50, .6, -1, 'keys', 3); p.sing(v, [50, 57, 62], 1.3, .4, 0, 'hum'); p.low(v, 38, 1.3, .5, 0)
 
-    # === b46 the gods: it leans in, and is shut off
+    # === b46 the gods: the village's last bar, and then they come, one after another, each with its own player and note
+    def god(p, z, b, beats, vel, lv):
+        """the same for each god here and when its eyes open: who plays it, and what"""
+        who, q = GODS[z]
+        for w_, up, l in who:
+            p.line(w_, b, [(q + up, beats)], vel, lv + l, 'lead', shape=[(0, .3), (.25, 1), (1, .55)])
+
     p = part('gods', 46, 51)
-    lean = [(0, .35), (.6, .8), (.97, 1), (1, .9)]
-    p.line('growl', 46, [(26, 4.8)], .95, 3, 'brass', shape=lean); p.line('growl', 46, [(38, 4.8)], .8, 0, 'brass', shape=lean); p.line('growl', 47.5, [(39, 3.3)], .7, -3, 'brass', shape=lean); p.line('growl', 49, [(45, 1.8)], .9, 0, 'brass', shape=[(0, .6), (1, 1)])
-    p.sing(46, [38, 45, 50], 4.8, .8, 2, 'basso', lean); p.sing(47.5, [51, 57], 3.3, .7, 0, 'basso', lean); p.sing(49, [62, 63, 69], 1.8, .8, 0, 'choir', [(0, .2), (1, 1)])
-    for q, lv in [(62, -2), (63, -5), (69, -3), (70, -6)]:
-        p.line('violas', 46, [(q, 4.8)], .7, lv, shape=lean, trem=10)
-    p.line('violins', 48, [(81, 1), (82, 1.8)], .6, -3, shape=[(0, .1), (1, 1)], trem=12)
-    p.line('bones', 46.5, [(50, 1), (57, 1.5), (58, .5), (57, 1.3)], .7, 2, 'brass')
-    p.boom(46, .95, 1, 36); p.boom(47.5, .7, -2, 36); p.boom(49, 1, 1, 36); p.beat(46, '......o...o.o.o.x.xxx', BIG, .7, 0); p.roll(49, 1.8, 38, .1, .7, 0); p.swell(50.8, 2.4, .9, 1)
+    p.sing(46, [50, 57], 1.4, .25, -12, 'hum', [(0, 1), (1, 0)]); p.line('fiddle', 46, [(74, .5), (69, .4)], .35, -12, 'lead', shape=[(0, 1), (1, 0)]); p.pick('lute', 46, 50, .4, -12); p.pick('lute', 46.5, 57, .3, -15)
+    come = sorted(F['gods']['arrive'].items(), key=lambda e: e[1])
+    for k, (z, f) in enumerate(come):
+        b, big = after('gods', f), k / 7
+        god(p, z, b, 50.95 - b if k == 7 else min(1.6, 50.95 - b), .7 + .3 * big, -8 + 11 * big)
+        p.beat(b, 'X', BIG, .6 + .6 * big, -6 + 10 * big); p.boom(b, .6 + .4 * big, -6 + 8 * big, 40 - 5 * big)
+    b = after('gods', come[0][1])
+    swell = [(0, .05), (.5, .3), (.75, .7), (1, 1)]
+    p.line('growl', b, [(26, 50.95 - b)], .9, 0, 'brass', shape=swell); p.sing(b, [38, 45], 50.95 - b, .7, 0, 'basso', swell)
+    for q, lv in [(62, -5), (63, -7), (69, -6), (70, -8)]:
+        p.line('violas', b, [(q, 50.95 - b)], .7, lv, shape=swell, trem=10)
+    d = after('gods', come[-1][1])
+    p.stab(d, 'Dm', .9, 1, 1); p.sing(d, [62, 63, 69], 50.95 - d, .9, 2, 'choir', [(0, .6), (1, 1)]); p.crash(d, .7, 0, 1.4); p.roll(49, 1, 38, .1, .7, 0); p.swell(50.95, .9, .8, 1)
 
     # === b51 the grid: a hush, then the land
     p = part('grid-1', 51, 54.7)
@@ -454,10 +468,11 @@ def compose():
         q = notes[z]
         g = p if i < 4 else None
         if g:
-            g.line('violas' if q < 66 else 'violins', b, [(q, shut - b)], .6, 0 + i, trem=9, shape=[(0, 1), (.12, .3), (1, .8)]); g.line('bones', b, [(q - 24, .3)], .7 + .08 * i, 3 + i, 'brass'); g.mallet('bell', b, q, .6, -3 + i, seat=-.5 + i / 4); g.beat(b, 'X', BIG, .6 + .1 * i, 0 + i); g.sing(b, [q - 12], shut - b, .5, -5 + i)
+            g.line('violas' if q < 66 else 'violins', b, [(q, shut - b)], .6, 0 + i, trem=9, shape=[(0, 1), (.12, .3), (1, .8)]); god(g, z, b, .45, .8 + .06 * i, 3 + i); g.mallet('bell', b, q, .6, -3 + i, seat=-.5 + i / 4); g.beat(b, 'X', BIG, .6 + .1 * i, 0 + i); g.sing(b, [q - 12], shut - b, .5, -5 + i)
     p = part('eyes-2', 132, 135)
     for z in ('sky', 'drift', 'nalati', 'moss'):
         q, b = notes[z], open_[z]
+        god(p, z, b, .9, 1, 3)
         p.line('violins', b, [(q, shut - b)], .8, 1, trem=11); p.sing(b, [q - 12], shut - b, .8, 0); p.mallet('bell', b, q - 12, .8, -1)
     for q in (26, 38, 39):
         p.line('growl', open_['sky'], [(q, shut - open_['sky'])], 1, 2, 'brass')
@@ -465,7 +480,7 @@ def compose():
     for q in (62, 63, 69, 70, 75, 76, 81, 82):  # the pupils close: the cluster squeezed to one point, and let grow
         p.put('strings', shut, lambda q=q: short('violins', q + 12, 1, q, .05) * worth('short', 'violins', 84), 3)
     p.boom(shut, .6, -2, 36)
-    p.line('violins', shut + .3, [(81, 1.65)], .7, -1, shape=[(0, .05), (1, 1)], trem=12); p.line('violins', shut + .3, [(82, 1.65)], .7, -3, shape=[(0, .05), (1, 1)], trem=13); p.line('growl', shut + .3, [(33, 1.65)], .9, 0, 'brass', shape=[(0, .05), (1, 1)]); p.sing(shut + .3, [57, 58, 64], 1.65, .7, 0, 'choir', [(0, 0), (1, 1)]); p.roll(shut + .4, 1.55, 45, .05, .7, 0); p.swell(134.95, 1.6, .9, 0)
+    p.line('violins', shut + .55, [(81, 1.4)], .7, -1, shape=[(0, .05), (1, 1)], trem=12); p.line('violins', shut + .55, [(82, 1.4)], .7, -3, shape=[(0, .05), (1, 1)], trem=13); p.line('growl', shut + .55, [(33, 1.4)], .9, 0, 'brass', shape=[(0, .05), (1, 1)]); p.sing(shut + .55, [57, 58, 64], 1.4, .7, 0, 'choir', [(0, 0), (1, 1)]); p.roll(shut + .65, 1.3, 45, .05, .7, 0); p.swell(134.95, 1.3, .9, 0)
 
     # === b135 the crowd: the piano again, in the major; it all lifts
     p = part('crowd', 135, 138)
@@ -526,6 +541,10 @@ def finish(p):
         bus['far'], tail = lp(bus['far'], 1800) * .25, lp(tail, 3200)
     k = int((p.z - p.a) * B * SR)
     whole = sum(bus.values()) + tail
+    if p.name == 'elder':  # its last chord makes way for the birds
+        whole[k:] *= np.interp(np.arange(len(whole) - k) / SR, [0, .5, 1.1], [1, .22, 0])[:, None]
+    if p.name == 'gods':  # shut off with the picture, so the elder has room
+        whole[k:] *= np.clip(1 - np.arange(len(whole) - k) / (.3 * SR), 0, 1)[:, None] ** 2
     lv = loud(whole[:k])
     return p.name, p.a + p.move, p.z + p.move, whole / db(lv), bus.get('lead', np.zeros((1, 2))) / db(lv), ' '.join(f'{g} {loud(x[:k]) - lv:.0f}' for g, x in bus.items())
 

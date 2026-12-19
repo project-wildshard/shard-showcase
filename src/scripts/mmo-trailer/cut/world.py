@@ -351,15 +351,23 @@ def fall(w):
     cut = [(0, 7000)]
     for c0, c1 in f['cloud']:  # inside a cloud the world is wool
         cut += [(secs(c0 - 2), 7000), (secs(c0 + 2), 800), (secs(c1 - 2), 700), (secs(c1 + 2), 7000)]
-    cut += [(secs(f['wash'][0]), 7000), (secs(f['wash'][1]), 900)]
-    w.put('place', a, sweep_lp(x, cut) * env(n, (0, .7), (.2, 1), (secs(f['wash'][0]), .9), (secs(f['wash'][1]), .35), (n / SR, 0))[:, None], -20)
-    for k, p in enumerate(f['panes']):
-        m = int(.5 * SR)
-        way = (-1) ** k
-        q = whoosh(m, ('pane', k), .55, 500 + 60 * k, 7500, way, 3)
-        g = bar('glass', [81, 86, 83, 88, 90, 85, 93, 88, 95][k], .7, ('p', k), .5 * way)
-        w.put('moves', at('fall', p) - int(.55 * m), q, -19, 'sky', .3)
-        w.put('light', at('fall', p), g, -23, 'sky', .6, 'pane passes')
+    cut += [(secs(f['white'][0]), 7000), (secs(f['white'][1]), 900)]
+    w.put('place', a, sweep_lp(x, cut) * env(n, (0, .7), (.2, 1), (secs(f['white'][0]), .9), (secs(f['white'][1]), .35), (n / SR, 0))[:, None], -20)
+    for k, q in enumerate(f['road']):  # pieces of the street fall on past: heavy, soft, gone
+        m = int(.8 * SR)
+        w.put('moves', at('fall', q) - int(.55 * m), whoosh(m, ('road', k), .55, 110, 1300, (-1) ** k, 2.2), -20 - k, 'sky', .3)
+    for k, q in enumerate(f['panes']):  # glass that breaks round you, and its pieces going by
+        i, s = at('fall', q), .3 * (-1) ** k
+        m = int(.4 * SR)
+        w.put('moves', i - int(.9 * m), whoosh(m, ('pane', k), .9, 400, 6000, 0, 3), -21, 'sky', .3)
+        w.put('hits', i, splinter(int(.5 * SR), ('pane', k)) + pan(click(int(.5 * SR), rng('pane', k), 1500, 11000, .01, 1), s), -14.5 + k * .5, 'sky', .4, 'glass breaks')
+        w.put('hits', i, w.game(*[('dunes-glass_shatter', 1), ('brass-glass_break', 1), ('dunes-glass_shatter', 0)][k], [1.15, 1, .9][k], s), -16 + k * .5, 'sky', .4)
+        w.put('hits', i, skin(95 - 10 * k, 1, ('pane', k), .5, .4, 1, .2), -19)
+        w.put('light', i, bar('glass', [81, 85, 88][k], .7, ('p', k), s), -22, 'sky', .6)
+        n = int(secs(f['shards'] + 3) * SR)
+        u = np.linspace(0, 1, n)
+        shards = grains(n, ('shards', k), 150 * (1 - u) + 10, 2200, 10000, .02) * (1 - u)[:, None] * .6 + whoosh(n, ('shards', k), .35, 900, 9000, (-1) ** (k + 1), 1.4)
+        w.put('moves', i + int(.02 * SR), shards, -20, 'sky', .3)
     h0, h1 = f['hands']
     n = int(secs(h1 - h0) * SR)
     w.put('light', at('fall', h0), grains(n, 'hands', np.linspace(20, 160, n), 2400, 9000, .03) * np.linspace(.3, 1, n)[:, None], -28, 'sky', .6)
@@ -427,23 +435,43 @@ def village(w):
     w.put('body', at('elder', 16), stone(int(.55 * SR), 'sleeve', 0), -44, 'field', .3)
 
 
+# each god's one voice: a game's effect, take, speed; where it stands; and what it is made of, put under it. Heard shut and
+# far as it comes (gods), and open when its eyes open (eyes), so that the second time it is known
+GOD = dict(pine=('pine-boss_roar', 1, .7, 0, ('pine-treant_groan', 1, .6)), crate=('crate-titan_roar', 0, .7, -.4, ('crate-titan_step', 0, .6)),
+           moss=('moss-boss_roar', 1, .6, .35, ('moss-fire_ignite', 0, .5)), dunes=('dunes-boss_groan', 1, 1.0, -.7, ('dunes-rockfall', 0, .6)),
+           nalati=('nalati-giant_roar', 0, .8, .7, ('nalati-horse_gallop_breath', 0, .5)), brass=('brass-queen_roar', 0, .7, -.9, ('brass-steam_burst', 0, .6)),
+           drift=('drift-boss_roar', 1, .7, .9, ('drift-bubbles', 1, .45)), sky=('sky-boss_roar', 1, .7, 0, ('sky-gale_burst', 0, .55)))
+
+
 def gods(w):
+    """sun, birds, people at work. Then the light goes, they stop, and it comes out of the cloud one after another"""
     f = F['gods']
     a, z = at('gods', 0), at('grid', 0)
     n = z - a
     t = np.arange(n) / SR
-    lean = np.interp(t, [0, secs(f['tilt'][0]), secs(f['tilt'][1]), n / SR - .04, n / SR], [.3, .45, .9, 1, 0])
-    deep = lp(noise(n, 'deep'), 75, 3) * 5 + bp(noise(n, 'deep2'), 60, 260, 1) * (1 + .5 * wander(n, 4, rng('dp')))[:, None]
-    w.put('place', a, deep * lean[:, None], -18)
-    w.put('place', a, wind(n, 'godwind', 150, 700, 1.5, .6) * lean[:, None], -25, 'sky', .4)
-    w.put('moves', a, whoosh(int(secs(f['tilt'][1]) * SR), 'tilt', .85, 80, 900, 0, 1.6), -20, 'sky', .4)
-    for s, name, take, rate, seat, lv in [(.1, 'pine-treant_groan', 1, .55, 0, -21), (.7, 'sky-whale_song', 0, .5, .4, -20), (1.25, 'nalati-giant_roar', 1, .55, -.5, -18), (1.7, 'dunes-boss_groan', 0, .8, .5, -17)]:
-        x = w.game(name, take, rate, seat, cut=min(2.6, n / SR - s))
-        w.put('beasts', a + int(s * SR), x, lv, 'sky', .7)
-    w.put('hits', a + int(.02 * SR), w.game('nalati-thunder_far', 0, .8, -.3, cut=2.6), -20, 'sky', .4)
-    for k, m in enumerate([62, 69, 75, 81]):  # light in the seams of shut lids
-        i = at('gods', f['seams'] + k * 8)
-        w.put('light', i, play('hum', [(0, secs(F['gods']['seams'] and 90 - f['seams'] - k * 8), m + 12)], .5, ('seam', k)), -30, 'sky', .6)
+    first, last = min(f['arrive'].values()) - f['shows'], max(f['arrive'].values())
+    d0, d1 = f['dark']
+    day = np.interp(t, [0, secs(first), secs(d1)], [1, .7, 0])[:, None]
+    w.put('place', a, (wind(n, 'noon', 240, 1300, .6, .6) * .8 + grains(n, 'noon', 200, 2600, 9000, .0022) * .6) * day, -24)
+    w.put('beasts', a, pan(lark(n, 'noon'), -.5) * day, -22, 'field', .7)
+    for k, s in enumerate([.06, .21, .5]):
+        w.put('beasts', a + int(s * SR), pan(hen(('g', k))[:, 0], .5), -25 - 2 * k, 'field', .5)
+    w.put('body', a + int(.12 * SR), metal(.7, .5, 'smith', .7, -.7), -25, 'field', .8)
+    w.put('body', a + int(.3 * SR), w.game('nalati-man_call', 0, 1.0, .3, high=350), -26, 'field', .8)
+    come = np.interp(t, [0, secs(first), secs(last), n / SR - .03, n / SR], [0, .06, .8, 1, 0])
+    w.put('place', a, (lp(noise(n, 'deep'), 75, 3) * 5 + bp(noise(n, 'deep2'), 60, 260, 1) * (1 + .5 * wander(n, 4, rng('dp')))[:, None]) * come[:, None], -18.5)
+    w.put('place', a, wind(n, 'godwind', 150, 700, 1.5, .6) * come[:, None], -24, 'sky', .4)
+    for k, (g, q) in enumerate(sorted(f['arrive'].items(), key=lambda e: e[1])):
+        name, take, rate, seat, (own, ot, orate) = GOD[g]
+        i, big, left = at('gods', q), k / 7, (z - at('gods', q)) / SR
+        rise = whoosh(int(secs(f['shows'] + 6) * SR), ('god', g), f['shows'] / (f['shows'] + 6), 70, 420 + 300 * big, 0, 2)
+        w.put('moves', i - int(secs(f['shows']) * SR), pan(rise.mean(1), seat), -27 + 7 * big, 'sky', .5)
+        w.put('hits', i, skin(58 - 14 * big, 1, ('god', g), .7 + .5 * big, .5, 1, .1, seat * .4, .35), -22 + 7.5 * big, 'sky', .5, 'a god stands there')
+        w.put('hits', i, pan(click(int(.2 * SR), rng('god', g), 250, 2600, .03, 1), seat), -26 + 6 * big, 'sky', .5)
+        w.put('beasts', i, w.game(name, take, rate * .8, seat, low=1100 + 900 * big, cut=min(1.5, left)), -24 + 8 * big, 'sky', .6)
+        w.put('beasts', i, w.game(own, ot, orate, seat, cut=min(1.3, left)), -25 + 7 * big, 'sky', .6)
+        s = max(q + 4, f['seams'])  # light in the seam of its shut lids: its own mark, very small
+        w.put('light', at('gods', s), bar('bell', MARK[g] + 12, .4, ('seam', g), seat, (z - at('gods', s)) / SR), -35 + 3 * big, 'sky', .5)
 
 
 def grid(w):
@@ -731,10 +759,9 @@ def eyes(w):
     a, z = Q(0), at('scatter', 0)
     n = z - a
     t = np.arange(n) / SR
-    g = np.interp(t, [0, secs(18), secs(52), secs(56), secs(f['pupils']), secs(f['pupils'] + 4), n / SR - .05, n / SR], [0, .03, .22, 1, 1.1, .4, 1.1, 0])
+    g = np.interp(t, [0, secs(18), secs(52), secs(56), secs(f['pupils']), secs(f['pupils'] + 3), secs(f['pupils'] + 12), n / SR - .05, n / SR], [0, .03, .22, 1, 1.1, .08, .12, 1.3, 0])
     w.put('place', a, (lp(noise(n, 'dread'), 80, 3) * 5 + wind(n, 'dread', 130, 600, 1.4, .6)) * g[:, None], -19)
-    growl = dict(pine=('pine-boss_roar', 1, .7), crate=('crate-titan_roar', 0, .7), dunes=('dunes-boss_groan', 1, 1.0), brass=('brass-queen_roar', 0, .7), sky=('sky-boss_roar', 1, .7), drift=('drift-boss_roar', 1, .7), nalati=('nalati-giant_roar', 0, .8), moss=('moss-boss_roar', 1, .6))
-    seat = dict(pine=0, crate=-.5, dunes=-.8, brass=-.3, sky=0, drift=.35, nalati=.8, moss=.5)
+    seat = {g: v[3] for g, v in GOD.items()}
     for k, (q_, i) in enumerate(f['opens'].items()):
         c = Q(i)
         lv = -20 + min(k, 4) * 1.1
@@ -742,8 +769,9 @@ def eyes(w):
         w.put('light', c, bar('bell', MARK[q_], .9, ('eye', k), seat[q_]), lv - 3, 'sky', .6, 'eyes open')
         w.put('light', c, whoosh(int(.5 * SR), ('eye', k), .12, 300, 5500, 0, 1), lv - 3, 'sky', .5)
         w.put('hits', c, skin(52, 1, ('eye', k), 1, .5, 1, .15, seat[q_] * .4, .3), lv)
-        name, take, rate = growl[q_]
-        w.put('beasts', c + int(.03 * SR), w.game(name, take, rate, seat[q_], cut=1.1), lv - 6, 'sky', .7)
+        name, take, rate, _, (own, ot, orate) = GOD[q_]
+        w.put('beasts', c, w.game(own, ot, orate, seat[q_], cut=.9), lv - 7, 'sky', .6)
+        w.put('beasts', c + int(.03 * SR), w.game(name, take, rate, seat[q_], cut=.75 if k < 4 else 1.0), lv - 2.5, 'sky', .7)
     c = Q(f['pupils'])  # eight pairs of pupils, shut to a point, at you
     w.put('moves', c - int(.2 * SR), whoosh(int(.24 * SR), 'shut', .86, 600, 9000, 0, 3), -18)
     w.put('hits', c, skin(64, 1, 'shut', .7, .4, 1.4, .9, 0, .2), -15, 'sky', .5, 'pupils close')
