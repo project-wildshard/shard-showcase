@@ -55,7 +55,7 @@ one shot to the next.
 
 ```js
 export default {
-  modules: [...VILLAGE, { name: 'people', crowd: 40 }], // extra keys: ctx.options
+  modules: [...VILLAGE, { name: 'people', cast: 'green' }], // extra keys: ctx.options
   sun: 'day',   // 'day', 'dawn', or { base: 'day', az: 60, el: 30 }
   sky: 'day',   // 'day', 'dawn', or { base: 'day', exposure: 0.9 }
   camera: { hand: 0.02, keys: [
@@ -83,7 +83,7 @@ to hold the sharp shadow map still on a subject.
 | `grass` | grass, wheat, flax, flowers | `only: ['wheat']` |
 | `trees` | woods, orchard, poplars, hedges | |
 | `village` | houses, mill, fences, crops, animals | |
-| `table` | the elder's stone table and seats | |
+| `table` | the elder's stone table and seats | `wake: true`, `wake: 'all'` |
 | `life` | smoke, birds, butterflies, motes | `motes: 0` |
 
 To give `sky` options, list it yourself:
@@ -103,7 +103,7 @@ of these are `PLACES` in `core/ground.js`.
 | --- | --- | --- |
 | Waking spot | -101.5, 111.5 | y 3.9; grass to 0.9 m |
 | Walk-in path | -98, 114 to -13, 19 | nine points, `walkIn` |
-| Stone table | -15, 13.5 | top at y 0.75, radius 1.25 |
+| Stone table | -15, 13.5 | top at y 0.75, radius 0.95 |
 | The oak over it | -25.5, 21.5 | |
 | First border | 0, -225 | wall across the north road |
 | Windmill | -104, -108 | on a knoll, 8 m up |
@@ -138,6 +138,52 @@ out over the gap.
 | ne | 236, -236 | sw | -236, 236 |
 | e | 250, 0 | w | -250, 0 |
 | se | 236, 236 | nw | -236, -236 |
+
+## People
+
+The module `people` is not part of `VILLAGE`; add it to a shot's list.
+
+```js
+{ name: 'people', elder: true }        // the elder at the table (moves: score.js)
+{ name: 'people', cast: 'walk-in' }    // a list in modules/people/casts.js
+{ name: 'people', cast: [{ who: 'yoke', act: 'yoke', from: [0, 4],
+  dir: [1, 0], speed: 1.1, step: 0.62 }, { who: 'washer', act: 'idle',
+  at: [3, 2], yaw: 90 }] }             // or your own
+{ name: 'people', crowd: { count: 40, at: [2, 0], radius: 9,
+  face: [0, -60] } }                   // many, for 15 m away or more
+```
+
+- **`who`** (the body and clothes): `basket`, `yoke`, `hoe`, `water`,
+  `mend`, `child`, `sheaf`, `washer`.
+- **`act`** (what they do, and what they hold): `watch` (a basket on the
+  hip; looks up at `see(f)` from frame `notice` and shades the eyes),
+  `yoke`, `hoe`, `sheaf`, `mend`, `draw`, `hang`, `run`, `walk`, `idle`.
+  Walkers take `from`, `dir`, `speed`, `step`; the rest take `at`, `yaw`
+  (0 looks south, 90 east). Give each its own `seed`.
+- **`crowd`** also takes `from`, `to`, `width` (people on a road, both
+  ways), `spots`, `keep: (x, z) => bool`, or an array of several.
+- `shots/people.js` shows all eight in a row with a crowd behind.
+
+**The walk-in** leaves the middle of the path free from the lens down to
+(-52, 69) for the spirit. The child runs up it from (-42, 58) and is at
+(-49, 66) when the shot ends; keep the spirit on this side of that.
+
+**The nine stones** lie on the table when it has `wake: true` (they wake
+at the frames of the shot `elder`) or `wake: 'all'` (lit from the
+start). Where they lie, their colours and their frames are `STONES`,
+`PITCH` and `MIDDLE` in `modules/people/score.js`. Anything close by
+can take their light with `modules/table/glow.js`.
+
+To make the people again from MakeHuman's data on this Mac (15 minutes,
+nearly all of it the elder's cloth):
+
+```bash
+bash src/scripts/mmo-trailer/hub/modules/people/make/make.sh [villagers|elder|cloth]
+```
+
+The elder's cloth is simulated on the movement in `score.js`: change how
+the elder moves, and `make.sh cloth` must be run again. The lens, the
+eyes, the face and the stones can change without it.
 
 ## A module
 
