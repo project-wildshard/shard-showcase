@@ -63,7 +63,7 @@ async function run(sheet, zone, mode, frames, list, { out, session }) {
   const sky = mode === 'sky', who = sheet.heroes.find((h) => h.zone === zone), hero = sky ? undefined : who, take = sky ? 'sky' : hero ? 'world' : 'fly';
   const off = r.origin.map((v, i) => v - r.centre[i] + (i === 1 ? Z.road : 0)); // village metres + off = the room's own
   const W = `window.WORLD = ${JSON.stringify({ mode, sheet: { road: sheet.road }, hero, off, sun: who?.sun })};`;
-  const table = src(join(LAYERS, 'page/rooms.js')) + '\n' + src(join(HERE, 'page/heroes.js')), node = {}; new Function('window', W + table)(node);
+  const table = src(join(LAYERS, 'page/rooms.js')) + '\n' + src(join(HERE, 'page/heroes.js')) + (sheet.page ? '\n' + src(join(HERE, 'page', sheet.page)) : ''), node = {}; new Function('window', W + table)(node);
   const cfg = node.MMO_ZONES[zone], adapter = new Function('window', src(join(kit, 'adapter.js')) + '\n;return window.MEDIA_ADAPTER;')({}), S = cfg.takes[take].swaps;
   const init = `window.__MEDIA_OPTS = ${JSON.stringify(adapter.init || {})};\n${src(join(kit, 'init.js'))}\nwindow.__MMO_SWAPS = [...${S ? `(${S})()` : '[]'}, ...${JSON.stringify(Z.swaps ?? [])}.map(([a, b]) => [new RegExp(a, 'g'), b])];\nwindow.__MMO_NORMAL = ${JSON.stringify(cfg.normal ?? {})};\n${hook()}`;
   const site = await serve(join(root, 'dist'), out), b = await browser(`${session}-${zone}`, init), t0 = Date.now();
@@ -89,7 +89,11 @@ async function run(sheet, zone, mode, frames, list, { out, session }) {
 /** the traveller as the spirit: his path with the stride of a runner, for hub/modules/runner */
 function stride(sheet, paths) {
   const one = JSON.parse(src(join(HERE, 'stride.json'))).frames, feet = walk(sheet, paths);
-  return { yaw: 0, frames: feet.slice(0, sheet.change.frame + 24).map((at, f) => ({ at, joints: one[f % one.length] })) };
+  // in step with the one he comes from (change.step: his left foot is foremost on frame `left`, a stride is `frames` long, `off`: where his hips are from his path), and up into a saddle (change.lift, metres)
+  const C = sheet.change, { left = 3, frames: long = 12.5, off = [0, 0, 0] } = C.step ?? {}, n = one.length;
+  const joints = (f) => { const p = (((3 + (f - left) * 12.5 / long) % n) + n) % n, i = Math.floor(p), a = one[i], b = one[(i + 1) % n], k = p - i; return Object.fromEntries(Object.keys(a).map((j) => [j, a[j].map((v, c) => v + (b[j][c] - v) * k)])); };
+  const up = (f) => { const t = Math.max(0, Math.min(1, (f - C.frame - 3) / 4)); return (C.lift ?? 0) * t * t * (3 - 2 * t); };
+  return { yaw: 0, frames: feet.slice(0, C.frame + 24).map((at, f) => ({ at: [at[0] + off[0], at[1] + off[1] + up(f), at[2] + off[2]], joints: joints(f) })) };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
