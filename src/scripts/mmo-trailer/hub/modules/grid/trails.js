@@ -55,18 +55,18 @@ export function trails(root, ctx, lands) {
     longest = Math.max(longest, s);
   });
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(at, 3)); g.setAttribute('aAhead', new THREE.Float32BufferAttribute(ahead, 3)); g.setAttribute('aSide', new THREE.Float32BufferAttribute(side, 1)); g.setAttribute('aPar', new THREE.Float32BufferAttribute(par, 4)); g.setIndex(ix);
-  const u = { uFront: { value: 0 }, uPale: { value: new THREE.Vector3(0.30, 0.62, 1.0) }, uGold: { value: new THREE.Vector3(1.0, 0.76, 0.4) }, uPower: { value: T.power ?? 1 } };
+  const u = { uFront: { value: 0 }, uPale: { value: new THREE.Vector3(...(T.pale ?? [0.30, 0.62, 1.0])) }, uGold: { value: new THREE.Vector3(1.0, 0.76, 0.4) }, uPower: { value: T.power ?? 1 }, uHot: { value: T.hot ?? 3.2 } };
   const m = new THREE.Mesh(g, new THREE.ShaderMaterial({ uniforms: u, transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor,
     vertexShader: `attribute vec3 aAhead; attribute float aSide; attribute vec4 aPar; varying float vS; varying vec4 vP; varying vec3 vW; uniform vec3 uHubEye;
       void main(){ vec3 v=uHubEye-position; float d=length(v); v/=d; vec3 s=normalize(cross(aAhead,v)); float w=max(6.,d*.0034); vS=aSide; vP=aPar; vW=position; vec3 p=position+s*aSide*w+v*min(14.,d*.01); gl_Position=projectionMatrix*viewMatrix*vec4(p,1.); }`,
-    fragmentShader: `varying float vS; varying vec4 vP; varying vec3 vW; uniform float uFront,uPower,uHubTime; uniform vec3 uPale,uGold;
+    fragmentShader: `varying float vS; varying vec4 vP; varying vec3 vW; uniform float uFront,uPower,uHot,uHubTime; uniform vec3 uPale,uGold;
       #include <common>
       #include <hub_pars>
       void main(){ float s=vP.x, back=uFront-s; float core=exp(-vS*vS*22.), halo=exp(-vS*vS*4.2)*smoothstep(1.,.55,abs(vS));
         // what they leave behind: a line that stays, and beads of the ones who follow
         float line=smoothstep(0.,70.,back)*(.42+.28*hubNoise(vec2(s*.03-uHubTime*.5,vP.y)));
         float head=0.; for(int i=0;i<7;i++){ float b=back-float(i)*(74.+30.*hubHash(vec2(float(i),vP.y)))-30.*hubHash(vec2(vP.y,3.)); head+=(b>0.?exp(-b/24.):exp(-b*b/9.))*(i==0?1.:.55); }
-        vec3 c=uPale*(line*(core*.9+halo*.28)+head*halo*.55)+mix(uGold,vec3(1.),.35)*head*core*3.2;
+        vec3 c=uPale*(line*(core*.9+halo*.28)+head*halo*.55)+mix(uGold,vec3(1.),.35)*head*core*uHot;
         gl_FragColor=vec4(c*vP.z*vP.w*uPower,1.); }` }));
   m.frustumCulled = false; m.renderOrder = 8; m.name = 'trails'; root.add(m);
   void smooth;

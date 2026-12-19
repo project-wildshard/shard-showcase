@@ -1,7 +1,7 @@
 // The world wakes, in three beats: each god's colour runs over its own land, one
 // god after another; a column of light stands up over the village; and from there
 // light races along the gaps, where the borders are. option wake: { gods: [first
-// frame, frames between two], column: [up, gone], borders: [from, there, gone],
+// frame, frames between two], column: [up, gone], high: metres of it, borders: [from, there, gone],
 // wisps: [from, full, till, gone] } (thin cloud just under the lens: speed, and a calm place for words)
 import * as THREE from 'three';
 import { smooth } from '../../core/rng.js';
@@ -22,7 +22,7 @@ export function wake(root, ctx, o) {
   const live = [];
   if (o.gods) live.push((f) => { ORDER.forEach((zone, i) => { const t = (f - o.gods[0] - i * o.gods[1]) / LONG; waves[zone].at.set(40 + 360 * Math.max(t, 0) ** 0.8, smooth(0, 0.12, t) * (1 - smooth(0.45, 1, t))); }); });
   if (o.column) {
-    const u = { uOn: { value: 0 }, uUp: { value: 0 } }, high = 620, wide = 90, g = new THREE.PlaneGeometry(wide, high).translate(0, high / 2, 0);
+    const u = { uOn: { value: 0 }, uUp: { value: 0 } }, high = o.high ?? 620, wide = 90, g = new THREE.PlaneGeometry(wide, high).translate(0, high / 2, 0);
     const m = new THREE.Mesh(g, new THREE.ShaderMaterial({ ...glow, uniforms: u,
       vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; vec2 s=normalize(vec2(cameraPosition.z,-cameraPosition.x)); gl_Position=projectionMatrix*viewMatrix*vec4(s.x*position.x,position.y,s.y*position.x,1.); }',
       fragmentShader: `varying vec2 vUv; uniform float uOn,uUp,uHubTime;

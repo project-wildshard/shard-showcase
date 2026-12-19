@@ -58,7 +58,8 @@ export const grid = () => through(342, [
   [300, [-155, 146, 296], [0, 0, -90], 50],
   [341, [-23, 37, -4], [0, 4, -190], 50],
 ], 9);
-/** 84.0-90.0 s: the whole grid, all but still */
-export const card = () => orbit(180, {
-  dist: [[0, 2300], [179, 2420]], tilt: [[0, 33], [179, 35]], from: [[0, 197], [179, 192]], x: [[0, 10]].concat([[179, 5]]), y: [[0, 0], [179, 0]], z: [[0, 20], [179, 20]], fov: [[0, 47], [179, 47]],
-});
+/** 84.0-90.0 s: low and near from the south-south-east, the land in the lower half, the sky above it left for the title; it backs away and up, slowly */
+export const card = () => through(180, [
+  [0, [817, 405, 1536], [303, 278, 677], 46.5],
+  [179, [999, 415, 1569], [428, 278, 747], 46.5],
+], 9);

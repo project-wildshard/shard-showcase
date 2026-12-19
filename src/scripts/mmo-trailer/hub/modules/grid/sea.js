@@ -1,7 +1,8 @@
 // The sea of cloud for the wide shots, in place of the module `mist` (whose sea
 // is made for a lens near the village): heaped, with shade in its hollows, banks
 // that stand higher outside the nine squares, and light only in their gaps.
-// options of the grid: sea: { level, glow, lit: [r, g, b], shade: [r, g, b] }
+// options of the grid: sea: { level, glow, lit: [r, g, b], shade: [r, g, b], foot: [a, b], warm }
+// (foot: land goes down into the cloud from a to b metres over the level; warm: how much sun is in that mist)
 import * as THREE from 'three';
 import { hub } from '../../core/chunks.js';
 import { STONES } from '../people/score.js';
@@ -26,8 +27,8 @@ export function sea(root, ctx) {
   // whatever goes down into this sea takes its colour: the hub's own mist is white
   const lit = o.lit ?? [0.13, 0.127, 0.125], shade = o.shade ?? [0.32, 0.41, 0.61], vec = (v, k) => `vec3(${v.map((x) => (x * k).toFixed(4)).join()})`, C = THREE.ShaderChunk, was = 'uSunCol*.17+mix(uHorizon,uZenith,.45)*.42';
   if (!C.hub_pars.includes(was)) throw new Error('core/chunks.js has changed: the mist has another colour');
-  C.hub_pars = C.hub_pars.replace(was, `uSunCol*${vec(lit, 0.6)}+${vec(shade, 0.86)}`);
-  hub.uFloor.value.set(o.floor ?? 0.8, level + 46, level + 4, 0);
+  C.hub_pars = C.hub_pars.replace(was, `uSunCol*${vec(lit, o.warm ?? 0.6)}+${vec(shade, 0.86)}`);
+  const [high, whole] = o.foot ?? [46, 4]; hub.uFloor.value.set(o.floor ?? 0.8, level + high, level + whole, 0);
   const n = 620, g = new THREE.PlaneGeometry(2, 2, n, n), p = g.attributes.position;
   for (let i = 0; i < p.count; i++) { const e = (v) => (0.2 * v + 0.8 * v ** 3) * 9000; p.setXYZ(i, e(p.getX(i)), 0, -e(p.getY(i))); }
   const m = new THREE.Mesh(g, new THREE.ShaderMaterial({
