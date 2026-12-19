@@ -5,6 +5,7 @@
 import * as THREE from 'three';
 import { CAPS, FOLK, LIGHTS, RAIN_FRAG, RAIN_VERT } from './glsl.js';
 import { Body, loadPeople, vec, walk } from './people.js';
+import { photographs } from '../fall/land.js';
 import { ROAD_FRAG, ROAD_VERT } from './road.js';
 import { buildStreet, solid, umbrella } from './street.js';
 import { noiseBlock, skyUniforms } from '../fall/sky.js';
@@ -47,7 +48,7 @@ export default {
     const R = {
       ...U, ...sky, tSee: val(null), tSeeZ: val(null), tWet: val(null), tMir: val(null), tMirZ: val(null), uInvP: val(new THREE.Matrix4()), uCamW: val(new THREE.Matrix4()), uWide: val(new THREE.Matrix4()), uNF: val(new THREE.Vector2()), uRes: val(new THREE.Vector2()), uSeed: val(0), uN: val(1),
       uRip: val(1), uTime: val(0), uStep: val(new THREE.Vector4()), uLine: val(new THREE.Vector4()), uFrame: val(0), uCrack: val(0), uBroken: val(0),
-      uTileP: val([...Array(9)].map(() => new THREE.Vector3())), uTileR: val([...Array(9)].map(() => new THREE.Matrix3())), uUpEye: val(new THREE.Vector3()), uDownEye: val(new THREE.Vector3()), uShow: val(1), uTip: val(0), uHead: val(new THREE.Vector3()), uNearWet: val(0.8), uDeckD: val(new THREE.Vector4()), uDriftD: val(new THREE.Vector3()),
+      uTileP: val([...Array(9)].map(() => new THREE.Vector3())), uTileR: val([...Array(9)].map(() => new THREE.Matrix3())), uUpEye: val(new THREE.Vector3()), uDownEye: val(new THREE.Vector3()), uShow: val(1), uTip: val(0), uHead: val(new THREE.Vector3()), uNearWet: val(0.8), uDeckD: val(new THREE.Vector4()), uDriftD: val(new THREE.Vector3()), tLand: val(null), uPlate: val(new THREE.Matrix4()), uLand: val(0),
       uBound: val([...Array(FOLK)].map(() => new THREE.Vector4())), uCapA: val([...Array(FOLK * CAPS)].map(() => new THREE.Vector4())), uCapB: val([...Array(FOLK * CAPS)].map(() => new THREE.Vector4())), uUmb: val([...Array(FOLK)].map(() => new THREE.Vector4())), uUmbN: val([...Array(FOLK)].map(() => new THREE.Vector4())), uFolk: val(0),
     };
     const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ vertexShader: ROAD_VERT, fragmentShader: ROAD_FRAG, uniforms: R, depthTest: false, depthWrite: false }));
@@ -72,7 +73,8 @@ export default {
       self.cut.value = 9; draw(mir); U.uEye.value.y *= -1;
       gl.setRenderTarget(was);
     };
-    Object.assign(this, { S, U, R, rainU, crowd, self, quad, sky });
+    const land = ctx.options.land ? await photographs(ctx, () => 0) : null; // seen through the broken puddle
+    Object.assign(this, { S, U, R, rainU, crowd, self, quad, sky, land });
     return this;
   },
 
@@ -103,5 +105,6 @@ export default {
     R.uRip.value = p.rip; R.uStep.value.set(...p.step); R.uLine.value.set(...p.lines); R.uFrame.value = p.frame; R.uCrack.value = p.glow; R.uBroken.value = p.broken ? 1 : 0; R.uShow.value = p.show; R.uTip.value = p.tip; R.uHead.value.copy(head(T).p);
     U.uPudC.value.set(...p.light); p.tiles.forEach((t, i) => { R.uTileP.value[i].copy(t.p); R.uTileR.value[i].setFromMatrix4(new THREE.Matrix4().makeRotationFromQuaternion(t.q)); });
     R.uUpEye.value.set(...p.up); R.uDownEye.value.set(...p.down); R.uDeckD.value.set(1750, 2560, 0.52, 0.028); R.uDriftD.value.set(900, 0, 3300); p.sky(this.sky);
+    if (this.land) { const shown = this.land(f, ctx); R.tLand.value = shown.picture; R.uPlate.value.copy(shown.matrix); R.uLand.value = 1; }
   },
 };

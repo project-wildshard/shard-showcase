@@ -13,7 +13,7 @@ varying vec2 vUv;
 uniform sampler2D tWet,tSee,tSeeZ,tMir,tMirZ; uniform mat4 uInvP,uCamW,uWide; uniform vec3 uEye; uniform vec2 uNF,uRes; uniform float uSeed,uN;
 uniform float uRainT,uRip,uTime; uniform vec4 uPud; uniform vec3 uPudC; uniform vec4 uStep;
 uniform vec4 uLine; uniform float uFrame,uCrack,uBroken; uniform vec3 uTileP[9]; uniform mat3 uTileR[9];
-uniform vec3 uUpEye,uDownEye; uniform float uTip,uNearWet; uniform vec3 uHead; uniform vec4 uDeckD; uniform vec3 uDriftD; uniform float uShow;
+uniform vec3 uUpEye,uDownEye; uniform float uTip,uNearWet; uniform vec3 uHead; uniform vec4 uDeckD; uniform vec3 uDriftD; uniform float uShow; uniform sampler2D tLand; uniform mat4 uPlate; uniform float uLand;
 ${LIGHT_GLSL}
 ${SHADOW_GLSL}
 ${SKY_WORLD}
@@ -118,7 +118,10 @@ void main(){
       } else if(zS<9e4){ t=zS; } else { // through the hole: the edge of the road, then the sky
         float tw=1e6; if(!under){ vec2 e=(sign(rd.xz)*HALF-q)/rd.xz; tw=min(e.x,e.y); } vec3 W=P+rd*tw;
         if(!under&&W.y>-.075){ t=tG+tw; float g=hubNoise(vec2(W.x+W.z,W.y)*70.); col=vec3(.12,.10,.085)*(.5+g)*(.6+uCrack*3.*smoothstep(-.0,-.075,W.y)); }
-        else { sky=true; t=tG; vec3 de=uDownEye+uDriftD-uDrift; vec4 cl=clouds(uDeckD,de,rd,30000.,jr.z,40); col=cl.rgb+cl.a*vec3(.34,.37,.52); }
+        else { sky=true; t=tG; vec3 de=uDownEye+uDriftD-uDrift; vec4 cl=clouds(uDeckD,de,rd,30000.,jr.z,40); vec3 down=vec3(.34,.37,.52);
+          if(uLand>0.&&rd.y<-.05){ vec3 p=uDownEye-rd*uDownEye.y/rd.y; vec4 w=uPlate*vec4(p,1.); vec2 uv=w.xy/w.w*.5+.5; // the squares you are about to fall toward (the shot fall-land), through the air of the fall's first frame
+            down=mix(down,texture2D(tLand,uv).rgb*vec3(1.15,.85,.54),.56*squares(p.xz)); }
+          col=cl.rgb+cl.a*down; }
       } }
     else { t=tG; col=roadLight(P.xz,P,mat3(1.),rd,tG,false); col+=crackLight(q); }
   } else if(zS<9e4&&uCrack>0.) col+=vec3(0.);

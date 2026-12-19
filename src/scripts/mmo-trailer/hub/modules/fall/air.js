@@ -2,28 +2,13 @@
 // depth, and nine panes of sky that break as you go through them.
 import { SKY_WORLD } from './sky.js';
 
-export const LAND_FRAG = /* glsl */ `
-#include <common>
-varying vec3 vP,vN,vC; varying vec2 vL; uniform vec3 uEye; uniform vec4 uDeck2;
-${SKY_WORLD}
-void main(){
-  vec3 n=normalize(vN); if(!gl_FrontFacing) n=-n; float steep=1.-smoothstep(.35,.6,n.y), below=smoothstep(-6.,-22.,vP.y);
-  vec3 rock=mix(vec3(.20,.145,.105),vec3(.34,.25,.18),.5+.5*sin(vP.y*.42+3.*hubNoise(vP.xz*.05)))*(.7+.6*hubNoise(vP.xz*.4+vP.y*.1));
-  vec3 col=mix(vC,rock,max(below,steep*.35*step(vL.y,.9)));
-  float shade=1.; DK=uDeck2; { vec3 p=vP+uSunD*((DK.x-vP.y)/uSunD.y); float t=0.; for(int i=0;i<4;i++) t+=cloudAt(p+uSunD*(float(i)+.5)*(DK.y-DK.x)/uSunD.y*.25,0.); shade=mix(1.,.45,smoothstep(0.,1.2,t)); } // the clouds' own shadows
-  col=mix(vec3(dot(col,vec3(.3,.6,.1))),col,.86); vec3 c=col*(uSunC*max(dot(n,uSunD),0.)*mix(vL.x,.15,below)*shade*.318+(mix(uLow*.45,uTop*1.1+uLow*.35,.5+.5*n.y)*.62+uGold*.07)*mix(vL.y,.6,below));
-  c+=uGold*.10*smoothstep(-20.,-110.,vP.y); // light from under the world catches the broken edge
-  gl_FragColor=vec4(c,1.);
-}`;
-
 export const AIR_FRAG = /* glsl */ `
 #include <common>
 #include <hub_pars>
-varying vec2 vUv; uniform sampler2D tLand,tLandZ; uniform mat4 uInvP,uCamW,uWide; uniform vec3 uEye; uniform vec2 uNF; uniform vec4 uDeck2; uniform float uSeed,uN,uWhite,uFog; uniform vec3 uWhiteC;
+varying vec2 vUv; uniform sampler2D tLand; uniform mat4 uInvP,uCamW,uPlate; uniform vec3 uEye; uniform float uSea; uniform vec4 uDeck2; uniform float uSeed,uN,uWhite,uFog; uniform vec3 uWhiteC;
 uniform vec4 uPane[9]; uniform vec4 uPaneX[9]; uniform vec3 uPaneT[9]; // where and how big; turn, how broken, tilt x z; its tint
 ${SKY_WORLD}
 float ign(vec2 p){ return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715)))); }
-float farOf(float z){ float n=uNF.x,f=uNF.y; return z>=1.?1e5:2.*n*f/(f+n-(z*2.-1.)*(f-n)); }
 vec3 cells(vec2 p){ // the nearest shard: its number, and how far its edge is
   vec2 i=floor(p), f=p-i; float a=9., b=9.; vec2 id=vec2(0.); for(int y=-1;y<2;y++) for(int x=-1;x<2;x++){ vec2 q=vec2(x,y); vec2 o=q+vec2(hubHash(i+q),hubHash(i.yx+q.yx+7.3))*.9-f; float d=dot(o,o); if(d<a){ b=a; a=d; id=i+q; } else if(d<b) b=d; }
   return vec3(hubHash(id+1.7),hubHash(id+9.1),sqrt(b)-sqrt(a)); }
@@ -44,10 +29,13 @@ void main(){
     float f=.04+.96*pow(1.-clamp(-dn,0.,1.),5.); vec3 up=reflect(rd,n); add+=T*tint*clearSky(up)*f*.28; add+=T*tint*uPaneT[i]*.013*(1.+2.*smoothstep(.1,.9,hubNoise(q*vec2(.05,.6)+float(i)))); tint*=mix(vec3(1.),uPaneT[i],.30); T*=.95;
   }
   // ---- what is down there
-  vec4 w=uWide*vec4(uEye+rd*3000.,1.); vec2 uv=w.xy/w.w*.5+.5; float z=farOf(texture2D(tLandZ,uv).r); float cosv=-dot(rd,normalize(uCamW[2].xyz)); vec3 col; float far=1e5;
-  if(z<9e4&&uv.x>0.&&uv.x<1.&&uv.y>0.&&uv.y<1.){ far=z/max(cosv,.05); col=texture2D(tLand,uv).rgb; }
-  else { // between the squares: brightness coming up from under the world
-    col=uTop*1.15+uLow*.22+uGold*.05; float a=(-300.-ro.y)/min(rd.y,-.02); vec3 p=ro+rd*a; float n=textureLod(uNoise,vec3(p.xz/1700.,.5),0.).r; col=mix(col,uLow*.95+uGold*.12,smoothstep(.22,.62,n)*.75); }
+  vec3 col=uTop*1.15+uLow*.22+uGold*.05; float far=1e5; // between the clouds: brightness coming up from under the world
+  { float a=(-300.-ro.y)/min(rd.y,-.02); vec3 p=ro+rd*a; float n=textureLod(uNoise,vec3(p.xz/1700.,.5),0.).r; col=mix(col,uLow*.95+uGold*.12,smoothstep(.22,.62,n)*.75); }
+  if(rd.y<-.05){ // the land, photographed by the lens without its shaking: where does this ray meet it?
+    float a=-ro.y/rd.y; vec3 p=ro+rd*a; vec4 w=uPlate*vec4(p,1.); vec2 uv=w.xy/w.w*.5+.5; vec2 in2=min(uv,1.-uv);
+    float here=max(uSea,squares(p.xz))*smoothstep(0.,.012,min(in2.x,in2.y)); // from high up only the squares, later the whole sea of cloud round them
+    if(here>0.){ DK=uDeck2; vec3 q=p+uSunD*(DK.x/uSunD.y); float t=0.; for(int i=0;i<4;i++) t+=cloudAt(q+uSunD*(float(i)+.5)*(DK.y-DK.x)/uSunD.y*.25,0.); // the shadow of the cloud over it
+      col=mix(col,texture2D(tLand,uv).rgb*uSunC/vec3(5.2,4.6,3.7)*mix(1.,.62,smoothstep(0.,1.2,t)),here); far=a; } }
   vec3 airc=clearSky(normalize(vec3(rd.x,.06,rd.z)))*.92; col=mix(airc,col,exp(-min(far,ro.y/max(-rd.y,.05))*uAir*1.9));
   vec4 land=drifting(ro,rd,min(far,4200.)); if(land.w<9e4){ col=land.rgb; far=land.w; }
   vec4 lo=clouds(uDeck2,ro,rd,far,jit,24); col=lo.rgb+lo.a*col; vec4 cl=clouds(uDeck,ro,rd,far,jit,46); col=cl.rgb+cl.a*col;

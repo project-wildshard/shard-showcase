@@ -3,11 +3,10 @@
 // so the hub's own sun and shadows can light your hands.
 import * as THREE from 'three';
 import { Body, loadPeople } from '../earth/people.js';
-import { AIR_FRAG, LAND_FRAG } from './air.js';
-import { buildLands, LAND_VERT } from './lands.js';
+import { AIR_FRAG } from './air.js';
+import { photographs } from './land.js';
 import { hands, look, MOTES, paneAt, place, shine } from './score.js';
 import { noiseBlock, skyUniforms } from './sky.js';
-import timeline from '../../../timeline.json';
 
 const val = (value) => ({ value });
 
@@ -44,27 +43,20 @@ export default {
   async build(root, ctx) {
     const sky = skyUniforms(), U = { ...sky, uEye: val(new THREE.Vector3()), uIsle: val([...Array(6)].map(() => new THREE.Vector4())), uIsles: val(0), uDeck2: val(new THREE.Vector4()) };
     sky.uNoise.value = noiseBlock(); look(U, 40);
-    const L = new THREE.Scene(), land = new THREE.ShaderMaterial({ vertexShader: LAND_VERT, fragmentShader: LAND_FRAG, uniforms: U, side: THREE.DoubleSide });
-    for (const g of buildLands(ctx, timeline.squares, ctx.sun.dir)) { const m = new THREE.Mesh(g, land); m.frustumCulled = false; L.add(m); }
+    const land = await photographs(ctx);
 
     const R = {
-      ...U, tLand: val(null), tLandZ: val(null), uInvP: val(new THREE.Matrix4()), uCamW: val(new THREE.Matrix4()), uWide: val(new THREE.Matrix4()), uNF: val(new THREE.Vector2(2, 12000)), uSeed: val(0), uN: val(1), uWhite: val(0), uFog: val(0), uWhiteC: val(new THREE.Vector3(1.25, 1.2, 1.02)),
+      ...U, tLand: val(null), uPlate: val(new THREE.Matrix4()), uSea: val(0), uInvP: val(new THREE.Matrix4()), uCamW: val(new THREE.Matrix4()), uSeed: val(0), uN: val(1), uWhite: val(0), uFog: val(0), uWhiteC: val(new THREE.Vector3(1.25, 1.2, 1.02)),
       uPane: val([...Array(9)].map(() => new THREE.Vector4())), uPaneX: val([...Array(9)].map(() => new THREE.Vector4())), uPaneT: val([...Array(9)].map(() => new THREE.Vector3())),
     };
     const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }', fragmentShader: AIR_FRAG, uniforms: R, depthTest: false, depthWrite: false }));
     quad.frustumCulled = false; quad.renderOrder = -500; quad.userData.sky = true; root.add(quad);
-    const cam = new THREE.PerspectiveCamera(); cam.matrixAutoUpdate = false; cam.matrixWorldAutoUpdate = false; let rt, first = 1;
-    quad.onBeforeRender = (gl, _s, eye) => {
-      const was = gl.getRenderTarget(), w = was?.width ?? 1920, h = was?.height ?? 1080;
-      if (!rt) { rt = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthTexture: Object.assign(new THREE.DepthTexture(w, h, THREE.FloatType), { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter }) }); R.tLand.value = rt.texture; R.tLandZ.value = rt.depthTexture; }
+    let first = 1;
+    quad.onBeforeRender = (_gl, _s, eye) => {
       const seed = ctx.hub.uHubSeed.value; first = Math.min(first, seed); R.uSeed.value = seed; R.uN.value = Math.max(1, Math.round(0.5 / first));
       R.uInvP.value.copy(eye.projectionMatrixInverse); R.uCamW.value.copy(eye.matrixWorld);
-      // the world is drawn from where you really are; the hub's camera only shakes about the origin
-      cam.near = 2; cam.far = 12000; cam.fov = eye.fov + 5; cam.aspect = w / h; cam.updateProjectionMatrix();
-      const P = cam.projectionMatrix.elements, E = eye.projectionMatrix.elements; P[8] = E[8]; P[9] = E[9];
-      cam.matrixWorld.copy(eye.matrixWorld).setPosition(this.at.clone().add(new THREE.Vector3().setFromMatrixPosition(eye.matrixWorld))); cam.matrixWorldInverse.copy(cam.matrixWorld).invert();
-      U.uEye.value.setFromMatrixPosition(cam.matrixWorld); R.uWide.value.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse);
-      gl.setRenderTarget(rt); gl.setClearColor(0, 1); gl.clear(true, true, false); gl.render(L, cam); gl.setRenderTarget(was);
+      // the hub's camera only shakes about the origin; the world is seen from where you really are
+      U.uEye.value.setFromMatrixPosition(eye.matrixWorld).add(this.at);
     };
 
     // ---- your hands
@@ -106,13 +98,14 @@ export default {
     // the cloud you are in, between you and your own hands
     const mist = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ uniforms: { uA: val(0), uC: val(new THREE.Vector3()) }, transparent: true, depthTest: false, depthWrite: false, vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }', fragmentShader: 'varying vec2 vUv; uniform float uA; uniform vec3 uC; void main(){ gl_FragColor=vec4(uC,uA); }' }));
     mist.frustumCulled = false; mist.renderOrder = 30; root.add(mist);
-    Object.assign(this, { U, R, body, HU, MU, mist, at: new THREE.Vector3() });
+    Object.assign(this, { land, U, R, body, HU, MU, mist, at: new THREE.Vector3() });
     return this;
   },
 
   update(f, ctx) {
-    const { U, R, body, HU, MU, mist } = this;
-    look(U, f); this.at.copy(place(f));
+    const { land, U, R, body, HU, MU, mist } = this;
+    look(U, f); this.at.copy(place(f)); R.uSea.value = ctx.smooth(60, 74, f);
+    const shown = land(f, ctx); R.tLand.value = shown.picture; R.uPlate.value.copy(shown.matrix);
     for (let i = 0; i < 9; i++) { const p = paneAt(i, f, this.at); R.uPane.value[i].set(...p.at); R.uPaneX.value[i].set(...p.x); R.uPaneT.value[i].set(...p.tint); }
     const s = shine(f); R.uWhite.value = s.white; R.uFog.value = s.fog; R.uWhiteC.value.set(...s.whiteC); mist.material.uniforms.uA.value = s.mist; mist.material.uniforms.uC.value.set(...s.mistC); mist.visible = s.mist > 0.001;
     hands(body, f, ctx); HU.uTurn.value = s.turn; HU.uPulse.value = f * 0.05;

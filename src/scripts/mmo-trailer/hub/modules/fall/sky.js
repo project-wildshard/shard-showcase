@@ -53,6 +53,8 @@ export const skyUniforms = () => ({
 export const SKY_WORLD = /* glsl */ `
 precision highp sampler3D;
 uniform sampler3D uNoise; uniform vec3 uSunD,uSunC,uTop,uLow,uGold,uDrift; uniform vec4 uDeck; uniform float uAir; uniform vec3 uHeap; // a tower of cloud on your way: x, z, how much
+// from high up: 1 on one of the nine squares, a little in the gaps between them, 0 outside
+float squares(vec2 p){ vec2 q=p-562.5*clamp(floor(p/562.5+.5),-1.,1.); float n=textureLod(uNoise,vec3(p/420.,.23),0.).r-.45, on=1.-smoothstep(248.,276.,max(abs(q.x),abs(q.y))+40.*n), all=1.-smoothstep(780.,830.,max(abs(p.x),abs(p.y))+60.*n); return max(on,.38*all); }
 vec3 clearSky(vec3 d){
   float h=clamp(d.y,0.,1.), s=max(dot(d,uSunD),0.); vec3 c=mix(uLow,uTop,1.-pow(1.-h,2.4)); c=mix(c,uLow*.92,smoothstep(0.,-.4,d.y));
   float az=dot(normalize(d.xz+1e-5),normalize(uSunD.xz))*.5+.5; c=mix(c,uGold,pow(az,2.5)*exp(-abs(d.y)*3.)*.75);
