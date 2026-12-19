@@ -52,12 +52,12 @@ const BODY_FRAG = HEAD + /* glsl */ `
 void main(){
   float e=leaves(); if(e<0.) discard;
   ${PASS}
-  vec3 V=normalize(cameraPosition-vP),N=normalize(vN); if(dot(N,V)<0.) N=-N;
+  vec3 V=normalize(cameraPosition-vP),N=normalize(vN); if(!gl_FrontFacing) N=-N; float turn=dot(N,V); if(turn<0.) N=normalize(N-V*turn); // in a crease the smooth normal leans away: bend it to the edge, never over
   vec3 n=normalize((viewMatrix*vec4(N,0.)).xyz); float nv=clamp(dot(N,V),0.,1.);
-  float form=.5+.5*dot(n,normalize(vec3(.42,.66,.62))); form*=form*.35+.65;
+  float form=.5+.5*dot(n,normalize(vec3(.42,.66,.62))); form*=form*.35+.65; form=.10+.90*form; if(uCloth>.5) form=max(form,gl_FrontFacing?.26:.5);
   vec3 ray=normalize(vP-cameraPosition); float heart=length(cross(ray,uHeart-cameraPosition))/uTall; heart/=1.+.06*uPulse;
   float face=length(cross(ray,uFace-cameraPosition))/uTall, skull=uCloth>.5?0.:vX.w; face=mix(9.,face,smoothstep(.2,.6,skull));
-  float mark=(vX.x-.5)*2., thin=1.-smoothstep(.06,.5,vX.y);
+  float mark=(vX.x-.5)*(uCloth>.5?1.2:2.), thin=1.-smoothstep(.06,.5,vX.y);
   float th=threads(vQ,vX.z*1.6);
   vec4 c=spiritLight(nv,form,mark,heart,face,uCloth>.5?.25:thin*(1.-skull),th*(1.-skull)*(1.-.75*uCloth),0.); c*=mix(1.,.965/max(c.a,.01),skull);
   // the sun catches the side that is turned to it
