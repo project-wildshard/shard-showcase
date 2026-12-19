@@ -4,10 +4,12 @@
 
 > **State:** in progress, 2026-12-18. Jake asked for the work (A55)
 > and answered its four picks the same day. PT0-PT8 are built: all
-> eight cuts passed a blind review at 8/10. Only PT9 is open, waiting on
-> Jake to watch them. Coordinator: this session (Opus).
+> eight cuts passed a blind review at 8/10, and Jake approved them the
+> same day (PT9). Open: PT10-PT13, his next four asks (A57): the rooms'
+> tooling, the old cuts' deletion, the website, and a 60 s reel.
+> Coordinator: this session (Opus).
 >
-> Ask: A55.
+> Asks: A55, A57.
 
 ## Why
 
@@ -82,7 +84,11 @@ Each room row (PT1-PT8) is one lane, with
 | PT6 | Pine Hollow, `pine-hollow-clean-room`, `pine-hollow`. | room cut on origin main, `review.mjs` green, B1-B30 pass in its `TRAILER-30.md`, blind review >= 8/10 | done (2026-12-18): `3fe33a9`, blind review 5 8/10 (`blind/pine-hollow-r5.md`) |
 | PT7 | Mossgate, `mossgate-clean-room`, `mossgate`. | room cut on origin main, `review.mjs` green, B1-B30 pass in its `TRAILER-30.md`, blind review >= 8/10 | done (2026-12-18): `0b5036e`, blind review 3 8/10 (`blind/mossgate-r3.md`) |
 | PT8 | Signal Dunes, `signal-dunes-clean-room`, `signal-dunes`. | room cut on origin main, `review.mjs` green, B1-B30 pass in its `TRAILER-30.md`, blind review >= 8/10 | done (2026-12-18): `1742310`, blind review 3 8/10 (`blind/signal-dunes-r3.md`) |
-| PT9 | Jake watches all eight; his notes become fixes in the same lanes; then each room's old trailers are retired, one commit per room (README lists, `floors.json`). | Jake approves each cut and the old cuts are gone from each room's origin main. | waiting on Jake |
+| PT9 | Jake watches all eight. | Jake approves each cut. | done (2026-12-18): "Honestly I think they approved" (A57) |
+| PT10 | The kit makes the polished trailer with one command, web copy and loop included; proven on Signal Dunes, whose old cuts go ([retire-brief.md](support/trailers/retire-brief.md)). | `shoot.mjs trailer` remakes Signal Dunes' trailer end to end in a scratch folder, its master is byte for byte the approved one, only that trailer is left on origin main, and the kit here has the same tools. | open |
+| PT11 | The other seven rooms take it, one lane each. | Same as PT10 in each room, on its origin main. | open, after PT10 |
+| PT12 | showcase.wildshard.io plays the new trailers: the web copy on a press, the loop in the hero and on the cards. | The eight live zone pages play them, on a wide screen and a phone; its checks are green. Before 06:17 on 2026-12-19, when the daily pin bump would meet files over the 25 MiB cap. | open |
+| PT13 | A 60 s Wildshard reel of the eight zones ([reel-brief.md](support/trailers/reel-brief.md)). | Blind review >= 8/10 and sent to Jake. It goes on the home page only once he has watched it. | open |
 
 Load: four lanes at once (each with at most two browsers), plus one
 blind reviewer. That is five Opus agents, Jake's cap

@@ -158,3 +158,8 @@ Signal Dunes is still short of 8.
 Signal Dunes passed, so all eight are at a blind 8. It took 27 reviews.
 The lanes over-scored themselves nearly every time; a stranger with a
 list of fixed anchors did not. Next is Jake's own eye (PT9).
+
+Jake approved all eight, and asked for four more things: the website,
+the rooms' tooling, the old cuts gone, and a 60 s reel. The catch is
+size: the site's host takes 25 MiB a file and these are about 40 MB, so
+each room also keeps a web copy and a short silent loop.
