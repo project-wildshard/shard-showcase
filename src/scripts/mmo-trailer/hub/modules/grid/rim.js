@@ -9,13 +9,13 @@ import { bite, HALF, PITCH, ZONES } from './zones.js';
 const GLOW = [0.75, 1.75, 1.6];
 const ADD = { transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor };
 const OVER = { transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor };
-const SIDES = [(i, t) => [t, -HALF + bite(i, 0, t)], (i, t) => [HALF - bite(i, 1, t), t], (i, t) => [-t, HALF - bite(i, 2, -t)], (i, t) => [-HALF + bite(i, 3, -t), -t]];
+const SIDES = [(i, t, b = 1) => [t, -HALF + b * bite(i, 0, t)], (i, t, b = 1) => [HALF - b * bite(i, 1, t), t], (i, t, b = 1) => [-t, HALF - b * bite(i, 2, -t)], (i, t, b = 1) => [-HALF + b * bite(i, 3, -t), -t]];
 
 /** the bitten outline once round, clockwise from the north-west, about a point each 2 m, with the ground's height along it */
-function outline(i, land) {
+export function outline(i, land, bites = 1) {
   const Z = ZONES[i], pts = [];
   for (let s = 0; s < 4; s++) for (let t = -249; t < 249; t += 2) {
-    const [x, z] = SIDES[s](i, t), q = pts[pts.length - 1];
+    const [x, z] = SIDES[s](i, t, bites), q = pts[pts.length - 1];
     if (q) { const d = Math.hypot(x - q[0], z - q[1]), n = Math.floor(d / 3); for (let k = 1; k <= n; k++) pts.push([lerp(q[0], x, k / (n + 1)), lerp(q[1], z, k / (n + 1))]); }
     pts.push([x, z]);
   }
@@ -26,25 +26,26 @@ function outline(i, land) {
   return pts.map(([x, z], k) => [x, z, Number.isNaN(y[k]) || (Z.open && z > HALF - 20 && x > Z.open[0] && x < Z.open[1]) ? -95 : Math.min(y[k], Z.cap ?? 1e4)]);
 }
 
-function cliff(m, i, pts) {
-  const Z = ZONES[i], n = pts.length, rows = 24, [hard, dark] = Z.rock.map((h) => hex(h)), rings = [], [cx, cz] = Z.centre, seed = i * 31.7, wide = (k) => Math.hypot(pts[(k + 1) % n][0] - pts[k][0], pts[(k + 1) % n][1] - pts[k][1]); let along = 0;
+/** the rock under an edge; look: { rock, centre, seed } for an edge that is no zone's, closed: false for a piece, over: only where it is higher than this */
+export function cliff(m, i, pts, look = {}) {
+  const Z = { ...ZONES[i], ...look }, n = pts.length, { closed = true, over = -1e4 } = look, rows = 24, [hard, dark] = Z.rock.map((h) => hex(h)), rings = [], [cx, cz] = Z.centre, seed = look.seed ?? i * 31.7, wide = (k) => Math.hypot(pts[(k + 1) % n][0] - pts[k][0], pts[(k + 1) % n][1] - pts[k][1]); let along = 0;
   for (let k = 0; k < n; k++) {
-    const [x, z, top] = pts[k], [ax, az] = pts[(k + n - 2) % n], [bx, bz] = pts[(k + 2) % n]; let nx = bz - az, nz = -(bx - ax); const l = Math.hypot(nx, nz) || 1; nx /= l; nz /= l; along += wide(k);
-    const gate = Math.min(Math.abs(x), Math.abs(z)) < 12, D = Math.max(20, top + 78 + 16 * fbm(x * 0.02 + seed, z * 0.02, 2)), ring = [];
+    const [x, z, top] = pts[k], [ax, az] = pts[closed ? (k + n - 2) % n : Math.max(0, k - 2)], [bx, bz] = pts[closed ? (k + 2) % n : Math.min(n - 1, k + 2)]; let nx = bz - az, nz = -(bx - ax); const l = Math.hypot(nx, nz) || 1; nx /= l; nz /= l; along += wide(k);
+    const gate = !look.rock && Math.min(Math.abs(x), Math.abs(z)) < 12, D = Math.max(20, top + 78 + 16 * fbm(x * 0.02 + seed, z * 0.02, 2)), ring = [];
     for (let q = 0; q <= rows; q++) {
       const f = q / rows, d = D * f ** 1.2, y = top + 0.25 - d, tilt = y + 2.4 * noise2(x * 0.02 + seed, z * 0.02), id = Math.floor(tilt / 4.6 + 0.5 * noise2(tilt * 0.2, 2 + seed)), bed = cell(id, 5 + i), joint = cell(Math.floor((along + 5 * noise2(y * 0.1, along * 0.03)) / (7 + 8 * cell(id, 9))), id), chip = cell(Math.floor(along / 4.1 + y * 0.2), Math.floor(tilt / 2.1));
       let out = q === 0 ? -0.9 : 0.4 + (bed - 0.45) * 3.4 + (joint - 0.5) * 3.8 + (chip - 0.5) * 1.6 + 2.4 * fbm(along * 0.04, y * 0.07 + seed, 3);
-      out *= q ? smooth(0, 3, d) * (gate ? 0.6 : 1) : 1; out -= D * 0.16 * f ** 2.2 * (0.6 + 0.8 * cell(Math.floor(along / 31), 3));
+      out *= q ? smooth(0, 3, d) * (gate ? 0.6 : 1) : 1; if (look.rock) out = out * smooth(0, 20, d) - 1.2 * smooth(0, 3, d); // under the edge, not past it out -= D * 0.16 * f ** 2.2 * (0.6 + 0.8 * cell(Math.floor(along / 31), 3));
       const tone = (0.7 + 0.5 * cell(id, 1) + 0.22 * (chip - 0.5)) * (1 - 0.2 * f), c = hard.map((v, j) => lerp(dark[j], v, smooth(0.15, 0.75, bed)) * tone);
       ring.push(m.v(cx + x + nx * out, y, cz + z + nz * out, c, null, seed));
     }
     rings.push(ring);
   }
-  for (let k = 0; k < n; k++) { const a = rings[k], b = rings[(k + 1) % n]; for (let q = 0; q < rows; q++) { m.tri(a[q], b[q], b[q + 1]); m.tri(a[q], b[q + 1], a[q + 1]); } }
+  for (let k = 0; k < (closed ? n : n - 1); k++) { if (pts[k][2] < over && pts[(k + 1) % n][2] < over) continue; const a = rings[k], b = rings[(k + 1) % n]; for (let q = 0; q < rows; q++) { m.tri(a[q], b[q], b[q + 1]); m.tri(a[q], b[q + 1], a[q + 1]); } }
 }
 
 /** chipped faces, softened toward the smooth normal */
-function chipped(m) {
+export function chipped(m) {
   const flat = m.geometry({ normals: 'smooth' }).toNonIndexed(), p = flat.attributes.position, N = flat.attributes.normal, A = new THREE.Vector3(), B = new THREE.Vector3(), C = new THREE.Vector3(), F = new THREE.Vector3();
   for (let k = 0; k < p.count; k += 3) {
     A.fromBufferAttribute(p, k); B.fromBufferAttribute(p, k + 1).sub(A); C.fromBufferAttribute(p, k + 2).sub(A); F.copy(B).cross(C).normalize();
@@ -143,10 +144,11 @@ function light(root, power) {
 }
 
 /** scraps of cloud that lean on the rims and spill over them */
-function wisps(root, r) {
+export function wisps(root, r, place = null) {
   const many = 640, g = new THREE.InstancedBufferGeometry().copy(new THREE.PlaneGeometry(2, 2)), at = new Float32Array(many * 4), dice = new Float32Array(many * 4).map(() => r());
   for (let k = 0; k < many; k++) {
     const i = r.int(0, 7), s = r.int(0, 3), t = r.range(-285, 285), spill = r() < 0.16 && Math.abs(t) > 50, o = spill ? r.range(225, 262) : r.range(256, 305), size = r.range(22, 62) * (spill ? 0.8 : 1), y = spill ? r.range(-6, 12) : r.range(-48, -14) - (Math.abs(t) < 40 ? 16 : 0), [cx, cz] = ZONES[i].centre;
+    if (place) { const [x, z, y = r.range(-74, -44), wide = size * 0.8] = place(k); at.set([x, y, z, wide], k * 4); continue; }
     at.set([cx + [t, o, t, -o][s], y, cz + [-o, t, o, t][s], size], k * 4);
   }
   g.setAttribute('aAt', new THREE.InstancedBufferAttribute(at, 4)); g.setAttribute('aDice', new THREE.InstancedBufferAttribute(dice, 4)); g.instanceCount = many;

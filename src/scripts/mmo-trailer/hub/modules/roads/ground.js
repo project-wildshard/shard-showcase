@@ -20,7 +20,7 @@ const bare = (land, x, z) => { const lo = land.low(x, z, 1), y = land.at(x, z); 
 const bank = (banks, q, side, t) => { const b = banks?.[`${q?.zone}:${side}`]; if (!b || t < b[0][0] || t > b[b.length - 1][0]) return null; const k = Math.max(1, b.findIndex((p) => p[0] >= t)); return lerp(b[k - 1][1], b[k][1], (t - b[k - 1][0]) / (b[k][0] - b[k - 1][0])); };
 
 /** height of a square's land at its edge (side n e s w, t along it); VOID where there is none */
-function edges(lands, ends, banks) {
+function edges(lands, ends, banks, calm) {
   const memo = new Map();
   const one = (q, side, t) => {
     const at = (d) => ({ n: [t, -HALF + d], s: [t, HALF - d], w: [-HALF + d, t], e: [HALF - d, t] })[side]; if (q.zone === 'village') return heightAt(...at(16));
@@ -29,6 +29,11 @@ function edges(lands, ends, banks) {
   return (q, side, t) => {
     if (!q) return VOID; const b = bank(banks, q, side, t); if (b !== null) return b; const key = `${q.zone}:${side}:${Math.round(t * 4)}`; if (memo.has(key)) return memo.get(key);
     const gate = ends[`${q.zone}:${side}`] ?? (q.zone === 'village' || q.zone === 'sky-reach' ? 0 : one(q, side, 0)), near = smooth(EDGE[q.zone][1] < 0.85 ? 16 : 9.5, 6, Math.abs(t)); let s = 0, w = 0, none = 0;
+    if (calm) { // for the view from above: a post or a tree at the edge is no ground, and the ground only meets the foot of a rock that stands there
+      if (q.zone === 'sky-reach' && near < 0.5) { memo.set(key, VOID); return VOID; } // islands in the air
+      const Z = ZONES.find((z) => z.zone === q.zone), cap = Z?.cap ?? (Z?.roof ? 6 : 1e4), all = [], way = gate > LOW && gate <= cap ? gate : 0; for (let k = -8; k <= 8; k++) { const y = one(q, side, Math.max(-248, Math.min(248, t + k * 2))); if (y === VOID) none++; else if (y <= cap) all.push(y); }
+      all.sort((a, b) => a - b); const y = none > 8 && near < 0.5 ? VOID : lerp(all.length ? all.slice(all.length >> 2, Math.max(1, all.length - (all.length >> 2))).reduce((a, b) => a + b, 0) / all.slice(all.length >> 2, Math.max(1, all.length - (all.length >> 2))).length : 1, way, near); memo.set(key, y); return y;
+    }
     for (let k = -4; k <= 4; k++) { const y = one(q, side, Math.max(-248, Math.min(248, t + k * (EDGE[q.zone]?.[1] >= 0.85 ? 0.2 : 0.6)))); if (y === VOID) none++; else { s += y; w++; } }
     const y = none > 4 && near < 0.5 ? VOID : lerp(w ? s / w : 0, gate > LOW ? gate : 0, near); memo.set(key, y); return y;
   };
@@ -42,8 +47,9 @@ function within(lands, q, side, s, h, banked) {
 }
 
 /** the rows over the ground: height u metres from the road's middle toward a side whose edge is at H */
-const across = (u, H, x, z, rough = 1) => {
+const across = (u, H, x, z, rough = 1, steep = false) => {
   const bump = 0.22 * rough * smooth(FLAT, 20, u) * smooth(GAP + 2, 26, u);
+  if (H <= VOID && steep) return u <= 20 ? -0.6 * smooth(FLAT, 24, u) + bump * noise2(x * 0.13, z * 0.13) : -46 - 9 * (u - 22.5);
   if (H <= VOID) { const lip = 21 + 5 * noise2(x * 0.06, z * 0.06) + 3 * cell(Math.floor((x + z) / 5), 3); return u < lip ? -0.6 * smooth(FLAT, 24, u) + bump * noise2(x * 0.13, z * 0.13) : lerp(-2, -46, smooth(lip, lip + 9, u)); }
   return Math.max(LOW, Math.min(HIGH, H)) * slope(u) + bump * (noise2(x * 0.13, z * 0.13) + 0.5 * noise2(x * 0.41, z * 0.41)) - (u > GAP ? 0.5 + 0.06 * (u - GAP) ** 1.2 : 0);
 };
@@ -76,6 +82,7 @@ const SHADER = /* glsl */ `
   float side2=cross1?min(ru,rv):at1; float own=smoothstep(8.,22.,side2+(n0-.5)*9.+(n1-.5)*5.);
   float peb=smoothstep(.55,.8,n3)*.6+smoothstep(.6,.85,n4)*.5; vec3 grit=vec3(.185,.172,.155)*(.62+.5*n1+.28*n3+.3*n4*fine);
   float rip=sin(dot(rp,vec2(.35,1.))*5.2+n1*13.)*.5+.5; vec3 landC=vEdge*(.70+.34*n1+.16*n2+.2*n4*fine); landC*=mix(1.,.86+.2*rip,vBlow*mid); landC=mix(landC,vec3(dot(landC,vec3(.33)))*.8,(1.-vBlow)*.35*smoothstep(.45,.7,n2));
+  if(uMeadow>0.){ float green=step(vBlow,.25)*uMeadow, m1=hubFbm(rp*.075+3.), m2=hubNoise(rp*.17+20.), m3=hubNoise(rp*.6); landC*=1.+.25*green; landC=mix(landC,landC*vec3(.42,.55,.40),smoothstep(.44,.56,m1+.10*(m3-.5))*.85*green); landC=mix(landC,vec3(.25,.19,.11)*(.8+.4*n3),smoothstep(.66,.74,m2+.12*(m3-.5))*.75*green); own=smoothstep(8.,22.,side2+(n0-.5)*9.+(n1-.5)*5.+green*((m1-.5)*22.+(m3-.5)*6.)); }
   vec3 gr=mix(grit,landC,own); gr*=1.-.3*peb*(1.-own*.6)*(n4-.3)*fine;
   // ---- sand and dust on the road: from the kerb inward, in tongues with the wind, thick in the turn-in
   float tongue=hubFbm(vec2(dot(rp,vec2(.92,.39))*.16,dot(rp,vec2(-.39,.92))*1.5)), kerb=smoothstep(3.2,7.6,at1)*(cross1?0.:1.);
@@ -87,12 +94,12 @@ const SHADER = /* glsl */ `
   // rock where it falls away
   float bed=hubNoise(vec2(vGround.y*1.3+n1*2.,(rp.x+rp.y)*.05)); c1=mix(c1,mix(vec3(.10,.075,.055),vec3(.30,.235,.175),bed*.7+n3*.3),smoothstep(.62,.45,vGroundN.y));
   if(!cross1&&at1>31.25&&vBlow>.84){ float roll=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))+uDice); if(1.-smoothstep(1.,7.,at1-31.25+(n1-.5)*5.)<=roll) discard; }
-  diffuseColor.rgb=c1;
+  diffuseColor.rgb=c1*uTint;
   float hG=mix((n3*.014+n4*.007*fine+rip*.02*vBlow*own+n1*.10)*1.,(n4*.0035+n5*.0025)*fine-crack*.008-patch1*.004,isTar); hG=mix(hG,n3*.01+rip*.012+cover*.02,isTar*cover*.8);
   float smoothTar=isTar*(1.-cover);`;
 
 export function groundOf(scene, ctx, lands) {
-  const o = ctx.options, H = edges(lands, o.ends ?? {}, o.banks), P = [], C = [], B = [], I = [], col = (q) => EDGE[q?.zone ?? 'none'], SIDES = { z: ['e', 'w'], x: ['s', 'n'] };
+  const o = ctx.options, H = edges(lands, o.ends ?? {}, o.banks, o.calm), P = [], C = [], B = [], I = [], col = (q) => EDGE[q?.zone ?? 'none'], SIDES = { z: ['e', 'w'], x: ['s', 'n'] };
   const put = (x, y, z, e) => { P.push(x, y, z); C.push(...e.c); B.push(e.b); return P.length / 3 - 1; }, look = (q) => { const [c, b] = col(q); return { c: hex(c), b }; };
   const corner = (J, qx, qz, q) => { if (!q) return VOID; const a = H(q, qx < 0 ? 'e' : 'w', qz < 0 ? 247 : -247), b = H(q, qz < 0 ? 's' : 'n', qx < 0 ? 247 : -247); return a <= VOID || b <= VOID ? VOID : (a + b) / 2; };
   const nx = ACROSS.length;
@@ -103,27 +110,27 @@ export function groundOf(scene, ctx, lands) {
       for (let j = 0; j <= rows; j++) {
         const s = -SIDE + j * step; let h = H(q, side, s); const k = smooth(SIDE - 40, SIDE, Math.abs(s)), end = ends[s < 0 ? 0 : 1]; if (k > 0) h = h <= VOID || end <= VOID ? (k > 0.5 ? end : h) : lerp(h, end, k);
         const over = Math.abs(s) > SIDE - 1 ? null : within(lands, q, side, s, h, bank(o.banks, q, side, s) !== null);
-        for (const u of ACROSS) { const [x, z] = point(g, s, t * u), inside = u > GAP && Math.abs(s) > SIDE - 1; put(x, u > GAP && over ? over(u - GAP) : across(u, h, x, z, smooth(6, 13, Math.abs(s))) - (inside ? 3 : 0), z, e); }
+        for (const u of ACROSS) { const [x, z] = point(g, s, t * u), inside = u > GAP && Math.abs(s) > SIDE - 1; put(x, u > GAP && over ? over(u - GAP) : across(u, h, x, z, smooth(6, 13, Math.abs(s)), o.steep) - (inside ? 3 : 0), z, e); }
       }
       const flip = (t > 0) === (g.axis === 'z'); for (let j = 1; j <= rows; j++) for (let i = 1; i < nx; i++) { const a = base + (j - 1) * nx + i - 1, b = a + 1, c = a + nx, d = c + 1; if (flip) I.push(a, c, b, b, c, d); else I.push(a, b, c, b, d, c); }
     }
   }
   const M = ACROSS.filter((u) => u <= GAP), mm = M.length;
   for (const J of JUNCTIONS) for (const [qx, qz, q] of J.squares) {
-    const e = look(q), h = corner(J, qx, qz, q), base = P.length / 3; for (const v of M) for (const u of M) { const x = J.at[0] + qx * u, z = J.at[1] + qz * v; put(x, across(Math.min(u, v), h, x, z), z, e); }
+    const e = look(q), h = corner(J, qx, qz, q), base = P.length / 3; for (const v of M) for (const u of M) { const x = J.at[0] + qx * u, z = J.at[1] + qz * v; const off = o.steep && Math.max(J.arms[qx > 0 ? 'e' : 'w'] ? 0 : u, J.arms[qz > 0 ? 's' : 'n'] ? 0 : v) > 20; put(x, off ? -60 : across(Math.min(u, v), h, x, z, 1, o.steep), z, e); } // no road goes on there: it ends in the wall too
     const flip = qx * qz > 0; for (let j = 1; j < mm; j++) for (let i = 1; i < mm; i++) { const a = base + (j - 1) * mm + i - 1, b = a + 1, c = a + mm, d = c + 1; if (flip) I.push(a, c, b, b, c, d); else I.push(a, b, c, b, d, c); }
   }
   const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); geo.setAttribute('edge', new THREE.Float32BufferAttribute(C, 3)); geo.setAttribute('blow', new THREE.Float32BufferAttribute(B, 1)); geo.setIndex(I); geo.computeVertexNormals();
   const mat = new THREE.MeshStandardMaterial({ roughness: 0.92, side: THREE.DoubleSide });
-  const dice = { value: 0 };
+  const dice = { value: 0 }, meadow = { value: o.meadow ?? 0 };
   ctx.patch(mat, 'roads-ground', (s) => {
-    s.uniforms.uDice = dice;
+    s.uniforms.uDice = dice; s.uniforms.uMeadow = meadow; s.uniforms.uTint = { value: new THREE.Vector3(...(o.tint ?? [1, 1, 1])) };
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 edge; attribute float blow; varying vec3 vGround,vGroundN,vEdge; varying float vBlow;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvGround=position; vGroundN=normal; vEdge=edge; vBlow=blow;');
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vGround,vGroundN,vEdge; varying float vBlow; uniform float uDice;').replace('#include <map_fragment>', SHADER).replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor=mix(.95,.62+.2*n3,smoothTar);')
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vGround,vGroundN,vEdge; varying float vBlow; uniform float uDice,uMeadow; uniform vec3 uTint;').replace('#include <map_fragment>', SHADER).replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor=mix(.95,.62+.2*n3,smoothTar);')
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
         { vec3 px3=dFdx(vGround),py3=dFdy(vGround),nn=normalize(vGroundN); vec3 r1=cross(py3,nn),r2=cross(nn,px3); float det=dot(px3,r1); vec3 gr3=sign(det)*(dFdx(hG)*r1+dFdy(hG)*r2); vec3 wn=normalize(abs(det)*nn-gr3*smoothstep(70.,12.,far1)); normal=normalize((viewMatrix*vec4(wn,0.)).xyz); }`);
   });
   const m = new THREE.Mesh(geo, mat); m.name = 'roads-ground'; m.receiveShadow = m.castShadow = true; m.frustumCulled = false; scene.add(m);
   /** height of the drawn ground on a strip, for what stands on it */
-  return { edge: H, dice: (i) => { dice.value = (i * 0.6180339887) % 1; }, heightOn: (g, s, t) => { const h = H(t < 0 ? g.low : g.high, SIDES[g.axis][t < 0 ? 0 : 1], s); return across(Math.abs(t), h, ...point(g, s, t), smooth(6, 13, Math.abs(s))); } };
+  return { edge: H, dice: (i) => { dice.value = (i * 0.6180339887) % 1; }, heightOn: (g, s, t) => { const h = H(t < 0 ? g.low : g.high, SIDES[g.axis][t < 0 ? 0 : 1], s); return across(Math.abs(t), h, ...point(g, s, t), smooth(6, 13, Math.abs(s)), o.steep); } };
 }

@@ -2,10 +2,12 @@
 // god after another; a column of light stands up over the village; and from there
 // light races along the gaps, where the borders are. option wake: { gods: [first
 // frame, frames between two], column: [up, gone], high: metres of it, borders: [from, there, gone],
+// line: [from, there] (along the roads' middle, ./line.js), lamps: their light from far,
 // wisps: [from, full, till, gone] } (thin cloud just under the lens: speed, and a calm place for words)
 import * as THREE from 'three';
 import { smooth } from '../../core/rng.js';
 import { STONES } from '../people/score.js';
+import { lampLight, line } from './line.js';
 import { PITCH } from './zones.js';
 
 // the order is a walk round the village, from the far corner to the near one
@@ -58,6 +60,8 @@ export function wake(root, ctx, o) {
     m.frustumCulled = false; m.renderOrder = 7; m.name = 'borders'; root.add(m);
     const [from, there, gone] = o.borders; live.push((f) => { const t = (f - from) / (there - from); u.uFront.value = -20 + (half + 60) * (t < 0 ? 0 : 0.55 * t + 0.45 * t * t); u.uStay.value = 1 - 0.82 * smooth(there, gone, f); m.visible = f > from; });
   }
+  if (o.line) live.push(line(root, ctx, o.line, o));
+  if (o.lamps) lampLight(root, o.lamps);
   if (o.wisps) {
     // one sheet, moved along the line of sight by a different amount in every sub-sample: its pattern stands still, and what stands through it has no hard cut
     const under = 92, u = { uOn: { value: 0 }, uAt: { value: new THREE.Vector3() } }, [a, b, c, d] = o.wisps;

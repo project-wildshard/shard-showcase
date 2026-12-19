@@ -83,7 +83,7 @@ export async function pane(root, ctx, Z, finish, take, land) {
   const studio = new THREE.Scene(), flat = new THREE.Camera(), m = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, uniforms: u, vertexShader: 'out vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }', fragmentShader: CLEAN(finish), depthTest: false, depthWrite: false, blending: THREE.NoBlending })); m.frustumCulled = false; studio.add(m);
   const v = {
     tCol: { value: target.textures[0] }, tFar: { value: far }, tEdge: { value: edges(i, land) }, uFlownVP: { value: new THREE.Matrix4() }, uFlownWorld: { value: new THREE.Matrix4() }, uFlownTan: { value: new THREE.Vector2() },
-    uCentre: { value: new THREE.Vector3(Z.centre[0], 0, Z.centre[1]) }, uWear: { value: new THREE.Vector4(Z.worn, Z.stand ?? 1e4, Z.black ?? 1e4, 0) }, uDice: { value: 0 }, uGhost: { value: Z.ghost ? 1 : 0 }, uLeaf: { value: new THREE.Vector4(...(Z.leaf ?? [0, 0, 0, 0])) }, uDawn: { value: new THREE.Vector4(...(ctx.options.dawn ?? [0, 0]), 0, 0) },
+    uCentre: { value: new THREE.Vector3(Z.centre[0], 0, Z.centre[1]) }, uWear: { value: new THREE.Vector4(ctx.options.roads ? 0 : Z.worn, Z.stand ?? 1e4, Z.black ?? 1e4, 0) }, uDice: { value: 0 }, uGhost: { value: Z.ghost ? 1 : 0 }, uLeaf: { value: new THREE.Vector4(...(Z.leaf ?? [0, 0, 0, 0])) }, uDawn: { value: new THREE.Vector4(...(ctx.options.dawn ?? [0, 0]), 0, 0) },
     uWaveCol: { value: waves[Z.zone].colour }, uWave: { value: waves[Z.zone].at },
     projectionMatrixP: { value: new THREE.Matrix4() }, viewMatrixP: { value: new THREE.Matrix4() },
   };

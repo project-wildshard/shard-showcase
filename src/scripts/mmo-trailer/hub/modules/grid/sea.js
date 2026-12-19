@@ -49,7 +49,7 @@ export function sea(root, ctx) {
         vec3 c=uShade*mix(.7,1.,top)+uSunCol*uLit*lit*(.45+.55*top);
         // light from under the cloud, where the squares part
         vec2 a=abs(q), w=abs(a-281.25); float wide=26.+16.*hubNoise(q*.013); float gap=max(exp(-w.x*w.x/(wide*wide))*smoothstep(870.,780.,a.y),exp(-w.y*w.y/(wide*wide))*smoothstep(870.,780.,a.x));
-        c*=1.-(.38+.3*uSigns)*gap*(1.2-top); vec3 own=texture2D(tSigns,q/1687.5+.5).rgb; c+=mix(vec3(.16,.78,.74),own*1.5,uSigns)*gap*uGlowing*(1.25-top)*(.3+1.1*hubNoise(q*.02+vec2(uHubTime*.05,0.)));
+        gap*=step(.001,uGlowing); c*=1.-(.38+.3*uSigns)*gap*(1.2-top); vec3 own=texture2D(tSigns,q/1687.5+.5).rgb; c+=mix(vec3(.16,.78,.74),own*1.5,uSigns)*gap*uGlowing*(1.25-top)*(.3+1.1*hubNoise(q*.02+vec2(uHubTime*.05,0.)));
         vec3 d=normalize(vW-uHubEye); gl_FragColor=vec4(mix(c,hubAir(d),1.-exp(-max(dist-900.,0.)*uAir)),1.); }`,
   }));
   m.frustumCulled = false; m.name = 'grid-sea'; root.add(m);
