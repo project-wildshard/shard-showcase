@@ -120,3 +120,6 @@ re-shot everything.
 
 Cratefall is at 7.5, one clip from passing: the Big Pallet counter, where
 Rook's back is to us. The Titan fight finally reads as a fight.
+
+Mossgate passed at 8 on its third review: three of eight through. What
+is left there is polish, led by a Walking Hill that doesn't quite walk.
