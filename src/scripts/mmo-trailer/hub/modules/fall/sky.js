@@ -85,7 +85,7 @@ vec4 clouds(vec4 deck,vec3 ro,vec3 rd,float far,float jit,int steps){ DK=deck;
     float od=d*DK.w*dt, h=clamp((p.y-DK.x)/(DK.y-DK.x),0.,1.); float s=lit(p);
     // light that has bounced on inside keeps the shadowed side soft and warm
     float sun=exp(-s)*ph+.55*exp(-s*.32)*mix(1.,ph,.3)+.28*exp(-s*.09); float edge=1.-.55*exp(-d*7.);
-    vec3 amb=mix(uLow*.30+uGold*.06,uTop*.75+uLow*.36,h)*.62;
+    vec3 amb=mix(uLow*.24+uGold*.05,uTop*.80+uLow*.28,h)*.55;
     vec3 c0=uSunC*sun*.30*edge+amb; c0=mix(clearSky(normalize(vec3(rd.x,max(rd.y,.02),rd.z))),c0,exp(-t*uAir));
     float q=exp(-od); L+=T*(1.-q)*c0; T*=q; if(T<.012){ T=0.; break; }
   }
@@ -109,6 +109,7 @@ vec4 drifting(vec3 ro,vec3 rd,float far){
   vec3 q=p-uIsle[id].xyz; float r=uIsle[id].w; float turf=smoothstep(-.02,.03,q.y/r+(textureLod(uNoise,q/r*2.1,0.).b-.5)*.12);
   float lay=.75+.5*textureLod(uNoise,vec3(q.xz/r*.4,q.y/r*3.),0.).g; float bush=textureLod(uNoise,q/r*2.9,0.).g;
   float crag=textureLod(uNoise,vec3(q.x,q.y*.35,q.z)/r*1.7,0.).b; vec3 col=mix(mix(vec3(.13,.11,.11),vec3(.44,.37,.32),smoothstep(.3,.75,crag))*lay,mix(vec3(.19,.29,.06),vec3(.05,.12,.04),max(smoothstep(.45,.75,bush)*.7,smoothstep(.10,.20,q.y/r))),turf);
+  if(id==0){ float a=atan(q.z,q.x), run=textureLod(uNoise,vec3(a*3.,q.y/r*.22,.4),0.).g; float fall=smoothstep(.075,.035,abs(a-1.28+.05*sin(q.y/r*5.))+.035*run)*step(q.y,r*.16); col=mix(col,vec3(.95,1.,1.05)*(.7+.6*run),fall); } // a river goes over the edge
   float sh=0.; { float s=r*.04; int k; for(int i=0;i<10;i++){ float d=isles(p+n*e*2.+uSunD*s,k); sh=max(sh,1.-clamp(d/s*7.,0.,1.)); s+=max(d,r*.03); if(s>r*2.5) break; } }
   float nl=max(dot(n,uSunD),0.); vec3 c=col*(uSunC*nl*(1.-sh)*.318+mix(uLow*.55+uGold*.12,uTop*.9+uLow*.4,n.y*.5+.5)*.55);
   return vec4(mix(clearSky(normalize(vec3(rd.x,max(rd.y,.03),rd.z))),c,exp(-t*uAir*2.4)),t);

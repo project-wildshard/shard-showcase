@@ -91,7 +91,7 @@ export function puddleState(T) {
   return {
     rip: 1 - ease(34, 48, g), step: [1.08, 0, 0.60, step * (g < 34 ? 1 : 1)], lines: [run(54), run(60), run(66), run(69)], frame: run(71, 8), glow, broken: g > 73.5, show: 1,
     light: [1.0, 0.74, 0.42].map((c) => c * (0.16 + 1.5 * lightUp)), tiles,
-    up: [T * 10, 900, -T * 16], tip: Math.atan2(eye(T).p.y + drop(T), Math.max(0.05, eye(T).p.z - PUDDLE[2])) + lerp(-0.14, 0.02, ease(1.9, 3.0, T)), down: [-150, 4300 + (108 - g) * 6, 430],
+    up: [T * 10, 900, -T * 16], tip: Math.atan2(eye(T).p.y + drop(T), Math.max(0.05, eye(T).p.z - PUDDLE[2])) + lerp(-0.34, 0.02, ease(1.7, 2.9, T)), down: [-150, 4300 + (108 - g) * 6, 430],
     sky: (k) => goldenSky(k, T),
   };
 }

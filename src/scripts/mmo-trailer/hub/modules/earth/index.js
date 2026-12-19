@@ -30,7 +30,7 @@ export default {
       const brolly = w.umbrella ? umbrella(U, w.umbrella) : null; if (brolly) S.add(brolly);
       return { w, body, brolly };
     });
-    const self = new Body(set, 'you', solid(U, { cloth: true, tint: [0.4, 0.36, 0.33] })); S.add(self.mesh);
+    const self = new Body(set, 'you', solid(U, { cloth: true, tint: [0.17, 0.15, 0.14] })); S.add(self.mesh);
     self.mesh.material.onBeforeCompile = (shader) => { shader.uniforms.uCut = self.cut; shader.fragmentShader = shader.fragmentShader.replace('void main(){', 'uniform float uCut; void main(){ if(vP.y>uCut) discard;'); };
     self.mesh.material.customProgramCacheKey = () => 'you'; self.cut = val(9);
 

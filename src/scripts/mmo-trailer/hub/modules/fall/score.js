@@ -39,7 +39,7 @@ export function paneAt(i, f, at) {
 export function look(k, f) {
   const t = ease(10, 88, f), L = (u, a, b) => k[u].value.set(...a.map((x, i) => lerp(x, b[i], t)));
   k.uSunD.value.set(...[0.821, 0.438, -0.366]).normalize();
-  L('uSunC', [6.0, 3.9, 2.0], [5.2, 4.6, 3.7]); L('uTop', [0.16, 0.30, 0.52], [0.10, 0.27, 0.66]); L('uLow', [0.95, 0.64, 0.38], [0.62, 0.76, 0.92]); L('uGold', [1.9, 1.05, 0.42], [0.95, 0.82, 0.60]);
+  L('uSunC', [6.0, 3.9, 2.0], [5.2, 4.6, 3.7]); L('uTop', [0.12, 0.23, 0.50], [0.10, 0.27, 0.66]); L('uLow', [0.74, 0.50, 0.40], [0.62, 0.76, 0.92]); L('uGold', [1.9, 1.05, 0.42], [0.95, 0.82, 0.60]);
   k.uDeck.value.set(DECK[0], DECK[1], 0.52, 0.028); if (k.uHeap) k.uHeap.value.set(place(66).x, place(66).z - 160, 0.55); if (k.uDeck2) k.uDeck2.value.set(250, 760, 0.45, 0.014); k.uDrift.value.set(f * 0.6 + 900, 0, 3300); k.uAir.value = lerp(0.00007, 0.00005, t);
   [[-420, 3350, -240, 70], [560, 3050, -420, 95], [-620, 2900, 260, 80], [300, 1500, -520, 40], [-640, 1420, 160, 46], [780, 1380, 420, 52]].forEach(([x, y, z, r], i) => k.uIsle.value[i].set(x, y, z, r)); k.uIsles.value = 6;
 }
@@ -49,7 +49,7 @@ export function shine(f) {
   const inCloud = ease(55, 64, f) * (1 - ease(76, 88, f)), end = ease(122, 143, f);
   return {
     turn: lerp(-0.08, 0.60, clamp((f - 58) / 46)) + 0.65 * ease(98, 124, f), spark: ease(58, 72, f) * (1 - 0.7 * ease(112, 140, f)), bead: 1 - ease(34, 58, f), splint: 0.5 + 0.5 * ease(4, 20, f) - 0.75 * ease(50, 70, f),
-    fog: ease(57, 67, f) * (1 - ease(79, 91, f)), mist: 0.15 * inCloud + 0.55 * end, mistC: [lerp(1.0, 1.35, end), lerp(1.02, 1.30, end), lerp(1.06, 1.06, end)], white: 0.94 * end ** 1.3, whiteC: [1.35, 1.30, 1.06],
+    fog: ease(57, 67, f) * (1 - ease(79, 91, f)), mist: 0.15 * inCloud + 0.55 * end, mistC: [lerp(1.0, 1.35, end), lerp(1.02, 1.30, end), lerp(1.06, 1.06, end)], white: 0.94 * end ** 1.3, whiteC: [1.62, 1.50, 1.24],
   };
 }
 

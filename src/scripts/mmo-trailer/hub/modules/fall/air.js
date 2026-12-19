@@ -48,12 +48,12 @@ void main(){
   if(z<9e4&&uv.x>0.&&uv.x<1.&&uv.y>0.&&uv.y<1.){ far=z/max(cosv,.05); col=texture2D(tLand,uv).rgb; }
   else { // between the squares: brightness coming up from under the world
     col=uTop*1.15+uLow*.22+uGold*.05; float a=(-300.-ro.y)/min(rd.y,-.02); vec3 p=ro+rd*a; float n=textureLod(uNoise,vec3(p.xz/1700.,.5),0.).r; col=mix(col,uLow*.95+uGold*.12,smoothstep(.22,.62,n)*.75); }
-  vec3 airc=clearSky(normalize(vec3(rd.x,.06,rd.z)))*.92; col=mix(airc,col,exp(-min(far,ro.y/max(-rd.y,.05))*uAir*2.6));
+  vec3 airc=clearSky(normalize(vec3(rd.x,.06,rd.z)))*.92; col=mix(airc,col,exp(-min(far,ro.y/max(-rd.y,.05))*uAir*1.9));
   vec4 land=drifting(ro,rd,min(far,4200.)); if(land.w<9e4){ col=land.rgb; far=land.w; }
   vec4 lo=clouds(uDeck2,ro,rd,far,jit,24); col=lo.rgb+lo.a*col; vec4 cl=clouds(uDeck,ro,rd,far,jit,46); col=cl.rgb+cl.a*col;
   if(uFog>0.){ // inside the cloud: grey-white, torn by the wind of your falling
-    float a=textureLod(uNoise,(ro+rd*30.)/vec3(130.,420.,130.),0.).r, b=textureLod(uNoise,(ro+rd*9.)/vec3(34.,150.,34.),0.).g; float thick=clamp(uFog*(1.34+.9*(a-.55)+.35*(b-.5)),0.,1.);
-    col=mix(col,(uSunC*.158+uLow*.46)*(.80+.34*a+.16*b)*(.86+.20*max(dot(rd,uSunD)+.5,0.)),thick); }
+    float a=textureLod(uNoise,(ro+rd*60.)/vec3(95.,420.,95.),0.).r, b=textureLod(uNoise,(ro+rd*9.)/vec3(34.,150.,34.),0.).g; float thick=clamp(uFog*(1.34+.9*(a-.55)+.35*(b-.5)),0.,1.);
+    col=mix(col,(uSunC*.158+uLow*.46)*(.62+.66*a+.22*b)*(.86+.20*max(dot(rd,uSunD)+.5,0.)),thick); }
   col=col*tint*T+add; { float r=length((vUv-vec2(.5,.46))*vec2(1.78,1.)); float sunny=length((vUv-vec2(.68,.89))*vec2(1.78,1.)); vec3 soft=mix(vec3(.62,.66,.27),mix(vec3(1.,.93,.82),vec3(.80,.84,.95),smoothstep(.55,1.1,sunny)),smoothstep(.16,.62,vUv.y+.03*sin(vUv.x*7.)))*uWhiteC; soft+=vec3(1.5,1.2,.8)*exp(-sunny*sunny/.03)+vec3(.5,.38,.22)*exp(-sunny*2.4); // the meadow you wake in, before your eyes have found it
     col=mix(col,soft,clamp(uWhite*1.7-r*.75*(1.-uWhite),0.,1.)); }
   gl_FragColor=vec4(col,1.);

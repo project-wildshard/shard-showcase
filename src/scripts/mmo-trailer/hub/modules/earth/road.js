@@ -45,9 +45,9 @@ struct Road{ vec3 alb; vec3 n; float a; float water; float wrong; };
 Road roadAt(vec2 p,float far){
   Road r; float px=far*.0009+.0005; float g1=hubNoise(p*vec2(95.)), g2=hubNoise(p*210.+4.), det=clamp(.006/px,0.,1.);
   float tone=hubFbm(p*.45+3.), patch_=hubNoise(p*.23+9.);
-  r.alb=vec3(.030,.031,.034)*(.65+.7*tone)*(1.+det*(g1-.5)*1.1+det*(g2-.5)*.6); r.alb*=1.+.5*det*step(.80,hubHash(floor(p*130.)));
+  r.alb=vec3(.030,.031,.034)*(.65+.7*tone)*(1.+det*(g1-.5)*1.1+det*(g2-.5)*.6); r.alb*=1.+.5*det*smoothstep(.66,.82,hubNoise(p*150.+7.));
   // paint: bars we walk over, bars the far crowd walks over, a stop line
-  float wear=smoothstep(.24,.50,hubFbm(p*3.1)+.28*g1*det+.1); float bar=0.; vec2 q=p;
+  float wear=smoothstep(.24,.50,hubFbm(p*3.1)+.10*g1*det+.22*hubFbm(p*19.+2.)+.08); float bar=0.; vec2 q=p;
   { float z=fract((p.y+.22)/1.05)*1.05; bar=smoothstep(0.,.012+px,z)*smoothstep(.5+px,.488,z)*step(abs(p.x-1.0),2.1)*step(-6.4,p.y)*step(p.y,9.); }
   { float x=fract(p.x/1.0+.25); bar=max(bar,smoothstep(0.,.012+px,x)*smoothstep(.5+px,.488,x)*step(p.y,-6.9)*step(-10.9,p.y)*step(abs(p.x),7.2)); }
   bar=max(bar,step(abs(p.y+12.2),.2)*step(abs(p.x),7.3)); bar*=wear;
@@ -118,7 +118,7 @@ void main(){
       } else if(zS<9e4){ t=zS; } else { // through the hole: the edge of the road, then the sky
         float tw=1e6; if(!under){ vec2 e=(sign(rd.xz)*HALF-q)/rd.xz; tw=min(e.x,e.y); } vec3 W=P+rd*tw;
         if(!under&&W.y>-.075){ t=tG+tw; float g=hubNoise(vec2(W.x+W.z,W.y)*70.); col=vec3(.12,.10,.085)*(.5+g)*(.6+uCrack*3.*smoothstep(-.0,-.075,W.y)); }
-        else { sky=true; t=tG; vec3 de=uDownEye+uDriftD-uDrift; vec4 cl=clouds(uDeckD,de,rd,30000.,jr.z,40); col=cl.rgb+cl.a*mix(uLow*.62+uGold*.04,uTop*1.1+uLow*.18,.5); }
+        else { sky=true; t=tG; vec3 de=uDownEye+uDriftD-uDrift; vec4 cl=clouds(uDeckD,de,rd,30000.,jr.z,40); col=cl.rgb+cl.a*vec3(.34,.37,.52); }
       } }
     else { t=tG; col=roadLight(P.xz,P,mat3(1.),rd,tG,false); col+=crackLight(q); }
   } else if(zS<9e4&&uCrack>0.) col+=vec3(0.);
