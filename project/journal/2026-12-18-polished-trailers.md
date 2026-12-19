@@ -141,3 +141,6 @@ say whether that stays.
 The kit's cut also put the title card up one frame early: its JPEGs had
 another pixel format, and ffmpeg loses a frame at the change. Pine
 Hollow's lane found it by comparing every encoded frame with its source.
+
+Pine Hollow passed on its fifth review: 7, 7, 7, 7.5, 8. Five of eight
+are through.
