@@ -144,6 +144,14 @@ Driftwood shipped first. Read its `tools/media/trailer/shots.js` (the
   - A tagline hard to read on the card.
   - Proud items "covered" that don't actually read on screen.
   - A sound sag mid-act.
+- **Cut what you can't stage.** If a hit doesn't connect cleanly after
+  two takes, drop the shot and give its time to one that already
+  works. Fights that don't connect are what hold every cut at 6-7.
+- **Check every contact on full-size frames:** the weapon touches the
+  foe, the flash is on the contact, and the foe reacts. Strips hide
+  misses.
+- **Delete a dropped shot's frame folder,** or the cut silently reuses
+  its old frames.
 - **Count a B26 item only if a stranger would name it** from the
   frame.
 

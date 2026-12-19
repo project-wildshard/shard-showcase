@@ -76,3 +76,7 @@ break, an A-pose draw, a throw nobody throws, a boss made of white blocks).
 Pine Hollow scored 7 with the same shape as Nalati: breadth earns it, the
 spectacle act has four sloppy clips. Its lane is fixing them. Nalati came
 back from its fix round; second blind review next.
+
+Nalati held at 7 on its second review: the misses that remain are hits
+that do not connect. New rule in the brief: two takes, then cut the shot.
+A usage limit stopped all five agents mid-work; all resumed, nothing lost.
