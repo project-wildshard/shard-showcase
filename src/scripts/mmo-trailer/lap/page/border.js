@@ -75,12 +75,12 @@
       for (const name of new Set(S.worlds.flatMap((w) => [w.take].concat(w.body)).filter(Boolean))) {
         const m = await json(`${dir}/${name}/take.json`), s = S.takes[name], l = Math.hypot(...s.way), w = s.way.map((v) => v / l), o = m.frames[s.cross].world;
         const own = (p, i) => [(p[0] - o[0]) * w[0] + (p[2] - o[2]) * w[1], p[1] - m.frames[i].world[1], -(p[0] - o[0]) * w[1] + (p[2] - o[2]) * w[0]];
-        takes[name] = { ...s, dir: `${dir}/${name}`, start: s.start ?? 0, frames: m.frames.map((f, i) => ({ ...f, at: own(f.world, i), bones: Object.fromEntries(Object.entries(f.bones ?? {}).map(([k, v]) => [k, own(v, i)])) })), track: track(await json(`${dir}/${name}/camera.json`), [0, 0, 0], w) };
+        takes[name] = { ...s, dir: `${dir}/${name}`, start: s.start ?? 0, frames: m.frames.map((f, i) => ({ ...f, at: own(f.world, i), bones: Object.fromEntries(Object.entries(f.bones ?? {}).map(([k, v]) => [k, own(v, i)])), ...(f.joints && { joints: Object.fromEntries(Object.entries(f.joints).map(([k, v]) => [k, own(v, i)])) }) })), track: track(await json(`${dir}/${name}/camera.json`), [0, 0, 0], w) };
       }
       // one lens for the whole border: each take's own while its runner leads, changing over on the frame `mid`, when both are at 0
       const cams = []; for (const name of [].concat(S.camera)) { const c = await json(`${dir}/${name}/camera-border.json`); cams.push({ at: track(c, c.at, c.dir), start: takes[name].start }); }
       lead = (f) => (cams.length > 1 && f >= S.mid ? 1 : 0); main = (f) => cams[lead(f)].at(f - cams[lead(f)].start); S.dir = dir;
-      P = { vel: program(VERT, G.VEL), tile: program(VERT, G.TILE), clean: program(VERT, G.CLEAN), streak: program(VERT, G.STREAK), cut: program(VERT, G.CUT), morph: program(VERT, G.MORPH), blur: program(VERT, G.BLUR), copy: program(VERT, G.COPY), join: program(VERT, G.JOIN(S.worlds.length, S.walls.length).replaceAll('SUB', String(samples))), finish: program(VERT, G.FINISH), lines: program(G.STREAKS_V, G.STREAKS_F) };
+      P = { vel: program(VERT, G.VEL), tile: program(VERT, G.TILE), clean: program(VERT, G.CLEAN), streak: program(VERT, G.STREAK), cut: program(VERT, G.CUT), morph: program(VERT, G.MORPH), form: program(VERT, G.FORM), alpha: program(VERT, G.ALPHA), blur: program(VERT, G.BLUR), copy: program(VERT, G.COPY), join: program(VERT, G.JOIN(S.worlds.length, S.walls.length).replaceAll('SUB', String(samples))), finish: program(VERT, G.FINISH), lines: program(G.STREAKS_V, G.STREAKS_F) };
       S.samples = samples;
       T = { vel: target(W, H, true), tile: target(80, 45, true), most: target(80, 45), clean: target(W, H), back: S.worlds.map(() => target(W, H)), body: S.worlds.map(() => target(W, H)), join: target(W, H, false, 2), soft: target(W / 4, H / 4), soft2: target(W / 4, H / 4), b: [0, 1, 2, 3].map((i) => [0, 1].map(() => target(W >> (i * 1.5 + 1), H >> (i * 1.5 + 1)))) };
       B = gl.createBuffer(); this.sparks = sparks(); return 'ok';
@@ -92,12 +92,13 @@
         const two = Array.isArray(w.body), change = two ? smooth(S.mid - (w.change ?? 5), S.mid + (w.change ?? 5), f) : 0, t = takes[two ? w.body[change < 0.5 ? 0 : 1] : w.body], i = f - t.start, D = t.dir, on = i >= 0 && i < t.frames.length;
         const j = w.take ? f - takes[w.take].start : 0; if (w.take && (j < 0 || j >= takes[w.take].frames.length)) throw new Error(`${w.take} has no picture for frame ${f}`);
         const other = two && change > 0 && change < 1 ? takes[w.body[change < 0.5 ? 1 : 0]] : null;
-        const [back, backZ, body, mask, depth, bare, normal, body2] = await Promise.all([
+        const early = w.before && S.before && f < S.before.to && i >= 0 ? S.before : null; // who runs here until the change
+        const [back, backZ, body, mask, depth, bare, normal, body2, was] = await Promise.all([
           w.near ? load(`${S.dir}/near/${id(f)}.jpg`, { colour: true }) : w.strip ? null : load(`${takes[w.take].dir}/played/${id(f - takes[w.take].start)}.jpg`, { colour: true }),
           w.near ? loadDepth(`${S.dir}/near-depth/${id(f)}.png`) : w.strip ? null : load(`${takes[w.take].dir}/depth/${id(f - takes[w.take].start)}.png`, { near: true }),
           on ? load(w.as === 'light' ? `${D}/light/${id(i)}.png` : `${D}/played/${id(i)}.jpg`, { colour: true }) : null, on ? load(`${D}/mask/${id(i)}.png`) : null, on ? load(`${D}/depth/${id(i)}.png`, { near: true }) : null,
-          w.take ? load(`${takes[w.take].dir}/bare/${id(f - takes[w.take].start)}.jpg`, { colour: true }) : null, on ? load(`${D}/normal/${id(i)}.png`) : null, other ? load(`${other.dir}/light/${id(f - other.start)}.png`, { colour: true }) : null]);
-        const o = { w, back, backZ, body, mask, depth, bare, normal, t, hero: on ? t.frames[i] : null, i, body2, change }; for (const k of [back, backZ, body, mask, depth, bare, normal, body2]) if (k) keep(k); return o;
+          w.take ? load(`${takes[w.take].dir}/bare/${id(f - takes[w.take].start)}.jpg`, { colour: true }) : null, on ? load(`${D}/normal/${id(i)}.png`) : null, other ? load(`${other.dir}/light/${id(f - other.start)}.png`, { colour: true }) : null, early ? load(`${S.dir}/before/${id(f)}.png`, { colour: true }) : null]);
+        const o = { w, back, backZ, body, mask, depth, bare, normal, t, hero: on ? t.frames[i] : null, i, body2, change, was }; for (const k of [back, backZ, body, mask, depth, bare, normal, body2, was]) if (k) keep(k); return o;
       }));
       gl.disable(gl.BLEND);
       const shutter = S.shutter ?? 0.5;
@@ -107,13 +108,13 @@
           run(P.vel, { tDepth: o.backZ, uQ: c.q, uQ0: a.q, uQ1: b.q, uMove0: move(a), uMove1: move(b), uTan: c.tan, uRes: res }, T.vel);
           run(P.tile, { tA: T.vel.t, uStep: [24, 24], uMode: 0 }, T.tile); run(P.tile, { tA: T.tile.t, uStep: [1, 1], uMode: 1 }, T.most);
           run(P.clean, { tPlayed: o.back, tBare: o.bare, tMask: o.mask, uRes: res }, T.clean);
-          run(P.streak, { tA: T.clean.t, tVel: T.vel.t, tMost: T.most.t, uRes: res }, T.back[n]);
+          run(P.streak, { tA: T.clean.t, tVel: T.vel.t, tMost: T.most.t, uRes: res, uSoft: line(o.w.feather ?? 0, f) }, T.back[n]);
         } else if (o.back) run(P.copy, { tA: o.back }, T.back[n]);
-        if (o.body) { if (o.body2) run(P.morph, { tA: o.change < 0.5 ? o.body : o.body2, tB: o.change < 0.5 ? o.body2 : o.body, uT: o.change }, T.body[n]); else if (o.w.as === 'light') run(P.copy, { tA: o.body }, T.body[n]); else run(P.cut, { tPlayed: o.body, tMask: o.mask, uRes: res }, T.body[n]); }
+        if (o.body) { if (o.body2) run(P.morph, { tA: o.change < 0.5 ? o.body : o.body2, tB: o.change < 0.5 ? o.body2 : o.body, uT: o.change }, T.body[n]); else if (o.was) run(P.form, { tA: o.was, tB: o.body, uRes: res, ...limbs(o, f, cam) }, T.body[n]); else if (o.w.as === 'light') run(P.copy, { tA: o.body }, T.body[n]); else run(P.cut, { tPlayed: o.body, tMask: o.mask, uRes: res }, T.body[n]); }
       });
       // a soft outline, for what glows round the body, and a less soft one for the shadow
       const chief = takes[[].concat(S.camera)[lead(f)]], any = worlds.find((o) => o.hero && o.t === chief && o.w.as !== 'light') ?? worlds.find((o) => o.hero && o.t === chief), hero = any.hero, black = T.soft2.t;
-      run(P.copy, { tA: any.mask }, T.soft); for (let i = 0; i < 2; i++) { run(P.blur, { tA: T.soft.t, uDir: [3 / W * 1.4, 0] }, T.soft2); run(P.blur, { tA: T.soft2.t, uDir: [0, 3 / H * 1.4] }, T.soft); }
+      const was = worlds.findIndex((o) => o.was); if (was >= 0) run(P.alpha, { tA: T.body[was].t }, T.soft); else run(P.copy, { tA: any.mask }, T.soft); for (let i = 0; i < 2; i++) { run(P.blur, { tA: T.soft.t, uDir: [3 / W * 1.4, 0] }, T.soft2); run(P.blur, { tA: T.soft2.t, uDir: [0, 3 / H * 1.4] }, T.soft); }
 
       const eyes = Array.from({ length: S.samples }, (_, i) => main(f + ((i + 0.5) / S.samples - 0.5) * shutter).eye.map((v, k) => v)), a = S.near?.sun ?? { az: 128, el: 42 }, rad = Math.PI / 180, way = chief.edge.dir;
       const to = [Math.sin(a.az * rad) * Math.cos(a.el * rad), Math.sin(a.el * rad), -Math.cos(a.az * rad) * Math.cos(a.el * rad)], sun = [to[0] * way[0] + to[2] * way[1], to[1], -to[0] * way[1] + to[2] * way[0]];
@@ -151,6 +152,16 @@
     },
   };
 
+  // ----------------------------------------------------------------- change
+  /** a joint of a take recorded with its skeleton, in the border's own space */
+  const joint = (t, name, f) => { const i = clamp(Math.floor(f), 0, t.frames.length - 2), a = t.frames[i].joints?.[name], b = t.frames[i + 1].joints?.[name], k = clamp(f - i); return a && b ? a.map((v, c) => v + (b[c] - v) * k) : null; };
+  /** where each limb is in the picture, and the frames the change takes to go along it: sheet `before.limbs`, [from, to, frame, frame] */
+  const limbs = (o, f, cam) => {
+    const L = S.before.limbs, spot = (n) => { const p = joint(o.t, n, o.i); if (!p) throw new Error('no joint ' + n + ' in the take: record it with "skeleton": true'); return onScreen(cam, p) ?? [-9, -9]; }; if (L.length > 16) throw new Error('at most 16 limbs');
+    const at = L.map((l) => [spot(l[0]), spot(l[1])]), full = Array.from({ length: 16 }, (_, i) => Math.min(i, L.length - 1));
+    return { uFrom: full.map((i) => at[i][0].slice(0, 2)), uTo: full.map((i) => at[i][1].slice(0, 2)), uWhen: full.map((i) => L[i].slice(2)), uT: f, uOver: S.before.over ?? 9, uHeart: o.hero.chest, uTall: Math.abs(o.hero.feet[1] - o.hero.head[1]) };
+  };
+
   // ---------------------------------------------------------------- streaks
   /** light that leaves the spirit and stays behind in the air, and what flies off a wall where it is crossed */
   function sparks() {
@@ -161,6 +172,7 @@
     const motes = Array.from({ length: 1500 }, () => ({ born: -20 + r() * (S.through + 22), name: names[Math.floor(r() * names.length)], off: [0, 0, 0].map(() => (r() + r() + r() - 1.5) * 0.16), life: 9 + 22 * r() * r(), size: 1 + 2.2 * r() * r(), gold: r() < 0.5, v: [1.2 + 2 * r(), 0.1 + 0.5 * r(), (r() - 0.5) * 0.6] }));
     const ribbons = names.filter((n) => !/foot/i.test(n)).map((name) => ({ name, s: r() * 9 }));
     const bursts = S.walls.map((w) => Array.from({ length: 650 }, () => { const h = w.hit ?? S.hit, e = w.through ?? S.through, first = r() < 0.22; return { born: first ? h - 1 + r() * 2 : h + r() * (e - h + 2), pick: r(), a: r() * 6.283, v: (first ? 1.6 : 0.7) + 2.4 * r() * r(), s: (r() - 0.42) * 1.6, life: 10 + 26 * r(), size: 0.9 + 2.4 * r() ** 3, hue: r(), j: [r() - 0.5, r() - 0.5] }; }));
+    const woven = (S.before?.limbs ?? []).flatMap((limb, n) => Array.from({ length: S.before.sparks ?? 60 }, () => { const k = r(); return { limb, k, born: limb[2] + (limb[3] - limb[2]) * k + (r() - 0.35) * (S.before.over ?? 9), off: [0, 0, 0].map(() => (r() + r() - 1) * 0.13), v: [0.6 + 1.6 * r(), -0.2 + 1.1 * r(), (r() - 0.4) * 1.3], a: r() * 9 + n, life: 8 + 18 * r() * r(), size: 0.9 + 2 * r() ** 3, hue: r() }; }));
     return (f, cam, before, after, t, i, lit, heart) => {
       const out = [], shot = f, off = i - f;
       const put = (a, b, c, bright, w0, w1, round = true) => { const p = onScreen(before, a), q = onScreen(after, b); if (!p || !q || bright <= 0) return; const px = H / 2 / cam.tan[1] / q[2] / 1000, long = Math.hypot((p[0] - q[0]) * W, (p[1] - q[1]) * H), thin = Math.max(1.1, w0 * px); const k = round ? bright * Math.min(1, (4 * thin + 10) / (long + 4 * thin)) : bright; out.push([p[0], p[1], q[0], q[1], ...c, round ? -k : k, thin, Math.max(1.1, w1 * px)]); };
@@ -174,6 +186,11 @@
           const last = 11, n = 26; let was = null;
           for (let j = 0; j <= n; j++) { const age = (j / n) ** 1.3 * last, g = f + off - age, at = bone(t, q.name, g); if (!at || g < 0) break; const s = age / 30, w = swirl(at.map((v) => v * 0.8 + q.s), f / 30), p = at.map((v, k) => v + w[k] * 0.10 * s * 2 + (k === 1 ? 0.1 * s : 0)); if (!spirit(p[0])) { was = null; continue; } if (was) { const u = j / n, c = onScreen(cam, was), d = onScreen(cam, p); if (c && d) { const px = H / 2 / cam.tan[1] / d[2] / 1000, wide = (1 - u * 0.75) * (q.name === 'chest' || q.name === 'head' ? 60 : 34) * px, hue = mix(GOLD, PALE, q.name.startsWith('foot') ? 0.9 : 0.25 + 0.5 * u); out.push([c[0], c[1], d[0], d[1], ...hue, 0.42 * (1 - u) ** 1.5 * smooth(0, 0.1, u), wide, wide]); } } was = p; }
         }
+      }
+      for (const b of woven) { // sparks off the thread ends, while one body becomes the other
+        const age = shot - b.born; if (age < 0 || age > b.life) continue; const A = joint(t, b.limb[0], b.born + off), Z = joint(t, b.limb[1], b.born + off); if (!A || !Z) continue;
+        const at = mix(A, Z, b.k).map((v, k) => v + b.off[k]), pos = (a) => { const s = a / 30, e = (1 - Math.exp(-s * 3.2)) / 3.2, w = swirl(at.map((v) => v * 2 + b.a), s * 2); return at.map((v, k) => v + b.v[k] * e + w[k] * 0.10 * s + (k === 1 ? 0.18 * s : 0)); }, q = age / b.life;
+        put(pos(Math.max(0, age - 0.5)), pos(age + 0.25), b.hue < 0.5 ? GOLD : b.hue < 0.85 ? PALE : WHITE, smooth(0, 0.1, q) * (1 - q) ** 1.5 * 2.3, b.size * 2.4, b.size * 2.4);
       }
       S.walls.forEach((w, k) => { for (const b of bursts[k]) {
         const age = shot - b.born; if (age < 0 || age > b.life) continue; const g = b.born + off, near = names.map((n) => [n, bone(t, n, g)]).filter(([, p]) => p).sort((x, y) => Math.abs(x[1][0] - w.at) - Math.abs(y[1][0] - w.at)), at = near[Math.floor(b.pick * Math.min(3, near.length))]?.[1]; if (!at) continue;

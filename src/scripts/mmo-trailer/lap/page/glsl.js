@@ -1,6 +1,7 @@
 // The shaders of the border (border.js draws them). Pictures are laid out from
 // the top left: uv 0,0 is the top left corner everywhere.
 (() => {
+  const BONES = 16; // limbs a change is timed by (FORM)
   const HEAD = `#version 300 es
 precision highp float; precision highp sampler2D;
 in vec2 uv;
@@ -32,10 +33,10 @@ uniform sampler2D tPlayed,tBare,tMask; uniform vec2 uRes; out vec4 o;
 void main(){ float m=0.; for(int y=-2;y<=2;y++) for(int x=-2;x<=2;x++) m=max(m,texture(tMask,uv+vec2(x,y)*1.5/uRes).r);
   o=vec4(mix(texture(tPlayed,uv).rgb,texture(tBare,uv).rgb,step(.02,m)),1.); }`;
   const STREAK = HEAD + `
-uniform sampler2D tA,tVel,tMost; uniform vec2 uRes; out vec4 o;
+uniform sampler2D tA,tVel,tMost; uniform vec2 uRes; uniform float uSoft; out vec4 o; // uSoft: how wide a streak is, against its length; 0 is a hair
 void main(){ vec2 most=texture(tMost,uv).xy; float L=length(most); vec3 c=texture(tA,uv).rgb; if(L<1.){ o=vec4(c,1.); return; }
   vec4 here=texture(tVel,uv); float l0=max(length(here.xy),.5), n=1.; vec3 sum=c; float w0=1./l0; sum=c*w0; n=w0;
-  for(int i=0;i<40;i++){ float k=(float(i)+.5)/40.-.5; vec2 p=uv+most*k/uRes; vec4 v=texture(tVel,p); float off=abs(k)*L, l=max(length(v.xy),.5);
+  for(int i=0;i<40;i++){ float k=(float(i)+.5)/40.-.5; vec2 p=uv+(most*k+vec2(-most.y,most.x)*uSoft*(fract(float(i)*.61803)*2.-1.))/uRes; vec4 v=texture(tVel,p); float off=abs(k)*L, l=max(length(v.xy),.5);
     float front=clamp((here.z-v.z)/(.04*here.z)+.5,0.,1.), back=1.-front; // is the sample nearer than this pixel?
     float w=front*step(off,l*.5)/l+back*step(off,l0*.5)/l0; sum+=texture(tA,p).rgb*w; n+=w; }
   o=vec4(sum/n,1.); }`;
@@ -155,5 +156,23 @@ uniform sampler2D tA,tB; uniform float uT; out vec4 o;
 void main(){ vec4 a=texture(tA,uv), b=texture(tB,uv); float n=.65*fbm(uv*vec2(26.,14.))+.35*(1.-uv.y), t=uT*1.3-.15, k=smoothstep(t-.10,t+.10,n), e=exp(-pow((n-t)/.07,2.))*step(.001,uT)*step(uT,.999);
   float A=a.a*k, B=b.a*(1.-k), al=A+B*(1.-A); vec3 c=(a.rgb*A+b.rgb*B*(1.-A))/max(al,1e-4); o=vec4(c+vec3(.55,.75,.8)*e,al); }`;
 
-  globalThis.LAP_GLSL = { MORPH, VEL, TILE, CLEAN, STREAK, CUT, BLUR, COPY, JOIN, FINISH, STREAKS_V, STREAKS_F };
+  // one body becoming another in mid-run (`before` in a sheet). Every limb has its own time, from its near end to its far
+  // one: threads first, where the new shape will be, then the new light behind them. tA goes, tB comes.
+  const FORM = HEAD + NOISE + `
+#define SEG ${BONES}
+uniform sampler2D tA,tB; uniform vec2 uRes,uHeart; uniform float uT,uTall,uOver; uniform vec2 uFrom[SEG],uTo[SEG],uWhen[SEG]; out vec4 o;
+void main(){ vec4 a=texture(tA,uv), b=texture(tB,uv); if(max(a.a,b.a)<.002){ o=vec4(0.); return; }
+  vec2 asp=vec2(uRes.x/uRes.y,1.), p=uv*asp; float sum=0., when=0.; vec2 along=vec2(0.), at=vec2(0.);
+  for(int i=0;i<SEG;i++){ vec2 A=uFrom[i]*asp, d=uTo[i]*asp-A; float l=max(dot(d,d),1e-8), k=clamp(dot(p-A,d)/l,0.,1.); vec2 r=p-A-d*k; float w=1./pow(dot(r,r)/(uTall*uTall)+.0004,2.); vec2 n=d/sqrt(l);
+    sum+=w; when+=w*mix(uWhen[i].x,uWhen[i].y,k); along+=w*n; at+=w*vec2(dot(p-A,vec2(-n.y,n.x)),dot(p-A,n))/uTall; } // across and along the limb, in heights of the body
+  when/=sum; at/=sum; vec2 q=(p-uHeart*asp)/uTall; float grain=fbm(q*vec2(16.,16.)+3.), age=uT-when-(grain-.47)*uOver*.9; // frames since the change came by here
+  float weave=pow(1.-abs(noise(vec2(at.x*95.,at.y*9.))*2.-1.),5.)+.7*pow(1.-abs(noise(vec2(at.x*60.+at.y*38.,at.y*30.+9.))*2.-1.),6.); // threads along the limb, and some that cross them
+  float go=smoothstep(0.,uOver*.45,age), come=smoothstep(uOver*.10,uOver*.75,age), early=smoothstep(-uOver*.55,uOver*.15,age)*(1.-smoothstep(uOver*.35,uOver*1.1,age));
+  float edge=exp(-pow((age-uOver*.2)/(uOver*.20),2.)), A=a.a*(1.-go), B=b.a*come, th=clamp(weave,0.,1.)*early*smoothstep(.02,.4,b.a), al=1.-(1.-A)*(1.-B); vec3 c=(a.rgb*A*(1.-B)+b.rgb*B)/max(al,1e-4);
+  vec3 gold=vec3(1.,.74,.36), pale=vec3(.62,.93,1.), hot=mix(pale,gold,smoothstep(.35,.65,noise(at*vec2(30.,5.)+20.)));
+  float lit=edge*max(a.a,b.a)*(.25+.75*grain); float all=1.-(1.-al)*(1.-th*.85)*(1.-lit*.35);
+  o=vec4((c*al*(1.-th*.6)+hot*th*1.5+mix(hot,vec3(1.,.97,.9),.4)*lit*.8)/max(all,1e-4),all); }`;
+  const ALPHA = HEAD + `uniform sampler2D tA; out vec4 o; void main(){ o=vec4(min(texture(tA,uv).a*1.5,1.)); }`;
+
+  globalThis.LAP_GLSL = { FORM, ALPHA, MORPH, VEL, TILE, CLEAN, STREAK, CUT, BLUR, COPY, JOIN, FINISH, STREAKS_V, STREAKS_F };
 })();

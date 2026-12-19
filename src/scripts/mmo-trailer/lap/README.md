@@ -13,6 +13,7 @@ borders after it are made from the same files.
 cd src/scripts/mmo-trailer/lap
 node border.mjs border-1                 # everything, then a silent clip
 node border.mjs border-1 --takes         # only the recordings
+node border.mjs border-1 --before        # only who runs before the change
 node border.mjs border-1 --near          # only our own land, from the hub
 node border.mjs border-1 --join --frames 100-130   # only the joining
 node take.mjs border-1/hunter --frames 20          # a short try of a take
@@ -24,6 +25,8 @@ python3 measure.py border-1              # do the two halves meet?
 - Recordings go to `tmp/mmo-trailer/lap/<border>/`, finished frames to
   `tmp/mmo-trailer/shots/<border>/`, the clip to
   `tmp/mmo-trailer/mt2/<border>.mp4`.
+- `--work <dir>` (also `measure.py`) reads and writes the layers
+  somewhere else, to try a new lens beside a set another lane is using.
 - Pine Hollow's 216 frames take 4 to 6 minutes to record. The hub's 180
   frames take about 25. Joining takes under a second a frame, so tune
   there first.
@@ -64,6 +67,7 @@ All frame numbers are the shot's own.
 | `walls` | one fewer, below |
 | `sunlight` | daylight that comes through behind the runner |
 | `fall` | m/s the world rushes up, for a dive |
+| `before` | another body before the change, below; leave it out |
 
 A wall: `at` metres along the way in, `tint`, `height`, `power`, its own
 `hit` and `through` when there are two, and `shut`, `[from, to]`: the
@@ -84,6 +88,7 @@ A take:
 | `lens` | below; a number, or keys `[[frame, value], ...]` |
 | `soft` | 1 for anything that falls, dives or climbs |
 | `tall` | metres that fill `lens.fill` of the frame |
+| `skeleton` | true: keep every joint of every frame, for `before` |
 
 A world is `{ "near": true }` (the hub), `{ "take": ... }`, or
 `{ "strip": "stone" }` / `{ "strip": "air" }`, the bit between two
@@ -92,7 +97,41 @@ seen in it and `as` is `light` or `played`. In a strip, `body` is
 `[old, new]`: the old one's light comes apart and is the new one's. A
 world can also have `clear` and `haze` (metres until its air hides it,
 seen through a wall, and the colour), `gain` for the picture, `lift` for
-the hero once through, and `sun`, how much `sunlight` falls in it.
+the hero once through, `sun`, how much `sunlight` falls in it, and
+`feather`, how wide a streak of the background is against its length
+(0.07 takes the comb out of ferns that rush by; without it, none).
+
+## One body becoming another in mid-run
+
+In `border-1` the runner is the spirit of `waking` until frame 66, and
+the hunter's outline from 101. Both run in one stride, so there is only
+ever one body. It is off unless the sheet asks for it.
+
+1. `"skeleton": true` on the take, and record it.
+2. `"before": true` on the world it happens in, whose `as` is `light`.
+3. The sheet's own `before`:
+
+| Field | What |
+| --- | --- |
+| `shot` | the hub shot that draws the first body |
+| `to` | the frame by which it is gone |
+| `limbs` | at most 16: `[joint, joint, frame, frame]` |
+| `over` | frames the change takes at any one place |
+| `sparks` | how many fly off each limb |
+| the rest | options of `hub/modules/runner`: `glance`, `face`... |
+
+Each limb has its own time, from its first joint to its second: threads
+where the new shape will be, then the new light behind them. A pixel
+goes by the limbs nearest to it, so a cloak follows the back and a hood
+the head. Start with what is nearest the wall. `stride.mjs` hands the
+hero's joints to `hub/modules/runner`, which poses the spirit by them.
+
+The names of the joints are the room's own rig's; `boneNames` in
+`take.json` lists them. The runner asks for Pine Hollow's (`hips`,
+`chest`, `head`, `thighL`, `footL`, `upperL`, `elbowL`, `handL`).
+Another room's hero needs a table of names there. Only `border-1` uses
+this yet. In a strip, where one hero's light becomes another's,
+`[old, new]` still does it the plain way.
 
 ## Rules for every zone take
 
@@ -113,6 +152,8 @@ the hero once through, and `sun`, how much `sunlight` falls in it.
 - **Both takes of a border must have the same lens values on the same
   film frame.** Only then do the two bodies stand in one place. Copy the
   `lens` block, and shift its frames by the difference in `start`.
+- `border-1` alone begins close (`fill` 1.05) and in front (38), to show
+  the spirit's face, and falls back before the wall comes in.
 - Swing between 40 and 24 over 18 frames, and be at rest 8 frames before
   the first wall.
 - `border-1` ends on `ahead` 40, `fill` 0.5, `at` 0.465. The lap starts

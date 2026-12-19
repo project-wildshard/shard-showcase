@@ -3,32 +3,41 @@
 //
 //   node src/scripts/mmo-trailer/lap/border.mjs <border> [steps] [options]
 //     steps: --takes  record the takes (and each once more without its hero)
+//            --before the body the runner has before the change, from the hub (sheet: `before`)
 //            --near   our own land under the same lens: picture and depth, from the hub
 //            --join   the border itself                     (no step named: all three, then the clip)
 //            --clip   a silent film of the frames
 //     --frames 0-179  --every 1   which frames to join       --samples 48  the hub's
+//     --work dir     where the layers are, if not tmp/mmo-trailer/lap/<border>
 //     --out dir       default tmp/mmo-trailer/shots/<border>  --session name
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { browser } from '../layers/record.mjs';
 import { serve } from '../layers/serve.mjs';
+import { stride } from './stride.mjs';
 import { take } from './take.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url)), ROOT = resolve(HERE, '../../../..');
 const { values: o, positionals: [name] } = parseArgs({ allowPositionals: true, options: {
-  takes: { type: 'boolean' }, near: { type: 'boolean' }, join: { type: 'boolean' }, clip: { type: 'boolean' },
+  takes: { type: 'boolean' }, near: { type: 'boolean' }, before: { type: 'boolean' }, work: { type: 'string' }, join: { type: 'boolean' }, clip: { type: 'boolean' },
   frames: { type: 'string' }, every: { type: 'string', default: '1' }, samples: { type: 'string', default: '48' }, sub: { type: 'string', default: '12' }, out: { type: 'string' }, session: { type: 'string', default: 'mt2' }, film: { type: 'string' },
 } });
-if (!name) { console.log(readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 12).join('\n')); process.exit(1); }
-const sheet = JSON.parse(readFileSync(join(HERE, 'borders', name + '.json'), 'utf8')), work = join(ROOT, 'tmp/mmo-trailer/lap', name), all = !(o.takes || o.near || o.join || o.clip);
+if (!name) { console.log(readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 14).join('\n')); process.exit(1); }
+const sheet = JSON.parse(readFileSync(join(HERE, 'borders', name + '.json'), 'utf8')), work = resolve(o.work ?? join(ROOT, 'tmp/mmo-trailer/lap', name)), all = !(o.takes || o.near || o.before || o.join || o.clip);
 const out = resolve(o.out ?? join(ROOT, 'tmp/mmo-trailer/shots', name)), [a, b = a] = (o.frames ?? `0-${sheet.frames - 1}`).split('-').map(Number), list = []; for (let f = a; f <= b; f += Number(o.every)) list.push(f);
 
 if (all || o.takes) for (const [k, t] of Object.entries(sheet.takes)) for (const bare of [false, true]) await take({ ...t, take: k }, { bare, session: o.session, out: join(work, k) });
+const lens = join(work, [].concat(sheet.camera)[0], 'camera-border.json');
+if ((all || o.before) && sheet.before) { // the lens and the stride go to the hub in one file
+  const t = [].concat(sheet.camera)[0], file = join(work, 'stride.json'), json = (f) => JSON.parse(readFileSync(f, 'utf8')), L = json(lens), end = Math.min(b, sheet.before.to);
+  writeFileSync(file, JSON.stringify({ ...L, stride: stride(json(join(work, t, 'take.json')), sheet.takes[t].way, L) }));
+  if (a <= end) execFileSync('node', [join(HERE, '../hub/render.mjs'), sheet.before.shot, '--no-sky', '--camera', file, '--frames', `${a}-${end}`, '--every', o.every, '--samples', o.samples, '--session', o.session + '-hub', '--quiet', '--out', join(work, 'before')], { stdio: 'inherit' });
+}
 if ((all || o.near) && sheet.near) {
-  const hub = (...x) => execFileSync('node', [join(HERE, '../hub/render.mjs'), sheet.near.shot, '--camera', join(work, [].concat(sheet.camera)[0], 'camera-border.json'), '--frames', `${a}-${b}`, '--every', o.every, '--session', o.session + '-hub', '--quiet', ...x], { stdio: 'inherit' });
+  const hub = (...x) => execFileSync('node', [join(HERE, '../hub/render.mjs'), sheet.near.shot, '--camera', lens, '--frames', `${a}-${b}`, '--every', o.every, '--session', o.session + '-hub', '--quiet', ...x], { stdio: 'inherit' });
   hub('--pass', 'depth', '--out', join(work, 'near-depth')); hub('--samples', o.samples, '--out', join(work, 'near'));
 }
 if (all || o.join) {

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Do the two halves of the body meet? measure.py <border> [take]
+"""Do the two halves of the body meet? measure.py <border> [take] [--work dir]
 
 Left of the wall the body's outline is the light layer's; right of it, the one
 in the game's own picture. For every frame in which a wall cuts the body this
@@ -19,9 +19,11 @@ from PIL import Image
 HERE = Path(__file__).resolve().parent
 SLIP = int(sys.argv.pop(sys.argv.index('--slip') + 1)) if '--slip' in sys.argv else 0  # push the played picture aside, to see that this notices
 sys.argv = [a for a in sys.argv if a != '--slip']
+WORK = sys.argv.pop(sys.argv.index('--work') + 1) if '--work' in sys.argv else None
+sys.argv = [a for a in sys.argv if a != '--work']
 border = sys.argv[1]
 sheet = json.loads((HERE / 'borders' / f'{border}.json').read_text())
-work = HERE.parents[3] / 'tmp/mmo-trailer/lap' / border
+work = Path(WORK) if WORK else HERE.parents[3] / 'tmp/mmo-trailer/lap' / border
 W, H, REACH = 1920, 1080, 14
 
 

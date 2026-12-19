@@ -34,9 +34,11 @@
    */
   const BONES = S.bones ?? ['hand_l', 'hand_r', 'handL', 'handR', 'hand.L', 'hand.R', 'foot_l', 'foot_r', 'footL', 'footR', 'foot.L', 'foot.R', 'head', 'chest'];
   let bones = null;
+  const joints = (cfg) => { const out = {}, r = (v) => Math.round(v * 1e5) / 1e5; for (const h of cfg.hero()) if (h) h.traverse((o) => { if (!o.isBone) return; const e = o.matrixWorld.elements, l = [0, 4, 8].map((k) => Math.hypot(e[k], e[k + 1], e[k + 2])); out[o.name] = [e[12], e[13], e[14], ...[0, 1, 2, 4, 5, 6, 8, 9, 10].map((k) => e[k] / l[k >> 2])].map(r); }); return out; };
   window.LAP_EXTRA = ({ draw, read, flat, cfg, state, f, cam, picture, send, name }) => {
     if (!bones) { bones = []; for (const h of cfg.hero()) if (h) h.traverse((o) => { if (BONES.includes(o.name)) bones.push(o); }); state.meta.boneNames = (() => { const n = []; for (const h of cfg.hero()) if (h) h.traverse((o) => { if (o.isBone) n.push(o.name); }); return n; })(); }
     f.bones = Object.fromEntries(bones.map((b) => { const e = b.matrixWorld.elements; return [b.name, [e[12], e[13], e[14]]]; }));
+    if (S.skeleton) f.joints = joints(cfg); // every bone, so that another body can run in the same stride
     if (state.want.bare) return;
     const e = cam.matrixWorld.elements, p = cfg.feet(), mid = (p.x - e[12]) * -e[8] + (p.z - e[14]) * -e[10]; f.off = mid;
     const hid = []; for (const h of cfg.hero()) if (h) h.traverse((o) => { if ((o.isMesh || o.isLine || o.isPoints || o.isSprite) && (o.layers.mask & 1)) { o.layers.disable(0); hid.push(o); } });
