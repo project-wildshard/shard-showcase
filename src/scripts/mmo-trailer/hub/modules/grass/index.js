@@ -1,6 +1,8 @@
 // Grass, corn and flowers over the whole square: real blades, near to far.
 // Each kind is drawn in rings round the lens; a blade belongs to one ring, and
 // the line between rings is blurred by the sub-samples, so nothing pops.
+// option square: true, for a shot with the roads: it thins out between the square
+// and the kerb, and leaves the turn-ins free.
 import * as THREE from 'three';
 import { FIELD_GLSL, HALF, REACH, fields, sample } from '../../core/fields.js';
 import { heightAt } from '../../core/ground.js';
@@ -28,7 +30,7 @@ const KINDS = [
 
 const VERT = (k) => /* glsl */ `
 attribute vec4 aRoot,aDice; attribute float rise;
-uniform vec4 uRing; uniform float uTile; uniform float uHubSeed;
+uniform vec4 uRing; uniform float uTile,uSquare; uniform float uHubSeed;
 varying vec3 vTone; varying float vAo;
 #include <hub_wind>
 ${FIELD_GLSL}
@@ -37,6 +39,7 @@ void grow(){
   vec3 home=(modelMatrix*vec4(0.,0.,0.,1.)).xyz; vec2 xz=home.xz+aRoot.xy*uTile;
   vec4 lie=textureLod(uLie,landUv(xz),0.), grows=textureLod(uGrows,landUv(xz),0.), wear=textureLod(uWear,landUv(xz),0.);
   float H=0.,D=0.; ${k.want}
+  if(uSquare>0.){ vec2 q=abs(xz); float far=max(q.x,q.y); D*=(1.-smoothstep(251.,264.,far+8.*(hubNoise(xz*.3)-.5)))*(far>248.?step(8.6,min(q.x,q.y)):1.); }
   vec3 root=vec3(xz.x,lie.x-.015,xz.y);
   float dist=distance(root,uEyeAt), j=.82+.36*fract(aDice.w+uHubSeed);
   if(aDice.x>D||dist<uRing.x*j||dist>=uRing.y*j){ gPos=vec3(0.,-1e4,0.); gNor=vec3(0.,1.,0.); vTone=vec3(0.); vAo=1.; return; }
@@ -85,7 +88,7 @@ export default {
         Object.assign(mat.defines, { HUB_NOFLIP: '', HUB_TRANS: k.trans.toFixed(2), HUB_AO: 'vAo' });
         const near = k.rings[level], far = k.rings[level + 1];
         ctx.patch(mat, `grow-${k.name}`, (s) => {
-          Object.assign(s.uniforms, maps, { uEyeAt: eye, uRing: { value: new THREE.Vector4(near ? near : -1, far, 0.00016, 0) }, uTile: { value: size } });
+          Object.assign(s.uniforms, maps, { uEyeAt: eye, uRing: { value: new THREE.Vector4(near ? near : -1, far, 0.00016, 0) }, uTile: { value: size }, uSquare: { value: ctx.options.square ? 1 : 0 } });
           s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\nattribute vec3 color; uniform vec3 uEyeAt;\n${VERT(k)}`)
             .replace('#include <beginnormal_vertex>', 'grow(); vec3 objectNormal=gNor;')
             .replace('#include <begin_vertex>', 'vec3 transformed=gPos-(modelMatrix*vec4(0.,0.,0.,1.)).xyz;');

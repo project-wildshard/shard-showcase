@@ -112,7 +112,14 @@
     async setup(M, A, T) {
       const G = A.g, pl = G.player, S = W.hero, V = G.THREE.Vector3;
       A.progress('mq3_barrow', 4); A.clear(); A.clean(true);
-      if (W.mode === 'hero') { let v = G.gfx.exposure; Object.defineProperty(G.gfx, 'exposure', { configurable: true, get: () => v * 1.5, set: (x) => { v = x; } }); }
+      { let v = G.gfx.exposure; Object.defineProperty(G.gfx, 'exposure', { configurable: true, get: () => v * 2, // as the land has it in the flight over the map (layers/page/rooms.js)
+        set: (x) => { v = x; } }); }
+      // shade reaches as far as the lens ever stands from the forest: by day it ends at 110 m, and that line would sweep over the trees
+      { const q = G.gfx.quality, s = G.gfx.sun.shadow; q.shadowFar = 460; s.camera.far = 460; s.mapSize.set(4096, 4096); s.map?.dispose(); s.map = null; s.needsUpdate = true; }
+      // the sun's shafts are sheets that leave their own distance in the picture's depth: not in the land, her own picture has them
+      if (W.mode === 'room') G.gfx.scene.traverse((o) => { if (o.isMesh && o.renderOrder === 5 && o.material.uniforms?.uAmt) o.layers.disableAll(); });
+      // her land runs on past the square and would lie over her legs on the road: cut it off at the edge
+      if (W.mode === 'hero') { const edge = { normal: G.gfx.camera.position.clone().set(0, 0, -1), constant: 249.5 }; G.gfx.renderer.localClippingEnabled = true; G.gfx.scene.traverse((o) => { if (o.geometry?.attributes?.splat) for (const m of [o.material].flat()) { m.clippingPlanes = [edge]; m.needsUpdate = true; } }); }
       road(() => {}); // only its heights: nothing here needs a solid
       const at = (f) => { const x = line(S.run.x, f) + W.off[0], z = line(S.run.z, f) + W.off[2]; return [x, z > 249 ? W.road(z) : A.ground(x, z), z]; };
       const a = at(0), b = at(1), yaw = Math.atan2(a[0] - b[0], a[2] - b[2]); A.place(0, 240, yaw); G.arsenal.equip(null);
@@ -120,16 +127,19 @@
       const F = G.world.forest, up = F.update.bind(F); F.near0 = 90; F.near1 = 240; up(new V(0, 4, 225), true); F.update = () => {};
       // the feet find the road where the room has no ground
       const was = G.avatar.ground; G.avatar.ground = (x, z, y, n) => { if (z > 249) { n?.set(0, 1, 0); return W.road(z); } return was.call(G.avatar, x, z, y, n); };
-      const k = S.clock ?? 1;
+      const pace = (f) => (Array.isArray(S.clock) ? line(S.clock, f) : S.clock ?? 1); let armed = false;
       pl.update = function () {
-        const f = Math.max(-30, now() < 0 ? -1 : now()), p = at(f), q = at(f + 1), v = [0, 1, 2].map((i) => (q[i] - p[i]) * 30 / k);
-        this.body.teleport(...p); this.velocity.set(...v); this.grounded = true; this.sprinting = true; this.swimming = this.crouching = false; Object.assign(this.events, { jumped: false, landed: 0, footstep: false, splash: false });
+        const f = Math.max(-30, now() < 0 ? -1 : now()), p = at(f), q = at(f + 1), k = pace(f), v = [0, 1, 2].map((i) => (q[i] - p[i]) * 30 / k), low = f >= (S.stalk ?? 1e9);
+        if (!armed && f >= (S.bow ?? 1e9)) { armed = true; A.draw('bow'); }
+        this.body.teleport(...p); this.velocity.set(...v); this.grounded = true; this.sprinting = !low; this.crouching = low; this.swimming = false; Object.assign(this.events, { jumped: false, landed: 0, footstep: false, splash: false });
       };
       pl.teleport = () => {}; // outside her square she counts as lost, and would be put back
-      every(T, () => { G.rig.yaw = yaw; });
+      // seen from outside: no hands of the player's own view
+      const move = G.avatar.update.bind(G.avatar); G.avatar.update = (dt, feet, camYaw, pose) => move(dt, feet, camYaw, pose, false); // the bow low in her hand, not drawn
+      every(T, () => { G.rig.yaw = yaw; if (G.gfx.viewScene) G.gfx.viewScene.visible = false; });
       A.stick({ my: 1, sprint: true }); await M.secs(0.9);
     },
-    async action() { clock(W.hero.clock && [[0, W.hero.clock]]); },
+    async action() { const c = W.hero.clock; clock(c && (Array.isArray(c) ? c : [[0, c]])); },
   };
 
   // a room's own sky, all round, from so high that nothing stands in it (record.mjs <sheet> sky)

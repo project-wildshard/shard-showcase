@@ -88,7 +88,9 @@ async function main() {
       continue;
     }
     for (const w of ctx.before) await w(f);
-    const t = performance.now();
+    const t = performance.now(), open = job.shutter ?? shot.shutter;
+    if (shot.day) { shot.day(f, sun, look); sun.dir = sunVector(sun); } // a shot in which the sun goes down
+    if (typeof open === 'function') opts.shutter = open(f); // a shot that takes over from one with another shutter
     const px = await pipe.frame(scene, f, opts, ctx.camera, (ff, i, n) => { for (const u of live) u(ff, i, n); });
     let body = px, kind = job.pass === 'depth' ? 'grey16' : 'rgba8';
     if (job.jpeg && job.pass === 'beauty') {

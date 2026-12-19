@@ -1,4 +1,5 @@
-// The ground of the village square, its broken rim and its cracks.
+// The ground of the village square, its broken rim and its cracks. option
+// square: true, for a shot with the roads: its tracks end where those begin.
 import * as THREE from 'three';
 import { FIELD_GLSL, fields } from '../../core/fields.js';
 import { HALF, heightAt, limit, rimDistance } from '../../core/ground.js';
@@ -30,6 +31,7 @@ vec3 stones(vec2 p){ vec2 c=floor(p); float b=0.,s=0.; for(int j=-1;j<=1;j++) fo
 `;
 
 const GROUND = /* glsl */ `
+  if(uSquare>0.){ vec2 q=abs(vLand.xz); if(max(q.x,q.y)>250.5) discard; }
   vec2 xz=vLand.xz;
   vec4 lie=texture2D(uLie,landUv(xz)), grows=texture2D(uGrows,landUv(xz)), wear=texture2D(uWear,landUv(xz));
   float nA=hubNoise(xz*1.9), nB=hubNoise(xz*7.3), nC=hubNoise(xz*23.), nD=hubNoise(xz*61.);
@@ -84,11 +86,11 @@ export default {
     const mat = new THREE.MeshStandardMaterial({ roughness: 0.96, metalness: 0 });
     const glow = { uCrackGlow: { value: new THREE.Color(0.75, 1.75, 1.6).multiplyScalar(ctx.options.glow ?? 1) } };
     ctx.patch(mat, 'ground', (s) => {
-      Object.assign(s.uniforms, maps, glow);
+      Object.assign(s.uniforms, maps, glow, { uSquare: { value: ctx.options.square ? 1 : 0 } });
       s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vLand; varying vec3 vLandN; varying float vLandD;')
         .replace('#include <begin_vertex>', '#include <begin_vertex>\nvLand=position; vLandN=normal; vLandD=distance(position,cameraPosition);');
       s.fragmentShader = s.fragmentShader
-        .replace('#include <common>', `#include <common>\nvarying vec3 vLand; varying vec3 vLandN; varying float vLandD; uniform vec3 uCrackGlow;\n${FIELD_GLSL}\n${STONES}`)
+        .replace('#include <common>', `#include <common>\nvarying vec3 vLand; varying vec3 vLandN; varying float vLandD; uniform float uSquare; uniform vec3 uCrackGlow;\n${FIELD_GLSL}\n${STONES}`)
         .replace('#include <map_fragment>', GROUND)
         .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
           { float e=.035; float h0=nB*.6+nC*.5;  float hx=hubNoise((xz+vec2(e,0.))*7.3)*.6+hubNoise((xz+vec2(e,0.))*23.)*.5, hz=hubNoise((xz+vec2(0.,e))*7.3)*.6+hubNoise((xz+vec2(0.,e))*23.)*.5;

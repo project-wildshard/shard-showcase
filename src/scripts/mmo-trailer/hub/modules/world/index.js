@@ -8,6 +8,10 @@
 // salt: { zone: 0..1 } (its white ground takes the colour of sand, and cracks),
 // fill: { zone: [[frame, 0..1], ...] } (light from the lens on a hero, most on his face),
 // border: {...} (border.js), trail: {...} (trail.js),
+// own: { zone: {...} } (own.js: a game's own air and sky take the picture over),
+// spark: {...} (spark.js: the spirit from far off), warm: [[frame, [r, g, b]], ...] (the light on the lands),
+// low: { zone: the same } (only what stands lower than 26 m: the forest without its giants),
+// lamps: [[frame, 0..1], ...] (the far light of ../grid/line.js), rim: number or [[frame, 0..1], ...],
 // bitten: { zone: 0..1 } (how much of the bites in ../grid/zones.js its land takes)
 import { finisher } from '../grid/finish.js';
 import { ground, json } from '../grid/files.js';
@@ -19,17 +23,23 @@ import { wake } from '../grid/wake.js';
 import { air } from './air.js';
 import { border } from './border.js';
 import { layer } from './layers.js';
+import { own } from './own.js';
+import { spark } from './spark.js';
 import { trail } from './trail.js';
+import { line } from '../spirit/motion.js';
 import { figure, lines } from './wipe.js';
 
 export default {
   async build(root, ctx) {
-    const o = ctx.options, live = [], finish = finisher(ctx.look), S = o.sheet;
+    const o = ctx.options, live = [], finish = finisher(ctx.look), S = o.sheet, parts = {};
     if (o.air) live.push(await air(root, ctx, finish));
     const lands = await Promise.all(ZONES.map((Z) => ground(Z.zone)));
     if (o.sea !== false) sea(root, ctx);
-    for (const zone of Object.keys(S.rooms)) live.push(await layer(root, ctx, finish, { name: zone, range: S.rooms[zone], land: lands[ZONES.findIndex((Z) => Z.zone === zone)] }));
-    for (const h of S.heroes) if (!h.spirit) live.push(await layer(root, ctx, finish, { name: h.zone + '-hero', hero: true, range: [(h.frame ?? -6) - (S.change.before ?? 4), h.until ? S.change.frame + (S.change.after ?? 4) : S.frames - 1] }));
+    for (const zone of Object.keys(S.rooms)) live.push(parts[zone] = await layer(root, ctx, finish, { name: zone, range: S.rooms[zone], land: lands[ZONES.findIndex((Z) => Z.zone === zone)] }));
+    for (const h of S.heroes) if (!h.spirit) live.push(parts[h.zone + '-hero'] = await layer(root, ctx, finish, { name: h.zone + '-hero', hero: true, range: [(h.frame ?? -6) - (S.change.before ?? 4), h.until ? S.change.frame + (S.change.after ?? 4) : S.frames - 1] }));
+    for (const [zone, how] of Object.entries(o.own ?? {})) live.push(own(root, ctx, parts[zone + '-hero'].parts, parts[zone].parts, how));
+    if (o.spark) live.push(await spark(root, ctx));
+    if (o.lamps) { let lamp; live.push((f) => { lamp ??= root.parent.getObjectByName('lamp-light'); if (lamp) lamp.material.uniforms.uPower.value = line(o.lamps, f); }); }
     if (o.column !== false) live.push(wake(root, ctx, { column: [-60, 1e5], high: 620 })); // the village's light
     live.push(border(root, ctx), await trail(root, ctx));
     if (o.spirit !== false) { // the one who goes over: the spirit, in full run, between the two bodies

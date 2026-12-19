@@ -64,10 +64,20 @@ his room's.
 | `border.js`               | the sheet of light                |
 | `trail.js`                | a hero's shadow and dust          |
 | `wipe.js`                 | one body for another, by height   |
+| `own.js`                  | a game's own air, far to near     |
+| `spark.js`                | the spirit as a light far off     |
 
 Options of the module, all off unless named: `fill` (light on a hero's
 face), `trail.more` (dust), `salt` (a white flat takes the colour of
 sand). Of `roads`: `ends`, `banks`, `near`, `calm`, `meadow`.
+
+Also of the module: `own` (from a distance inwards, the picture becomes
+the hero's own game with its air and sky), `spark`, `warm` (the light on
+the lands), `low` (the same for what stands under 26 m), `lamps` (the far
+lights), `rim` by frame. Of `land` and
+`grass`: `square` (they end at the village's square and leave the road
+free). Of a shot: `shutter` may be a function of the frame, and
+`day(f, sun, look)` sets sun and sky on every frame.
 
 ## Traps
 
