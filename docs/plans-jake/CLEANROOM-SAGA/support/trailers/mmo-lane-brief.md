@@ -37,15 +37,18 @@ your report.
 - **Space.** Metres. The village centre is the origin, x is east, z is
   south, y is up, and 0 is road level on every square. Squares are 500 m
   wide with centres 562.5 m apart. Each room keeps its own axes; its
-  recorder adds the offset (and Brasscap's 0-500 origin, and road height).
+  recorder adds the offset (and Brasscap's 0-500 origin, and road
+  height).
 - **Camera file.** JSON, in village space, three.js conventions:
   `{ "fps": 30, "width": 1920, "height": 1080, "frames": [ { "p": [x, y, z], "q": [x, y, z, w], "fov": 50 } ] }`.
-  `fov` is vertical, in degrees. The same file drives the hub and a room.
+  `fov` is vertical, in degrees. The same file drives the hub and a
+  room.
 - **Frames.** 1920x1080, numbered from `00000`. A picture with nothing
   to key is JPEG at quality 0.94 or better. Anything with a mask, alpha
   or light on black is PNG.
 - **Colour.** Frames are sRGB as the canvas shows them. Nobody grades
-  another lane's frames in their own folder; the grade belongs to `cut/`.
+  another lane's frames in their own folder; the grade belongs to
+  `cut/`.
 
 ## Rules
 
