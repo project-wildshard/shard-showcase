@@ -33,10 +33,10 @@ const all = !(o.takes || o.restyle || o.sheets || o.join || o.breath || o.clip),
 // ------------------------------------------------------------------ the lens
 const TALL = 1.75, AT = [216, 288, 360, 432]; // the lap frames on which the traveller is between two walls
 /** metres from the bottom of the picture to the top, and from the traveller's feet to the lens */
-const HIGH = [[192, 5.2], [226, 5.2], [246, 4.1], [256, 4.1], [274, 5.2], [298, 5.2], [316, 6.6], [328, 6.6], [346, 5.2], [442, 5.2], [462, 4.35], [498, 4.35], [544, 5.6]];
-const EYE = [[226, 1.3], [256, 1.1], [274, 0.95], [316, 0.9], [328, 0.9], [346, 1.15], [370, 1.15], [388, 1.3], [442, 1.3], [462, 1.45], [498, 1.45], [544, 1.7]];
+const HIGH = [[192, 5.2], [226, 5.2], [246, 4.1], [256, 4.1], [274, 5.2], [298, 5.2], [316, 6.6], [328, 6.6], [346, 5.2], [442, 5.2], [462, 4.35], [498, 4.35], [526, 4.3], [552, 3.7], [590, 3.35]];
+const EYE = [[226, 1.3], [256, 1.1], [274, 0.95], [316, 0.9], [328, 0.9], [340, 0.62], [346, 0.62], [360, 1.15], [370, 1.15], [388, 1.3], [442, 1.3], [462, 1.45], [498, 1.45], [526, 1.4], [552, 1.1], [590, 0.95]];
 const LENS = {
-  fov: 32, up: 0.5, at: [[504, 0.465], [548, 0.4]],
+  fov: 32, up: 0.5, at: [[504, 0.465], [548, 0.38], [590, 0.36]],
   ahead: [[192, 24], ...AT.flatMap((b, i) => [[b + 10, 24], [b + 28, 40], ...(i < 3 ? [[b + 40, 40], [b + 58, 24]] : [])])],
   fill: HIGH.map(([f, v]) => [f, TALL / v]), rise: EYE.map(([f, v]) => [f, v - TALL / 2]),
 };
@@ -71,14 +71,14 @@ const old = (name, at) => { // a take as the world that is left
   const s = json(join(HERE, 'borders/lap-3-brasscap.json')).takes.rim; return { dir: join(LAP, 'lap-3-brasscap/rim'), start: s.start, sheet: { ...s, cross: at - s.start } };
 };
 const BORDERS = {
-  'lap-4-sky-reach': { from: 'rim', to: 'leap', at: 216, range: [192, 251], tints: [[1, 0.6, 0.42], [0.82, 0.72, 1]], power: 0.6, oldWorld: { clear: 30, haze: [0.30, 0.10, 0.14] }, newWorld: { clear: 400, haze: [0.8, 0.78, 0.75] },
+  'lap-4-sky-reach': { from: 'rim', to: 'leap', at: 216, turn: -1.5, range: [192, 251], tints: [[1, 0.6, 0.42], [0.82, 0.72, 1]], power: 0.6, oldWorld: { clear: 30, haze: [0.30, 0.10, 0.14] }, newWorld: { clear: 400, haze: [0.8, 0.78, 0.75] },
     spill: [{ wall: 0, from: -12, to: 5, n: 380, tints: [[1, 0.9, 0.72], [1, 1, 1], [1, 0.78, 0.5]], up: [-1.6, 4.2], v: [-15, -7], lift: [0.2, 2.6], side: 1.6, fall: -0.6, drag: 0.8, life: [10, 22], size: [0.7, 1.7], bright: 0.9, trail: 2.4 }] }, // the wind off the rim
-  'lap-5-driftwood': { from: 'leap', to: 'reef', at: 288, range: [252, 323], tints: [[0.35, 0.82, 1], [0.2, 0.74, 0.95]], oldWorld: { clear: 5.5, haze: [0.16, 0.13, 0.30] }, newWorld: { clear: 300, haze: [0.55, 0.78, 0.85], ...SEA }, fall: 14, turn: -3,
+  'lap-5-driftwood': { from: 'leap', to: 'reef', at: 288, range: [252, 323], tints: [[0.35, 0.82, 1], [0.2, 0.74, 0.95]], oldWorld: { clear: 5.5, haze: [0.16, 0.13, 0.30] }, newWorld: { clear: 300, haze: [0.55, 0.78, 0.85], ...SEA }, fall: 14, turn: -2, shut: [[292, 301], [293, 302]], after: ['water.js'], // the old sky is gone by the time the lens is under
     spill: [{ wall: 0, from: -10, to: 6, n: 1500, tints: [[0.75, 0.95, 1], [1, 1, 1], [0.45, 0.85, 1]], up: [-1.6, 2.6], v: [-10, -2], lift: [0.8, 6], side: 2.6, fall: 9, drag: 1, life: [12, 30], size: [3, 9], bright: 2.6, trail: 0.45 }, // the sea comes through first, as spray
       { wall: 1, from: -4, to: 8, n: 1100, tints: [[0.75, 0.95, 1], [1, 1, 1]], up: [-1, 2.6], v: [-6, 3], lift: [0.8, 5.5], side: 2.6, fall: 9, drag: 1, life: [12, 28], size: [3, 8], bright: 2.4, trail: 0.45 }] },
-  'lap-6-nalati': { from: 'reef', to: 'wild', at: 360, walls: [-4, 2], range: [324, 395], tints: [[0.72, 0.95, 0.62], [1, 0.9, 0.55]], shutter: 0.3, oldWorld: { clear: 5.5, haze: [0.02, 0.16, 0.36], ...SEA }, newWorld: { clear: 200, haze: [0.6, 0.72, 0.85] },
+  'lap-6-nalati': { from: 'reef', to: 'wild', at: 360, turn: -1.5, change: 4.5, walls: [-4, 2], range: [324, 395], tints: [[0.72, 0.95, 0.62], [1, 0.9, 0.55]], shutter: 0.3, after: ['water.js'], oldWorld: { clear: 5.5, haze: [0.02, 0.16, 0.36], ...SEA }, newWorld: { clear: 200, haze: [0.6, 0.72, 0.85] },
     spill: [{ wall: 1, from: -2, to: 12, n: 1300, tints: [[0.8, 0.96, 1], [1, 1, 1], [0.55, 0.85, 1]], up: [-0.4, 2.6], v: [-1, 8], lift: [0.8, 5], side: 2.8, fall: 9, drag: 1, life: [12, 30], size: [2.6, 7], bright: 2.2, trail: 0.45 }] }, // he lands with the sea still on him
-  'lap-7-mossgate': { from: 'wild', to: 'charge', at: 432, range: [396, END - 1], tints: [[1, 0.62, 0.78], [1, 0.82, 0.5]], shutter: 0.3, oldWorld: { clear: 16, haze: [0.13, 0.17, 0.15] }, newWorld: { clear: 300, haze: [0.62, 0.8, 0.95] },
+  'lap-7-mossgate': { from: 'wild', to: 'charge', at: 432, turn: -1, range: [396, END - 1], tints: [[1, 0.62, 0.78], [1, 0.82, 0.5]], shutter: 0.3, oldWorld: { clear: 16, haze: [0.13, 0.17, 0.15] }, newWorld: { clear: 300, haze: [0.62, 0.8, 0.95] },
     spill: [{ wall: 0, from: -14, to: 6, n: 1000, tints: [[1, 0.42, 0.68], [1, 0.62, 0.82], [1, 0.82, 0.35], [0.75, 0.55, 1]], up: [0, 3.2], v: [-8, -2.5], lift: [0.1, 1.8], side: 2, fall: 0.9, drag: 1, life: [16, 38], size: [3.5, 9], bright: 2, trail: 0.35 }, // petals
       { wall: 1, from: -6, to: 10, n: 700, tints: [[1, 0.42, 0.68], [1, 0.62, 0.82], [1, 0.82, 0.35]], up: [0, 3], v: [-4, 5], lift: [0.2, 2], side: 2, fall: 0.9, drag: 1, life: [16, 34], size: [3.5, 8], bright: 1.8, trail: 0.35 }] },
 };
@@ -88,15 +88,11 @@ const sheet = (name) => {
   return {
     about: `${O.sheet.zone} into ${N.zone}: ${MID} is lap frame ${B.at}. Written by lap-b.mjs.`, hit: w[0][0], half: MID, mid: MID + (B.turn ?? 0), through: last, sparkGone: last + 14, shutter: B.shutter ?? 0.5, startsAt: 1440 - by, lit: [[w[0][0], 0], [w[0][0] + 4, 1], [last, 1], [last + 14, 0]], ...(B.fall && { fall: B.fall }),
     takes: { [B.from]: { ...O.sheet, start: f(O.start) }, [B.to]: { ...N, start: f(N.start) } }, camera: [B.from, B.to],
-    worlds: [{ take: B.from, body: B.from, as: 'played', ground: false, ...own(B.oldWorld) }, { strip: 'air', body: [B.from, B.to], as: 'light', ground: false }, { take: B.to, body: B.to, as: 'played', ground: false, ...own(B.newWorld) }],
-    walls: w.map(([hit, through], i) => ({ at: on[i], hit, through, height: 60, shut: [last + 3 - (i ? 0 : 2), last + 17], tint: B.tints[i], power: B.power ?? 0.85 })),
+    worlds: [{ take: B.from, body: B.from, as: 'played', ground: false, ...own(B.oldWorld) }, { strip: 'air', body: [B.from, B.to], as: 'light', ground: false, change: B.change ?? 4 }, { take: B.to, body: B.to, as: 'played', ground: false, ...own(B.newWorld) }],
+    walls: w.map(([hit, through], i) => ({ at: on[i], hit, through, height: 60, shut: B.shut ? B.shut[i].map(f) : [last + 3 - (i ? 0 : 2), last + 17], tint: B.tints[i], power: B.power ?? 0.85 })),
     sunlight: [0, 0, 0], noBack: [1], ring: 0.2, near: 3, flash: 0.45, spill: B.spill.map(({ wall, from, to, ...s }) => ({ ...s, wall, from: w[wall][0] + from, to: w[wall][1] + to })),
   };
 };
-
-// These heroes do not stand in the same place (a horseman's head is well ahead of a boar rider's): drawn over one another
-// they are two people for some frames. So the one goes all the way in to the light before the next comes out of it.
-const IN_TURN = `{ const C = globalThis.LAP_CHAIN; for (const [a, b] of [['mix(1.35,.30,smoothstep(0.,.78,uT))', 'mix(1.35,.17,smoothstep(0.,.54,uT))'], ['mix(.22,1.35,smoothstep(.22,1.,uT))', 'mix(.17,1.35,smoothstep(.46,1.,uT))']]) { if (!C.MORPH.includes(a)) throw new Error('chain.js has changed: ' + a); C.MORPH = C.MORPH.replace(a, b); } }`;
 
 const link = (to, at) => { rmSync(at, { recursive: true, force: true }); symlinkSync(relative(dirname(at), to), at); };
 /** one recording serves two borders: the second has its pictures by links, and the lens counted from its own wall */
@@ -125,8 +121,8 @@ if (all || o.sheets || o.takes) for (const name of Object.keys(BORDERS)) {
 /** frames `list` of a border, under the lap's own numbers less `less` */
 const joined = async (name, list, out, less = 0, after = []) => {
   const B = BORDERS[name], by = MID - B.at, work = join(LAP, name), put = join(work, 'joined'), S = json(join(HERE, 'borders', name + '.json')), O = old(B.from, B.at), t0 = Date.now(), chain = {};
-  share(O.dir, join(work, B.from), O.sheet.way, O.sheet.cross); new Function('globalThis', src('chain.js'))(chain);
-  await page(put, [src('path.js'), src('glsl.js'), src('chain.js'), IN_TURN, chain.LAP_CHAIN.border(src('border.js')), ...after.map(src)], async (run) => {
+  share(O.dir, join(work, B.from), O.sheet.way, O.sheet.cross); new Function('globalThis', src('chain.js') + '\n' + src('form.js'))(chain);
+  await page(put, [src('path.js'), src('glsl.js'), src('chain.js'), src('form.js'), chain.LAP_CHAIN.border(src('border.js')), ...after.map(src)], async (run) => {
     await run(`await LAP.setup(${JSON.stringify(S)}, ${JSON.stringify(relative(ROOT, work))}, ${Number(o.sub)})`);
     for (const f of list) await run(`await LAP.frame(${f + by})`);
   });
@@ -135,7 +131,7 @@ const joined = async (name, list, out, less = 0, after = []) => {
 };
 const [a, b = a] = (o.frames ?? `${FIRST}-${END + BREATH}`).split('-').map(Number);
 const frames = (lo, hi) => { const l = []; for (let f = Math.max(a, lo); f <= Math.min(b, hi); f += Number(o.every)) l.push(f); return l; };
-if (all || o.join || o.restyle) for (const [name, B] of Object.entries(BORDERS)) { const list = frames(...B.range); if (list.length && (!o.only || name.startsWith(o.only))) await joined(name, list, resolve(o.out ?? join(SHOTS, 'lap'))); }
+if (all || o.join || o.restyle) for (const [name, B] of Object.entries(BORDERS)) { const list = frames(...B.range); if (list.length && (!o.only || name.startsWith(o.only))) await joined(name, list, resolve(o.out ?? join(SHOTS, 'lap')), 0, B.after); }
 if (all || o.breath || o.restyle) { const list = frames(END, END + BREATH - 1); if (list.length) await joined('lap-7-mossgate', list, resolve(o.out ?? join(SHOTS, 'breath')), END, ['breath.js']); }
 if (all || o.clip || o.restyle) {
   const film = join(ROOT, 'tmp/mmo-trailer/mt12b/lap-b.mp4'), list = join(ROOT, 'tmp/mmo-trailer/mt12b/lap-b.txt'); mkdirSync(dirname(film), { recursive: true });
