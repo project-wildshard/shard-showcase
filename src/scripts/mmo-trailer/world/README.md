@@ -43,13 +43,14 @@ his room's.
    distance to the square). It grafts its changes onto `layers/` as that
    is read, so a change there that breaks them stops with a message.
 4. `hub/modules/world` puts every pixel back where it stood, in the hub's
-   picture. The hub draws the village, road, rims, cloud and light.
+   picture. The hub draws the village, cloud and light, and
+   `hub/modules/roads` the ground and roads between the squares: the
+   alpha's, at its measures, for the whole 3 x 3.
 
 | file in hub/modules/world | what it does                      |
 | ------------------------- | --------------------------------- |
 | `layers.js`               | recorded pictures, put back       |
 | `air.js`                  | one sky out of two, and the haze  |
-| `road.js`                 | the road and its neck of rock     |
 | `border.js`               | the sheet of light                |
 | `trail.js`                | a hero's shadow and dust          |
 

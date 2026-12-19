@@ -16,11 +16,11 @@
   /** the game's clock against the film's: keys [[frame, times], ...] */
   const clock = (keys) => { if (!keys) return; const h = H(), step = h.step; let last = h.frame, t = h.now(); h.now = () => { while (last < h.frame) { last++; t += step * line(keys, now()); } return t; }; };
   const fly = W.mode === 'room' ? { fly: true, floor: -150, roof: 400, margin: 0.5, clip: { far: 9000 } } : { clip: { far: 9000 } };
-  /** the road as a solid: from [x, y, z] to [x, y, z], in the room's metres, half metres wide */
+  /** the ground between two squares as a solid: the sheet's line of [x, y, z], in the room's metres, half metres wide */
   const road = (put) => {
-    const a = W.sheet.road.from.map((v, i) => v + W.off[i]), b = W.sheet.road.to.map((v, i) => v + W.off[i]), L = Math.hypot(b[1] - a[1], b[2] - a[2]), p = Math.atan2(b[1] - a[1], b[2] - a[2]);
-    W.road = (z) => a[1] + (b[1] - a[1]) * Math.max(0, Math.min(1, (z - a[2]) / (b[2] - a[2])));
-    put([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 - Math.cos(p), (a[2] + b[2]) / 2], [W.sheet.road.half, 1, L / 2], { x: -Math.sin(p / 2), y: 0, z: 0, w: Math.cos(p / 2) });
+    const line = W.sheet.road.line.map((p) => p.map((v, i) => v + W.off[i])), half = W.sheet.road.half;
+    W.road = (z) => { let i = 0; while (i < line.length - 2 && z > line[i + 1][2]) i++; const a = line[i], b = line[i + 1]; return a[1] + (b[1] - a[1]) * Math.max(0, Math.min(1, (z - a[2]) / (b[2] - a[2]))); };
+    line.slice(1).forEach((b, i) => { const a = line[i], L = Math.hypot(b[1] - a[1], b[2] - a[2]), p = Math.atan2(b[1] - a[1], b[2] - a[2]); put([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 - Math.cos(p), (a[2] + b[2]) / 2], [half, 1, L / 2 + 0.05], { x: -Math.sin(p / 2), y: 0, z: 0, w: Math.cos(p / 2) }); });
   };
 
   // ----------------------------------------------------------- Signal Dunes
@@ -36,7 +36,7 @@
       if (S.sun) for (const q of Object.values(g.MOODS)) { q.sunAz = S.sun[0]; q.sunEl = S.sun[1]; }
       // the square's edge is no wall here
       const move = m.moveCC, extras = m.extras; m.rescue = () => {}; m.safetyNet = () => {};
-      m.moveCC = function (...d) { const p = this.center.clone(); move.apply(this, d); const q = this.cc.computedMovement(); this.center.set(p.x + q.x, p.y + q.y, p.z + q.z); this.syncBody(); };
+      m.moveCC = function (...d) { const go = Math.hypot(d[0], d[2]), v0 = Math.hypot(m.vel.x, m.vel.z); if (!T.up && go && v0 > 5) T.step = go / v0; if (T.up && go) { const h = Math.atan2(S.way[S.way.length - 1][0] - m.pos.x, S.ahead ?? 12), s = line(S.pace, now()) * T.step; d[0] = Math.sin(h) * s; d[2] = Math.cos(h) * s; } const p = this.center.clone(); move.apply(this, d); const q = this.cc.computedMovement(); this.center.set(p.x + q.x, p.y + q.y, p.z + q.z); this.syncBody(); };
       m.extras = function (...a) { const v = this.vel.clone(); extras.apply(this, a); this.vel.copy(v); this.exX = this.exZ = 0; };
       Object.assign(m.tuning, { muHard: 0.07, muSalt: 0.07, carveRateLow: 2.6, carveRateHigh: 1.9, carveBleed: 0.01, launchAccel: S.launch ?? 60 });
       for (const b of [g.fx?.dust, g.fx?.glow]) b?.mesh.layers.disableAll(); // clear puffs would carry this sky with them; the joiner's trail.js does the dust
@@ -55,7 +55,7 @@
       const rig = g.playerRig, anim = rig.anim, up = new V(0, 1, 0), n = new V(), turn = new g.THREE.Quaternion(); let soft = null, keep = [1, 0, 0];
       const ground = (x, z) => (z > 249 ? W.road(z) : hy(x, z));
       anim.update = (dt, d) => {
-        if (on && (m.state === 'slide' || now() > 0)) {
+        if (on && !T.up && (m.state === 'slide' || now() > 0)) {
           const { x, z } = m.pos, r = 0.45; n.set(ground(x - r, z) - ground(x + r, z), 2 * r, ground(x, z - r) - ground(x, z + r)).normalize(); soft = soft ? soft.lerp(n, 0.18).normalize() : n.clone();
           if (m.state === 'slide') keep = [d.tuck, d.slope, d.carve];
           if (m.pos.y - ground(x, z) < 0.6) { d.mode = 'slide'; d.land = 0; [d.tuck, d.slope, d.carve] = keep; }
@@ -66,7 +66,9 @@
       const start = () => { on = true; A.hold('slide', true); A.hold('dash', false); };
       for (let i = 0; i < 400 && m.pos.x < S.over; i++) await M.frames(1); start();
       // how fast he is on the film: he is held to the sheet's pace
-      every(T, () => { const v = Math.hypot(m.vel.x, m.vel.z), f = now(); if (f < 0 || !S.pace || v < 1) return; const want = line(S.pace, f); m.vel.x *= 1 + (want / v - 1) * 0.35; m.vel.z *= 1 + (want / v - 1) * 0.35; });
+      every(T, () => { const v = Math.hypot(m.vel.x, m.vel.z), f = now(); if (f < 0 || !S.pace || v < 1) return; const want = line(S.pace, f); if (T.up) { const h = Math.atan2(way[k][0] - m.pos.x, S.ahead ?? 12); m.vel.x = Math.sin(h) * want; m.vel.z = Math.cos(h) * want; return; } m.vel.x *= 1 + (want / v - 1) * 0.35; m.vel.z *= 1 + (want / v - 1) * 0.35; });
+      // on the level he gets up and runs
+      if (S.rise) every(T, () => { if (on && !T.up && m.pos.z > S.rise) { T.up = true; A.hold('slide', false); A.hold('dash', true); } });
       if (S.hop) every(T, () => { if (S.hop.includes(Math.round(now() * 2) / 2)) A.hold('jump', true); else A.hold('jump', false); });
       for (const s of S.wait ? [S.wait] : []) await M.secs(s);
       A.hideClutter();

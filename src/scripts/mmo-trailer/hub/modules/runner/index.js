@@ -20,7 +20,7 @@ function dress(g) {
   for (const x of new Set(g.parts.map((m) => m.material))) {
     const put = (was, now) => { if (!x.fragmentShader.includes(was)) throw new Error('runner: spirit/look.js has changed: ' + was); x.fragmentShader = x.fragmentShader.replace(was, now); };
     if (!x.uniforms?.uCloth) continue;
-    if (x.colorWrite) put('c.rgb*=uGain;', 'if(vQ.y>1.1&&vQ.y<1.5){ c.a=c.a>0.?min(c.a,1.):0.; vec3 least=c.a*vec3(.46,.30,.30)*smoothstep(1.47,1.43,vQ.y); c.rgb=vec3(c.r>least.r?c.r:least.r,c.g>least.g?c.g:least.g,c.b>least.b?c.b:least.b); } c.rgb*=uGain;'); // a tight crease at the collar came out black
+    if (x.colorWrite) put('c.rgb=ofWorld(c.rgb*uGain', 'if(vQ.y>1.1&&vQ.y<1.5){ c.a=c.a>0.?min(c.a,1.):0.; vec3 least=c.a*vec3(.46,.30,.30)*smoothstep(1.47,1.43,vQ.y); c.rgb=vec3(c.r>least.r?c.r:least.r,c.g>least.g?c.g:least.g,c.b>least.b?c.b:least.b); } c.rgb=ofWorld(c.rgb*uGain'); // a tight crease at the collar came out black
     else if (x.uniforms.uCloth.value) put('if(leaves()<0.) discard;', 'if(leaves()<.11) discard;'); // the shirt's fading hem is nearly clear, but it hid the trousers behind it: only whole cloth may hide
   }
   // the top of the trousers pokes through the shirt when a thigh comes up: what the shirt covers is left out

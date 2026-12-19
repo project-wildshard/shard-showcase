@@ -8,6 +8,8 @@ const at = (k, f) => line(k ?? 0, f);
 /** one traveller out of the sheet's heroes: his feet on every film frame */
 export function walk(sheet, paths) {
   const out = []; for (let f = 0; f < sheet.frames; f++) { const i = sheet.heroes.findIndex((h, k) => k === sheet.heroes.length - 1 || f < sheet.heroes[k + 1].frame); out.push(paths[i][f]); }
+  // the two bodies are never quite in one place on the frame of the change: the step is spread over the frames after it
+  const C = sheet.change.frame, d = paths[0][C].map((v, k) => v - paths[1][C][k]); for (let f = C; f < C + 9; f++) { const t = (f - C) / 9, w = 1 - t * t * (3 - 2 * t); out[f] = out[f].map((v, k) => v + d[k] * w); }
   return out;
 }
 /** a weighted mean over +- r frames; past an end the path goes straight on */
