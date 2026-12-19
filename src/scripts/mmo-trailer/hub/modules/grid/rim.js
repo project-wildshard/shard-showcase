@@ -23,7 +23,7 @@ function outline(i, land) {
   // where a tree hides the ground, carry on from one side to the other; where there is none, the land has gone down into the cloud
   const n = y.length, covered = pts.map(([x, z], k) => Number.isNaN(y[k]) && land.low(x * 0.985, z * 0.985, 1) > roof);
   for (let k = 0; k < n; k++) if (covered[k]) { let a = 1, b = 1; while (a < n && covered[(k - a + n) % n]) a++; while (b < n && covered[(k + b) % n]) b++; const u = y[(k - a + n) % n], v = y[(k + b) % n]; y[k] = lerp(Number.isNaN(u) ? v : u, Number.isNaN(v) ? u : v, a / (a + b)); }
-  return pts.map(([x, z], k) => [x, z, Number.isNaN(y[k]) || y[k] > (Z.own ?? 1e4) ? -95 : Math.min(y[k], Z.cap ?? 1e4)]);
+  return pts.map(([x, z], k) => [x, z, Number.isNaN(y[k]) || (Z.open && z > HALF - 20 && x > Z.open[0] && x < Z.open[1]) ? -95 : Math.min(y[k], Z.cap ?? 1e4)]);
 }
 
 function cliff(m, i, pts) {

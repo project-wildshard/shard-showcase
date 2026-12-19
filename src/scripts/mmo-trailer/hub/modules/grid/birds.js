@@ -1,6 +1,6 @@
 // Geese between the lens and the land: the one thing in the wide view whose
 // size everybody knows. option birds: [{ at: [x, y, z], go: [x, z] m/s, count }],
-// places on frame 0 of the shot.
+// places on frame 0 of the shot. Drawn at twice a goose, to be seen at all.
 import * as THREE from 'three';
 
 export function birds(root, ctx, flocks) {
@@ -20,7 +20,7 @@ export function birds(root, ctx, flocks) {
     vertexShader: `attribute vec3 aAt; attribute vec2 aGo,aDice; varying float vLit; uniform float uSec;
       void main(){ vec3 f=normalize(vec3(aGo.x,0.,aGo.y)), s=vec3(-f.z,0.,f.x); float beat=uSec*(15.+3.*aDice.x)+aDice.y*6.28, w=abs(position.z), glide=smoothstep(-.7,-.2,sin(uSec*.8+aDice.y*9.));
         float lift=(sin(beat)*min(w,.55)*.75+sin(beat-.9)*max(w-.55,0.)*1.3)*glide+w*.1;
-        vec3 p=aAt+vec3(aGo.x,0.,aGo.y)*uSec+vec3(0.,sin(uSec*1.3+aDice.x*9.)*.5,0.)+(f*position.x+s*position.z+vec3(0.,lift,0.))*1.15; vLit=.5+.5*cos(beat)*step(.2,w); gl_Position=projectionMatrix*viewMatrix*vec4(p,1.); }`,
+        vec3 p=aAt+vec3(aGo.x,0.,aGo.y)*uSec+vec3(0.,sin(uSec*1.3+aDice.x*9.)*.5,0.)+(f*position.x+s*position.z+vec3(0.,lift,0.))*2.; vLit=.5+.5*cos(beat)*step(.2,w); gl_Position=projectionMatrix*viewMatrix*vec4(p,1.); }`,
     fragmentShader: `varying float vLit;
       #include <common>
       #include <hub_pars>

@@ -61,8 +61,9 @@ export async function fly(zone, frames, { out, session, every = 1 }) {
     await b.P.open(`${site.url}/?${q}`);
     await b.P.eval([wrap(src(join(kit, 'runner.js'))), src(join(kit, 'adapter.js')),
       ...(adapter.inject || []).map((x) => wrap(src(join(root, x.file)), x.after || '')), src(join(kit, 'trailer/capture.js')), src(join(kit, 'trailer/shots.js')),
-      rooms, `window.MMO_ZONES[${JSON.stringify(zone)}].centre = ${JSON.stringify(r.origin)};`, src(join(LAYERS, 'page/light.js')), recorder(), Z.page ? `(${Z.page})();` : '', '1'].join('\n'));
-    const opts = { zone, take, dir: '.', frames: frames.length, want: { played: true, mask: true }, offset, camera: frames.map((f) => ({ ...f, p: f.p.map((v, i) => v + offset[i]) })) };
+      rooms, `window.MMO_ZONES[${JSON.stringify(zone)}].centre = ${JSON.stringify(r.origin)}; delete window.MMO_ZONES[${JSON.stringify(zone)}].takes.fly.clip.near;`, src(join(LAYERS, 'page/light.js')), recorder(), Z.page ? `(${Z.page})();` : '', '1'].join('\n'));
+    // the recorder clips 40 m before the lens, fit for far off: here that comes nearer as the lens comes down
+    const opts = { zone, take, dir: '.', frames: frames.length, want: { played: true, mask: true }, offset, camera: frames.map((f) => ({ ...f, near: Math.min(40, Math.max(2, f.p[1] / 40)), p: f.p.map((v, i) => v + offset[i]) })) };
     const res = await b.P.eval(`MMO_REC.run(${JSON.stringify(opts)}).catch((e) => ({ error: String(e && e.stack || e) }))`, 3600000);
     if (res.error) throw new Error(res.error + (b.errors.length ? '\npage: ' + b.errors.slice(0, 5).join('\n') : ''));
     writeFileSync(join(out, 'step.json'), JSON.stringify({ every }));
