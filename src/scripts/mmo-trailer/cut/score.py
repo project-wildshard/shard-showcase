@@ -48,6 +48,7 @@ TUNE = [[(62, 1), (69, 1.5), (71, .5), (69, 1)], [(67, 1), (64, .5), (66, .5), (
 HOOK = TUNE[0]
 MINOR = [(62, 1), (69, 1.5), (70, .5), (69, 1)]
 MARKS = [62, 64, 66, 67, 69, 71, 73, 74]
+FIGHTS = ['pine', 'brass', 'sky', 'drift', 'moss']
 GODS = {  # each god's players (who, up, dB) and its note, two octaves under the one its eyes open on
     'pine': ([('horns', 0, 2)], 38), 'crate': ([('bones', 0, 2), ('growl', -12, -4)], 39), 'dunes': ([('duduk', 12, 2), ('celli', 0, 0)], 45), 'brass': ([('growl', 0, 3), ('trumpets', 12, -4)], 46),
     'sky': ([('choir', 12, 2), ('bones', -12, 4), ('horns', 0, 3)], 51), 'drift': ([('basso', 0, 5), ('basses', -12, 1)], 52), 'nalati': ([('fiddle', 0, 1), ('basso', -12, 2)], 57), 'moss': ([('pipes', 12, -2), ('violas', 0, 1)], 58)}
@@ -243,32 +244,33 @@ def compose():
     g0 = after('waking', F['waking']['burst'])  # the light gathers: the hook's notes, loose, then in order
     for i, m in enumerate([62, 69, 74, 71, 81, 69, 83, 86, 81, 90]):
         p.pick('harp', g0 + i * .125 + .02 * (i % 3), m + 0, .45 + .02 * i, -3, seat=.5 * np.sin(i * 2)); p.mallet('celesta', g0 + i * .125 + .03, m + 12, .4, -7, seat=-.5 * np.sin(i * 2))
-    for b, m, v in [(25, 62, .5), (26, 69, .55), (27.5, 71, .45), (28, 69, .5)]:
+    for b, m, v in [(25, 62, .5), (26, 69, .55), (27, 71, .45)]:
         p.pick('harp', b, m, v, 0, secs=3); p.pick('piano', b, m + 12, v * .7, -5, 'keys', 3)
-    p.pick('harp', 25, 38, .5, -2, secs=3); p.pick('harp', 27, 47, .5, -2, secs=3); p.pick('harp', 26.8, 78, .5, -4, secs=3)
-    p.sing(27, [47, 54, 62], 2.2, .3, -3, 'hum')
+    p.pick('harp', 25, 38, .5, -2, secs=3); p.pick('harp', 26.5, 78, .5, -4, secs=3)
+    p.sing(26.5, [47, 54, 62], 1.6, .3, -3, 'hum')
     r0, r1 = (after('waking', f) for f in F['waking']['rise'])
     grow = [(0, .25), (.75, 1), (1, .85)]
-    p.low(r0, 43, 1.5, .45, -3, [(0, .3), (1, 1)]); p.pad(r0, 'G9', 1.6, .45, -2, shape=[(0, .2), (1, 1)]); p.low(r0 + 1.5, 45, 1.4, .5, -2); p.pad(r0 + 1.5, 'Asus', 1.45, .5, -1, shape=grow)
-    p.line('violins', r0, [(71, .5), (74, .5), (76, .5), (78, .5), (81, 1)], .5, 0, shape=[(0, .3), (1, 1)])
-    p.arp(r0, [55, 62, 67, 71, 74, 79, 57, 64, 69, 74, 76, 81], .45, -4)
     e = after('waking', F['waking']['eyes'])
-    p.pad(e, 'D', 1.15, .5, 0, 12); p.low(e, 38, 1.15, .5, 0); p.line('horns', e, [(57, 1.1)], .4, -3, 'brass'); p.mallet('glock', e, 86, .4, -8); p.line('flute', e + .1, [(78, .5), (81, .5)], .5, -3, 'lead')
+    half = (e - r0) / 2
+    p.low(r0, 43, half, .45, -3, [(0, .3), (1, 1)]); p.pad(r0, 'G9', half + .1, .45, -2, shape=[(0, .2), (1, 1)]); p.low(r0 + half, 45, half, .5, -2); p.pad(r0 + half, 'Asus', half, .5, -1, shape=grow)
+    p.line('violins', r0, [(71, half / 3), (74, half / 3), (76, half / 3), (78, half / 2), (81, half / 2)], .5, 0, shape=[(0, .3), (1, 1)])
+    p.arp(r0, [55, 62, 67, 71, 57, 64, 74], .45, -4)
+    p.pad(e, 'D', 1.6, .5, 0, 12); p.low(e, 38, 1.6, .5, 0); p.line('horns', e, [(57, 1.4)], .4, -3, 'brass'); p.mallet('glock', e, 86, .4, -8); p.line('flute', e + .1, [(78, .5), (81, .5)], .5, -3, 'lead')
     p.pick('harp', e, 50, .6, -2, secs=3); p.pick('harp', e, 74, .6, -3, secs=3)
 
-    # === b33 the village: a small band, out of doors
+    # === the village: a plain tune, as if nothing were the matter. Under it a note that does not belong grows as the lens
+    # rises over the torn edge
     p = part('walk-in', 33, 37, moved('walk-in', 33))
-    jig = [(74, .5), (81, .75), (83, .25), (81, .5), (79, .25), (78, .25), (76, .5)]
-    p.line('fiddle', 33, jig, .6, 3, 'lead'); p.line('pipes', 33, jig, .5, -1, 'lead')
-    p.line('pipes', 36, [(78, .25), (79, .25), (81, .5)], .4, -4, 'lead')
-    for b, ch, r, n in [(33, 'D', 50, 1), (34, 'G', 43, 1), (35, 'Em7', 40, 1), (36, 'A', 45, 1)]:
-        p.pad(b, ch, n, .3, -6, who=('celli', 'violas', 'violas', 'violins')); p.low(b, r - (12 if r > 45 else 0), n, .4, -4)
-        for i in range(n * 2):
-            p.pick('lute', b + i * .5, (r if i % 2 == 0 else CH[ch][1 + i // 2 % 3]), .5, -2 if i % 2 == 0 else -5, seat=-.3)
-            if i % 2:
-                for m in CH[ch][1:]:
-                    p.pick('lute', b + i * .5 + .01 * (m % 4), m + 12, .35, -9, seat=-.35, secs=.8)
-    p.beat(33, 'X..ox.o.X..ox.o.', fr('dum', .2), .5, -3); p.beat(33, '..x...x...x...x.', fr('tek', .3), .35, -7); p.beat(33, 'xoxoxoxoxoxoxoxo', fr('shaker', -.4), .3, -9)
+    tune = [(74, 1), (73, .5), (71, .5), (69, 1), (66, .95)]
+    p.line('fiddle', 33, tune, .42, 3, 'lead', -12); p.line('flute', 33, tune, .3, -4, 'lead')
+    for b, r, ms in [(33, 50, (57, 62, 66)), (34, 43, (59, 62, 67)), (35, 45, (57, 61, 64)), (36, 47, (54, 62, 66))]:
+        p.pick('lute', b, r, .5, -1, secs=2); p.low(b, r - (12 if r > 45 else 0), 1, .3, -5)
+        for k, m in enumerate(ms):
+            p.pick('lute', b + .25 + .25 * k, m, .38, -5, seat=-.3)
+        p.line('celli', b, [(ms[0], 1)], .3, -6)
+    h0, h1 = (after('walk-in', f) - moved('walk-in', 33) for f in F['walk-in']['gapHum'])
+    wrong = [(0, 0), (.6, .6), (1, 1)]
+    p.sing(h0, [39], h1 - h0, .5, 1, 'basso', wrong); p.line('violas', h0, [(63, h1 - h0)], .45, -3, shape=wrong, trem=7); p.line('violins', h0 + 1, [(80, h1 - h0 - 1)], .3, -8, shape=wrong, trem=9)
 
     # === b39 the elder's table: eight marks, each in its own world's voice
     E = moved('elder', 39)
@@ -441,44 +443,86 @@ def compose():
     p.boom(106, .9, 0); p.beat(104, 'X.xxX.xxX.xxXXXX', TAIKO, 1, 4); p.beat(104, 'X...X...X...X.X.', BIG, 1, 3); p.beat(104, '....X.......X.XX', fr('clap'), .9, 2); p.beat(104, 'XxxxXxxxXxxxXxxx', fr('tek', .3), .7, 1); p.roll(106, 2, 45, .2, 1, 1); p.swell(108, 2, 1, 2)
 
     # === the games as they are played: after the dead stop the band comes straight back in, and says how it feels to have the pad
-    # in your hands. Seven beats, three worlds, each with its own lead over the one groove
+    # in your hands. One groove, and at each cut another world takes the lead
     p = part('play', 0, 7, moved('play', 0))
-    p.boom(0, .95, 4); p.crash(0, .85, 2, 2); p.stab(0, 'D', .5, .95, 3)
-    for b, ch, r, n in [(0, 'D', 38, 2), (2, 'G', 43, 1), (3, 'Bm', 47, 2), (5, 'A', 45, 2)]:
-        p.low(b, r, n, .85, 2); p.pad(b, ch, n, .55, -4); p.spic(b, [r + 12, r + 12, r + 24, r + 12] * n, .9, 2); p.spic(b, [r, None, r, r] * n, .9, 1, 'celli')
-    p.beat(0, 'X..xX.x.X..xX.x.X..xX.x.XxXX', TAIKO, .85, 3); p.beat(0, 'X...x...X...x...X...x...X...', BIG, .9, 4); p.beat(0, '..x...x...x...x...x...x...xx', fr('clap'), .6, -2); p.beat(0, 'xoxxxoxxxoxxxoxxxoxxxoxxxoxx', fr('shaker', .4), .5, -5)
-    for b, m in [(0, 74), (.5, 69), (.75, 71), (1, 74), (1.5, 78), (2, 76)]:
-        p.mallet('steel', b, m, .85, 3, 'lead', -.15)
-    for b, m in [(2.5, 71), (2.75, 74), (3, 74), (3.5, 78), (3.75, 76), (4, 74), (4.25, 71)]:
-        p.pick('lute', b, m, .85, 5, 'lead'); p.pick('lute', b, m - 12, .8, 2, 'lead')
-    p.line('fiddle', 4.5, [(74, .25), (76, .25), (78, .5), (81, .5), (79, .25), (78, .25), (76, .45)], .95, 5, 'lead'); p.line('horns', 4.5, [(62, .5), (66, 1), (69, .9)], .85, 0, 'brass')
-    p.swell(6.95, 1.6, .8, 0)
+    here = lambda f: f / FPB
+    c1, c2 = (here(f) for f in F['play']['cuts'][1:])
+    J = F['play']
+    p.boom(0, .95, 2); p.crash(0, .85, 0, 1.2); p.stab(0, 'Dm', .4, .95, 1); p.beat(0, 'X..xo.xX', TAIKO, .8, 0); p.beat(0, 'X...x...', BIG, .9, 0); p.beat(0, '..x...x.', IRON(1.2, .2), .7, 0)
+    p.low(0, 38, 2, .85, 2); p.spic(0, [38, None, 38, 41, 38, None, 43, 44], .95, 3, 'celli'); p.spic(0, [50, 50, 62, 50, 53, 50, 62, 56], .9, 1)
+    for b, m in [(0, 62), (.25, 62), (here(J['crate']['counter']), 69), (here(J['crate']['hit']), 74)]:  # iron: the lead plays what the hands do
+        p.mallet('steel', b, m, .95, 4, 'lead', -.1); p.mallet('steel', b + .015, m + 12, .8, 0, 'lead', .2); p.line('bones', b, [(m - 12, .3)], .85, -1, 'lead')
+    p.beat(here(J['crate']['hit']), 'X', BIG, 1.1, 5); p.stab(here(J['crate']['hit']), 'Dm', .3, .95, 3)
+    d, fly, down = here(J['dunes']['whip']), here(J['dunes']['catches']), here(J['dunes']['feet'][0])
+    p.boom(c1, .8, 2, 44); p.low(c1, 33, c2 - c1, .8, 1); p.beat(c1, 'X..x..x.X..x', fr('dum', .1), .85, 3); p.beat(c1, '..x.xx..x.xx', fr('tek', .3), .7, 0); p.spic(c1, [45, 57, 45, 58] * 3, .7, -2, 'celli')
+    up = [57, 58, 61, 62, 64, 65, 69, 70, 73, 74, 76, 81]  # he is pulled up through the air
+    for k, m in enumerate(up):
+        p.pick('lute', fly + (down - fly) * k / len(up), m + 12, .6 + .03 * k, 0, 'lead'); p.put('strings', fly + (down - fly) * k / len(up), lambda m=m, k=k: short('violins', m + 12, .7, k) * worth('short', 'violins', round(m / 6) * 6 + 12), -1)
+    p.line('duduk', d, [(69, fly - d), (74, .5), (77, .5), (76, down - fly - 1), (81, c2 - down)], .85, 5, 'lead', shape=[(0, .5), (.7, 1), (1, .9)]); p.sing(fly, [57, 64, 69], c2 - fly, .6, -1, shape=[(0, .2), (1, 1)])
+    g = here(J['nalati']['hit'])
+    p.boom(c2, .9, 3); p.crash(c2, .7, 0, 1.4); p.beat(c2, 'X.xxX.xxX.x', TAIKO, .95, 4); p.beat(c2, 'x.xxx.xxx.x', fr('dum', -.2), .8, 1); p.low(c2, 38, g - c2, .9, 2); p.spic(c2, [50, None, 50, 62, 50, None, 50, 57, 50, None, 50], .95, 2)
+    p.line('fiddle', c2, [(74, .25), (76, .25), (77, .5), (81, .5), (82, g - c2 - 1.5)], .95, 6, 'lead'); p.line('horns', c2, [(62, .5), (65, .5), (69, g - c2 - 1)], .9, 2, 'brass', shape=[(0, .6), (1, 1)])
+    p.beat(g, 'X', BIG, 1.2, 8); p.boom(g, 1, 5, 38); p.stab(g, 'Dm', .3, 1, 4); p.crash(g, .8, 2, 1.2)
 
-    # === b109 the blows, 2 2 3 2 3 3 2 2 beats apart: hit, get out of the way, limp, run up, hit
-    hits = [after('blows', F['blows'][z][1]) for z in ['pine', 'crate', 'dunes', 'brass', 'sky', 'drift', 'nalati', 'moss']]
-    plan = [('Dm', 38, (62, 69, 70), 69), ('Bb', 34, (65, 69, 70), 74), ('Gm', 31, (67, 70, 72), 74), ('A', 33, (69, 73, 74), 76), ('Dm', 38, (69, 74, 76), 77), ('F', 41, (72, 76, 77), 79), ('A', 33, (73, 76, 79), 81), ('D5', 26, (74, 81, 82), 81)]
-    b0 = START['blows'] / FPB
-    for i, (ch, r, pick, top) in enumerate(plan):
-        h, k = hits[i], i / 7
-        p = part(f'blow-{i + 1}', h - 1, h + 1)  # its loudness is taken over these two beats, however long the gap is
-        last, gap = i == 7, (hits[i + 1] - h if i < 7 else 1)
-        lo = r + 12 if r < 36 else r
-        run_ = [(m, .25 if j else .5) for j, m in enumerate(pick)]
-        up = [(0, .35), (.7, .7), (.75, 1), (1, 1)]
-        p.line('horns', h - 1, run_ + [(top, .3 if not last else .7)], .9 + .1 * k, 1, 'lead', shape=up); p.line('violins', h - 1, run_ + [(top, .3 if not last else .7)], .9, -1, 'lead', 12, shape=up); p.line('trumpets', h - 1, [(None, 1), (top, .3 if not last else .7)], .75 + .25 * k, 2 + 2 * k, 'lead')
-        p.spic(h - .5, [lo + 24, lo + 12], .8 + .2 * k, 0); p.spic(h - 1, [lo, None, lo + 12, lo], .75, 0, 'celli')
-        p.beat(h - .75, 'o.x' if i < 3 else 'oxx' if i < 6 else 'xxX', TAIKO, .7 + .25 * k, 0)
-        if i > 3:
-            p.beat(h - .5, 'oxxx', fr('snare'), .45 + .35 * k, -2, .125)
-        p.boom(h, .95, 2 + 2 * k, 41 - i * .7); p.beat(h, 'X', BIG, 1.15, 9); p.crash(h, .75 + .25 * k, 2 + k, .8 if not last else 1.2); p.stab(h, ch, .28 if not last else .6, 1, 4 + k); p.low(h, lo if lo < 46 else lo - 12, .3 if not last else .6, .95, 2)
-        p.sing(h, [q + 12 for q in CH[ch][1:]], .3 if not last else .7, .8 + .2 * k, 0 + 3 * k)
-        if gap > 2.5:  # three beats: it staggers. A skipped step, low and alone
-            p.beat(h + 1, '.o..', BIG, .8, 0); p.beat(h + 1.5, 'x.', TOM, .7 + .2 * k, 0); p.pick('lute', h + 1.25, lo, .7, 0, 'low', .8)
-            p.line('violas', h + .8, [(lo + 24, 1.1)], .5, -7, shape=[(0, 0), (1, 1)], trem=11)
-        elif not last:
-            p.beat(h + .5, '.o', TOM, .6 + .2 * k, -2)
-    p = part('blow-0', b0, b0 + 1)  # cut in: one low step in the dark
-    p.beat(b0, 'X..o', BIG, .8, 2); p.line('basses', b0, [(26, 1.05)], .8, 0, 'low', shape=[(0, 1), (1, .4)]); p.line('violas', b0, [(62, 1)], .5, -4, shape=[(0, .2), (1, 1)], trem=10)
+    # === the five fights, four beats each: something comes (a beat and a half), a breath held (one), and the blow on the fourth
+    # beat. Each is another world's music, and each lands a step higher; `fight` is what leads up, `blow` the hit and its tail
+    def blow(i, h, ch, r, top, who, beats=.45):
+        k = i / 4
+        p = part(f'blow-{i + 1}', h, h + 1)
+        p.boom(h, 1, 4 + k, 40 - i); p.beat(h, 'X', BIG, 1.2, 9); p.crash(h, .8 + .2 * k, 2 + k, 1 + .5 * k); p.stab(h, ch, beats, 1, 4 + k); p.low(h, r, beats, 1, 3)
+        p.sing(h, [q + 12 for q in CH[ch][1:]], beats, .9, 1 + k)
+        for w_, up_, lv in who:
+            p.line(w_, h, [(top + up_, beats)], 1, lv, 'lead', shape=[(0, 1), (1, .6)])
+        return p
+    hits = [after('blows', F['blows'][z]['contact']) for z in FIGHTS]
+    grow, quick = [(0, .15), (1, 1)], [(0, .4), (1, 1)]
+
+    h = hits[0]; b = h - 3  # Pine Hollow: the King at a gallop, out of the last hoofbeat of the steppe. Horns and wood
+    p = part('fight-1', b, h)
+    p.beat(b, 'X.xxX.xx', TOM, .75, 2); p.beat(b, 'X...X...', BIG, .8, 2); p.beat(b, 'x.xxx.xx', fr('wood', -.3), .6, -2); p.spic(b, [38, None, 38, 41, 38, None], .8, 1, 'celli')
+    p.line('horns', b, [(50, .5), (53, .5), (56, .45)], .85, 4, 'lead', shape=quick); p.line('bones', b, [(38, 1.45)], .7, 0, 'brass', shape=grow); p.line('violins', b + 1.5, [(81, 1)], .35, -7, shape=[(0, 1), (1, .5)], trem=12)
+    p.line('horns', b + 2.5, [(62, .25), (65, .2)], .9, 3, 'lead'); p.beat(b + 2.5, 'xX', TAIKO, .8, 2)
+    p = blow(0, h, 'Dm', 38, 69, [('horns', 0, 7), ('bones', -12, 4)])
+    p.beat(h + .5, '.o', TOM, .7, 0)
+
+    h = hits[1]; b = h - 3  # Brasscap: she rises out of the canyon; one man, one guitar string, one bullet
+    p = part('fight-2', b, h)
+    for x, m, v in [(0, 57, .9), (.5, 58, .8), (.75, 57, .7), (1, 61, .9), (1.5, 64, .75)]:
+        p.pick('twang', b + x, m, v, 4, 'lead', 2.4)
+    p.line('growl', b, [(33, 1.5)], .95, 3, 'brass', shape=grow); p.line('violins', b, [(88, 1.5)], .5, -5, shape=grow, trem=10); p.line('violins', b, [(89, 1.5)], .45, -7, shape=grow, trem=11); p.beat(b, 'x..xx.', fr('clap'), .6, -2); p.beat(b, 'X.....', BIG, .8, 2)
+    p.mallet('bell', b + 1.5, 69, .5, -2); p.pick('twang', b + 2.25, 69, .6, 2, 'lead', 1)
+    p.line('trumpets', b + 2.5, [(73, .25), (76, .2)], .9, 3, 'lead'); p.beat(b + 2.5, 'oxxX', fr('snare'), .7, 0, .125)
+    p = blow(1, h, 'A', 33, 74, [('trumpets', 2, 7), ('trumpets', -10, 4), ('horns', -10, 3)])
+    for j, m in enumerate([93, 89, 85, 81, 77, 73]):  # her blades come down
+        p.mallet('glass', h + .12 + .13 * j, m, .8, -1, 'keys', .5 - .2 * j)
+
+    h = hits[2]; b = h - 3; leap = after('blows', F['blows']['sky']['leaps'])  # Sky Reach: air and voices, and a long jump
+    p = part('fight-3', b, h)
+    p.sing(b, [58, 65, 70], 1.5, .6, 2, 'choir', grow); p.line('flute', b, [(74, .5), (77, .25), (79, .25), (77, .45)], .7, 2, 'lead'); p.arp(b, [46, 53, 58, 62, 65, 70], .6, -2); p.low(b, 34, 1.5, .6, -1, grow)
+    p.beat(b + 1.5, 'x.x.', fr('dum'), .6, 0)
+    p.sing(leap, [62, 65, 70, 74], h - leap - .05, .9, 3, 'choir', grow); p.line('violins', leap, [(70, .2), (72, .2), (74, .2), (77, h - leap - .65)], .85, 3, 'lead', 12, shape=quick); p.swell(h, h - leap, .8, 0)
+    p = blow(2, h, 'Bb', 34, 77, [('trumpets', 0, 5), ('violins', 12, 6), ('horns', -12, 5)], .55)
+    p.sing(h, [77, 82], .7, 1, 4)
+
+    h = hits[3]; b = h - 3; leap = after('blows', F['blows']['drift']['leaps'])  # Driftwood: from inside the mouth. Wood, water, deep voices
+    p = part('fight-4', b, h)
+    for j, m in enumerate([41, 48, 44, 41, 47, 44]):
+        p.mallet('marimba', b + j * .25, m + 12, .8, 3, 'lead', -.2); p.mallet('marimba', b + j * .25, m + 24, .5, -3, 'lead', .3)
+    p.sing(b, [29, 36, 41], 1.5, .9, 4, 'basso', grow); p.line('bones', b, [(41, .75), (42, .7)], .8, 1, 'brass', shape=quick); p.beat(b, 'X..X..', BIG, .9, 3)
+    p.mallet('marimba', b + 1.5, 77, .5, 0, 'lead'); p.mallet('marimba', b + 1.75, 72, .4, -2, 'lead')
+    p.line('horns', leap, [(65, .25), (68, .25), (72, h - leap - .55)], .95, 4, 'lead', shape=quick); p.beat(leap, 'xxX', TAIKO, .9, 2); p.roll(leap, h - leap, 41, .2, .8, 0)
+    p = blow(3, h, 'F', 29, 79, [('horns', -14, 7), ('trumpets', -2, 6), ('bones', -26, 5)], .5)
+    p.beat(h + .06, 'X', TOM, 1, 4); p.sing(h, [29, 41], .6, 1, 5, 'basso'); p.beat(after('blows', F['blows']['drift']['bossDown']), 'X', BIG, .8, 3)
+
+    h = hits[4]; b = h - 3; leap = after('blows', F['blows']['moss']['leaps'])  # Mossgate: the smallest of them, with a light, under the biggest shadow
+    p = part('fight-5', b, h)
+    for x, m in [(0, 86), (.5, 81), (.75, 83), (1, 81), (1.5, 78), (1.75, 74)]:  # the hook, as a music box has it
+        p.mallet('musicbox', b + x, m, .6, 1, 'lead')
+    p.line('growl', b, [(26, 2.1)], .9, 2, 'brass', shape=[(0, .3), (.6, 1), (1, .2)]); p.sing(b, [38, 39], 2, .7, 0, 'basso', [(0, .4), (.7, 1), (1, .2)]); p.beat(b, '.X...X', BIG, .75, 1)
+    p.line('violas', leap, [(62, h - leap)], .7, 0, shape=grow, trem=12); p.line('violins', leap, [(69, .2), (71, .15), (73, h - leap - .4)], .9, 3, 'lead', 12, shape=quick); p.sing(leap, [57, 64, 69, 73], h - leap - .05, .9, 2, 'choir', grow)
+    p.roll(leap, h - leap, 45, .2, 1, 2); p.swell(h, h - leap + .3, 1, 2); p.beat(h - .5, 'xxXX', TAIKO, 1, 4, .125)
+    p = blow(4, h, 'D', 26, 81, [('trumpets', 0, 7), ('horns', -12, 8), ('violins', 12, 6), ('bones', -24, 6), ('horns', -7, 4)], .8)
+    p.boom(h, 1, 7, 34); p.beat(h, 'X', TAIKO, 1.2, 7); p.sing(h, [74, 78, 81, 86], .85, 1, 5); p.low(h, 38, .8, 1, 5); p.mallet('bell', h, 74, 1, 3); p.mallet('bell', h, 62, 1, 3)
 
     # === b129 the eyes: one more note with each pair
     p = part('eyes-1', 129.01, 132)

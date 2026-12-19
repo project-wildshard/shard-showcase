@@ -68,7 +68,8 @@ async function serveRoom(roomDir, cache, out, files) {
   return { server, url: `http://127.0.0.1:${server.httpServer.address().port}` };
 }
 // the games draw their noise and small differences from Math.random: seeded here, so the same files give the same film
-const page = (src) => `<!doctype html><meta charset=utf8><title>mmo</title><script>{ let s = 2027; Math.random = () => { s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }</script><script type=module src="${src}"></script>`;
+const SEEDED = `<!doctype html><meta charset=utf8><title>mmo</title><script>{ let s = 2027; Math.random = () => { s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }</script>`;
+const page = (src) => `${SEEDED}<script type=module src="${src}"></script>`;
 
 // Pine Hollow's trailer page always plays the forest under its effects, so it gets a page of its own, with the same
 // engine and the forest silent. It answers to the same call.
@@ -97,7 +98,7 @@ export async function renderKit(dirs, rooms, out, only = []) {
     for (const [room, dir] of Object.entries(dirs)) {
       if (only.length && !only.includes(room)) continue;
       const list = Object.entries(kit[room]).flatMap(([sfx, n]) => Array.from({ length: n[0] ?? n }, (_, i) => ({ sfx, i, pm: n[i + 1] ?? 1 })));
-      const files = { '/mmo/': room === 'pine' ? `<!doctype html><script type=module>${PINE}</script>` : page('/tools/media/trailer/audio.ts') };
+      const files = { '/mmo/': room === 'pine' ? `${SEEDED}<script type=module>${PINE}</script>` : page('/tools/media/trailer/audio.ts') };
       const { server, url } = await serveRoom(join(rooms, dir), join(out, `vite-${room}`), out, files);
       try {
         // one render for each sound: some engines forget a cue when they are given a later one

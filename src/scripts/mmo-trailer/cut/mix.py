@@ -13,7 +13,7 @@ import numpy as np
 import soundfile as sf
 from scipy.signal import oaconvolve, resample_poly
 from band import SR, db, eq, hall, hp, lp, peak, shelf
-from score import B, F, HERE, N, START, TIME, assemble, loud
+from score import B, F, FIGHTS, HERE, N, START, TIME, assemble, loud
 
 M = json.loads((HERE / 'mix.json').read_text())
 EDIT = json.loads((HERE / 'edit.json').read_text())
@@ -92,16 +92,16 @@ def main(work, version, voice=None):
     for a, z, go in M['gate']:
         i0, i1 = sample(START[a]), sample(START[z]) - int(.004 * SR)
         music *= np.where(t < i0, 1, np.where(t < i1, np.clip(1 - (t - i0) / (go * SR), 0, 1) ** 2, 1))[:, None]
-    blows = [START['blows'] + F['blows'][z][1] for z in ('pine', 'crate', 'dunes', 'brass', 'sky', 'drift', 'nalati', 'moss')]
+    blows = [START['blows'] + F['blows'][z]['contact'] for z in FIGHTS]
     borders = [START['border-1'] + F['border-1']['through']] + [START['lap'] + b[1] for b in F['lap']['borders'].values()]
     step = M['punch']
     for kind, hits in (('border', borders), ('blow', blows)):
         top, rest, beats = step[kind]
         for k, q in enumerate(hits):
-            i, e = sample(q), sample(hits[k + 1] if k + 1 < len(hits) else q + 72 if kind == 'border' else q + 18)
+            i, e = sample(q), sample(q + 18 if kind == 'blow' else hits[k + 1] if k + 1 < len(hits) else q + 72)  # after a blow the next fight starts anew
             u = np.arange(e - i) / SR / B / beats
             music[i:e] *= db(rest + (top - rest) * np.exp(-u * u * 1.5))[:, None]
-            music[e:e + int(.1 * SR)] *= db(np.linspace(rest, 0, int(.1 * SR)))[:, None] if k + 1 == len(hits) else 1
+            music[e:e + int(.1 * SR)] *= db(np.linspace(rest, 0, int(.1 * SR)))[:, None] if kind == 'blow' or k + 1 == len(hits) else 1
     holds = [(b * 18, n, d) for b, n, d in M['holds']['at']] + [(q, *M['holds']['border']) for q in borders] + [(q, *M['holds']['blow']) for q in blows]
     for q, beats, d in holds:  # the breath before a hit: the band drops away and the hit lands in the gap
         a, z = sample(q) - round(beats * B * SR), sample(q) - int(.006 * SR)
