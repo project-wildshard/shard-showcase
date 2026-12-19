@@ -415,7 +415,7 @@ def village(w):
     a = at('walk-in', 0)
     for k, f in enumerate(F['walk-in']['steps']):
         w.put('body', at('walk-in', f), step(('w', k), 'light', .6, .1 * (-1) ** k + .1), -33, 'field', .2)
-        w.put('light', at('walk-in', f), bar('glass', [86, 93, 90, 88, 93, 86, 95][k], .4, ('ws', k), .15, 1), -41, 'field', .5)
+        w.put('light', at('walk-in', f), bar('glass', [86, 93, 90, 88, 93, 86, 95][k % 7], .4, ('ws', k), .15, 1), -41, 'field', .5)
     for s, take, seat, lv in [(.35, 0, -.7, -36), (2.3, 1, -.5, -39), (5.4, 2, -.8, -40)]:
         w.put('beasts', a + int(s * SR), w.game('nalati-sheep_bleat', take, seat=seat, high=300), lv, 'field', .6)
     for k, s in enumerate([.7, .86, 1.0, 1.62, 1.74, 2.7, 2.83, 4.1, 4.28, 5.9, 6.05, 6.2]):
@@ -499,7 +499,7 @@ def grid(w):
     w.put('hits', a + int(up * SR), drop(int(1.6 * SR), 70, 30), -22)
     high = wind(n, 'height', 170, 1100, .7, .55) * np.interp(t, [0, up - .2, wide, dive, quick, rest, n / SR], [0, 0, .5, .55, 1.5, .7, .4])[:, None]
     w.put('place', a, high, -24)
-    for s, name, seat, lv, rate, cut in [(3.6, 'sky-whale_song', .1, -36, .9, 2.5), (5.0, 'drift-tide_rush', .6, -35, 1, 2.5), (4.3, 'dunes-singer_song', -.6, -36, 1, 2.2), (6.1, 'nalati-eagle_cry', .3, -36, 1, 1.5)]:
+    for s, name, seat, lv, rate, cut in [(2.8, 'dunes-singer_song', -.6, -36, 1, 2.0), (secs(f['near'][1]) - 1.2, 'sky-whale_song', -.5, -33, .9, 2.2), (3.9, 'drift-tide_rush', .6, -35, 1, 2.0), (secs(f['sun'][0]) - .3, 'nalati-eagle_cry', .3, -35, 1, 1.0)]:
         w.put('beasts', a + int(s * SR), w.game(name, 0, rate, seat, high=160, cut=cut), lv, 'sky', 1.2)
     for k, (z, q) in enumerate(f['waves'].items()):  # each god's colour goes over its own land: its mark again
         i, s = at('grid', q), dict(crate=-.6, pine=0, moss=.6, dunes=-.6, nalati=.6, brass=-.6, drift=.6, sky=0)[z]
@@ -507,14 +507,19 @@ def grid(w):
         w.put('light', i, pan(click(int(.15 * SR), rng('wave', z), 1500, 9000, .01, 1), s), -24, 'sky', .5)
         w.put('light', i - int(.1 * SR), whoosh(int(.8 * SR), ('wave', z), .3, 250, 3500, 0, 1.6), -31, 'sky', .5)
     c0, c1 = f['column']
-    m = int(secs(c1 - c0 + 30) * SR)
-    w.put('light', at('grid', c0), play('hum', [(0, secs(c1 - c0 + 24), 74), (0, .01, 74)], .6, 'column', [(0, .1), (.4, 1), (1, .1)]), -27, 'sky', .8)
+    h0, h1 = f['beam']  # the beam over the village is what the eye follows: one held note, its fifth when it stands, until it goes
+    long, up1, down = secs(h1 - c0), (c1 - c0) / (h1 - c0), (h0 - c0) / (h1 - c0)
+    for note, lv, shape in ((74, -25, [(0, .1), (up1, 1), (down, .8), (1, 0)]), (81, -29, [(0, 0), (up1, .2), (up1 + .1, 1), (down, .8), (1, 0)])):
+        w.put('light', at('grid', c0), play('hum', [(0, long, note)], .6, ('column', note), shape), lv, 'sky', .8)
+    b0, b1 = f['borderLight']  # the first border, far ahead
+    w.put('light', at('grid', b0), play('hum', [(0, secs(b1 - b0) + .5, 69 + 12)], .4, 'ahead', [(0, 0), (.8, 1), (1, .3)]), -33, 'sky', .9)
+    w.put('beasts', at('grid', f['sun'][0]), pan(lark(int(secs(f['sun'][1] - f['sun'][0] + 8) * SR), 9), -.4), -34, 'field', .7)  # down again, in the sun
     r0, r1 = f['race']
     w.put('light', at('grid', r0), whoosh(int(secs(r1 - r0) * SR), 'race', .4, 400, 6000, 0, 1.4), -26, 'sky', .5)
     w.put('moves', a + int((quick - 1.0) * SR), whoosh(int(1.9 * SR), 'dive', .53, 120, 5200, 0, 2.4), -16, 'sky', .3)
     for k, q in enumerate(f['near']):
         m = int(.55 * SR)
-        w.put('moves', at('grid', q) - int(.5 * m), whoosh(m, ('near', k), .5, 200, 6000, [-1, 1][k % 2], 3), -17, 'sky', .3)
+        w.put('moves', at('grid', q) - int(.5 * m), whoosh(m, ('near', k), .5, 200, 6000, [1, -1][k % 2], 3), [-20, -15][k % 2], 'sky', .3)
 
 
 COLOUR = dict(  # what each world puts on the crossing
@@ -691,7 +696,7 @@ def still(w):
     """the music is gone: wind, a small rider getting her breath back, and something goes over"""
     f = F['breath']
     B_ = lambda q: at('breath', q)
-    n = at('blows', 0) - B_(0)
+    n = at('play', 0) - B_(0)
     t = np.arange(n) / SR
     s0, s1 = (secs(q) for q in f['shadow'])
     x = wind(n, 'after', 260, 1300, .8, .55) + grains(n, 'after', 180, 2600, 8500, .0022) * .5
@@ -712,7 +717,7 @@ def still(w):
         w.put('body', B_(q), w.game('moss-barrel_bump', k % 2, 1.1), -25 - k, 'field', .3, 'the boar shies')
         w.put('body', B_(q), w.game('moss-step_grass', 5 + k), -27, 'field', .3)
     q0, q1 = B_(f['shadow'][0]), B_(f['shadow'][1])
-    m = at('blows', 0) - q0
+    m = at('play', 0) - q0
     u = np.linspace(0, 1, m)
     low = (lp(noise(m, 'shadow'), 85, 3) * 4 + bp(noise(m, 'shadow2'), 70, 300, 1) * .6) * (1 + .5 * np.sin(2 * np.pi * u * 2.2 - 1))[:, None]
     w.put('moves', q0, low * (u ** 1.8 * np.clip((1 - u) * 30, 0, 1))[:, None], -17)
