@@ -21,7 +21,7 @@ const cel=`
 export const lookPipelines=[
  {name:'Urban banded diffuse / enamel specular',model:urban,tone:T.AgXToneMapping,ev:1.15,ao:.61,env:.10,rough:(m)=>m.metalness>.1?Math.min(.56,m.roughness):m.roughness},
  {name:'Crafted continuous PBR / grounded contact',model:null,tone:T.ACESFilmicToneMapping,ev:1.15,ao:.88,env:.32},
- {name:'Lavender wrapped diffuse / highlight bloom',model:airy,tone:T.AgXToneMapping,ev:1.36,ao:.24,env:.20,bloom:[.16,.55,.82]},
+ {name:'Lavender wrapped diffuse / highlight bloom',model:airy,tone:T.AgXToneMapping,ev:1.21,ao:.28,env:.16,bloom:[.105,.59,1.12]},
  {name:'Cobalt gamut / hard cel bands / drawn edges',model:cel,tone:T.NeutralToneMapping,ev:1.19,ao:0,env:0,ink:true}
 ];
 

@@ -17,14 +17,14 @@ export function buildStyle(T,ctx){
  const B=(name,x,y,z,w,h,d,m,rx=0,ry=0,rz=0)=>batch(name,boxG,x,y,z,w,h,d,m,rx,ry,rz);
  const petalG=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute([0,-1,0,-.63,-.46,0,-.82,.2,0,-.51,.63,0,0,1,0,.51,.63,0,.82,.2,0,.63,-.46,0,0,.03,.32],3)).setIndex([8,1,0,8,2,1,8,3,2,8,4,3,8,5,4,8,6,5,8,7,6,8,0,7]);petalG.computeVertexNormals();
  const mat={
-  land:M('Tea green hillside earth',0x6d9673,{emissive:0x263e37,emissiveIntensity:.37}), sil:M('Muted blue cedar in distance',0x748ba4),
-  edge:M('Pale concrete coping',0xc4c5c6,{emissive:0x535c69,emissiveIntensity:.34}), wall:M('Lavender-grey retaining masonry',0xaab7b8,{emissive:0x546477,emissiveIntensity:.34}),
+  land:M('Tea green hillside earth',0x648952,{emissive:0x263e37,emissiveIntensity:.14}), sil:M('Muted blue cedar in distance',0x748ba4),
+  edge:M('Pale concrete coping',0xc4c5c6,{emissive:0x535c69,emissiveIntensity:.34}), wall:M('Lavender-grey retaining masonry',0x8e9ca2,{emissive:0x546477,emissiveIntensity:.13}),
   plaster:[M('Peach chalk plaster',0xe6ccc0),M('Parchment limewash',0xe8dfca),M('Lilac limewash',0xc8bfd0)],
-  roof:[M('Blue glazed roof ceramic',0x525d8d,{roughness:.58}),M('Wisteria glazed roof ceramic',0x686d98,{roughness:.61}),M('Deep indigo roof underlay',0x414b71)],
+  roof:[M('Blue glazed roof ceramic',0x394c76,{roughness:.74}),M('Wisteria glazed roof ceramic',0x57658d,{roughness:.75}),M('Deep indigo roof underlay',0x414b71)],
   frame:M('Mauve-painted window casing',0x88849e), glass:M('Dust blue window reflections',0x829bb9,{roughness:.39}),
-  shadow:M('Veranda timber slats',0x737180), cedar:M('Grey cedar branches',0x786b6c), line:M('Desaturated sky wire',0x687587),
-  ivy:M('Individual modeled ivy and crown leaves',0xffffff,{side:T.DoubleSide,emissive:0x486542,emissiveIntensity:.24}),
-  blooms:M('Wisteria blossoms | per-cluster dye',0xffffff,{emissive:0x857199,emissiveIntensity:.16}), leaves:M('Sap green lobe | per-cluster dye',0xffffff,{emissive:0x577c54,emissiveIntensity:.33}),
+  shadow:M('Veranda timber slats',0x737180), cedar:M('Grey cedar branches',0x514454), line:M('Desaturated sky wire',0x687587),
+  ivy:M('Individual modeled ivy and crown leaves',0xffffff,{side:T.DoubleSide,emissive:0x486542,emissiveIntensity:.09}),
+  blooms:M('Wisteria blossoms | per-cluster dye',0xffffff,{emissive:0x857199,emissiveIntensity:.16}), leaves:M('Sap green lobe | per-cluster dye',0xffffff,{emissive:0x427646,emissiveIntensity:.11}),
   cloud:M('Blush cloud body',0xf6ebe9,{roughness:1,emissive:0xd4dbee,emissiveIntensity:.52}),
   cloudShade:M('Lilac underside of cloud',0xd6dbea,{emissive:0x96a5d1,emissiveIntensity:.44})
  };
@@ -51,8 +51,8 @@ export function buildStyle(T,ctx){
   o.name=name;o.receiveShadow=true;parent.add(o);return o;
  }
  const seed=(a,b=0)=>{const f=Math.sin(a*75.477+b*36.159+13.27)*41358.125;return f-Math.floor(f);};
- const pCount=[0x719263,0x8fa767,0x9ab66e,0xaabf7e,0x6b8b73,0x587c75,0x82a586,0x749795];
- const wCount=[0x9c80ba,0xb694c8,0xd6afe4,0xbfaae3,0xe9cdec,0xd6c7ee];
+ const pCount=[0x4f7641,0x739743,0x8bb456,0x9eb859,0x517e59,0x3c6958,0x69a56c,0x5b8766];
+ const wCount=[0x7452a1,0xab7ec4,0xc39dd8,0x9f8ad0,0xe7bbdd,0xd0b7ee];
  function tree(x,z,y,sz,q,n,flower=false){
   tube(group,'Leaning deciduous trunk',[[x,y,z],[x+.11*sz,y+.6*sz,z-.14*sz],[x-.05*sz,y+1.41*sz,z],[x+.24*sz,y+1.78*sz,z-.18*sz]],.052*sz,mat.cedar);
   const forks=[];
@@ -200,14 +200,45 @@ export function buildStyle(T,ctx){
  tree(8.8,-12.40,-.36,1.74,32,27,false);
  tree(5,-16.2,1.06,1.92,39,25,false);
  tree(-5.89,-18.56,1.72,1.89,48,22,false);
- for(let i=0;i<56;i++){
-  const x=-25+seed(i,37)*54,y=2.6+seed(i,83)*2.15,z=-24-seed(i,63)*10,sz=.8+seed(i,18)*1.30;
-  for(let j=0;j<8;j++){
-   const a=j*2.399963, r=.22+seed(j,i)*.51, h=.33+seed(i,j+23)*.42;
-   batch('Layers of muted ridge foliage',leafPuffG,x+sz*r*Math.cos(a),y+sz*h,z+sz*r*Math.sin(a),sz*(.31+seed(i,j)*.22),sz*(.18+.29*h),sz*.40,mat.leaves,.10*i,a,.22*Math.sin(j),pCount[(i+j)%pCount.length]);
+ // Uneven cedar and deciduous crowns form a wooded rise behind the
+ // masonry. Three separately modeled slopes create genuine near/far parallax.
+ const ridgeColor=[0x7f9a9e,0x65918b,0x4d7866];
+ for(let k=0;k<3;k++){
+  const z0=-64+14*k, baseY=2.15-.48*k;
+  const verts=[], colors=[], ids=[], cols=46, bands=9;
+  const ink=new T.Color();
+  for(let j=0;j<=bands;j++)for(let i=0;i<=cols;i++){
+   const x=(i/cols-.5)*(99-12*k),t=j/bands;
+   const height=3.78+.53*k+2.2*Math.sin(x*.12+k)+.95*Math.sin(x*.29+k*.9)+Math.exp(-((x-8+16*k)**2)/160)*2.7;
+   const y=baseY+height*Math.sin(Math.PI*t)**.79+.16*seed(i,j);
+   verts.push(x,y,z0+(t-.5)*19);
+   ink.set(ridgeColor[k]).multiplyScalar(.88+seed(i,j+61)*.21);
+   colors.push(ink.r,ink.g,ink.b);
+   if(j>0&&i>0){
+    const c=j*(cols+1)+i;
+    ids.push(c-cols-2,c-1,c,c-cols-2,c,c-cols-1);
+   }
+  }
+  const g=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(verts,3)).setAttribute('color',new T.Float32BufferAttribute(colors,3));
+  g.setIndex(ids);g.computeVertexNormals();
+  const earth=new T.Mesh(g,M('Atmospheric ridge diffuse',0xffffff,{vertexColors:true,side:T.DoubleSide,roughness:1}));
+  earth.name='Sculpted ridge behind terraced lanes';group.add(earth);
+  if(k===0)continue;
+  for(let i=0;i<107;i++){
+   const x=(seed(i,k+42)-.5)*(87-12*k),t=.37+.54*seed(i,k+86);
+   const height=3.78+.53*k+2.2*Math.sin(x*.12+k)+.95*Math.sin(x*.29+k*.9)+Math.exp(-((x-8+16*k)**2)/160)*2.7;
+   const y=baseY+height*Math.sin(Math.PI*t)**.79,z=z0+(t-.5)*19;
+   const width=.61+.91*seed(i,k+11), tall=.90+1.31*seed(i,k+25);
+   for(let j=0;j<6;j++){
+    const a=j*2.399963, b=1-j*.13;
+    batch('Layered cedar silhouette on ridge',leafPuffG,x+Math.cos(a)*width*.38*b,y+tall*(.19+j*.14),z+Math.sin(a)*width*.28*b,width*b,tall*.29,width*.78*b,mat.leaves,0,a,.1*Math.cos(a),pCount[(i+2*j+k)%pCount.length]);
+   }
   }
  }
- const ridge=new T.Mesh(new T.IcosahedronGeometry(1,3),mat.sil);ridge.scale.set(33,9,10);ridge.position.set(0,-.4,-42);group.add(ridge);
+ // Lower flowering trees frame the view rather than fill the open panes.
+ tree(-3.3,-5.6,-2.49,1.32,34,22,true);
+ tree(5.9,-11.15,-.47,1.65,35,25,false);
+ tree(-3.9,-13.74,-.12,1.64,31,25,false);
  // Smooth-union field of elliptical volume lobes, surfaced with marching
  // tetrahedra. Unlike overlapping spheres it has a single continuous skin.
  const cloudPuffy=M('Pearlescent cloud volume surface',0xffffff,{vertexColors:true,emissive:0xbccce7,emissiveIntensity:.32});
@@ -262,7 +293,7 @@ export function buildStyle(T,ctx){
   const geo=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(pos,3)).setAttribute('normal',new T.Float32BufferAttribute(normal,3)).setAttribute('color',new T.Float32BufferAttribute(clr,3));
   const o=new T.Mesh(geo,cloudPuffy);o.name='Continuous sculpted cloud bank';o.position.set(x0,y0,z0);group.add(o);
  }
- for(let i=0;i<4;i++)cloud(61+i,-14+i*8.7,7.8+(i%2)*1.68,-29-i*2.1);
+ for(let i=0;i<4;i++)cloud(61+i,-14+i*8.7,9+(i%2)*1.68,-29-i*2.1);
  for(const [x,z,b] of [[-.40,-8,-2.35],[4.4,-16,-.25],[-7.8,-18,.3]]){
   batch('Slim neighborhood telegraph pole',roofTileG,x,b+2.23,z,.074,4.46,.073,mat.frame,0,0,.027);
   B('Offset pole crossbar',x,b+4.12,z,.91,.058,.093,mat.shadow,0,.16);
@@ -296,5 +327,5 @@ export function buildStyle(T,ctx){
   tube(accent,'Thin dried sprig',[[0,.104,0],[x*.35,.185,z*.55],[x,y,z]],.0024,dry,9);
   for(let j=0;j<3;j++)shape(accent,'Small preserved flower head',new T.IcosahedronGeometry(.0075+(j%3)*.0012,1),j%2?violet:petal,x+.013*Math.cos(j*2.399),y-j*.012,z+.011*Math.sin(j*2.399));
  }
- return {sun:[-5.2,4.1,-9.5],sunColor:0xffca9d,sunPower:3.20,sky:0x9fbef1,haze:0xb9b8dc,fill:0xb4a2ee,contrast:.36};
+ return {sun:[-5.2,4.1,-9.5],sunColor:0xffca9d,sunPower:3.20,sky:0x7fa9ed,haze:0xa6bada,fill:0xb4a2ee,contrast:.36};
 }

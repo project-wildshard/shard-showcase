@@ -54,9 +54,9 @@ function make(n){
  if(n===0)exterior.position.y-=.31;
  buildStudyLayout(T,room,palette,n);
  lightMaterials(room,exterior,n);
- addMorningDepth(T,sc,room,n,l.haze??0xb9cde4,[0x2b77c5,0x3d93da,0x7899df,0x176fd8][n]);
+ addMorningDepth(T,sc,room,n,l.haze??0xb9cde4,[0x2b77c5,0x3d93da,0x5088db,0x176fd8][n]);
  sc.environment=env.texture;sc.environmentIntensity=lookPipelines[n].env;
- sc.background=new T.Color(l.sky??0x85b5e8);sc.fog=new T.FogExp2(l.haze??0xb7ccdf,[.011,.010,.013,.0075][n]);
+ sc.background=new T.Color(l.sky??0x85b5e8);sc.fog=new T.FogExp2(l.haze??0xb7ccdf,[.011,.010,.0117,.0075][n]);
  // Shoot a distinct sunrise through each real opening. Sideward in the
  // indigo opening, into the desk in the oak room, softer on the lilac
  // bedding, and sharply across the floorboards in cobalt.
