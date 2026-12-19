@@ -99,25 +99,68 @@ export function buildStudyLayout(T, room, p, i){
  b('Balcony apron',3.75,.10,.83,0,.09,-2.74,mat(p.haze??0x8d8170));
  for(const y of [.73,.98])b('Balcony powder-coated horizontal rail',3.69,.036,.043,0,y,-3.03,rail);
  for(let z=0;z<19;z++)b('Balcony rail vertical',.024,.49,.024,-1.80+.20*z,.70,-3.03,rail);
- // Sculpt the curtains independently of the window texture; they drape in 3D.
- const fabric=texture('cloth',128),curtainMat=mat(p.curtain,.99,{map:fabric,side:T.DoubleSide});
- const sheerMat=mat(p.sheer,.98,{map:fabric,side:T.DoubleSide,transparent:true,opacity:i===2?.57:.72,depthWrite:false});
- post('Curtain rod',[-1.97,2.456,-2.054],[1.97,2.456,-2.054],.015,rail);
- for(const side of [-1,1])for(const isSheer of [false,true]){
-  const m=isSheer?sheerMat:curtainMat,N=52,M=34;
-  const ps=[],us=[],ix=[];
+ // Cut four different curtain patterns and shape their gathered fullness.
+ // Linings, tapes and hems are kept in world space, not drawn onto glass.
+ const fabric=texture('cloth',128);
+ const curtainMat=mat(p.curtain,[.94,.97,.91,.95][i],{map:fabric,bumpMap:fabric,bumpScale:[.001,.0018,.0007,.0009][i],vertexColors:true,side:T.DoubleSide});
+ const sheerMat=mat(p.sheer,.94,{map:fabric,side:T.DoubleSide,transparent:true,opacity:[.59,.66,.47,.58][i],depthWrite:false,emissive:p.sheer,emissiveIntensity:.17,vertexColors:true});
+ const rodMat=i===1?mat(0x655042,.61,{metalness:.32}):i===2?mat(0x99827b,.54,{metalness:.34}):rail;
+ post('Curtain rod',[-1.98,2.462,-2.054],[1.98,2.462,-2.054],i===1?.018:.014,rodMat);
+ for(const side of [-1,1]){
+  const cap=solid('Curtain rod shaped finial',new T.SphereGeometry(i===1?.028:.022,16,10),rodMat,side*1.989,2.462,-2.054);cap.scale.x=i===2?1.46:1.12;
+ }
+ function coverPoint(side,sheer,u,v){
+  const z0=sheer?-2.113:-2.055;
+  const cycles=sheer?[4.3,4,3.5,4.4][i]:[5.4,4.1,4.7,5.2][i];
+  const phase=2*Math.PI*u*cycles+.32*Math.sin(v*3.45)+.21*Math.sin(u*17+side)+side*.12;
+  let fold=Math.sin(phase);
+  if(i===3&&!sheer)fold=Math.asin(.96*fold)*.73;
+  const swing=Math.sin(Math.PI*v),weight=v*v;
+  const pinch=i===2&&!sheer?Math.exp(-((v-.70)**2)/.039):0;
+  const start=sheer?[1.34,1.35,1.35,1.36][i]:[1.85,1.86,1.85,1.86][i];
+  const width=sheer?[.34,.31,.30,.32][i]:[.54,.53,.55,.49][i];
+  const spread=sheer?[-.005,.022,.013,-.006][i]:[.012,.037,.022,.008][i];
+  const x0=start-u*width+spread*weight+.019*Math.sin(u*10+side)*swing;
+  const x=(x0*(1-.30*pinch)+1.585*.30*pinch)+.013*fold*swing;
+  const hem=[.014,.024,.020,.012][i]*weight*weight*Math.sin(9*u+side)+.008*fold*weight;
+  const y=2.430-v*(1.48+(sheer?.005:.002))+hem;
+  const depth=sheer?[.024,.026,.021,.023][i]:[.038,.050,.047,.046][i];
+  const z=z0+depth*fold*(1+.21*weight-.28*pinch)+[.008,.023,.029,.009][i]*swing;
+  return [side*x,y,z];
+ }
+ const dye=new T.Color();
+ const smooth=(a,b,x)=>T.MathUtils.smoothstep(x,a,b);
+ for(const side of [-1,1])for(const sheer of [false,true]){
+  const mat0=sheer?sheerMat:curtainMat,N=70,M=60,ps=[],us=[],ix=[],rgb=[];
   for(let a=0;a<=N;a++)for(let q=0;q<=M;q++){
-   const u=a/N,v=q/M,z0=isSheer?-2.115:-2.065;
-   const xo=(isSheer?1.30:1.81)-u*(isSheer?.29:.49);
-   const wave=Math.sin(u*Math.PI*(isSheer?8:12)+Math.sin(v*3.6)*.26),fall=Math.sin(v*Math.PI);
-   ps.push(side*(xo+.019*v*v+.018*wave*fall),2.427-v*(1.49+.005*wave+.006*Math.sin(u*7+side)),z0+wave*(isSheer?.022:.045)*(1+.32*v)+.017*fall);
-   us.push(u,v);
+   const u=a/N,v=q/M;
+   ps.push(...coverPoint(side,sheer,u,v));us.push(u,v);
+   const stroke=(x,c,w)=>1-smooth(w,w*1.65,Math.abs(x-c));
+   const hem=stroke(v,.975,.008), fleck=.055*(hash(a,Math.floor(q/4))-0.5);
+   dye.setScalar(.963+fleck);
+   if(sheer){const yarn=stroke((u*9)%1,.58,.085);dye.multiplyScalar(.96-.14*yarn-.08*hem);}
+   else if(i===0){const band=stroke(v,.884,.017)+stroke(v,.932,.010);dye.lerp(new T.Color(1,.71,.50),Math.min(1,band)*.71).multiplyScalar(1+band*.89);}
+   else if(i===1){const thread=stroke((u*16)%1,.50,.10);dye.multiplyScalar(.91+.19*thread+.06*hem);}
+   else if(i===2){const stems=stroke((u*3.2+Math.sin(v*6+side)*.21)%1,.48,.030)*(1-smooth(.74,.97,v));dye.lerp(new T.Color(.78,.87,1),.53*stems).multiplyScalar(1+.16*stems);}
+   else{const band=stroke(v,.950,.021);dye.multiplyScalar(1+.27*band);}
+   rgb.push(...dye.toArray());
    if(a<N&&q<M){const f=a*(M+1)+q;ix.push(f,f+1,f+M+1,f+1,f+M+2,f+M+1);}
   }
-  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(ps,3));g.setAttribute('uv',new T.Float32BufferAttribute(us,2));g.setIndex(ix);g.computeVertexNormals();
-  const c=solid(isSheer?'Warm translucent voile':'Sculpted heavy curtain',g,m,0,0,0);c.castShadow=!isSheer;
-  if(!isSheer)for(let j=0;j<5;j++){
-   const ring=solid('Curtain rod ring',new T.TorusGeometry(.022,.003,6,14),rail,side*(1.34+j*.104),2.441,-2.056);ring.rotation.y=Math.PI/2;
+  const g=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(ps,3)).setAttribute('uv',new T.Float32BufferAttribute(us,2)).setAttribute('color',new T.Float32BufferAttribute(rgb,3)).setIndex(ix);g.computeVertexNormals();
+  const c=solid(sheer?'Translucent folded lining':['Graphic indigo drape','Deep folded teal linen','Gathered lavender cotton','Straight cobalt box pleats'][i],g,mat0,0,0,0);c.castShadow=!sheer;
+  if(!sheer){
+   const tone=new T.Color(p.curtain).multiplyScalar(i===1?.76:1.10),edgeMat=mat(tone,.95);
+   const hem=(f,name,r)=>{const ps=Array.from({length:55},(_,j)=>vec(...f(j/54)));return solid(name,new T.TubeGeometry(new T.CatmullRomCurve3(ps),54,r,5),edgeMat,0,0,0);};
+   hem(u=>coverPoint(side,false,u,1),'Weighted folded lower hem',i===1?.006:.004);
+   hem(v=>coverPoint(side,false,1,v),'Turned inner curtain edge',.004);
+   for(let j=0;j<(i===1?6:5);j++){
+    const u=j/(i===1?5:4),[x,y,z]=coverPoint(side,false,u,0);
+    if(i===3)b('Curtain carrier beneath slim rail',.020,.036,.013,x,2.452,z,rodMat,room,.003);
+    else{
+     const ring=solid('Decorative curtain ring',new T.TorusGeometry(i===1?.021:.018,.003,6,16),rodMat,x,2.451,-2.054);ring.rotation.y=Math.PI/2;
+     b('Folded curtain hanging tab',.018,.032,.010,x,y+.007,z,edgeMat,room,.003);
+    }
+   }
   }
  }
  const bed=buildBed(T,room,{rug:false,style:i,colors:p.bedColors??[p.duvet,p.wood]});
