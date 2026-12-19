@@ -40,6 +40,7 @@
     if (state.want.bare) return;
     const e = cam.matrixWorld.elements, p = cfg.feet(), mid = (p.x - e[12]) * -e[8] + (p.z - e[14]) * -e[10]; f.off = mid;
     const hid = []; for (const h of cfg.hero()) if (h) h.traverse((o) => { if ((o.isMesh || o.isLine || o.isPoints || o.isSprite) && (o.layers.mask & 1)) { o.layers.disable(0); hid.push(o); } });
+    cfg.scene().traverse((o) => { const m = Array.isArray(o.material) ? o.material[0] : o.material; if (m && (o.isPoints || o.isSprite || m.depthWrite === false || m.depthTest === false) && (o.layers.mask & 1)) { o.layers.disable(0); hid.push(o); } }); // skies, motes, glows and haze have no place of their own
     draw(flat, 5, false); const b = read(flat, 'far').slice(); for (const o of hid) o.layers.enable(0);
     draw(flat, 5, true); const a = read(flat, 'near');
     for (let i = 0; i < b.length; i += 4) { const v = a[i] * 256 + a[i + 1]; b[i + 2] = v ? Math.max(1, Math.min(255, Math.round((2 ** (v / 65535 * 12) - 1 - mid + 2) / 4 * 254 + 1))) : 0; b[i + 3] = 255; }

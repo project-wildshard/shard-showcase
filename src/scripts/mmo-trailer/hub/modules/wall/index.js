@@ -25,7 +25,7 @@ vec2 hubSway(vec3 root,float ph){
   float shiver=sin(t*21.+ph*6.28+a*2.)*.10;
   vec2 push=out2*(gust+shiver)*(1.25*exp(-a/2.2)+.5*exp(-a/7.5));
   float far=length(vec2(d,u)), ring=uWallPush.y*7.5; vec2 from=normalize(r+1e-4);
-  push+=from*uWallPush.z*exp(-pow((far-ring)/.8,2.))*1.5/(1.+ring*.12);
+  push+=from*uWallPush.z*exp(-pow((far-ring)/.9,2.))*2.2/(1.+ring*.12);
   return hubSwayFree(root,ph)*(1.-.5*exp(-a/4.))+push*uWallPush.x; }
 `;
     if (o.speed) { // the land's clock is the runner's

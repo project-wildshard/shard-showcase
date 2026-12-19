@@ -58,7 +58,7 @@ uniform vec2 uRes,uTan; uniform mat3 uQ; uniform vec3 uEye[SUB]; // x: along the
 uniform sampler2D tBack[N],tBackZ[N],tBody[N],tBodyZ[N],tNormal,tSoft;
 uniform float uBodyZ[N],uBodyOn[N],uSpirit[N],uSelf[N],uMix[N]; uniform int uZKind[N]; uniform vec3 uHaze[N]; uniform float uClear[N],uSunHere[N],uGround[N]; uniform vec3 uGain[N];
 uniform float uWall[W],uPower[W],uHeight[W],uTouch[W],uGlowing[W]; uniform vec3 uTint[W]; // where it stands, how bright, how tall, seconds since it was touched
-uniform vec3 uHero,uSun,uSunCol; uniform float uTime,uHeroLit,uFall; uniform vec2 uHeart; uniform float uTall;
+uniform vec3 uHero,uSun,uSunCol; uniform float uTime,uHeroLit,uFall,uDim[W]; uniform vec2 uHeart,uHeartAt; uniform float uTall;
 layout(location=0) out vec4 oBase; layout(location=1) out vec4 oGlow;
 
 // worlds with no picture of their own, for the strip between two walls: 2 a causeway of stone in mist, 3 only air and light
@@ -77,7 +77,7 @@ float bodyZ(int i,vec2 p){ float b=0.; ${Array.from({ length: worlds }, (_, i) =
 // ---- the skin of a wall. q: metres along it and up; n: how squarely it is seen
 float edgeOf(int k,vec2 q){ return uHeight[k]*(.86+.22*fbm(vec2(q.x*.16+uTime*.05,uTime*.11+float(k)*9.))); }
 float cover(int k,vec2 q){ float top=edgeOf(k,q); return smoothstep(top,top*.62,q.y+.9*fbm(vec2(q.x*.5,q.y*.35-uTime*.4))); }
-vec2 ring(int k,vec2 q,out float h){ h=0.; float t=uTouch[k]; if(t<=0.) return vec2(0.); vec2 d=q-vec2(uHero.z,1.12); float r=length(d)+1e-4, s=0.;
+vec2 ring(int k,vec2 q,out float h){ h=0.; float t=uTouch[k]; if(t<=0.) return vec2(0.); vec2 d=q-uHeartAt; float r=length(d)+1e-4, s=0.;
   for(int i=0;i<3;i++){ float a=t-float(i)*.16; if(a<=0.) continue; float x=r-a*(3.4-.35*float(i)), w=.13+.16*a, e=exp(-x*x/(w*w))*exp(-a*1.5)*(1.-.22*float(i))/(1.+.22*r); h+=e; s+=-2.*x/w*e; }
   float tremble=exp(-t*2.6)*exp(-r*1.2); s+=sin(r*26.-t*38.)*tremble*.7; h+=tremble*.12*(1.+sin(r*26.-t*38.)); return d/r*s; }
 vec3 skin(int k,vec2 q,float n,float h,float y){
@@ -85,20 +85,20 @@ vec3 skin(int k,vec2 q,float n,float h,float y){
   float thread=pow(noise(vec2(q.x*2.3+.5*noise(vec2(q.y*.4,slow*2.)),q.y*.10-slow*2.6)),3.)*1.5+pow(noise(vec2(q.x*7.+q.y*.12,q.y*.22-slow*5.)),5.)*1.6;
   float veil=.16+.5*fbm(vec2(q.x*.32+slow,q.y*.16-slow*1.7)), foot=exp(-max(up,0.)/.13)*2.6+exp(-max(up,0.)/.75)*.55;
   float thin=min(1./max(n,.06),5.); // a thin sheet is brighter along its edge
-  vec3 c=uTint[k]*(veil*.012+thread*.034)*thin+mix(uTint[k],vec3(.86,1.,1.),.6)*foot*min(thin,2.)*.13;
+  vec3 c=uTint[k]*(veil*.012+thread*.030)*thin+mix(uTint[k],vec3(.86,1.,1.),.6)*foot*min(thin,2.)*.13;
   return c*uPower[k]*(1.+h*2.)+mix(uTint[k],vec3(1.,.93,.78),.55)*h*.42*uPower[k]; }
 
 // ---- what the neighbours and the runner do to the light in a world. P: the place; sd: metres past the last wall
 vec3 sunThrough(int k,vec3 P,float d){ // sun from the world before, in through the wall as through a window
   float at=P.y+uSun.y/max(-uSun.x,.05)*d, side=P.z+uSun.z/max(-uSun.x,.05)*d; float leaf=smoothstep(.30,.62,fbm(vec2(side*.55,at*.5)+3.7));
-  return uSunCol*smoothstep(uHeight[k]*.95,uHeight[k]*.6,at)*mix(.35,1.,leaf)*smoothstep(-.02,.2,d); }
+  return uSunCol*smoothstep(uHeight[k]*.95,uHeight[k]*.6,at)*mix(.35,1.,leaf)*smoothstep(-.05,.02,d); }
 float shadeOf(vec3 P){ // the runner's shadow: from the place toward the sun, to the upright plane the runner is in
   vec3 to=uHero-P; vec3 f=normalize(vec3(uEye[0].x-uHero.x,0.,uEye[0].z-uHero.z)); float t=dot(to,f)/dot(uSun,f); if(t<=.02||t>6.) return 0.; vec3 X=P+uSun*t-uEye[0]; vec3 v=transpose(uQ)*X; if(v.z>-.1) return 0.;
   vec2 p=vec2(v.x/-v.z/uTan.x,v.y/-v.z/uTan.y)*vec2(.5,-.5)+.5; if(min(p.x,p.y)<0.||max(p.x,p.y)>1.) return 0.; return texture(tSoft,p).g*smoothstep(6.,1.5,t); }
 vec3 relight(int i,vec3 c,vec3 P,bool ground){
   c*=uGain[i]; if(length(P)>900.) return c; vec3 add=vec3(0.), mul=vec3(1.);
-  if(i<N-1&&i<W){ float d=uWall[i]-P.x; if(d>-.3){ d=max(d,0.); float dim=exp(-d/3.4)*.62+exp(-d/9.)*.16; mul*=mix(vec3(1.),vec3(.30,.42,.47),clamp(dim,0.,1.)*uPower[i]); add+=mix(uTint[i],vec3(.7,.85,.9),.45)*(exp(-d/.5)*.34+exp(-d/2.4)*.10)*exp(-max(P.y,0.)/4.)*uPower[i]*(.8+.4*noise(vec2(P.z*1.3,uTime*1.3))); } } // the next world's dark and its cold light
-  if(i>0){ float d=P.x-uWall[i-1]; if(d>-.3){ d=max(d,0.); add+=sunThrough(i-1,P,d)*uSunHere[i]; add+=uTint[i-1]*(exp(-d/.5)*.35+exp(-d/2.)*.08)*exp(-max(P.y,0.)/4.)*uPower[i-1]; } }
+  if(i<N-1&&i<W){ float d=uWall[i]-P.x; if(d>-.3){ d=max(d,0.); float dim=exp(-d/3.4)*.62+exp(-d/9.)*.16; mul*=mix(vec3(1.),vec3(.36,.42,.43),clamp(dim*uDim[i],0.,1.)); add+=mix(uTint[i],vec3(.7,.85,.9),.45)*(exp(-d/.07)*1.1+exp(-d/.5)*.26+exp(-d/2.4)*.05)*exp(-max(P.y,0.)/4.)*uPower[i]*(.8+.4*noise(vec2(P.z*1.3,uTime*1.3))); } } // the next world's dark and its cold light
+  if(i>0){ float d=P.x-uWall[i-1]; if(d>-.3){ d=max(d,0.); add+=sunThrough(i-1,P,d)*uSunHere[i]; add+=uTint[i-1]*(exp(-d/.07)*1.6+exp(-d/.5)*.30+exp(-d/2.)*.06)*exp(-max(P.y,0.)/4.)*uPower[i-1]; } }
   if(ground){ float s=shadeOf(P)*(i==0||uSunHere[i]>0.?1.:0.); float on=uSpirit[i]>.5?.34:1.; if(i==0) mul*=mix(vec3(1.),vec3(.42,.5,.66),s*on*.8); else add*=1.-s*.9; }
   vec3 r=P-uHero; float near=dot(r.xz,r.xz); if(ground){ float pool=(exp(-near/.35)*.55+exp(-near/2.2)*.28)*exp(-max(r.y,0.)*1.2)*uHeroLit; add+=mix(vec3(.52,.8,1.),vec3(1.,.62,.28),.45)*pool*(uSpirit[i]>.5?1.:.4); }
   float l=dot(c,vec3(.3,.6,.1)); return c*mul+(c*.8+l*.2)*add*2.2; }
@@ -128,7 +128,7 @@ void main(){
     }
     // where the body meets a wall: the skin catches on it
     for(int k=0;k<W;k++){ float zh=uBodyZ[min(k,N-1)], m=texture(tSoft,uv).r; vec4 q0=body(min(k,N-1),uv); if(q0.a>.2) zh=bodyZ(min(k,N-1),uv); float d=C.x+D.x*zh-uWall[k]; float on=uGlowing[k]; if(on<=0.) continue;
-      float line=q0.a*(exp(-d*d/(.011*.011))*2.4+exp(-d*d/(.05*.05))*.75), halo=smoothstep(.02,.5,m)*(1.-q0.a*.7)*(exp(-abs(d)/.10)*1.2+exp(-abs(d)/.4)*.18);
+      float line=q0.a*(exp(-d*d/(.011*.011))*2.4+exp(-d*d/(.04*.04))*.55), halo=smoothstep(.02,.5,m)*(1.-q0.a*.8)*(exp(-abs(d)/.08)*.9+exp(-abs(d)/.35)*.10);
       g+=(mix(uTint[k],vec3(1.,.97,.9),.75)*line+mix(uTint[k],vec3(1.,.72,.36),.45)*halo)*on; }
     base+=c; glow+=g;
   }
