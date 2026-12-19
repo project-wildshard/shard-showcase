@@ -106,3 +106,7 @@ the Thorn Queen galloping on the spot, which no contact frame shows.
 Pine Hollow is at 7 a third time, with four named fixes left. Each round
 the reviewer finds new faults a level down, so the lists are shorter and
 pickier. Driftwood gets the free slot first: it has the most left to do.
+
+Signal Dunes, the last first cut, opened at 7. Its blows all land; what
+failed is two holes in the sound, a shrugging hero shot and a Singer ride
+nobody can read.
