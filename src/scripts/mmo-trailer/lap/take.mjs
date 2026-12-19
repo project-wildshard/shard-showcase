@@ -34,10 +34,12 @@ export async function take(sheet, { bare = false, session = 'mt2', out, frames }
   new Function('window', rooms)(node);
   const cfg = node.MMO_ZONES[sheet.zone], swaps = cfg.takes[sheet.base]?.swaps;
   const hook = graft(src(join(LAYERS, 'page/hook.js')), 'if ( mmoMode == 2 )', DEPTH);
-  const recorder = graft(src(join(LAYERS, 'page/recorder.js')), 'if (want.seen) {', 'if (window.LAP_EXTRA && !MMO.worldMode) LAP_EXTRA({ draw, read, flat, cfg, state, f, cam, picture, send, name });\n      if (want.seen) {');
+  const [wide, high] = sheet.size ?? [1920, 1080]; // a sheet may ask for a larger picture: `size`
+  const recorder = graft(graft(src(join(LAYERS, 'page/recorder.js')), 'W = 1920, HT = 1080', `W = ${wide}, HT = ${high}`), 'if (want.seen) {', 'if (window.LAP_EXTRA && !MMO.worldMode) LAP_EXTRA({ draw, read, flat, cfg, state, f, cam, picture, send, name });\n      if (want.seen) {');
   const init = `window.__MEDIA_OPTS = ${JSON.stringify(adapter.init || {})};\n${src(join(kit, 'init.js'))}\nwindow.__MMO_SWAPS = ${swaps ? `(${swaps})()` : '[]'};\nwindow.__MMO_NORMAL = ${JSON.stringify(cfg.normal ?? {})};\n${hook}`;
   const site = await serve(join(root, 'dist'), out), b = await browser(session, init);
   try {
+    if (sheet.size) await b.P.viewport(wide / 2, high / 2, 2);
     const q = ['media', adapter.query ? adapter.query({ trailer: true, name: 'mmo' }, 'l') : '', cfg.query ?? ''].filter(Boolean).join('&');
     await b.P.open(`${site.url}/?${q}`);
     await b.P.eval([wrap(src(join(kit, 'runner.js'))), src(join(kit, 'adapter.js')),
