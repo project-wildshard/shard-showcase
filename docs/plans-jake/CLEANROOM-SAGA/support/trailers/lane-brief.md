@@ -160,6 +160,11 @@ Driftwood shipped first. Read its `tools/media/trailer/shots.js` (the
     crosses.
   - Shrink the foe's collision radius for the shot, since the flash is
     drawn at that radius.
+- **Check the size of the recorded frames, not the mp4.** A capture page
+  on the game's phone tier drew Mossgate at 1680x945, and the cut
+  enlarged it. The other seven rooms measured 1920x1080 on 2026-12-18.
+  Don't fix it with the game's quality setting: change only the pixel
+  ratio and anti-aliasing, then look at every shot again.
 - **Cratefall's lessons (`51759c7`):**
   - Draw a boss beam frame by frame, aimed at the floor behind the
     running hero.
