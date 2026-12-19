@@ -4,7 +4,7 @@ Reads only what is committed in shard-showcase's docs/plans-jake/CLEANROOM-SAGA/
 each machine's <machine>.csv (Claude and Codex per room) and its Codex timeline
 (<machine>-codex-spend.csv, <machine>-codex-meter.csv), merged by codex-usage.py's merged().
 Writes rooms.json, codex.json and weeks.json, each {rows, meta}, the data files of the
-Clean-room usage dashboard (https://claude.ai/artifact/5rjKXDM6t8uKcQZpkGYtxQ):
+Clean-room usage dashboard (https://claude.ai/artifact/RfLNzqaWVdWbNm9rHdkcxK):
 
   python3 -I cleanroom-usage-dashboard.py <out dir>
 """

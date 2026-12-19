@@ -24,15 +24,15 @@
 > leaves the first checkout dirty, and agents can't `git restore` it. Over SSH, run it
 > in a login shell (`zsh -lc`): it needs Homebrew's python3 and cloc.
 > Both machines, for sharing: the Clean-room usage dashboard
-> (https://claude.ai/artifact/5rjKXDM6t8uKcQZpkGYtxQ, private to Jake),
+> (https://claude.ai/artifact/RfLNzqaWVdWbNm9rHdkcxK, public: Jake,
+> 2026-12-18, *"yes should be public"*; the private copy on his other
+> account, 5rjKXDM6t8uKcQZpkGYtxQ, stops at 12-18),
 > dollars and weeklies per room with each room's version. Its data
 > comes from `python3 -I cleanroom-usage-dashboard.py <dir>` over the
 > saved stats.
 > The older Clean Room Stats dashboard
-> (https://claude.ai/artifact/4Q2cgSZtvm8uLR9BrNDkrt, private to
-> Jake) shows the Mac mini's part only. It belongs to an account the
-> MacBook's Claude Code can't reach. Its data
-> is two CSVs,
+> (https://claude.ai/artifact/4Q2cgSZtvm8uLR9BrNDkrt, public,
+> same account) shows the Mac mini's part only. Its data is two CSVs,
 > `python3 -I cleanroom-stats.py --csv` (one row per room, all
 > machines) and `python3 -I cleanroom-hourly.py` (one row per room per
 > hour, this machine only), and its page is

@@ -12,3 +12,9 @@ The Mac mini's snapshot stays at 12-17 19:05 UTC. Agents here don't
 touch the mini, so its numbers come in only when Jake saves them there.
 The dashboard's three data files were uploaded again, and its subtitle
 now gives each machine's snapshot time.
+
+Later the same evening Jake switched Claude accounts and asked for the
+dashboard there. The old one can't be reached from the new account, so
+it was rebuilt from the saved page and data under a new link. It came
+out public; Jake was asked first and said it should be. The numbers are
+the same.
