@@ -51,3 +51,6 @@ published. Jake watches it first.
 The second blind review gave it 8/10, narrowly: three of the one-beat
 boss blows still strain. It went to Jake as it is, since the pass mark
 is his and his ears are the check it has not had.
+
+Jake said to update the website with all the new media, so the reel is
+now the home page's trailer, in place of the nine-room 45 s cut.
