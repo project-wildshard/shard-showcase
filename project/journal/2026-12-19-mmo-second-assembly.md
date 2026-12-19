@@ -17,3 +17,5 @@
 - The first crossing's last 24 frames had a newer render waiting in
   `border-1-tail/`; the film's copy still showed two bodies in one.
   Copied in, and the join at 155/156 still can't be seen.
+- The elder's fourth line starts 6 frames later (1098): it stood 5 to 8
+  frames behind the third, too little for a breath.
