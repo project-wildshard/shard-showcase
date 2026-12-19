@@ -58,6 +58,7 @@ if (pass !== 'camera') mkdirSync(out, { recursive: true });
 let finish;
 const finished = new Promise((ok, bad) => { finish = { ok, bad }; });
 const read = (req) => new Promise((ok) => { const c = []; req.on('data', (d) => c.push(d)); req.on('end', () => ok(Buffer.concat(c))); });
+finished.catch(() => {}); // it may fail before anyone waits on it
 let done = 0;
 const t0 = performance.now();
 

@@ -62,7 +62,7 @@ vec2 hubSway(vec3 root,float ph){ float g=hubGust(root.xz); float t=uHubTime*uHu
 `;
 
 C.hub_pars = /* glsl */ `
-uniform int uHubPass; uniform float uHubMask; uniform float uHubSeed;
+uniform int uHubPass; uniform float uHubMask;
 uniform mat4 uHubInvProj; uniform mat4 uHubCamWorld; uniform vec3 uHubEye; uniform vec2 uHubRes;
 uniform vec3 uSunDir,uSunCol,uSkyDir,uSkyCol,uBounce;
 uniform vec4 uHaze;
@@ -87,7 +87,7 @@ vec4 hubPassOut(float a){
 
 const SHADOW = /* glsl */ `
 uniform highp sampler2DShadow uSunNear,uSunFar,uSkyNear,uSkyFar;
-uniform mat4 uSunNearM,uSunFarM,uSkyNearM,uSkyFarM; uniform vec2 uTexel;
+uniform mat4 uSunNearM,uSunFarM,uSkyNearM,uSkyFarM; uniform vec2 uTexel; uniform float uHubSeed;
 float hubShadow(highp sampler2DShadow mapN,mat4 mN,highp sampler2DShadow mapF,mat4 mF,vec3 wp,vec3 n,vec3 l){
   float ndl=clamp(dot(n,l),0.,1.); float off=1.+2.5*(1.-ndl);
   vec3 c=(mN*vec4(wp+n*uTexel.x*off+l*uTexel.x,1.)).xyz; vec3 e=abs(c-.5);
