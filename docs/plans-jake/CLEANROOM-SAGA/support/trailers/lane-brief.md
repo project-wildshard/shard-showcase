@@ -160,6 +160,10 @@ Driftwood shipped first. Read its `tools/media/trailer/shots.js` (the
     crosses.
   - Shrink the foe's collision radius for the shot, since the flash is
     drawn at that radius.
+- **If the mix comes out flat, run `levels.mjs` after `polish.mjs`**
+  (Sky Reach, `539e9cd`). The master evens out small level changes. This
+  rides the level from `levels` in the design json, then sets one fixed
+  gain, so the shape stays.
 - **Hold foes at striking range.** Mossgate's `stand()` keeps each one
   facing the hero, so nobody walks through anybody.
 - **Delete a dropped shot's frame folder,** or the cut silently reuses

@@ -73,6 +73,7 @@ browser.
 | `titles.mjs`          | Draws an edit's `titles` lines as PNGs     |
 | `cut.mjs`             | Cuts the trailers, posters, contact sheets |
 | `polish.mjs`          | Sound-design layer and -14 LUFS master     |
+| `levels.mjs`          | Quiet and loud passages, after `polish`    |
 | `review.mjs`          | Machine checks and shot strips (A55 bar)   |
 
 An edit in `cuts.json` may carry `titles`: lines laid over the
