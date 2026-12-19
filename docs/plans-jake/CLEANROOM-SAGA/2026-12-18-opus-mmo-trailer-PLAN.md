@@ -400,6 +400,13 @@ it uses relief models.
   depth, with roads, one air and the others on the horizon. Proof first:
   Signal Dunes over the road into Brasscap, one take, behind the hero.
   Then the trailer's run is made this way and replaces the side-on lap.
+  **The road is the alpha's** (Jake, 2026-12-19, on the first stills:
+  "The real crossing is missing the 62.5m road of the grid from the
+  current alpha mmo"): solid ground 62.5 m wide between two squares,
+  with a 15 m asphalt road along its middle, lamps, name signs and
+  roundabouts, as in the engine's `roadLayout.ts`. No bridge over a drop.
+  The map flight and the walk-in still show cloud in the gaps: they get
+  the same road once it is built.
   - *Done when:* Jake has seen the proof clip, and a fresh eye says of it
     that it is one world, walked through without a cut.
 - **MT17. Blind review** at 8/10 or better, in rounds, by someone who
