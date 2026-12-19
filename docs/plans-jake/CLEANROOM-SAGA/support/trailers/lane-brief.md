@@ -160,6 +160,15 @@ Driftwood shipped first. Read its `tools/media/trailer/shots.js` (the
     crosses.
   - Shrink the foe's collision radius for the shot, since the flash is
     drawn at that radius.
+- **Driftwood's round 3 (`cf84486`):**
+  - Check the bpm of every score state, and force them all to the edit's
+    one tempo.
+  - Holes at music changes came from 2-3 s crossfades plus the offline
+    render's voice limit, not from the mix.
+  - The sim resets a walking foe to the ground every step. Lower the
+    drawn body, not its position.
+  - A huge boss works better as one close charge plus one wide blow than
+    as a single mid-distance shot.
 - **Pine Hollow's round 4 (`fdd6afa`):**
   - Hold the level of detail fixed for any shot with a moving camera,
     or trees swap models in one frame. `support/trailers/pops.py
