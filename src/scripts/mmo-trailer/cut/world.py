@@ -520,10 +520,13 @@ def grid(w):
     for note, lv, shape in ((74, -25, [(0, .1), (up1, 1), (down, .8), (1, 0)]), (81, -29, [(0, 0), (up1, .2), (up1 + .1, 1), (down, .8), (1, 0)])):
         w.put('light', at('grid', c0), play('hum', [(0, long, note)], .6, ('column', note), shape), lv, 'sky', .8)
     b0, b1 = f['borderLight']  # the first border, far ahead
-    w.put('light', at('grid', b0), play('hum', [(0, secs(b1 - b0) + .5, 69 + 12)], .4, 'ahead', [(0, 0), (.8, 1), (1, .3)]), -33, 'sky', .9)
+    w.put('light', at('grid', b0), play('hum', [(0, secs(b1 - b0) + .5, 69 + 12)], .4, 'ahead', [(0, 0), (.8, 1), (1, .3)]), -38, 'sky', .9)
     w.put('beasts', at('grid', f['sun'][0]), pan(lark(int(secs(f['sun'][1] - f['sun'][0] + 8) * SR), 9), -.4), -34, 'field', .7)  # down again, in the sun
     r0, r1 = f['race']
-    w.put('light', at('grid', r0), whoosh(int(secs(r1 - r0) * SR), 'race', .4, 400, 6000, 0, 1.4), -26, 'sky', .5)
+    m = int(secs(r1 - r0) * SR)  # a thin line of light runs out along four roads
+    w.put('light', at('grid', r0), hp(whoosh(m, 'race', .4, 1500, 9000, 0, 1.4), 1800), -32, 'sky', .5)
+    for k in range(8):
+        w.put('light', at('grid', r0 + (r1 - r0) * k / 8), bar('glass', [86, 88, 90, 93, 95, 98, 100, 102][k], .35, ('race', k), (-1) ** k * k / 9, .7), -37, 'sky', .6)
     w.put('moves', a + int((quick - 1.0) * SR), whoosh(int(1.9 * SR), 'dive', .53, 120, 5200, 0, 2.4), -16, 'sky', .3)
     for k, q in enumerate(f['near']):
         m = int(.55 * SR)
