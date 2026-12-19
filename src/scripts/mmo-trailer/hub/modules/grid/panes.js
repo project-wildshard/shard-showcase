@@ -52,6 +52,9 @@ void main(){
   if(wp.y>uWear.z&&max(c.r,max(c.g,c.b))<.006) discard; // covered, yet nothing was drawn there
   if(uGhost>0.&&wp.y>48.&&q.x>170.&&max(c.r,max(c.g,c.b))<.06) discard; // what is left of it round the cranes
   if(uGhost>0.&&wp.y>38.&&abs(q.x-50.)<42.&&abs(q.y+172.)<34.&&(wp.y>60.||max(c.r,max(c.g,c.b))<.07)) discard; // and another on the north ridge, that stands higher than the ground
+  // the rest of it, seen from low down against the sky: empty background goes, and a lamp's glow on it is only as solid as it is bright
+  float low=uGhost*smoothstep(300.,220.,uHubEye.y); if(low>0.&&wp.y>42.){ float hi=max(c.r,max(c.g,c.b)), lo=min(c.r,min(c.g,c.b)), none=max(smoothstep(.4,.62,lo/max(hi,1e-4)),smoothstep(.05,.02,hi));
+    c.a*=mix(1.,mix(1.,smoothstep(.03,.2,hi),none)*mix(smoothstep(.1,.3,hi),1.,smoothstep(40.,55.,length(q-vec2(200.,165.)))),low); }
   c.a*=smoothstep(-72.,-40.,wp.y); // deep land goes down into the cloud, and leaves no line at the square's edge
   float roll=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))+uDice); if(c.a<=roll) discard;
   vec4 clip=projectionMatrixP*(viewMatrixP*vec4(wp,1.)); gl_FragDepth=clamp(clip.z/clip.w*.5+.5,0.,1.);
