@@ -27,7 +27,7 @@ T.shots.push({ name: 'mmo-blow', hour: 'boss', dur: 3, async setup(M, A) {
   B.every((n) => {
     const p = where(n); m.pos.set(...p); m.vel.set(0, 0, 0); m.yaw = face;
     const a = cb.act; if (!cb.acting || !a.step) return;
-    a.t = (n <= HIT ? a.windup * 0.9 * B.ease((n - 2) / 20) + (a.windup * 0.1 + 0.07) * B.ease((n - 23) / 7)
+    a.t = (n <= HIT + 2 ? a.windup * 0.9 * B.ease((n - 2) / 20) + (a.windup * 0.1 + 0.07) * B.ease((n - 23) / 9)
       : n < HIT + 15 ? a.windup + 0.07 + (n - HIT) * 0.01 : a.windup * 0.9 * B.ease((n - HIT - 14) / 11)) - 1 / 60;
   });
   // a warm key on him from the lens side: the salt behind is bright and he is all in shadow
@@ -35,7 +35,7 @@ T.shots.push({ name: 'mmo-blow', hour: 'boss', dur: 3, async setup(M, A) {
   B.every((n) => { const p = where(n); key.position.set(p[0] + 1.6, p[1] + 2.6, p[2] + 3.2); });
   const burst = new g.THREE.PointLight(0x9fe4ff, 0, 30, 1.2); g.scene.add(burst);
   burst.position.set(c.x - r * 0.6, c.y + 0.6, c.z + r * 1.25);
-  B.every((n) => { burst.intensity = n < HIT ? 0 : 900 * Math.exp((HIT - n) / 3); });
+  B.every((n) => { burst.intensity = n < HIT ? 0 : 90 * Math.exp((HIT - n) / 2.5); });
   B.on(HIT, () => {
     core.forceDamage(1e9);
     const q = [c.x - r * 0.6, c.y + 0.4, c.z + r * 0.75];
