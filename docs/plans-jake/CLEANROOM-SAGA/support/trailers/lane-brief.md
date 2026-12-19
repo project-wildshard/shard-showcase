@@ -160,6 +160,9 @@ Driftwood shipped first. Read its `tools/media/trailer/shots.js` (the
     crosses.
   - Shrink the foe's collision radius for the shot, since the flash is
     drawn at that radius.
+- **Watch legs against ground speed across the whole shot.** A foe held
+  in place can keep its run cycle going and gallop on the spot
+  (Mossgate's Thorn Queen). A still frame never shows it.
 - **Pine Hollow's lessons (`dd01ad7`):**
   - Check which way a spawned foe faces. One hit on its first frame
     never gets to turn round.
