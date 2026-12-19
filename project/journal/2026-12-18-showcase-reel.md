@@ -28,5 +28,22 @@ end card is eight falling shards, because the name asked for it.
 The browser tool gives up on any one call after 30 s, and a server in
 the same process as a blocking call never answers it. Both cost a run.
 
+## Round 2: a blow needs its swing
+
+The blind review gave the first cut 7. Most of what it disliked was one
+mistake made many times. A one-beat shot was cut exactly on the frame
+of the blow, which puts the sound on the beat and leaves out the reason
+for it: a burst on an empty floor, a man already falling. `late` can now
+be negative, so a cut comes two to six frames early, the swing is seen,
+and the blow is still on the beat.
+
+Sky Reach's Captain Vane went. In the whole take he never staggers, so
+no trim could save it. The middle of the boss act is now six blows in
+six beats instead of three shots of two. Nothing was recorded again.
+
+The falling whistle at 9.6 s was Nalati's eagle. And the sound had two
+thirds of its energy under 120 Hz, so an eq moves it to the average of
+the eight rooms' own trailers.
+
 Nobody has listened to it: the balance is set from numbers. It is not
 published. Jake watches it first.

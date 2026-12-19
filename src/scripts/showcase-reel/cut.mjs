@@ -47,8 +47,8 @@ const take = (zone, name) => join(ROOMS, edit.rooms[zone], 'tmp/trailer30/frames
 const jpg = (n) => `${String(n).padStart(5, '0')}.jpg`;
 const ff = (a) => execFileSync('ffmpeg', ['-v', 'error', '-y', ...a], { stdio: 'inherit' });
 
-// --- the shots on the frame grid. `late` holds a cut back a frame or two, so a blow that comes
-// early in its take still lands on the beat ------------------------------------------------------
+// --- the shots on the frame grid. `late` moves a cut off its beat by that many frames so the blow
+// stays on it: 2 for one that comes early in its take, -3 to see the swing before it lands --------
 const shots = [];
 let beat = 0;
 for (const s of edit.shots) { shots.push({ ...s, beat, from: frame(beat) + (s.late ?? 0) }); beat += s.beats; }
@@ -129,7 +129,8 @@ async function picture() {
 }
 
 // --- sound: one gain to the web's -14 LUFS, then a limiter with room for the AAC encoder's overshoot.
-// Not loudnorm: it rides the level, and would flatten the breath and the build -----------------------
+// Not loudnorm: it rides the level, and would flatten the breath and the build. The eq brings the
+// balance to that of the rooms' own approved trailers: less at 75 Hz, more where a phone can play ----
 const volume = (file, extra = []) => {
   const t = spawnSync('ffmpeg', ['-hide_banner', '-nostats', ...extra, '-i', file, '-af', 'ebur128=peak=true', '-f', 'null', '-'], { encoding: 'utf8' }).stderr;
   const tail = t.slice(t.lastIndexOf('Summary:'));
@@ -140,7 +141,7 @@ function sound() {
   console.log('mix', 'score/effects/design:', mix(edit, join(WORK, 'sound'), raw).balance.join(', '));
   let gain = -14 - volume(raw, F32).lufs, is;
   for (let i = 0; i < 6; i++) {
-    ff([...F32, '-i', raw, '-af', `highpass=f=28,volume=${gain.toFixed(2)}dB,acompressor=threshold=-15dB:ratio=2:attack=12:release=180:knee=6dB,aresample=192000,alimiter=limit=${edit.mix.ceiling}dB:attack=2:release=60:level=false,aresample=48000`, '-c:a', 'pcm_s24le', wav]);
+    ff([...F32, '-i', raw, '-af', `highpass=f=28,${edit.mix.eq},volume=${gain.toFixed(2)}dB,acompressor=threshold=-15dB:ratio=2:attack=12:release=180:knee=6dB,aresample=192000,alimiter=limit=${edit.mix.ceiling}dB:attack=2:release=60:level=false,aresample=48000`, '-c:a', 'pcm_s24le', wav]);
     is = volume(wav);
     if (Math.abs(is.lufs + 14) < 0.1) break;
     gain += (-14 - is.lufs) * 1.15;
