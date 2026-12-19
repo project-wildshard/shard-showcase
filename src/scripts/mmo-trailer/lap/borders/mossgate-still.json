@@ -1,0 +1,20 @@
+{
+  "about": "The method on a small hero: Mossgate's, halfway through a wall on the village road. One still, frame 24. Not in the film.",
+  "frames": 36, "hit": 20, "half": 24, "through": 28, "sparkGone": 34, "shutter": 0.3,
+  "takes": {
+    "small": {
+      "zone": "mossgate", "base": "boar", "frames": 36, "way": [-0.444, 0.896], "tall": 2.0,
+      "cross": 24, "edge": { "at": [0, 0, -225], "dir": [0, -1] },
+      "speed": [[8, 1], [18, 0.25], [30, 0.25], [36, 1]],
+      "lens": { "fov": 32, "at": 0.48, "ahead": 10, "fill": 0.6 }
+    }
+  },
+  "camera": "small",
+  "near": { "shot": "border-1", "sun": { "az": 128, "el": 42 } },
+  "worlds": [
+    { "near": true, "body": "small", "as": "light", "clear": 260, "haze": [0.45, 0.6, 0.75] },
+    { "take": "small", "body": "small", "as": "played", "clear": 120, "haze": [0.4, 0.5, 0.45], "sun": 1 }
+  ],
+  "walls": [ { "at": 0.0, "height": 15, "tint": [1.0, 0.82, 0.4], "power": 0.8 } ],
+  "sunlight": [0.5, 0.42, 0.28]
+}
