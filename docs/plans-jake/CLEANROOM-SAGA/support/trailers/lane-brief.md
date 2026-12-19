@@ -160,6 +160,15 @@ Driftwood shipped first. Read its `tools/media/trailer/shots.js` (the
     crosses.
   - Shrink the foe's collision radius for the shot, since the flash is
     drawn at that radius.
+- **Cratefall's lessons (`51759c7`):**
+  - Draw a boss beam frame by frame, aimed at the floor behind the
+    running hero.
+  - Drive the boss's death pose by hand to get a collapse without its
+    cutscene.
+  - Tile every second frame of a shot before choosing its in-point.
+  - Refill the other foes' health, so one dies per hit.
+  - If you re-shoot the card, delete `card-l-jpg`, or `cut.mjs` reuses
+    the old frames. The kit's copy now checks for this.
 - **Brasscap's lessons (`601ae55`):**
   - A sound cue proves nothing. Its bottles "shattered" for two rounds
     while every shot missed. Log each hit and look at its frame.

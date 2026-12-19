@@ -55,7 +55,9 @@ for (const eid of EDITS) {
       if (s.card) {
         // the card is PNG screenshots; the concat demuxer takes one image format, so it joins as JPEG
         const src = join(FR, 'card-' + asp), dst = join(FR, 'card-' + asp + '-jpg');
-        if (!existsSync(dst) || readdirSync(dst).length < readdirSync(src).length) {
+        // made again when the card was shot again: an old JPEG set would silently stand in for the new take
+        const stale = () => statSync(join(src, '00000.png')).mtimeMs > statSync(join(dst, '00000.jpg')).mtimeMs;
+        if (!existsSync(dst) || readdirSync(dst).length < readdirSync(src).length || stale()) {
           mkdirSync(dst, { recursive: true });
           ff('-i', join(src, '%05d.png'), '-q:v', '1', '-qmin', '1', '-start_number', '0', join(dst, '%05d.jpg'));
         }
