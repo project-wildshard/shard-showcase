@@ -160,6 +160,15 @@ Driftwood shipped first. Read its `tools/media/trailer/shots.js` (the
     crosses.
   - Shrink the foe's collision radius for the shot, since the flash is
     drawn at that radius.
+- **Brasscap's round 4 (`0826da9`):**
+  - Turn off the game's hit-stop and slow motion for any kill that has
+    to finish inside a short shot.
+  - Read a light's intensity back. The game cleared Brasscap's key light
+    every frame, and no round noticed.
+  - Lock a giant boss's height to the hero's, or it sinks as the ground
+    falls away.
+  - If a shot shows a model better than the game's own, say so in
+    `TRAILER-30.md` and in the report. Jake decides whether it stays.
 - **Driftwood's round 3 (`cf84486`):**
   - Check the bpm of every score state, and force them all to the edit's
     one tempo.
