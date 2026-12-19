@@ -93,3 +93,9 @@ and Greybark stood with his back to the fight. Round three.
 
 Sky Reach's `levels.mjs` joins the kit: the master was flattening every
 trailer's quiet-to-loud shape, and two rooms had already fought it.
+
+Sky Reach passed at 8, and its reviewer caught what nothing else had:
+every trailer we ever cut with the kit dropped one frame in six and
+showed the next twice. ffmpeg reads a list of JPEGs at 25 fps unless told
+otherwise. One option per line fixes it, and `review.mjs` now checks for
+it. Nalati and Sky Reach are re-encoded; the running lanes have the fix.

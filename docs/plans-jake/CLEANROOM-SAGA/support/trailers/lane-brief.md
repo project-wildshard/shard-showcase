@@ -160,6 +160,10 @@ Driftwood shipped first. Read its `tools/media/trailer/shots.js` (the
     crosses.
   - Shrink the foe's collision radius for the shot, since the flash is
     drawn at that radius.
+- **Take the kit's `cut.mjs` fix (2026-12-18).** Each `file` line in a
+  concat list needs `option framerate 30` after it, or ffmpeg drops one
+  frame in six and shows its neighbour twice. The kit's `review.mjs` now
+  fails a cut that does this.
 - **If the mix comes out flat, run `levels.mjs` after `polish.mjs`**
   (Sky Reach, `539e9cd`). The master evens out small level changes. This
   rides the level from `levels` in the design json, then sets one fixed
