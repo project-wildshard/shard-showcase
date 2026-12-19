@@ -782,17 +782,17 @@ def to_mossgate(w):
     air = wind(n, 'after', 260, 1300, .8, .55) + grains(n, 'after', 180, 2600, 8500, .0022) * .5
     w.put('place', L(stop - 18), air * np.interp(t, [0, .6, 1.4, n / SR - .03, n / SR], [0, .6, 1, .9, 0])[:, None], -33)
     w.put('place', L(stop - 4), pan(lark(s.span(stop - 4, end - 4), 4), -.5), -40, 'field', .8)
-    i = L(stop)
-    for k, (d, lv) in enumerate([(.30, -27), (.36, -28), (.38, -29.5), (.44, -30), (.46, -32), (.6, -33), (.6, -35)]):
-        w.put('body', i, breath(int(d * SR), ('hero', k), 'in' if k % 2 == 0 else 'out', .85, .03 if k % 2 else 0), lv, 'near')
-        i += int(d * SR * 1.08)
+    for k, q in enumerate(f['chest']):  # in until his chest is highest, then out; each pair smaller than the last
+        for kind, a, d in (('in', max(stop, q - 11), 10.5), ('out', q + .5, 13)):
+            n = int(secs(min(d, q - .5 - a) if kind == 'in' else d) * SR)
+            w.put('body', L(a), breath(n, ('hero', k, kind), kind, .85, .03 if kind == 'out' else 0), -26.5 - 3 * k - (1.5 if kind == 'out' else 0), 'near')
+    s.game('body', 87, 'nalati-cloth', -28, 0, 1.2, high=200, cut=.35); s.game('body', 92, 'nalati-tack_jingle', -35, 1, 1.2, cut=.4)  # what is on his back comes to rest
     for k, q in enumerate(f['hill']):  # so slow and so far that one feels it more than one hears it
         w.put('hits', L(q), skin(44, .8, ('hill', k), .9, .5, 1.2, .05, .3 - .1 * k, .3), -27 + k, 'sky', .9)
         s.game('hits', q + 1, 'moss-giant_step', -30 + k, k, .62, .3, 'sky', 1.2, low=420, cut=1.6)
         w.put('hits', L(q + 3), stone(int(.8 * SR), ('hill', k), .3), -38, 'sky', .9)
     a, z = f['rises']
     w.put('place', L(a), wind(s.span(a, end), 'rises', 200, 1000, .7, .5) * np.interp(np.arange(s.span(a, end)), [0, s.span(a, z), s.span(a, end) - 900, s.span(a, end) - 1], [0, 1, .8, 0])[:, None], -32, 'sky', .4)
-    s.game('beasts', 128, 'moss-mossling_chirp', -40, 0, 1, -.5, 'field', 1); s.game('beasts', 163, 'moss-mossling_chirp', -41, 1, 1.1, .6, 'field', 1)
 
 
 def played(w):
