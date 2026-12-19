@@ -114,7 +114,61 @@ export function buildStyle(T,ctx) {
   for(const lx of [-w2+.31,w2-.32]){
    const sh=b(h,'Charcoal timber shutter',lx,yy,front+.058,.303,ht*.26+.006,.063,shutters);
    if(ht<2)sh.scale.x=.24;
+   for(let j=0;j<8;j++)b(h,'Individual raised shutter louver',lx,yy+ht*.26*(j/8-.445),front+.094,.263,.024,.013,zinc).rotation.x=.28;
   }
+  const timber=mat(seed===1?0x806554:0x655b57),lightWood=mat(0xae8a68),ceramic=mat(0x83888a), copper=mat(0x8b7260,{metalness:.3,roughness:.61});
+  // Build up the eave silhouette with end caps, exposed rafter cheeks
+  // and a small visible metal snow guard on the lower tile course.
+  for(const dir of [-1,1]){
+   b(h,'Thin timber fascia at the roof edge',0,ht-.074,dir*(run-.05),roofWidth,.115,.067,timber);
+   for(let j=0;j<Math.floor(roofWidth/.37);j++){
+    b(h,'Hand-cut rafter ends beneath overhang',(j+.5)*.37-roofWidth*.5,ht-.129,dir*(d2+.14),.079,.098,.254,lightWood);
+   }
+   for(const side of [-1,1]){
+    const x0=side*(w2+.205),z0=dir*(d2+.08);
+    b(h,'Metal flashing at eave return',x0,ht-.014,z0,.094,.119,.098,zinc);
+    cyl(h,'Folded clay nose tile endcap',[x0,ht+.010,z0-dir*.12],[x0,ht+.010,z0+dir*.10],.063,blue,.071,12);
+   }
+  }
+  if(seed===1){
+   // Near home: inset sliding porch shutters and a frosted gable vent.
+   for(const p of [-w2,w2]){
+    b(h,'End gable recessed vent',p,ht+.26,.04,.045,.25,.53,timber);
+    for(let j=0;j<6;j++)b(h,'Horizontal open louver in gable vent',p+Math.sign(p)*.026,ht+.167+j*.034,.04,.023,.017,.462,zinc);
+   }
+   for(let k=0;k<11;k++){
+    const z0=-d2+.103+k*.117;
+    b(h,'Cedar privacy battens at side landing',w2+.19,ht*.30,z0,.055,.83,.044,timber);
+   }
+   b(h,'Short side landing under cedar screen',w2+.17,ht*.137,-d2+.69,.49,.067,1.39,cream);
+   b(h,'Rack main antenna mast',w*.19,ht+rise+.42,-.05,.035,.86,.035,zinc);
+   cyl(h,'Slender rooftop antenna crossbar',[w*.19-.27,ht+rise+.78,-.05],[w*.19+.27,ht+rise+.78,-.05],.014,silver);
+   for(let j=0;j<5;j++){
+    const x0=w*.19-.23+j*.115;
+    cyl(h,'Short antenna cross element',[x0,ht+rise+.78,-.18],[x0,ht+rise+.78,.09],.010,zinc);
+   }
+  }else if(seed===0){
+   // A narrower metal dormer and paired side lights make the upper
+   // terraces read as a neighborhood, not clones of the first house.
+   const zz=.52, x0=-.12*w, yd=ht+rise-zz*Math.tan(rz);
+   b(h,'Capped dormer pocket',x0,yd+.14,zz,.66,.39,.48,cream);
+   b(h,'Recessed blown-glass dormer opening',x0,yd+.14,zz+.251,.38,.22,.032,panes);
+   b(h,'Dormer folded tin cap',x0,yd+.34,zz+.038,.79,.063,.61,zinc).rotation.x=.14;
+   b(h,'Horizontal dormer divider',x0,yd+.135,zz+.27,.41,.027,.019,ink);
+   b(h,'Bronze drain bracket',-w2+.2,ht*.63,d2+.14,.14,.034,.12,copper);
+  }else{
+   const pz=.76,py=ht+rise-pz*Math.tan(rz);
+   cyl(h,'Rounded tile vent boot',[w*.24,py,pz],[w*.24,py+.14,pz],.13,ceramic,.073,12);
+   cyl(h,'Short standing flue',[w*.24,py+.10,pz],[w*.24,py+.31,pz],.060,zinc);
+   cyl(h,'Rain cap over flue',[w*.24,py+.30,pz],[w*.24,py+.36,pz],.103,silver,.089,12);
+   for(let j=0;j<7;j++)b(h,'Loft balcony translucent side slat',.18*w+j*.093,ht*.592,front+.38,.034,.42,.036,ceramic);
+   b(h,'Loft balcony projecting timber cap',.18*w+.28,ht*.80,front+.38,.62,.06,.078,timber);
+  }
+  for(const side of [-1,1]){
+   const z0=side*(d2+.10);
+   for(const h0 of [ht*.21,ht*.55,ht*.78])b(h,'Downpipe clamp',-w2+.2,h0,z0,.133,.033,.118,copper);
+  }
+
  }
  // Nearest family home offsets to camera-left so the other half of the
  // window has visible depth into the ascending residential terraces.
