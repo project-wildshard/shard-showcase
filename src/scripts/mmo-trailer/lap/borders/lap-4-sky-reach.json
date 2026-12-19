@@ -193,8 +193,7 @@
    "body": "leap",
    "as": "played",
    "ground": false,
-   "clear": 400,
-   "haze": [0.8, 0.78, 0.75]
+   "clear": 100000
   }
  ],
  "walls": [
@@ -202,8 +201,9 @@
    "at": -2,
    "hit": 61,
    "through": 73,
-   "height": 60,
-   "shut": [78, 94],
+   "height": 400,
+   "drawn": [78, 91],
+   "enter": [47, 55],
    "tint": [1, 0.6, 0.42],
    "power": 0.6
   },
@@ -211,8 +211,9 @@
    "at": 2,
    "hit": 73,
    "through": 77,
-   "height": 60,
-   "shut": [80, 94],
+   "height": 400,
+   "drawn": [78, 91],
+   "enter": [47, 55],
    "tint": [0.82, 0.72, 1],
    "power": 0.6
   }

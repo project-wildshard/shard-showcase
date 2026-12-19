@@ -71,14 +71,14 @@ const old = (name, at) => { // a take as the world that is left
   const s = json(join(HERE, 'borders/lap-3-brasscap.json')).takes.rim; return { dir: join(LAP, 'lap-3-brasscap/rim'), start: s.start, sheet: { ...s, cross: at - s.start } };
 };
 const BORDERS = {
-  'lap-4-sky-reach': { from: 'rim', to: 'leap', at: 216, turn: -1.5, range: [192, 251], tints: [[1, 0.6, 0.42], [0.82, 0.72, 1]], power: 0.6, oldWorld: { clear: 30, haze: [0.30, 0.10, 0.14] }, newWorld: { clear: 400, haze: [0.8, 0.78, 0.75] },
+  'lap-4-sky-reach': { from: 'rim', to: 'leap', at: 216, turn: -1.5, enter: [191, 199], range: [192, 251], tints: [[1, 0.6, 0.42], [0.82, 0.72, 1]], power: 0.6, oldWorld: { clear: 30, haze: [0.30, 0.10, 0.14] }, newWorld: { clear: 1e5 },
     spill: [{ wall: 0, from: -12, to: 5, n: 380, tints: [[1, 0.9, 0.72], [1, 1, 1], [1, 0.78, 0.5]], up: [-1.6, 4.2], v: [-15, -7], lift: [0.2, 2.6], side: 1.6, fall: -0.6, drag: 0.8, life: [10, 22], size: [0.7, 1.7], bright: 0.9, trail: 2.4 }] }, // the wind off the rim
-  'lap-5-driftwood': { from: 'leap', to: 'reef', at: 288, range: [252, 323], tints: [[0.35, 0.82, 1], [0.2, 0.74, 0.95]], oldWorld: { clear: 5.5, haze: [0.16, 0.13, 0.30] }, newWorld: { clear: 300, haze: [0.55, 0.78, 0.85], ...SEA }, fall: 14, turn: -2, shut: [[292, 301], [293, 302]], after: ['water.js'], // the old sky is gone by the time the lens is under
+  'lap-5-driftwood': { from: 'leap', to: 'reef', at: 288, range: [252, 323], tints: [[0.35, 0.82, 1], [0.2, 0.74, 0.95]], oldWorld: { clear: 5.5, haze: [0.16, 0.13, 0.30] }, newWorld: { clear: 1e5, ...SEA }, fall: 14, turn: -2, drawn: [288, 299], after: ['water.js'], // the old sky is gone by the time the lens is under
     spill: [{ wall: 0, from: -10, to: 6, n: 1500, tints: [[0.75, 0.95, 1], [1, 1, 1], [0.45, 0.85, 1]], up: [-1.6, 2.6], v: [-10, -2], lift: [0.8, 6], side: 2.6, fall: 9, drag: 1, life: [12, 30], size: [3, 9], bright: 2.6, trail: 0.45 }, // the sea comes through first, as spray
       { wall: 1, from: -4, to: 8, n: 1100, tints: [[0.75, 0.95, 1], [1, 1, 1]], up: [-1, 2.6], v: [-6, 3], lift: [0.8, 5.5], side: 2.6, fall: 9, drag: 1, life: [12, 28], size: [3, 8], bright: 2.4, trail: 0.45 }] },
-  'lap-6-nalati': { from: 'reef', to: 'wild', at: 360, turn: -1.5, change: 4.5, walls: [-4, 2], range: [324, 395], tints: [[0.72, 0.95, 0.62], [1, 0.9, 0.55]], shutter: 0.3, after: ['water.js'], oldWorld: { clear: 5.5, haze: [0.02, 0.16, 0.36], ...SEA }, newWorld: { clear: 200, haze: [0.6, 0.72, 0.85] },
+  'lap-6-nalati': { from: 'reef', to: 'wild', at: 360, turn: -1.5, change: 4.5, walls: [-4, 2], range: [324, 395], tints: [[0.72, 0.95, 0.62], [1, 0.9, 0.55]], shutter: 0.3, after: ['water.js'], oldWorld: { clear: 5.5, haze: [0.02, 0.16, 0.36], ...SEA }, newWorld: { clear: 1e5 },
     spill: [{ wall: 1, from: -2, to: 12, n: 1300, tints: [[0.8, 0.96, 1], [1, 1, 1], [0.55, 0.85, 1]], up: [-0.4, 2.6], v: [-1, 8], lift: [0.8, 5], side: 2.8, fall: 9, drag: 1, life: [12, 30], size: [2.6, 7], bright: 2.2, trail: 0.45 }] }, // he lands with the sea still on him
-  'lap-7-mossgate': { from: 'wild', to: 'charge', at: 432, turn: -1, range: [396, END - 1], tints: [[1, 0.62, 0.78], [1, 0.82, 0.5]], shutter: 0.3, oldWorld: { clear: 16, haze: [0.13, 0.17, 0.15] }, newWorld: { clear: 300, haze: [0.62, 0.8, 0.95] },
+  'lap-7-mossgate': { from: 'wild', to: 'charge', at: 432, turn: -1, range: [396, END - 1], tints: [[1, 0.62, 0.78], [1, 0.82, 0.5]], shutter: 0.3, oldWorld: { clear: 16, haze: [0.13, 0.17, 0.15] }, newWorld: { clear: 1e5 },
     spill: [{ wall: 0, from: -14, to: 6, n: 1000, tints: [[1, 0.42, 0.68], [1, 0.62, 0.82], [1, 0.82, 0.35], [0.75, 0.55, 1]], up: [0, 3.2], v: [-8, -2.5], lift: [0.1, 1.8], side: 2, fall: 0.9, drag: 1, life: [16, 38], size: [3.5, 9], bright: 2, trail: 0.35 }, // petals
       { wall: 1, from: -6, to: 10, n: 700, tints: [[1, 0.42, 0.68], [1, 0.62, 0.82], [1, 0.82, 0.35]], up: [0, 3], v: [-4, 5], lift: [0.2, 2], side: 2, fall: 0.9, drag: 1, life: [16, 34], size: [3.5, 8], bright: 1.8, trail: 0.35 }] },
 };
@@ -89,7 +89,7 @@ const sheet = (name) => {
     about: `${O.sheet.zone} into ${N.zone}: ${MID} is lap frame ${B.at}. Written by lap-b.mjs.`, hit: w[0][0], half: MID, mid: MID + (B.turn ?? 0), through: last, sparkGone: last + 14, shutter: B.shutter ?? 0.5, startsAt: 1440 - by, lit: [[w[0][0], 0], [w[0][0] + 4, 1], [last, 1], [last + 14, 0]], ...(B.fall && { fall: B.fall }),
     takes: { [B.from]: { ...O.sheet, start: f(O.start) }, [B.to]: { ...N, start: f(N.start) } }, camera: [B.from, B.to],
     worlds: [{ take: B.from, body: B.from, as: 'played', ground: false, ...own(B.oldWorld) }, { strip: 'air', body: [B.from, B.to], as: 'light', ground: false, change: B.change ?? 4 }, { take: B.to, body: B.to, as: 'played', ground: false, ...own(B.newWorld) }],
-    walls: w.map(([hit, through], i) => ({ at: on[i], hit, through, height: 60, shut: B.shut ? B.shut[i].map(f) : [last + 3 - (i ? 0 : 2), last + 17], tint: B.tints[i], power: B.power ?? 0.85 })),
+    walls: w.map(([hit, through], i) => ({ at: on[i], hit, through, height: 400, drawn: B.drawn ? B.drawn.map(f) : [last + 1, last + 14], ...(B.enter && { enter: B.enter.map(f) }), tint: B.tints[i], power: B.power ?? 0.85 })),
     sunlight: [0, 0, 0], noBack: [1], ring: 0.2, near: 3, flash: 0.45, spill: B.spill.map(({ wall, from, to, ...s }) => ({ ...s, wall, from: w[wall][0] + from, to: w[wall][1] + to })),
   };
 };

@@ -195,8 +195,7 @@
    "body": "charge",
    "as": "played",
    "ground": false,
-   "clear": 300,
-   "haze": [0.62, 0.8, 0.95]
+   "clear": 100000
   }
  ],
  "walls": [
@@ -204,8 +203,8 @@
    "at": -2,
    "hit": 64,
    "through": 71,
-   "height": 60,
-   "shut": [80, 96],
+   "height": 400,
+   "drawn": [80, 93],
    "tint": [1, 0.62, 0.78],
    "power": 0.85
   },
@@ -213,8 +212,8 @@
    "at": 2,
    "hit": 74,
    "through": 79,
-   "height": 60,
-   "shut": [82, 96],
+   "height": 400,
+   "drawn": [80, 93],
    "tint": [1, 0.82, 0.5],
    "power": 0.85
   }

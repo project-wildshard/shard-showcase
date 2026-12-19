@@ -202,8 +202,7 @@
    "body": "reef",
    "as": "played",
    "ground": false,
-   "clear": 300,
-   "haze": [0.55, 0.78, 0.85],
+   "clear": 100000,
    "lift": 1.3,
    "risen": [
     [84, 0],
@@ -218,8 +217,8 @@
    "at": -2,
    "hit": 66,
    "through": 70,
-   "height": 60,
-   "shut": [76, 85],
+   "height": 400,
+   "drawn": [72, 83],
    "tint": [0.35, 0.82, 1],
    "power": 0.85
   },
@@ -227,8 +226,8 @@
    "at": 2,
    "hit": 72,
    "through": 81,
-   "height": 60,
-   "shut": [77, 86],
+   "height": 400,
+   "drawn": [72, 83],
    "tint": [0.2, 0.74, 0.95],
    "power": 0.85
   }
