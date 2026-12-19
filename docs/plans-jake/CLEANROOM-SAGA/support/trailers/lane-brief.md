@@ -150,6 +150,18 @@ Driftwood shipped first. Read its `tools/media/trailer/shots.js` (the
 - **Check every contact on full-size frames:** the weapon touches the
   foe, the flash is on the contact, and the foe reacts. Strips hide
   misses.
+- **Make hits connect with Nalati's helpers** (`contact`, `blade`,
+  `untouched`, `noArcs` in its `tools/media/trailer/shots.js`,
+  `3e6cf22`):
+  - Games land a hit at a fixed point in the swing, often from metres
+    away. `contact()` holds the strike until the weapon reaches the
+    body, so the flash, the flinch and the sound share a frame.
+  - Log the weapon tip's path first, then stand the foe where it
+    crosses.
+  - Shrink the foe's collision radius for the shot, since the flash is
+    drawn at that radius.
+- **Hold foes at striking range.** Mossgate's `stand()` keeps each one
+  facing the hero, so nobody walks through anybody.
 - **Delete a dropped shot's frame folder,** or the cut silently reuses
   its old frames.
 - **Count a B26 item only if a stranger would name it** from the
