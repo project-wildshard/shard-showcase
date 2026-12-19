@@ -5,7 +5,7 @@ const profiles=[
  {sky:[.38,.53,.88],floor:[1.30,.54,.23],spread:.80,steps:1},
  {sky:[.58,.69,.82],floor:[1.12,.69,.34],spread:1.05,steps:0},
  {sky:[.76,.87,1.48],floor:[1.10,.72,.56],spread:1.24,steps:0},
- {sky:[.31,.51,.92],floor:[1.52,.66,.28],spread:.66,steps:2}
+ {sky:[.31,.51,.92],floor:[1.52,.66,.28],spread:.66,steps:0}
 ];
 export function windowIrradiance(n){
  const p=profiles[n], rgb=a=>'vec3('+a.join(',')+')';
@@ -32,7 +32,7 @@ export function windowIrradiance(n){
    watcherBounce += max(0.,dot(geometryNormal,L)) *
      max(0.,dot(-L,mat3(viewMatrix)*vec3(0.,1.,0.))) / (1.24+dist2);
  }
- ${p.steps===2?'watcherSky = floor(watcherSky * 9. + .38) / 9.;':p.steps===1?'watcherSky = mix(watcherSky, floor(watcherSky * 11. + .4)/11., .5);':''}
+ ${p.steps===1?'watcherSky = mix(watcherSky, floor(watcherSky * 11. + .4)/11., .5);':''}
  irradiance += watcherSky * ${rgb(p.sky)} + watcherBounce * ${rgb(p.floor)};
  `;
 }

@@ -1,4 +1,5 @@
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {buildStudyCeiling} from './room-study-ceilings.mjs';
 import {texture, hash, noise} from './materials.mjs';
 import {buildStudyStoryWall} from './room-study-wall-art.mjs';
 import {buildStudyBed} from './room-study-beds.mjs';
@@ -69,7 +70,7 @@ export function buildStudyLayout(T, room, p, i){
  b('Rear sill wall',4.42,.87,.13,0,.435,-2.22,wall);
  b('Rear window header',4.42,.19,.13,0,2.505,-2.22,wall);
  for(const x of [-1.94,1.93])b('Rear wall jamb',.52,1.54,.13,x,1.64,-2.22,wall);
- b('Ceiling',4.43,.13,4.52,0,2.66,-.01,mat(0xece2ce));
+ buildStudyCeiling(T,room,i,{mat,b,solid,canvas,noise,hash});
  b('Front left wall',1.66,2.60,.13,-1.365,1.30,2.20,wall);
  b('Front right wall',1.66,2.60,.13,1.365,1.30,2.20,wall);
  b('Front doorway header',1.08,.53,.13,0,2.335,2.20,wall);
