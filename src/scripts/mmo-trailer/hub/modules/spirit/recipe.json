@@ -1,0 +1,23 @@
+{
+  "deep": [0.014, 0.052, 0.19],
+  "body": [0.09, 0.33, 0.86],
+  "pale": [0.52, 0.8, 1.0],
+  "rose": [1.0, 0.4, 0.34],
+  "warm": [1, 0.5, 0.16],
+  "gold": [1.0, 0.76, 0.4],
+  "fill": 0.9,
+  "detail": 1.9,
+  "rim": 2.6,
+  "rimPow": 3.6,
+  "line": 1.5,
+  "heart": 1.9,
+  "heartR": 0.034,
+  "warmR": 0.11,
+  "thread": 0.3,
+  "solid": 0.68,
+  "thinSolid": 0.56,
+  "edgeSolid": 0.92,
+  "faceR": 0.07,
+  "faceHeat": 0.42,
+  "faceLight": 0.35
+}
