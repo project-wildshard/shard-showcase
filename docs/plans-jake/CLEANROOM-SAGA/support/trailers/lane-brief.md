@@ -160,6 +160,13 @@ Driftwood shipped first. Read its `tools/media/trailer/shots.js` (the
     crosses.
   - Shrink the foe's collision radius for the shot, since the flash is
     drawn at that radius.
+- **Signal Dunes's round 2 (`7f1e0bb`):**
+  - The 3-second loudness meter hides holes. Check momentary loudness
+    every 0.1 s.
+  - Look for the game's own music ducking before raising levels.
+  - For a giant mount, put the lens ahead of its jaws at the front
+    quarter, and steer it to a fixed waypoint before recording.
+  - Turn a standing start into a run-in. The hit keeps its beat.
 - **Cratefall's round 3 (`fe309a5`):**
   - Script a key blow: pin both bodies, drive the swing by hand and fire
     the effects on one fixed frame. Timing is then an in-point change.
