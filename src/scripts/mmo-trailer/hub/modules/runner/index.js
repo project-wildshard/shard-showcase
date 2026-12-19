@@ -14,14 +14,30 @@ import { clamp, drift, line, spring, trail, ypr } from '../spirit/motion.js';
 const DEG = 180 / Math.PI;
 const basis = (j) => Q().setFromRotationMatrix(new THREE.Matrix4().makeBasis(V(...j.slice(3, 6)), V(...j.slice(6, 9)), V(...j.slice(9, 12))));
 
+/** what MT7's clothes need for a sprint, as they were made for standing and walking */
+function dress(g) {
+  for (const x of new Set(g.parts.map((m) => m.material))) {
+    const put = (was, now) => { if (!x.fragmentShader.includes(was)) throw new Error('runner: spirit/look.js has changed: ' + was); x.fragmentShader = x.fragmentShader.replace(was, now); };
+    if (!x.uniforms?.uCloth) continue;
+    if (x.colorWrite) put('c.rgb*=uGain;', 'if(vQ.y>1.1&&vQ.y<1.5){ c.a=c.a>0.?min(c.a,1.):0.; vec3 least=c.a*vec3(.46,.30,.30)*smoothstep(1.47,1.43,vQ.y); c.rgb=vec3(c.r>least.r?c.r:least.r,c.g>least.g?c.g:least.g,c.b>least.b?c.b:least.b); } c.rgb*=uGain;'); // a tight crease at the collar came out black
+    else if (x.uniforms.uCloth.value) put('if(leaves()<0.) discard;', 'if(leaves()<.11) discard;'); // the shirt's fading hem is nearly clear, but it hid the trousers behind it: only whole cloth may hide
+  }
+  // the top of the trousers pokes through the shirt when a thigh comes up: what the shirt covers is left out
+  const geo = g.shape.cloth.trunk, P = geo.attributes.position.array, F = geo.index.array, n = P.length / 3, of = new Int32Array(n), first = new Map(), low = new Float32Array(n).fill(9);
+  const top = (i) => { while (of[i] !== i) i = of[i] = of[of[i]]; return i; };
+  for (let i = 0; i < n; i++) { const k = [0, 1, 2].map((c) => Math.round(P[i * 3 + c] * 1e4)).join(); if (!first.has(k)) first.set(k, i); of[i] = first.get(k); }
+  for (let i = 0; i < F.length; i += 3) { const a = top(F[i]); of[top(F[i + 1])] = a; of[top(F[i + 2])] = a; }
+  for (let i = 0; i < n; i++) { const t = top(i); low[t] = Math.min(low[t], P[i * 3 + 1]); }
+  const shirt = [], trousers = []; for (let i = 0; i < F.length; i += 3) { const up = low[top(F[i])] > 0.5; if (up || [0, 1, 2].some((c) => P[F[i + c] * 3 + 1] < 0.905)) (up ? shirt : trousers).push(F[i], F[i + 1], F[i + 2]); }
+  geo.setIndex(new THREE.BufferAttribute(new Uint32Array([...trousers, ...shirt]), 1)); // in this order, so the hem always lies over them
+}
+
 export default {
   async build(root, ctx) {
     const { stride } = (await (await fetch('/__hub/job')).json()).camera ?? {}; if (!stride) throw new Error('runner: the camera file has no stride in it (lap/stride.mjs)');
     const { size = 1.04, loop = 25, glance = [[0, 0]], face = {}, blinks = [], gain = 1 } = ctx.options, F = stride.frames, last = F.length - 1;
     const g = new Figure(await load(), root, { name: 'you', own: true, hair: 0.0012, size, shade: 0 }), { body } = g, h = (b) => body.h(b);
-    for (const m of g.parts) { // in a wide stride the shirt's fading hem stood before the trousers and hid them, though it is nearly clear itself: only whole cloth may hide
-      const x = m.material, was = 'if(leaves()<0.) discard; gl_FragColor=vec4(0.);'; if (x.uniforms?.uCloth?.value && x.fragmentShader.includes(was)) x.fragmentShader = x.fragmentShader.replace(was, 'if(leaves()<.11) discard; gl_FragColor=vec4(0.);');
-    }
+    dress(g);
     const raw = (i) => { let back = 0; while (i < 0) { i += loop; back++; } i = Math.min(i, last); return { f: F[i], at: V(...F[i].at).add(V(...F[0].at).sub(V(...F[loop].at)).multiplyScalar(back)) }; };
     const hip = h('thigh_l').clone().add(h('thigh_r')).multiplyScalar(0.5).sub(h('pelvis')), look = spring((f) => line(glance, f), -40, last, 2.2, 0.9);
     const pose = (f) => {

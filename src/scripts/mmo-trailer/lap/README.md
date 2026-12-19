@@ -152,7 +152,7 @@ this yet. In a strip, where one hero's light becomes another's,
 - **Both takes of a border must have the same lens values on the same
   film frame.** Only then do the two bodies stand in one place. Copy the
   `lens` block, and shift its frames by the difference in `start`.
-- `border-1` alone begins close (`fill` 1.05) and in front (38), to show
+- `border-1` alone begins close (`fill` 1.32) and in front (38), to show
   the spirit's face, and falls back before the wall comes in.
 - Swing between 40 and 24 over 18 frames, and be at rest 8 frames before
   the first wall.
