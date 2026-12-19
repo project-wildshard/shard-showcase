@@ -1,0 +1,103 @@
+// One recorded layer, put back where it stood (after ../grid/panes.js, for a
+// lens that is in the land and not over it). Each frame's picture is cleaned
+// once, then every sub-sample looks up, from its own slightly different lens,
+// where its point of land is in the recorded picture: so the land has the
+// lens's motion blur, the hub's air, and a place in depth among the others. A
+// hero goes with the lens, so he is read straight and stays sharp.
+import * as THREE from 'three';
+import { json, reel, texture } from '../grid/files.js';
+import { bite, HALF, ZONES } from '../grid/zones.js';
+
+const W = 1920, H = 1080, FILM = [1920, 1080];
+const quad = 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }';
+
+const CLEAN = (finish) => /* glsl */ `
+precision highp float; layout(location=0) out vec4 oCol; layout(location=1) out vec4 oDep; in vec2 vUv; uniform sampler2D tPic,tDep; uniform float uFill;
+${finish.glsl}
+ivec2 at(ivec2 p){ return clamp(p,ivec2(0),ivec2(${W - 1},${H - 1})); }
+float cov(ivec2 p){ return texelFetch(tDep,at(p),0).b; }
+float far(ivec2 p){ vec4 d=texelFetch(tDep,at(p),0); float v=floor(d.r*255.+.5)*256.+floor(d.g*255.+.5); return v<1.?0.:exp2(v/65535.*12.)-1.; }
+void main(){ ivec2 p=ivec2(gl_FragCoord.xy); float a=cov(p), raw=a;
+  // a hairline: less here than on both sides of it, one or two pixels off
+  if(a<.99) for(int r=1;r<=2;r++) for(int k=0;k<4;k++){ ivec2 o=(k==0?ivec2(1,0):k==1?ivec2(0,1):k==2?ivec2(1,1):ivec2(1,-1))*r; a=max(a,min(cov(p+o),cov(p-o))); }
+  a=min(a/uFill,1.);
+  vec3 c=texelFetch(tPic,p,0).rgb; float d=far(p);
+  // at an edge the picture is mixed with what was behind it there: take the colour from just inside
+  if(raw<.98&&a>.004){ vec3 s=vec3(0.); float w=0.; for(int j=-2;j<=2;j++) for(int i=-2;i<=2;i++){ ivec2 q=at(p+ivec2(i,j)); float k=cov(q); if(k<.98) continue; float g=exp(-float(i*i+j*j)*.7); s+=g*texelFetch(tPic,q,0).rgb; w+=g; }
+    if(w>0.) c=mix(s/w,c,raw*raw*step(.5,raw)*.5); }
+  if(d<=0.){ float n=1e9; for(int j=-2;j<=2;j++) for(int i=-2;i<=2;i++){ float q=far(p+ivec2(i,j)); if(q>0.&&q<n) n=q; } d=n<1e8?n:0.; }
+  oCol=vec4(unfinish(c),a); oDep=vec4(d,0.,0.,1.); }`;
+
+const PANE = /* glsl */ `
+#include <common>
+#include <hub_pars>
+uniform sampler2D tCol,tFar,tEdge; uniform mat4 uFlownVP,uFlownWorld,projectionMatrixP,viewMatrixP; uniform vec2 uFlownTan; uniform vec3 uCentre,uLightCol; uniform float uRim; uniform vec4 uWear; uniform float uDice,uHero,uLight,uThin,uFeet,uRise;
+float far(vec2 uv){ return texelFetch(tFar,clamp(ivec2(uv*vec2(${W}.,${H}.)),ivec2(0),ivec2(${W - 1},${H - 1})),0).r; }
+vec3 flown(vec2 uv,float d){ return (uFlownWorld*vec4((uv*2.-1.)*uFlownTan*d,-d,1.)).xyz; }
+vec3 ray,fwd;
+// from a first guess of how far off it is, to where the recorded land there is as far as the ray says
+vec2 walk(float d,out float f,out float dd){ vec2 uv=vec2(0.); f=0.; for(int i=0;i<8;i++){ vec4 c=uFlownVP*vec4(uHubEye+ray*d,1.); uv=c.xy/c.w*.5+.5; f=far(uv); if(f>0.){ float n=max(dot(flown(uv,f)-uHubEye,fwd),.05); d=i<3?n:mix(d,n,.6); } } dd=d; return uv; }
+void main(){
+  vec4 e=uHubInvProj*vec4(gl_FragCoord.xy/uHubRes*2.-1.,.5,1.); ray=e.xyz/e.w; ray=(uHubCamWorld*vec4(ray/-ray.z,0.)).xyz; fwd=-uHubCamWorld[2].xyz;
+  vec2 here=gl_FragCoord.xy/uHubRes, uv=here; float f=far(here), d=f;
+  if(uHero<.5){ vec4 w0=uFlownVP*vec4(uHubEye+ray*3e3,1.); d=far(clamp(w0.xy/w0.w*.5+.5,.001,.999)); uv=walk(d>0.?d:60.,f,d); if(f<=0.) uv=walk(5.,f,d); if(f<=0.) uv=walk(400.,f,d); if(any(lessThan(uv,vec2(0.)))||any(greaterThan(uv,vec2(1.)))) discard; }
+  vec4 c=texture2D(tCol,uv); if(f<=0.||c.a<.004) discard;
+  vec3 wp=uHero>.5?uHubEye+ray*d:uHubEye+ray*d; vec2 q=wp.xz-uCentre.xz;
+  // the edge, bitten: the cliff under it stands on the same line
+  if(uWear.x>0.&&uHero<.5&&wp.y<uWear.y){ vec4 b=vec4(texture2D(tEdge,vec2(q.x/500.+.5,.125)).r,texture2D(tEdge,vec2(q.y/500.+.5,.375)).r,texture2D(tEdge,vec2(q.x/500.+.5,.625)).r,texture2D(tEdge,vec2(q.y/500.+.5,.875)).r);
+    b*=uWear.z; if(min(min(q.y+250.-b.x,250.-q.x-b.y),min(250.-q.y-b.z,q.x+250.-b.w))<0.) discard; }
+  if(uHero<.5) c.a*=smoothstep(-110.,-60.,wp.y); // deep land goes down into the cloud
+  float roll=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))+uDice); if(c.a*(1.-uThin)<=roll) discard;
+  vec4 clip=projectionMatrixP*(viewMatrixP*vec4(wp,1.)); gl_FragDepth=clamp(clip.z/clip.w*.5+.5,0.,1.);
+  if(uHubPass==2){ gl_FragColor=vec4(d,0.,0.,1.); return; } if(uHubPass!=0){ gl_FragColor=hubPassOut(1.); return; }
+  vec3 col=c.rgb;
+  if(uHero>.5){ vec4 s=viewMatrixP*vec4(uSunDir,0.); vec2 to=normalize(s.xy)*vec2(1.,1.78); float r=0.; for(int k=1;k<=3;k++) r+=texture2D(tCol,uv+to*.0011*float(k)).a; col+=uSunCol*(1.-r/3.)*uRim*(.35+2.*col); } // the sun along his edge
+  float light1=uLight*smoothstep(uRise-.12,uRise+.12,(wp.y-uFeet)/2.8); // his own colours come up from the ground
+  if(light1>0.){ // the body as light: its own light and dark, and a bright edge
+    float l=dot(col,vec3(.3,.59,.11)), in1=0.; for(int k=0;k<8;k++){ float a=float(k)*.785; in1+=texture2D(tCol,uv+vec2(cos(a),sin(a)*1.78)*.0032).a; } float edge=1.-in1/8.;
+    vec3 g=uLightCol*(.25+1.6*sqrt(l))+(uLightCol*.5+.7)*edge*3.2; col=mix(col,g*1.9,light1); }
+  else if(uHero<.5) col*=mix(1.,hubCloudShade(wp.xz),.7);
+  gl_FragColor=vec4(hubHaze(col,wp),1.); }`;
+
+/** the bites of all four sides as a strip for the shader: rows n, e, s, w along x or z */
+function edges(i, land) {
+  const n = 1024, a = new Float32Array(n * 4); for (let s = 0; s < 4; s++) for (let k = 0; k < n; k++) {
+    const t = (k + 0.5) / n * 500 - HALF, [x, z] = [[t, -HALF + 3], [HALF - 3, t], [t, HALF - 3], [-HALF + 3, t]][s], tall = ZONES[i].cap !== undefined && land.low(x, z, 1) > ZONES[i].cap;
+    a[s * n + k] = tall ? 0 : bite(i, s, t);
+  }
+  const t = new THREE.DataTexture(a, n, 4, THREE.RedFormat, THREE.FloatType); t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true; return t;
+}
+
+/** o: { name, range: [first, last], hero, land } */
+export async function layer(root, ctx, finish, o) {
+  const zone = o.name.replace(/-hero$/, ''), i = ZONES.findIndex((z) => z.zone === zone), Z = ZONES[i], dir = `${ctx.options.layers}/${o.name}`, pad = (f) => String(f).padStart(5, '0'), C = ctx.options.sheet.change, G = { gain: 1, gamma: 1, sat: 1, tint: [1, 1, 1], ...ctx.options.grades?.[o.name] ?? ctx.options.grades?.[zone] };
+  const spans = Array.isArray(o.range[0]) ? o.range : [o.range], out = (f) => !spans.some(([a, b]) => f >= a && f <= b), [cam0, get] = await Promise.all([json(`${ctx.options.layers}/camera.json`), reel([(f) => `${dir}/played/${pad(f)}.jpg`, (f) => `${dir}/depth/${pad(f)}.png`], out)]);
+  const target = new THREE.WebGLRenderTarget(W, H, { count: 2, depthBuffer: false, generateMipmaps: false, type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
+  const far = target.textures[1]; far.type = THREE.FloatType; far.format = THREE.RedFormat; far.minFilter = far.magFilter = THREE.NearestFilter;
+  const u = { tPic: { value: null }, tDep: { value: null }, uFill: { value: Z.water ? 0.9 : 0.99 }, ...finish.uniforms(G) };
+  const studio = new THREE.Scene(), flat = new THREE.Camera(), m = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, uniforms: u, vertexShader: 'out vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }', fragmentShader: CLEAN(finish), depthTest: false, depthWrite: false, blending: THREE.NoBlending })); m.frustumCulled = false; studio.add(m);
+  const bites = !o.hero && ctx.options.bites !== false;
+  const v = {
+    tCol: { value: target.textures[0] }, tFar: { value: far }, tEdge: { value: bites ? edges(i, o.land) : null }, uFlownVP: { value: new THREE.Matrix4() }, uFlownWorld: { value: new THREE.Matrix4() }, uFlownTan: { value: new THREE.Vector2() },
+    uCentre: { value: new THREE.Vector3(Z.centre[0], 0, Z.centre[1]) }, uWear: { value: new THREE.Vector4(bites ? Z.worn : 0, Z.stand ?? 1e4, ctx.options.bitten?.[zone] ?? 1, 0) }, uDice: { value: 0 }, uHero: { value: o.hero ? 1 : 0 }, uLight: { value: 0 }, uThin: { value: 0 }, uFeet: { value: 0 }, uRise: { value: -1 }, uRim: { value: ctx.options.rim ?? 0.12 }, uLightCol: { value: new THREE.Vector3(...(C.tint ?? [1.15, 0.82, 0.5])) },
+    projectionMatrixP: { value: new THREE.Matrix4() }, viewMatrixP: { value: new THREE.Matrix4() },
+  };
+  const mat = new THREE.ShaderMaterial({ uniforms: v, vertexShader: quad, fragmentShader: PANE });
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat); mesh.frustumCulled = false; mesh.name = o.name; mesh.renderOrder = o.hero ? 1 : 2; root.add(mesh);
+  mesh.onBeforeRender = (r, s, cam) => { v.projectionMatrixP.value.copy(cam.projectionMatrix); v.viewMatrixP.value.copy(cam.matrixWorldInverse); mat.uniformsNeedUpdate = true; };
+  let pics = []; const feet = o.hero && cam0.walk[ctx.options.sheet.heroes.findIndex((h) => h.zone === zone)], cam = new THREE.PerspectiveCamera(50, FILM[0] / FILM[1], 0.1, 9000);
+  return (f) => {
+    v.uDice.value = (ctx.sample * 0.6180339887) % 1;
+    if (ctx.sample) return;
+    const n = Math.round(f), got = out(n) ? null : get(n); mesh.visible = Boolean(got); if (!got) return;
+    for (const t of pics) t.dispose(); pics = [texture(got[0]), texture(got[1])]; u.tPic.value = pics[0]; u.tDep.value = pics[1];
+    const c = cam0.frames[n], wide = o.hero ? 1 : cam0.over ?? 1, angle = Math.atan(Math.tan(c.fov * Math.PI / 360) * wide) * 360 / Math.PI; cam.fov = angle; cam.updateProjectionMatrix(); cam.position.set(...c.p); cam.quaternion.set(...c.q); cam.updateMatrixWorld(true);
+    v.uFlownVP.value.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); v.uFlownWorld.value.copy(cam.matrixWorld); const t = Math.tan(angle * Math.PI / 360); v.uFlownTan.value.set(t * FILM[0] / FILM[1], t);
+    if (o.hero) { // he goes over into light before the change; after it the next one comes out of it, his own colours from the ground up
+      const k = n - C.frame, first = o.range[1] <= C.frame + 20, u1 = (a, b) => Math.max(0, Math.min(1, (k - a) / (b - a)));
+      v.uFeet.value = feet[n]?.[1] ?? 0; if (first) { v.uLight.value = u1(-5, -1); v.uRise.value = -1; v.uThin.value = u1(-1, 2); } else { v.uLight.value = 1 - u1(17, 20); v.uRise.value = -0.2 + 1.4 * u1(7, 18); v.uThin.value = 1 - u1(4, 9); }
+      if (v.uThin.value >= 1) mesh.visible = false;
+    }
+    const r = ctx.renderer, was = r.getRenderTarget(); r.setRenderTarget(target); r.render(studio, flat); r.setRenderTarget(was);
+  };
+}
