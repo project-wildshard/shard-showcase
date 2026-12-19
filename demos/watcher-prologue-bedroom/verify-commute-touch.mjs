@@ -5,9 +5,9 @@ try{
  const p=await browser.newPage({viewport:{width:412,height:860},deviceScaleFactor:1,hasTouch:true,isMobile:true});
  const errors=[];p.on('pageerror',e=>errors.push(e.message));
  await p.goto(process.argv[2]+'?commute');
- const wait=(fn,arg)=>p.waitForFunction(fn,arg,{timeout:85000});
+ const wait=async(fn,arg)=>{try{return await p.waitForFunction(fn,arg,{timeout:70000});}catch(e){console.log(await p.evaluate(()=>({state:window.watcherOpening?.current(), frame:window.watcher?.snapshot().frame})),errors);throw e;}};
  const read=()=>p.evaluate(()=>window.watcherOpening.current());
- await wait(()=>window.watcherOpening?.current().phase==='active');
+ await wait(()=>window.watcherOpening?.current().phase==='active');console.log('Wake complete',await read());
  const cdp=await p.context().newCDPSession(p);
  async function hold(name,until,arg){
   const b=await p.getByRole('button',{name,exact:true}).boundingBox();assert(b);

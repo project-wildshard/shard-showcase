@@ -19,9 +19,10 @@ import {addMorningDepth} from './room-studies-sun.mjs';
 
 const options=new URLSearchParams(location.search);
 const commute=options.has('commute')||document.body.dataset.entry==='commute';
+const commuteTouch=commute&&matchMedia('(pointer: coarse)').matches;
 const view=document.getElementById('view'),message=document.getElementById('status');
 const renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));renderer.outputColorSpace=T.SRGBColorSpace;
+renderer.setPixelRatio(Math.min(devicePixelRatio,commuteTouch?1:1.6));renderer.outputColorSpace=T.SRGBColorSpace;
 renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.20;
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
 view.append(renderer.domElement);
@@ -32,7 +33,7 @@ const ambientOcclusion=new GTAOPass(scene,camera,980,640);
 ambientOcclusion.updateGtaoMaterial({radius:.27,thickness:.70,distanceFallOff:.89,samples:8});
 ambientOcclusion.updatePdMaterial({samples:12,radius:5});
 ambientOcclusion.blendIntensity=.77;
-composer.addPass(ambientOcclusion);composer.addPass(new OutputPass());
+if(!commuteTouch)composer.addPass(ambientOcclusion);composer.addPass(new OutputPass());
 scene.background=new T.Color(0xbfd6e9);
 scene.fog=new T.FogExp2(0xc9dbe1,.022);
 const pm=new T.PMREMGenerator(renderer),image=new RoomEnvironment(),env=pm.fromScene(image,.08);scene.environment=env.texture;scene.environmentIntensity=.27;image.dispose();pm.dispose();
@@ -71,7 +72,7 @@ if(commute){
 const anime=buildAnimeLook(scene,room,exterior);
 const sun=new T.DirectionalLight(0xffc58e,4.5);
 sun.position.set(-4.77,2.50,-6.12);sun.target.position.set(-.64,.15,.23);
-sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+sun.castShadow=true;sun.shadow.mapSize.set(commuteTouch?1024:2048,commuteTouch?1024:2048);
 Object.assign(sun.shadow.camera,{left:-4.55,right:4.55,top:4.55,bottom:-4.55,near:.6,far:22});
 sun.shadow.bias=-.00012;sun.shadow.normalBias=.018;sun.shadow.radius=3.15;scene.add(sun,sun.target);
 const sky=new T.HemisphereLight(0xb4cdeb,0x795a4b,.37);scene.add(sky);
@@ -192,8 +193,8 @@ view.addEventListener('pointerup',e=>{
 });
 let opening=null;
 function tick(t){
- const dt=Math.min(.050,Math.max(0,(t-last)/1000));last=t;
- if(opening)opening.tick(dt);
+ const elapsed=Math.max(0,(t-last)/1000),dt=Math.min(.050,elapsed);last=t;
+ if(opening)opening.tick(commute?Math.min(.25,elapsed):dt);
  if(!opening&&walking){
   const ax=Number(keys.has('KeyD')||keys.has('ArrowRight'))-Number(keys.has('KeyA')||keys.has('ArrowLeft'));
   const az=Number(keys.has('KeyW')||keys.has('ArrowUp'))-Number(keys.has('KeyS')||keys.has('ArrowDown'));

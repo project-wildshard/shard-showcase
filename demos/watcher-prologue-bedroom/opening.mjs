@@ -150,7 +150,8 @@ export function createOpening({scene,camera,room,exterior,book,coverSun,view,ren
   camera.fov=near?54:58;camera.updateProjectionMatrix();camera.lookAt(from);
  }
  function simulate(dt,screen=[0,0],absolute=false){
-  const n=Math.min(Math.max(dt,0),manual?.12:.052);
+  const limit=manual?.12:commute?(state.phase==='wake'?.25:.10):.052;
+  const n=Math.min(Math.max(dt,0),limit);
   state.time+=n;
   if(state.phase==='wake'){
    const w=sampleWake(Math.min(state.time,WAKE_DURATION));
