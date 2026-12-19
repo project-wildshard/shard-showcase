@@ -160,6 +160,12 @@ Driftwood shipped first. Read its `tools/media/trailer/shots.js` (the
     crosses.
   - Shrink the foe's collision radius for the shot, since the flash is
     drawn at that radius.
+- **Pine Hollow's lessons (`dd01ad7`):**
+  - Check which way a spawned foe faces. One hit on its first frame
+    never gets to turn round.
+  - Start the boss's own attack on a set frame. That adds far more
+    motion than moving the camera. Shorten its wind-up to fit the shot.
+  - If a weapon's draw pose hides the face, use another weapon.
 - **Mossgate's lessons (`3e6e3ad`):**
   - A hit flash at 0.3 looks nearly solid, since the mix is in linear
     light. About 0.09 reads as a third.
