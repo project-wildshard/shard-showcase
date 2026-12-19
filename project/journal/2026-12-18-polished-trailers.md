@@ -123,3 +123,7 @@ Rook's back is to us. The Titan fight finally reads as a fight.
 
 Mossgate passed at 8 on its third review: three of eight through. What
 is left there is polish, led by a Walking Hill that doesn't quite walk.
+
+From Pine Hollow's round 4: `pops.py`, which finds one-frame model swaps,
+and a kit fix for cuts that ended one frame short. Six shipped files have
+that, on the still card, so they stay as they are.

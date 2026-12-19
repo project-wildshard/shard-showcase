@@ -160,6 +160,16 @@ Driftwood shipped first. Read its `tools/media/trailer/shots.js` (the
     crosses.
   - Shrink the foe's collision radius for the shot, since the flash is
     drawn at that radius.
+- **Pine Hollow's round 4 (`fdd6afa`):**
+  - Hold the level of detail fixed for any shot with a moving camera,
+    or trees swap models in one frame. `support/trailers/pops.py
+    <frames> <shot:in:n>...` finds such swaps. Hit flashes and fast
+    pans also trigger it, so step through whatever it flags.
+  - Lock the hero's aim line and keep the foe on it. Tracking a foe
+    that sidesteps swings the hero's whole body round.
+  - A kill should visibly fall within about 10 frames.
+  - To show a face and the foe together, put the camera 60-70 degrees
+    off the aim line and let the foe come into frame.
 - **Check the size of the recorded frames, not the mp4.** A capture page
   on the game's phone tier drew Mossgate at 1680x945, and the cut
   enlarged it. The other seven rooms measured 1920x1080 on 2026-12-18.

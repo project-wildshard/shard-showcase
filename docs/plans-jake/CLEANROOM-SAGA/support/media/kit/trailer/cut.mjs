@@ -90,13 +90,15 @@ for (const eid of EDITS) {
       }
     }
     const lst = join(work, `${eid}-${asp}.txt`);
-    writeFileSync(lst, seq.map((p) => entry(p)).join('') + `file '${seq[seq.length - 1]}'\n`);
+    // the last frame is listed again: the rounded durations end a hair early, which cost the cut its last frame
+    const end = seq[seq.length - 1];
+    writeFileSync(lst, [...seq, end, end].map(entry).join(''));
     const size = asp === 'l' ? '1920:1080' : '1080:1920';
     const base = `${cuts.name || 'trailer'}-${eid}s` + (asp === 'l' ? '' : '-portrait');
     const out = join(OUT, base + '.mp4'), wav = join(FR, `trailer-${eid}.wav`), dur = seq.length / FPS;
     const sound = existsSync(wav);
     const cmd = ['-f', 'concat', '-safe', '0', '-i', lst, ...(sound ? ['-i', wav] : []),
-      '-vf', `scale=${size}:flags=lanczos:in_range=pc:out_range=tv,fps=${FPS},format=yuv420p`, '-color_range', 'tv', '-t', dur.toFixed(3),
+      '-vf', `scale=${size}:flags=lanczos:in_range=pc:out_range=tv,fps=${FPS},format=yuv420p`, '-color_range', 'tv', '-frames:v', String(seq.length), '-t', dur.toFixed(3),
       '-c:v', 'libx264', '-preset', 'slow', '-profile:v', 'high', '-crf', '20', '-maxrate', '3.5M', '-bufsize', '7M',
       '-g', String(FPS), '-r', String(FPS), '-movflags', '+faststart'];
     // the game mixes for a phone speaker under play; a trailer stands alone, so it is brought to -16 LUFS
