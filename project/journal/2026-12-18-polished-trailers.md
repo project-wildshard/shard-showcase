@@ -80,3 +80,7 @@ back from its fix round; second blind review next.
 Nalati held at 7 on its second review: the misses that remain are hits
 that do not connect. New rule in the brief: two takes, then cut the shot.
 A usage limit stopped all five agents mid-work; all resumed, nothing lost.
+
+Mossgate opened at 7, the best first cut with Nalati and Pine Hollow. The
+later lanes start higher because the brief carries what the early ones got
+wrong.
