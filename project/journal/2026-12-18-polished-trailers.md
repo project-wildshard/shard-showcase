@@ -127,3 +127,6 @@ is left there is polish, led by a Walking Hill that doesn't quite walk.
 From Pine Hollow's round 4: `pops.py`, which finds one-frame model swaps,
 and a kit fix for cuts that ended one frame short. Six shipped files have
 that, on the still card, so they stay as they are.
+
+Pine Hollow is at 7.5. Every old fault is fixed, but a cape flickers on
+the zip line and a wolf runs on the spot. Round five touches only those.
