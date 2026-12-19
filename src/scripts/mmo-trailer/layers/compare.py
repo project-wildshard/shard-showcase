@@ -3,9 +3,11 @@
 
   python3 compare.py <take folder> [...]
 
-repeat   run2/ against the first run: how many frames are the same to the bit,
+repeat   every later run (run2/, run3/, ...) against the first; the worst of
+         them is given: how many frames are the same to the bit,
          the mean difference (0-255) over the take and in its worst frame, and
          the share of the hero's outline (3 pixels either side) that differs.
+         `hero_m` is how far the hero was from the first run's place, metres.
 outline  played/ against bare/ (the same frames without the hero): where the
          hero's picture really ends, measured across the mask's edge, in
          pixels. 0 means the mask and the game agree. Only edges where the
@@ -30,10 +32,19 @@ def meta(d):
 
 
 def repeat(d):
-    a, b = meta(d), meta(d / 'run2')
+    runs = [against(d, r) for r in sorted(d.glob('run*')) if (r / 'take.json').exists()]
+    if not runs:
+        return None
+    worst = max(runs, key=lambda r: r['mean'])
+    return {**worst, 'plays': len(runs) + 1, 'means': [round(r['mean'], 2) for r in runs], 'hero_m': max(r['hero_m'] for r in runs)}
+
+
+def against(d, r):
+    a, b = meta(d), meta(r)
     ha, hb = [f['hash'] for f in a['frames']], [f['hash'] for f in b['frames']]
     same = sum(x == y for x, y in zip(ha, hb))
     out = {'frames': len(ha), 'same': same, 'mean': 0.0, 'worst': 0.0, 'worst_frame': None, 'outline': 0.0}
+    out['hero_m'] = round(max(max(abs(p - q) for p, q in zip(x['world'], y['world'])) for x, y in zip(a['frames'], b['frames'])), 3)
     if same == len(ha):
         return out
     means, edges = [], []
@@ -43,7 +54,7 @@ def repeat(d):
             edges.append(0.0)
             continue
         n = f'{i:05d}'
-        diff = np.abs(load(d / 'played' / f'{n}.jpg') - load(d / 'run2/played' / f'{n}.jpg')).max(axis=2)
+        diff = np.abs(load(d / 'played' / f'{n}.jpg') - load(r / 'played' / f'{n}.jpg')).max(axis=2)
         means.append(float(diff.mean()))
         m = Image.open(d / 'mask' / f'{n}.png').convert('L').point(lambda v: 255 if v > 127 else 0)
         band = np.asarray(m.filter(ImageFilter.MaxFilter(7))) != np.asarray(m.filter(ImageFilter.MinFilter(7)))
@@ -100,6 +111,6 @@ def outline(d, every=5):
 if __name__ == '__main__':
     for p in sys.argv[1:]:
         d = Path(p)
-        r = repeat(d) if (d / 'run2/take.json').exists() else None
+        r = repeat(d)
         m = meta(d)
         print(json.dumps({'take': f"{m['zone']} {m['take']}", 'repeat': r, 'outline': outline(d), 'record_s_per_s': round(m['seconds'] / (len(m['frames']) / 30), 1)}))

@@ -19,7 +19,7 @@ node build-rooms.mjs [zone ...]             # builds the pinned commits, once
 node record.mjs <zone> <take> --secs 6      # all layers of one take
 node record.mjs <zone> fly --camera f.json --layers played,mask
 node record.mjs --restyle <take folder>     # new light look, no recording
-./check.sh [zone ...]                       # the whole test below, 20 minutes
+./check.sh [zone ...]                       # the whole test below, 30 minutes
 ```
 
 Options: `--runs 2`, `--layers`, `--out`, `--session`, `--side '{json}'`. They
@@ -40,49 +40,45 @@ session: two would share one page. Output goes to
 
 ## The test
 
-1 s a room, two plays on one seed; Pine Hollow 6 s. Differences are out of
-255. "Outline" is the share of the hero's edge (3 px each side) that differs
-clearly between the plays, in the worst frame.
+1 s a room, six plays on one seed; Pine Hollow 6 s. Each row is the play that
+differs most from the first. Differences are out of 255. "Outline" is the share
+of the hero's edge (3 px each side) that differs clearly, in the worst frame.
 
 | Room         | Same frames | Mean | Worst | Outline |
 |--------------|-------------|------|-------|---------|
 | Pine Hollow  | 180 of 180  | 0    | 0     | 0       |
-| Brasscap     | 2 of 30     | 0.02 | 0.04  | 0.003 % |
-| Sky Reach    | 13 of 30    | 0.15 | 0.55  | 5 %     |
-| Mossgate     | 0 of 30     | 0.85 | 1.6   | 5 %     |
-| Driftwood    | 0 of 30     | 0.86 | 1.1   | 2 %     |
-| Signal Dunes | 1 of 30     | 1.3  | 1.8   | 7 %     |
-| Cratefall    | 0 of 30     | 1.4  | 1.5   | 1 %     |
-| Nalati       | 0 of 30     | 5.1  | 7.1   | 13 %    |
+| Brasscap     | 1 of 30     | 0.03 | 0.04  | <0.1 %  |
+| Sky Reach    | 14 of 30    | 0.17 | 0.89  | 7 %     |
+| Driftwood    | 0 of 30     | 0.86 | 1.0   | 2 %     |
+| Mossgate     | 0 of 30     | 1.0  | 1.4   | 2 %     |
+| Signal Dunes | 2 of 30     | 1.2  | 1.8   | 5 %     |
+| Cratefall    | 0 of 30     | 2.0  | 3.2   | 6 %     |
+| Nalati       | 0 of 30     | 6.6  | 12.5  | 27 %    |
 
-The hero's path and the lens were the same in both plays in every room, to the
-last digit saved. What differs is scarves, sparks, dust and, in Nalati, the
-herd behind him. **So take all layers of a shot from one play**, which is what
-the recorder does. Don't cut between two plays.
-
-Mossgate slipped once in eight plays: the hero was two game frames (0.5 m)
-late, on a play that loaded slowly.
+The hero's path was the same in all six plays in every room, to the
+millimetre. What differs is scarves, sparks, dust and, in Nalati, the herd
+behind him, which shows through the edge strip. **So take all layers of a shot from one play**, which is what the
+recorder does. Don't cut between two plays.
 
 | Room         | Hero alone | Off by   | Square | Seconds per second |
 |--------------|------------|----------|--------|--------------------|
-| Pine Hollow  | yes        | -0.17 px | yes    | 8 to 12 (4)        |
-| Cratefall    | yes        | -0.35 px | yes    | 14 (8)             |
-| Signal Dunes | yes        | -0.32 px | yes    | 13 (8)             |
-| Brasscap     | yes        | -0.27 px | yes    | 12 (8)             |
-| Sky Reach    | yes        | -0.30 px | yes    | 11 (8)             |
-| Driftwood    | yes        | 0.22 px  | yes    | 12 (7)             |
-| Nalati       | yes        | -0.02 px | yes    | 16 (9)             |
-| Mossgate     | yes        | 0.32 px  | yes    | 11 (7)             |
+| Pine Hollow  | yes        | -0.16 px | yes    | 8 (4)              |
+| Cratefall    | yes        | -0.37 px | yes    | 16 (8)             |
+| Signal Dunes | yes        | -0.31 px | yes    | 15 (9)             |
+| Brasscap     | yes        | -0.29 px | yes    | 11 (8)             |
+| Sky Reach    | yes        | -0.30 px | yes    | 12 (9)             |
+| Driftwood    | yes        | +0.21 px | yes    | 14 (10)            |
+| Nalati       | yes        | -0.01 px | yes    | 19 (11)            |
+| Mossgate     | yes        | +0.32 px | yes    | 32 (8)             |
 
-- "Off by" is the middle of 20,000 to 55,000 edge points a room: where the
+- "Off by" is the middle of 10,000 to 57,000 edge points a room: where the
   played hero ends against where the mask does. It is measured with a take that
   leaves the hero out (`--layers bare`). The outline comes from the same
   triangles, so what is left is the games' own edge softening.
-- In Sky Reach one of six frames fits best one pixel off. The scarf moves
-  differently in the take without the hero; the rest lines up.
+- Moving the mask by whole pixels never fitted better, in any frame tried.
 - Seconds per second: recording with all layers, and in brackets `played`
-  alone. Add 10 to 25 s to load. About 6 s is start-up, so longer takes are
-  cheaper a second.
+  alone. Add 10 to 40 s to load. About 6 s is start-up, so longer takes are
+  cheaper a second. The Mac was busy: Mossgate took 11 on a quieter run.
 
 ## Settings the rooms needed
 
@@ -136,7 +132,7 @@ is drawn outside the outline; a halo belongs to the cut. Change the file, then
 
 ## For the first border
 
-`pine-hollow/sprint` is 6 s at a flat 7.6 m/s, level to 0.4 m. Her feet stay
+`pine-hollow/sprint` is 6 s at a flat 7.6 m/s, level to 0.7 m. Her feet stay
 at half the width and 0.73 to 0.76 of the height, and she is half the frame
 tall. `camera.json` is the lens as flown, on the room's west track.
 `camera-border.json` is the same lens turned and lowered to flat ground, so

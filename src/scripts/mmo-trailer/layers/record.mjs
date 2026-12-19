@@ -33,7 +33,7 @@ export async function browser(session, init = '') {
   P.on((m) => { if (m.method === 'Runtime.exceptionThrown') errors.push(m.params.exceptionDetails.exception?.description ?? m.params.exceptionDetails.text); if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'error') errors.push(m.params.args.map((a) => a.value ?? a.description).join(' ')); });
   // the session's daemon closes a browser nobody talks to through it
   const ping = setInterval(() => { ab(session, 'get', 'url').catch(() => {}); }, 60000);
-  // a tab behind another one gets no frames, and the browser opens a start page of its own now and then
+  // a tab behind another one gets no frames, and the browser has a start page of its own: ours stays in front
   const front = setInterval(() => { P.send('Page.bringToFront').catch(() => {}); }, 5000);
   return { P, errors, close: async (end = true) => { clearInterval(ping); clearInterval(front); P.close(); if (end) await closeSession(session); } };
 }
@@ -72,6 +72,7 @@ export async function record(zone, take, { secs = 1, runs = 1, layers = ['played
   try {
     for (let k = 1; k <= runs; k++) {
       const dir = k === 1 ? '.' : `run${k}`, want = Object.fromEntries((k === 1 ? layers : ['played']).map((l) => [l, true]));
+      if (k === 1 && !layers.includes('bare')) for (const f of readdirSync(out)) if (/^run\d+$/.test(f)) rmSync(join(out, f), { recursive: true, force: true });
       for (const l of layers.includes('bare') ? ['bare'] : ['played', 'light', 'mask', 'seen', 'lit', 'normal']) rmSync(join(out, dir, l), { recursive: true, force: true });
       const t0 = Date.now();
       await room.load();

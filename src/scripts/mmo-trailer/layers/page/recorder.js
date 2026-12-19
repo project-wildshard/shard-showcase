@@ -235,14 +235,14 @@
     const cv = document.createElement('canvas'); cv.width = W; cv.height = HT;
     const n = o.frames, meta = { zone: o.zone, take: o.take, ready, started: H.frame, swapped: MMO.swapped, hero: [], frames: [] };
     Object.assign(state, { cfg, want: o.want, dir: o.dir, frames: n, cv, cx: cv.getContext('2d', { willReadFrequently: true }), light: o.want.light ? window.MMO_LIGHT(W, HT, o.look) : null, meta, lens: [] });
-    const t0 = await wall();
+    const t0 = wall(); // not awaited: the game would run on for as long as the answer takes, and start the take late
     T.rec = { name: o.take, n: 0, every: 2, f0: H.frame + 2 };
     if (base && base.action) Promise.resolve(base.action(M, A, T, c)).catch((e) => R.log.push('action: ' + e));
     if (t.action) Promise.resolve(t.action(M, A, T, c)).catch((e) => R.log.push('action: ' + e));
     while (T.rec.n < n) await M.frames(1);
     T.rec = null;
     while (pending > 0) await wall();
-    meta.seconds = ((await wall()) - t0) / 1000;
+    meta.seconds = ((await wall()) - (await t0)) / 1000;
     const off = o.offset;
     if (o.want.bare) { H.freeze(); return { frames: n, seconds: meta.seconds, ready, log: [...R.log] }; } // the take it is compared with keeps its own notes
     await post(`${o.dir}/camera.json`, JSON.stringify({ fps: 30, width: W, height: HT, zone: o.zone, take: o.take, frames: state.lens.map((l) => ({ p: l.p.map((v, i) => +(v - off[i]).toFixed(5)), q: l.q.map((v) => +v.toFixed(7)), fov: +l.fov.toFixed(4) })) }));
