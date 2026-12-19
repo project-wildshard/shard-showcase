@@ -150,3 +150,7 @@ in review and Driftwood on its vent shot.
 
 Signal Dunes stayed at 7. The sound is fixed, but the hero stands like a
 mannequin while a Finback swims through his legs. Round three.
+
+Driftwood passed: 6, 6, 7.5, 8. Its last frame was a starved keyframe,
+smeared, and players hold on the last frame, so it was left off. Only
+Signal Dunes is still short of 8.
