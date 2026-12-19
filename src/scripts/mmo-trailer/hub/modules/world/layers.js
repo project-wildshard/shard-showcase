@@ -108,7 +108,7 @@ export async function layer(root, ctx, finish, o) {
     v.uFlownVP.value.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); v.uFlownWorld.value.copy(cam.matrixWorld); const t = Math.tan(angle * Math.PI / 360); v.uFlownTan.value.set(t * FILM[0] / FILM[1], t);
     if (o.hero) { // he goes over into light before the change; after it the next one comes out of it, his own colours from the ground up
       const k = n - C.frame, first = o.range[1] <= C.frame + 20;
-      const at = feet[n] ?? [0, 0, 0]; v.uFeet.value = at[1]; v.uHeart.value.set(at[0], at[1] + (first ? 1.25 : 1.75), at[2] + (first ? 0.1 : 0)); const now = lines(k); v.uFill.value = line(ctx.options.fill?.[zone] ?? [[0, 0]], n); if (first) { v.uLight.value = now.lit; v.uRise.value = -1; v.uSpan.value.set(now.one > 0 ? now.one : -1e4, 1e4); } else { v.uLight.value = now.own < 1 ? 1 : 0; v.uRise.value = -0.2 + 1.4 * now.own; v.uSpan.value.set(-1e4, now.two < 4 ? now.two : 1e4); }
+      const at = feet[n] ?? [0, 0, 0]; v.uFeet.value = at[1]; v.uHeart.value.set(at[0], at[1] + (first ? 1.25 : 1.75), at[2] + (first ? 0.1 : 0)); const now = (ctx.options.lines ?? lines)(k); v.uFill.value = line(ctx.options.fill?.[zone] ?? [[0, 0]], n); if (first) { v.uLight.value = now.lit; v.uRise.value = -1; v.uSpan.value.set(now.one > 0 ? now.one : -1e4, 1e4); } else { v.uLight.value = now.own < 1 ? 1 : 0; v.uRise.value = -0.2 + 1.4 * now.own; v.uSpan.value.set(-1e4, now.two < 4 ? now.two : 1e4); }
       if (v.uSpan.value.x > 2.6 || v.uSpan.value.y < 0) mesh.visible = false;
     }
     const r = ctx.renderer, was = r.getRenderTarget(); r.setRenderTarget(target); r.render(studio, flat); r.setRenderTarget(was);
