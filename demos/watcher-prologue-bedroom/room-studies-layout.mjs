@@ -1,6 +1,6 @@
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {texture, illustration, hash, noise} from './materials.mjs';
-import {buildBed} from './bed.mjs';
+import {buildStudyBed} from './room-study-beds.mjs';
 import {buildStudy} from './study.mjs';
 import {buildDressing} from './dressing.mjs';
 import {createThresholdBook} from './book.mjs';
@@ -189,24 +189,7 @@ export function buildStudyLayout(T, room, p, i){
    }
   }
  }
- const bed=buildBed(T,room,{rug:false,style:i,colors:p.bedColors??[p.duvet,p.wood]});
- bed.position.set(-.18,0,.05);bed.scale.set(1.11,1.12,1.19);
- // Right wall worktop and fitted full-height bookshelf, all hand-sized furniture.
- if(i===0){
-  for(const z of [-2.096,.658])for(const x of [-2.052,-.969])b('Urban dark square bed foot',.048,.184,.051,x,.095,z,rail);
- }else if(i===1){
-  for(const x of [-2.037,-.999])b('Crafted honey oak bedpost',.088,.806,.084,x,.405,-2.094,wood,room,.018);
-  b('Crafted lower foot rail',1.17,.105,.095,-1.55,.226,.588,wood,room,.023);
- }else if(i===2){
-  const points=[];
-  for(let j=0;j<8;j++){const x=-2.09+j*.161;points.push([x,.776+.102*Math.sin(Math.PI*j/7),-2.090]);}
-  const curve=new T.CatmullRomCurve3(points.map(a=>vec(...a)));
-  solid('Lavender curved bentwood bed crown',new T.TubeGeometry(curve,36,.027,8,false),wood,0,0,0);
-  for(let j=1;j<7;j++)post('Lavender headboard slim spindle',[points[j][0],.574,-2.09],points[j],.011,trim);
- }else{
-  b('Cel angular full-width headrail',1.18,.094,.062,-1.546,.753,-2.087,wood,room,.003);
-  for(const x of [-2.093,-1.000])b('Cel lacquered angular headpost',.048,.811,.049,x,.408,-2.082,trim);
- }
+ buildStudyBed(T,room,i,p);
  const n=i===1?.025:i===2?.015:.007;
  if(i===3){
   // Bold cel: a single ash slab and visible bent-steel trestle frame leave

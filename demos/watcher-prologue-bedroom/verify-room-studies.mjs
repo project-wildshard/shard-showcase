@@ -7,11 +7,13 @@ const launch=()=>chromium.launch({executablePath:process.env.CHROMIUM_BINARY,arg
 let browser=await launch();
 try{
  const page=await browser.newPage({viewport:{width:1280,height:800}});
+ const gray=process.argv.includes('--gray');
  const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error'&&!m.text().includes('404'))errors.push(m.text());});
- await page.goto(base+'?clean&qa');await page.waitForFunction(()=>window.watcherRooms?.state().frame>0,null,{timeout:90000});
- let prior=0;const pipelines=new Set();const angles=['entrance','desk','window','reverse'];
+ await page.goto(base+'?clean&qa'+(gray?'&mono':''));await page.waitForFunction(()=>window.watcherRooms?.state().frame>0,null,{timeout:90000});
+ let prior=0;const pipelines=new Set();const angles=['entrance','desk','window','reverse','bed'];
+ if(gray)assert.equal(await page.locator('#stage canvas').evaluate(e=>getComputedStyle(e).filter),'grayscale(1)');
  for(let i=0;i<4;i++){
-  for(const v of angles){
+  for(const v of (gray?['bed']:angles)){
    await page.evaluate(([i,v])=>{const s=window.watcherRooms;s.choose(i);s.spot(v);},[i,v]);
    await page.waitForFunction(f=>window.watcherRooms.state().frame>f,prior,{timeout:90000});
    const st=await page.evaluate(()=>window.watcherRooms.state());
@@ -22,6 +24,8 @@ try{
   }
  }
  assert.equal(pipelines.size,4);
+ if(gray){assert.deepEqual(errors,[]);console.log('All four matched bed views captured in grayscale.');process.exitCode=0;}
+ else {
  await page.evaluate(()=>document.querySelector('[data-mono]').click());
  assert.equal(await page.locator('#stage canvas').evaluate(e=>getComputedStyle(e).filter),'grayscale(1)');
  await page.evaluate(()=>document.querySelector('[data-mono]').click());
@@ -45,7 +49,7 @@ try{
  await page.screenshot({path:out+'/4-sidestep-end.jpg',type:'jpeg',quality:94});
  console.log('Parallax from fixed-angle keyboard sidestep (metres, NDC shifts):',b.s.camera[0]-a.s.camera[0],dx);
  assert.deepEqual(errors,[]);
- console.log('Four character-free rooms, each rendered from four distinct 3D camera positions.');
+ console.log('Four character-free rooms, each rendered from five distinct 3D camera positions.');
  assert.equal(await page.locator('#touch-step').isVisible(),false);
  await browser.close();
  browser=await launch();
@@ -78,4 +82,5 @@ try{
  assert.deepEqual(mobileErrors,[]);
  console.log('Mobile coarse pointer: 2 right taps, fixed heading,',travel,'metres, projected shifts',shifts,'and returned with 2 left taps.');
 
+ }
 }finally{await browser.close();}
