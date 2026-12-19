@@ -56,24 +56,24 @@ function make(n){
  lightMaterials(room,exterior,n);
  addMorningDepth(T,sc,room,n,l.haze??0xb9cde4,[0x2b77c5,0x3d93da,0x7899df,0x176fd8][n]);
  sc.environment=env.texture;sc.environmentIntensity=lookPipelines[n].env;
- sc.background=new T.Color(l.sky??0x85b5e8);sc.fog=new T.FogExp2(l.haze??0xb7ccdf,n===2?.022:.015);
+ sc.background=new T.Color(l.sky??0x85b5e8);sc.fog=new T.FogExp2(l.haze??0xb7ccdf,[.011,.010,.013,.0075][n]);
  // Shoot a distinct sunrise through each real opening. Sideward in the
  // indigo opening, into the desk in the oak room, softer on the lilac
  // bedding, and sharply across the floorboards in cobalt.
  const key=new T.DirectionalLight([0xffbb80,0xffc98e,0xffd6b2,0xffb46e][n],[5.90,5.05,4.62,6.08][n]);
  const headings=[
-  [3.01,3.78,-6.20],[-3.15,3.96,-6.66],[1.35,3.92,-6.85],[2.56,4.55,-6.14]
+  [3.45,4.95,-6.20],[-3.36,5.28,-6.66],[1.10,6.24,-6.85],[3.38,5.57,-6.14]
  ];
  key.position.fromArray(headings[n]);
  key.target.position.set(.18,.56,.50);key.castShadow=true;key.shadow.mapSize.set(2048,2048);
  Object.assign(key.shadow.camera,{left:-4.6,right:4.6,top:4.6,bottom:-4.6,near:.25,far:23});
  key.shadow.normalBias=.0057;key.shadow.bias=-.000075;key.shadow.radius=[1.65,3.45,4.35,1.0][n];
- const hemi=new T.HemisphereLight(l.fill??0xc5d6f4,n===1?0xae834f:0x847680,[.54,.52,.58,.92][n]);
- const bounce=new T.PointLight(n===1?0xffdcad:n===2?0xe2c5ff:0xffdbba,[.73,1.04,1.30,.71][n],5,2);
+ const hemi=new T.HemisphereLight(l.fill??0xc5d6f4,n===1?0xae834f:0x847680,[.37,.39,.40,.72][n]);
+ const bounce=new T.PointLight(n===1?0xffdcad:n===2?0xe2c5ff:0xffdbba,[.36,.48,.49,.30][n],5,2);
  bounce.position.set(-.49,.72,-1.55);
  const fill=new T.PointLight(l.fill??0x9bb8fb,.21,5,2);fill.position.set(.37,1.98,-1.86);
  sc.add(key,key.target,hemi,bounce,fill);
- if(n===3)sc.add(new T.AmbientLight(0xe4eeff,.67));
+ if(n===3)sc.add(new T.AmbientLight(0xe4eeff,.39));
  return {sc,room,exterior};
 }
 let index=0,view='entrance',dirty=true,last=0,drag=null,pitch=0,yaw=0;

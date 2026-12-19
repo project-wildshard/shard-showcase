@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {windowIrradiance} from './room-study-window-light.mjs';
 import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 
 // Independent light responses and post stacks, authored for the four visual
@@ -33,7 +34,8 @@ export function lightMaterials(room,exterior,n){
     if(!m?.isMeshStandardMaterial||m.transparent||seen.has(m))continue;
     seen.add(m);
     if(p.rough)m.roughness=p.rough(m);
-    if(!p.model)continue;
+    const isInterior=root===room;
+    if(!p.model&&!isInterior)continue;
     const hook=m.onBeforeCompile,key=m.customProgramCacheKey();
     const replacement='float watcherDirectional = 0.0;\n'+T.ShaderChunk.lights_physical_pars_fragment
      .replace('vec3 irradiance = dotNL * directLight.color;',p.model)
@@ -41,13 +43,15 @@ export function lightMaterials(room,exterior,n){
       'reflectedLight.directSpecular += dotNL * directLight.color * '+(p.ink?'.12':'1.0')+' * specularBRDF');
     m.onBeforeCompile=function(shader,renderer){
      hook.call(this,shader,renderer);
-     shader.fragmentShader=shader.fragmentShader.replace('#include <lights_physical_pars_fragment>',replacement)
+     if(isInterior)shader.fragmentShader=shader.fragmentShader.replace('#include <lights_fragment_end>',
+      windowIrradiance(n)+'\n#include <lights_fragment_end>');
+     if(p.model)shader.fragmentShader=shader.fragmentShader.replace('#include <lights_physical_pars_fragment>',replacement)
       .replace('#include <lights_fragment_begin>',T.ShaderChunk.lights_fragment_begin.replace(
        'getDirectionalLightInfo( directionalLight, directLight );',
        'getDirectionalLightInfo( directionalLight, directLight ); watcherDirectional = 1.0;'));
 
     };
-    m.customProgramCacheKey=()=>['watcher-look-v2',n,key].join(':');
+    m.customProgramCacheKey=()=>['watcher-look-v3',n,isInterior,key].join(':');
    }
   });
  }
