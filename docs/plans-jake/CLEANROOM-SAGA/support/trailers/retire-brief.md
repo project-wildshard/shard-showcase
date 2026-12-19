@@ -41,10 +41,15 @@ One lane per room. Signal Dunes is the reference room and goes first.
    checks all three files. It must fail if one is missing or too big.
 5. **The docs are true.** `docs/media/README.md` and
    `docs/media/trailer/README.md` describe one trailer, the one command,
-   the counts and sizes. The trailer README keeps a heading with "30 s"
-   in it, then a plain paragraph of one to three sentences a player
-   would enjoy reading: a website shows it under the video. Dated
-   reviews and history that name old files stay as they are.
+   the counts and sizes. Dated reviews and history that name old files stay as
+   they are.
+6. **The paragraph visitors read.** A live website shows, under the
+   video, the first plain paragraph under the first `##` or `###`
+   heading in `docs/media/trailer/README.md` that contains "30 s". It
+   skips paragraphs that start with a link, image, table, list or quote.
+   Make that paragraph one to three sentences for a player about what
+   the trailer shows: no file names, bitrates, commits, commands, "not
+   yet approved" or relative links. Specs and remake steps go below it.
 
 ## Hard rules
 
@@ -82,3 +87,150 @@ One lane per room. Signal Dunes is the reference room and goes first.
 The commits, the new file sizes, the sha256 match, what `check.mjs`
 said before and after, the time a full remake takes (measured or
 estimated, say which), and anything you could not do.
+
+## Taking this into a room
+
+Signal Dunes is done and is the worked example: compare with its
+`tools/media/`, `docs/media/README.md` and `docs/media/trailer/README.md`
+(`~/projects/game-demos/signal-dunes-clean-room`). KIT below is
+`~/projects/games/wildshard/shard-showcase/docs/plans-jake/CLEANROOM-SAGA/support/media/kit`.
+
+### How it works
+
+- `trailer/edit.mjs` reads `cuts.json` and works out the takes to record,
+  every cut time, the card time and the file names.
+- `shoot.mjs trailer` records those takes, landscape only, into
+  `serve.mjs`'s `--out`, then runs `trailer/make.mjs`.
+- `make.mjs --from <frames>` does the rest in `tmp/trailer-make/`:
+  render, titles (if the edit has any), cut, polish, levels (if the
+  design has any), review, web copy, loop. It only reads the frames
+  folder. It publishes to `--out` when the review is green.
+- `make.mjs --copies <master.mp4>` makes only the web copy and the loop.
+
+### 1. Copy, fill in
+
+Take the sha256 of the master and poster, and run `check.mjs`, first.
+
+| File in `tools/media/` | What to do                                    |
+|------------------------|-----------------------------------------------|
+| `trailer/edit.mjs`     | Copy. No edits                                |
+| `trailer/make.mjs`     | Copy. No edits                                |
+| `shoot.mjs`            | Copy. Mossgate: merge, it has its own flags   |
+| `check.mjs`            | Copy. Mossgate, Cratefall: merge, they differ |
+| `README.md`            | Copy                                          |
+| `trailer/jobs.mjs`     | Copy in Brasscap, Pine Hollow, Sky Reach and  |
+|                        | Mossgate; else keep the room's                |
+| `trailer/cut.mjs`      | Keep the room's: it cut the approved master   |
+| `trailer/card.js`      | Keep the room's: it holds the room's title    |
+| `trailer/render.mjs`   | Keep the room's                               |
+| `trailer/polish.mjs`, `levels.mjs`, `review.mjs` | Already the kit's   |
+
+To merge, start from the diff of the room's file against the kit's
+*previous* one: `git show d6958467^:<path in this repo>`. Keep what is the
+room's own and take the new trailer parts.
+
+- **`floors.json`:** replace the whole `trailers` block with the one in
+  `KIT/floors.template.json`, put the room's name in the three file
+  names, and set the trailer section's `min` to 3. The loop's `secs` is
+  the card's start (25.97 in Sky Reach, 26 elsewhere). `maxMBFor`,
+  `files`, `capMB`, `lengths` and `sizes` from before all go.
+- **`cuts.json`:** delete every edit but `trailer-30`. The tools refuse
+  to guess between two.
+- **`design-30.json`:** hand steps become fields. Mossgate: `"lufs":
+  -15.3`. Sky Reach: `"scoreTrim": 0.045`. Nalati has no `levels`, so
+  that step is skipped; do not add one.
+- **Cratefall:** its card folder is `card30`, not `card-30`. Add
+  `"cardPrefix": "card"` at the top level of `cuts.json` (or rename the
+  variant, if you take the kit's `jobs.mjs` and `cut.mjs`).
+- **Nalati:** `shots.js` builds `'t30-duel-' + v` at run time, and the
+  tools read shot names as text. Write `name: 't30-duel-a'` and
+  `name: 't30-duel-b'` out in full.
+
+### 2. Delete
+
+- `git rm` the old cuts and posters, each by name.
+- In `trailer/shots.js`: every shot the edit does not use, then the
+  helpers only those used. `node tools/media/shoot.mjs list` marks the
+  leftovers "not in the edit".
+- In `adapter.js`: the old `trailer.card`, `trailer.cardScene` and
+  `trailer.cards` entries the edit does not use. Brasscap, Pine Hollow
+  and Sky Reach use the plain card (`"card": true`): keep theirs.
+- Tools only an old edit used: `supers.ts` and the supers step in
+  Driftwood's `render.mjs`, `titles.mjs` in Mossgate (`trailer-30` has
+  neither), and options in `cut.mjs` nothing calls any more.
+
+### 3. Make the two copies, from the approved master
+
+```sh
+node tools/media/trailer/make.mjs --copies \
+  docs/media/trailer/<name>-trailer-30s.mp4
+```
+
+This is the only run that may write to `docs/media/trailer/`.
+
+### 4. Prove it
+
+```sh
+# the chain after recording, from the frames already there (about 1 min)
+AUDIO_PORT=<port> MEDIA_SESSION=<name>-make \
+  node tools/media/trailer/make.mjs --from tmp/trailer30/frames \
+  --out tmp/make-proof --keep
+
+# recording: build HEAD, serve it, shoot two shots and the card
+mkdir -p tmp/remake/build
+git archive HEAD | tar -x -C tmp/remake/build
+ln -s "$PWD/node_modules" tmp/remake/build/node_modules
+(cd tmp/remake/build && npx vite build)
+node tools/media/serve.mjs --dir tmp/remake/build/dist \
+  --out tmp/remake/frames --port <port>      # in the background
+node tools/media/shoot.mjs --url http://127.0.0.1:<port> --workers 2 \
+  --out tmp/remake/media trailer/<shot> trailer/<shot> trailer/card-<v>
+```
+
+Compare the proof's master with the approved one by eye (a tile of one
+frame a second of each) and look at one frame of each new take. The card
+is `trailer/card` when the edit says `"card": true`.
+
+### 5. Docs
+
+`docs/media/README.md`: the section table row, the counts and size, "How
+it was shot" (the trailer's own commit and date), step 4 of "Re-shooting
+it", the sizes paragraph. `docs/media/trailer/README.md`: rewrite it from
+Signal Dunes's. Its first `##` heading is "<Name> in 30 s" and the
+paragraph under it is for players (item 6 above); no earlier `##` or
+`###` heading may contain "30 s". Then grep for what is gone:
+
+```sh
+git grep -n -i -E "<name>-(15|30)s|maxMBFor|capMB|--no-audio|--cut |two trailers|4 trailers"
+```
+
+### How long it takes
+
+Measured in Signal Dunes, 2026-12-18, two browsers: a full remake is
+5 min 11 s, of which recording 19 shots and the card is about 4 min and
+`make.mjs` 62 s. A shot is 13 to 20 s, or about a minute when its staging
+is long.
+
+### Traps
+
+- **Never run `shoot.mjs trailer` or `make.mjs --from` without `--out`
+  while proving.** The default is `docs/media/trailer/`, and a green run
+  replaces the approved master. If it happens, restore the two
+  files from HEAD by name and check the sha256.
+- **The remade master never has the approved one's sha256.** x264's rate
+  control is threaded, so even the same tool on the same frames gives
+  other bytes each time (SSIM about 0.974 here, for the old `cut.mjs`
+  and the new one alike). Compare pictures, not hashes.
+- **`serve.mjs --out` must not be `tmp/trailer30/frames`:** recording a
+  shot empties its folder first.
+- **`trailer/<name>` records and makes nothing**, so it is safe without
+  `--out`.
+- **`check.mjs` fails ids like a capital letter and digits** in any file
+  under `tools/media/` or in a commit message that touches it. The kit's
+  files are clean; keep yours so.
+- **Delete `tmp/remake` before the room's tests:** the build copy holds a
+  second `test/` folder, and vitest finds it. In a room whose git does
+  not ignore `tmp/`, never `git add` a folder.
+- **The command guard** stops a shell redirect to a path with a variable
+  in it, and scripts with `$(...)` or backticks inside a heredoc. Write
+  literal paths, and put longer scripts in a file.

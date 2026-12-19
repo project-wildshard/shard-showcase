@@ -172,3 +172,8 @@ only, landscape only, and nothing is published unless the review is green.
 Re-encoding never gives the same bytes twice (x264's rate control is
 threaded), so the approved masters stay as files, not as something to
 rebuild.
+
+Signal Dunes is the first room on it: 5 min 11 s from nothing to a green
+review, and the remade trailer matches the approved one shot for shot. The
+steps for the other seven rooms are at the end of `retire-brief.md`,
+with what differs in each written down, so no lane finds it twice.
