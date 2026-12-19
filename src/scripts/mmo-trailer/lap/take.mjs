@@ -30,7 +30,7 @@ export async function take(sheet, { bare = false, session = 'mt2', out, frames }
   if (!existsSync(join(root, 'dist/index.html'))) throw new Error(`${sheet.zone} is not built: node src/scripts/mmo-trailer/layers/build-rooms.mjs ${sheet.zone}`);
   mkdirSync(out, { recursive: true });
   const adapter = new Function('window', src(join(kit, 'adapter.js')) + '\n;return window.MEDIA_ADAPTER;')({});
-  const rooms = src(join(LAYERS, 'page/rooms.js')), node = {}; new Function('window', rooms)(node);
+  const rooms = src(join(LAYERS, 'page/rooms.js')) + (sheet.defs ? '\n' + src(join(HERE, 'page', sheet.defs)) : ''), node = {}; // defs: a lane's own takes, added to the table in the page and here new Function('window', rooms)(node);
   const cfg = node.MMO_ZONES[sheet.zone], swaps = cfg.takes[sheet.base]?.swaps;
   const hook = graft(src(join(LAYERS, 'page/hook.js')), 'if ( mmoMode == 2 )', DEPTH);
   const recorder = graft(src(join(LAYERS, 'page/recorder.js')), 'if (want.seen) {', 'if (window.LAP_EXTRA && !MMO.worldMode) LAP_EXTRA({ draw, read, flat, cfg, state, f, cam, picture, send, name });\n      if (want.seen) {');

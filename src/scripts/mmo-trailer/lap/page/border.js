@@ -146,6 +146,7 @@
       run(P.finish, { tBase: T.join.tex[0], tGlow: T.join.tex[1], tB0: T.b[0][0].t, tB1: T.b[1][0].t, tB2: T.b[2][0].t, tB3: T.b[3][0].t, uBloom: S.bloom ?? 0.36, uFlash: flash, uRes: res }, null);
       const e = gl.getError(); if (e) throw new Error('WebGL error ' + e);
       for (const t of loaded) gl.deleteTexture(t);
+      if (globalThis.LAP_AFTER) await globalThis.LAP_AFTER({ gl, cv, f, S, cam, hero, any, worlds, at: main, onScreen, H, W }); // a lane may draw on the finished picture
       const blob = await new Promise((ok) => cv.toBlob(ok, 'image/jpeg', 0.95)); await fetch('/__mmo/put?path=' + id(f) + '.jpg', { method: 'POST', body: blob }); return f;
     },
   };
