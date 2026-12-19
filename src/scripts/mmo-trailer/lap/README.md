@@ -24,9 +24,9 @@ python3 measure.py border-1              # do the two halves meet?
 - Recordings go to `tmp/mmo-trailer/lap/<border>/`, finished frames to
   `tmp/mmo-trailer/shots/<border>/`, the clip to
   `tmp/mmo-trailer/mt2/<border>.mp4`.
-- Pine Hollow's 216 frames take about 4 minutes to record and 1.5 more
-  without her. The hub's 180 frames take about 20. Joining takes under a
-  second a frame, so tune there first.
+- Pine Hollow's 216 frames take 4 to 6 minutes to record. The hub's 180
+  frames take about 25. Joining takes under a second a frame, so tune
+  there first.
 
 ## How it works
 
@@ -61,9 +61,14 @@ All frame numbers are the shot's own.
 | `mid` | with two: the frame they change over |
 | `near` | the hub shot for our own land, if there is any |
 | `worlds` | in order along the way in |
-| `walls` | one fewer: `at` metres, `tint`, `height`, `power` |
+| `walls` | one fewer, below |
 | `sunlight` | daylight that comes through behind the runner |
 | `fall` | m/s the world rushes up, for a dive |
+
+A wall: `at` metres along the way in, `tint`, `height`, `power`, its own
+`hit` and `through` when there are two, and `shut`, `[from, to]`: the
+frames over which the curtain sinks behind the runner and the new world
+closes round them.
 
 A take:
 
@@ -84,7 +89,10 @@ A world is `{ "near": true }` (the hub), `{ "take": ... }`, or
 `{ "strip": "stone" }` / `{ "strip": "air" }`, the bit between two
 walls, which the join draws itself. `body` names the take whose hero is
 seen in it and `as` is `light` or `played`. In a strip, `body` is
-`[old, new]`: the old one's light comes apart and is the new one's.
+`[old, new]`: the old one's light comes apart and is the new one's. A
+world can also have `clear` and `haze` (metres until its air hides it,
+seen through a wall, and the colour), `gain` for the picture, `lift` for
+the hero once through, and `sun`, how much `sunlight` falls in it.
 
 ## Rules for every zone take
 
@@ -108,7 +116,8 @@ seen in it and `as` is `light` or `played`. In a strip, `body` is
 - Swing between 40 and 24 over 18 frames, and be at rest 8 frames before
   the first wall.
 - `border-1` ends on `ahead` 40, `fill` 0.5, `at` 0.465. The lap starts
-  there.
+  there, so hold 40 through Cratefall's border, or record the hunter
+  again with other keys after frame 150.
 
 **Size.** `tall` is the body with what it rides: hunter 1.75, horse and
 rider 2.6, boar and rider 2. The manta is the exception: its wings are
@@ -134,8 +143,9 @@ beat, so the runner is between the two walls on these lap frames:
 
 - Mossgate then runs on to 504 and into `breath`.
 - **The first one starts inside `border-1`.** With the lens 24 to 40
-  degrees ahead, a wall comes into the frame about 20 frames before it
-  is reached. So whoever makes Cratefall's border also makes the last 24
+  degrees ahead, a wall comes into the frame 10 to 15 frames before it
+  is reached, and the first wall is reached 8 frames before the border's
+  own. So whoever makes Cratefall's border also makes the last 24
   frames of `border-1` again, with the third and fourth world added to
   its sheet. Pine Hollow's take already runs 36 frames past the end for
   this.
@@ -146,6 +156,15 @@ beat, so the runner is between the two walls on these lap frames:
 frames for one, and 16 from the first to the second. Tint a wall with
 the light of the world behind it. Slow time only in `border-1`: its one
 long breath is what makes the other seven feel fast.
+
+**Shut every wall.** A lens that stands ahead looks back, so nearly all
+it sees past a few metres is through the wall just crossed. Left open,
+the old world is the backdrop of the whole next zone. Let both walls
+sink over 14 frames, from 3 frames after the body is through. `border-1`
+takes 32, because the mill in the sun behind her is worth seeing.
+
+**Sun.** `sunlight` is for a dark world next to a bright one. A room
+that is sunny already (Mossgate) burns out with more than 0.1.
 
 **The ground.** 25 m clear and level each side of the wall, nothing tall
 between lens and runner. It may lie at any height in its own room: every

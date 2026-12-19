@@ -15,6 +15,6 @@
     { "near": true, "body": "small", "as": "light", "clear": 260, "haze": [0.45, 0.6, 0.75] },
     { "take": "small", "body": "small", "as": "played", "clear": 120, "haze": [0.4, 0.5, 0.45], "sun": 1 }
   ],
-  "walls": [ { "at": 0.0, "height": 15, "tint": [1.0, 0.82, 0.4], "power": 0.8 } ],
-  "sunlight": [0.5, 0.42, 0.28]
+  "walls": [ { "at": 0.0, "height": 15, "tint": [1.0, 0.82, 0.4], "power": 0.55 } ],
+  "sunlight": [0.1, 0.085, 0.05]
 }

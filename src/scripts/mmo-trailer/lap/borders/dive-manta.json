@@ -20,8 +20,8 @@
     { "take": "manta", "body": "manta", "as": "played", "ground": false, "clear": 40, "haze": [0.02, 0.16, 0.22] }
   ],
   "walls": [
-    { "at": -2, "hit": 16, "through": 21, "height": 500, "tint": [1.0, 0.78, 0.42], "power": 0.8 },
-    { "at": 2, "hit": 23, "through": 28, "height": 500, "tint": [0.16, 0.72, 0.95], "power": 0.8 }
+    { "at": -2, "hit": 16, "through": 21, "height": 500, "shut": [26, 40], "tint": [1.0, 0.78, 0.42], "power": 0.8 },
+    { "at": 2, "hit": 23, "through": 28, "height": 500, "shut": [28, 42], "tint": [0.16, 0.72, 0.95], "power": 0.8 }
   ],
   "sunlight": [0, 0, 0]
 }

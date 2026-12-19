@@ -56,7 +56,7 @@ void main(){ vec4 c=texture(tA,uv)*.2270270270; c+=(texture(tA,uv+uDir*1.3846153
 #define W ${walls}
 uniform vec2 uRes,uTan; uniform mat3 uQ; uniform vec3 uEye[SUB]; // x: along the way in, y: up, z: to the lens's side
 uniform sampler2D tBack[N],tBackZ[N],tBody[N],tBodyZ[N],tNormal,tSoft;
-uniform float uBodyZ[N],uBodyOn[N],uSpirit[N],uSelf[N],uMix[N]; uniform int uZKind[N]; uniform vec3 uHaze[N]; uniform float uClear[N],uSunHere[N],uGround[N]; uniform vec3 uGain[N];
+uniform float uBodyZ[N],uBodyOn[N],uSpirit[N],uSelf[N],uMix[N]; uniform int uZKind[N]; uniform vec3 uHaze[N]; uniform float uClear[N],uSunHere[N],uGround[N]; uniform vec3 uGain[N]; uniform float uLift[N];
 uniform float uWall[W],uPower[W],uHeight[W],uTouch[W],uGlowing[W]; uniform vec3 uTint[W]; // where it stands, how bright, how tall, seconds since it was touched
 uniform vec3 uHero,uSun,uSunCol; uniform float uTime,uHeroLit,uFall,uDim[W]; uniform vec2 uHeart,uHeartAt; uniform float uTall;
 layout(location=0) out vec4 oBase; layout(location=1) out vec4 oGlow;
@@ -76,7 +76,7 @@ float bodyZ(int i,vec2 p){ float b=0.; ${Array.from({ length: worlds }, (_, i) =
 
 // ---- the skin of a wall. q: metres along it and up; n: how squarely it is seen
 float edgeOf(int k,vec2 q){ return uHeight[k]*(.86+.22*fbm(vec2(q.x*.16+uTime*.05,uTime*.11+float(k)*9.))); }
-float cover(int k,vec2 q){ float top=edgeOf(k,q); return smoothstep(top,top*.62,q.y+.9*fbm(vec2(q.x*.5,q.y*.35-uTime*.4))); }
+float cover(int k,vec2 q){ float top=edgeOf(k,q); return smoothstep(top,top*.62,q.y+.9*fbm(vec2(q.x*.5,q.y*.35-uTime*.4))*min(1.,uHeight[k]*.5))*smoothstep(.02,.9,uHeight[k]); }
 vec2 ring(int k,vec2 q,out float h){ h=0.; float t=uTouch[k]; if(t<=0.) return vec2(0.); vec2 d=q-uHeartAt; float r=length(d)+1e-4, s=0.;
   for(int i=0;i<3;i++){ float a=t-float(i)*.16; if(a<=0.) continue; float x=r-a*(3.4-.35*float(i)), w=.13+.16*a, e=exp(-x*x/(w*w))*exp(-a*1.5)*(1.-.22*float(i))/(1.+.22*r); h+=e; s+=-2.*x/w*e; }
   float tremble=exp(-t*2.6)*exp(-r*1.2); s+=sin(r*26.-t*38.)*tremble*.7; h+=tremble*.12*(1.+sin(r*26.-t*38.)); return d/r*s; }
@@ -85,8 +85,8 @@ vec3 skin(int k,vec2 q,float n,float h,float y){
   float thread=pow(noise(vec2(q.x*2.3+.5*noise(vec2(q.y*.4,slow*2.)),q.y*.10-slow*2.6)),3.)*1.5+pow(noise(vec2(q.x*7.+q.y*.12,q.y*.22-slow*5.)),5.)*1.6;
   float veil=.16+.5*fbm(vec2(q.x*.32+slow,q.y*.16-slow*1.7)), foot=exp(-max(up,0.)/.13)*2.6+exp(-max(up,0.)/.75)*.55;
   float thin=min(1./max(n,.06),5.); // a thin sheet is brighter along its edge
-  vec3 c=uTint[k]*(veil*.012+thread*.030)*thin+mix(uTint[k],vec3(.86,1.,1.),.6)*foot*min(thin,2.)*.13;
-  return c*uPower[k]*(1.+h*2.)+mix(uTint[k],vec3(1.,.93,.78),.55)*h*.42*uPower[k]; }
+  vec3 c=uTint[k]*(veil*.012+thread*.030)*thin+mix(uTint[k],vec3(.86,1.,1.),.6)*foot*min(thin,1.6)*.10;
+  return c*uPower[k]*(1.+h*2.)+mix(uTint[k],vec3(1.,.93,.78),.55)*h*.46*uPower[k]; }
 
 // ---- what the neighbours and the runner do to the light in a world. P: the place; sd: metres past the last wall
 vec3 sunThrough(int k,vec3 P,float d){ // sun from the world before, in through the wall as through a window
@@ -116,7 +116,7 @@ void main(){
       vec4 b=body(i,uv); if(b.a>.003&&uBodyOn[i]>.5){ float zh=bodyZ(i,uv); if(zh>=z0&&zh<ze&&(uSelf[i]>.5||zh<zb+.25)){
           vec3 P=C+D*zh, bc=b.rgb; float a=b.a;
           if(uSpirit[i]<.5){ vec3 n=texture(tNormal,uv).xyz*2.-1.; n=uQ*n; float l=clamp(dot(normalize(n+1e-4),uSun)*.85+.15,0.,1.); vec3 add=vec3(0.); if(i>0){ float d=P.x-uWall[i-1]; add+=sunThrough(i-1,P*vec3(1.,1.,.3),max(d,.25))*uSunHere[i]*l; add+=uTint[i-1]*exp(-max(d,0.)/.35)*.9*(.4+.6*clamp(-n.x,0.,1.)); }
-            float ember=length((uv-uHeart)*vec2(uRes.x/uRes.y,1.))/uTall; add+=vec3(1.,.5,.16)*exp(-ember*ember/.05)*uHeroLit*2.4; bc=bc*uGain[i]+(bc*.85+dot(bc,vec3(.3,.6,.1))*.15)*add*2.4; }
+            float ember=length((uv-uHeart)*vec2(uRes.x/uRes.y,1.))/uTall; add+=vec3(1.,.5,.16)*exp(-ember*ember/.05)*uHeroLit*2.4; bc=bc*uGain[i]*uLift[i]+(bc*.85+dot(bc,vec3(.3,.6,.1))*.15)*add*2.4; }
           c+=T*a*bc; T*=1.-a; } }
       vec3 P=C+D*zb;
       if(zb<ze||!out1){ vec3 w=relight(i,back(i,p,C,D),P,uGround[i]>.5&&P.y<.6&&zb<60.); if(z0>0.){ float far=1.-exp(-max(z0-2.,0.)/uClear[i]); w=mix(w,uHaze[i],far*(zb<z0?1.:.8)); } c+=T*w; T=0.; break; }
@@ -128,7 +128,7 @@ void main(){
     }
     // where the body meets a wall: the skin catches on it
     for(int k=0;k<W;k++){ float zh=uBodyZ[min(k,N-1)], m=texture(tSoft,uv).r; vec4 q0=body(min(k,N-1),uv); if(q0.a>.2) zh=bodyZ(min(k,N-1),uv); float d=C.x+D.x*zh-uWall[k]; float on=uGlowing[k]; if(on<=0.) continue;
-      float line=q0.a*(exp(-d*d/(.011*.011))*2.4+exp(-d*d/(.04*.04))*.55), halo=smoothstep(.02,.5,m)*(1.-q0.a*.8)*(exp(-abs(d)/.08)*.9+exp(-abs(d)/.35)*.10);
+      float line=q0.a*(exp(-d*d/(.010*.010))*2.2+exp(-d*d/(.035*.035))*.38), halo=smoothstep(.02,.5,m)*(1.-q0.a*.8)*(exp(-abs(d)/.07)*.55+exp(-abs(d)/.3)*.05);
       g+=(mix(uTint[k],vec3(1.,.97,.9),.75)*line+mix(uTint[k],vec3(1.,.72,.36),.45)*halo)*on; }
     base+=c; glow+=g;
   }
