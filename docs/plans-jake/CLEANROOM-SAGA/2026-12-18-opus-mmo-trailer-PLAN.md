@@ -4,13 +4,14 @@
 
 > **State:** in progress, 2026-12-18. Jake: "Approved build that mmo
 > trailer" (A60), so the four questions stand as recommended until he
-> says otherwise. Every shot and the sound have had a full version. The
-> first blind review of the whole film gave 6/10 (pass mark 8), see
-> [its faults](support/trailers/blind/mmo-film-r1.md). In rework: MT14
-> (bosses), MT3 (a shorter grid), MT9 (the gods), MT12 (manta, dive),
-> MT15 (sound). Next: MT7 (face, crowd), MT8 (puddle, the fall's join).
-> Then the next review, MT16, and G2: nothing is public before Jake has
-> watched the final cut and said so.
+> says otherwise. Three cuts sent to him; blind reviews 6, then
+> [6.5](support/trailers/blind/mmo-film-r2.md) (pass mark 8). After the
+> third he asked for real walks from zone to zone with the others on the
+> horizon: MT19, now first. Also in rework: MT14 (five fights), MT18
+> (real play), MT7 (waking, walk-in, crowd), MT3 (a shorter grid). MT12's
+> side-on lap is stopped, MT15 (sound) waits for the new run. Then the
+> next review, MT16, and G2: nothing is public before Jake has watched
+> the final cut and said so.
 > Coordinator: this session (Opus). Lanes work from
 > [the lane brief](support/trailers/mmo-lane-brief.md). Asks: A59, A60.
 
@@ -389,6 +390,18 @@ it uses relief models.
 - **MT16. The cut.** `cut.mjs` makes the master, a web copy under 24 MB,
   a poster and captions with one command. Done when `review.mjs` passes
   with the changes listed in the shot list.
+- **MT19. One world, really walked** (Jake, 2026-12-19, after the third
+  cut: "I'm missing the really hype zone transitions. Like playing in
+  dunes and the. Going to the edge walking over the road and walking
+  into another zone and seeing it all in engine in 3D. Need to somehow
+  put all the zones in one mega game and record it lol. I'm missing the
+  hype of seeing zones from other zones on the horizon."). All eight
+  rooms stand at their places on the grid under one lens, joined by
+  depth, with roads, one air and the others on the horizon. Proof first:
+  Signal Dunes over the road into Brasscap, one take, behind the hero.
+  Then the trailer's run is made this way and replaces the side-on lap.
+  - *Done when:* Jake has seen the proof clip, and a fresh eye says of it
+    that it is one world, walked through without a cut.
 - **MT17. Blind review** at 8/10 or better, in rounds, by someone who
   made none of it. Before reading the bar they write down the story they
   saw. It must hold: Earth, another world, a new body at each border,

@@ -15,3 +15,10 @@
   fewer, better fights, so three bosses move into a new `play` shot and
   five fights get four beats each, paid for by a shorter middle. The
   approved plan had eight equal blows; this is my call, told to Jake.
+- Jake watched and named what is missing: walking from one zone into the
+  next for real, with the others on the horizon. The side-on lap wipes
+  worlds off the picture, so it goes. The grid shot already flies one
+  lens through all eight rooms with depth, in shared metres; MT19 brings
+  that down to eye level with a hero in it. Proof: dunes to Brasscap.
+- The live engine can't be filmed for this: crossing there has a gate
+  and a loading screen, and its zones are older builds. So the rooms.
