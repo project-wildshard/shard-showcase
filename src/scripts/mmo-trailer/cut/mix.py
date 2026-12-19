@@ -90,21 +90,31 @@ def main(work, version, voice=None):
     music = veil(music, [(sample(lap + F['lap']['seaCloses']), sample(lap + F['lap']['seaOpens']))], 620, .05, .03, .9)
     t = np.arange(N)
     for a, z, go in M['gate']:
-        i0, i1 = round(a * B * SR), round(z * B * SR) - int(.004 * SR)
+        i0, i1 = sample(START[a]), sample(START[z]) - int(.004 * SR)
         music *= np.where(t < i0, 1, np.where(t < i1, np.clip(1 - (t - i0) / (go * SR), 0, 1) ** 2, 1))[:, None]
-    dip = np.ones(N)
-    for k, z in F['blows'].items():
-        if k != 'cuts':
-            i = sample(START['blows'] + z[2])
-            dip[i:] *= 1 - (1 - db(-3.5)) * np.exp(-np.arange(N - i) / (.09 * SR))
-    music *= dip[:, None]
-    for b, beats, d in M['holds']:  # the breath before a border or a blow: the band drops away and the beat lands in the gap
-        a, z = round((b - beats) * B * SR), round(b * B * SR) - int(.006 * SR)
-        g = np.clip((t[a:z] - a) / (.05 * SR), 0, 1)
+    blows = [START['blows'] + F['blows'][z][2] for z in ('pine', 'crate', 'dunes', 'brass', 'sky', 'drift', 'nalati', 'moss')]
+    borders = [START['border-1'] + F['border-1']['through']] + [START['lap'] + b[1] for b in F['lap']['borders'].values()]
+    step = M['punch']
+    for kind, hits in (('border', borders), ('blow', blows)):
+        top, rest, beats = step[kind]
+        for k, q in enumerate(hits):
+            i, e = sample(q), sample(hits[k + 1] if k + 1 < len(hits) else q + 72 if kind == 'border' else q + 18)
+            u = np.arange(e - i) / SR / B / beats
+            music[i:e] *= db(rest + (top - rest) * np.exp(-u * u * 1.5))[:, None]
+            music[e:e + int(.1 * SR)] *= db(np.linspace(rest, 0, int(.1 * SR)))[:, None] if k + 1 == len(hits) else 1
+    holds = [(b * 18, n, d) for b, n, d in M['holds']['at']] + [(q, *M['holds']['border']) for q in borders] + [(q, *M['holds']['blow']) for q in blows]
+    for q, beats, d in holds:  # the breath before a hit: the band drops away and the hit lands in the gap
+        a, z = sample(q) - round(beats * B * SR), sample(q) - int(.006 * SR)
+        g = np.clip((t[a:z] - a) / (.07 * SR), 0, 1)
         music[a:z] *= (1 - (1 - db(d)) * g)[:, None]
-    world = sum(np.fromfile(work / 'world' / f'world-{g}.f32', np.float32).reshape(-1, 2).astype(float) * db(v) for g, v in M['world'].items())
+    group = lambda g: np.fromfile(work / 'world' / f'world-{g}.f32', np.float32).reshape(-1, 2).astype(float) * db(M['world'][g])
+    world = sum(group(g) for g in M['world'] if g != 'quiet')
     lean = db(np.interp(t / SR / B, *zip(*M['lean'])))[:, None]
     music, world = music * lean, world * lean
+    s0, f0, s1, f1, go = M['hush']
+    a, z = sample(START[s0] + f0), sample(START[s1] + f1)
+    hush = np.where(t < a, 1, np.where(t < z, np.exp(-(t - a) / (go * SR) * 2.5), 1))[:, None]
+    music, world = music * hush, world * hush + group('quiet')
     said, lines = speak(voice) if voice else (np.zeros((N, 2)), [])
     if lines:
         g = ramp(spoken(said), .12, .3)[:, None]

@@ -194,10 +194,8 @@ def curtain(i0, i1, i2, m, key):
             e = come * .45 * (t < a) + (t >= a) * np.exp(-np.clip(t - a, 0, None) / SR / .5) * .8 + (t >= z) * np.exp(-np.clip(t - z, 0, None) / SR / (.55 / q ** .5)) * 1.0
             x[:, c] += w * g * e * .3
     spray = grains(n, (key, 's'), np.interp(t, [0, a, h, z, z + .5 * SR, n], [10, 90, 260, 320, 60, 0]), 2500, 11000, .012) * np.interp(t, [0, a, z, n], [.1, .5, .8, .2])[:, None]
-    tear = hp(noise(n, key, 't'), 900) * (np.exp(-np.abs(t - a) / SR / .03) * .25 + np.exp(-np.abs(t - z) / SR / .05) * np.where(t < z, .4, 1) * .5)[:, None]
+    tear = hp(noise(n, key, 't'), 900) * (np.exp(-np.abs(t - a) / SR / .03) * .25 + np.exp(-np.abs(t - z) / SR / .05) * np.where(t < z, .4, 1) * .25)[:, None]
     x += spray * .5 + tear
-    thump = skin(58, 1, (key, 'th'), .9, .5, 1, .15, 0, .28)
-    x[z:z + len(thump)] += thump[:n - z] * .9
     x = np.concatenate([x, np.zeros((1, 2))])
     return x, i0 - lead
 
@@ -265,6 +263,25 @@ def horn_(secs_, fs, r):
     return bp(x, 320, 2400, 1) * np.clip(t / .02, 0, 1) * np.clip((secs_ - t) / .06, 0, 1)
 
 
+def crossing(w, i, m, key, colour):
+    """the film's own sound: a body changes. At its heart the same every time, wherever it is heard: a breath drawn in, then
+    a drop, a crack of light and one bell with its fifth and octave, a step higher at each border. `colour` is what
+    the world that opens puts on top: (a game's effect, take, rate, dB), and they land with it"""
+    k = int(.42 * SR)
+    inhale = whoosh(k, ('inhale', key), .985, 300, 9000, 0, 2.6) + breath(k, ('inhale', key), 'in', .9)[:k] * .35
+    w.put('moves', i - int(k * .985), inhale, -15)
+    n = int(1.5 * SR)
+    u = np.arange(n) / SR
+    deep = pan(np.tanh(np.sin(2 * np.pi * np.cumsum(44 + 110 * np.exp(-u * 16)) / SR) * np.exp(-u / .33) * 2.2), 0)
+    w.put('hits', i, deep, -11.5, note=f'border {key}')
+    w.put('hits', i, splinter(int(.5 * SR), 'crossing') * .85 + pan(click(int(.5 * SR), rng('crossing'), 900, 12000, .012, 1.5), 0), -11, 'sky', .45)
+    for q, lv, s in ((12, -14, 0), (19, -17, -.5), (24, -16, .5), (36, -20, 0)):
+        w.put('light', i, bar('bell' if q < 30 else 'glass', m + q, 1, ('crossing', q), s), lv, 'sky', .6)
+    w.put('light', i, grains(n, 'crossing', np.interp(u, [0, .12, 1.5], [420, 200, 0]), 2500, 11000, .014) * np.exp(-u / .22)[:, None], -20, 'sky', .5)
+    for name, take, rate, lv in colour:
+        w.put('hits', i, w.game(name, take, rate, cut=1.6), lv, 'sky', .35)
+
+
 # ---------------------------------------------------------------- the film
 def earth(w):
     a, z = at('earth', 0), at('puddle', F['puddle']['ripplesStop'] + 1)
@@ -281,21 +298,25 @@ def earth(w):
     for at_, fs, g, s in [(.95, (349, 440), .07, -.6), (1.23, (349, 440), .05, -.6), (2.35, (294, 370), .05, .7)]:
         h = horn_(.2 if at_ < 2 else .5, fs, r)
         street[int(at_ * SR):int(at_ * SR) + len(h)] += pan(lp(h, 1500), s) * g
-    for k in range(40):  # the crossing's own signal: go, go, go
-        i = int(k * .125 * SR)
-        b = ring([880, 1760], [.6, .15], [.012, .006], .08, r, 0)
-        if i + len(b) < n:
-            street[i:i + len(b)] += pan(b, .55) * .09
     all_ = rain + drops + street
     wide = oaconvolve(all_, hall(**ROOMS['street']), axes=0)[:n]
     s0, s1 = (at('puddle', f) - a for f in F['puddle']['rainSlows'])
     speed = np.interp(np.arange(z - a), [0, s0, s1, z - a], [1, 1, .22, .05])  # the world runs down like a tape
     x = glide(all_ + wide * .12, speed) * np.interp(np.arange(z - a), [0, .02 * SR, s0, s1, z - a], [0, 1, 1, .5, 0])[:, None]
-    w.put('place', a, x, -25)
+    w.put('place', a, x, -19)
     for k, f in enumerate(F['earth']['steps']):
-        w.put('body', at('earth', f), step(('e', k), 'wet', 1.1, .12 * (-1) ** k), -23, 'street', .25, 'footstep in the rain')
+        i = at('earth', f)
+        w.put('body', i, step(('e', k), 'wet', 1.1, .12 * (-1) ** k), -16.5, 'street', .25, 'footstep in the rain')
+        m = int(.34 * SR)  # the coat, with each step
+        w.put('body', i - int(.16 * SR), bp(noise(m, 'coat', k), 900, 5200, 1) * (np.sin(np.pi * np.linspace(0, 1, m)) ** 2 * (1 + .6 * wander(m, 34, rng('coat', k))))[:, None], -25 - k % 2)
+    for k, (f, d, kind) in enumerate([(1, .5, 'in'), (19, .7, 'out'), (46, .5, 'in'), (63, .75, 'out')]):  # someone is in there
+        w.put('body', at('earth', f), breath(int(d * SR), ('walker', k), kind, 1), -23.5 if kind == 'in' else -25)
+    for k in range(12):  # the signal at the crossing: go, go, go
+        i = at('earth', 2 + k * 7.2)
+        if i < at('puddle', F['puddle']['rainSlows'][0]):
+            w.put('body', i, pan(ring([1180, 2360, 3540], [.6, .3, .12], [.02, .012, .008], .1, rng('signal'), 0), .5), -24.5, 'street', .4)
     for k in range(9):
-        w.put('body', at('earth', 3 + k * 7.7), step(('o', k), 'wet', .7, .8 * np.sin(k * 2.2)), -37, 'street', .5)
+        w.put('body', at('earth', 3 + k * 7.7), step(('o', k), 'wet', .7, .8 * np.sin(k * 2.2)), -29, 'street', .5)
 
 
 def puddle(w):
@@ -459,6 +480,13 @@ def grid(w):
         w.put('moves', at('grid', q) - int(.5 * m), whoosh(m, ('near', k), .5, 200, 6000, [-1, 1][k % 2], 3), -17, 'sky', .3)
 
 
+COLOUR = dict(  # what each world puts on the crossing
+    pine=[('pine-treant_groan', 0, 1.5, -17), ('pine-footstep_ground', 3, .8, -13)], crate=[('crate-hit_metal_heavy', 1, .9, -13), ('crate-rail_on', 0, 1, -16)],
+    dunes=[('dunes-glass_shatter', 1, .8, -14), ('dunes-sand_pour', 0, 1.2, -18)], brass=[('brass-train_bell', 0, .9, -14), ('brass-steam_burst', 0, 1, -18)],
+    sky=[('sky-gale_burst', 0, 1, -13), ('sky-chain_break', 0, 1.4, -18)], drift=[('drift-splash_big', 0, 1, -13), ('drift-tide_rush', 0, 1, -17)],
+    nalati=[('nalati-hoof_dirt', 2, .7, -13), ('nalati-neigh', 0, 1, -17)], moss=[('moss-beacon_light', 0, 1, -14), ('moss-spirit_coo', 0, 1, -18)])
+
+
 def border_one(w):
     f = F['border-1']
     a = at('border-1', 0)
@@ -491,8 +519,8 @@ def border_one(w):
     for k, u in enumerate([0, .16, .52, .68]):
         w.put('body', s0 + int((.12 + u * 1.1) * SR * .9), skin(46, .9, ('heart', k), .5, .3, 1.6, .02, 0, .12), -19 - 2 * (k % 2))
     x, i = curtain(at('border-1', f['touch']), at('border-1', f['half']), at('border-1', f['through']), MARK['pine'], 'pine')
-    w.put('light', i, x, -14.5, 'sky', .5)
-    w.events.append(['border pine', at('border-1', f['through']) / SR])
+    w.put('light', i, x, -18, 'sky', .5)
+    crossing(w, at('border-1', f['through']), MARK['pine'], 'pine', COLOUR['pine'])
     w.put('moves', s1 - int(1.45 * SR), whoosh(int(1.7 * SR), 'b1', .62, 150, 6500, -1, 2.6), -16, 'sky', .3)
     k0, k1 = f['sinks']
     m = int(secs(k1 - k0) * SR)
@@ -509,9 +537,18 @@ def lap(w):
     L = lambda q: at('lap', q)
     for z, (q0, q1, q2) in f['borders'].items():  # the one sound, a step higher each time
         x, i = curtain(L(q0), L(q1), L(q2), MARK[z], z)
-        w.put('light', i, x, -13.5, 'sky', .45)
-        w.put('moves', L(q1) - int(.62 * SR), whoosh(int(1.0 * SR), z, .62, 180, 7000, -1, 2.8), -15, 'sky', .25)
-        w.events.append([f'border {z}', L(q2) / SR])
+        w.put('light', i, x, -18, 'sky', .45)
+        # the band comes in on the beat; this is never more than a frame after the body
+        crossing(w, L(min(q1 + 1, max(q1, round((START['lap'] + q1) / 18) * 18 - START['lap']))), MARK[z], z, COLOUR[z])
+
+    for k, (a, z) in enumerate(f['drawn']):  # the old world is drawn away behind the body, like a curtain, right to left
+        n = int((L(z) - L(a)) / .88)
+        cloth = whoosh(n, ('drawn', k), .88, 700, 8500, -1, 1.7)
+        w.put('moves', L(a), cloth * (1 + .5 * wander(n, 28, rng('cloth', k)))[:, None], -17, 'sky', .3)
+    w.put('moves', L(f['roofs']) - int(.3 * SR), whoosh(int(.5 * SR), 'roofs', .6, 180, 4500, 1, 2.6), -16, 'arena', .4)
+    c0, c1 = (L(q) for q in f['carve'])
+    spray = bp(noise(c1 - c0, 'carve'), 1400, 8500, 1) * (np.sin(np.pi * np.linspace(0, 1, c1 - c0) ** .6) ** .7 * (1 + .6 * wander(c1 - c0, 22, rng('carve'))))[:, None]
+    w.put('moves', c0, spray, -16.5, 'field', .2)
 
     def place(a, z, x, lv, room='near', wet=.3):
         n = L(z) - L(a)
@@ -544,7 +581,9 @@ def lap(w):
     w.put('moves', L(104), w.game('dunes-sand_gust', 0, 1, -.5), -23)
     # Brasscap: a horse, each hoof where it falls
     for k, q in enumerate(f['brassHooves']):
-        w.put('body', L(q), w.game('brass-hoof', k * 7 % 10, 1 + .07 * np.sin(k * 2.3), .16 * (-1) ** k), (-22 if q < 153 else -13) - 1.5 * (k % 4 in (1, 3)), 'field', .25, 'hoof' if q >= 153 else None)
+        w.put('body', L(q), w.game('brass-hoof', k * 7 % 10, 1 + .07 * np.sin(k * 2.3), .16 * (-1) ** k), (-20 if q < 153 else -10) - 1.5 * (k % 4 in (1, 3)), 'field', .25, 'hoof' if q >= 153 else None)
+    for k, q in enumerate(f['brassHooves']):  # iron on dry ground: the edge that gets through a band
+        w.put('body', L(q), pan(click(int(.08 * SR), rng('shoe', k), 1300, 6500, .005, 1) + skin(210, .7, ('shoe', k), .1, .2, 1, .4, 0, .03)[:int(.08 * SR), 0] * .6, .16 * (-1) ** k), -13 if q >= 153 else -24, 'field', .15)
     w.put('beasts', L(163), w.game('brass-snort', 0), -23)
     w.put('body', L(171), w.game('nalati-tack_jingle', 1), -28)
     w.put('moves', L(176), w.game('brass-whistle', 0, 1, .7, cut=1.3), -25, 'sky', .9)
@@ -552,7 +591,7 @@ def lap(w):
     # Sky Reach: she falls, the board, the whale, and time slows
     w.put('moves', L(f['dive']), w.game('sky-dive_start', 0), -17, 'sky', .4)
     n = length(217, 290)
-    place(217, 290, wind(n, 'dive', 300, 2600, 3, .4) * np.interp(np.arange(n), [0, length(217, 250), length(217, 258), length(217, 272), n], [.7, 1.2, .7, .45, .3])[:, None], -23)
+    place(217, 290, wind(n, 'dive', 300, 2600, 3, .4) * np.interp(np.arange(n), [0, length(217, 250), length(217, 258), length(217, 272), n], [.7, 1.3, .5, .4, .3])[:, None], -19)
     w.put('hits', L(f['boardCaught']), skin(150, .9, 'board', .4, .3, 1, .5) + click(int(.4 * SR), rng('board'), 900, 6000, .008, .8)[:, None], -15, 'sky', .3, 'the board is caught')
     w.put('hits', L(f['boardCaught']) - int(.05 * SR), w.game('sky-catch', 0), -15, 'sky', .4)
     m = L(f['boardCaught']) - L(f['boardSeen'])
@@ -646,26 +685,44 @@ def blows(w):
         n = int(secs(c - s + 3) * SR)
         lv = -16 + .5 * k
         w.put('moves', Q(c) - int(n * .86), whoosh(n, ('blow', z), .86, 160, 5200, 1, 2.2), lv - 3)
-        w.put('hits', Q(c), boom(.95, ('blow', z), 44 - k, 2.0), -13.5 + .45 * k + 2 * (k == 7), note=f'blow {z}')
-        w.put('hits', Q(c), click(int(.12 * SR), rng('crack', z), 1500, 9000, .012, 1), -13 + .3 * k)
-    hit = lambda q, name, lv, take=0, rate=1.0, seat=.2, room='arena', wet=.4, **o: w.put('hits', Q(q), w.game(name, take, rate, seat, **o), lv, room, wet)
+        w.put('hits', Q(c), boom(.95, ('blow', z), 44 - k, 1.1), -15.5 + .65 * k + 1.2 * (k == 7), note=f'blow {z}')
+        w.put('hits', Q(c), click(int(.12 * SR), rng('crack', z), 1500, 9000, .012, 1), -16 + .65 * k)
+    hit = lambda q, name, lv, take=0, rate=1.0, seat=.2, room='arena', wet=.4, **o: w.put('hits', Q(q), w.game(name, take, rate, seat, **o), lv - 3 * (1 - min(1, max(0, (q - 30) / 300))), room, wet)  # they build
+    for k, c in enumerate(f['cuts'][1:]):  # the body changes at every cut: the crossing's bell, small
+        w.put('light', Q(c + 2), bar('bell', MARKS[k + 1] + 24, .7, ('cut', k), .4 * (-1) ** k), -23, 'sky', .6)
+        w.put('light', Q(c - 3), grains(int(.35 * SR), ('cut', k), 260, 2500, 10000, .014) * np.linspace(1, 0, int(.35 * SR))[:, None], -24, 'sky', .5)
     cry = lambda q, name, lv, take=0, rate=1.0, seat=.35, room='arena', wet=.5, **o: w.put('beasts', Q(q), w.game(name, take, rate, seat, **o), lv, room, wet)
     p, c, d, b, s, t, n, m = (f[z][2] for z in NAMES)
-    hit(0, 'pine-lever_cycle', -24, seat=-.4, room='wood'); hit(p, 'pine-lever_fire', -10, seat=-.4, room='wood', wet=.6); hit(p, 'brass-shot_buffalo', -13, seat=-.2, room='wood'); hit(p + 1, 'pine-impact_crit', -15, seat=.4, room='wood')
-    cry(p + 3, 'pine-boss_roar', -14, 0, 1.15, room='wood', cut=.95); cry(p + 4, 'nalati-horse_rear', -20, 0, .7, room='wood', cut=.8)
-    hit(c - 4, 'crate-swing_heavy', -19, seat=-.2); hit(c, 'crate-hit_metal_heavy', -11); hit(c, 'crate-explosion_big', -13); hit(c, 'crate-sentry_zap', -15); hit(c + 2, 'crate-sparks', -19, 1); w.put('hits', Q(c), metal(1.4, 1, 'titan', 1.6, .2), -14, 'arena', .5); cry(c + 5, 'crate-titan_roar', -16, 0, 1.25, cut=.85)
-    hit(d - 7, 'dunes-swing_maul', -18, seat=-.2); hit(d, 'dunes-golem_shatter', -11); hit(d, 'dunes-rock_break', -13); hit(d + 1, 'dunes-glass_shatter', -14, 1); hit(d + 3, 'dunes-boss_core_break', -17, cut=1.0); cry(d + 7, 'dunes-boss_groan', -17, 1, 1.8, cut=.8)
-    hit(b - 8, 'brass-hammer_cock', -22, seat=-.4); hit(b, 'brass-shot_lever', -10, seat=-.3, room='sky', wet=.4); hit(b, 'brass-shot_buffalo', -12, rate=1.1, seat=-.2, room='sky'); hit(b + 1, 'brass-glass_break', -14, 1); hit(b + 1, 'brass-ricochet', -20, seat=.6); cry(b + 4, 'brass-queen_roar', -14, 1, 1.5, room='sky', cut=.9)
-    hit(s - 7, 'sky-gale_draw', -20, seat=-.2, room='sky'); hit(s, 'sky-gale_burst', -10, room='sky'); hit(s, 'sky-fan_hit', -12, room='sky'); hit(s, 'sky-thunder', -14, rate=1.2, room='sky', cut=1.0); hit(s + 4, 'sky-chain_break', -17, seat=.5, room='sky'); cry(s + 5, 'sky-boss_roar', -15, 0, 1.2, room='sky', cut=.9)
-    hit(t - 4, 'drift-swing_heavy', -18, seat=-.2, room='cave'); hit(t, 'drift-hit_crit', -10, room='cave'); hit(t, 'drift-hit_flesh', -12, room='cave'); hit(t, 'drift-splash_big', -14, 0, .8, room='cave'); cry(t + 3, 'drift-boss_roar', -13, 0, 1.2, room='cave', cut=1.0)
-    hit(n - 5, 'nalati-swing_heavy', -18, seat=-.2, room='sky'); hit(n, 'nalati-parry', -10, room='sky'); hit(n, 'nalati-parry', -12, 1, .85, room='sky'); hit(n, 'nalati-hit_armor', -14, room='sky'); w.put('hits', Q(n), metal(.6, 1, 'sabre', 1.4, .1, 1.4), -13, 'sky', .5); cry(n + 2, 'nalati-horse_rear', -16, 0, 1.05, room='sky', cut=1.0)
-    hit(m - 5, 'moss-swing_staff', -17, seat=-.3, room='cave'); hit(m, 'moss-ember_burst', -10, room='cave', wet=.6); hit(m, 'moss-hit_crit', -10, room='cave', wet=.6); hit(m, 'crate-explosion', -11, rate=.8, room='cave', wet=.6); hit(m, 'moss-fire_ignite', -11, rate=.8, seat=-.1, room='cave'); cry(m + 5, 'moss-boss_roar', -15, 1, 1, room='cave', cut=.7)
-    # the hearth takes, and it is quiet enough to hear it
-    i, k = Q(m + 6), at('eyes', 8) - Q(m + 6)
-    u = np.arange(k) / SR
-    fire = lp(noise(k, 'fire'), 420) * (1 + .5 * wander(k, 11, rng('fire')))[:, None] * 1.5 + grains(k, 'crackle', 60, 1200, 6000, .004)
-    w.put('place', i, fire * env(k, (0, 0), (.1, 1), (k / SR - .3, .8), (k / SR, 0))[:, None], -24, 'cave', .5)
+    hit(f['pine'][0] - 6, 'pine-lever_cycle', -21, seat=-.4, room='wood'); hit(p, 'pine-lever_fire', -10, seat=-.4, room='wood', wet=.6); hit(p, 'brass-shot_buffalo', -13, seat=-.2, room='wood'); hit(p + 1, 'pine-impact_crit', -15, seat=.4, room='wood')
+    cry(p + 3, 'pine-boss_roar', -17, 0, 1.15, room='wood', cut=.95); cry(p + 4, 'nalati-horse_rear', -20, 0, .7, room='wood', cut=.8)
+    hit(c - 4, 'crate-swing_heavy', -19, seat=-.2); hit(c, 'crate-hit_metal_heavy', -11); hit(c, 'crate-explosion_big', -13); hit(c, 'crate-sentry_zap', -15); hit(c + 2, 'crate-sparks', -19, 1); w.put('hits', Q(c), metal(1.4, 1, 'titan', 1.6, .2), -14, 'arena', .5); cry(c + 5, 'crate-titan_roar', -19, 0, 1.25, cut=.85)
+    hit(d - 7, 'dunes-swing_maul', -18, seat=-.2); hit(d, 'dunes-golem_shatter', -11); hit(d, 'dunes-rock_break', -13); hit(d + 1, 'dunes-glass_shatter', -14, 1); hit(d + 3, 'dunes-boss_core_break', -17, cut=1.0); cry(d + 7, 'dunes-boss_groan', -20, 1, 1.8, cut=.8)
+    hit(b - 8, 'brass-hammer_cock', -22, seat=-.4); hit(b, 'brass-shot_lever', -10, seat=-.3, room='sky', wet=.4); hit(b, 'brass-shot_buffalo', -12, rate=1.1, seat=-.2, room='sky'); hit(b + 1, 'brass-glass_break', -14, 1); hit(b + 1, 'brass-ricochet', -20, seat=.6); cry(b + 4, 'brass-queen_roar', -17, 1, 1.5, room='sky', cut=.8)
+    hit(s - 7, 'sky-gale_draw', -20, seat=-.2, room='sky'); hit(s, 'sky-gale_burst', -10, room='sky'); hit(s, 'sky-fan_hit', -12, room='sky'); hit(s, 'sky-thunder', -14, rate=1.2, room='sky', cut=1.0); hit(s + 4, 'sky-chain_break', -17, seat=.5, room='sky'); cry(s + 5, 'sky-boss_roar', -18, 0, 1.2, room='sky', cut=.9)
+    hit(t - 4, 'drift-swing_heavy', -18, seat=-.2, room='cave'); hit(t, 'drift-hit_crit', -10, room='cave'); hit(t, 'drift-hit_flesh', -12, room='cave'); hit(t, 'drift-splash_big', -14, 0, .8, room='cave'); cry(t + 3, 'drift-boss_roar', -16, 0, 1.2, room='cave', cut=1.0)
+    hit(n - 5, 'nalati-swing_heavy', -18, seat=-.2, room='sky'); hit(n, 'nalati-parry', -10, room='sky'); hit(n, 'nalati-parry', -12, 1, .85, room='sky'); hit(n, 'nalati-hit_armor', -14, room='sky'); w.put('hits', Q(n), metal(.6, 1, 'sabre', 1.4, .1, 1.4), -13, 'sky', .5); cry(n + 2, 'nalati-horse_rear', -18, 0, 1.05, room='sky', cut=.8)
+    hit(m - 5, 'moss-swing_staff', -17, seat=-.3, room='cave'); hit(m, 'moss-ember_burst', -10, room='cave', wet=.6); hit(m, 'moss-hit_crit', -10, room='cave', wet=.6); hit(m, 'crate-explosion', -11, rate=.8, room='cave', wet=.6); hit(m, 'moss-fire_ignite', -11, rate=.8, seat=-.1, room='cave')
     w.put('hits', Q(m), w.game('moss-beacon_light', 0, 1), -17, 'cave', .5)
+    # before the long ones: what is coming, out of the dark, until the weapon moves
+    for k, u in enumerate([0, .16, .24, .42, .52, .58, .72, .79, .84, .93, .98]):  # the King, at a gallop, nearer
+        w.put('body', Q(u * (f['pine'][0] - 1)), w.game('nalati-hoof_dirt', k % 6, .72, .5 - .4 * u), -27 + 12 * u, 'wood', .5)
+    hit(f['leaps'][0] - 1, 'pine-treant_groan', -23, 1, 1.4, .3, 'wood', cut=.5)
+    r0, r1 = f['run']
+    w.put('moves', Q(f['cuts'][2]), stone(Q(d - 9) - Q(f['cuts'][2]), 'sleeper', .3), -20, 'arena', .6); cry(f['cuts'][2] + 2, 'dunes-boss_groan', -21, 0, .8, cut=.9)
+    for k in range(5):
+        w.put('body', Q(r0 + (r1 - r0) * k / 4), w.game('dunes-step_sand', k % 4, 1, -.3), -22 + k, 'arena', .3)
+    cry(f['cuts'][4] + 2, 'sky-boss_roar', -20, 1, .55, .5, 'sky', cut=.95)
+    w.put('moves', Q(f['cuts'][4]), whoosh(Q(f['leaps'][2]) - Q(f['cuts'][4]), 'zephra', .8, 120, 1600, 1, 1.5), -21, 'sky', .4)
+    w.put('moves', Q(f['cuts'][5]), whoosh(Q(f['jaw'][1]) - Q(f['cuts'][5]), 'hunger', .85, 90, 1100, -1, 1.5), -19, 'cave', .5); cry(f['jaw'][0], 'drift-boss_roar', -19, 1, .6, .3, 'cave', cut=.5)
+    for k, q in enumerate(f['leaps']):
+        w.put('body', Q(q), step(('leap', k), 'dirt', 1.2, -.3), -21, 'arena', .3); w.put('body', Q(q), breath(int(.22 * SR), ('leap', k), 'in', .9, .05), -24)
+    for k, q in enumerate((p, c, d, b, s, t, n, m)):
+        w.put('body', Q(q + f['land']), step(('land', k), 'dirt', 1.0, -.25), -24, 'arena', .3)
+    i = Q(f['hearth'] - 6)  # the hearth takes, and it is quiet enough to hear it: mix.py's hush leaves this group alone
+    k = at('eyes', 20) - i
+    u = np.arange(k) / SR
+    fire = lp(noise(k, 'fire'), 420) * (1 + .5 * wander(k, 11, rng('fire')))[:, None] * 1.5 + grains(k, 'crackle', 45, 1200, 6000, .004)
+    w.put('quiet', i, fire * env(k, (0, 0), (.15, 1), (k / SR - .25, .7), (k / SR, 0))[:, None], -35, 'cave', .5)
 
 
 def eyes(w):
@@ -674,13 +731,13 @@ def eyes(w):
     a, z = Q(0), at('scatter', 0)
     n = z - a
     t = np.arange(n) / SR
-    g = np.interp(t, [0, secs(f['dark']), secs(54), secs(f['pupils']), secs(f['pupils'] + 4), n / SR - .05, n / SR], [.15, .5, .9, 1, .4, 1.1, 0])
+    g = np.interp(t, [0, secs(18), secs(52), secs(56), secs(f['pupils']), secs(f['pupils'] + 4), n / SR - .05, n / SR], [0, .03, .22, 1, 1.1, .4, 1.1, 0])
     w.put('place', a, (lp(noise(n, 'dread'), 80, 3) * 5 + wind(n, 'dread', 130, 600, 1.4, .6)) * g[:, None], -19)
     growl = dict(pine=('pine-boss_roar', 1, .7), crate=('crate-titan_roar', 0, .7), dunes=('dunes-boss_groan', 1, 1.0), brass=('brass-queen_roar', 0, .7), sky=('sky-boss_roar', 1, .7), drift=('drift-boss_roar', 1, .7), nalati=('nalati-giant_roar', 0, .8), moss=('moss-boss_roar', 1, .6))
     seat = dict(pine=0, crate=-.5, dunes=-.8, brass=-.3, sky=0, drift=.35, nalati=.8, moss=.5)
     for k, (q_, i) in enumerate(f['opens'].items()):
         c = Q(i)
-        lv = -19 + min(k, 4) * .8
+        lv = -20 + min(k, 4) * 1.1
         w.put('moves', c - int(.22 * SR), stone(int(.45 * SR), ('lid', k), seat[q_]), lv - 5, 'sky', .5)
         w.put('light', c, bar('bell', MARK[q_], .9, ('eye', k), seat[q_]), lv - 3, 'sky', .6, 'eyes open')
         w.put('light', c, whoosh(int(.5 * SR), ('eye', k), .12, 300, 5500, 0, 1), lv - 3, 'sky', .5)

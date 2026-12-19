@@ -1,6 +1,6 @@
 {
  "about": "The frames the sound is hung on, counted from each shot's start (lap: lap frames). Change a number here and run `cut.mjs --only sound,mix`: world.py places every effect from this table, score.py leans on a few, and check.py measures that each is heard where it says. `late` names what is still a guess.",
- "late": [],
+ "late": ["blows: runs, leaps and swings, before the render"],
  "open": {"crosses": {"face": [0, 8], "back": [12, 30], "rump": [30, 56], "tail": [56, 70]}, "free": 70, "quickens": [73, 84], "hooves": [73.5, 76.5, 78.5, 80, 81, 81.8, 83, 83.6, 84.3, 85.5, 86.1], "passes": 83, "wall": [78, 89]},
  "earth": {"steps": [9, 27, 45, 63, 81]},
  "puddle": {"rainSlows": [30, 43], "ripplesStop": 48, "cracks": [54, 60, 66, 69], "frame": [71, 79], "drop": 90},
@@ -9,11 +9,12 @@
  "walk-in": {"steps": [4, 19, 34, 49, 64, 79, 94]},
  "elder": {"stones": {"pine": 27, "crate": 36, "dunes": 45, "brass": 54, "sky": 63, "drift": 72, "nalati": 81, "moss": 90, "village": 102}},
  "gods": {"tilt": [6, 56], "seams": 52},
- "grid": {"stones": [30, 64], "openUp": 66, "waves": {"crate": 84, "pine": 90, "moss": 96, "dunes": 102, "nalati": 108, "brass": 114, "drift": 120, "sky": 126}, "wide": 112, "column": [140, 156], "race": [156, 196], "dive": 240, "fastest": 290, "near": [270, 286, 293], "settle": 330},
+ "grid": {"stones": [26, 58], "openUp": 58, "waves": {"crate": 63, "pine": 67, "moss": 72, "dunes": 76, "nalati": 81, "brass": 85, "drift": 90, "sky": 94}, "wide": 88, "column": [100, 116], "race": [108, 138], "dive": 170, "fastest": 195, "near": [189, 198], "settle": 255},
  "border-1": {"left": [5, 17, 30, 42, 55, 67, 80, 92, 126, 141, 154, 166, 179], "right": [11, 24, 36, 49, 61, 74, 86, 100, 135, 148, 160, 173], "forms": [66, 101], "full": [74, 90], "slow": [92, 136], "touch": 108, "half": 116, "through": 126, "sparkGone": 142, "sinks": [144, 176]},
  "lap": {
-  "borders": {"crate": [-10, 0, 11], "dunes": [65, 72, 80], "brass": [138, 144, 153], "sky": [205, 215, 221], "drift": [282, 286, 297], "nalati": [350, 359, 367], "moss": [424, 431, 439]},
+  "borders": {"crate": [-10, 0, 9], "dunes": [65, 72, 80], "brass": [138, 144, 153], "sky": [205, 215, 221], "drift": [282, 286, 297], "nalati": [350, 359, 367], "moss": [424, 431, 439]},
   "pineFeet": [5],
+  "drawn": [[10, 23], [81, 94], [154, 167], [224, 235], [290, 299], [370, 381], [448, 453]], "roofs": 50, "carve": [94, 118],
   "wire": [8, 65], "wireGone": 73, "sand": [78, 139],
   "brassHooves": [146, 148, 155, 156, 160, 161, 169, 170, 174, 175, 183, 184, 187, 189, 196, 198, 201, 203, 210, 211],
   "dive": 217, "boardSeen": 240, "boardCaught": 250, "whale": 266, "slow": [270, 305],
@@ -23,8 +24,9 @@
  },
  "breath": {"boarLast": 9, "stands": 24, "looksUp": [26, 56], "wind": [32, 54], "shies": [44, 53], "shadow": [36, 84], "over": 73},
  "blows": {
-  "cuts": [0, 43, 79, 115, 151, 187, 223, 256],
-  "pine": [8, 10, 18], "crate": [47, 51, 54], "dunes": [83, 84, 90], "brass": [116, 118, 126], "sky": [155, 159, 162], "drift": [191, 194, 198], "nalati": [228, 230, 234], "moss": [264, 266, 270]
+  "cuts": [0, 52, 88, 142, 178, 232, 286, 322],
+  "pine": [28, 32, 36], "crate": [65, 69, 72], "dunes": [119, 123, 126], "brass": [152, 158, 162], "sky": [209, 213, 216], "drift": [263, 267, 270], "nalati": [300, 303, 306], "moss": [336, 339, 342],
+  "leaps": [24, 114, 204, 258], "run": [97, 113], "jaw": [250, 262], "land": 6, "hearth": 354
  },
  "eyes": {"dark": 12, "opens": {"pine": 18, "crate": 27, "dunes": 36, "brass": 45, "sky": 54, "drift": 54, "nalati": 54, "moss": 54}, "pupils": 72},
  "scatter": {"first": 20, "leave": [23, 36], "lift": 36, "star": 75},
