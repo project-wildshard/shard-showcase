@@ -1,4 +1,4 @@
-// 81-84 s: dawn at the crossroads. Forty spirits leave by the eight roads; the
+// 81-84 s: dawn at the crossroads. Three dozen spirits leave by the eight roads; the
 // lens goes up until their light is a star on the land.
 import { VILLAGE } from '../core/sets.js';
 import { CROWD } from '../modules/spirit/score.js';
@@ -12,5 +12,5 @@ export default {
     { f: 42, p: [x - 0.3, 9, z + 2.5], look: [0.6, 0.5, 0], fov: 47 },
     { f: 66, p: [2.5, 62, z + 16], look: [0, 0, -1], fov: 50 },
     { f: 90, p: [0.5, 150, z + 10], look: [0, 0, -2], fov: 52 }] },
-  samples: 64, shadow: { near: 40, far: 420, at: [2, 0, 0] },
+  samples: 64, shutter: 0.22, shadow: { near: 40, far: 420, at: [2, 0, 0] },
 };

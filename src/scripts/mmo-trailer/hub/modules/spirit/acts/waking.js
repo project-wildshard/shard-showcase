@@ -28,8 +28,8 @@ export default async function waking(root, ctx) {
   // the whole of them: first the hips, then what follows the hips
   const lift = S([[rise + 4, 0], [up, 1]], 2.6, 0.82), ahead = S([[0, -0.07], [rise - 4, -0.07], [rise + 9, 0.075], [up, 0.055]], 2.6, 0.8);
   const lean = S([[0, 34], [burst, 31], [hands, 17], [rise - 5, 15], [rise + 7, 37], [rise + 19, 24], [up + 1, 1], [B, 2]], 2.4, 0.7), back = S([[0, 16], [formed, 12], [hands + 10, 8], [rise, 8], [up, -2], [look + 10, -3]], 2, 0.8);
-  const nod = S([[0, 52], [formed - 6, 46], [hands - 2, 27], [rise - 12, 24], [rise + 8, 24], [up - 4, 2], [look - 2, -5], [look + 10, 0], [B, 0]], 2.4, 0.75), yaw = S([[0, 4], [hands, 0], [hands + 16, -5], [hands + 30, 6], [rise, 2], [up - 6, 7], [look - 5, 10], [look + 8, -47], [B, -47]], 2.9, 0.82);
-  const twist = S([[up - 2, 0], [look - 1, 2], [look + 12, -17], [B, -17]], 2.0, 0.8), tilt = S([[hands, 0], [hands + 16, 4], [hands + 30, -4], [rise, 0], [look, 0], [look + 14, 5]], 1.8, 0.8);
+  const nod = S([[0, 52], [formed - 6, 46], [hands - 2, 27], [rise - 12, 24], [rise + 8, 24], [up - 4, 2], [look - 2, -5], [look + 10, 1], [B, 1]], 2.4, 0.75), yaw = S([[0, 4], [hands, 0], [hands + 16, -5], [hands + 30, 6], [rise, 2], [up - 6, 7], [look - 5, 10], [look + 8, -33], [B, -33]], 2.9, 0.82);
+  const twist = S([[up - 2, 0], [look - 1, 2], [look + 12, -11], [B, -11]], 2.0, 0.8), tilt = S([[hands, 0], [hands + 16, 4], [hands + 30, -4], [rise, 0], [look, 0], [look + 14, 3]], 1.8, 0.8);
   const arms = {};
   for (const [s, n] of [['l', 1], ['r', -1]]) {
     const P = ARMS(n), k = (list) => S(list, 3.1, 0.72);
@@ -54,7 +54,7 @@ export default async function waking(root, ctx) {
   const was = new History(g, pose, A, B), headAt = (f) => { pose(f); return V(0, 0.12, 0).add(body.p.head).applyMatrix4(body.world); }, lag = trail(headAt, A, B);
 
   // the body's front runs out from the heart: metres along the skin at each frame
-  const form = K([[0, -0.6], [burst - 6, -0.6], [burst, -0.1], [burst + 18, 0.42], [formed - 10, 1.05], [formed + 6, 1.95], [formed + 8, 9]]), when = (far) => { let f = burst; while (form(f) < far && f < formed + 8) f += 0.5; return f; };
+  const form = K([[0, -0.6], [burst - 6, -0.6], [burst, -0.1], [burst + 18, 0.36], [formed - 12, 0.70], [formed - 2, 1.20], [formed + 6, 1.95], [formed + 8, 9]]), when = (far) => { let f = burst; while (form(f) < far && f < formed + 8) f += 0.5; return f; };
   const gather = new Gather(root, g, was, r, { count: 9000, when, size: 0.0021 }), off = new Drift(root, g, was, r, { count: 1500, size: 0.0013, life: 1.5, wind: [0.2, -0.09], rise: 0.13 });
   const lamp = new THREE.PointLight(0xffbe74, 0, 3.2); root.add(lamp);
   const fire = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ uniforms: { uK: { value: 0 }, uR: { value: 0.3 }, uAt: { value: V() }, uT: { value: 0 } }, ...OVER, depthWrite: false,
@@ -65,18 +65,19 @@ export default async function waking(root, ctx) {
       void main(){ if(uHubPass!=0) discard; float d=length(vC), a=atan(vC.y,vC.x), ray=.7+.6*hubNoise(vec2(a*5.,uT*1.4)); float ed=smoothstep(1.,.45,d), core=exp(-d*d*420.), halo=exp(-d*5.5)*ed*(.45+.75*ray*ray); vec3 c=mix(S_rose*.8+S_warm*.3,mix(S_warm,S_gold,.45),smoothstep(.1,.6,halo))*halo*1.15+S_gold*(core*9.+exp(-d*16.)*1.5); gl_FragColor=vec4(c*uK,clamp((halo*.85+core)*uK,0.,.97)); /* it dims the day round itself, so that it can be bright */ }` }));
   fire.frustumCulled = false; fire.renderOrder = 4002; root.add(fire);
   const burn = K([[ignite - 8, 0], [ignite - 3, 0.5], [ignite, 0.85], [ignite + 8, 0.95], [burst, 1.05], [burst + 5, 1.0], [burst + 20, 0.4], [formed - 14, 0]]), shine = K([[ignite - 6, 0], [ignite, 0.5], [burst, 0.8], [burst + 8, 1.2], [formed, 1.2], [rise, 1], [B, 0.9]]);
-  const lids = K([[0, 1], [eyes, 1], [eyes + 5, 0.62], [eyes + 8, 0.7], [eyes + 15, 0.05], [hands + 18, 0.05], [hands + 21, 1], [hands + 25, 0.05], [rise + 8, 0.1], [rise + 11, 1], [rise + 15, 0.05], [look - 3, 0.05], [look, 1], [look + 5, 0], [look + 25, 0], [B, 0]]);
-  const wonder = S([[eyes, 0], [hands + 4, 1], [rise, 0.7], [up, 0.35], [look + 6, 0.75], [B, 0.6]], 2, 1), glad = S([[hands, 0], [hands + 20, 0.3], [rise, 0.15], [look + 4, 0.1], [look + 16, 0.6], [B, 0.75]], 2, 1), gaze = S([[hands - 4, 0], [up - 12, 0], [up - 8, 1], [look - 7, 1], [look - 4, 2], [B, 2]], 7, 1);
+  const lids = K([[0, 1], [eyes, 1], [eyes + 5, 0.62], [eyes + 8, 0.7], [eyes + 15, 0.05], [hands + 18, 0.05], [hands + 21, 1], [hands + 25, 0.05], [rise + 8, 0.1], [rise + 11, 1], [rise + 15, 0.05], [look - 2, 0.12], [look + 3, 1], [look + 5, 1], [look + 12, 0.07], [B, 0.04]]);
+  const wonder = S([[eyes, 0], [hands + 4, 1], [rise, 0.7], [up, 0.35], [look + 6, 0.75], [B, 0.6]], 2, 1), glad = S([[hands, 0], [hands + 20, 0.3], [rise, 0.15], [look + 4, 0.1], [look + 16, 0.42], [B, 0.55]], 2, 1), gaze = S([[hands - 4, 0], [up - 12, 0], [up - 8, 1], [look - 7, 1], [look - 4, 2], [B, 2]], 7, 1);
 
   const lie = nest(ctx, at, K([[ignite, 0], [burst, 0.15], [burst + 10, 0.8], [formed, 0.7], [B, 0.72]]));
   let flies; const clear = () => { // no butterfly crosses right in front of the lens
     flies = root.parent?.getObjectByName('butterflies') ?? true; const a = flies.geometry?.attributes.aFrom; if (!a) return;
     const p = ctx.camera(90).p; for (let i = 0; i < a.count; i++) { const x = a.getX(i) - p.x, z = a.getZ(i) - p.z, d = Math.hypot(x, z); if (d < 4) { a.setX(i, p.x + 4.5 + x); a.setZ(i, p.z - 4.5 + z); } } a.needsUpdate = true;
   };
+  const beside = (eye) => eye.add(V(0.10, 0.05, 0)); // not into the lens: at somebody just by it
   return { update(f) {
     if (!flies) clear();
-    const n = (f - burst) / 22; pose(f); lie(f); const palm = body.where('middle_01_r').lerp(body.where('middle_01_l'), 0.5 + 0.5 * Math.sin(clamp((f - hands) / 34) * 6.283)), far = body.where('head').add(V(0.5, -0.02, 2).applyQuaternion(ypr(YAW + 12))), eye = ctx.camera(f).p, z = gaze(f), to = z < 1 ? palm.lerp(far, z) : far.lerp(eye, z - 1);
-    g.settle({ t: f / 30, look: to, form: form(f), lag: lag(f), pulse: breath(f), gain: 1 + 0.15 * Math.exp(-n * n * 3), face: { blink: lids(f), browIn: 0.6 * wonder(f), browUp: 0.3 * wonder(f), wide: 0.25 * wonder(f) * (1 - lids(f)), part: 0.35 * wonder(f), jaw: 0.10 * wonder(f), smile: 1.0 * glad(f) } });
+    const n = (f - burst) / 22; pose(f); lie(f); const palm = body.where('middle_01_r').lerp(body.where('middle_01_l'), 0.5 + 0.5 * Math.sin(clamp((f - hands) / 34) * 6.283)), far = body.where('head').add(V(0.5, -0.02, 2).applyQuaternion(ypr(YAW + 12))), eye = ctx.camera(f).p, z = gaze(f), to = z < 1 ? palm.lerp(far, z) : far.lerp(beside(eye), z - 1);
+    g.settle({ t: f / 30, look: to, form: form(f), lag: lag(f), pulse: breath(f), gain: 1 + 0.15 * Math.exp(-n * n * 3), face: { blink: lids(f), browIn: 1.25 * wonder(f), browUp: 0.35 * wonder(f), part: 0.20 * wonder(f), jaw: 0.04 * wonder(f), smile: glad(f) } });
     if (f < burst + 2) for (const c of g.casts) c.visible = false; else for (const c of g.casts) c.visible = true;
     g.cast(ctx.sample); gather.update(f, g.heart()); off.update(f, form(f) - 0.2); lamp.position.copy(g.heart()).add(V(0, 0.02, 0)); lamp.intensity = shine(f) * (1 + 0.06 * Math.sin(f * 0.6) + 0.05 * Math.sin(f * 1.7));
     const u = fire.material.uniforms; u.uAt.value.copy(g.heart()); u.uK.value = burn(f); u.uT.value = f / 30; u.uR.value = 0.46 + 0.02 * Math.sin(f * 0.7);

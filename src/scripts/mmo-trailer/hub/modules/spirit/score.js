@@ -18,11 +18,12 @@ export const BEATS = {
 // --- walk-in (108 frames): down the path ahead of the lens, which gains on it
 export const WALK = { from: [-57.8, 77.3], dir: [0.631, -0.776], speed: 1.9 };
 
-// --- scatter (90 frames): forty where the roads cross
+// --- scatter (90 frames): three dozen where the roads cross
 const SW = [[-13, 19], [-19, 24], [-29, 35], [-38, 48], [-47, 64], [-60, 80], [-74, 88], [-86, 98], [-98, 114], [-158, 172]];
 export const CROWD = {
-  at: [2, 0], radius: 8.6, count: 40, you: [3.1, 7.4], lens: [5.2, 11.6],
+  at: [2, 0], count: 36, lens: [5.2, 11.6], aim: [1.2, 0],
   go: 20, first: 0, // the frame of the first step, and whose road it is: 'you', to the north
+  next: [23, 36], // when the others go
   ways: [ // n, ne, e, se, s, sw, w, nw, each from the crossing
     [[2, 2], [0, -8], [0, -312]], [[2, 0], [40, 1.8], [58, 1], [96, -38], [142, -96], [180, -160], [238, -238]], [[0, 1], [45, 2], [110, -6], [180, 5], [240, 0]],
     [[2, 1], [5, 22], [9, 42], [15, 58], [33, 80], [60, 104], [98, 140], [168, 182]], [[1, 0], [3, 40], [-4, 110], [3, 180], [0, 240]], [[2, 0], [-6, 10], ...SW],

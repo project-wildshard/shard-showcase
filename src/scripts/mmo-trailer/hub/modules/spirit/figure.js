@@ -2,6 +2,7 @@
 // back to front so that a hand can be seen through, and a face behind it.
 import * as THREE from 'three';
 import { Body, openPack, Q, turn, V } from '../people/body.js';
+import { comb, gear } from './gear.js';
 import { bodyMaterials, browMaterial, DEPTH_ONLY, eyeMaterial, hairMaterial, numbers } from './look.js';
 
 export { Q, turn, V };
@@ -53,21 +54,23 @@ function shape({ pack, shapes }, name) {
   };
   const skin = part(name + '.', 0.14 * people[name].tall / 1.7), cloth = part(name + '.cloth.');
   const bg = new THREE.BufferGeometry(); bg.setAttribute('position', A(pack.get(name + '.brow.p'), 3)); bg.setAttribute('uv', A(pack.get(name + '.brow.uv'), 2)); bg.setIndex(A(pack.get(name + '.brow.f'), 1));
-  const hp = pack.get(name + '.hair.p'), ht = pack.get(name + '.hair.t'), hs = pack.get(name + '.hair.s'), segs = people[name].segs, hg = new THREE.BufferGeometry(), N = hs.length, pos = new Float32Array(N * segs * 6), tan = new Float32Array(N * segs * 6), at = new Float32Array(N * segs * 6), idx = [];
+  const hairs = (style) => {
+  let hp = pack.get(name + '.hair.p'), ht = pack.get(name + '.hair.t'), hs = pack.get(name + '.hair.s'); const segs = people[name].segs; if (style) [hp, ht] = comb(hp, hs, segs, people[name], style); const hg = new THREE.BufferGeometry(), N = hs.length, pos = new Float32Array(N * segs * 6), tan = new Float32Array(N * segs * 6), at = new Float32Array(N * segs * 6), idx = [];
   for (let i = 0; i < N; i++) for (let j = 0; j < segs; j++) for (let s = 0; s < 2; s++) {
     const k = (i * segs + j) * 2 + s, o = (i * segs + j) * 3; for (let c = 0; c < 3; c++) { pos[k * 3 + c] = hp[o + c]; tan[k * 3 + c] = ht[o + c]; }
     at.set([s ? 1 : -1, j / (segs - 1), hs[i] / 255], k * 3); if (j < segs - 1 && !s) idx.push(k, k + 1, k + 2, k + 1, k + 3, k + 2);
   }
-  hg.setAttribute('position', A(pos, 3)); hg.setAttribute('tan_', A(tan, 3)); hg.setAttribute('at_', A(at, 3)); hg.setIndex(idx);
+  hg.setAttribute('position', A(pos, 3)); hg.setAttribute('tan_', A(tan, 3)); hg.setAttribute('at_', A(at, 3)); hg.setIndex(idx); return hg;
+  }, worn = {}, hair = (style = '') => (worn[style] ??= hairs(style));
   const morph = (key) => Object.fromEntries(pack.meta.morphs.map((m) => [m, pack.get(`${name}.${key}.${m}`)])); // only 'you' has them
-  return (shapes[name] = { skin, cloth, brow: bg, hair: hg, face: { at: pack.get(name + '.mi'), p: morph('m'), n: morph('mn') }, browMorph: morph('brow.m') });
+  return (shapes[name] = { skin, cloth, brow: bg, hair, face: { at: pack.get(name + '.mi'), p: morph('m'), n: morph('mn') }, browMorph: morph('brow.m') });
 }
 
 export class Figure {
   /** o: name (who, in spirit.bin), size, own (its own copy of the face, so it can make one), strands: width of a hair */
-  constructor(set, root, { name = 'you', size = 1, own = false, hair = 0.0011, shade = 0.3, cloth = true } = {}) {
+  constructor(set, root, { name = 'you', size = 1, own = false, hair = 0.0011, shade = 0.3, cloth = true, style, tint, wears = [] } = {}) {
     const info = set.pack.meta.people[name], s = shape(set, name); this.info = info; this.size = size; this.shade = shade; this.shape = s; this.name = name;
-    this.body = new Frame(set.pack.meta.bones, info.joints); this.U = numbers(); this.U.uTall.value = info.tall * size; this.parts = [];
+    this.body = new Frame(set.pack.meta.bones, info.joints); this.U = numbers(); if (tint) this.U.uTint.value.set(...tint); this.U.uTall.value = info.tall * size; { const { l, r } = info.eyes; this.U.uMouth.value.set(0, (l.at[1] + r.at[1]) / 2 - 1.06 * (l.at[0] - r.at[0]), l.at[2] + 0.2 * (l.at[0] - r.at[0])); } this.parts = [];
     const add = (mesh, order) => { mesh.frustumCulled = false; mesh.matrixAutoUpdate = false; mesh.userData.order = order; this.parts.push(mesh); root.add(mesh); return mesh; };
     const worn = (g, m, order) => add(Object.assign(this.body.wear(g, m), { castShadow: false }), order);
     let skin = s.skin;
@@ -80,7 +83,8 @@ export class Figure {
     const ball = new THREE.SphereGeometry(1, 40, 28), em = eyeMaterial(this.U); this.eyes = Object.fromEntries(['l', 'r'].map((k) => [k, add(new THREE.Mesh(ball, em), 2)]));
     this.brow = add(new THREE.Mesh(this.mine?.brow ?? s.brow, browMaterial(this.U, set.brow)), 3);
     if (cloth) { worn(s.cloth.trunk, C.depth, 4); worn(s.cloth.trunk, C.light, 5); }
-    add(new THREE.Mesh(s.hair, hairMaterial(this.U, { width: hair })), 6);
+    if (wears.length) { const W = bodyMaterials(this.U, { cloth: true, swing: 1 }); for (const k of wears) { const g = gear(k, name, this.body, info); worn(g, W.depth, 5.3); worn(g, W.light, 5.6); } }
+    add(new THREE.Mesh(s.hair(style), hairMaterial(this.U, { width: hair })), 6);
     worn(skin.arms, M.depth, 7); worn(skin.arms, M.light, 8); if (cloth) { worn(s.cloth.arms, C.depth, 9); worn(s.cloth.arms, C.light, 10); }
     this.casts = [worn(skin.all, M.cast, 0), cloth && worn(s.cloth.all, C.cast, 0)].filter(Boolean); for (const m of this.casts) { m.layers.disable(0); this.parts.splice(this.parts.indexOf(m), 1); }
     for (const m of this.parts) m.userData.maskSolid = !m.material.colorWrite || undefined;

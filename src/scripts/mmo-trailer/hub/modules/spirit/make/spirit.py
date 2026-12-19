@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the spirits: the one you become, and six more for the crowd.
+"""Builds the spirits: the one you become, and twelve more for the crowd.
 
     python3 spirit.py [name ...]     writes ../spirit.bin and ../spirit-brow.webp
 
@@ -160,7 +160,7 @@ def person(name, o):
     g = region(mask); low = np.clip((J['spine_02'][0][1] - v[:, 1]) / 2.4, 0, 1) * (arms < .5); puff = .18 + .24 * np.clip(arms, 0, 1) * (along > -.6) + .30 * low; u = relax(v + normals(v, g) * puff[:, None], g, 16); wn = normals(u, g)
     fold = np.sin(u[:, 1] * 4.1 + np.sin(u[:, 0] * 3.7 + 1) * 1.7) * np.sin(u[:, 0] * 5.3 + u[:, 2] * 3.1 + u[:, 1] * 1.1); u = u + wn * (.11 * fold * (.4 + low + arms.clip(0, 1) * .6))[:, None]; sheets.append((u, g, W, far))
     if not o.get('dress'):
-        g = region((THIGH + CALF + TORSO > .6) & (v[:, 1] < J['pelvis'][0][1] + .8) & (v[:, 1] > ankle + o.get('leg', 1.3)) & (arms < .3)); x = np.clip((knee + .6 - v[:, 1]) / 2, 0, 1); u = relax(v + normals(v, g) * (.13 + .16 * x)[:, None], g, 14)
+        g = region((THIGH + CALF + TORSO > .6) & (v[:, 1] < J['pelvis'][0][1] + .8) & (v[:, 1] > ankle + o.get('leg', 1.3)) & (arms < .3)); x = np.clip((knee + .6 - v[:, 1]) / 2, 0, 1); u = relax(v + normals(v, g) * (.13 + o.get('wide', .10) * x)[:, None], g, 14)
         u = u + normals(u, g) * (.05 * np.sin(u[:, 1] * 3.3 + u[:, 2] * 4 + 2 * np.sin(u[:, 1] * 1.4)))[:, None]; sheets.append((u, g, W, far))
     else:
         m = Cloth(); skirt(m, v, J, J['spine_01'][0][1] + .3, ankle + o['dress'], 'ffffff', ease=.26, flare=1.5, folds=9, seg=72, rows=24, long=True); u = np.concatenate(m.v)
@@ -204,13 +204,19 @@ MIX = lambda a, b, c: {'caucasian': a, 'asian': b, 'african': c}
 YOUNG = {'eyes/{}-eye-scale-incr': .45, 'head/head-oval': .3, 'eyes/{}-eye-height2-incr': .25}
 HAIR = lambda count=700, locks=70, long=1.3, **k: dict(count=count, locks=locks, long=long, segs=7, **k)
 CAST = {
-    'you': dict(tall=1.70, rounds=2, body=dict(male=.42, age=0, race=MIX(.4, .34, .26), weight=-.25, muscle=.05), shape={**YOUNG, 'eyes/{}-eye-scale-incr': .6, 'chin/chin-width-decr': .25}, hair=dict(count=3400, locks=190, long=1.35, segs=12, fringe=.1, drift=1.1, fall=.22)),
+    'you': dict(wide=.16, tall=1.70, rounds=2, body=dict(male=.42, age=0, race=MIX(.4, .34, .26), weight=-.25, muscle=.05), shape={**YOUNG, 'eyes/{}-eye-scale-incr': .6, 'chin/chin-width-decr': .25}, hair=dict(count=3400, locks=190, long=1.35, segs=12, fringe=.1, drift=1.1, fall=.22)),
     'tall': dict(tall=1.86, body=dict(male=1, age=.1, race=MIX(.2, .1, .7), weight=-.2, muscle=.3), shape=YOUNG, hair=HAIR(long=.45, fall=.1), leg=.9),
     'small': dict(tall=1.58, body=dict(male=0, age=.05, race=MIX(.2, .7, .1), weight=-.2), shape=YOUNG, hair=HAIR(long=3.2, fall=.5, fringe=.6), dress=1.4),
     'broad': dict(tall=1.75, body=dict(male=1, age=.45, race=MIX(.6, .3, .1), weight=.55, muscle=.4), hair=HAIR(long=.7), sleeve=.8),
     'child': dict(tall=1.22, body=dict(male=.5, age=-.72, race=MIX(.4, .3, .3)), hair=HAIR(long=1.1, drift=1), hem=.6),
     'old': dict(tall=1.63, body=dict(male=.4, age=.95, race=MIX(.4, .4, .2), weight=-.1), hair=HAIR(long=2.2, fringe=.6, fall=.45), dress=.7, sleeve=.85),
     'strong': dict(tall=1.73, body=dict(male=0, age=.15, race=MIX(.4, .1, .5), weight=.2, muscle=.5), shape=YOUNG, hair=HAIR(long=1.8, drift=1.2, fall=.2), leg=.6),
+    'lanky': dict(tall=1.90, body=dict(male=.9, age=-.05, race=MIX(.5, .4, .1), weight=-.75, muscle=-.2), shape=YOUNG, hair=HAIR(long=.9, fall=.2), leg=.5, sleeve=.9, hem=.2),
+    'round': dict(tall=1.66, body=dict(male=.85, age=.4, race=MIX(.5, .2, .3), weight=1.0, muscle=-.1), hair=HAIR(long=.5, fall=.15), sleeve=-.3, hem=.5, leg=.9),
+    'teen': dict(tall=1.50, body=dict(male=.7, age=-.4, race=MIX(.3, .2, .5), weight=-.3), shape=YOUNG, hair=HAIR(long=.8, fall=.05, drift=.9), leg=3.3, sleeve=-.45, hem=.35, wide=.22),
+    'gown': dict(tall=1.76, body=dict(male=0, age=.25, race=MIX(.3, .1, .6), weight=-.1), shape=YOUNG, hair=HAIR(long=3.9, fall=.6, fringe=.7), dress=.35, sleeve=.95),
+    'scout': dict(tall=1.67, body=dict(male=0, age=0, race=MIX(.7, .2, .1), weight=-.3, muscle=.35), shape=YOUNG, hair=HAIR(long=2.6, fall=.45, fringe=.5), leg=2.9, sleeve=-.4, hem=.15, wide=.05),
+    'giant': dict(tall=1.97, body=dict(male=1, age=.3, race=MIX(.3, .4, .3), weight=.45, muscle=.85), hair=HAIR(long=.35, fall=.1), sleeve=-.5, leg=.4, wide=.16),
 }
 
 pack = Pack(); pack.meta = dict(bones=BONES, morphs=list(MORPHS), people={})
