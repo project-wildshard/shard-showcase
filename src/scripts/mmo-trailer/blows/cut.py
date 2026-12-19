@@ -9,7 +9,7 @@ lands on the last beat line inside it; the body changes a little before its firs
 beat, in the air with the weapon raised: the one who springs up is cut to the
 next, who comes down. For a few frames round the change the body is the spirit's light (the same play's own light layer).
 """
-import json, os, subprocess, sys
+import argparse, json, os, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image, ImageDraw
 
@@ -67,8 +67,11 @@ def table(cuts):
 
 
 def main():
+    ap = argparse.ArgumentParser(description='Draws the 360 frames, blows.mp4 and board.jpg over the old ones.')
+    ap.add_argument('--table', action='store_true', help='print the frames of each blow and draw nothing')
+    args = ap.parse_args()
     rows, cuts = plan()
-    if '--table' in sys.argv: return table(cuts)
+    if args.table: return table(cuts)
     missing = [f'{z}/{t:05d}' for _, z, t, _, _ in rows if not os.path.exists(f'{TAKES}/{z}/played/{t:05d}.jpg')]
     if missing: sys.exit(f'{len(missing)} recorded frames are missing, first {missing[0]}: run record.mjs; nothing drawn')
     os.makedirs(OUT, exist_ok=True)
