@@ -340,7 +340,7 @@ function courtBrocade(){
 // Court duelist's doublet: shaped velvet and silver clasp work,
 // contrasting with the field kit's blue-gray tournament fittings.
 export function fitMirrorCourt(slot,{spine,b,L,arms,legs,kit,pattern,clothFrames},{surface,strip,ball,material,fit,loft,row,follow}){
- const courier=b===BODIES.Liora&&slot==='robe';
+ const courier=(b===BODIES.Liora||b.humanoitCourier===true)&&slot==='robe';
  const velvet=finish(courier?0x302c3a:0x362a43,'velvet'),facing=courtBrocade();
  const silk=finish(0x44354c,'silk'),silver=finish(0xb1aeb8,'forged'),dark=finish(0x2a2730,'hide');
  const thread=material(0xab97af,.92),nickel=material(0xaab6b6,.47,.57);

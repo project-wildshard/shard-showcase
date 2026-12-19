@@ -1,0 +1,1 @@
+Humanoit MIT-licensed source, pinned to 29ef3b4d429ff6211194d36fe369158e784d0e1c. From azakhary/humanoit src/head/fairing.js, src/head/smoothing.js (surface only), and src/math/mesh.js. Imports adapted; surface counts the supplied mesh rather than a fixed topology. No upstream models, textures, or data used. See LICENSE.

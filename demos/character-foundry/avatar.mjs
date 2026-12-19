@@ -1,3 +1,4 @@
+import { foundryFaceFairing, foundryHumanoitStudy } from './humanoit-study.mjs';
 import {EVENRILL,evenrillRim,fitEvenrill} from './liora-evenrill.mjs';
 import {BONEWAKE,fitBonewake} from './liora-bonewake.mjs';
 import {MERLOT_POCKET,merlotTwill,fitMerlotPocket} from './merlot-pocket.mjs';
@@ -957,6 +958,7 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes,bodyKind,crossfallStudy=
 
  }
  // Liora's mouth and midface are reconstructed together below.
+ if(liora&&foundryHumanoitStudy)points=foundryFaceFairing(points,referenceIndices);
  if(faceUv.length!==points.length)throw new Error('Face topology does not match material coordinates');
  const patch=lark?cutLarkMidface(points,referenceHead,referenceIndices):liora?lioraPatch(points,referenceHead,referenceIndices):null;
  if(patch)points=patch.positions;
@@ -1886,7 +1888,7 @@ function fittedBaseTop(spine,b,L,fabric){
  }
 }
 export function buildAvatar(options,catalog,classes){
- const {body='Orin',face='Oval',hair='Crop',facialHair='Clean-shaven',eyes='Natural',tone=3,hue=0,kit={}}=options,b=BODIES[body]??BODIES.Orin,L=b.height/1.8;
+ const {body='Orin',face='Oval',hair='Crop',facialHair='Clean-shaven',eyes='Natural',tone=3,hue=0,kit={}}=options,baseBody=BODIES[body]??BODIES.Orin,b=body==='Liora'&&foundryHumanoitStudy?{...baseBody,humanoitCourier:true,shoulder:.175,chest:.185,hip:.190,waist:.118,depth:1.041,legReach:1.060}:baseBody,L=b.height/1.8;
  const stratosFace=face==='Lark'||kit.robe==='storm-lancer-loomfall-sleeveless';
  const legReach=b.legReach??1;
  const root=new T.Group(), pelvis=group(root,'pelvis',0,.93*L,0), spine=group(pelvis,'spine',0,.015*L,0);
