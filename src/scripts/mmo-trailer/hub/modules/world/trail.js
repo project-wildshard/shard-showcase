@@ -1,9 +1,11 @@
 // What a hero leaves on the drawn road, where no game draws it for him: his
 // shadow (solids that only the shadow maps see) and the dust behind him.
-// options of `world`: trail: { dust: [colour, colour], every: puffs a frame }
+// options of `world`: trail: { dust: [colour, colour], every: puffs a frame,
+// more: [[frame, times], ...] (how thick it is) }
 import * as THREE from 'three';
 import { json } from '../grid/files.js';
 import { cell, lerp, smooth } from '../../core/rng.js';
+import { line } from '../spirit/motion.js';
 
 const LIFE = 26;
 
@@ -37,7 +39,7 @@ export async function trail(root, ctx) {
     const now = Math.floor(f); let k = 0;
     for (let j = 0; j < LIFE; j++) for (let e = 0; e < o.every; e++, k++) {
       const born = now - j + cell(now - j, e + 3), age = f - born; if (age <= 0 || age >= LIFE || born < 0) { look.setX(k, 0); continue; }
-      const w = feet(born), id = now - j, t = age / LIFE, on = smooth(4, 12, born) * (1 - 0.6 * smooth(to - 2, to + 12, w[2])) * (born > C.frame ? 0.7 : 1), r1 = cell(id, e + 20) - 0.5, r2 = cell(id, e + 40), r3 = cell(id, e + 60), heavy = born < C.frame ? 1 : 0.85;
+      const w = feet(born), id = now - j, t = age / LIFE, on = smooth(4, 12, born) * (1 - 0.6 * smooth(to - 2, to + 12, w[2])) * (born > C.frame ? 0.7 : 1) * line(o.more ?? [[0, 1]], born), r1 = cell(id, e + 20) - 0.5, r2 = cell(id, e + 40), r3 = cell(id, e + 60), heavy = born < C.frame ? 1 : 0.85;
       at.setXYZW(k, w[0] + r1 * (0.7 + 3.4 * Math.sqrt(t)) + 1.1 * t, w[1] + 0.08 + (0.25 + 1.1 * r2) * Math.sqrt(t) * heavy, w[2] + (r3 - 0.5) * 0.7 + 1.8 * (1 - (1 - t) ** 2), (0.1 + 0.85 * Math.sqrt(t) * (0.5 + r3)) * heavy);
       look.setXYZW(k, on * 0.26 * smooth(0, 0.06, t) * (1 - t) ** 1.5 * (0.5 + r2), smooth(0.25, 0.75, (w[2] - from) / (to - from)), cell(id, e + 80), 0);
     }

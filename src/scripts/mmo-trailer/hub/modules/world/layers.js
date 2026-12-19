@@ -5,6 +5,8 @@
 // lens's motion blur, the hub's air, and a place in depth among the others. A
 // hero goes with the lens, so he is read straight and stays sharp.
 import * as THREE from 'three';
+import { line } from '../spirit/motion.js';
+import { lines } from './wipe.js';
 import { json, reel, texture } from '../grid/files.js';
 import { bite, HALF, ZONES } from '../grid/zones.js';
 
@@ -32,7 +34,7 @@ void main(){ ivec2 p=ivec2(gl_FragCoord.xy); float a=cov(p), raw=a;
 const PANE = /* glsl */ `
 #include <common>
 #include <hub_pars>
-uniform sampler2D tCol,tFar,tEdge; uniform mat4 uFlownVP,uFlownWorld,projectionMatrixP,viewMatrixP; uniform vec2 uFlownTan; uniform vec3 uCentre,uLightCol,uHeart; uniform float uRim; uniform vec4 uWear; uniform float uDice,uHero,uLight,uThin,uFeet,uRise,uGhost; uniform vec4 uLeaf;
+uniform sampler2D tCol,tFar,tEdge; uniform mat4 uFlownVP,uFlownWorld,projectionMatrixP,viewMatrixP; uniform vec2 uFlownTan; uniform vec3 uCentre,uLightCol,uHeart; uniform float uRim; uniform vec4 uWear; uniform vec2 uSpan; uniform float uFill; uniform float uDice,uHero,uLight,uThin,uFeet,uRise,uGhost; uniform vec4 uLeaf;
 float far(vec2 uv){ return texelFetch(tFar,clamp(ivec2(uv*vec2(${W}.,${H}.)),ivec2(0),ivec2(${W - 1},${H - 1})),0).r; }
 vec3 flown(vec2 uv,float d){ return (uFlownWorld*vec4((uv*2.-1.)*uFlownTan*d,-d,1.)).xyz; }
 vec3 ray,fwd;
@@ -54,6 +56,7 @@ void main(){
     c.a*=mix(1.,mix(1.,smoothstep(.03,.2,hi),none)*mix(smoothstep(.1,.3,hi),1.,smoothstep(40.,55.,length(q-vec2(200.,165.)))),low); }
   if(uHero<.5) c.a*=smoothstep(-110.,-60.,wp.y); // deep land goes down into the cloud
   float roll=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))+uDice); if(c.a*(1.-uThin)<=roll) discard;
+  float tall=wp.y-uFeet+(roll-.5)*.16; if(uHero>.5&&(tall<uSpan.x||tall>uSpan.y)) discard; // what the next body has taken over
   vec4 clip=projectionMatrixP*(viewMatrixP*vec4(wp,1.)); gl_FragDepth=clamp(clip.z/clip.w*.5+.5,0.,1.);
   if(uHubPass==2){ gl_FragColor=vec4(d,0.,0.,1.); return; } if(uHubPass!=0){ gl_FragColor=hubPassOut(1.); return; }
   vec3 col=c.rgb;
@@ -64,7 +67,8 @@ void main(){
     float l=dot(col,vec3(.3,.59,.11)), in1=0.; for(int k=0;k<8;k++){ float a=float(k)*.785; in1+=texture2D(tCol,uv+vec2(cos(a),sin(a)*1.78)*.0045).a; } float edge=1.-in1/8.;
     float heart=length((wp-uHeart)*vec3(1.,.9,1.)); vec3 blue=mix(vec3(.10,.30,.80),vec3(.34,.44,.95),smoothstep(0.,1.6,wp.y-uFeet)), own=blue*(.30+1.2*pow(l,.6))+uLightCol*1.1*exp(-heart*heart*5.)+uLightCol*.35*exp(-heart*heart*1.1)+vec3(.45,.65,1.)*edge*.9;
     col=mix(col,own,light1); if(roll>mix(1.,.62+.5*exp(-heart*heart*2.)+.25*edge,light1)) discard; }
-  else if(uHero<.5) col*=mix(1.,hubCloudShade(wp.xz),.7);
+  if(uHero>.5){ float h=wp.y-uFeet, a=(h-uSpan.x)/.07, b=(h-uSpan.y)/.07; col+=vec3(.45,.65,1.)*.8*(exp(-a*a)+exp(-b*b)); col*=1.+uFill*(.3+.9*smoothstep(1.7,2.2,h)); }
+  else col*=mix(1.,hubCloudShade(wp.xz),.7);
   gl_FragColor=vec4(hubHaze(col,wp),1.); }`;
 
 /** the bites of all four sides as a strip for the shader: rows n, e, s, w along x or z */
@@ -87,7 +91,7 @@ export async function layer(root, ctx, finish, o) {
   const bites = !o.hero && ctx.options.bites !== false;
   const v = {
     tCol: { value: target.textures[0] }, tFar: { value: far }, tEdge: { value: bites ? edges(i, o.land) : null }, uFlownVP: { value: new THREE.Matrix4() }, uFlownWorld: { value: new THREE.Matrix4() }, uFlownTan: { value: new THREE.Vector2() },
-    uCentre: { value: new THREE.Vector3(Z.centre[0], 0, Z.centre[1]) }, uWear: { value: new THREE.Vector4(bites ? Z.worn : 0, Z.stand ?? 1e4, ctx.options.bitten?.[zone] ?? 1, Z.black && !o.hero ? Z.black : 1e4) }, uDice: { value: 0 }, uHero: { value: o.hero ? 1 : 0 }, uLight: { value: 0 }, uThin: { value: 0 }, uGhost: { value: Z.ghost ? 1 : 0 }, uLeaf: { value: new THREE.Vector4(...(Z.leaf ?? [0, 0, 0, 0])) }, uHeart: { value: new THREE.Vector3() }, uFeet: { value: 0 }, uRise: { value: -1 }, uRim: { value: ctx.options.rim ?? 0.07 }, uLightCol: { value: new THREE.Vector3(...(C.tint ?? [1.15, 0.82, 0.5])) },
+    uCentre: { value: new THREE.Vector3(Z.centre[0], 0, Z.centre[1]) }, uWear: { value: new THREE.Vector4(bites ? Z.worn : 0, Z.stand ?? 1e4, ctx.options.bitten?.[zone] ?? 1, Z.black && !o.hero ? Z.black : 1e4) }, uDice: { value: 0 }, uHero: { value: o.hero ? 1 : 0 }, uLight: { value: 0 }, uThin: { value: 0 }, uGhost: { value: Z.ghost ? 1 : 0 }, uLeaf: { value: new THREE.Vector4(...(Z.leaf ?? [0, 0, 0, 0])) }, uHeart: { value: new THREE.Vector3() }, uSpan: { value: new THREE.Vector2(-1e4, 1e4) }, uFill: { value: 0 }, uFeet: { value: 0 }, uRise: { value: -1 }, uRim: { value: ctx.options.rim ?? 0.07 }, uLightCol: { value: new THREE.Vector3(...(C.tint ?? [1.15, 0.82, 0.5])) },
     projectionMatrixP: { value: new THREE.Matrix4() }, viewMatrixP: { value: new THREE.Matrix4() },
   };
   const mat = new THREE.ShaderMaterial({ uniforms: v, vertexShader: quad, fragmentShader: PANE });
@@ -102,9 +106,9 @@ export async function layer(root, ctx, finish, o) {
     const c = cam0.frames[n], wide = o.hero ? 1 : cam0.over ?? 1, angle = Math.atan(Math.tan(c.fov * Math.PI / 360) * wide) * 360 / Math.PI; cam.fov = angle; cam.updateProjectionMatrix(); cam.position.set(...c.p); cam.quaternion.set(...c.q); cam.updateMatrixWorld(true);
     v.uFlownVP.value.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); v.uFlownWorld.value.copy(cam.matrixWorld); const t = Math.tan(angle * Math.PI / 360); v.uFlownTan.value.set(t * FILM[0] / FILM[1], t);
     if (o.hero) { // he goes over into light before the change; after it the next one comes out of it, his own colours from the ground up
-      const k = n - C.frame, first = o.range[1] <= C.frame + 20, u1 = (a, b) => Math.max(0, Math.min(1, (k - a) / (b - a)));
-      const at = feet[n] ?? [0, 0, 0]; v.uFeet.value = at[1]; v.uHeart.value.set(at[0], at[1] + (first ? 1.25 : 1.75), at[2] + (first ? 0.1 : 0)); if (first) { v.uLight.value = u1(-5, -1); v.uRise.value = -1; v.uThin.value = u1(-1, 2); } else { v.uLight.value = 1 - u1(13, 15); v.uRise.value = -0.2 + 1.4 * u1(6, 14); v.uThin.value = 1 - u1(4, 8); }
-      if (v.uThin.value >= 1) mesh.visible = false;
+      const k = n - C.frame, first = o.range[1] <= C.frame + 20;
+      const at = feet[n] ?? [0, 0, 0]; v.uFeet.value = at[1]; v.uHeart.value.set(at[0], at[1] + (first ? 1.25 : 1.75), at[2] + (first ? 0.1 : 0)); const now = lines(k); v.uFill.value = line(ctx.options.fill?.[zone] ?? [[0, 0]], n); if (first) { v.uLight.value = now.lit; v.uRise.value = -1; v.uSpan.value.set(now.one > 0 ? now.one : -1e4, 1e4); } else { v.uLight.value = now.own < 1 ? 1 : 0; v.uRise.value = -0.2 + 1.4 * now.own; v.uSpan.value.set(-1e4, now.two < 4 ? now.two : 1e4); }
+      if (v.uSpan.value.x > 2.6 || v.uSpan.value.y < 0) mesh.visible = false;
     }
     const r = ctx.renderer, was = r.getRenderTarget(); r.setRenderTarget(target); r.render(studio, flat); r.setRenderTarget(was);
   };

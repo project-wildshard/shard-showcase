@@ -5,10 +5,11 @@
 // options: sheet (../../../world/sheets), layers (the recordings' folder),
 // grades: { zone: { gain, gamma, sat, tint } }, sky: [[frame, 0..1], ...]
 // (0: the first world's, 1: the second's), air: { density, ... } (air.js),
+// fill: { zone: [[frame, 0..1], ...] } (light from the lens on a hero, most on his face),
 // border: {...} (border.js), trail: {...} (trail.js),
 // bitten: { zone: 0..1 } (how much of the bites in ../grid/zones.js its land takes)
 import { finisher } from '../grid/finish.js';
-import { ground } from '../grid/files.js';
+import { ground, json } from '../grid/files.js';
 import { ZONES } from '../grid/zones.js';
 import { sea } from '../grid/sea.js';
 import * as THREE from 'three';
@@ -18,6 +19,7 @@ import { air } from './air.js';
 import { border } from './border.js';
 import { layer } from './layers.js';
 import { trail } from './trail.js';
+import { figure, lines } from './wipe.js';
 
 export default {
   async build(root, ctx) {
@@ -31,7 +33,8 @@ export default {
     live.push(border(root, ctx), await trail(root, ctx));
     if (o.spirit !== false) { // the one who goes over: the spirit, in full run, between the two bodies
       const g = new THREE.Group(), own = { ...ctx, options: { size: 1.06, loop: 25, glance: [[0, 0]], face: { smile: 0.3 }, ...o.spirit } }; root.add(g); await runner.build(g, own);
-      const C = S.change; live.push((f) => { g.visible = f > C.frame - 2.5 && f < C.frame + 8.5; if (g.visible) runner.update(f, own); });
+      const C = S.change, show = figure(g), { walk } = await json(`${o.layers}/camera.json`);
+      live.push((f) => { const n = Math.round(f), l = lines(n - C.frame), y = walk[n < C.frame ? 0 : 1][n]?.[1] ?? 0; g.visible = l.one > 0 && l.two < 2.9; show(l.two > 0 ? y + l.two : -1e4, l.one < 2.4 ? y + l.one : 1e4); if (g.visible) runner.update(f, own); });
     }
     o.live = live;
   },
