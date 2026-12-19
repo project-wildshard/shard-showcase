@@ -43,6 +43,9 @@ function recorder() {
   return swap(t, "for (const k of ['mask', 'seen',", "for (const k of ['mask', 'seen', 'depth',");
 }
 
+// zones.json: road, how high the room's road level is; swaps, changes to its shaders [pattern, text]. Sky Reach: the
+// storm round its last island is gone, as it is in the game once its captain is beaten (thin cloud has no depth to keep)
+
 /** was this recorded with the lens asked for now? a path that has changed is flown again */
 const sameLens = (a, b) => a.length === b.length && a.every((c, i) => Math.abs(c.fov - b[i].fov) < 1e-3 && c.p.every((v, k) => Math.abs(v - b[i].p[k]) < 0.01) && c.q.every((v, k) => Math.abs(v - b[i].q[k]) < 1e-4));
 
@@ -51,7 +54,7 @@ export async function fly(zone, frames, { out, session, every = 1 }) {
   const adapter = new Function('window', src(join(kit, 'adapter.js')) + '\n;return window.MEDIA_ADAPTER;')({}), rooms = src(join(LAYERS, 'page/rooms.js')), node = {};
   new Function('window', rooms)(node);
   const cfg = node.MMO_ZONES[zone], Z = ZONES[zone];
-  const init = `window.__MEDIA_OPTS = ${JSON.stringify(adapter.init || {})};\n${src(join(kit, 'init.js'))}\nwindow.__MMO_SWAPS = ${cfg.takes.fly.swaps ? `(${cfg.takes.fly.swaps})()` : '[]'};\nwindow.__MMO_NORMAL = ${JSON.stringify(cfg.normal ?? {})};\n${hook()}`;
+  const init = `window.__MEDIA_OPTS = ${JSON.stringify(adapter.init || {})};\n${src(join(kit, 'init.js'))}\nwindow.__MMO_SWAPS = [...${cfg.takes.fly.swaps ? `(${cfg.takes.fly.swaps})()` : '[]'}, ...${JSON.stringify(Z.swaps ?? [])}.map(([a, b]) => [new RegExp(a, 'g'), b])];\nwindow.__MMO_NORMAL = ${JSON.stringify(cfg.normal ?? {})};\n${hook()}`;
   const offset = r.origin.map((v, i) => v - r.centre[i] + (i === 1 ? Z.road : 0)); // village metres + offset = the room's own
   mkdirSync(out, { recursive: true });
   for (const l of readdirSync(out)) rmSync(join(out, l), { recursive: true, force: true });

@@ -2,8 +2,10 @@
 // options: take (the folder of recorded layers), relief: true (stand-ins from
 // the top views, to find a path), zones: [names], stones: true (it starts on
 // the elder's table), trails: true, birds: [flocks], door: [from, to]
-// (the first border's light comes up), dawn: [how much, sun],
+// (the first border's light comes up), wake: {...} (./wake.js), dawn: [how
+// much, sun], shadows: [depth, m/s, last frame] (of clouds, drifting),
 // sea: {...}, or false for any of rims, sea
+import { hub } from '../../core/chunks.js';
 import { birds } from './birds.js';
 import { door } from './door.js';
 import { finisher } from './finish.js';
@@ -14,6 +16,7 @@ import { rims } from './rim.js';
 import { sea } from './sea.js';
 import { stones } from './stones.js';
 import { trails } from './trails.js';
+import { wake } from './wake.js';
 import { ZONES } from './zones.js';
 
 export default {
@@ -27,6 +30,9 @@ export default {
     if (o.rims !== false) rims(root, ctx, lands);
     if (o.birds) live.push(birds(root, ctx, o.birds));
     if (o.door) live.push(door(root, ctx, o.door));
+    if (o.wake) live.push(wake(root, ctx, o.wake));
+    // they end where the village's own shots have them
+    if (o.shadows) { const v = hub.uCloudShade.value, [deep, speed, last] = o.shadows, x = v.z; live.push((f) => { v.x = deep; v.z = x + (last - f) / 30 * speed * v.y; }); }
     if (o.trails) live.push(trails(root, ctx, lands));
     if (o.stones) live.push(await stones(root, ctx, finish, o.take));
     o.live = live;

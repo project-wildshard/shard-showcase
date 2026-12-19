@@ -9,7 +9,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/../../../.."
 shot=${1:?grid, card or top}; again=${2:-}
-code=src/scripts/mmo-trailer; tmp=tmp/mmo-trailer/mt3; layers=$tmp/layers; session=mt3-hub
+code=src/scripts/mmo-trailer; tmp=tmp/mmo-trailer/mt3; layers=$tmp/layers; session=${MT3_SESSION:-mt3-hub}
 mkdir -p "$tmp"
 
 node $code/grid/record.mjs top all
@@ -20,8 +20,10 @@ if [ "$shot" = top ]; then
 fi
 node $code/grid/camera.mjs "$shot" "$tmp/$shot.json"
 if [ "$again" = --record ]; then node $code/grid/record.mjs "$tmp/$shot.json" all --again; else node $code/grid/record.mjs "$tmp/$shot.json" all; fi
-if [ "$shot" = grid ] && { [ "$again" = --record ] || [ ! -f "$layers/grid/table/00205.jpg" ]; }; then
+# the elder's table is seen by the same lens, so a new path needs new pictures of it too
+if [ "$shot" = grid ] && { [ "$again" = --record ] || ! cmp -s "$tmp/grid.json" "$layers/grid/table.json"; }; then
   node $code/hub/render.mjs grid-table --frames 125-205 --out "$layers/grid/table" --session $session
+  cp "$tmp/grid.json" "$layers/grid/table.json"
 fi
 node $code/hub/render.mjs "$shot" --out "tmp/mmo-trailer/shots/$shot" --session $session
 ffmpeg -v error -y -framerate 30 -i "tmp/mmo-trailer/shots/$shot/%05d.jpg" -c:v libx264 -crf 14 -preset slow -pix_fmt yuv420p -movflags +faststart "$tmp/$shot.mp4"

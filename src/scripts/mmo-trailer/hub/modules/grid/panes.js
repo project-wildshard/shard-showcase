@@ -5,6 +5,7 @@
 import * as THREE from 'three';
 import { hub } from '../../core/chunks.js';
 import { json, reel, texture } from './files.js';
+import { GLINT, waves } from './wake.js';
 import { bite, HALF, ZONES } from './zones.js';
 
 const W = 1920, H = 1080;
@@ -32,7 +33,7 @@ void main(){ ivec2 p=ivec2(gl_FragCoord.xy); float a=cov(p), raw=a;
 const PANE = /* glsl */ `
 #include <common>
 #include <hub_pars>
-uniform sampler2D tCol,tFar,tEdge; uniform mat4 uFlownVP; uniform mat4 uFlownWorld; uniform vec2 uFlownTan; uniform vec3 uCentre; uniform vec4 uWear; uniform float uDice,uGhost; uniform vec4 uDawn,uLeaf;
+uniform sampler2D tCol,tFar,tEdge; uniform mat4 uFlownVP; uniform mat4 uFlownWorld; uniform vec2 uFlownTan; uniform vec3 uCentre; uniform vec4 uWear; uniform float uDice,uGhost; uniform vec4 uDawn,uLeaf; ${GLINT}
 float far(vec2 uv){ return texelFetch(tFar,clamp(ivec2(uv*vec2(${W}.,${H}.)),ivec2(0),ivec2(${W - 1},${H - 1})),0).r; }
 vec3 flown(vec2 uv,float d){ return (uFlownWorld*vec4((uv*2.-1.)*uFlownTan*d,-d,1.)).xyz; }
 void main(){
@@ -48,7 +49,7 @@ void main(){
   // the edge, bitten: the cliff under it stands on the same line
   if(uWear.x>0.&&wp.y<uWear.y){ vec4 b=vec4(texture2D(tEdge,vec2(q.x/500.+.5,.125)).r,texture2D(tEdge,vec2(q.y/500.+.5,.375)).r,texture2D(tEdge,vec2(q.x/500.+.5,.625)).r,texture2D(tEdge,vec2(q.y/500.+.5,.875)).r);
     if(min(min(q.y+250.-b.x,250.-q.x-b.y),min(250.-q.y-b.z,q.x+250.-b.w))<0.) discard; }
-  if(wp.y>uWear.z&&max(c.r,max(c.g,c.b))<.075) discard; // covered, yet nothing was drawn there
+  if(wp.y>uWear.z&&max(c.r,max(c.g,c.b))<.006) discard; // covered, yet nothing was drawn there
   if(uGhost>0.&&wp.y>48.&&q.x>170.&&max(c.r,max(c.g,c.b))<.06) discard; // what is left of it round the cranes
   c.a*=smoothstep(-72.,-40.,wp.y); // deep land goes down into the cloud, and leaves no line at the square's edge
   float roll=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))+uDice); if(c.a<=roll) discard;
@@ -58,7 +59,7 @@ void main(){
   // needles the room draws bone-pale from outside, made for a lens under the trees: back to their green
   if(uLeaf.w>0.){ float hi=max(col.r,max(col.g,col.b)), l=dot(col,vec3(.3,.59,.11)), grey=1.-(hi-min(col.r,min(col.g,col.b)))/max(hi,1e-4); col=mix(col,l*uLeaf.rgb,smoothstep(.22,.5,grey)*smoothstep(.08,.22,l)*smoothstep(uLeaf.w,uLeaf.w+14.,wp.y)); }
   if(uDawn.x>0.){ vec3 n=normalize(cross(dFdx(wp),dFdy(wp))); if(dot(n,uHubEye-wp)<0.) n=-n; float s=max(dot(n,uSunDir),0.); col=mix(col,col*(vec3(.30,.36,.55)+uSunCol*uDawn.y*s),uDawn.x); }
-  gl_FragColor=vec4(hubHaze(col*mix(1.,hubCloudShade(wp.xz),.7),wp),1.); }`;
+  gl_FragColor=vec4(hubHaze(glint(col*mix(1.,hubCloudShade(wp.xz),.8),q),wp),1.); }`;
 
 /** the bites of all four sides as a strip for the shader: rows n, e, s, w along x or z */
 function edges(i, land) {
@@ -79,6 +80,7 @@ export async function pane(root, ctx, Z, finish, take, land) {
   const v = {
     tCol: { value: target.textures[0] }, tFar: { value: far }, tEdge: { value: edges(i, land) }, uFlownVP: { value: new THREE.Matrix4() }, uFlownWorld: { value: new THREE.Matrix4() }, uFlownTan: { value: new THREE.Vector2() },
     uCentre: { value: new THREE.Vector3(Z.centre[0], 0, Z.centre[1]) }, uWear: { value: new THREE.Vector4(Z.worn, Z.stand ?? 1e4, Z.black ?? 1e4, 0) }, uDice: { value: 0 }, uGhost: { value: Z.ghost ? 1 : 0 }, uLeaf: { value: new THREE.Vector4(...(Z.leaf ?? [0, 0, 0, 0])) }, uDawn: { value: new THREE.Vector4(...(ctx.options.dawn ?? [0, 0]), 0, 0) },
+    uWaveCol: { value: waves[Z.zone].colour }, uWave: { value: waves[Z.zone].at },
     projectionMatrixP: { value: new THREE.Matrix4() }, viewMatrixP: { value: new THREE.Matrix4() },
   };
   const mat = new THREE.ShaderMaterial({ uniforms: v, vertexShader: quad, fragmentShader: PANE.replace('uniform float uDice,uGhost;', 'uniform float uDice,uGhost; uniform mat4 projectionMatrixP,viewMatrixP;') });

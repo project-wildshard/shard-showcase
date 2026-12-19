@@ -31,15 +31,33 @@ export function orbit(count, { x, y, z, dist, tilt, from, fov, r = 9 }) {
   });
 }
 
-/** 30.6-42.0 s: down from the stones' own view, round to the south-west, then in over the village to its north road */
+/** the same orbit, its keys given as places: frame, where the lens is, what it looks at, fov */
+function through(count, keys, r) {
+  const o = { dist: [], tilt: [], from: [], x: [], y: [], z: [], fov: [] };
+  for (const [f, p, at, fov] of keys) {
+    const v = new Vector3(...p).sub(new Vector3(...at)), d = v.length();
+    o.dist.push([f, d]); o.tilt.push([f, Math.asin(v.y / d) / D]); o.from.push([f, (Math.atan2(v.x, -v.z) / D + 360) % 360]); o.x.push([f, at[0]]); o.y.push([f, at[1]]); o.z.push([f, at[2]]); o.fov.push([f, fov]);
+  }
+  return orbit(count, { ...o, r });
+}
+/** 30.6-42.0 s: down from the stones' own view, east past the volcano, low along the cloud's edge, then in over the village to its north road */
 // the first frame is the last lens of the elder's shot (tmp/mmo-trailer/mt6/elder.camera.json), from the table to the land
-export const grid = () => orbit(342, {
-  dist: [[0, 3582], [30, 3440], [78, 2760], [132, 2160], [222, 1940], [270, 800], [300, 440], [341, 190]],
-  tilt: [[0, 72.77], [30, 71.5], [78, 55], [132, 38], [222, 31], [270, 25], [300, 19], [341, 10]],
-  from: [[0, 179.43], [30, 181], [78, 193], [132, 211], [222, 205], [300, 202], [341, 187]],
-  x: [[0, 0], [132, 0], [341, 0]], y: [[0, 0], [132, 0], [222, 0], [341, 4]], z: [[0, 26], [78, 75], [132, 250], [222, 235], [270, 0], [300, -90], [341, -190]],
-  fov: [[0, 34.05], [30, 34.05], [78, 40], [132, 47], [222, 47], [341, 50]],
-});
+export const grid = () => through(342, [
+  [0, [11, 3422, 1087], [0, 0, 26], 34.05],
+  [30, [10, 3262, 1140], [0, 0, 40], 34.05],
+  [66, [230, 2060, 1500], [0, 0, 105], 40],
+  [94, [680, 1180, 1480], [40, 0, 235], 48],
+  [118, [920, 790, 1370], [90, 0, 300], 50],
+  [144, [930, 520, 1200], [70, 0, 250], 50],
+  [168, [740, 395, 1140], [10, 0, 170], 50],
+  [192, [430, 335, 1150], [-50, 0, 110], 50],
+  [216, [90, 325, 1110], [-60, 0, 50], 50],
+  [240, [-230, 360, 960], [-20, 0, 10], 50],
+  [264, [-310, 365, 725], [0, 0, 0], 50],
+  [285, [-215, 226, 459], [0, 0, -50], 50],
+  [300, [-155, 146, 296], [0, 0, -90], 50],
+  [341, [-23, 37, -4], [0, 4, -190], 50],
+], 9);
 /** 84.0-90.0 s: the whole grid, all but still */
 export const card = () => orbit(180, {
   dist: [[0, 2300], [179, 2420]], tilt: [[0, 33], [179, 35]], from: [[0, 197], [179, 192]], x: [[0, 10]].concat([[179, 5]]), y: [[0, 0], [179, 0]], z: [[0, 20], [179, 20]], fov: [[0, 47], [179, 47]],
