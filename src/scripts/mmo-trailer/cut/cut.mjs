@@ -1,7 +1,7 @@
 // The MMO trailer's cutter: timeline.json and edit.json in, the 90.0 s film out (1920x1080, 30 fps).
 //
 //   node src/scripts/mmo-trailer/cut/cut.mjs [--only picture,sound,mix,encode]
-//     [--shots border-1,grid]   redraw only these shots (and the frames a border's wall reaches past them)
+//     [--shots gods,grid]       redraw only these shots (and the frames a border's wall reaches past them)
 //     [--still 45,1368]         draw these film frames into <out>/stills, and stop
 //     [--versions voice-a,voice-b,text-only] [--no-captions]
 //     [--kit pine,moss]         render these games' effects again (all of them when there are none yet)

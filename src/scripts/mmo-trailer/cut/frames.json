@@ -1,6 +1,6 @@
 {
- "about": "The frames the sound is hung on, counted from each shot's start (lap: lap frames). Change a number here and run `cut.mjs --only sound,mix`: world.py places every effect from this table, score.py leans on a few, and check.py measures that each is heard where it says. `late` names what is still a guess.",
- "late": ["border-1, lap and breath: the run is being made anew, these are the old frames"],
+ "about": "The frames the sound is hung on, counted from each shot's start. Change a number here and run `cut.mjs --only sound,mix`: world.py places every effect from this table, score.py leans on a few, and check.py measures that each is heard where it says. `late` names what is still a guess.",
+ "late": ["world-village-pine, world-sky-driftwood and world-nalati-mossgate: their last frames are not drawn yet"],
  "open": {"crosses": {"face": [0, 8], "back": [12, 30], "rump": [30, 56], "tail": [56, 70]}, "free": 70, "quickens": [73, 84], "hooves": [73.5, 76.5, 78.5, 80, 81, 81.8, 83, 83.6, 84.3, 85.5, 86.1], "passes": 83, "wall": [78, 89]},
  "earth": {"steps": [9, 27, 45, 63, 81]},
  "puddle": {"rainSlows": [30, 43], "ripplesStop": 48, "cracks": [54, 60, 66, 69], "frame": [71, 79], "drop": 90},
@@ -10,19 +10,24 @@
  "elder": {"stones": {"pine": 27, "crate": 36, "dunes": 45, "brass": 54, "sky": 63, "drift": 72, "nalati": 81, "moss": 90, "village": 102}},
  "gods": {"arrive": {"pine": 18, "crate": 27, "moss": 36, "dunes": 45, "nalati": 45, "brass": 54, "drift": 63, "sky": 72}, "shows": 11, "dark": [0, 26], "seams": 45},
  "grid": {"stones": [20, 48], "openUp": 47, "waves": {"crate": 50, "pine": 54, "moss": 57, "dunes": 61, "nalati": 64, "brass": 68, "drift": 71, "sky": 75}, "wide": 72, "column": [82, 98], "beam": [156, 190], "race": [88, 112], "dive": 114, "fastest": 156, "near": [124, 157], "borderLight": [128, 184], "sun": [193, 215], "settle": 203},
- "border-1": {"left": [5, 17, 30, 42, 55, 67, 80, 92, 126, 141, 154, 166, 179], "right": [11, 24, 36, 49, 61, 74, 86, 100, 135, 148, 160, 173], "forms": [66, 101], "full": [74, 90], "slow": [92, 136], "touch": 108, "half": 116, "through": 126, "sparkGone": 142, "sinks": [144, 176]},
- "lap": {
-  "borders": {"crate": [-10, 0, 9], "dunes": [65, 72, 80], "brass": [138, 144, 153], "sky": [207, 216, 221], "drift": [282, 286, 297], "nalati": [350, 359, 367], "moss": [424, 431, 439]},
-  "pineFeet": [5],
-  "drawn": [[10, 23], [81, 94], [154, 167], [215, 225], [290, 299], [370, 381], [448, 453]], "roofs": 50, "carve": [94, 118],
-  "wire": [8, 65], "wireGone": 73, "sand": [78, 139],
-  "brassHooves": [146, 148, 155, 156, 160, 161, 169, 170, 174, 175, 183, 184, 187, 189, 195, 197, 199, 201], "pushOff": 203, "air": [215, 226, 242],
-  "dive": 217, "boardSeen": 240, "boardCaught": 250, "whale": 266, "slow": [270, 305],
-  "seaMeets": 300, "seaCloses": 303, "seaOpens": 343, "mantaClear": 347,
-  "nalatiLands": 372, "nalatiLead": [380, 393, 406, 419], "herd": [356, 436],
-  "boar": [438, 448, 459, 469, 479, 490, 500]
+ "world-village-pine": {
+  "about": "from the 540p draft; asphalt: the side road and the road are one under the feet",
+  "lands": 54, "line": 108, "body": [112, 119], "asphalt": [52, 155], "tilt": [140, 179],
+  "spiritFeet": [53, 57.5, 62, 67, 71.5, 76, 81, 86, 90.5, 95, 100, 104.5, 109, 113.5], "feet": [119, 123, 128, 132.5, 137.5, 142, 147, 151.5, 156, 161, 166, 171, 176]
  },
- "breath": {"boarLast": 9, "stands": 24, "looksUp": [26, 56], "wind": [32, 54], "shies": [44, 53], "shadow": [36, 84], "over": 73},
+ "world-dunes-brasscap": {
+  "about": "from the final frames", "slides": [[0, 42], [59.5, 77]], "hop": [42, 59.5], "gate": 68, "line": 126, "body": [118, 139], "asphalt": [113, 160],
+  "feet": [81, 85, 89, 93, 97, 101, 105, 109, 113, 118, 122], "spiritFeet": [126, 130], "horse": 131,
+  "hooves": [134, 141, 148.5, 156, 178, 186, 193.5, 201, 208.5, 216, 223, 230.5], "pushOff": 164, "bar": 170, "lands": 174, "face": [187, 206]
+ },
+ "world-sky-driftwood": {
+  "about": "from the sheet, the bones of the two paths and a draft", "runs": [2, 6], "leap": 10, "dive": 19, "board": 57, "line": 90, "body": [78, 97], "asphalt": [75, 101], "wet": [137, 146],
+  "feet": [96, 99, 102, 105, 108, 111, 114, 117, 121, 124, 127, 131, 134, 138, 142, 146, 150, 155, 160, 166, 171, 176]
+ },
+ "world-nalati-mossgate": {
+  "about": "from the marks its own paths write, and a draft", "hooves": [0.5, 2.5, 3.5, 6.5, 8.5, 9.5, 11.5, 15.5, 17.5, 18.5, 20.5, 25, 27], "leap": 28, "lands": 44.5, "roadHooves": [46.5, 47.5, 49.5],
+  "line": 54, "body": [49, 66], "asphalt": [38, 60], "spiritFeet": [55, 59], "feet": [64.5, 70, 77.5, 85], "stop": 90, "hill": [99, 146], "rises": [106, 154]
+ },
  "play": {
   "cuts": [0, 36, 90],
   "crate": {"sprint": [0, 6], "fistFalls": 5, "rolls": 7, "fistLands": 11, "dodged": 11, "counter": 15, "swing": 20, "hit": 23, "again": [26, 32]},

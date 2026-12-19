@@ -26,7 +26,10 @@ TIME = json.loads((HERE.parent / 'timeline.json').read_text())
 EDIT = json.loads((HERE / 'edit.json').read_text())
 BEAT = 60 / TIME['bpm']
 FILM = {s['name']: (s['start'] / 30, s['end'] / 30) for s in TIME['shots']}
-HOLES = [(6.6, 7.2), FILM['breath'], (FILM['blows'][1] - .5, FILM['eyes'][0] + .75)]  # the rain stops; the music stops; after the last blow
+RUN = [s for s in FILM if s.startswith('world-')]
+MARKS = json.loads((HERE / 'frames.json').read_text())
+STOP = (FILM[RUN[-1]][0] + MARKS[RUN[-1]]['stop'] / 30, FILM[RUN[-1]][1])  # the dead stop
+HOLES = [(6.6, 7.2), STOP, (FILM['blows'][1] - .5, FILM['eyes'][0] + .75)]  # the rain stops; the music stops; after the last blow
 OCT = [63, 125, 250, 500, 1000, 2000, 4000, 8000]
 
 
@@ -203,15 +206,15 @@ if v.with_suffix('.wav').exists():
                     print(f'      {at:6.2f} s {what}: {"covered" if q is None else f"{q:+.1f}"}')
         if kind != 'effects':
             print('      blows:', ' '.join('-' if q is None else f'{q:+.1f}' for what, _, q in r if what.startswith('blow ')), ' borders:', ' '.join('-' if q is None else f'{q:+.1f}' for what, _, q in r if what.startswith('border ')))
-    s0, s1 = FILM['breath'][0] + .015, FILM['breath'][1] - .01
+    s0, s1 = STOP[0] + .015, STOP[1] - .01
     a, z = int(s0 * SR), int(s1 * SR)
     print(f'   dead stop: music {20 * np.log10(abs(music[a:z]).max() + 1e-9):.0f} dBFS at most, {s0:.2f}-{s1:.2f} s; all of it {level(x[a:z]):.0f} dB against {level(x[a - 3 * SR:a]):.0f} before')
     for kind, y in (('mix', x), ('phone', phone)):  # is the beat there: rises on the half beats against rises between
         f = flux(y)
-        for s, e, what in ((FILM['border-1'][0], FILM['lap'][1], 'run'), (FILM['blows'][0], FILM['blows'][1] - .6, 'blows')):
+        for s, e, what in ((FILM[RUN[0]][0], STOP[0], 'run'), (FILM['blows'][0], FILM['blows'][1] - .6, 'blows')):
             at = lambda o: np.mean([f[int((b + o) * SR / HOP) - 4:int((b + o) * SR / HOP) + 5].max() for b in np.arange(s, e - .3, BEAT)])
             print(f'   beat, {kind}, {what}: {at(0) / np.mean([at(.11), at(.19), at(.41), at(.49)]):.2f} times as strong as between')
-    steps = [at for what, at in events if what in ('footfall', 'hoof', 'footstep in the rain', 'the boar lands')]
+    steps = [at for what, at in events if what in ('footfall', 'hoof', 'footstep in the rain')]
     cut = [world[int(at * SR):int(at * SR) + 4800].mean(1) for at in steps]
     same = []
     for i in range(len(cut)):
@@ -223,7 +226,7 @@ if v.with_suffix('.wav').exists():
     # ---------------------------------------------------------------- what the film asks of its big moments
     def at_(a, b, y=x):
         return level(y[int(a * SR):int(b * SR)])
-    F = json.loads((HERE / 'frames.json').read_text())
+    F = MARKS
     ear = lambda y: np.repeat(sosfilt(butter(4, [380, 9000], 'band', fs=SR, output='sos'), y.mean(1))[:, None], 2, 1)
     small = ear(x)
     print('\n== the big moments, dB')
@@ -235,7 +238,7 @@ if v.with_suffix('.wav').exists():
     print('   blows: hits ', ' '.join(f'{at_(b0 + c, b0 + c + .25):.0f}' for c in cuts), '  the lowest between', ' '.join(f'{v:.0f}' for v in low))
     e0 = FILM['eyes'][0]
     print('   after the last blow, each 0.2 s:', ' '.join(f'{at_(b0 + cuts[-1] + .2 * i, b0 + cuts[-1] + .2 * i + .2):.0f}' for i in range(6)), '  each eye', ' '.join(f'{at_(e0 + v / 30, e0 + v / 30 + .2):.0f}' for v in sorted(set(F['eyes']['opens'].values()))))
-    print(f"   Earth on a phone {at_(*FILM['earth'], small):.0f}, against the village {at_(FILM['walk-in'][0], FILM['elder'][1], small):.0f} and the run {at_(*FILM['lap'], small):.0f}; the whole film {level(small):.0f}")
+    print(f"   Earth on a phone {at_(*FILM['earth'], small):.0f}, against the village {at_(FILM['walk-in'][0], FILM['elder'][1], small):.0f} and the run {at_(FILM[RUN[0]][0], STOP[0], small):.0f}; the whole film {level(small):.0f}")
     h = [at_(i / 10, i / 10 + .1) for i in range(0, 899)]
     flat = sorted((round(float(np.std(h[k * 10:k * 10 + 50])), 1), k) for k in range(0, 85))[:4]
     print('   the flattest five seconds (how far the level moves, from which second):', flat)

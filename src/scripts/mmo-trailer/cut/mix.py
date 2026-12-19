@@ -4,7 +4,7 @@
   mix.py <work folder> <version> [voice folder]     writes <work>/mix-<version>.f32, and beside it -rest (all but the
                                                     voice), -music and -said, -lines.json
 
-The music goes under cloud and under the sea with the lens, stops dead where mix.json says, and gives way for a moment
+The music goes under cloud with the lens, stops dead where mix.json says, and gives way for a moment
 to each blow. Under the voice it gives way most in the voice's own range and little outside it, so it stays large."""
 import json
 import sys
@@ -85,15 +85,14 @@ def spoken(x, gap=.28):
 def main(work, version, voice=None):
     work = Path(work)
     music = assemble(work / 'score', M['score'] if voice else {k: v + M['alone'].get(k, 0) for k, v in M['score'].items()})
-    fall, lap = START['fall'], START['lap']
+    fall = START['fall']
     music = veil(music, [(sample(fall + a), sample(fall + z)) for a, z in F['fall']['cloud']], 900, .12, .12, .8)
-    music = veil(music, [(sample(lap + F['lap']['seaCloses']), sample(lap + F['lap']['seaOpens']))], 620, .05, .03, .9)
     t = np.arange(N)
-    for a, z, go in M['gate']:
-        i0, i1 = sample(START[a]), sample(START[z]) - int(.004 * SR)
+    for (a, f), (z, g), go in M['gate']:
+        i0, i1 = sample(START[a] + f), sample(START[z] + g) - int(.004 * SR)
         music *= np.where(t < i0, 1, np.where(t < i1, np.clip(1 - (t - i0) / (go * SR), 0, 1) ** 2, 1))[:, None]
     blows = [START['blows'] + F['blows'][z]['contact'] for z in FIGHTS]
-    borders = [START['border-1'] + F['border-1']['through']] + [START['lap'] + b[1] for b in F['lap']['borders'].values()]
+    borders = [START[s] + F[s]['line'] for s in START if s.startswith('world-')]
     step = M['punch']
     for kind, hits in (('border', borders), ('blow', blows)):
         top, rest, beats = step[kind]

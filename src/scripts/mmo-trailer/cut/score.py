@@ -7,21 +7,23 @@ THE TUNE  its first bar is the hook: D . A . . B A, a fifth up, a step over and 
   lead   horns     steel     lute     twang       violins    marimba   horsehead   pipes and everyone
   mark   D         E         F#       G           A          B         C#          D    (the stones, and the borders)
 
-  b0    open      the hook at once, full band, cut off by the rain
-  b5    Earth     a felt piano in the next room, in the minor; it stops when the rain does
-  b12   cracks    one high note that cannot hold; b14 the floor goes
-  b15   the fall  the hook upside down, falling
-  b23   waking    almost nothing, then the strings stand up with the body
-  b33   walk-in   a village band, two beats of it before the elder speaks
-  b39   elder     the eight marks, each on its own world's instrument
-  b46   gods      one low chord that leans in, and is shut off
-  b51   the grid  the hook at half speed on horns as the land opens; b64 the dive
-  b70   the run   rising fifths; b75 time slows on a held D; b77 the foot lands and so does the A
-  b80   the lap   bars 2 to 8, a world each; under the sea the whole band is under the sea; b108 cut dead on C#
-  b113  the blows hits on every second beat from b114; the hook runs up to each one
-  b129  the eyes  a cluster, one more note with each pair
-  b135  the crowd the piano again, in the major; everything rises
-  b140  the title the hook, whole, and at last its D; a music box has the last word"""
+The beats in a part are those it was written on; moved() puts it where the film now has its shot.
+  open      the hook at once, full band, cut off by the rain
+  earth     a felt piano in the next room, in the minor; it stops when the rain does
+  cracks    one high note that cannot hold, and the floor goes
+  fall      the hook upside down, falling
+  waking    almost nothing, then the strings stand up with the body
+  walk-in   a village band, before the elder speaks
+  elder     the eight marks, each on its own world's instrument
+  gods      one after another, each with its player and note, and shut off
+  grid-1-3  the hook at half speed on horns as the land opens; the dive
+  the run   flight, spirit, pine | dunes, brass | leap, dive, board, drift | nalati, moss: four crossings in one
+            piece. The new world's bar lands with its body; no band in the long dive; cut dead on a C#
+  play      one groove, three games in turn
+  fight-1-5 the hook runs up to each blow, and each blow lands a step higher
+  eyes      a cluster, one more note with each pair
+  crowd     the piano again, in the major; everything rises
+  title     the hook, whole, and at last its D; home, a music box, has the last word"""
 import json
 import multiprocessing as mp
 import sys
@@ -52,10 +54,6 @@ FIGHTS = ['pine', 'brass', 'sky', 'drift', 'moss']
 GODS = {  # each god's players (who, up, dB) and its note, two octaves under the one its eyes open on
     'pine': ([('horns', 0, 2)], 38), 'crate': ([('bones', 0, 2), ('growl', -12, -4)], 39), 'dunes': ([('duduk', 12, 2), ('celli', 0, 0)], 45), 'brass': ([('growl', 0, 3), ('trumpets', 12, -4)], 46),
     'sky': ([('choir', 12, 2), ('bones', -12, 4), ('horns', 0, 3)], 51), 'drift': ([('basso', 0, 5), ('basses', -12, 1)], 52), 'nalati': ([('fiddle', 0, 1), ('basso', -12, 2)], 57), 'moss': ([('pipes', 12, -2), ('violas', 0, 1)], 58)}
-
-
-# The run is written as if its first beat were 70, and moves whole with the shot: written beat + RUN = the film's beat
-RUN = START['border-1'] / FPB - 70
 
 
 def moved(shot, beat):
@@ -335,112 +333,154 @@ def compose():
         p.arp(b, ([c[0], c[1], c[2], c[3], c[2] + 12, c[3], c[2], c[1]] * 2)[:n * 4], .45, -4)
     p.beat(go + 1, 'x...o.x.', BIG, .45, -2); p.mallet('glock', c0, 93, .4, -9)
 
-    p = part('grid-3', 64, 70, RUN)  # the dive
+    p = part('grid-3', 64, 70, moved('world-village-pine', 70))  # the dive
     p.boom(64, .6, -3); p.line('violins', 64, [(79, .5), (76, .5), (78, .5), (79, 1.5), (83, 1), (85, .5), (86, .5), (88, 1)], .7, 2); p.line('violins', 64, [(79, .5), (76, .5), (78, .5), (79, 1.5), (83, 1), (85, .5), (86, .5), (88, 1)], .7, -2, up=-12)
     p.line('horns', 64, [(67, 1), (64, .5), (66, .5), (67, 1), (71, 1), (69, 1), (73, 1)], .75, 1, 'brass')
     for b, ch, r, n in [(64, 'Em7', 40, 1), (65, 'G', 43, 2), (67, 'Asus', 45, 2), (69, 'A', 45, 1)]:
         p.pad(b, ch, n, .65, 0); p.low(b, r, n, .75, 2); p.sing(b, [q + 12 for q in CH[ch][1:]], n, .6, -2); p.spic(b, [r + 12, r + 24, r + 19, r + 24] * n, .7, 0); p.spic(b, [r, r + 12] * 2 * n, .7, -2, 'celli')
     p.beat(64, 'X...x...X..x..x.X..x..x.', BIG, .6, 0); p.beat(66, 'x.xxx.xxx.xxXxxx', TAIKO, .6, 0); p.beat(64, 'x.x.x.x.x.x.x.x.xxxxxxxx', fr('shaker', .4), .4, -6); p.swell(70, 2.5, .8, 0); p.roll(68.5, 1.5, 45, .1, .7, -1)
 
-    # === b70 the run; b75 time slows; b77 the foot lands
-    here = lambda shot, frame: after(shot, frame) - RUN
-    slow, thru = here('border-1', F['border-1']['slow'][0]), here('border-1', F['border-1']['through'])
-    p = part('run', 70, 75, RUN)
-    p.boom(70, .75, -1); p.crash(70, .6, -2); p.boom(74, .5, -4)
-    rise = [(62, .5), (69, .5), (64, .5), (71, .5), (66, .5), (73, .5), (67, .5), (74, .5), (69, 1)]
-    p.line('violins', 70, rise, .75, 3, up=12); p.line('violas', 70, rise, .7, 0); p.line('horns', 70, [(57, 2), (59, 2), (61, 1)], .7, 1, 'brass')
-    for b, ch, r, n in [(70, 'D', 38, 2), (72, 'G', 43, 2), (74, 'A', 45, 1)]:
-        p.pad(b, ch, n, .55, -2); p.low(b, r, n, .75, 1); p.spic(b, [r + 12, r + 12, r + 24, r + 12, r + 19, r + 12, r + 24, r + 12][:n * 4], .85, 3); p.spic(b, [r, None, r, r] * n, .85, 0, 'celli')
-    p.beat(70, 'X..x..x.X..x..x.X.xx', TAIKO, .7, 1); p.beat(70, '..o...o...o...o.x.xx', TOM, .5, -2); p.beat(70, 'xoxxxoxxxoxxxoxxxoxx', fr('shaker', .4), .5, -5); p.beat(70, '....x.......x...', fr('clap'), .5, -4)
+    # === the run: four crossings, one piece. What goes through all of it is the thread of strings with the tune, a bar for each
+    # world, and an ostinato that gains a player at each road. Each shot is written from its own first beat. On a road the
+    # world that is left plays its last; the new one has the next bar on the beat the body changes
+    def world(p, b0, n, ch, r, k, tune, up=0, hit=0.0):
+        """what every bar has: a downbeat, a bass, the ostinato, and the thread that carries the tune under its new voice. `k` grows"""
+        p.boom(b0, .9, 1 + hit); p.crash(b0, .7, -1 + hit, 1.6); p.beat(b0, 'X', BIG, 1, 1 + hit); p.stab(b0, ch, .5, .9, -2 + hit)  # (world.py's crossing is the rest of the blow)
+        p.line('violins', b0, tune, .6 + .04 * k, -2 + .8 * k, 'thread', up); p.line('horns', b0, tune, .6 + .05 * k, -3 + .9 * k, 'thread', up - 12)
+        p.low(b0, r, n / 2, .8, 3); p.low(b0 + n / 2, r, n / 2, .8, 3); p.pad(b0, ch, n, .55 + .05 * k, -5 + .8 * k)
+        motor(p, b0, n, ch, k)
 
-    p = part('slow', 75, thru, RUN)  # everything holds its breath on the hook's first note
-    p.line('violins', slow, [(93, thru - slow)], .4, -2, shape=[(0, 1), (.5, .4), (1, .9)], trem=7); p.sing(slow, [74, 81], thru - slow, .5, -1, shape=[(0, .3), (.6, .4), (1, 1)])
-    t = here('border-1', F['border-1']['touch'])
-    p.line('horns', t, [(62, thru - t)], .9, 4, 'brass', shape=[(0, .25), (1, 1)]); p.line('horns', t, [(50, thru - t)], .9, 2, 'brass', shape=[(0, .25), (1, 1)]); p.line('violas', t, [(62, thru - t)], .8, 2, shape=[(0, .2), (1, 1)], trem=12)
-    p.swell(thru, 1.4, .9, 3); p.roll(t, thru - t, 45, .1, .8, 1); p.mallet('bell', t, 74, .6, -3)
+    def motor(p, b0, n, ch, k):
+        """sixteenths that never stop while there is ground under somebody: violas, then celli, then violins too"""
+        c = CH[ch]
+        fig = [c[1], c[1], c[3], c[1], c[2], c[1], c[3], c[2]]
+        ms = (fig * 8)[:round(n * 4)]
+        p.spic(b0, ms, .6 + .06 * k, -3 + .8 * k)
+        if k > 1:
+            p.spic(b0, [m - 12 if i % 4 in (0, 3) else None for i, m in enumerate(ms)], .7 + .05 * k, -3 + .8 * k, 'celli')
+        if k > 3:
+            p.spic(b0, [m + 12 for m in ms], .75, -3 + .6 * k, 'violins')
 
-    # === the lap. Pine Hollow first: the A lands with the hunter's foot
-    def world(i, name, b0, ch, r, k):
-        """what every bar has: a downbeat, a bass, the thread of strings that carries the tune under its new voice"""
-        p = part(name, b0, 80 + 4 * (i - 1) + 4, RUN)
-        p.boom(b0, .95, 6); p.crash(b0, .8, 3, 1.6); p.beat(b0, 'X', BIG, 1.1, 7); p.stab(b0, ch, .5, .95, 2)  # they all come in together, and then leave room
-        tune = TUNE[i] if i else TUNE[0][1:]
-        p.line('violins', b0, tune, .6 + .03 * k, -4 + .5 * k, 'thread', 12 if i < 4 else 0)
-        p.line('horns', b0, tune, .6 + .04 * k, -5 + .6 * k, 'thread', 0 if i in (0, 1, 2, 3) else -12)
-        if i < 7:
-            p.low(b0, r, (80 + 4 * i - b0) / 2, .75, 2); p.low(b0 + (80 + 4 * i - b0) / 2, r, (80 + 4 * i - b0) / 2, .75, 2)
-            p.pad(b0, ch, 80 + 4 * i - b0, .5 + .03 * k, -9 + .5 * k)
-        p.swell(80 + 4 * i, .8, .5, -5)
-        return p, tune
+    def tremble(p, kind, b, tune, up, lv):
+        """a plucked or struck tune, each long note repeated in sixteenths"""
+        for m, n in tune:
+            for j in range(max(1, round(n * 4))):
+                if kind == 'lute':
+                    p.pick('lute', b + j / 4, m, .95 if j == 0 else .6, lv if j == 0 else lv - 5, 'lead', 1.2, -.1); p.pick('lute', b + j / 4 + .02, m - 12, .7, lv - 10 if j == 0 else lv - 14, 'lead', 1, .1)
+                else:
+                    p.mallet('marimba', b + j / 4, m, .95 if j == 0 else .6, lv if j == 0 else lv - 4, 'lead', -.15); p.mallet('marimba', b + j / 4, m - 12, .8 if j == 0 else .5, lv - 3 if j == 0 else lv - 8, 'lead', .2)
+            b += n
 
-    p, tune = world(0, 'pine', thru, 'D', 38, 1)
-    p.line('horns', thru, tune, 1, 6, 'lead'); p.line('horns', thru, tune, .95, 3, 'lead', -12); p.line('bones', thru, tune, .8, 0, 'lead', -12)
-    p.spic(thru, [50, 50, 62, 50, 57, 50, 62, 50, 50, 50, 62, 50], .8, 1); p.beat(thru, 'X..x..x.X.xx', BIG, .85, 2); p.beat(thru, '..x.x..x.x.x', TOM, .7, 1); p.beat(thru, 'x.x.x.x.x.x.', fr('wood', -.3), .5, -2)
+    # --- the village into Pine Hollow: the flight comes down (3 beats), the feet find the road (3), and the hook, whole, under the trees (4)
+    V, W = 'world-village-pine', F['world-village-pine']
+    v = moved(V, 0)
+    down, line = W['lands'] / FPB, W['line'] / FPB
+    p = part('flight', 0, down, v)  # the first wide chord of the run: the land is open and we are still in the air
+    p.boom(0, .8, 1); p.crash(0, .7, 0, 3); p.line('horns', 0, [(62, 1), (69, 1.5), (71, .5)], .85, 5, 'brass'); p.line('horns', 0, [(62, 1), (69, 1.5), (71, .5)], .8, 2, 'brass', -12)
+    p.line('violins', 0, [(93, 1), (90, .5), (88, .5), (86, .5), (83, .5)], .75, 2); p.line('violins', 0, [(81, 1), (78, .5), (76, .5), (74, .5), (71, .5)], .7, 0)
+    for b, ch, r, n in [(0, 'D', 38, 2), (2, 'G', 43, 1)]:
+        p.pad(b, ch, n, .7, 0); p.pad(b, ch, n, .6, -5, 12); p.low(b, r, n, .75, 2); p.sing(b, [m + 12 for m in CH[ch][1:]], n, .7, 0)
+    p.arp(0, [98, 93, 90, 86, 81, 78, 74, 69, 79, 74, 71, 67], .5, -2)
+    p = part('spirit', down, line, v)  # bare feet, and the motor starts with them
+    p.boom(down, .7, 0); p.beat(down, 'X...x.x.X.xx', TAIKO, .7, 1); p.beat(down, 'x.xxx.xxx.xx', fr('shaker', .4), .5, -5); p.beat(down + 1, '....x...', fr('clap'), .5, -4)
+    for b, ch, r, n in [(down, 'G', 43, 1), (down + 1, 'Asus', 45, 1), (down + 2, 'A', 45, 1)]:
+        motor(p, b, n, ch, 1); p.low(b, r, n, .7, 1); p.pad(b, ch, n, .55, -4)
+    p.line('violins', down, [(74, .5), (71, .5), (76, .5), (74, .5), (79, .5), (81, .5)], .75, 3); p.line('horns', down, [(59, 1), (62, 1), (64, 1)], .7, 1, 'brass', shape=[(0, .4), (1, 1)])
+    p.swell(line, 1.4, .8, 1); p.roll(line - 2, 2, 45, .1, .9, 2); p.sing(down + 1, [57, 62, 64], 2, .75, 1, shape=[(0, .1), (1, 1)]); p.line('trumpets', line - 1, [(69, .5), (69, .25), (73, .25)], .8, 1, 'brass')
+    p = part('pine', line, line + 4, v)
+    world(p, line, 4, 'D', 38, 1, TUNE[0], 12, 1)
+    p.line('horns', line, TUNE[0], 1, 6, 'lead'); p.line('horns', line, TUNE[0], .95, 4, 'lead', -12); p.line('bones', line, TUNE[0], .8, 1, 'lead', -12)
+    p.beat(line, 'X..x..x.X..x..xx', BIG, .85, 1); p.beat(line, '..x.x..x..x.x.xx', TOM, .7, 0); p.beat(line, 'x.x.x.x.x.x.x.x.', fr('wood', -.3), .5, -2)
+    t = W['tilt'][0] / FPB  # the lens goes up the trunks, and so do the voices
+    p.sing(line + 1, [62, 66, 69], t - line - 1, .6, -3); p.sing(t, [69, 74, 78], line + 4 - t, .85, 2, shape=[(0, .3), (.8, 1), (1, .9)]); p.line('violins', t, [(78, .6), (81, .6), (86, line + 2.8 - t)], .8, 2, shape=[(0, .4), (1, 1)])
 
-    p, tune = world(1, 'crate', 80, 'Em', 40, 2)  # iron
-    for b, m, n in [(80, 67, 1), (81, 64, .5), (81.5, 66, .5), (82, 67, 1.5)]:
-        p.mallet('steel', b, m, .9, 5, 'lead', -.15); p.mallet('steel', b + .015, m + 12, .8, 1, 'lead', .2); p.line('trumpets', b, [(m, n * .8)], .7, -2, 'lead', r=.08)
-    p.mallet('steel', 83, 67, .7, 1, 'lead'); p.mallet('steel', 83.5, 71, .7, 2, 'lead')
-    p.beat(80, 'X.xxX.xxX.xxX.xx', lambda v, k: play('growl', [(0, .09, 28)], v, k, r=.06, rasp=0, scoop=0)[:int(.3 * SR)] * .16, .9, 6, group='low')
-    p.beat(80, 'X...x.x.X...x.x.', BIG, .85, 2); p.beat(80, '....X.......X..x', IRON(1.0, .3), .9, 5); p.beat(80, 'x.x.x.x.x.x.x.xx', IRON(.45, -.4, .25), .5, 1); p.beat(80, '..x..x....x..x..', IRON(1.9, -.2, .7), .6, 2)
+    # --- Signal Dunes into Brasscap: Bm, then three beats on the sand with nothing but speed, and G as the horse is there
+    V, W = 'world-dunes-brasscap', F['world-dunes-brasscap']
+    v, line = moved(V, 0), W['line'] / FPB
+    p = part('dunes', 0, line, v)  # skin and gut
+    world(p, 0, 4, 'Bm', 35, 2, TUNE[2], 12, -2)
+    tremble(p, 'lute', 0, TUNE[2], 0, 9); p.line('duduk', 0, [(66, 1), (71, 1.5), (73, .25), (72, .25), (74, 1)], .8, 5, 'lead')
+    for b, pat, fn, vel, lv in [(0, 'X..X..x.X...x.x.X..x..x.XxXX', fr('dum', .1), 1, 2), (0, '..x..xx...xx.xxx..x.xxx.xxxx', fr('tek', .3), .8, 0), (0, 'oxoooxoxoxoooxoxoxooxoxoxxxx', fr('ka', -.3), .5, 0), (0, 'x.x.x.x.x.x.x.x.x.x.x.x.x.x.', fr('jingle', -.4), .5, -2), (4, 'X.......X.xx', BIG, .8, 1)]:
+        p.beat(b, pat, fn, vel, lv)
+    run = [(79, .5), (78, .5), (76, .5), (78, .5), (79, .5), (81, .5)]
+    tremble(p, 'lute', 4, run, 0, 8); p.line('duduk', 4, [(76, 1), (79, 1), (78, 1)], .85, 4, 'lead'); p.line('violins', 4, run, .8, 5, 'thread', 12); p.line('horns', 4, [(64, 1), (67, 1), (69, 1)], .85, 5, 'brass', shape=[(0, .5), (1, 1)]); p.sing(4, [64, 67, 71], 3, .75, 2, shape=[(0, .3), (1, 1)]); p.roll(5, 2, 45, .1, .8, 1)
+    for b, ch, r, n in [(4, 'Em7', 40, 1), (5, 'Em7', 40, 1), (6, 'A', 45, 1)]:
+        motor(p, b, n, ch, 2); p.low(b, r, n, .8, 2); p.pad(b, ch, n, .6, -5)
+    p.swell(line, 1.2, .8, 0)
+    p = part('brass', line, 13, v)  # a train and an electric guitar
+    world(p, line, 4, 'G', 43, 3, TUNE[3], 12)
+    t = line
+    for m, n in TUNE[3]:
+        p.pick('twang', t, m, .95, 8, 'lead', 2.2, -.1); p.pick('twang', t + .04, m - 12, .8, 4, 'lead', 2, .15); t += n
+    over, gone = W['lands'] / FPB, 13  # over the bar, and the trumpets come down with the hooves
+    p.line('trumpets', over - .5, [(71, .25), (74, .25), (79, 1.2)], .85, 3, 'lead'); p.line('trumpets', over - .5, [(67, .25), (71, .25), (74, 1.2)], .8, 1, 'lead'); p.beat(over, 'X', BIG, 1, 3)
+    for b, m in [(11, 74), (11.25, 76), (11.5, 79), (12, 78), (12.25, 76), (12.5, 73), (12.75, 69)]:  # her face, and a riff for it
+        p.pick('twang', b, m, .9, 7, 'lead', 1.4, -.1); p.pick('twang', b + .03, m - 12, .8, 2, 'lead', 1.4, .15)
+    for b, ch, r, n in [(11, 'G', 43, 1), (12, 'A', 45, 1)]:
+        motor(p, b, n, ch, 3); p.low(b, r, n, .85, 2); p.pad(b, ch, n, .65, -5); p.stab(b, ch, .4, .85, -2)
+    p.line('violins', 11, [(86, 1), (85, 1)], .75, 1, 'thread'); p.line('horns', 11, [(67, 1), (69, 1)], .8, 1, 'brass')
+    p.beat(line, 'X.......x.......X.....xx', BIG, .85, 1); p.beat(line, '....X.......X.xx....X.XX', fr('clap', .2), .9, 3); p.beat(line, 'o.xxo.xxo.xxo.xxo.xxoxxx', fr('snare', .1), .55, 0)  # the horse is the rest of the drums
+    for b in range(6):
+        p.pick('twang', line + b, (43 if b < 5 else 45) if b % 2 == 0 else (38 if b < 5 else 45), .8, 1, 'low', .7)
+        for m in ((55, 59, 62, 67) if b < 5 else (57, 61, 64, 69)):
+            p.pick('lute', line + b + .5 + .006 * (m - 55), m, .6, -4, secs=.5, seat=.4)
+    p.swell(gone, 1, .7, -2)
 
-    p, tune = world(2, 'dunes', 84, 'Bm', 35, 3)  # skin and gut
-    t = 84
-    for m, n in tune:
-        for j in range(max(1, round(n * 4))):
-            p.pick('lute', t + j / 4, m, .95 if j == 0 else .6, 10 if j == 0 else 5, 'lead', 1.2, -.1); p.pick('lute', t + j / 4 + .02, m - 12, .7, 0 if j == 0 else -4, 'lead', 1, .1)
-        t += n
-    p.line('duduk', 84, [(66, 1), (71, 1.5), (73, .25), (72, .25), (74, 1)], .75, 5, 'lead'); p.line('celli', 84, [(47, 4)], .5, -3)
-    p.beat(84, 'X..X..x.X...x.x.', fr('dum', .1), 1, 2); p.beat(84, '..x..xx...xx.xxx', fr('tek', .3), .8, 0); p.beat(84, 'oxoooxoxoxoooxox', fr('ka', -.3), .5, 0); p.beat(84, 'x.x.x.x.x.x.x.x.', fr('jingle', -.4), .5, -2); p.beat(84, 'X.......X.......', BIG, .7, 0)
-
-    p, tune = world(3, 'brass', 88, 'G', 43, 4)  # a train and an electric guitar
-    t = 88
-    for m, n in tune:
-        p.pick('twang', t, m, .95, 7, 'lead', 2.2, -.1); p.pick('twang', t + .04, m - 12, .8, 3, 'lead', 2, .15); t += n
-    for b, m in [(90.5, 74), (91, 71), (91.5, 69)]:
-        p.pick('twang', b, m, .8, 4, 'lead', 1.4, -.1)
-    p.line('trumpets', 88, [(None, 2), (71, .25), (74, .25), (79, 1.2)], .75, 0, 'lead'); p.line('trumpets', 88, [(None, 2), (67, .25), (71, .25), (74, 1.2)], .7, -2, 'lead')
-    p.beat(88, 'X.......x.......', BIG, .8, 0); p.beat(88, '....X.......X.xx', fr('clap', .2), .9, 3); p.beat(90, 'o.x.o.xx', fr('snare', .1), .5, 0)  # the horse is the rest of the drums
-    for b in range(4):
-        p.pick('twang', 88 + b, 43 if b % 2 == 0 else 38, .8, 1, 'low', .7)
-        for m in (55, 59, 62, 67):
-            p.pick('lute', 88.5 + b + .006 * (m - 55), m, .6, -4, secs=.5, seat=.4)
-
-    p, tune = world(4, 'sky', 92, 'D/F#', 42, 5)  # nothing underfoot, and then there is
-    on = here('lap', F['lap']['boardCaught'])
-    p.line('violins', 92, tune, .95, 4, 'lead', 12); p.line('flute', 92, tune, .8, 2, 'lead', 12); p.sing(92, [66, 69, 74], on - 92, .6, -2, shape=[(0, 1), (.5, .4), (1, .7)])
-    p.arp(92, [86, 81, 78, 74, 69, 66, 69], .4, -4); p.mallet('glock', 92, 86, .6, -3); p.swell(on, 1, .7, 0)
-    p.boom(on, .9, 5); p.beat(on, 'X...x.X.', BIG, 1, 5); p.crash(on, .7, 2, 2); p.beat(on, 'x.xxx.xx', TAIKO, .7, 1); p.mallet('glock', on, 90, .7, 0)
-    p.line('horns', on, [(78, 94 - on + .5), (76, .5), (74, 1)], .9, 5, 'lead', -12); p.line('celli', on, [(78, 94 - on + .5), (76, .5), (74, 1)], .9, 3, 'lead', -24); p.sing(on, [66, 69, 74, 78], 96 - on, .9, 4)
-    p.arp(94, [62, 69, 74, 78, 81, 86, 90, 93], .65, 1)
-
-    p, tune = world(5, 'drift', 96, 'Em7', 40, 5)  # wood and water
-    t = 96
-    for m, n in tune:
-        for j in range(max(1, round(n * 4))):
-            p.mallet('marimba', t + j / 4, m, .95 if j == 0 else .6, 8 if j == 0 else 4, 'lead', -.15); p.mallet('marimba', t + j / 4, m - 12, .8 if j == 0 else .5, 5 if j == 0 else 0, 'lead', .2)
+    # --- Sky Reach into Driftwood: a run up, and then the ground goes and takes the band with it; the board brings it back
+    V, W = 'world-sky-driftwood', F['world-sky-driftwood']
+    v, line = moved(V, 0), W['line'] / FPB
+    leap, dive, on = (W[q] / FPB for q in ('leap', 'dive', 'board'))
+    p = part('leap', 0, leap, v)
+    p.boom(0, .8, 2); p.crash(0, .7, 0, 1.2); p.stab(0, 'D/F#', .5, .9, 0); p.beat(0, 'X.xx'[:max(1, round(leap * 4) + 1)], TAIKO, .9, 3); motor(p, 0, .5, 'D/F#', 4); p.line('violins', 0, [(86, leap)], .9, 4, 'lead'); p.line('horns', 0, [(74, leap)], .9, 2, 'lead'); p.low(0, 42, leap, .8, 2)
+    p = part('dive', leap, on, v)  # one thread of sound very high up, and what falls past it
+    p.line('violins', leap, [(93, on - leap)], .4, 0, shape=[(0, .9), (.4, .5), (1, 1)], trem=9); p.line('flute', leap, [(86, .5), (90, 1), (88, .5), (86, on - leap - 2)], .55, 0, 'lead'); p.sing(dive, [74, 78], on - dive, .4, -5, shape=[(0, .1), (1, 1)])
+    for i, m in enumerate([98, 93, 90, 86, 81, 78, 74, 69, 66, 62]):
+        p.pick('harp', leap + (on - leap - .4) * i / 10, m, .5, -3, seat=.5 * np.sin(i)); p.mallet('glock', leap + (on - leap - .4) * i / 10, m, .35, -12, seat=-.5 * np.sin(i))
+    p.swell(on, .9, .8, 1)
+    p = part('board', on, line, v)
+    p.boom(on, .95, 5); p.crash(on, .8, 2, 2); p.beat(on, 'X', BIG, 1.1, 6); p.stab(on, 'D/F#', .5, .95, 1); p.mallet('glock', on, 90, .7, 0)
+    grid = np.ceil(on * 4 + .01) / 4  # the catch may fall between two sixteenths; what beats goes on with the film
+    n4 = round((line - grid) * 4)
+    p.beat(grid, '.x.xxx.xxxxx'[-n4:], TAIKO, .85, 2); p.beat(grid, 'x...x.X.x.xX'[-n4:], BIG, .95, 2); motor(p, grid, line - grid, 'D/F#', 4)
+    top = [(78, line - on - 1), (76, .5), (74, .5)]
+    p.line('horns', on, top, .95, 6, 'lead'); p.line('violins', on, top, .95, 4, 'lead', 12); p.line('celli', on, top, .9, 3, 'lead', -12); p.sing(on, [66, 69, 74, 78], line - on, .9, 3); p.low(on, 42, line - on, .85, 3); p.pad(on, 'D/F#', line - on, .7, -2); p.swell(line, .8, .7, -1)
+    p = part('drift', line, 10, v)  # wood and water
+    world(p, line, 4, 'Em7', 40, 4, TUNE[5])
+    tremble(p, 'marimba', line, TUNE[5] + [(78, .5), (79, .25), (81, .25)], 0, 9)
+    t = line
+    for m, n in TUNE[5]:
         p.mallet('kalimba', t, m + 12, .7, 1, 'lead'); t += n
-    for b in range(4):
-        for m in (64, 67, 71, 74):
-            p.mallet('marimba', 96.5 + b, m, .6, -5, seat=.4)
-    p.beat(96, 'X..x..X...x.X...', BIG, .8, 1); p.beat(96, '..x.x..x..x.x.xx', TOM, .7, 1); p.beat(96, 'xoxxxoxxxoxxxoxx', fr('shaker', .4), .7, 0); p.beat(96, 'x..x..x...x.x...', fr('wood', -.4), .8, 1); p.sing(96, [67, 71, 76], 4, .6, -2)
+    for b in range(5):
+        for m in ((64, 67, 71, 74) if b < 4 else (64, 69, 73, 76)):
+            p.mallet('marimba', line + .5 + b, m, .6, -5, seat=.4)
+    motor(p, 9, 1, 'A7', 4); p.low(9, 45, 1, .9, 3); p.pad(9, 'A7', 1, .7, -3); p.line('violins', 9, [(78, .5), (79, .25), (81, .25)], .85, 2, 'thread', 12); p.line('horns', 9, [(69, .5), (73, .5)], .9, 2, 'brass')
+    p.beat(line, 'X..x..X...x.X...X.xx', BIG, .85, 1); p.beat(line, '..x.x..x..x.x.xx.x.x', TOM, .7, 1); p.beat(line, 'xoxxxoxxxoxxxoxxxxxx', fr('shaker', .4), .7, 0); p.beat(line, 'x..x..x...x.x...x.x.', fr('wood', -.4), .8, 1); p.sing(line, [67, 71, 76], 4, .8, 3, shape=[(0, .5), (.5, .7), (1, 1.2)]); p.line('horns', line + 2, [(67, .5), (71, .5), (74, 1)], .85, 4, 'brass'); p.sing(9, [69, 73, 76], 1, .8, 0); p.swell(10, 1, .8, 0)
 
-    p, tune = world(6, 'nalati', 100, 'A7', 45, 6)  # the herd
-    p.line('fiddle', 100, tune, 1, 8, 'lead'); p.line('fiddle', 100, tune, .9, 3, 'lead', -12, seat=-.3); p.line('horns', 100, tune, .85, 2, 'lead', -12)
-    p.line('growl', 100, [(33, 4)], .6, 0, 'low', rasp=.7); p.line('basso', 100, [(45, 4)], .9, 2, 'voices')
-    p.beat(100, 'X.xxX.xxX.xxX.xx', TAIKO, .85, 4); p.beat(100, 'X.......X.......', BIG, 1, 3); p.beat(100, '..xx..xx..xx..xx', fr('ka', .3), .7, 2); p.beat(100, 'x...x...x...x.xx', fr('jingle', -.3), .7, 1)
-    p.spic(100, [57, 57, 57, 57, 64, 64, 57, 57] * 2, .95, 2); p.sing(100, [61, 64, 69], 4, .7, 0)
-    for b in (100, 101.5, 102.5):
-        p.stab(b, 'A', .4, .8, -3)
-
-    p, tune = world(7, 'moss', 104, 'G', 43, 7)  # everyone
-    p.line('pipes', 104, tune, 1, 6, 'lead', 12); p.line('fiddle', 104, tune, .9, 2, 'lead'); p.line('trumpets', 104, tune, .9, 4, 'lead'); p.line('horns', 104, tune, 1, 4, 'lead', -12); p.line('violins', 104, tune, 1, 4, 'lead', 12)
-    t = 104
-    for m, n in tune:
-        p.mallet('glock', t, m + 12, .8, 2, 'lead'); p.pick('twang', t, m, .8, 0, 'lead'); p.mallet('marimba', t, m, .8, 1, 'lead'); t += n
-    for b, ch, r in [(104, 'G', 43), (106, 'A', 45)]:
-        p.pad(b, ch, 2, .8, 0); p.low(b, r, 1, .9, 3); p.low(b + 1, r, 1, .9, 3); p.sing(b, [q + 12 for q in CH[ch][1:]], 2, .9, 2); p.stab(b, ch, 1.2, .95, 0); p.spic(b, [r + 12, r + 12, r + 24, r + 12, r + 19, r + 12, r + 24, r + 19], 1, 3)
-    p.boom(106, .9, 0); p.beat(104, 'X.xxX.xxX.xxXXXX', TAIKO, 1, 4); p.beat(104, 'X...X...X...X.X.', BIG, 1, 3); p.beat(104, '....X.......X.XX', fr('clap'), .9, 2); p.beat(104, 'XxxxXxxxXxxxXxxx', fr('tek', .3), .7, 1); p.roll(106, 2, 45, .2, 1, 1); p.swell(108, 2, 1, 2)
+    # --- Nalati into Mossgate: the herd's drums, all four hooves off the ground, and then everyone, two beats, cut on the note that wants to go home
+    V, W = 'world-nalati-mossgate', F['world-nalati-mossgate']
+    v, line, stop = moved(V, 0), W['line'] / FPB, W['stop'] / FPB
+    up, land = W['leap'] / FPB, W['lands'] / FPB
+    p = part('nalati', 0, line, v)
+    tune = TUNE[6][:-1]
+    world(p, 0, line, 'A7', 45, 5, tune, 0, 1)
+    p.line('fiddle', 0, tune, 1, 8, 'lead'); p.line('fiddle', 0, tune, .9, 3, 'lead', -12, seat=-.3); p.line('trumpets', 0, tune, .8, 1, 'lead', -12)
+    p.line('growl', 0, [(33, line)], .6, 0, 'low', rasp=.7); p.line('basso', 0, [(45, line)], .9, 2, 'voices'); p.sing(0, [61, 64, 69], line, .75, 1)
+    k = round(up * 4)
+    for pat, fn, vel, lv in [('X.xxX.xxX.xx', TAIKO, .9, 4), ('X.......X...', BIG, 1, 3), ('..xx..xx..xx', fr('ka', .3), .7, 2), ('x...x...x.xx', fr('jingle', -.3), .7, 1)]:
+        p.beat(0, pat[:k], fn, vel, lv)  # no drum while the horse is in the air
+    p.sing(up, [73, 76, 81], land - up, .9, 5, shape=[(0, .4), (1, 1)]); p.swell(land, land - up, .8, 2); p.line('violins', up, [(93, land - up)], .8, 2, shape=[(0, .5), (1, 1)], trem=10)
+    p.beat(land, 'X', BIG, 1.1, 5); p.boom(land, .8, 2); p.beat(np.ceil(land * 4 + .01) / 4, 'xXX'[-round((line - np.ceil(land * 4 + .01) / 4) * 4):], TAIKO, 1, 4); p.swell(line, 1.2, .9, 2)
+    p = part('moss', line, stop, v)  # everyone
+    last = [(78, .5), (74, .25), (76, .25), (81, .5), (83, .25), (85, .25)]
+    world(p, line, 1, 'G', 43, 6, last, 0, 2)
+    p.line('pipes', line, last, 1, 6, 'lead'); p.line('trumpets', line, last, .95, 5, 'lead'); p.line('horns', line, last, 1, 5, 'lead', -12); p.line('violins', line, last, 1, 4, 'lead', 12); p.line('fiddle', line, last, .9, 2, 'lead')
+    t = line
+    for m, n in last:
+        p.mallet('glock', t, m, .8, 1, 'lead'); p.pick('twang', t, m, .8, 0, 'lead'); p.mallet('marimba', t, m, .8, 1, 'lead'); p.mallet('steel', t, m - 12, .7, 0, 'lead'); t += n
+    motor(p, line + 1, 1, 'A', 6)
+    for b, ch, r in [(line, 'G', 43), (line + 1, 'A', 45)]:
+        p.pad(b, ch, 1, .85, 0); p.low(b, r, 1, .95, 4); p.sing(b, [q + 12 for q in CH[ch][1:]], 1, .95, 3); p.stab(b, ch, .9, .95, 1)
+    p.boom(line + 1, .95, 3); p.beat(line, 'X.xxXXXX', TAIKO, 1, 4); p.beat(line, 'X...X.X.', BIG, 1.05, 4); p.beat(line, '....X.XX', fr('clap'), .9, 2); p.beat(line, 'XxxxXxxx', fr('tek', .3), .7, 1); p.roll(line + .5, 1.5, 45, .3, 1, 2); p.swell(stop, 1.6, 1, 3)
 
     # === the games as they are played: after the dead stop the band comes straight back in, and says how it feels to have the pad
     # in your hands. One groove, and at each cut another world takes the lead
