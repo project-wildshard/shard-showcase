@@ -33,11 +33,13 @@ export async function browser(session, init = '') {
   P.on((m) => { if (m.method === 'Runtime.exceptionThrown') errors.push(m.params.exceptionDetails.exception?.description ?? m.params.exceptionDetails.text); if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'error') errors.push(m.params.args.map((a) => a.value ?? a.description).join(' ')); });
   // the session's daemon closes a browser nobody talks to through it
   const ping = setInterval(() => { ab(session, 'get', 'url').catch(() => {}); }, 60000);
-  return { P, errors, close: async (end = true) => { clearInterval(ping); P.close(); if (end) await closeSession(session); } };
+  // a tab behind another one gets no frames, and the browser opens a start page of its own now and then
+  const front = setInterval(() => { P.send('Page.bringToFront').catch(() => {}); }, 5000);
+  return { P, errors, close: async (end = true) => { clearInterval(ping); clearInterval(front); P.close(); if (end) await closeSession(session); } };
 }
 
 /** opens a zone's room with everything injected; resolves to the page, ready for MMO_REC.run */
-export async function openRoom(zone, { session = 'mt1', out }) {
+export async function openRoom(zone, { session = 'mt1', out, take }) {
   const r = ROOMS[zone];
   if (!r) throw new Error(`no zone ${zone}: ${Object.keys(ROOMS).join(', ')}`);
   const root = join(ROOT, 'tmp/mmo-trailer/rooms', r.room), kit = join(root, 'tools/media');
@@ -45,8 +47,8 @@ export async function openRoom(zone, { session = 'mt1', out }) {
   const adapter = new Function('window', src(join(kit, 'adapter.js')) + '\n;return window.MEDIA_ADAPTER;')({});
   const rooms = src(join(HERE, 'page/rooms.js'));
   const node = {}; new Function('window', rooms)(node);
-  const cfg = node.MMO_ZONES[zone];
-  const init = `window.__MEDIA_OPTS = ${JSON.stringify(adapter.init || {})};\n${src(join(kit, 'init.js'))}\nwindow.__MMO_SWAPS = ${cfg.swaps ? `(${cfg.swaps})()` : '[]'};\nwindow.__MMO_NORMAL = ${JSON.stringify(cfg.normal ?? {})};\n${src(join(HERE, 'page/hook.js'))}`;
+  const cfg = node.MMO_ZONES[zone], swaps = cfg.takes[take]?.swaps;
+  const init = `window.__MEDIA_OPTS = ${JSON.stringify(adapter.init || {})};\n${src(join(kit, 'init.js'))}\nwindow.__MMO_SWAPS = ${swaps ? `(${swaps})()` : '[]'};\nwindow.__MMO_NORMAL = ${JSON.stringify(cfg.normal ?? {})};\n${src(join(HERE, 'page/hook.js'))}`;
   const site = await serve(join(root, 'dist'), out);
   const b = await browser(session, init);
   const centre = r.centre, offset = r.origin.map((v, i) => v - centre[i]); // village metres + offset = the room's own
@@ -65,7 +67,7 @@ export const toRoom = (file, offset) => JSON.parse(src(file)).frames.map((f) => 
 
 export async function record(zone, take, { secs = 1, runs = 1, layers = ['played', 'light', 'mask', 'seen', 'raw'], camera = null, out, session, side }) {
   mkdirSync(out, { recursive: true });
-  const room = await openRoom(zone, { session, out });
+  const room = await openRoom(zone, { session, out, take });
   const results = [];
   try {
     for (let k = 1; k <= runs; k++) {

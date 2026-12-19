@@ -30,12 +30,12 @@
     swaps: window.__MMO_SWAPS || [],
     swapped: 0,
     mainTarget: undefined,
-    mode: 0, stamp: 0, inv: new Float32Array(16), box: new Float32Array(4), low: new Float32Array(2), res: new Float32Array(2),
+    mode: 0, stamp: 0, inv: new Float32Array(16), box: new Float32Array(4), low: new Float32Array(4), res: new Float32Array(2),
   });
 
   // ---------------------------------------------------------------- shaders
   const HEAD = `
-uniform highp int mmoMode; uniform highp mat4 mmoInv; uniform highp vec4 mmoBox; uniform highp vec2 mmoLow; uniform highp vec2 mmoRes;
+uniform highp int mmoMode; uniform highp mat4 mmoInv; uniform highp vec4 mmoBox; uniform highp vec4 mmoLow; uniform highp vec2 mmoRes;
 `;
   const tail = (out, n) => `
 highp vec3 mmoWorld() { highp vec4 q = mmoInv * vec4( gl_FragCoord.xy / mmoRes * 2.0 - 1.0, gl_FragCoord.z * 2.0 - 1.0, 1.0 ); return q.xyz / q.w; }${TURN}
@@ -48,10 +48,10 @@ void main() {
   float mmoA = clamp( ${out}.a, 0.0, 1.0 );
   #endif
   if ( mmoMode >= 8 ) {
-    // metres inside the square's edge (and above its floor); a few metres of margin stay in the picture, the mask is exact
+    // metres inside the square's edge (and above its floor, which may be higher near the rim); a few metres of margin stay in the picture, the mask is exact
     highp vec3 w = mmoWorld(); vec2 d2 = mmoBox.zz - abs( w.xz - mmoBox.xy ); highp float d = min( d2.x, d2.y );
-    if ( !( d > -mmoBox.w ) || w.y < mmoLow.x || w.y > mmoLow.y ) discard;
-    if ( mmoMode == 9 ) ${out} = vec4( vec3( clamp( d / max( fwidth( d ), 1e-4 ) + 0.5, 0.0, 1.0 ) ), 1.0 );
+    if ( !( d > -mmoBox.w ) || w.y < ( mmoLow.w > 0.0 ? max( mmoLow.x, mmoLow.z - mmoLow.w * max( d, 0.0 ) ) : mmoLow.x ) || w.y > mmoLow.y ) discard;
+    if ( mmoMode == 9 ) { float k = clamp( d / clamp( fwidth( d ), 1e-4, 1.0 ) + 0.5, 0.0, 1.0 ); if ( k < 0.1 ) discard; ${out} = vec4( vec3( k ), mmoA ); }
     return;
   }
   if ( mmoMode == 2 ) ${out} = vec4( 1.0, 1.0, 1.0, mmoA );
@@ -105,7 +105,7 @@ vec3 mmoTurn( vec3 g ) {
     if (S.mode) {
       if (L.mmoInv) uniformMatrix4fv.call(gl, L.mmoInv, false, S.inv);
       if (L.mmoBox) uniform4fv.call(gl, L.mmoBox, S.box);
-      if (L.mmoLow) uniform2fv.call(gl, L.mmoLow, S.low);
+      if (L.mmoLow) uniform4fv.call(gl, L.mmoLow, S.low);
       if (L.mmoRes) uniform2fv.call(gl, L.mmoRes, S.res);
     }
     p.__stamp = S.stamp;
@@ -135,8 +135,11 @@ vec3 mmoTurn( vec3 g ) {
       if (S.lens) S.lens(camera);
       if (!S.worldMode) return render.call(this, scene, camera, ...rest);
       const gl = r.getContext();
+      // the square alone: nothing behind it
+      const bg = scene.background, bn = scene.backgroundNode, c = { isColor: true, r: 0, g: 0, b: 0, a: 1, copy(q) { this.r = q.r; this.g = q.g; this.b = q.b; return this; } }, al = r.getClearAlpha();
+      r.getClearColor(c); r.setClearColor(0x000000, 1); r.clear(true, false, false); scene.background = null; if (bn) scene.backgroundNode = null;
       S.set(gl, S.worldMode, camera, t ? [t.width, t.height] : [gl.drawingBufferWidth, gl.drawingBufferHeight]);
-      try { return render.call(this, scene, camera, ...rest); } finally { S.set(gl, 0); }
+      try { return render.call(this, scene, camera, ...rest); } finally { S.set(gl, 0); r.setClearColor(c, al); scene.background = bg; if (bn) scene.backgroundNode = bn; }
     };
   };
   const dev = new EventTarget();

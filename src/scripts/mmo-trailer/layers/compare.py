@@ -8,7 +8,10 @@ repeat   run2/ against the first run: how many frames are the same to the bit,
          the share of the hero's outline (3 pixels either side) that differs.
 outline  played/ against bare/ (the same frames without the hero): where the
          hero's picture really ends, measured across the mask's edge, in
-         pixels. 0 means the mask and the game agree.
+         pixels. 0 means the mask and the game agree. Only edges where the
+         hero clearly differs from what is behind, evenly, can be measured.
+shift    the move of the mask, in whole pixels, that fits that difference
+         best; [0, 0] in every frame means it lines up ('shifted_frames' counts the rest).
 """
 import json
 import sys
@@ -52,7 +55,7 @@ def repeat(d):
 def outline(d, every=5):
     if not (d / 'bare').is_dir():
         return None
-    found = []
+    found, moves = [], []
     for f in sorted((d / 'bare').glob('*.jpg'))[::every]:
         m = load(d / 'seen' / f'{f.stem}.png', 'L') / 255
         diff = np.abs(load(d / 'played' / f.name) - load(f)).max(axis=2)
@@ -72,15 +75,26 @@ def outline(d, every=5):
         D, K = at(diff), at(m)
         inside, outside = D[:, :5].mean(axis=1), D[:, -5:].mean(axis=1)
         # only where the hero stands out from what is behind, and the edge is a plain one
-        good = (inside > 60) & (outside < 0.2 * inside) & (K[:, :5].min(axis=1) > 0.9) & (K[:, -5:].max(axis=1) < 0.1)
+        even = D[:, :9].min(axis=1) > 0.6 * inside  # the same difference right up to the edge
+        good = (inside > 50) & even & (outside < 0.2 * inside) & (K[:, :5].min(axis=1) > 0.9) & (K[:, -5:].max(axis=1) < 0.1)
         D, K, inside = D[good], K[good], inside[good]
-        cross = lambda a, h: t[np.argmax(a < h[:, None], axis=1)]
+        def cross(a, h):
+            i = np.maximum(np.argmax(a < h[:, None], axis=1), 1)
+            r = np.arange(len(a))
+            hi, lo = a[r, i - 1], a[r, i]
+            return t[i - 1] + 0.5 * np.clip((hi - h) / np.maximum(hi - lo, 1e-3), 0, 1)
+        sy, sx = slice(40, -40), slice(40, -40)
+        c = np.minimum(diff, 80)
+        edge = np.hypot(*np.gradient(c))
+        ring = np.hypot(*np.gradient(m))
+        fit = {(dx, dy): float((edge[sy, sx] * np.roll(ring, (dy, dx), (0, 1))[sy, sx]).sum()) for dx in range(-3, 4) for dy in range(-3, 4)}
+        moves.append(list(max(fit, key=fit.get)))
         if len(D):
             found.append(cross(D, inside * 0.5) - cross(K, np.full(len(K), 0.5)))
     if not found:
         return None
     o = np.concatenate(found)
-    return {'points': len(o), 'median': float(np.median(o)), 'p95': float(np.percentile(np.abs(o), 95))}
+    return {'points': len(o), 'median': float(np.median(o)), 'p95': float(np.percentile(np.abs(o - np.median(o)), 95)), 'shifted_frames': sum(v != [0, 0] for v in moves), 'of': len(moves)}
 
 
 if __name__ == '__main__':

@@ -82,7 +82,8 @@
     driftwood: {
       scene: () => g().gfx.scene, camera: () => g().gfx.camera,
       hero: () => [g().hero.root, g().traversalFx.manta], tall: 1.6, feet: () => g().player.pos,
-      takes: { manta: { shot: 't30-skimmer', side: { dir: [52, -44], steady: true, tall: 5.5, rise: -1 } } },
+      // under water the game's last pass bends the whole picture by up to 7 pixels, which no layer could follow: off
+      takes: { manta: { shot: 't30-skimmer', swaps: () => [[/uUnder \* 0\.0035/g, 'uUnder * 0.0']], side: { dir: [52, -44], steady: true, tall: 5.5, rise: -1 } } },
     },
 
     nalati: {
@@ -95,8 +96,42 @@
     mossgate: {
       scene: () => g().engine.scene, camera: () => g().engine.camera,
       normal: { name: 'vN', world: true },
-      hero: () => [g().player.rig.root, g().travel.boar.group], tall: 2, feet: () => g().player.pos,
+      hero: () => [g().player.rig.root, g().travel.boar?.group], tall: 2, feet: () => g().player.pos,
       takes: { boar: { shot: 't30-boar', side: { dir: [-0.444, 0.896] } } },
     },
   };
+
+  /**
+   * The fly-over, the same take in every room: the 500 m square alone, from far off and high up. Its own lens stands
+   * 1,500 m out to the south-east and 900 m up; record.mjs --camera flies any path instead. The game's own camera is
+   * held straight above the square the whole time, so the game streams, culls and picks its detail for one place and
+   * nothing pops as the lens moves.
+   *   air: text changes to the room's shaders that thin its haze (written for a lens 1 to 100 m off) to about a tenth
+   *   floor, roof: metres from the road, what else to cut away; rim: a floor that starts at the edge and slopes down inwards,
+   *   so what lies under the edge never shows below it; over: how high the game's camera is held
+   */
+  const FLY = {
+    'pine-hollow': { air: () => [[/return vec4\( c, f \);/, 'return vec4( c, f * 0.03 );'], [/\* uFogDensity \* 0\.8/g, '* uFogDensity * 0.08']],
+      setup(M, a) { const G = a.g; let v = G.gfx.exposure; Object.defineProperty(G.gfx, 'exposure', { configurable: true, get: () => v * 2, set: (x) => { v = x; } }); }, // dark under the trees: twice the light
+    },
+    cratefall: { air: () => [[/float f = min\(1\.0 - exp\(-od\), uFogX\[2\]\.y\);/, 'float f = min(1.0 - exp(-od), uFogX[2].y) * 0.1;']] },
+    'signal-dunes': { air: () => [[/float d = max\(\.0001, length\(v\)\);\s*vec3 dir = v \/ d;/, 'float d = max(.0001, length(v)); vec3 dir = v / d; d *= .1;']] },
+    brasscap: { air: () => [[/0\.86 \)/g, '0.1 )']], floor: -140 },
+    'sky-reach': { air: () => [[/od \*= smoothstep/, 'od *= 0.1 * smoothstep']], roof: 600 },
+    driftwood: { air: () => [[/\* uFogDensity/g, '* 0.1 * uFogDensity']], floor: -60, rim: { floor: -2.5, slope: 0.4 } }, // only the sea's face shows at its edge; the whirlpool in the middle keeps its depth
+    nalati: { air: () => [[/uFog\.x/g, '(uFog.x * 0.1)']] },
+    mossgate: {
+      air: () => [[/uFog\.x/g, '(uFog.x * 0.1)'], [/dist \* 0\.012 \* pool/g, 'dist * 0.0012 * pool']], floor: -60,
+      setup: (M, a) => { a.story({ chapter: 'end', fires: 'all' }); a.clear(); }, // every fire lit: land still asleep is grey and under mist
+    },
+  };
+  for (const [zone, f] of Object.entries(FLY)) {
+    const cfg = window.MMO_ZONES[zone], mid = () => cfg.centre, up = (y, d = 0) => { const c = mid(); return [c[0], c[1] + y, c[2] + d]; };
+    cfg.takes.fly = {
+      fly: true, warm: 2, clip: { near: 40, far: 9000 }, swaps: f.air, floor: f.floor ?? -150, rim: f.rim, roof: f.roof ?? 400, margin: 0.5,
+      hold: () => ({ pos: () => up(f.over ?? 420, 1), at: () => up(0), fov: 75 }),
+      lens: () => () => { const p = [1060, 900, 1060], l = Math.hypot(...p); return { p: p.map((v, i) => v + mid()[i]), q: window.MMO_REC.looking(p.map((v) => -v / l)), fov: f.fov ?? 22 }; },
+      async setup(M, a, T, c) { if (a.clean) a.clean(true); a.clear(); if (f.setup) await f.setup(M, a, T, c); },
+    };
+  }
 })();

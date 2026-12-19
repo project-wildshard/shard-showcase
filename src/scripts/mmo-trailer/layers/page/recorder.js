@@ -194,8 +194,9 @@
     const base = t.shot ? T.shots.find((s) => s.name === t.shot) : null;
     if (t.shot && !base) throw new Error('the room has no shot ' + t.shot);
     const item = { ...base, trailer: true, name: t.shot ?? o.take, hour: t.hour ?? base?.hour, weather: t.weather ?? base?.weather };
+    // a page is ready after more frames or fewer, as its files arrive: from here on every run counts from the same one
+    const ready = await new Promise((ok) => { H.post = () => { if (!A.ready(item)) return; H.post = null; const f = H.frame; H.frame = Math.max(f, 300); H.seed(4242); ok(f); }; });
     await T.boot(item);
-    const ready = H.frame;
     // frames back to back; the first three stay real ones, or a frame already asked for would wait on a timer that no longer runs
     H.real = 3; H.fast = t.fast ?? cfg.fast ?? true;
     M.camFree(); T.pre = null; T.hold = false;
@@ -228,7 +229,7 @@
       const hold = cfg.hold ?? ((h) => M.cam(h));
       if (t.hold) hold(t.hold(A)); else hold({ pos: () => l.p, at: () => { const a = ahead(l.q); return l.p.map((v, i) => v + a[i] * 10); }, get fov() { return l.fov; } });
     }
-    if (t.fly) { MMO.worldMode = MMO.MODE.cut; MMO.box.set([cfg.centre[0], cfg.centre[2], 250, t.margin ?? 0.5]); MMO.low.set([t.floor ?? -1e4, t.roof ?? 1e4]); if (cfg.fly) cfg.fly(A); }
+    if (t.fly) { MMO.worldMode = MMO.MODE.cut; MMO.box.set([cfg.centre[0], cfg.centre[2], 250, t.margin ?? 0.5]); MMO.low.set([t.floor, t.roof, t.rim?.floor ?? t.floor, t.rim?.slope ?? 0].map((v, i) => (i < 3 ? cfg.centre[1] + v : v))); if (cfg.fly) cfg.fly(A); }
     await M.secs(t.warm ?? (t.shot ? 0.1 : 0.5));
 
     const cv = document.createElement('canvas'); cv.width = W; cv.height = HT;
@@ -242,8 +243,8 @@
     T.rec = null;
     while (pending > 0) await wall();
     meta.seconds = ((await wall()) - t0) / 1000;
-    meta.lit = cfg.camera().far;
     const off = o.offset;
+    if (o.want.bare) { H.freeze(); return { frames: n, seconds: meta.seconds, ready, log: [...R.log] }; } // the take it is compared with keeps its own notes
     await post(`${o.dir}/camera.json`, JSON.stringify({ fps: 30, width: W, height: HT, zone: o.zone, take: o.take, frames: state.lens.map((l) => ({ p: l.p.map((v, i) => +(v - off[i]).toFixed(5)), q: l.q.map((v) => +v.toFixed(7)), fov: +l.fov.toFixed(4) })) }));
     if (t.cross !== undefined && state.lens[t.cross]) await post(`${o.dir}/camera-border.json`, JSON.stringify(border(o, t, meta, state.lens)));
     meta.log = [...R.log, ...T.notes, ...M.notes];
