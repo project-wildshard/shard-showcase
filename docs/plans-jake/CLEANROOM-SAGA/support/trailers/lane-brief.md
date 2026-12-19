@@ -160,6 +160,11 @@ Driftwood shipped first. Read its `tools/media/trailer/shots.js` (the
     crosses.
   - Shrink the foe's collision radius for the shot, since the flash is
     drawn at that radius.
+- **Brasscap's lessons (`601ae55`):**
+  - A sound cue proves nothing. Its bottles "shattered" for two rounds
+    while every shot missed. Log each hit and look at its frame.
+  - Check which hand the tracer leaves.
+  - To keep a giant boss's head in frame, put the lens low and tilt up.
 - **Signal Dunes's lessons (`71eecd2`):**
   - Log the weapon tip's path, then pick a foe whose body it crosses. A
     chest-high cut can never hit a jackal.
