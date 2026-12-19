@@ -1,0 +1,14 @@
+# Usage dashboard refresh: the nine rooms held still
+
+Jake asked to update the dashboard of what the nine clean rooms have
+cost. I re-ran the MacBook's stats. The Claude side came back the same
+as on 12-17. The new Codex spend since then, $7.33 of Sol, all landed
+outside the clean rooms, so the nine rooms still total about $15,769
+at list price and about 1,391% of a weekly. The meter moved more than
+the dollars: that week's peak is now 91%, and Sky Reach's share of it
+went from 69.0% to 69.7%.
+
+The Mac mini's snapshot stays at 12-17 19:05 UTC. Agents here don't
+touch the mini, so its numbers come in only when Jake saves them there.
+The dashboard's three data files were uploaded again, and its subtitle
+now gives each machine's snapshot time.

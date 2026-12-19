@@ -39,23 +39,24 @@ opus claude usage, we need to do something ismilar for measuring astra
 & sol codex sessions"*; 2026-12-15: *"merge the macbook & mini totals
 correctly"*, *"for both claude & codex"*. `python3 -I codex-usage.py`
 prints these, both machines' rollouts since 11-25 (the first clean
-room), as of 2026-12-17 19:08 UTC. The machine columns are Codex $.
+room), the Mac mini's as of 2026-12-17 19:05 UTC and the MacBook's as
+of 2026-12-18 23:53 UTC. The machine columns are Codex $.
 Jake, 2026-12-17: *"we worked on that 8th zone with astra ( update
 claude & codex ) stats"*: Sky Reach's V2, the eighth room past V1.
 
 | Clean room         | mac-mini |  macbook | Astra $ | Sol $ | Week % |
 |--------------------|---------:|---------:|--------:|------:|-------:|
 | signal-dunes       |        0 |    1,610 |   1,371 |   238 |  86.5% |
-| sky-reach          |    1,205 |        0 |     948 |   257 |  69.0% |
+| sky-reach          |    1,205 |        0 |     948 |   257 |  69.7% |
 | mossgate           |    1,187 |        0 |     887 |   300 | 122.6% |
 | showcase           |      591 |        0 |     586 |     6 |  75.4% |
 | pine-hollow        |      164 |        0 |     164 |     0 |  21.0% |
 | nalati             |        0 |       67 |      23 |    44 |   6.5% |
 | driftwood          |        0 |       52 |      51 |     1 |   7.5% |
 | brasscap           |        7 |        0 |       7 |     0 |   0.7% |
-| (not a clean room) |      191 |      708 |     225 |   673 | 105.7% |
+| (not a clean room) |      191 |      715 |     225 |   681 | 106.0% |
 | (not in rollouts)  |        0 |        0 |       0 |     0 |  12.0% |
-| **total**          |    3,346 |    2,436 |   4,262 | 1,520 | 507.0% |
+| **total**          |    3,346 |    2,443 |   4,262 | 1,527 | 507.9% |
 
 Per machine. The Mac mini:
 

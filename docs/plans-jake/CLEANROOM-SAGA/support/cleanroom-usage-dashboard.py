@@ -86,7 +86,7 @@ for k in sorted(weeks):
 
 code = pathlib.Path(__file__).read_text()
 meta = [{"label": "usage_dash.py", "value": code, "type": "code", "lang": "python"},
-        {"label": "Input", "value": "shard-showcase docs/plans-jake/CLEANROOM-SAGA/support/stats/*.csv (mac-mini 2026-12-17 19:05 UTC, macbook 2026-12-17 19:08 UTC)"}]
+        {"label": "Input", "value": "shard-showcase docs/plans-jake/CLEANROOM-SAGA/support/stats/*.csv (mac-mini 2026-12-17 19:05 UTC, macbook 2026-12-18 23:53 UTC)"}]
 for name, rows in (("rooms", out), ("codex", codex), ("weeks", week_rows)):
     (OUT / f"{name}.json").write_text(json.dumps({"rows": rows, "meta": meta}, indent=1))
 print(json.dumps(out[:3], indent=1)); print(codex[-3:]); print(week_rows)
