@@ -28,7 +28,7 @@ function unsign(scene, [x, z]) {
 // her board goes first, then she, from the ground up; the spirit alone drops;
 // the boy comes up out of its feet. Heights over the ground, as ../world/wipe.js.
 const on = (a, b, k) => Math.max(0, Math.min(1, (k - a) / (b - a)));
-const lines = (k) => ({ lit: on(-16, -12, k), one: k < -12 ? -1 : 0.01 + 0.3 * on(-12, -9, k) + 2.4 * on(-9, -4, k), two: k < 1 ? -1 : 0.01 + 2.1 * on(1, 8, k) + (k > 8 ? 9 : 0), own: on(1.5, 10, k) });
+const lines = (k) => ({ deck: 1 - on(-18, -12, k), lit: on(-16, -12, k), one: k < -11 ? -1 : 0.01 + 2.6 * on(-11, -5, k), two: k < 1 ? -1 : 0.01 + 2.1 * on(1, 8, k) + (k > 8 ? 9 : 0), own: on(1.5, 10, k) });
 
 export default {
   async build(root, ctx) {

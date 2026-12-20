@@ -40,6 +40,8 @@ his room's.
 - `lens.fly`: begins in another shot's last place and motion, so that
   there is no cut between the two (`village-pine` goes on with `grid`).
 - `page`: more takes for this sheet, beside `page/heroes.js`.
+- `near`: `{ zone: metres }`, the nearest a room's lens clips at least.
+  Flat water on flat sand fights in depth when it is too near.
 
 ## How it works
 

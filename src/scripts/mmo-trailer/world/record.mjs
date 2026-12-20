@@ -76,7 +76,7 @@ async function run(sheet, zone, mode, frames, list, { out, session }) {
     // a hero's game runs from the first frame of the film and only some of it is kept; a room without one draws just those
     const all = Boolean(hero), n = mode === 'path' ? (hero.until ?? sheet.frames) : all ? Math.max(...list) + 1 : list.length;
     await b.P.eval(`MMO_REC.names = ${JSON.stringify(all ? null : list)}; { const keep = new Set(${JSON.stringify(list)}); MMO_REC.skip = ${all} ? (i) => !keep.has(i) : null; } 1`);
-    const near = (p) => mode === 'hero' ? 0.4 : Math.min(40, Math.max(0.12, (gapTo(p, r.centre) - (sheet.reach?.[zone] ?? 0)) * 0.6));
+    const near = (p) => mode === 'hero' ? 0.4 : Math.min(40, Math.max(sheet.near?.[zone] ?? 0.12, (gapTo(p, r.centre) - (sheet.reach?.[zone] ?? 0)) * 0.6));
     const cam = mode === 'path' ? null : (all ? frames.slice(0, n) : list.map((f) => frames[f])).map((f) => ({ ...f, fov: mode === 'room' ? Math.atan(Math.tan(f.fov * Math.PI / 360) * OVER) * 360 / Math.PI : f.fov, near: near(f.p), p: f.p.map((v, i) => v + off[i]) }));
     const want = mode === 'path' ? {} : sky ? { played: true } : { played: true, mask: true };
     const res = await b.P.eval(`MMO_REC.run(${JSON.stringify({ zone, take, dir: '.', frames: n, want, offset: off, camera: cam })}).catch((e) => ({ error: String(e && e.stack || e) }))`, 3600000);

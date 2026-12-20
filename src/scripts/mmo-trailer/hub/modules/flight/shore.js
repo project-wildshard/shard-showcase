@@ -18,8 +18,9 @@ export function shore(root, ctx) {
   }
   const mesh = new THREE.Mesh(m.geometry(), surface(ctx, 'stone', { rough: 0.9 })); mesh.castShadow = mesh.receiveShadow = true; mesh.name = 'flight-revetment'; root.add(mesh);
 
-  // the strip's sand darkens toward the water, as the room's own does
-  const roads = ctx.parts.roads, G = SEGMENTS.find((q) => q.high?.zone === 'driftwood' && q.axis === 'z'), U = [26, 27, 28, 29, 30, 30.6, 31, 31.25, 31.6, 32.4], at = [], idx = [], rows = (o.z[1] - o.z[0]) / 0.5;
+  // the strip's sand darkens toward the water, as the room's own does, and on over
+  // the room's first metre of sand, which its light draws paler
+  const roads = ctx.parts.roads, G = SEGMENTS.find((q) => q.high?.zone === 'driftwood' && q.axis === 'z'), U = [26, 27, 28, 29, 30, 30.6, 31, 31.25, 31.7, 32.2, 32.6], at = [], idx = [], rows = (o.z[1] - o.z[0]) / 0.5;
   for (let i = 0; i <= rows; i++) for (const u of U) { const s = o.z[0] + i * 0.5 - G.at[1]; at.push(G.at[0] + u, (u > 31.25 ? o.top : roads.heightOn(G, s, u)) + 0.025, G.at[1] + s); }
   for (let i = 0; i < rows; i++) for (let j = 0; j < U.length - 1; j++) { const a = i * U.length + j, b = a + U.length; idx.push(a, b, a + 1, a + 1, b, b + 1); }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(at, 3)); g.setIndex(idx);
@@ -28,6 +29,6 @@ export function shore(root, ctx) {
     fragmentShader: `varying vec3 vW; uniform float uX;
       #include <common>
       #include <hub_pars>
-      void main(){ float n=hubFbm(vW.xz*.32)*3.2+hubNoise(vW.xz*1.7)*.5-1.9, k=smoothstep(-2.6,-1.1,vW.x-uX+n); gl_FragColor=vec4(mix(vec3(1.),vec3(.58,.5,.5),k),1.); }` }));
+      void main(){ float n=hubFbm(vW.xz*.32)*3.2+hubNoise(vW.xz*1.7)*.5-1.9, k=smoothstep(-3.8,-.4,vW.x-uX+n*.8); k*=smoothstep(1.4,.9,vW.x-uX); gl_FragColor=vec4(mix(vec3(1.),vec3(.36,.31,.31),k),1.); }` }));
   wet.frustumCulled = false; wet.renderOrder = 3; wet.name = 'flight-wet'; root.add(wet);
 }

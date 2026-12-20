@@ -64,9 +64,11 @@
       // the place is the line's at the moment it is drawn, whatever a step of the motor did to it
       const look = p.updateVisual.bind(p); p.updateVisual = (dt, m) => {
         const f = now() + 0.5, q = L.at(f); if (mode === 'foot') p.grounded = true;
-        q[1] += mode === 'dive' ? -0.9 * (1 - ease(S.dive, S.dive + 8, f)) : mode === 'board' ? 0.9 * (1 - ease(S.board, S.board + 7, f)) : 0; // the game lifts a diver 0.9 m in one step
+        q[1] += mode === 'dive' ? -0.9 * (1 - ease(S.dive, S.dive + 8, f)) : mode === 'board' ? -0.25 * (1 - ease(S.board, S.board + 6, f)) : 0; // the game lifts a diver 0.9 m in one step
         if (mode !== 'foot') p.pos.set(...q); else { p.pos.x = q[0]; p.pos.z = q[2]; } p.vel.set(...L.speed(f)); if (mode === 'foot') p.vel.y = 0; look(dt, m);
+        if (mode === 'dive') { const v = L.speed(f), down = Math.atan2(-v[1], Math.hypot(v[0], v[2])); p.bodyTilt.rotation.x = ease(S.dive - 1, S.dive + 9, f) * (Math.PI / 2 + 0.12 * Math.max(0, down)); } // an arrow, along the way she falls
       };
+      const limbs = p.hero.update.bind(p.hero); p.hero.update = (...a) => { if (mode === 'dive') p.hero.anim.pitch = 1; limbs(...a); }; // arms back
       bones(T, p.root, () => p.pos); void V; A.hideClutter(); await M.secs(0.5);
     },
   };
@@ -124,10 +126,11 @@
       every(T, () => {
         const f = Math.max(now(), S.frame - 14), v = L.speed(f), q = L.at(f), h = yaw(f); g.cam.yaw = h; g.cam.autoFollow = false;
         p.pos.x = q[0]; p.pos.z = q[2]; p.vel.x = v[0]; p.vel.z = v[2]; p.yaw = h; if (p.iframes !== undefined) p.iframes = 0.2;
+        g.heroMoveOverride = f < S.land ? 'fall' : f < S.land + 12 ? 'sprint' : null; // his knees take the fall, and he is off at once
         if (f < S.land) { p.pos.y = q[1]; p.vel.y = v[1]; p.grounded = false; } else if (air) { air = false; p.pos.y = q[1] + 0.02; p.vel.y = -3; }
       });
       // the game keeps a player within 26 m of the square, and the road is further: his place is put right after each of its steps
-      const step = p.step.bind(p); p.step = (dt, i) => { step(dt, i); const f = Math.max(now(), S.frame - 14) + 0.5, q = L.at(f); p.pos.x = q[0]; p.pos.z = q[2]; if (f < S.land) p.pos.y = q[1]; };
+      const step = p.step.bind(p); p.step = (dt, i) => { step(dt, i); const f = Math.max(now(), S.frame - 14) + 0.5, q = L.at(f); p.pos.x = q[0]; p.pos.z = q[2]; const v = L.speed(f); if (f < S.land) { p.pos.y = q[1]; p.anim.vy = Math.min(-9, v[1]); } else if (f < S.land + 12) p.anim.speed = Math.hypot(v[0], v[2]); };
       bones(T, g.hero.root, () => p.pos); A.hideClutter(); await M.secs(0.3);
     },
   };

@@ -6,8 +6,9 @@ export default {
   frames: sheet.frames,
   modules: [{ name: 'sky', clouds: false, shadow: 0 }, ...VILLAGE.filter((m) => m !== 'mist'), { name: 'roads', ends: sheet.ends, banks: sheet.banks, near: [281.25, 562.5], calm: true, steep: true }, {
     name: 'flight', sheet, layers: '../../mt20/layers',
-    grades: { 'sky-reach-hero': { gain: 1.15, gamma: 0.9, sat: 1.05 }, 'driftwood-hero': { gain: 1.1, gamma: 0.9, sat: 1 } },
-    fill: { driftwood: [[0, 0.3], [140, 0.35], [165, 0.7]] }, bites: false, without: [271.55, 569.5], shore: { level: sheet.road.level, open: [549, 596] }, marks: { level: sheet.road.level, steps: [[63, 1.4, 0], [66, 1.5, 0], [69, 1.1, 0], [72, 0.7, 0], [90, 0.6], ...[96, 99, 102, 105, 108, 111, 114, 117, 121, 124, 127, 131, 134, 138, 142].map((f) => [f, 0.55]), ...[[146, 0.7], [150, 0.9], [155, 1.15], [160, 1.25], [165, 1.2], [171, 1], [177, 0.7]].map(([f, k]) => [f, k, sheet.road.level, 'water'])], wind: [15, 64] },
+    rim: 0.15, spirit: { gain: 1.7 },
+    grades: { 'sky-reach': { gain: 1, gamma: 0.95, sat: 1.05 }, 'sky-reach-hero': { gain: 1.15, gamma: 0.9, sat: 1.05 }, 'driftwood-hero': { gain: 1.1, gamma: 0.9, sat: 1 } },
+    fill: { driftwood: [[0, 0.3], [140, 0.35], [165, 0.7]] }, bites: false, without: [271.55, 569.5], shore: { level: sheet.road.level, open: [549, 596], top: -0.56 }, marks: { level: sheet.road.level, steps: [[59, 1.5, 0], [61, 1.6, 0], [63, 1.5, 0], [66, 1.2, 0], [69, 0.9, 0], [72, 0.6, 0], [90, 0.6], ...[101, 104, 108, 111, 114, 117, 120, 124, 127, 130, 134, 137, 141].map((f) => [f, 0.5]), ...[[145, 0.7], [149, 0.9], [155, 1.15], [161, 1.25], [167, 1.1], [173, 0.8], [179, 0.6]].map(([f, k]) => [f, k, sheet.road.level, 'water'])], wind: [15, 64] },
     sea: { level: -84, glow: 0.8, lit: [0.1, 0.085, 0.07], shade: [0.22, 0.28, 0.42] },
     air: { skies: ['sky-reach', 'driftwood'], from: sheet.change.at, way: [1, 0], reach: 200, wide: 170 },
   }],

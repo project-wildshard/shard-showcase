@@ -8,7 +8,7 @@ import * as THREE from 'three';
 import { json } from '../grid/files.js';
 import { cell, lerp, smooth } from '../../core/rng.js';
 
-const LIFE = 24, EACH = 46, GRAVITY = 9.8;
+const LIFE = 40, EACH = 60, GRAVITY = 9.8;
 
 export async function marks(root, ctx) {
   const S = ctx.options.sheet, C = S.change, o = { steps: [], tint: [0.5, 0.85, 1.15], sand: [0.62, 0.47, 0.28], ...ctx.options.marks }, { walk } = await json(`${ctx.options.layers}/camera.json`), last = S.frames - 1;
@@ -22,17 +22,17 @@ export async function marks(root, ctx) {
   const n = Math.max(1, o.steps.length) * EACH, g = new THREE.InstancedBufferGeometry(), one = new THREE.PlaneGeometry(2, 2); g.index = one.index; g.setAttribute('position', one.attributes.position);
   const at = new THREE.InstancedBufferAttribute(new Float32Array(n * 4), 4), look = new THREE.InstancedBufferAttribute(new Float32Array(n * 2), 2); g.setAttribute('at', at); g.setAttribute('look', look); g.instanceCount = n; const wet = new THREE.InstancedBufferAttribute(new Float32Array(n).map((_, i) => (o.steps[Math.floor(i / EACH)]?.[3] ? 1 : 0)), 1); g.setAttribute('wet', wet);
   const m = new THREE.Mesh(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { uC: { value: new THREE.Vector3(...o.sand) } },
-    vertexShader: 'attribute vec4 at; attribute vec2 look; attribute float wet; varying vec2 vP,vLook; varying float vWet; void main(){ vP=position.xy; vLook=look; vWet=wet; vec4 p=viewMatrix*vec4(at.xyz,1.); vLook.x*=smoothstep(1.5,4.,-p.z); p.xy+=position.xy*at.w; gl_Position=projectionMatrix*p; }',
+    vertexShader: 'attribute vec4 at; attribute vec2 look; attribute float wet; varying vec2 vP,vLook; varying float vWet; void main(){ vP=position.xy; vLook=look; vWet=wet; vec4 p=viewMatrix*vec4(at.xyz,1.); vLook.x*=smoothstep(1.5,4.,-p.z); p.xy+=position.xy*at.w*(at.w>.07?vec2(1.7,mix(.55,1.,wet)):vec2(1.)); gl_Position=projectionMatrix*p; }',
     fragmentShader: `varying vec2 vP,vLook; varying float vWet; uniform vec3 uC;
       #include <common>
       #include <hub_pars>
       void main(){ float r=length(vP); if(r>1.||vLook.x<=0.) discard; float q=hubFbm(vP*1.4+vLook.y*31.), b=smoothstep(1.,.1,r+(q-.5)*.8); gl_FragColor=vec4(mix(uC,vec3(.86,.95,.97),vWet)*(uSunCol*.2+hubAir(vec3(0.,.4,0.))*.4),b*vLook.x); }` }));
   m.frustumCulled = false; m.renderOrder = 5; m.name = 'flight-sand'; root.add(m);
   // ---- the light along the road's middle
-  const u = { uT: { value: -1 }, uTint: { value: new THREE.Vector3(...o.tint) }, uAt: { value: new THREE.Vector2(...C.at) } };
-  const ring = new THREE.Mesh(new THREE.PlaneGeometry(14, 240).rotateX(-Math.PI / 2).translate(C.at[0], 0.03, C.at[1]), new THREE.ShaderMaterial({ uniforms: u, transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor,
+  const u = { uT: { value: -1 }, uOn: { value: 0 }, uHubTime: ctx.hub.uHubTime, uTint: { value: new THREE.Vector3(...o.tint) }, uAt: { value: new THREE.Vector2(...C.at) } };
+  const ring = new THREE.Mesh(new THREE.PlaneGeometry(14, 520).rotateX(-Math.PI / 2).translate(C.at[0], 0.03, C.at[1]), new THREE.ShaderMaterial({ uniforms: u, transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor,
     vertexShader: 'varying vec3 vW; void main(){ vW=position; gl_Position=projectionMatrix*viewMatrix*vec4(position,1.); }',
-    fragmentShader: 'varying vec3 vW; uniform float uT; uniform vec3 uTint; uniform vec2 uAt; void main(){ vec2 p=vW.xz-uAt; float a=abs(p.y), w=uT*95., line=exp(-p.x*p.x*26.)+.3*exp(-p.x*p.x*1.1), run=exp(-pow((a-w)/(2.+w*.16),2.))*exp(-uT*2.2), tail=smoothstep(w,0.,a)*exp(-uT*4.)*.4; gl_FragColor=vec4(uTint*line*(run+tail),1.); }' }));
+    fragmentShader: 'varying vec3 vW; uniform float uT,uOn,uHubTime; uniform vec3 uTint; uniform vec2 uAt; void main(){ vec2 p=vW.xz-uAt; float a=abs(p.y), w=uT*95., line=exp(-p.x*p.x*90.)+.13*exp(-p.x*p.x*1.3), run=exp(-pow((a-w)/(2.+w*.16),2.))*exp(-uT*2.2), tail=smoothstep(w,0.,a)*exp(-uT*4.)*.4; if(uT<=0.) run=tail=0.; float flow=.75+.25*sin(p.y*.35+uHubTime*5.)*sin(p.y*.13-uHubTime*3.); gl_FragColor=vec4(uTint*line*(run+tail+uOn*flow*smoothstep(260.,200.,a)),1.); }' }));
   ring.frustumCulled = false; ring.renderOrder = 4; ring.name = 'flight-line'; root.add(ring);
   // ---- rings and a wake on the water where a foot went in
   const rings = o.steps.filter((q) => q[3]), RG = new THREE.PlaneGeometry(2, 2).rotateX(-Math.PI / 2), foam = rings.map(([born, hard], s) => {
@@ -66,13 +66,13 @@ export async function marks(root, ctx) {
       const w = feet(born).map((y, c) => (c === 1 ? ground ?? y : y)), v = feet(born + 1), way = [v[0] - w[0], v[2] - w[2]], l = Math.hypot(...way) || 1, t = (f - born) / 30;
       for (let e = 0; e < EACH; e++) {
         const k = s * EACH + e, id = s * 71 + e; if (t <= 0 || t * 30 >= LIFE) { look.setXY(k, 0, 0); continue; }
-        const puff = e < (water ? 5 : 14), a = cell(id, 1) * 6.283, r = cell(id, 2), up = puff ? 0.5 + 0.6 * r : 1.4 + 2.8 * cell(id, 3) * hard, out = (puff ? 1 : 1.2 + 1.6 * r) * hard, slow = puff ? 1.4 * (1 - Math.exp(-t / 0.35)) * 0.5 : t;
+        const puff = e < (water ? 5 : 26), a = cell(id, 1) * 6.283, r = cell(id, 2), up = puff ? 0.15 + 0.5 * r : 1.4 + 2.8 * cell(id, 3) * hard, out = (puff ? 1 : 1.2 + 1.6 * r) * hard, slow = puff ? 1.4 * (1 - Math.exp(-t / 0.35)) * 0.5 : t;
         const y = puff ? up * slow * hard + 0.1 : up * t - 0.5 * GRAVITY * t * t; if (y < -0.1) { look.setXY(k, 0, 0); continue; }
-        at.setXYZW(k, w[0] + (Math.cos(a) * out - way[0] / l * (puff ? 0.4 : 1.6) * hard) * slow, w[1] + y + 0.03, w[2] + (Math.sin(a) * out - way[1] / l * (puff ? 0.4 : 1.6) * hard) * slow, puff ? (0.1 + 0.42 * Math.sqrt(t) * (0.6 + r)) * Math.sqrt(hard) : (water ? 0.02 : 0.012) + (water ? 0.04 : 0.022) * r * r);
-        look.setXY(k, puff ? (water ? 0.42 : 0.2) * smooth(0, 0.05, t) * (1 - t * 30 / LIFE) ** 1.6 : 0.85, cell(id, 5));
+        const back = puff && !water ? 1.5 * hard * cell(id, 8) : 0; at.setXYZW(k, w[0] - way[0] / l * back + (Math.cos(a) * out - way[0] / l * (puff ? 0.4 : 1.6) * hard) * slow, w[1] + y + 0.03, w[2] - way[1] / l * back + (Math.sin(a) * out - way[1] / l * (puff ? 0.4 : 1.6) * hard) * slow, puff ? (0.16 + 0.5 * Math.sqrt(t) * (0.6 + r)) * Math.sqrt(hard) : (water ? 0.02 : 0.012) + (water ? 0.04 : 0.022) * r * r);
+        look.setXY(k, puff ? (water ? 0.42 : (hard > 1 ? 0.2 : 0.09)) * smooth(0, 0.12, t) * (1 - t * 30 / LIFE) ** 1.6 : 0.85, cell(id, 5));
       }
     });
     wind(f);
-    at.needsUpdate = look.needsUpdate = true; const t = (f - C.frame) / 30; u.uT.value = Math.max(t, 0); ring.visible = t > 0 && t < 1.4;
+    at.needsUpdate = look.needsUpdate = true; const t = (f - C.frame) / 30; u.uT.value = Math.max(t, 0); u.uOn.value = 0.75 * smooth(20, 58, f) * (1 - 0.5 * smooth(96, 120, f)); ring.visible = f > 20;
   };
 }
