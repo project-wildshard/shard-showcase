@@ -44,14 +44,20 @@ export default {
     hub.uSeaLit = { value: new THREE.Vector3() }; hub.uSeaShade = { value: new THREE.Vector3() };
     C.hub_pars = C.hub_pars.replace(/return uSunCol\*vec3\([^)]*\)\+vec3\([^)]*\)/, () => 'return uSunCol*uSeaLit*.2+uSeaShade*.62').replace('uniform vec4 uHaze,uFloor,uCloudShade;', 'uniform vec4 uHaze,uFloor,uCloudShade; uniform vec3 uSeaLit,uSeaShade;');
     if (!C.hub_pars.includes('uSeaLit*.2')) throw new Error('grid/sea.js has changed: the mist has another colour');
+    // what stands deep in the cloud is already in its colour: the haze toward a low sun must not bleach it
+    C.hub_pars = once(C.hub_pars, 'float f=min(1.-exp(-od),uHaze.w);', 'float f=min(1.-exp(-od),uHaze.w)*(1.-.9*smoothstep(4.,-34.,wp.y)); if(uVeil.x>0.){ float m=uVeil.x*smoothstep(uVeil.y+48.,uVeil.y-6.,wp.x)*smoothstep(uVeil.w+22.*hubNoise(wp.xz*.021),uVeil.z,wp.y); col=mix(col,mix(hubFloorCol(wp),hubAir(normalize(wp-uHubEye)),.62),m*(.8+.2*hubNoise(wp.yz*.05))); }', 'core/chunks.js');
+    // past Brasscap's west edge the ground ends in a straight wall, seen down the canyon toward the low sun: cloud there
+    hub.uVeil = { value: new THREE.Vector4(0, -818, 6, 26) }; C.hub_pars = once(C.hub_pars, 'uniform vec3 uSeaLit,uSeaShade;', 'uniform vec3 uSeaLit,uSeaShade; uniform vec4 uVeil;', 'flyover/hub.js');
+    // the rock faces that look north are near the lens here, in the shade
+    find('edge-rock').material.color.setRGB(1.9, 1.85, 1.75);
     const sea = find('grid-sea').material.uniforms, cloud = { value: new THREE.Vector3(1, 1, 1) };
     top.traverse((o) => { if (o.renderOrder === -800) { o.material.uniforms.uTone = cloud; o.material.fragmentShader = once(o.material.fragmentShader, 'gl_FragColor=v.z<0.?texture2D(tCloud,uv):vec4(0.,0.,0.,1.);', 'gl_FragColor=v.z<0.?texture2D(tCloud,uv)*vec4(uTone,1.):vec4(0.,0.,0.,1.);', 'sky/clouds.js').replace('uniform vec2 uHalf;', 'uniform vec2 uHalf; uniform vec3 uTone;'); } });
     // each square's own change of light
     for (const Z of ZONES) {
       const m = top.getObjectByName(Z.zone), keys = MOODS[Z.zone]; if (!m?.material.uniforms.uDawn) continue;
-      const u = m.material.uniforms; u.uTone = { value: new THREE.Vector3(1, 1, 1) }; u.uLift = { value: 0 };
-      m.material.fragmentShader = once(once(m.material.fragmentShader, 'vec3 col=c.rgb;', 'vec3 col=c.rgb*uTone; col*=1.+uLift*exp(-dot(col,vec3(.3,.59,.11))*16.);', 'grid/panes.js'), 'uniform vec4 uDawn,uLeaf;', 'uniform vec4 uDawn,uLeaf; uniform vec3 uTone; uniform float uLift;', 'grid/panes.js');
-      live.push((f) => { const k = between(keys, f); u.uTone.value.fromArray(k.tone); u.uLift.value = k.lift; u.uDawn.value.set(k.relight, k.sun, 0, 0); });
+      const u = m.material.uniforms; u.uTone = { value: new THREE.Vector3(1, 1, 1) }; u.uLift = { value: 0 }; u.uShine = { value: 0 };
+      m.material.fragmentShader = once(once(m.material.fragmentShader, 'vec3 col=c.rgb;', 'vec3 col=c.rgb*uTone; col*=1.+uLift*exp(-dot(col,vec3(.3,.59,.11))*16.); col+=uShine*vec3(1.,.8,.55)*pow(max(max(c.r,max(c.g,c.b))-.3,0.)*1.43,1.6)*3.;', 'grid/panes.js'), 'uniform vec4 uDawn,uLeaf;', 'uniform vec4 uDawn,uLeaf; uniform vec3 uTone; uniform float uLift,uShine;', 'grid/panes.js');
+      live.push((f) => { const k = between(keys, f); u.uTone.value.fromArray(k.tone); u.uLift.value = k.lift; u.uShine.value = k.glow; u.uDawn.value.set(k.relight, k.sun, 0, 0); });
     }
     const open = wisp(root), white = new THREE.Vector3(0.78, 0.84, 0.95), on = lamps(root), glass = []; top.traverse((o) => { if (o.isMesh && o.material.isMeshStandardMaterial && o.material.roughness === 0.12) { o.material.emissive = new THREE.Color(1, 0.55, 0.2); glass.push(o.material); } });
     live.push((f) => {
@@ -59,7 +65,7 @@ export default {
       for (const k of ['zenith', 'horizon', 'horizonSun', 'glow', 'below', 'bounce']) { look[k] = d[k]; v('u' + k[0].toUpperCase() + k.slice(1), d[k]); }
       look.light = d.light; sun.color = d.colour; sun.power = d.power; sun.dir.copy(d.dir); look.haze[0] = d.haze; hub.uHaze.value.x = d.haze;
       hub.uSeaLit.value.fromArray(d.seaLit); hub.uSeaShade.value.fromArray(d.seaShade); sea.uLit.value.fromArray(d.seaLit); sea.uShade.value.fromArray(d.seaShade); cloud.value.fromArray(d.cloud);
-      on(d.lamps); open(f, white); for (const m of glass) m.emissiveIntensity = d.glass;
+      on(d.lamps); hub.uVeil.value.x = Math.min(1, Math.max(0, (f - 440) / 20, 0) * Math.max(0, Math.min(1, (560 - f) / 20))); open(f, white); for (const m of glass) m.emissiveIntensity = d.glass;
     });
     ctx.options.live = live;
   },

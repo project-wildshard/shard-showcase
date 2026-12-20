@@ -3,6 +3,10 @@
 // --hide full: the quick recording of every tenth frame.
 import { flight, FRAMES } from '../../flyover/path.js';
 import { VILLAGE } from '../core/sets.js';
+import { ZONES } from '../modules/grid/zones.js';
+
+// what hung unseen over Cratefall was the glow of its searchlights, and this recording keeps that out of the distances
+ZONES.find((z) => z.zone === 'cratefall').ghost = false;
 
 const { hide } = await (await fetch('/__hub/job')).json(), without = (k) => hide?.includes(k);
 export default {

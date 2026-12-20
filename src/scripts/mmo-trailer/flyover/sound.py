@@ -169,7 +169,7 @@ def places(camera, kit):
     mid = wind(CUT, 'fly mid', 350, 1700, .5, .55) * (np.clip(sp, 0, 2) ** 1.8)[:, None]
     top = wind(CUT, 'fly top', 1600, 6000, .4, .6) * (np.clip(sp, 0, 2) ** 2.6)[:, None]
     air = wind(CUT, 'fly high', 200, 900, 1.2, .6) * np.clip(hi / 500, 0, 1)[:, None]
-    w.put('wind', 0, low * .9 + mid * .5 + top * .3 + air * .5, -23)
+    w.put('wind', 0, low * .9 + mid * .5 + top * .3 + air * .5, -17.5)
     # what goes by close
     for f, seat, lv, size in [(101, -1, -20, 1.3), (130, 1, -23, 1.3), (158, 1, -25, .8), (262, -1, -27, .9), (304, 1, -20, 1), (436, 1, -21, 1.1), (477, -1, -20, 1), (514, -1, -20, 1.2), (598, 1, -17, 1.5), (640, 1, -24, 1)]:
         n = int(size * SR); w.put('near', at(f) - int(.55 * n), whoosh(n, ('by', f), .55, 160, 4800, seat, 3), lv, 'sky', .3)
