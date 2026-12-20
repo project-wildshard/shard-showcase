@@ -30,7 +30,7 @@
   // ----------------------------------------------------------------- Nalati
   const N = Z.nalati;
   N.takes.world = {
-    warm: 0.1, hour: 8.3, ...fly, clip, swaps: room ? N.takes.fly.swaps : undefined,
+    warm: 0.1, hour: 8.8, ...fly, clip, swaps: room ? N.takes.fly.swaps : undefined,
     async setup(M, A, T) {
       const g = A.g, S = W.hero, L = way(S.way), F = film(S.lead, 0.1), p = g.player, s = g.steed, land = g.world.zone, n = land.n;
       A.progress('mq_stones'); A.clean(true); A.clear();

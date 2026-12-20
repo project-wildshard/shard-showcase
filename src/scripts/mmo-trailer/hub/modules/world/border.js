@@ -29,7 +29,7 @@ export function border(root, ctx) {
       fragmentShader: `varying float vA,vX; uniform float uHubTime,uX; uniform vec2 uLine; uniform vec3 uTint;
         #include <common>
         #include <hub_pars>
-        void main(){ float a=abs(vA), run=fract((vX-uX)/90.+uHubTime*.9), l=(exp(-a*a*90.)*1.5+exp(-a*a*9.)*.16)*(.7+1.3*exp(-run*5.))*smoothstep(1.,.8,a)*uLine.y; gl_FragColor=vec4(uTint*l+vec3(.5,.6,.6)*l*l*.35,1.); }` }));
+        void main(){ float a=abs(vA), run=fract((vX-uX)/90.+uHubTime*.9), l=(exp(-a*a*70.)+exp(-a*a*7.)*.22)*(.8+1.1*exp(-run*5.))*smoothstep(1.,.8,a)*uLine.y; gl_FragColor=vec4(uTint*l*1.2+vec3(.5,.6,.6)*l*l*.1,1.); }` }));
     k.frustumCulled = false; k.renderOrder = 6; k.name = 'world-lead'; root.add(k); lead = (f) => { v.uLine.value.y = line(o.lead.light, f); k.visible = v.uLine.value.y > 0; };
   }
   return (f) => { lead(f); const a = (f - C.frame) / 30; u.uHit.value = a > -0.02 && a < 1.4 ? Math.max(a, 0) : -1; };

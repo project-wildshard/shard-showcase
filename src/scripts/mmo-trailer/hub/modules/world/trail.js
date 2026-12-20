@@ -11,7 +11,7 @@ const LIFE = 26;
 
 export async function trail(root, ctx) {
   const S = ctx.options.sheet, C = S.change, o = { dust: [[0.60, 0.43, 0.27], [0.50, 0.19, 0.09]], every: 9, ...ctx.options.trail }, { walk } = await json(`${ctx.options.layers}/camera.json`);
-  const foot = !S.change.lift, rider = S.change.mounted; // the next one is on foot too, not on a horse; mounted: the first one is the rider
+  const rider = S.change.mounted, foot = !S.change.lift || rider; // the next one is on foot too, not on a horse; mounted: the first one is the rider
   const last = S.frames - 1, dir = Math.sign(S.road.to[2] - S.road.from[2]), from = S.road.from[2] * dir, to = S.road.to[2] * dir, drawn = S.heroes[0].spirit; // along the way he goes
   const feet = (f) => { const g = Math.max(0, Math.min(last, f)), i = Math.floor(g), j = Math.min(last, i + 1), w = walk[g < C.frame ? 0 : 1], a = w[i], b = w[j] ?? a; return a.map((v, k) => lerp(v, b[k], g - i)); };
 
