@@ -284,13 +284,13 @@ def crossing(w, i, m, key, colour):
     n = int(1.5 * SR)
     u = np.arange(n) / SR
     deep = pan(np.tanh(np.sin(2 * np.pi * np.cumsum(44 + 110 * np.exp(-u * 16)) / SR) * np.exp(-u / .33) * 2.2), 0)
-    w.put('hits', i, deep, -11.5, note=f'border {key}')
-    w.put('hits', i, splinter(int(.5 * SR), 'crossing') * .85 + pan(click(int(.5 * SR), rng('crossing'), 900, 12000, .012, 1.5), 0), -11, 'sky', .45)
+    w.put('hits', i, deep, -12.5, note=f'border {key}')
+    w.put('hits', i, splinter(int(.5 * SR), 'crossing') * .85 + pan(click(int(.5 * SR), rng('crossing'), 900, 12000, .012, 1.5), 0), -12, 'sky', .45)
     for q, lv, s in ((12, -14, 0), (19, -17, -.5), (24, -16, .5), (36, -20, 0)):
         w.put('light', i, bar('bell' if q < 30 else 'glass', m + q, 1, ('crossing', q), s), lv, 'sky', .6)
     w.put('light', i, grains(n, 'crossing', np.interp(u, [0, .12, 1.5], [420, 200, 0]), 2500, 11000, .014) * np.exp(-u / .22)[:, None], -20, 'sky', .5)
     for name, take, rate, lv in colour:
-        w.put('hits', i, w.game(name, take, rate, cut=1.6), lv, 'sky', .35)
+        w.put('hits', i, w.game(name, take, rate, cut=1.6), lv - 1.5, 'sky', .35)
 
 
 # ---------------------------------------------------------------- the film
