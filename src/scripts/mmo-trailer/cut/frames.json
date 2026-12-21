@@ -37,10 +37,10 @@
  "blows": {
   "about": "five fights of 72 frames; each contact frame is held once more",
   "pine": {"in": 0, "cameras": [27, 45], "gallop": [0, 26], "heldBreath": [27, 44], "contact": 54, "bossDown": 64, "slidesTo": 71},
-  "brass": {"in": 72, "cameras": [99, 117], "rises": [72, 98], "contact": 126, "bladesBreak": [127, 143], "bladePassesLens": [139, 143]},
-  "sky": {"in": 144, "cameras": [171, 189], "leaps": 181, "contact": 198, "lands": 206, "skidsTo": 215},
+  "brass": {"in": 72, "cameras": [99, 117], "rises": [74, 90], "contact": 126, "bladesBreak": [127, 143], "bladePassesLens": [139, 143]},
+  "moss": {"in": 144, "cameras": [171, 189, 207], "leaps": 186, "contact": 198, "hearthLights": 198, "lands": 205, "bossDown": 210},
   "drift": {"in": 216, "cameras": [243, 261], "insideMouth": [216, 242], "leaps": 255, "contact": 270, "jawShuts": [271, 274], "lands": 277, "bossDown": 283},
-  "moss": {"in": 288, "cameras": [315, 333, 351], "leaps": 330, "contact": 342, "hearthLights": 342, "lands": 349, "bossDown": 354, "hearthBurnsTo": 359}
+  "sky": {"in": 288, "cameras": [315, 333], "leaps": 325, "contact": 342, "lands": 350, "skidsTo": 359}
  },
  "eyes": {"dark": 12, "opens": {"pine": 18, "crate": 27, "dunes": 36, "brass": 45, "sky": 54, "drift": 54, "nalati": 54, "moss": 54}, "pupils": 72},
  "scatter": {"first": 20, "leave": [23, 36], "lift": 36, "star": 75},

@@ -858,7 +858,7 @@ def blows(w):
     the hit has the room to be the biggest thing there"""
     f = F['blows']
     Q = lambda q: at('blows', q)
-    P, B_, S, D, M_ = (f[z] for z in FIGHTS)
+    P, B_, S, D, M_ = (f[z] for z in ('pine', 'brass', 'sky', 'drift', 'moss'))
     fx = lambda group, q, name, lv, take=0, rate=1.0, seat=0.0, room='arena', wet=.4, **o: w.put(group, Q(q), w.game(name, take, rate, seat, **o), lv, room, wet)
     for k, z in enumerate(FIGHTS):  # the same heart in every hit, heavier each time
         c = f[z]['contact']
@@ -925,8 +925,8 @@ def blows(w):
     m0, m1 = D['insideMouth']
     n = Q(m1 + 1) - Q(m0)
     u = np.linspace(0, 1, n)
-    w.put('place', Q(m0), (lp(noise(n, 'maw'), 320, 2) * 3 * (np.sin(np.pi * u) ** .7)[:, None] + bp(noise(n, 'maw2'), 200, 900, 1) * (u ** 2)[:, None]) * np.clip((1 - u) * 20, 0, 1)[:, None], -15, 'cave', .7)
-    fx('beasts', m0 + 2, 'drift-boss_roar', -15, 1, .55, 0, 'cave', .8, low=900, cut=.95)
+    w.put('place', Q(m0), (lp(noise(n, 'maw'), 320, 2) * 3 * (np.sin(np.pi * u) ** .7)[:, None] + bp(noise(n, 'maw2'), 200, 900, 1) * (u ** 2)[:, None]) * np.clip((1 - u) * 20, 0, 1)[:, None], -17.5, 'cave', .7)
+    fx('beasts', m0 + 2, 'drift-boss_roar', -17, 1, .55, 0, 'cave', .8, low=900, cut=.95)
     for k, q in enumerate([m0 + 5, m0 + 16]):
         fx('body', q, 'drift-bubbles', -21, k, 1.2, .5 * (-1) ** k, 'cave', .8)
     for k, q in enumerate([m0 + 4, m0 + 12, m0 + 20]):
@@ -954,13 +954,13 @@ def blows(w):
     c = M_['contact']
     fx('moves', c - 4, 'moss-swing_staff', -14, room='cave')
     for name, lv, rate in (('moss-ember_burst', -8, 1), ('moss-hit_crit', -8, 1), ('crate-explosion_big', -9, .9), ('moss-fire_ignite', -9, .8), ('moss-beacon_light', -13, 1)):
-        fx('hits', c, name, lv, rate=rate, room='cave', wet=.6)
+        fx('hits', c, name, lv + 1.5, rate=rate, room='cave', wet=.6, cut=secs(D['in'] - c + 3))  # gone by the next fight
     fx('beasts', c + 3, 'moss-boss_roar', -15, 0, .9, .3, 'cave', .8, cut=.6); fx('body', M_['lands'], 'moss-land_soft', -19, seat=-.2, room='cave')
-    fx('quiet', M_['bossDown'], 'moss-giant_step', -22, 0, .55, .3, 'cave', .8, low=600)  # Old Hush, on his back
-    i = Q(M_['hearthLights'] + 3)  # the hearth burns, and it is quiet enough to hear it: mix.py's hush leaves this group alone
-    k = at('eyes', 20) - i
+    fx('beasts', M_['bossDown'], 'moss-giant_step', -18, 0, .55, .3, 'cave', .8, low=600)  # Old Hush, on his back
+    i = Q(M_['hearthLights'] + 3)  # the hearth burns until the next fight
+    k = Q(D['in']) - i
     fire = lp(noise(k, 'fire'), 420) * (1 + .5 * wander(k, 11, rng('fire')))[:, None] * 1.5 + grains(k, 'crackle', 45, 1200, 6000, .004)
-    w.put('quiet', i, fire * env(k, (0, 0), (.15, 1), (k / SR - .25, .7), (k / SR, 0))[:, None], -33, 'cave', .5)
+    w.put('place', i, fire * env(k, (0, 0), (.15, 1), (k / SR - .05, .7), (k / SR, 0))[:, None], -30, 'cave', .5)
 
 
 def eyes(w):

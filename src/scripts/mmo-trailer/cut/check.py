@@ -233,7 +233,7 @@ if v.with_suffix('.wav').exists():
     cross = [(w[7:], s) for w, s in events if w.startswith('border ')]
     for z, s in cross:
         print(f'   crossing {z:7s} {s:5.2f} s: the gap before {at_(s - .18, s - .02):.0f}, the hit {at_(s, s + .25):.0f}, the bar after {at_(s + .6, s + 2.0):.0f}; on a phone {at_(s - .18, s - .02, small):.0f} / {at_(s, s + .25, small):.0f} / {at_(s + .6, s + 2.0, small):.0f}')
-    b0, cuts = FILM['blows'][0], [F['blows'][k]['contact'] / 30 for k in ('pine', 'brass', 'sky', 'drift', 'moss')]
+    b0, cuts = FILM['blows'][0], sorted(F['blows'][k]['contact'] / 30 for k in ('pine', 'brass', 'sky', 'drift', 'moss'))
     low = [min(at_(b0 + a + .1 * i, b0 + a + .1 * i + .2) for i in range(3, int((z - a) * 10) - 1)) for a, z in zip(cuts, cuts[1:])]
     print('   blows: hits ', ' '.join(f'{at_(b0 + c, b0 + c + .25):.0f}' for c in cuts), '  the lowest between', ' '.join(f'{v:.0f}' for v in low))
     e0 = FILM['eyes'][0]

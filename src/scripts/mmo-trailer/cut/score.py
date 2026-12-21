@@ -50,7 +50,7 @@ TUNE = [[(62, 1), (69, 1.5), (71, .5), (69, 1)], [(67, 1), (64, .5), (66, .5), (
 HOOK = TUNE[0]
 MINOR = [(62, 1), (69, 1.5), (70, .5), (69, 1)]
 MARKS = [62, 64, 66, 67, 69, 71, 73, 74]
-FIGHTS = ['pine', 'brass', 'sky', 'drift', 'moss']
+FIGHTS = ['pine', 'brass', 'moss', 'drift', 'sky']  # in the film's order; each blow a step higher than the last
 GODS = {  # each god's players (who, up, dB) and its note, two octaves under the one its eyes open on
     'pine': ([('horns', 0, 2)], 38), 'crate': ([('bones', 0, 2), ('growl', -12, -4)], 39), 'dunes': ([('duduk', 12, 2), ('celli', 0, 0)], 45), 'brass': ([('growl', 0, 3), ('trumpets', 12, -4)], 46),
     'sky': ([('choir', 12, 2), ('bones', -12, 4), ('horns', 0, 3)], 51), 'drift': ([('basso', 0, 5), ('basses', -12, 1)], 52), 'nalati': ([('fiddle', 0, 1), ('basso', -12, 2)], 57), 'moss': ([('pipes', 12, -2), ('violas', 0, 1)], 58)}
@@ -539,13 +539,14 @@ def compose():
     for j, m in enumerate([93, 89, 85, 81, 77, 73]):  # her blades come down
         p.mallet('glass', h + .12 + .13 * j, m, .8, -1, 'keys', .5 - .2 * j)
 
-    h = hits[2]; b = h - 3; leap = after('blows', F['blows']['sky']['leaps'])  # Sky Reach: air and voices, and a long jump
-    p = part('fight-3', b, h)
+    h = hits[4]; b = h - 3; leap = after('blows', F['blows']['sky']['leaps'])  # Sky Reach, the last and biggest: air and voices, a long jump
+    p = part('fight-5', b, h)
     p.sing(b, [58, 65, 70], 1.5, .6, 2, 'choir', grow); p.line('flute', b, [(74, .5), (77, .25), (79, .25), (77, .45)], .7, 2, 'lead'); p.arp(b, [46, 53, 58, 62, 65, 70], .6, -2); p.low(b, 34, 1.5, .6, -1, grow)
     p.beat(b + 1.5, 'x.x.', fr('dum'), .6, 0)
-    p.sing(leap, [62, 65, 70, 74], h - leap - .05, .9, 3, 'choir', grow); p.line('violins', leap, [(70, .2), (72, .2), (74, .2), (77, h - leap - .65)], .85, 3, 'lead', 12, shape=quick); p.swell(h, h - leap, .8, 0)
-    p = blow(2, h, 'Bb', 34, 77, [('trumpets', 0, 5), ('violins', 12, 6), ('horns', -12, 5)], .55)
-    p.sing(h, [77, 82], .7, 1, 4)
+    p.sing(leap, [57, 61, 64, 69], h - leap - .05, .9, 3, 'choir', grow); p.line('violins', leap, [(69, .2), (71, .2), (73, .2), (76, h - leap - .65)], .9, 4, 'lead', 12, shape=quick); p.line('violas', leap, [(57, h - leap)], .7, 0, shape=grow, trem=12)
+    p.roll(leap, h - leap, 45, .2, 1, 2); p.swell(h, h - leap + .3, 1, 2); p.beat(h - .5, 'xxXX', TAIKO, 1, 4, .125)
+    p = blow(4, h, 'D', 26, 81, [('trumpets', 0, 7), ('horns', -12, 8), ('violins', 12, 6), ('bones', -24, 6), ('horns', -7, 4)], .8)
+    p.boom(h, 1, 7, 34); p.beat(h, 'X', TAIKO, 1.2, 7); p.sing(h, [74, 78, 81, 86], .85, 1, 5); p.low(h, 38, .8, 1, 5); p.mallet('bell', h, 74, 1, 3); p.mallet('bell', h, 62, 1, 3)
 
     h = hits[3]; b = h - 3; leap = after('blows', F['blows']['drift']['leaps'])  # Driftwood: from inside the mouth. Wood, water, deep voices
     p = part('fight-4', b, h)
@@ -557,15 +558,15 @@ def compose():
     p = blow(3, h, 'F', 29, 79, [('horns', -14, 7), ('trumpets', -2, 6), ('bones', -26, 5)], .5)
     p.beat(h + .06, 'X', TOM, 1, 4); p.sing(h, [29, 41], .6, 1, 5, 'basso'); p.beat(after('blows', F['blows']['drift']['bossDown']), 'X', BIG, .8, 3)
 
-    h = hits[4]; b = h - 3; leap = after('blows', F['blows']['moss']['leaps'])  # Mossgate: the smallest of them, with a light, under the biggest shadow
-    p = part('fight-5', b, h)
+    h = hits[2]; b = h - 3; leap = after('blows', F['blows']['moss']['leaps'])  # Mossgate: the smallest of them, with a light, under the biggest shadow
+    p = part('fight-3', b, h)
     for x, m in [(0, 86), (.5, 81), (.75, 83), (1, 81), (1.5, 78), (1.75, 74)]:  # the hook, as a music box has it
         p.mallet('musicbox', b + x, m, .6, 1, 'lead')
     p.line('growl', b, [(26, 2.1)], .9, 2, 'brass', shape=[(0, .3), (.6, 1), (1, .2)]); p.sing(b, [38, 39], 2, .7, 0, 'basso', [(0, .4), (.7, 1), (1, .2)]); p.beat(b, '.X...X', BIG, .75, 1)
     p.line('violas', leap, [(62, h - leap)], .7, 0, shape=grow, trem=12); p.line('violins', leap, [(69, .2), (71, .15), (73, h - leap - .4)], .9, 3, 'lead', 12, shape=quick); p.sing(leap, [57, 64, 69, 73], h - leap - .05, .9, 2, 'choir', grow)
-    p.roll(leap, h - leap, 45, .2, 1, 2); p.swell(h, h - leap + .3, 1, 2); p.beat(h - .5, 'xxXX', TAIKO, 1, 4, .125)
-    p = blow(4, h, 'D', 26, 81, [('trumpets', 0, 7), ('horns', -12, 8), ('violins', 12, 6), ('bones', -24, 6), ('horns', -7, 4)], .8)
-    p.boom(h, 1, 7, 34); p.beat(h, 'X', TAIKO, 1.2, 7); p.sing(h, [74, 78, 81, 86], .85, 1, 5); p.low(h, 38, .8, 1, 5); p.mallet('bell', h, 74, 1, 3); p.mallet('bell', h, 62, 1, 3)
+    p.roll(leap, h - leap, 46, .2, .9, 1); p.swell(h, h - leap + .3, .9, 1)
+    p = blow(2, h, 'Bb', 34, 77, [('trumpets', 0, 5), ('violins', 12, 6), ('horns', -12, 5)], .55)
+    p.sing(h, [74, 77], .7, 1, 4); p.mallet('bell', h, 70, .9, 1)
 
     # === b129 the eyes: one more note with each pair
     p = part('eyes-1', 129.01, 132)
