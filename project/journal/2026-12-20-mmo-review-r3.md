@@ -14,3 +14,9 @@ asphalt is the alpha's own road and Jake asked for exactly that.
 The flyover (A63) is finished as well: 25 seconds from morning cloud to
 the world at dusk, every square its own game recorded on the flight
 line. It went to Jake before anyone heard it, as with the trailer.
+
+The sixth cut, with dusk fights, a moving card and the new sound, also
+scored 6.5 blind (r4). It praised the fall and the horizons from the
+road, and wanted real fights in place of the played clips with their
+interface, which r2 had asked for. Two reviews now pull in opposite
+directions, so Jake decides how far to chase the 8.
