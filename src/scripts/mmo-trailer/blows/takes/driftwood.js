@@ -1,4 +1,4 @@
-// Driftwood: from inside Old Hunger's jaws, looking out over the teeth at the small
+// Driftwood: from low under Old Hunger's snout, his teeth hanging over the small
 // castaway who runs straight at them; close on his face, his eyes on the mouth, as he
 // leaps; then from the side the cut lands on the snout, the jaw slams, and the whole
 // fish is knocked over on his side.
@@ -57,7 +57,7 @@ T.shots.push(S({ name: 'mmo-blow', dur: 3, async setup(M, A) {
   }));
   await M.secs(0.3);
   ZONE.takes.blow.lens = () => B.film([
-    { to: 27, p: () => at(7.3, 0.35, 1.75), at: (f) => at(0, 0.1, 1.35), fov: 64, roll: 3, quake: () => 0.3 },
+    { to: 27, p: (f) => at(9.6 - 0.02 * f, 3.6, 1.5), at: () => at(-1, 0.9, 2.3), fov: 76, roll: 3, quake: () => 0.3 }, // low under his snout, never inside it
     { to: 45, p: (f) => { const w = way.where(f + B.IN); return [w[0] + dx * 0.72 + rx * 1.3, w[1] + 1.15, w[2] + dz * 0.72 + rz * 1.3]; }, at: (f) => { const w = way.where(f + B.IN); return [w[0] + dx * 0.12, w[1] + 1.2, w[2] + dz * 0.12]; }, fov: 46, roll: -4, quake: () => 0.4 },
     { to: 99, p: (f) => at(1.8 + 0.03 * (f - 45), 6, 0.55), at: (f) => at(2.2 + 1.4 * B.ease((f - 54) / 14), 0, 2.1), fov: 68, roll: 3, shake: 1.6 },
   ]);
