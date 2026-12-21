@@ -472,7 +472,7 @@ def compose():
     for pat, fn, vel, lv in [('X.xxX.xxX.xx', TAIKO, .9, 4), ('X.......X...', BIG, 1, 3), ('..xx..xx..xx', fr('ka', .3), .7, 2), ('x...x...x.xx', fr('jingle', -.3), .7, 1)]:
         p.beat(0, pat[:k], fn, vel, lv)  # no drum while the horse is in the air
     p.sing(up, [73, 76, 81], land - up, .9, 5, shape=[(0, .4), (1, 1)]); p.swell(land, land - up, .8, 2); p.line('violins', up, [(93, land - up)], .8, 2, shape=[(0, .5), (1, 1)], trem=10)
-    p.beat(land, 'X', BIG, 1.1, 5); p.boom(land, .8, 2); p.beat(np.ceil(land * 4 + .01) / 4, 'xXX'[-round((line - np.ceil(land * 4 + .01) / 4) * 4):], TAIKO, 1, 4); p.swell(line, 1.2, .9, 2)
+    p.beat(land, 'X', BIG, 1.1, 5); p.boom(land, .8, 2); p.beat(np.ceil(land * 4 + .01) / 4, 'xXX'[-round((line - np.ceil(land * 4 + .01) / 4) * 4):], TAIKO, 1, 4); p.swell(line, 1.2, .9, -3)
     p = part('moss', line, stop, v)  # everyone
     last = [(78, .5), (74, .25), (76, .25), (81, .5), (83, .25), (85, .25)]
     world(p, line, 1, 'G', 43, 6, last, 0, 2)

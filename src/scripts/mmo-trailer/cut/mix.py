@@ -106,6 +106,12 @@ def main(work, version, voice=None):
         a, z = sample(q) - round(beats * B * SR), sample(q) - int(.006 * SR)
         g = np.clip((t[a:z] - a) / (.07 * SR), 0, 1)
         music[a:z] *= (1 - (1 - db(d)) * g)[:, None]
+    a_, z_, d_ = M['duck']  # under a body change the band steps aside, so the hit is an event and not a beat of the bar
+    for q in borders:
+        i = sample(q) + int(a_ * SR)
+        u = np.arange(int((z_ + .12) * SR)) / SR
+        g = np.interp(u, [0, .006, z_ - a_, z_ - a_ + .12], [0, 1, 1, 0])
+        music[i:i + len(u)] *= (1 - (1 - db(d_)) * g)[:, None]
     group = lambda g: np.fromfile(work / 'world' / f'world-{g}.f32', np.float32).reshape(-1, 2).astype(float) * db(M['world'][g])
     world = sum(group(g) for g in M['world'] if g != 'quiet')
     lean = db(np.interp(t / SR / B, *zip(*M['lean'])))[:, None]

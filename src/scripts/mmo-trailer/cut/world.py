@@ -274,6 +274,9 @@ def horn_(secs_, fs, r):
     return bp(x, 320, 2400, 1) * np.clip(t / .02, 0, 1) * np.clip((secs_ - t) / .06, 0, 1)
 
 
+STEP = dict(pine=0, brass=.6, drift=1.2, moss=2.2)  # each change's hit a little bigger than the one before
+
+
 def crossing(w, i, m, key, colour):
     """the film's own sound: a body changes. At its heart the same every time, wherever it is heard: a breath drawn in, then
     a drop, a crack of light and one bell with its fifth and octave, a step higher at each border. `colour` is what
@@ -286,7 +289,8 @@ def crossing(w, i, m, key, colour):
     deep = pan(np.tanh(np.sin(2 * np.pi * np.cumsum(44 + 110 * np.exp(-u * 16)) / SR) * np.exp(-u / .33) * 2.2), 0)
     w.put('hits', i, deep, -12.5, note=f'border {key}')
     k = int(.35 * SR)  # the hit itself: a skin struck hard and a crack, short, so that it is a hit and not a swell
-    w.put('hits', i, skin(78, 1, ('change', key), .35, .3, 1, .9, 0, .09)[:k] + pan(click(k, rng('change', key), 1200, 9000, .005, 1), 0) * .7, -9.5, 'arena', .3)
+    w.put('hits', i, skin(78, 1, ('change', key), .35, .3, 1, .9, 0, .09)[:k] + pan(click(k, rng('change', key), 1200, 9000, .005, 1), 0) * .7, -8 + STEP.get(key, 0), 'arena', .3)
+    w.put('hits', i, boom(.9, ('change', key), 47, .5)[:int(.3 * SR)] * np.linspace(1, 0, int(.3 * SR))[:, None] ** 2, -11 + STEP.get(key, 0))  # and a short blow of air under it
     w.put('hits', i, splinter(int(.5 * SR), 'crossing') * .85 + pan(click(int(.5 * SR), rng('crossing'), 900, 12000, .012, 1.5), 0), -12, 'sky', .45)
     for q, lv, s in ((12, -14, 0), (19, -17, -.5), (24, -16, .5), (36, -20, 0)):
         w.put('light', i, bar('bell' if q < 30 else 'glass', m + q, 1, ('crossing', q), s), lv, 'sky', .6)
@@ -761,14 +765,14 @@ def to_mossgate(w):
     for k in range(int(n / SR * 34)):
         y, i, seat, g = some[r.integers(0, 16)], int(r.uniform(0, n)), r.uniform(-.9, .9), r.uniform(.15, .8)
         mass[i:i + len(y)] += (y * np.array([1 - seat * .7, 1 + seat * .7]) * g)[:len(mass) - i]
-    w.put('body', L(a), (mass[:n] + lp(noise(n, 'dust'), 110) * .02) * env(n, (0, 1), (secs(f['leap']), 1), (n / SR, 0))[:, None], -21, 'field', .25)
+    w.put('body', L(a), (mass[:n] + lp(noise(n, 'dust'), 110) * .02) * env(n, (0, 1), (secs(f['leap']), 1), (secs(f['lands']), 0), (n / SR, 0))[:, None], -21, 'field', .25)  # the others are left behind in the leap
     for k, q in enumerate(f['hooves']):
         s.hoof(q, k, 'nalati-hoof_grass', -14.5 - (k % 4 == 1) * 2, 'hoof' if k % 2 == 0 else None)
     s.game('body', f['leap'], 'nalati-hoof_dirt', -12.5, 0, .8, note='the horse jumps'); w.put('moves', L(f['leap']), whoosh(s.span(f['leap'], f['lands']), 'leap', .55, 200, 2600, 1, 1.5), -19, 'field', .3)
     s.game('beasts', 6, 'nalati-neigh', -19, 0, 1, -.2, 'field', .5); s.game('body', f['leap'] + 2, 'nalati-cloth', -24, 0, 1, high=200, cut=.6)
     s.hoof(f['lands'], 20, 'nalati-hoof_dirt', -11, 'the horse lands')
     for k, q in enumerate(f['roadHooves']):
-        s.hoof(q, 21 + k, 'nalati-hoof_dirt', -12.5, 'hoof' if k != 1 else None)
+        s.hoof(q, 21 + k, 'nalati-hoof_dirt', -12.5 - 1.5 * k, 'hoof' if k != 1 else None)  # quieter as he rises out of the saddle
     s.place(0, 60, wind(s.span(0, 60), 'steppe', 240, 1500, 1.6), -28, go=.05)
     s.road()
     for k, q in enumerate(f['spiritFeet']):
@@ -936,7 +940,7 @@ def blows(w):
     w.put('body', Q(D['leaps']), step('boy up', 'dirt', 1.1), -18, 'cave', .4); w.put('moves', Q(D['leaps']), whoosh(Q(D['contact']) - Q(D['leaps']), 'boy', .8, 250, 4200, 1, 1.6), -17, 'cave', .4)
     c = D['contact']
     fx('moves', c - 4, 'drift-swing_heavy', -14, room='cave')
-    for name, lv, rate in (('drift-hit_crit', -8, 1), ('drift-hit_flesh', -9, .9), ('drift-splash_big', -12, .8)):
+    for name, lv, rate in (('drift-hit_crit', -10.5, 1), ('drift-hit_flesh', -11, .9), ('drift-splash_big', -13, .8)):
         fx('hits', c, name, lv, rate=rate, room='cave', wet=.5)
     fx('hits', D['jawShuts'][1] - 1, 'drift-enemy_bite', -11, 0, .6, .3, 'cave'); w.put('hits', Q(D['jawShuts'][1]), pan(click(int(.1 * SR), rng('teeth'), 500, 4500, .01, 1), .3), -14, 'cave', .5)
     fx('body', D['lands'], 'drift-land', -20, seat=-.2, room='cave')
