@@ -10,3 +10,7 @@ music also stays as loud on the road as in the fights.
 
 It also wanted the roads in stone. They stay asphalt, because the
 asphalt is the alpha's own road and Jake asked for exactly that.
+
+The flyover (A63) is finished as well: 25 seconds from morning cloud to
+the world at dusk, every square its own game recorded on the flight
+line. It went to Jake before anyone heard it, as with the trailer.
