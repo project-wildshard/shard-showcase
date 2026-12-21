@@ -412,6 +412,14 @@ it uses relief models.
 
 **G2: Jake watches with sound.** Nothing is published before his word.
 
+- **MT22. Publish and clean, after G2.** On Jake's word: the trailer
+  (`tmp/mmo-trailer/final/`, web copy also in his Downloads) and the
+  flyover (A63) go on the showcase site, with the zones.json version
+  bump. Then delete `tmp/mmo-trailer/` except `final/`, and the rooms'
+  `tmp/trailer30/` frames (take out Driftwood's `node_modules` link
+  first). Done when the site serves both films and `tmp/mmo-trailer/`
+  holds only `final/`.
+
 **If time runs short,** cut in this order: the crowd at the end, the
 umbrellas on Earth, the gods' second look, then the challenges from
 eight blows to five. The lap is never cut.

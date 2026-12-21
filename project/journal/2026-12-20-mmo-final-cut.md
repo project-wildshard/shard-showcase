@@ -12,3 +12,7 @@ under them, and a run that grows from crossing to crossing. The
 captions come from the mix's own line times, so they sit on the voice.
 
 It all waits in tmp/mmo-trailer/final/ for Jake to watch it.
+
+On the way out: the trailer is in Jake's Downloads, and publishing plus
+the 30 GB clean-up is row MT22, after he has watched. The all-eight mega
+video's folder is gone; Jake had approved those trailers.
