@@ -3,6 +3,7 @@
 // their roundabouts. option of `wake`: line: [from, there, before]: light races
 // out along it between two frames; before that it is there, as bright as before.
 import * as THREE from 'three';
+import { hub } from '../../core/chunks.js';
 import { LAMPS } from '../roads/layout.js';
 import { PITCH } from './zones.js';
 
@@ -35,11 +36,11 @@ export function line(root, ctx, [from, there, before = 0.3], { power = 1, wide =
   return (f) => { const c = ctx.camera(Math.round(f)); view.compose(c.p, c.q, one).invert(); const t = (f - from) / (there - from); u.uFront.value = t <= 0 ? -1e4 : 40 + (HALF + 60) * (0.55 * t + 0.45 * t * t) - 60; };
 }
 
-/** the lamps' light from far off: a soft point for each, never so small that it flickers */
-export function lampLight(root, power = 1) {
+/** the lamps' light from far off: a soft point for each, never so small that it flickers; twinkle 0..1: each breathes on its own, slowly */
+export function lampLight(root, power = 1, twinkle = 0) {
   const g = new THREE.InstancedBufferGeometry().copy(new THREE.PlaneGeometry(2, 2)); g.setAttribute('aAt', new THREE.InstancedBufferAttribute(new Float32Array(LAMPS.flatMap((l) => [l.at[0] + l.reach[0] * 1.75, 8.1, l.at[1] + l.reach[1] * 1.75])), 3)); g.instanceCount = LAMPS.length;
-  const m = new THREE.Mesh(g, new THREE.ShaderMaterial({ uniforms: { uPower: { value: power } }, transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor,
-    vertexShader: 'attribute vec3 aAt; varying vec2 vUv; varying float vK; uniform float uPower; void main(){ vUv=position.xy; vec4 q=viewMatrix*vec4(aAt,1.); float d=length(q.xyz), w=max(1.1,d*.0042); vK=uPower*min(1.,1.1/w)*smoothstep(1500.,500.,d); q.xy+=position.xy*w; gl_Position=projectionMatrix*q; }',
+  const m = new THREE.Mesh(g, new THREE.ShaderMaterial({ uniforms: { uPower: { value: power }, uTwinkle: { value: twinkle }, uT: hub.uHubTime }, transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor,
+    vertexShader: 'attribute vec3 aAt; varying vec2 vUv; varying float vK; uniform float uPower,uTwinkle,uT; void main(){ vUv=position.xy; vec4 q=viewMatrix*vec4(aAt,1.); float d=length(q.xyz), w=max(1.1,d*.0042); vK=uPower*min(1.,1.1/w)*smoothstep(1500.,500.,d); float i=float(gl_InstanceID); vK*=1.-uTwinkle*(.5+.5*sin(uT*(1.1+fract(i*.618)*1.6)+i*2.39))*(.6+.4*sin(uT*(2.3+fract(i*.414)*2.)+i)); q.xy+=position.xy*w; gl_Position=projectionMatrix*q; }',
     fragmentShader: 'varying vec2 vUv; varying float vK; void main(){ float d=dot(vUv,vUv); gl_FragColor=vec4(vec3(1.,.78,.46)*(exp(-d*14.)*2.4+exp(-d*4.)*.35)*smoothstep(1.,.5,d)*vK,1.); }' }));
   m.frustumCulled = false; m.renderOrder = 7; m.name = 'lamp-light'; root.add(m);
 }

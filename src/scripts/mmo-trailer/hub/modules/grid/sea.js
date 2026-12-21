@@ -12,7 +12,7 @@ const SEA = /* glsl */ `
 float billow(vec2 p){ float s=0.,a=.55; for(int i=0;i<5;i++){ float n=2.*hubNoise(p)-1.; s+=a*(1.-sqrt(n*n+.02)); p=mat2(1.62,1.21,-1.21,1.62)*p+5.1; a*=.44; } return s; }
 // how far outside the nine squares, 0 at their edge, 1 from 700 m on
 float outside(vec2 xz){ vec2 q=abs(xz)-840.; return smoothstep(0.,700.,length(max(q,0.))+min(max(q.x,q.y),0.)); }
-float sea(vec2 xz){ vec2 q=xz+vec2(uHubTime*2.2,-uHubTime*1.); float big=hubNoise(q*.0017+4.), mid=hubNoise(q*.0046+9.); float o=outside(xz);
+float sea(vec2 xz){ vec2 q=xz+vec2(uHubTime*2.2,-uHubTime*1.)*uDrift; float big=hubNoise(q*.0017+4.), mid=hubNoise(q*.0046+9.); float o=outside(xz);
   return (billow(q*.0056)-.6)*(44.+34.*o)+(big-.5)*(30.+170.*o)+(mid-.5)*(16.+50.*o)-26.*(1.-o); }
 `;
 
@@ -32,12 +32,12 @@ export function sea(root, ctx) {
   const n = 620, g = new THREE.PlaneGeometry(2, 2, n, n), p = g.attributes.position;
   for (let i = 0; i < p.count; i++) { const e = (v) => (0.2 * v + 0.8 * v ** 3) * 9000; p.setXYZ(i, e(p.getX(i)), 0, -e(p.getY(i))); }
   const m = new THREE.Mesh(g, new THREE.ShaderMaterial({
-    uniforms: { uLevel: { value: level }, uLit: { value: new THREE.Vector3(...lit) }, uShade: { value: new THREE.Vector3(...shade) }, uGlowing: { value: o.glow ?? 1 }, uAir: { value: o.air ?? 0.00024 }, uSigns: SIGNS, tSigns: { value: signs() } },
-    vertexShader: `varying vec3 vW; uniform float uLevel,uHubTime;
+    uniforms: { uLevel: { value: level }, uDrift: { value: o.drift ?? 1 }, uLit: { value: new THREE.Vector3(...lit) }, uShade: { value: new THREE.Vector3(...shade) }, uGlowing: { value: o.glow ?? 1 }, uAir: { value: o.air ?? 0.00024 }, uSigns: SIGNS, tSigns: { value: signs() } },
+    vertexShader: `varying vec3 vW; uniform float uLevel,uHubTime,uDrift;
       #include <common>
       ${SEA}
       void main(){ vW=position; vW.y=uLevel+sea(position.xz); gl_Position=projectionMatrix*viewMatrix*vec4(vW,1.); }`,
-    fragmentShader: `varying vec3 vW; uniform float uHubTime,uLevel,uGlowing,uAir,uSigns; uniform sampler2D tSigns; uniform vec3 uLit,uShade;
+    fragmentShader: `varying vec3 vW; uniform float uHubTime,uDrift,uLevel,uGlowing,uAir,uSigns; uniform sampler2D tSigns; uniform vec3 uLit,uShade;
       #include <common>
       #include <hub_pars>
       ${SEA}

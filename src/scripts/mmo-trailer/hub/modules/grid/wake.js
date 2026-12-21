@@ -1,7 +1,7 @@
 // The world wakes, in three beats: each god's colour runs over its own land, one
 // god after another; a column of light stands up over the village; and from there
 // light races along the gaps, where the borders are. option wake: { gods: [first
-// frame, frames between two], column: [up, gone], high: metres of it, borders: [from, there, gone],
+// frame, frames between two], column: [up, gone], high: metres of it, breathe: [how much, frames] (the column, slowly), twinkle: 0..1 (the lamps), borders: [from, there, gone],
 // line: [from, there] (along the roads' middle, ./line.js), lamps: their light from far,
 // wisps: [from, full, till, gone] } (thin cloud just under the lens: speed, and a calm place for words)
 import * as THREE from 'three';
@@ -34,7 +34,7 @@ export function wake(root, ctx, o) {
           float up=smoothstep(uUp,uUp-120.,y)*pow(1.-vUv.y,1.3), run=.7+.6*hubNoise(vec2(x*.12,y*.02-uHubTime*3.)), foot=exp(-y/26.);
           gl_FragColor=vec4((vec3(1.,.93,.76)*core*1.5+vec3(1.,.74,.36)*halo*(.28+foot*.5))*up*run*uOn,1.); }` }));
     m.frustumCulled = false; m.renderOrder = 8; m.name = 'column'; root.add(m);
-    live.push((f) => { u.uUp.value = 760 * smooth(o.column[0], o.column[0] + 16, f); u.uOn.value = 1 - smooth(o.column[1] - 34, o.column[1], f); m.visible = f > o.column[0] && f < o.column[1]; });
+    live.push((f) => { u.uUp.value = 760 * smooth(o.column[0], o.column[0] + 16, f); u.uOn.value = (1 - smooth(o.column[1] - 34, o.column[1], f)) * (o.breathe ? 1 - o.breathe[0] * (0.5 - 0.5 * Math.cos(2 * Math.PI * f / o.breathe[1])) : 1); m.visible = f > o.column[0] && f < o.column[1]; });
   }
   if (o.borders) {
     // two lines each way; s runs along the line, 0 where it passes the village's middle
@@ -61,7 +61,7 @@ export function wake(root, ctx, o) {
     const [from, there, gone] = o.borders; live.push((f) => { const t = (f - from) / (there - from); u.uFront.value = -20 + (half + 60) * (t < 0 ? 0 : 0.55 * t + 0.45 * t * t); u.uStay.value = 1 - 0.82 * smooth(there, gone, f); m.visible = f > from; });
   }
   if (o.line) live.push(line(root, ctx, o.line, o));
-  if (o.lamps) lampLight(root, o.lamps);
+  if (o.lamps) lampLight(root, o.lamps, o.twinkle);
   if (o.wisps) {
     // one sheet, moved along the line of sight by a different amount in every sub-sample: its pattern stands still, and what stands through it has no hard cut
     const under = 92, u = { uOn: { value: 0 }, uAt: { value: new THREE.Vector3() } }, [a, b, c, d] = o.wisps;

@@ -56,8 +56,11 @@ export const grid = () => through(216, [
   [202, [15, 60, 55], [0, 3, -160], 50],
   [215, [-23, 37, -4], [0, 4, -190], 50],
 ], 9);
-/** 84.0-90.0 s: low and near from the south-south-east, the land in the lower half, the sky above it left for the title; it backs away and up, slowly */
-export const card = () => through(180, [
-  [0, [817, 405, 1536], [303, 278, 677], 46.5],
-  [179, [999, 415, 1569], [428, 278, 747], 46.5],
-], 9);
+/** 84.0-90.0 s: low and near from the south-south-east, the land in the lower half, the sky above it left for the title. It goes a little way
+ * round the land and back from it, slower and slower, and all but stands for the last second: where it ends is where the words were set */
+const END = { p: [999, 415, 1569], at: [428, 278, 747] }, ROUND = 4.5, BACK = 0.97;
+export const card = () => through(180, [0, 30, 60, 90, 120, 150, 179].map((f) => {
+  const t = 1 - (1 - f / 179) ** 2.6, a = -ROUND * (1 - t) * D, k = BACK + (1 - BACK) * t, v = END.p.map((x, i) => x - END.at[i]);
+  const x = v[0] * Math.cos(a) - v[2] * Math.sin(a), z = v[0] * Math.sin(a) + v[2] * Math.cos(a);
+  return [f, [END.at[0] + x * k, END.at[1] + v[1] * k, END.at[2] + z * k], END.at, 46.5];
+}), 9);
