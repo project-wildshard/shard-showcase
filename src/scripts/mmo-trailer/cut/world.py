@@ -285,6 +285,8 @@ def crossing(w, i, m, key, colour):
     u = np.arange(n) / SR
     deep = pan(np.tanh(np.sin(2 * np.pi * np.cumsum(44 + 110 * np.exp(-u * 16)) / SR) * np.exp(-u / .33) * 2.2), 0)
     w.put('hits', i, deep, -12.5, note=f'border {key}')
+    k = int(.35 * SR)  # the hit itself: a skin struck hard and a crack, short, so that it is a hit and not a swell
+    w.put('hits', i, skin(78, 1, ('change', key), .35, .3, 1, .9, 0, .09)[:k] + pan(click(k, rng('change', key), 1200, 9000, .005, 1), 0) * .7, -9.5, 'arena', .3)
     w.put('hits', i, splinter(int(.5 * SR), 'crossing') * .85 + pan(click(int(.5 * SR), rng('crossing'), 900, 12000, .012, 1.5), 0), -12, 'sky', .45)
     for q, lv, s in ((12, -14, 0), (19, -17, -.5), (24, -16, .5), (36, -20, 0)):
         w.put('light', i, bar('bell' if q < 30 else 'glass', m + q, 1, ('crossing', q), s), lv, 'sky', .6)
@@ -545,10 +547,10 @@ def grid(w):
 
 
 COLOUR = dict(  # what each world puts on the crossing
-    pine=[('pine-treant_groan', 0, 1.5, -17), ('pine-footstep_ground', 3, .8, -13)], crate=[('crate-hit_metal_heavy', 1, .9, -13), ('crate-rail_on', 0, 1, -16)],
+    pine=[('pine-slam_impact', 0, 1, -13), ('pine-treant_groan', 0, 1.5, -18)], crate=[('crate-hit_metal_heavy', 1, .9, -13), ('crate-rail_on', 0, 1, -16)],
     dunes=[('dunes-glass_shatter', 1, .8, -14), ('dunes-sand_pour', 0, 1.2, -18)], brass=[('brass-train_bell', 0, .9, -14), ('brass-steam_burst', 0, 1, -18)],
     sky=[('sky-gale_burst', 0, 1, -13), ('sky-chain_break', 0, 1.4, -18)], drift=[('drift-splash_big', 0, 1, -13), ('drift-tide_rush', 0, 1, -17)],
-    nalati=[('nalati-hoof_dirt', 2, .7, -13), ('nalati-neigh', 0, 1, -17)], moss=[('moss-beacon_light', 0, 1, -14), ('moss-spirit_coo', 0, 1, -18)])
+    nalati=[('nalati-hoof_dirt', 2, .7, -13), ('nalati-neigh', 0, 1, -17)], moss=[('moss-ember_burst', 0, 1, -13), ('moss-beacon_light', 0, 1, -15)])
 
 
 class Shot:
