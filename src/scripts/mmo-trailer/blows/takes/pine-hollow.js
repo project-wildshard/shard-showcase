@@ -2,8 +2,8 @@
 // shoulder he comes straight at us until his crown fills the frame; close on her
 // eye and the trigger; then from the side the shot turns his head, his forelegs go,
 // and the whole of him ploughs past her through the dust.
-// The room has one hour, a bright morning: here its sky and haze are brought down to
-// the last light. His antlers are drawn as lit wood, dark at the burr and burning at
+// The room has one hour, a bright morning: here its sky, sun and haze are turned to a
+// warm dusk. His antlers are drawn as lit wood, dark at the burr and burning at
 // the points, and his muzzle is made a stag's, shorter and deeper than the game's.
 T.shots.push(S({ name: 'mmo-blow', exposure: 0.8, react: { stagger: 0, k: 2, r: 0.8, at: 0.52, light: 90, blast: 60, tint: [1, 0.7, 0.25] }, dur: 3, async setup(M, A, T2, c) {
   A.progress('mq9_king', 14);
@@ -14,9 +14,9 @@ T.shots.push(S({ name: 'mmo-blow', exposure: 0.8, react: { stagger: 0, k: 2, r: 
   const at = (a, r, h) => [bx + fx * a + rx * r, by + h, bz + fz * a + rz * r];
   cue(A, e, []);
   // the hour
-  g.gfx.scene.traverse((o) => { const m = o.material; if (m && m.uniforms && m.uniforms.uScatter && m.uniforms.uSun && !m.__late) { m.__late = true; m.fragmentShader = m.fragmentShader.replace('gl_FragColor = vec4( sky, 1.0 );', 'sky *= mix( vec3( 0.1, 0.14, 0.26 ), vec3( 1.5, 0.82, 0.4 ), pow( s, 7.0 ) ); gl_FragColor = vec4( sky, 1.0 );'); m.needsUpdate = true; } });
+  g.gfx.scene.traverse((o) => { const m = o.material; if (m && m.uniforms && m.uniforms.uScatter && m.uniforms.uSun && !m.__late) { m.__late = true; m.fragmentShader = m.fragmentShader.replace('gl_FragColor = vec4( sky, 1.0 );', 'sky *= mix( vec3( 1.5, 0.95, 0.62 ), vec3( 2.2, 1.15, 0.5 ), pow( s, 3.0 ) ); gl_FragColor = vec4( sky, 1.0 );'); m.needsUpdate = true; } });
   const sunward = new V3(0.46, 0.56, -0.79).normalize(), draw = g.gfx.render.bind(g.gfx), fill = g.gfx.scene.children.find((o) => o.isDirectionalLight && o !== g.gfx.sun);
-  g.gfx.render = (dt) => { const X = g.gfx; X.hemi.intensity *= 0.22; X.fog.color.setRGB(0.07, 0.09, 0.14); X.fog.near = 0.35; X.sun.intensity *= 0.3; if (fill) fill.intensity *= 0.15; X.fx.bloom = 1.3; X.fx.rays = 0.15;
+  g.gfx.render = (dt) => { const X = g.gfx; X.hemi.intensity *= 0.62; X.fog.color.setRGB(0.62, 0.44, 0.34); X.fog.near = 0.35; X.sun.intensity *= 1.05; X.sun.color.setRGB(1, 0.72, 0.46); if (fill) fill.intensity *= 0.4; X.fx.bloom = 1.2; X.fx.rays = 0.35;
     for (const u of g.avatar.hoodU) u.value.copy(sunward); // (her hood shuts out every light when the sun is behind her, the lamp too)
     return draw(dt); };
   // she stands her ground, and gives one step as he goes by
@@ -86,6 +86,8 @@ T.shots.push(S({ name: 'mmo-blow', exposure: 0.8, react: { stagger: 0, k: 2, r: 
   });
   // he ploughs up the floor as he goes down
   for (let i = 4; i < 20; i++) B.on(HIT + i, () => { const k = king(HIT + i), w = Math.exp(-(i - 4) / 9); for (let j = 0; j < 3; j++) g.fx.dust(new V3(k[0] + fx * (j - 1.4) * 0.7, by + 0.1, k[2] + fz * (j - 1.4) * 0.7), 2.2 * w, [0.95, 0.66, 0.4]); if (i < 12) g.fx.burst(new V3(k[0] - fx, by + 0.15, k[2] - fz), 16, 6, 0.7, 0.05, [1.1, 0.7, 0.34], 2.5, 10); });
+  lampOn(A, () => at(-1.1, 1.0, 1.8), 0xffc890, 22, 3); // and on her back, for the lens behind her
+  lampOn(A, () => at(1.1, -1.6, 2.1), 0xffb070, 60, 4); // the low sun's edge on her
   lampOn(A, () => at(1.6, 1.9, 1.3), 0xffe2c0, 30, 7);
   lampOn(A, () => at(0.5, -2.2, 2.6), 0xffa050, 110, 4.5);
   lampOn(A, () => { const q = head(); return [q.x - rx * 3 - fx * 2, q.y + 1.6, q.z - rz * 3 - fz * 2]; }, 0xffa050, 110, 10);

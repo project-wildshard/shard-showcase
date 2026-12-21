@@ -4,8 +4,8 @@
   "fights": [
     { "zone": "pine-hollow", "name": "Pine Hollow: the Hollow King", "cuts": [27, 45], "lands": null, "down": 64 },
     { "zone": "brasscap", "name": "Brasscap: the Silver Queen", "cuts": [27, 45], "lands": null, "down": null },
-    { "zone": "sky-reach", "name": "Sky Reach: Zephra", "cuts": [27, 45], "lands": 62, "down": null },
+    { "zone": "mossgate", "name": "Mossgate: Old Hush", "cuts": [27, 45, 63], "lands": 61, "down": 66 },
     { "zone": "driftwood", "name": "Driftwood Isle: Old Hunger", "cuts": [27, 45], "lands": 61, "down": 67 },
-    { "zone": "mossgate", "name": "Mossgate: Old Hush", "cuts": [27, 45, 63], "lands": 61, "down": 66 }
+    { "zone": "sky-reach", "name": "Sky Reach: Zephra", "cuts": [27, 45], "lands": 62, "down": null }
   ]
 }
