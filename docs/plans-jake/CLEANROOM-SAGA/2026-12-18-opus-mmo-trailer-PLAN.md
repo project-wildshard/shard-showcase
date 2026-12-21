@@ -2,16 +2,16 @@
 
 > Written by: Claude
 
-> **State:** in progress, 2026-12-18. Jake: "Approved build that mmo
+> **State:** in progress, 2026-12-20. Jake: "Approved build that mmo
 > trailer" (A60), so the four questions stand as recommended until he
-> says otherwise. Three cuts sent to him; blind reviews 6, then
-> [6.5](support/trailers/blind/mmo-film-r2.md) (pass mark 8). After the
-> third he asked for real walks from zone to zone with the others on the
-> horizon: MT19, now first. Also in rework: MT14 (five fights), MT18
-> (real play), MT7 (waking, walk-in, crowd), MT3 (a shorter grid). MT12's
-> side-on lap is stopped, MT15 (sound) waits for the new run. Then the
-> next review, MT16, and G2: nothing is public before Jake has watched
-> the final cut and said so.
+> says otherwise. Five cuts made; the fifth has the four real crossings
+> over the alpha's 62.5 m road (MT19-21), every shot final. Blind
+> reviews 6, 6.5, then [6.5](support/trailers/blind/mmo-film-r3.md)
+> (pass mark 8). In rework from r3: MT14 (Pine Hollow's and Brasscap's
+> fights, the peak at the end), MT15 (fights louder than the run, a hit
+> on every change, a quieter card). Roads stay asphalt: Jake asked for
+> the alpha's road. Then the next review, MT16, and G2: nothing is
+> public before Jake has watched the final cut and said so.
 > Coordinator: this session (Opus). Lanes work from
 > [the lane brief](support/trailers/mmo-lane-brief.md). Asks: A59, A60.
 
