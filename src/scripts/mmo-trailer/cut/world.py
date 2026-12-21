@@ -1074,7 +1074,10 @@ def build(kit, out):
     w = World(kit)
     for s in SCENES:
         s(w)
-    for name, x in w.done().items():
+    bus = w.done()
+    for name in ('place', 'body', 'hits', 'moves', 'beasts', 'light', 'quiet'):  # every group, used or not: mix.py reads them all, and must never read an old one
+        bus.setdefault(name, np.zeros((N, 2)))
+    for name, x in bus.items():
         x.astype(np.float32).tofile(Path(out) / f'world-{name}.f32')
     (Path(out) / 'events.json').write_text(json.dumps(sorted(w.events, key=lambda e: e[1])))
     return {k: round(loud(x), 1) for k, x in w.bus.items()}
