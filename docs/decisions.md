@@ -49,8 +49,8 @@ the shard itself.
   level 1 to the main-quest boss and a bot has shown it. The phone
   playthrough, the audit and the golden frames are no longer part of
   done.
-- **D34**: 2026-11-26: Jake runs every Fable session himself; agents
-  never spawn or prompt Fable. Agents hand him a starter pack, a local
+- **D34** (its Fable rules superseded by D46): 2026-11-26: Jake runs
+  every Fable session himself; agents never spawn or prompt Fable. Agents hand him a starter pack, a local
   `~/projects/game-demos/<zone>-clean-room` folder after `git init`
   (no GitHub), holding:
   - the brief (`README.md`);
@@ -179,3 +179,9 @@ the shard itself.
   - the sim worker passes transferable buffers; a SharedArrayBuffer
     ring is used only where the host already sends COOP/COEP;
   - Mossgate is the pilot room.
+- **D46**: 2026-12-22: Opus 5.6 replaces Fable 5.2 for all work,
+  graphics included, in every clean room. Jake: *"opus 5.6 is the new
+  king and replaces fable 5.2 for graphics everywhere"*. No agent
+  starts a Fable lane. This supersedes the Fable parts of D31, D34,
+  D40 and D41, and the bible's old "graphics work fable only". Codex
+  keeps its jobs: target pictures and the second review.
