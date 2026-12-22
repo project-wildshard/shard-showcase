@@ -29,8 +29,9 @@ export function processCwds() {
       });
     } catch { return null; }
   }
+  // 10 s, not 2 (as for `hc` below): at a load of 70 `lsof` overran 2 s, every folder read as live and the push gate failed.
   const found = spawnSync('lsof', ['-nP', '-w', '-d', 'cwd', '-Fn'], {
-    cwd: '/', encoding: 'utf8', timeout: 2000, maxBuffer: 64 * 1024 * 1024,
+    cwd: '/', encoding: 'utf8', timeout: 10_000, maxBuffer: 64 * 1024 * 1024,
   });
   if (found.error || found.signal || found.status !== 0) return null;
   return found.stdout.split('\n').filter(line => line.startsWith('n')).map(line => line.slice(1));

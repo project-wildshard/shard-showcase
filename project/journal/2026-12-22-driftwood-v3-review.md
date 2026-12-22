@@ -33,3 +33,12 @@ measure it.
 The media lane shoots desktop first and the phone views last, in case the
 iPhone fix changes phone pictures. The reviewers started beside it rather
 than after it, since they shoot their own evidence.
+
+## The push gate and a busy Mac
+
+The first commit wouldn't push, three times. `lane-live.mjs` gave `lsof`
+2 s to list processes; at a load of 70 it overran, so every folder read
+as "live" and the leftovers test failed. It passed as soon as the load
+dropped. The limit is now 10 s, as the same file already had for `hc`.
+The file is repo-kit's: the change has to go there too, or the next stamp
+undoes it.
