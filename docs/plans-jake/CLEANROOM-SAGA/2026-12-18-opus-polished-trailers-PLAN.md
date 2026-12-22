@@ -2,15 +2,16 @@
 
 > Written by: Claude
 
-> **State:** done, 2026-12-18. Jake asked for the work (A55)
-> and answered its four picks the same day. PT0-PT8 are built: all
+> **State:** in progress, 2026-12-22. Open: PT14, Jake's look at the 45 s
+> Driftwood cut (A70). PT0-PT13 are done. Jake asked for the work (A55)
+> on 2026-12-18 and answered its four picks the same day. PT0-PT8 are built: all
 > eight cuts passed a blind review at 8/10, and Jake approved them the
 > same day (PT9). His next asks (A57) are built too: the rooms' tooling,
 > the old cuts' deletion and the website. So is
 > PT13: the 60 s reel passed at 8/10 and is the home page trailer.
 > Coordinator: this session (Opus).
 >
-> Asks: A55, A57.
+> Asks: A55, A57, A70.
 
 ## Why
 
@@ -90,6 +91,7 @@ Each room row (PT1-PT8) is one lane, with
 | PT11 | The other seven rooms take it, one lane each. | Same as PT10 in each room, on its origin main. | done (2026-12-18): Driftwood `b91469c`, Cratefall `1ddfee5`, Brasscap `55053d5`, Sky Reach `22604e8`, Nalati `0d90fa4`, Pine Hollow `66974ee`, Mossgate `7631c87` |
 | PT12 | showcase.wildshard.io plays the new trailers: the web copy on a press, the loop in the hero and on the cards. | The eight live zone pages play them, on a wide screen and a phone; its checks are green. Before 06:17 on 2026-12-19, when the daily pin bump would meet files over the 25 MiB cap. | done (2026-12-18): site `c571431` and `c9c2491`, all eight checked live |
 | PT13 | A 60 s Wildshard reel of the eight zones ([reel-brief.md](support/trailers/reel-brief.md)). | Blind review >= 8/10 and sent to Jake. It goes on the home page only once he has watched it. | done (2026-12-18): cut 2 (`2d2d394c`) passed at 8/10; on the home page at Jake's word, site `839d4af` |
+| PT14 | Driftwood V3's 45 s action cut for Twitter, room `79633a61`, storyboard `TRAILER-45.md`. Known weak spot: at 39 s Old Hunger hangs nearly still after the last blow. Its last blind review was 7.5/10, of the cut before the final one. | Jake has watched it. Then the 39 s beat is re-cut if he wants it, and the recorded frames go: `~/projects/game-demos/driftwood-clean-room/tmp/trailer45`. | open: with Jake since 2026-12-22 |
 
 Load: four lanes at once (each with at most two browsers), plus one
 blind reviewer. That is five Opus agents, Jake's cap

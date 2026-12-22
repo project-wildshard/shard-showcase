@@ -24,3 +24,6 @@ The last review was of the cut before the final one. Its worst faults
 were fixed after it, so the final cut has machine checks and my own look
 only. Nobody has heard it: loudness, speech and hits were measured, not
 listened to.
+
+What is left is row PT14 of the polished-trailers plan: Jake watches it,
+the 39 s beat is re-cut if he wants it, and then the 5.4 GB of frames go.
