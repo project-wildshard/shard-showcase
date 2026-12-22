@@ -31,8 +31,9 @@ for f in sorted((SUPPORT / "stats").glob("*.csv")):
 # except Nalati, whose V2 is under way but not on the site yet (Jake, 2026-12-15:
 # "7/9 are on V2+ ; only 2 are on V1 ( sky reach & nine dragon )"), and Sky Reach, whose V2
 # ran on the Mac mini on Codex 12-16 to 12-17, the eighth (Jake, 2026-12-17: "that 8th zone").
+# Driftwood is V3 since 2026-12-22 (A67). Nine Dragon's V2 is still being built.
 VERSIONS = {"showcase": "V3", "mossgate": "V3", "brasscap": "V2", "pine-hollow": "V2",
-            "driftwood": "V2", "signal-dunes": "V2", "nalati": "V2", "sky-reach": "V2",
+            "driftwood": "V3", "signal-dunes": "V2", "nalati": "V2", "sky-reach": "V2",
             "nine-dragon": "V1"}
 
 rooms = sorted({z for rows in saved.values() for z in rows})
@@ -86,7 +87,7 @@ for k in sorted(weeks):
 
 code = pathlib.Path(__file__).read_text()
 meta = [{"label": "usage_dash.py", "value": code, "type": "code", "lang": "python"},
-        {"label": "Input", "value": "shard-showcase docs/plans-jake/CLEANROOM-SAGA/support/stats/*.csv (mac-mini 2026-12-17 19:05 UTC, macbook 2026-12-18 23:53 UTC)"}]
+        {"label": "Input", "value": "shard-showcase docs/plans-jake/CLEANROOM-SAGA/support/stats/*.csv (mac-mini 2026-12-17 19:05 UTC, macbook 2026-12-22 18:08 UTC)"}]
 for name, rows in (("rooms", out), ("codex", codex), ("weeks", week_rows)):
     (OUT / f"{name}.json").write_text(json.dumps({"rows": rows, "meta": meta}, indent=1))
 print(json.dumps(out[:3], indent=1)); print(codex[-3:]); print(week_rows)

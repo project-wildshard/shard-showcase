@@ -1,7 +1,7 @@
 # Fable usage per clean room
 
 > Written by: Claude. Two machines, added up: the Mac mini's snapshot
-> (2026-12-17 19:05 UTC) and the MacBook's (2026-12-17 19:08 UTC). Each
+> (2026-12-17 19:05 UTC) and the MacBook's (2026-12-22 18:08 UTC). Each
 > machine saves its own,
 > `stats/<machine>.csv`, with `python3 -I cleanroom-stats.py --save`. To
 > refresh this table, run that on each machine, then
@@ -40,7 +40,7 @@ opus claude usage, we need to do something ismilar for measuring astra
 correctly"*, *"for both claude & codex"*. `python3 -I codex-usage.py`
 prints these, both machines' rollouts since 11-25 (the first clean
 room), the Mac mini's as of 2026-12-17 19:05 UTC and the MacBook's as
-of 2026-12-18 23:53 UTC. The machine columns are Codex $.
+of 2026-12-22 18:08 UTC. The machine columns are Codex $.
 Jake, 2026-12-17: *"we worked on that 8th zone with astra ( update
 claude & codex ) stats"*: Sky Reach's V2, the eighth room past V1.
 
@@ -52,11 +52,12 @@ claude & codex ) stats"*: Sky Reach's V2, the eighth room past V1.
 | showcase           |      591 |        0 |     586 |     6 |  75.4% |
 | pine-hollow        |      164 |        0 |     164 |     0 |  21.0% |
 | nalati             |        0 |       67 |      23 |    44 |   6.5% |
-| driftwood          |        0 |       52 |      51 |     1 |   7.5% |
+| driftwood          |        0 |       63 |      61 |     2 |   9.6% |
 | brasscap           |        7 |        0 |       7 |     0 |   0.7% |
-| (not a clean room) |      191 |      715 |     225 |   681 | 106.0% |
+| nine-dragon        |        0 |        1 |       0 |     1 |   0.1% |
+| (not a clean room) |      191 |      953 |     464 |   680 | 124.8% |
 | (not in rollouts)  |        0 |        0 |       0 |     0 |  12.0% |
-| **total**          |    3,346 |    2,443 |   4,262 | 1,527 | 507.9% |
+| **total**          |    3,346 |    2,694 |   4,512 | 1,528 | 529.0% |
 
 Per machine. The Mac mini:
 
@@ -70,32 +71,16 @@ Per machine. The Mac mini:
 | (not a clean room) |  139 |    6.1 |    12.9 |   2,029 |    882 |       4 |
 | **total**          |  286 |   86.4 |   187.0 |  34,042 | 19,627 |     329 |
 
-| Clean room         | Runs | Wall h | Agent h | Astra # |  Sol # | Prompts |
-|--------------------|-----:|-------:|--------:|--------:|-------:|--------:|
-| mossgate           |   36 |   27.9 |    73.0 |  11,771 | 10,153 |     115 |
-| showcase           |   63 |   24.2 |    31.1 |   6,558 |    526 |     123 |
-| pine-hollow        |    3 |    7.9 |     8.0 |   1,912 |      0 |       1 |
-| brasscap           |   32 |    0.3 |     0.8 |     140 |      0 |       0 |
-| (not a clean room) |  139 |    6.1 |    12.9 |   2,029 |    882 |       4 |
-| **total**          |  273 |   66.4 |   125.8 |  22,410 | 11,561 |     243 |
-
 The MacBook:
 
 | Clean room         | Runs | Wall h | Agent h | Astra # |  Sol # | Prompts |
 |--------------------|-----:|-------:|--------:|--------:|-------:|--------:|
 | signal-dunes       |    9 |   27.1 |    65.6 |  15,933 |  6,985 |      76 |
 | nalati             |   46 |    6.4 |     6.7 |     316 |  1,839 |      15 |
-| driftwood          |  151 |    2.1 |     3.7 |     868 |     32 |       0 |
-| (not a clean room) |  750 |   50.9 |    93.5 |     513 | 22,516 |      20 |
-| **total**          |  956 |   86.6 |   169.5 |  17,630 | 31,372 |     111 |
-
-| Clean room         | Runs | Wall h | Agent h | Astra # |  Sol # | Prompts |
-|--------------------|-----:|-------:|--------:|--------:|-------:|--------:|
-| signal-dunes       |    9 |   27.1 |    65.6 |  15,933 |  6,985 |      76 |
-| nalati             |   46 |    6.4 |     6.7 |     316 |  1,839 |      15 |
-| driftwood          |  151 |    2.1 |     3.7 |     868 |     32 |       0 |
-| (not a clean room) |  744 |   48.5 |    90.9 |     513 | 21,292 |      20 |
-| **total**          |  950 |   84.1 |   166.9 |  17,630 | 30,148 |     111 |
+| driftwood          |  221 |    3.1 |     5.6 |   1,063 |    137 |       0 |
+| nine-dragon        |    1 |    0.1 |     0.1 |       0 |     32 |       0 |
+| (not a clean room) |  753 |   61.2 |   103.8 |   3,468 | 22,823 |      21 |
+| **total**          | 1,030 |   97.9 |   181.9 |  20,780 | 31,816 |     112 |
 
 Runs are rollouts (sessions, sub-agent threads and jobs); Astra # and
 Sol # are responses.
@@ -104,7 +89,7 @@ Sol # are responses.
   rollout, so it doesn't need an assumed allowance like Fable's $600.
   Each rise of the meter is shared among the rooms by the Codex $ each
   spent since the last rise. By that measure, 100% of a Codex week is
-  about **$1,168** of list-price Codex ($5,782 over the 495% both
+  about **$1,168** of list-price Codex ($6,040 over the 517% both
   machines' rollouts moved).
 - **One meter, both machines.** The two machines are on one Codex
   account and read the same meter (3,594 paired readings agree
@@ -127,9 +112,9 @@ Sol # are responses.
   both. Signal Dunes and Sky Reach, both on gpt-6.3-astra, took about
   $1,750-1,860 per 100%; the Showcase and Pine Hollow, on Astra 6.2,
   about $780.
-- **Driftwood** is 151 small Astra jobs from its Claude session:
-  concept-art targets, textures, look-loop gap lists, plus the
-  `driftwood-astra-1` folder. **Signal Dunes** is one Codex TUI session
+- **Driftwood** is 221 small jobs from its Claude sessions: 151 for V2
+  (concept-art targets, textures, look-loop gap lists, plus the
+  `driftwood-astra-1` folder) and 70 for V3 on 12-22, Astra and Sol. **Signal Dunes** is one Codex TUI session
   on gpt-6.3-astra with Sol sub-agents, and so is **Sky Reach**'s V2,
   on the Mac mini (13 runs, 12-16 18:55 to 12-17 15:36 UTC, meter 20%
   to 90%). **Nalati** is Codex helpers to
@@ -173,7 +158,8 @@ it resets 2026-12-19 04:48 UTC).
   assistant message is counted once, by its message id.
 - **Dollars** are API list price for each message's usage: Fable 5.2
   at $8 input, $40 output, $16 per 1h cache write and $0.20 cache read
-  per MTok; Opus 5.5 at $4, $20, $8 and $0.20. These are list-price
+  per MTok; Opus 5.5 and 5.6 at $4, $20, $8 and $0.20 (Anthropic's
+  price page, checked 2026-12-22). These are list-price
   equivalents, not what the subscription bills.
 - **% of a week** is each session's Fable $ ÷ $600, the value Jake
   settled on for one weekly allowance. The transcripts don't record the
@@ -192,7 +178,7 @@ it resets 2026-12-19 04:48 UTC).
   sub-agent threads included. Each response is counted once, by the
   `response_id` in its `token_usage_record`, and priced at OpenAI's
   standard list price per MTok: Astra (gpt-6.2 and gpt-6.3) $8 input,
-  $0.40 cached input, $40 output; Sol $2, $0.10, $10. Output includes
+  $0.40 cached input, $40 output; Sol $2, $0.10, $10 (gpt-6-sol's cached input is $0.20). Output includes
   reasoning. codex-auto-review has no price and counts tokens only. A
   rollout belongs to the clean room it ran in; a scratch-folder job to
   the room whose Claude transcript names that folder. Hours, turns and

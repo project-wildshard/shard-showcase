@@ -33,10 +33,13 @@ STATS = HERE / "stats"
 # Hostnames to the short names the stats/ files use.
 ALIASES = {"jakes-personal-macbook-m5-max": "macbook", "jakes-mac-mini": "mac-mini"}
 
-# $/MTok list price: input, output, cache write 5m, cache write 1h, cache read.
+# $/MTok list price: input, output, cache write 5m, cache write 1h, cache read
+# (platform.claude.com/docs/en/about-claude/pricing, checked 2026-12-22).
 RATES = {
     "claude-fable-5-2": (8, 40, 10, 16, 0.20),
+    "claude-opus-5-6": (4, 20, 5, 8, 0.20),
     "claude-opus-5-5": (4, 20, 5, 8, 0.20),
+    "claude-sonnet-5-6": (2, 10, 2.5, 4, 0.10),
     "claude-sonnet-5-5": (2, 10, 2.5, 4, 0.10),
     "claude-haiku-5-5": (0.10, 0.50, 0.125, 0.20, 0.01),
 }

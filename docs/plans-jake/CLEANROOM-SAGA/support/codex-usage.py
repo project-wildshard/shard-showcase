@@ -33,6 +33,7 @@ import json
 import math
 import pathlib
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -49,13 +50,14 @@ CLAUDE = pathlib.Path.home() / ".claude" / "projects"
 DEMOS = pathlib.Path.home() / "projects" / "game-demos"
 CLAUDE_PREFIX = re.sub(r"[^A-Za-z0-9]", "-", str(DEMOS)) + "-"
 
-# $/MTok list price, standard tier, short context (OpenAI pricing page, 2026-12-13):
+# $/MTok list price, standard tier, short context (OpenAI pricing page, 2026-12-22):
 # input, cached input, output. Output includes reasoning.
 RATES = {
     "gpt-6.3-astra": (8, 0.40, 40),
     "gpt-6.2-astra": (8, 0.40, 40),
     "gpt-6.2-sol": (2, 0.10, 10),
     "gpt-6.1-sol": (2, 0.10, 10),
+    "gpt-6-sol": (2, 0.20, 10),
 }
 # Folders that are a clean room's own work under another name.
 ALSO = {"driftwood-astra-1": "driftwood"}
@@ -103,11 +105,14 @@ def scratch_rooms(keys):
     out = {}
     if not keys:
         return out
+    # ripgrep reads the transcripts (gigabytes) in seconds, macOS grep in minutes; same matches.
+    search = (["rg", "--no-config", "-uuu", "--text", "-j4", "-oINF"] if shutil.which("rg")
+              else ["grep", "-rhoF"])
     with tempfile.NamedTemporaryFile("w", suffix=".txt") as pats:
         pats.write("\n".join(sorted(keys)) + "\n")
         pats.flush()
         for d in sorted(CLAUDE.glob(CLAUDE_PREFIX + "*-clean-room")):
-            r = subprocess.run(["grep", "-rhoF", "-f", pats.name, str(d)], capture_output=True, text=True)
+            r = subprocess.run([*search, "-f", pats.name, str(d)], capture_output=True, text=True)
             for k in set(r.stdout.split()):
                 out.setdefault(k, zone(d.name[len(CLAUDE_PREFIX):]))
     return out
