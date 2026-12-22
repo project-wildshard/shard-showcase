@@ -1,0 +1,35 @@
+# Driftwood V3: media, R3 and the borrow files (A68, ZR30)
+
+> Written by: Claude
+
+Jake says Driftwood has a V3 and wants the usual round: new media, a full
+review, then the borrow files. The run closed today at `3ebd7145`, 329
+commits past R2.
+
+Two things came first, both from Jake while I was reading in.
+
+**The room was grading itself.** Its docs were full of its own marks, in
+every file a reviewer opens first. Jake said to take them out, so a
+subagent did: 69 files, every finding kept, every grade gone (room
+`98390a58`). The reviewers also get prepared source trees without the old
+reviews, the borrow files, the research notes that quote our scores, or
+the git history. Last round Codex saw a score in NEXT.md; this round there
+is none to see.
+
+**The opening cutscene was far too bright.** Filmed on a fixed clock, it
+was four faults at once: the storm took four seconds to fade in, over a
+pink sunset; the hour was pinned to peak golden; the storm never came past
+four fifths; and the crash held a pure white screen for a second and a
+half before a noon beach. It is now a night storm from the first frame and
+the crash cuts to dark (room `a7e9b133`). Mean brightness went from about
+48% to 31%. It had to land before the shoot, or the library, the trailer's
+first shot and the review would all have kept the broken one.
+
+Jake also says the game crashes on his phone. It runs here, but only in
+Chrome on a Mac, which proves nothing about Safari's memory. The A67
+session has that fix. The merger will be told, because no lane can
+measure it.
+
+The media lane shoots desktop first and the phone views last, in case the
+iPhone fix changes phone pictures. The reviewers started beside it rather
+than after it, since they shoot their own evidence.
