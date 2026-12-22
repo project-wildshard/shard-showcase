@@ -51,3 +51,19 @@ Barnacle harbour. The merger settles whether a player gets stuck there.
 Codex wasn't fully blind: the session brief prints ask A28, and that line
 holds Driftwood's R2 total. It declared so. Before the next blind Codex
 run, the open asks must not carry a score.
+
+## R3 merged, first of nine
+
+The merger replayed the four disputed spots on the fixed clock. Nobody
+is stuck at Port Barnacle or the Lanternroot riser: those stalls were
+the bots' own. The lookout waypoint is a real fault; it flips once a
+second and never leads up the stairs. Stability is 4, under both
+drafts, because Jake's iPhone crashes and neither lane could see that.
+
+The catalogue now has Driftwood on top of many rows, so the other rooms'
+borrow files are stale. Seven get a blind refresh. Nine Dragon doesn't:
+its V1 city and story are deleted for the rebuild, and a brief from the
+V1 review would describe a game that is gone.
+
+The two older scores links belong to another Claude login and can't be
+updated from this one, so the page has a new link.

@@ -3600,6 +3600,500 @@
    "folder": "cleanroom-driftwood-r2"
   },
   {
+   "zone": "Driftwood",
+   "side": "cleanroom",
+   "sha": "a7e9b133dcec0460ba436767edca9a2940c8e2d3",
+   "author": "merged",
+   "scores": {
+    "G1": 9,
+    "G2": 8,
+    "G3": 8,
+    "G4": 7,
+    "G5": 9,
+    "G6": 8,
+    "W1": 8,
+    "W2": 9,
+    "W3": 9,
+    "W4": 8,
+    "W5": 8,
+    "W6": 7,
+    "W7": 8,
+    "W8": 7,
+    "W9": 8,
+    "W10": 5,
+    "W11": 8,
+    "W12": 9,
+    "M1": 7,
+    "M2": 7,
+    "M3": 8,
+    "M4": 8,
+    "M5": 7,
+    "M6": 8,
+    "M7": 7,
+    "M8": 8,
+    "M9": 8,
+    "M10": 8,
+    "M11": 8,
+    "M12": 8,
+    "A1": 8,
+    "A2": 7,
+    "A3": 8,
+    "A4": 8,
+    "A5": 8,
+    "A6": 9,
+    "A7": 7,
+    "A8": 8,
+    "U1": 9,
+    "U2": 7,
+    "U3": 6,
+    "U4": null,
+    "U5": 8,
+    "U6": 7,
+    "U7": 8,
+    "U8": 8,
+    "U9": 6,
+    "U10": 7,
+    "U11": 7,
+    "P1": 8,
+    "P2": 7,
+    "P3": 7,
+    "P4": 6,
+    "P5": 4,
+    "P6": null,
+    "P7": 7
+   },
+   "opus": {
+    "G1": 9,
+    "G2": 8,
+    "G3": 8,
+    "G4": 7,
+    "G5": 9,
+    "G6": 8,
+    "W1": 9,
+    "W2": 9,
+    "W3": 9,
+    "W4": 8,
+    "W5": 8,
+    "W6": 7,
+    "W7": 8,
+    "W8": 8,
+    "W9": 8,
+    "W10": 6,
+    "W11": 8,
+    "W12": 9,
+    "M1": 8,
+    "M2": 8,
+    "M3": 8,
+    "M4": 8,
+    "M5": 7,
+    "M6": 8,
+    "M7": 8,
+    "M8": 8,
+    "M9": 9,
+    "M10": 8,
+    "M11": 8,
+    "M12": 8,
+    "A1": 8,
+    "A2": 8,
+    "A3": 8,
+    "A4": 8,
+    "A5": 8,
+    "A6": 9,
+    "A7": 7,
+    "A8": 8,
+    "U1": 9,
+    "U2": 7,
+    "U3": 7,
+    "U4": null,
+    "U5": 8,
+    "U6": 8,
+    "U7": 8,
+    "U8": 8,
+    "U9": 8,
+    "U10": 8,
+    "U11": 8,
+    "P1": 8,
+    "P2": 8,
+    "P3": 7,
+    "P4": 7,
+    "P5": 7,
+    "P6": null,
+    "P7": 8
+   },
+   "codex": {
+    "G1": 8,
+    "G2": 7,
+    "G3": 8,
+    "G4": 7,
+    "G5": 8,
+    "G6": 8,
+    "W1": 7,
+    "W2": 8,
+    "W3": 7,
+    "W4": 7,
+    "W5": 8,
+    "W6": 7,
+    "W7": 8,
+    "W8": 7,
+    "W9": 7,
+    "W10": 4,
+    "W11": 8,
+    "W12": 8,
+    "M1": 6,
+    "M2": 7,
+    "M3": 8,
+    "M4": 7,
+    "M5": 7,
+    "M6": 7,
+    "M7": 6,
+    "M8": 7,
+    "M9": 7,
+    "M10": 7,
+    "M11": 7,
+    "M12": 7,
+    "A1": 8,
+    "A2": 7,
+    "A3": 8,
+    "A4": 8,
+    "A5": 7,
+    "A6": 8,
+    "A7": 7,
+    "A8": 7,
+    "U1": 8,
+    "U2": 7,
+    "U3": 6,
+    "U4": null,
+    "U5": 7,
+    "U6": 7,
+    "U7": 8,
+    "U8": 7,
+    "U9": 6,
+    "U10": 7,
+    "U11": 6,
+    "P1": 7,
+    "P2": 7,
+    "P3": 6,
+    "P4": 5,
+    "P5": 5,
+    "P6": null,
+    "P7": 6
+   },
+   "notes": {
+    "G1": {
+     "s": "One confident ink-and-cel style holds from the storm opening to the last supper: painted clouds, a huge ringed planet, bold outlines, turquoise water, orange cliffs and Kit's red neckerchief. It reads like Wind Waker grown up, not a copy. The Dry Deep, a land under a hanging sea, is a second wow as strong as the first.",
+     "w": "The loading art is an older, faceted look the game no longer has. Long open-water swims fall back to plain blue, distant rock needles repeat, and dithered cutouts break up clean edges close to foliage.",
+     "e": "Opus: s-open.jpg, s-33.jpg, s-64.jpg; Codex: 05-shore.png, 07-camp.png; Media: golden/*-p.jpg"
+    },
+    "G2": {
+     "s": "Port Barnacle has bunting, stalls, cranes and timber houses with lit windows on every side. The camp's tied poles, crates and starfish give it a lived-in scale, the Marigold has plank seams and debris, and Lanternroot and the forge are dressed as fully as the first island.",
+     "w": "The seabed between landmarks is thin during the dive. Grass on the starter hill repeats in thick curtains, and some cliff, floor and timber faces turn into large flat planes when the camera gets close.",
+     "e": "Opus: s-64.jpg, 333-lantern.jpg, s-60.jpg; Codex: 13-stairs.png, 128-wreck-board.png; Media: golden/port-barnacle-p.jpg"
+    },
+    "G3": {
+     "s": "Dawn, noon, dusk, night and storm each have their own palette, with long warm shadows under people and props. Lit windows, the lighthouse beam, caustics and light shafts through the sea ceiling do real work, so water and dry floor read as different spaces.",
+     "w": "In boss fights the image can go very dark or wash to white with impact flashes. Rain and foreground water at the Throne wash detail out of faces, and night on the camp beach is flat at a distance.",
+     "e": "Opus: s-58.jpg, s-65.jpg, s-37.jpg; Codex: 138-north-ridge.png, 171-dive.png, 200-old-hunger-emerges.png"
+    },
+    "G4": {
+     "s": "Views from the road are framed: the Crown Stones, lighthouse and Emberpeak anchor almost every horizon, and the camp's clothesline, mast and rails lead the eye. Cutscenes frame faces and hands well, and the ending is composed shot by shot.",
+     "w": "The camera fails in the big fights. Inside Old Hunger the portrait frame is often one flat blue or pink wall; Rustjaw and Scuttle put planks, sail or the boss at the lens. Foliage, hut edges and awnings also fill ordinary frames.",
+     "e": "Opus: s-45.jpg, s-46.jpg, s-37.jpg, s-20.jpg; Codex: 193-scuttle-fight.png, 06-koa-approach.png"
+    },
+    "G5": {
+     "s": "Every region reads at a glance above and below the sea: palm camp, white port, red volcano, mushroom village, bone dunes, blue falls, purple hollow, pearl palace. Shape, colour and light all change. Both reviewers could tell places apart without their labels.",
+     "w": "The small surface islets share one rock and grass kit and the shallow reefs look alike. Some Palace stone reads as a simpler version of the Keep's masonry.",
+     "e": "Opus: s-56.jpg, s-33.jpg, s-34.jpg; Codex: 125-wreck-entry.png, 204-palace-undersea.png, 214-lanternroot-arrival.png; Media: golden/*-p.jpg"
+    },
+    "G6": {
+     "s": "Foam, wakes, caustics, rain, lightning and waterspouts all match the drawn style. Hits have chunky sparks, rings and big numbers, and foam marks the tide line. The whirlpool ride is the best effect in the zone.",
+     "w": "The event beacon is a pale column with a hard vertical edge that covers up to a third of the screen when you are near it. Ink, trails and hit flashes pile up on the crowded deck and in the final boss until the first part of a move is hidden.",
+     "e": "Opus: s-39.jpg, 034a.jpg, s-45.jpg; Codex: 48-beach-plank.png, 118-stair-foot-night.png, 193-scuttle-fight.png"
+    },
+    "W1": {
+     "s": "It opens in a storm at sea, voiced, and washes you ashore with one goal: find your sister. By 1:40 the Opus player had talked, fought, levelled and met an ambush; by 2:30 an event was running. The Codex player turned in the first quest inside five minutes.",
+     "w": "The way is not clear. The first waypoint after Nana Koa points through her own hut: followed literally on the fixed clock, Kit stood at the counter for 40 s. The Codex player doubled back round a hut and died in the first fight while still learning the camera. Three planks on a beach is a plain second quest.",
+     "e": "Opus: log/play1.txt clock 0-300, s-open.jpg; Codex: opening-play.md 0:00-4:56, 25-crabs.png; Merge: h02.jpg"
+    },
+    "W2": {
+     "s": "37 named places on two layers, for levels 1 to 20, with six story bosses and optional ones. The seabed is a full second map with its own town, not a cave. A tide-flat crossing, a dive, a moving pirate deck, a dry Keep and a flooded palace each have their own way in and out.",
+     "w": "Several outer islets are one chest and one view, and the dive down is long and empty. Repeated crossings between giver, boat and target stretch some small objectives.",
+     "e": "Opus: 392b.jpg, s-56.jpg, s-33.jpg; Codex: 123-low-tide-wreck.png, 190-scuttle-landscape.png, src/tmp/road/r3/run.log"
+    },
+    "W3": {
+     "s": "Thirteen main quests tell one voiced story with a turn, a confession, a villain with a reason and an ending that lands. Allies you helped come back in the last fight, and a supper pays off the first scene. Side quests are short and funny, and the writing is the best of any part here.",
+     "w": "Many steps are plain errands: planks, nets, three lanterns, and walks back along the same path. When all is done the log only says to look for marks, with no pointer to the boss echoes.",
+     "e": "Opus: s-50.jpg, s-45.jpg, log/run-r3.log, 391b.jpg; Codex: 39-koa-reward.png, 67-plank-prompt.png, src/tmp/road/r3/run.log"
+    },
+    "W4": {
+     "s": "39 creatures on the bounty list, several per band, with Swift, Frenzied and Warded variants. Crab pinches, gull dive lines, bombs you can bat back, golems, sabres and an angler's lure each need a different answer. Both lanes fought every band, and Old Pincer at level 3 was a true soft gate.",
+     "w": "Some elites are hollow: Swift Admiral Gull died in about six seconds. Crabs and gulls repeat across the first shores and pirates across the middle levels, and a player may see little of the rare variants early.",
+     "e": "Opus: 392a.jpg, s-34.jpg, s-57.jpg, log/play1.txt; Codex: later-play.md, 116-old-pincer.png, 208-cutthroat-fight.png"
+    },
+    "W5": {
+     "s": "Each boss is a set piece in its own arena: a drained wreck, a sailing ship, a keep under a whirlpool, the throne itself. Rustjaw uses his bell, Maw his rings and marines, and Old Hunger has three real phases with separate tentacles to break. Fight lines make Maw and Scuttle people, not health bars.",
+     "w": "The camera spoils the largest moments, and boarding the Gull starts with a gang-up that is hard to read. Old Hunger's flood phase beat the Opus player three times running: food is not refilled for a retry, and nothing says his tentacles are the target.",
+     "e": "Opus: s-37.jpg, s-39.jpg, s-45.jpg to s-50.jpg; Codex: later-play.md, 185-rustjaw-hit.png, 203-old-hunger-exchange.png"
+    },
+    "W6": {
+     "s": "Raids, the timed Feeding Frenzy, ambushes, lone elites, a lamp to defend and boss echoes after the story all exist and differ. The Echo of Captain Scuttle was waiting at Skull Cove as promised, and the bounty board is a working first-kill loop.",
+     "w": "There is no arena or wave trial you can choose to enter. The board only pays for first kills you were making anyway, so it is a trophy list, not contracts. A raid is cancelled when a boss starts nearby.",
+     "e": "Opus: 393a.jpg, 394b.jpg, log/play1.txt; Codex: 55-frenzy-clear.png, 157-bounties-claimed.png"
+    },
+    "W7": {
+     "s": "The Flying-Fish Race, lost once and won once, is a proper little event. You can cross the bared Stepping Sands on foot, dive, grapple, ride ziplines and root lifts, and take Skimmer through the sea floor. There are tide bells, a three-lever riddle and ten vistas.",
+     "w": "The race has no arrow to the next ring. A vista is only a notice, with no camera move, and at Kraken's Teeth a rock stood in the view. Race the Tide has a frozen clock, and little here is a puzzle to solve.",
+     "e": "Opus: s-58.jpg, s-59.jpg, 398a.jpg, 394b2.jpg; Codex: 123-low-tide-wreck.png, 210-lookout-vista.png, 211-zipline-ride.png"
+    },
+    "W8": {
+     "s": "24 letters from Marin in bottles, 40 golden shells, 16 caches, 10 vistas and many chests, all counted on one Finds page. The letters are funny and add to the story, vistas mark nearby finds on the map, and a chest after a fight at Cutthroat Point felt earned.",
+     "w": "The story path never crosses them: after the bot's whole story the page read 0 of 24, 0 of 40, 0 of 10 and 0 of 16. Chests mostly hold coins and pearls, small glints are easy to miss, and both lanes reached most finds with a debug move.",
+     "e": "Opus: 392b.jpg, 393b.jpg, 394a2.jpg; Codex: 170-twin-palms.png, 209-cutthroat-cache.png"
+    },
+    "W9": {
+     "s": "Both lanes timed 15 minutes on their own and hit the target: 34 and 30 notices, one per 26 to 30 s, with a set piece at least every 5 minutes. It ebbs well: sail, land, fight, climb, storm, quiet town.",
+     "w": "Averages hide lumps. The camp stacks events and banners, the lookout held the Codex player for minutes, and Old Pincer took the Opus player over three minutes with losses.",
+     "e": "W9 table below; Opus: log/play1.txt; Codex: opening-play.md"
+    },
+    "W10": {
+     "s": "Stairs, ropes, lifts, ziplines and boat docks give several ways everywhere, and swimming is always a way out. The tide opens a readable walking route to the wreck. No place stopped a player for good: the two bot stalls are not player traps.",
+     "w": "The waypoint is the weak system. At the lookout, in quest 2, it flips between the stair's foot and its top about once a second: walking at it on the fixed clock went back and forth for over 80 s and never climbed. It also points through Koa's hut, a Stiltwick hut, the Port Barnacle breakwater and Maw's wall, and flipped for 75 s at the lighthouse.",
+     "e": "Opus: s-22.jpg, s-38.jpg, s-41.jpg, 120-*.jpg; Codex: 90-lookout-turn.png, 162-stair-ramp.png; Merge: g01.jpg, h02.jpg, b02-toboat.jpg, f02-wedge.jpg"
+    },
+    "W11": {
+     "s": "Seven kinds, each with a timer, a tally and a real fail branch, and both lanes saw won and lost results. A light column marks them from afar, other sailors call them in chat, and one ran out by itself while the player was away.",
+     "w": "The column looks broken up close. Starting a boss wipes the event, losing costs only the reward, and the same Feeding Frenzy came back before the boat quest was done.",
+     "e": "Opus: s-59.jpg, 392b.jpg, log/play1.txt; Codex: 55-frenzy-clear.png, 130-wreck-deckhand-fail.png"
+    },
+    "W12": {
+     "s": "The sea that leaves, and the land beneath it, is a true signature, and most systems use it. Low tide changes where you can walk, and falling through the sea floor into a sky made of water is a moment people will describe to friends.",
+     "w": "The tide threatens less than it promises, because its clock stops during the Rustjaw step. The strongest sea and depth ideas come after a start whose guidance can stall you.",
+     "e": "Opus: s-33.jpg, s-50.jpg, log/play1.txt clock 586; Codex: 123-low-tide-wreck.png, 200-old-hunger-emerges.png"
+    },
+    "M1": {
+     "s": "Named adventurers with a level and class sail, fight, chat and react to what happens near you. Boats and the pirate ship cross the horizon on their own business, and events start and end without you.",
+     "w": "It is a small cast of eight, and their chat lines soon repeat. Chat is six quick replies with no typing. People in the port mostly stand at their posts, and neither lane caught a convincing daily routine.",
+     "e": "Opus: 110-chat.jpg, s-35.jpg, s-65.jpg; Codex: 45-chat.png, 130-wreck-deckhand-fail.png"
+    },
+    "M2": {
+     "s": "Bands are clear by place, and the main path keeps pace: the bot ended at level 19 to 20 with no grind. Bar colours and level numbers show danger, the log gives each quest a level, and the sword visibly grows at level 5.",
+     "w": "Both players ran ahead: three levels over by the lamp, and level 6 while still on quest 2, which softens the middle. The colours' meaning is never explained, and a giver's level is not obvious.",
+     "e": "Opus: 391b.jpg, log/run-r3.log, s-35.jpg; Codex: 126-wreck-map.png, 166-blade-growth.png"
+    },
+    "M3": {
+     "s": "Four home towns with vendors, fires, quest givers and jokes. Castaway Camp packs a keeper, a clerk, a painter and a bounty board into a small loop, and after the ending Marin lives there. Port Barnacle is a real harbour town.",
+     "w": "There is one board in the whole zone and it only pays out. Later hubs give fewer reasons to return, and the camp itself has few once the boat is built.",
+     "e": "Opus: 390-after.jpg, 393a.jpg, 340-port.jpg; Codex: 10-koa-talk.png, 154-juno.png, 156-bounties.png"
+    },
+    "M4": {
+     "s": "Accept, track, turn in, buy, sell and use all worked in both lanes, with purse and health changing by the amounts shown. The quest card shows rewards before you accept, and junk has per-item and sell-all buttons.",
+     "w": "Buying is one tap per item with no quantity. A sell row does nothing unless you hit its price, tapping outside the button does not advance talk, and mouse-to-chat focus is awkward under pointer lock.",
+     "e": "Opus: 104.jpg to 108-sold.jpg, 341-1.jpg; Codex: 40-shop-buy.png, 44-sold.png, 45-chat.png"
+    },
+    "M5": {
+     "s": "Weapons with different feels, charms, boat fittings and food give real choices. Early coins matter, food changes a fight, and boss drops grow your blade.",
+     "w": "Money loses its point: the end save holds 5,700 sand dollars. Most drops are junk to sell, and neither lane found a late sink that could use that purse.",
+     "e": "Opus: 105-shop.jpg, 322-bag.jpg, s-50.jpg; Codex: 40-shop-buy.png, 157-bounties-claimed.png, 209-cutthroat-cache.png"
+    },
+    "M6": {
+     "s": "Fight, level, new weapon, harder place works from the first crab. The Opus player's first 15 minutes or so ended on Rustjaw, a true payoff; the Codex player had a finished quest, a won event and a grown weapon.",
+     "w": "Trouble at the lookout can shift that payoff from travel to incidental kills. Coins drop out of the loop late, and food runs out at the worst moment.",
+     "e": "Opus: log/play1.txt clock 0-1076, 125-win.jpg; Codex: 39-koa-reward.png, 166-blade-growth.png"
+    },
+    "M7": {
+     "s": "Combos, a heavy, a whirl, guard breaks, perfect dodges and finishers, with ground telegraphs and off-screen arrows. Timed play did twice the damage of mashing against Rustjaw, and at most two foes attack at once on the default setting.",
+     "w": "When the camera is inside a boss you cannot see the tell that kills you. On Scuttle's deck several sources can hit in the same instant, and auto-facing can turn you to a wall or away from the threat. Rustjaw is long if you mash, and used-up food means a bare retry.",
+     "e": "Opus: s-20.jpg, s-37.jpg, s-48.jpg; Codex: later-play.md, fair-difficulty.json, 192-scuttle-start.png"
+    },
+    "M8": {
+     "s": "Running, sprint, double jump, glide, climbing, swimming, grapple and ziplines all chain. The Sandpiper comes to a whistle and is quick, Skimmer does about 25 m/s, and the whirlpool ride is a joy.",
+     "w": "The boat needs a wide turn and gives no hint of it. In Port Barnacle it can float below a kerb or inside the breakwater, so a short step becomes a detour. In the water the whistle calls Skimmer only, and slopes can steer Kit off his line.",
+     "e": "Opus: s-39.jpg, s-59.jpg, 302-*.jpg; Codex: 211-zipline-ride.png, 214-lanternroot-arrival.png; Merge: a07-skimmer.jpg, b03-jump.jpg"
+    },
+    "M9": {
+     "s": "Right-click aim is a toggle, checked in both lanes, and drawing goes to true first person with a fine harpoon model on phone and desktop. Three aim feels, aim help, turn-to-aim and inverted look are settings.",
+     "w": "The first desktop right-click only takes the mouse and leaves the weapon holstered. In melee the view turns sharply by itself when foes are near, and foes at arm's length fill the first-person view.",
+     "e": "Opus: s-60.jpg, s-66.jpg, 392d.jpg; Codex: aim-*.jsonl, 194-quick-aim-landscape.png, 197-maw-tell.png"
+    },
+    "M10": {
+     "s": "13 recorded music tracks cover day, night, sail, town, deep, trench, underwater, combat, bosses and finale, and the game was seen switching between them by place and fight. 505 voice clips cover story and townsfolk, with four volume sliders and subtitle sizes.",
+     "w": "Nobody has listened: the sound itself, its mix and its weight are `?` until Jake does. The score is for coverage only.",
+     "e": "Opus: src/public/music, src/public/voice, 392d.jpg; Codex: music-coverage.json, later-play.md"
+    },
+    "M11": {
+     "s": "Day and night, storms and a visible tide clock all change what you see and can reach. After the ending there are boss echoes, 39 bounties, collections and unmet happenings, and three difficulty levels give a reason to replay.",
+     "w": "There is no daily or weekly pull and no shared goal. The log after the ending does not point at any of what is left.",
+     "e": "Opus: 392b.jpg, 394b.jpg, 390-after.jpg; Codex: 123-low-tide-wreck.png, 157-bounties-claimed.png, src/tmp/road/r3/023-end.jpg"
+    },
+    "M12": {
+     "s": "Both reviewers would play the next zone, one mostly to see these people again, the other to see where the movement goes. The ending is warm and earned, and Keep exploring is offered straight away.",
+     "w": "The last boss is where the camera is worst, so the final fight is the least comfortable part. Both want steadier routes and cameras before a longer campaign.",
+     "e": "Opus: s-50.jpg, s-46.jpg; Codex: later-play.md, 203-old-hunger-exchange.png"
+    },
+    "A1": {
+     "s": "Kit has a clear silhouette, big hair, scarf, patched shorts and a face that acts. The anchor, sword, harpoon gun and charms show on his body, and the blade visibly grows.",
+     "w": "The clothes stay the same for the whole story, so gear identity comes only from the weapon. Hands are simple in close cutscenes.",
+     "e": "Opus: 322-bag.jpg, s-63.jpg, s-50.jpg; Codex: 42-bag.png, 166-blade-growth.png"
+    },
+    "A2": {
+     "s": "Run, sprint, jump, land and stop flow without popping in stepped frames, with dust at the feet. Swimming, sailing, riding and the zipline have their own poses.",
+     "w": "Feet sometimes skate or hang against a cliff going uphill. Turning on the spot is quick and a little weightless, and small corrections on slopes can read as a spin.",
+     "e": "Opus: s-61.jpg, s-63.jpg; Codex: 113-headland.png, 205-palace-fight.png, 211-zipline-ride.png"
+    },
+    "A3": {
+     "s": "The anchor swings with real weight: wind-up, sweep, overhead slam into a crouch. Hit-stop, white flash, knockback and the break-and-finish beat sell each blow, and the perfect dodge has its own silhouette.",
+     "w": "Boss reactions to normal hits are small. Flashes, big numbers, rails and near-side foes can hide the pose and the contact point.",
+     "e": "Opus: s-63.jpg, s-37.jpg, s-41.jpg; Codex: 185-rustjaw-hit.png, 198-maw-desktop.png"
+    },
+    "A4": {
+     "s": "Pirates, golems, stalkers, bone hounds and gulls carrying food are distinct by outline alone. Rustjaw's bell and shell read at once, and Old Hunger, with a wreck on his back and a lamp on his brow, is a superb design.",
+     "w": "Up close, Old Hunger's tentacle bulbs and belly are big plain shapes and Rustjaw's mouth is uneven. Common pirates share one body, and early crabs differ mostly by colour.",
+     "e": "Opus: s-57.jpg, s-34.jpg, s-50.jpg; Codex: 181-rustjaw-intro.png, 203-old-hunger-exchange.png"
+    },
+    "A5": {
+     "s": "Wind-ups read before the ground marker does, and each boss attack has its own pose: the bell slam, Maw's planted trident, the angler's lure. Scuttle fights with a swagger. Deaths and stuns are clear.",
+     "w": "Close to the big bosses the motion is lost off screen, and through plants or rails only the floor paint is left to read. Small crabs and gulls have few moves.",
+     "e": "Opus: s-37.jpg, s-40.jpg, s-57.jpg; Codex: 185-rustjaw-hit.png, 206-palace-angler.png"
+    },
+    "A6": {
+     "s": "A cast you would know from a shadow: Nana Koa, Pip in the paper hat, Keeper Fitch, Odessa in the blue coat, Elder Lumen, Marin. Faces are drawn with real character and hold up in close shots.",
+     "w": "Background port folk repeat a few bodies and hats. In play a post, roof or bright effect often stands between the camera and a face.",
+     "e": "Opus: s-50.jpg, 341-1.jpg, 391a.jpg, 333-lantern.jpg; Codex: 10-koa-talk.png, 154-juno.png"
+    },
+    "A7": {
+     "s": "Story talk is acted: Marin holds the crown overhead, hugs, sits and laughs over supper. People blink, use their hands and turn to you.",
+     "w": "The open world is mostly idles: over 12 s in the port square the vendor only shifted weight. Work rounds and lamplighting are in the code, but neither lane caught one.",
+     "e": "Opus: s-50.jpg, s-49.jpg, s-65.jpg; Codex: 17-pip.png, 154-juno.png"
+    },
+    "A8": {
+     "s": "Skimmer has soft wing beats, glowing spots and a saddle, and banks as you steer. The Sandpiper leans, trims and throws a wake, and dolphins and gulls keep the sea busy.",
+     "w": "Skimmer often hides under the surface line, so you see mostly water. Ambient land animals are few, and the boat can sit under a quay as if left there.",
+     "e": "Opus: 302-*.jpg, s-36.jpg; Codex: 190-scuttle-landscape.png; Merge: a07-skimmer.jpg, b05-sail1.jpg"
+    },
+    "U1": {
+     "s": "A living view of the world with the logo, the planet and the sea. On return it shows your own place, chapter and level. One clear button starts or continues.",
+     "w": "Little of weight. The logo and hint take a large share of a portrait screen, and the return card is a touch small.",
+     "e": "Opus: 003-title.png, 019.jpg, 300-title.jpg; Codex: 03-intro.png"
+    },
+    "U2": {
+     "s": "Eight named steps, changing tips and a stone-skipping toy to play while you wait. It is a kind idea and it works by touch.",
+     "w": "The picture behind it is the older faceted art, with different clouds and planet from the game, and it comes first. The toy, tips and eight labels compete for the lower half of a portrait screen.",
+     "e": "Opus: 001-load.png, 002-load.png; Codex: 01-loading.png, 02-title.png"
+    },
+    "U3": {
+     "s": "Context decides: riding, sailing, aiming, fighting and talking each show their own buttons, and health fades when full. The screen centre stays clear in a quiet moment.",
+     "w": "In portrait, things stack at the top left. An echo boss writes its title over its own health bar, checked in two captures; the purse sits under the boss name; and quest, event, target, chat and reward lines run at once, against the rule of one chip and one toast.",
+     "e": "Opus: 395-palace.jpg, 394b.jpg, 124-*.jpg; Codex: 48-beach-plank.png, 118-stair-foot-night.png"
+    },
+    "U4": {
+     "s": "Measured in emulation only, at 402x874 and 874x402: the main button is about 84 px in portrait and 74 px in landscape, others 46 to 60 px, with six or seven in a fight. Buttons kept their places, and left-handed layout and text size are settings.",
+     "w": "Not scored: it needs a real iPhone. Seen in emulation: a hint half under the jump button, landscape toasts under the stick, subtitles near the health slot, and the portrait overlaps in U3.",
+     "e": "Opus: s-66.jpg, s-41.jpg, 200-land.jpg; Codex: 185-rustjaw-hit.png, 192-scuttle-start.png"
+    },
+    "U5": {
+     "s": "A proper MMO layout: hotbar with key labels and cooldowns, target frame, XP bar, square map, tracker, party list and chat. Panels open as windows, not blown-up phone sheets.",
+     "w": "Text on the map, purse, tracker and utility chips is small at 1440x900. Stacked warnings can cover the middle of a boss fight, and no way to change hotbar keys was found.",
+     "e": "Opus: 320-desk.jpg, s-32.jpg, s-34.jpg; Codex: 197-maw-tell.png, 198-maw-desktop.png"
+    },
+    "U6": {
+     "s": "Drawn like a sea chart, round on phone and square on desktop, with the tide clock built in. Quest, event, vendor and fire marks are clear, and it changes for the Dry Deep.",
+     "w": "Dense dots on a small island or ship are hard to tell apart on a phone, event rings are hard to pick out while racing, and dark blue on navy is low in contrast. It does not show that a target is above you.",
+     "e": "Opus: s-59.jpg, s-66.jpg, s-34.jpg; Codex: 126-wreck-map.png, 162-stair-ramp.png"
+    },
+    "U7": {
+     "s": "Three layers (Surface, Sea, Dry Deep), fog with a percent, a legend, rumoured places and pins. Both players planned real trips from it. Capped at 8 for a single zone.",
+     "w": "It does not show clearly how to get between the layers or how high a landing is, and the large search ring can hide the quest pin on a tiny island.",
+     "e": "Opus: 110-map.jpg, 321-map.jpg; Codex: 57-plank-north-map.png, 122-shoals-map.png"
+    },
+    "U8": {
+     "s": "Your hero turns in 3D beside clear slots, stats and items, with skills and titles on the next tab. It works both as a phone sheet and as a desktop window.",
+     "w": "Many items are only for sale and crowd the grid later on, while the grid is mostly empty early. The detail card sits far from the item you picked.",
+     "e": "Opus: 110-bag.jpg, 322-bag.jpg; Codex: 42-bag.png, 43-hero.png"
+    },
+    "U9": {
+     "s": "NOW and WHERE lines in the log make the step plain, with a bearing and a count. The tracker names the kind of leg (walk, swim, sail, lift) and the metres.",
+     "w": "The next step is not always clear, which is this row's test. The leg text flips about once a second at the lookout and lighthouse stairs. At Port Barnacle it says 21 m by the quay stairs when the boat is 9 m straight ahead, and on the surface it still says to ride the riser up.",
+     "e": "Opus: 110-log.jpg, 323-log.jpg, s-22.jpg; Codex: 90-lookout-turn.png, 188-harbour-whistle.png; Merge: g01.jpg, a03-surface.jpg, c01-spot.jpg"
+    },
+    "U10": {
+     "s": "Chat is one icon with a badge on the phone and a small window on desktop, split into Zone and Ledger. The shop is clear, with prices, owned counts and sell-all.",
+     "w": "No buy quantity, and a sell row is dead except for its small price. No typed chat on desktop, where a player expects it, and the open chat takes much of a portrait screen.",
+     "e": "Opus: 105-shop.jpg, 107-sell.jpg, 421-chat.jpg; Codex: 44-sold.png, 45-chat.png"
+    },
+    "U11": {
+     "s": "Hints come once at the moment of use (move, swim, ride, dive, whistle) in plain words, and death gives one useful tip. A How to play page sits in the menu, and no dev text was seen.",
+     "w": "Nothing hints at the key trick of the last boss, and the same roll tip came after every death to him. Route text and long speech lines compete with the newest hint.",
+     "e": "Opus: 377-dead.jpg, 392d.jpg, s-47.jpg; Codex: 06-koa-approach.png, 106-lift-commit.png, 151-stair-lip.png"
+    },
+    "P1": {
+     "s": "Neither lane met a grey box, stand-in or missing model on either layer. Props, item art and weapons are all modelled, and people met have a face, voice and name.",
+     "w": "The loading picture is left over from an older version of the game. Some cliffs, thick steps, posts and distant roofs are very simple when seen close or from behind.",
+     "e": "Opus: s-56.jpg, s-64.jpg, 001-load.png; Codex: 13-stairs.png, 125-wreck-entry.png"
+    },
+    "P2": {
+     "s": "One hand seems to have made everything, from buttons to bosses. The text is edited, funny and free of filler.",
+     "w": "Three clear misses sit in plain sight: the old loading art, the hard-edged beacon, and the echo title over its own bar. Dither fades leave a stipple that sits apart from the clean style.",
+     "e": "Opus: 034a.jpg, 395-palace.jpg, 001-load.png; Codex: 48-beach-plank.png, 193-scuttle-fight.png"
+    },
+    "P3": {
+     "s": "A full turn in Port Barnacle has no bad side, and far regions entered cold were all finished. Backs and undersides seen from the zipline and the water are real.",
+     "w": "Close to walls the camera shows bare planes, once a whole screen of sand. The camp cliff, the ground under the lookout and the long seabed swims are the weakest.",
+     "e": "Opus: s-64.jpg, s-56.jpg, 044-1.jpg; Codex: 84-lookout-base.png, 151-stair-lip.png"
+    },
+    "P4": {
+     "s": "Neither lane fell through the world, and the moving pirate ship carries you solidly through a whole fight. Swimming, grapple, rolls and landings are stable.",
+     "w": "The camera passes into wrecks, bodies and awnings, and foes stand inside the hero at close range. Held toward its marker in the inner harbour, the boat does not move at all (15 s, fixed clock). Kit wedged behind the camp hut, and under the hull at low tide he gets no board prompt.",
+     "e": "Opus: s-37.jpg, s-45.jpg, s-38.jpg; Codex: 113-headland.png, 192-scuttle-start.png; Merge: f02-wedge.jpg, e02-wedge.jpg"
+    },
+    "P5": {
+     "s": "No page errors in either lane on desktop Chrome, no fall through the world, and deaths and saves recover. An Unstuck button exists. Both bot stalls are bot faults: with real inputs a player leaves the riser at once and boards the harbour boat after one hop.",
+     "w": "On Jake's own iPhone, the device the game is made for, this V3 build is \"kind of crashing on my phone\" (22 Dec): it refreshes or crashes, with memory suspected. That is a device report, not a lane's capture; desktop Chrome with a phone-sized view cannot show it. The inner harbour at Port Barnacle also holds a player who trusts the marker, though not for good.",
+     "e": "Jake's device report, 2026-12-22; Opus: s-38.jpg, log/run-r2.log; Codex: src/tmp/road/r1/run.log, src/tmp/road/r2/run.log; Merge: a04-after-push.jpg, a07-skimmer.jpg, b03-jump.jpg, f03-west.jpg"
+    },
+    "P6": {
+     "s": "Not scored. The fixed 60 Hz clock gives repeatable play, but says nothing about speed on a device.",
+     "w": "No frame rate was measured on a phone. Both lanes ran on a heavily loaded Mac. Jake reports that this build refreshes or crashes on his iPhone, memory suspected, so heap and heat need measuring there together with frame rate.",
+     "e": "none measured; Jake's device report, 2026-12-22"
+    },
+    "P7": {
+     "s": "All three parts were seen. Bots cleared all 13 quests from level 1 to the ending without an edited save, death and retry work with boss checkpoints, and the ending has a proper card with Keep exploring.",
+     "w": "No single run went from start to end: each lane needed three legs, and Codex moved the boat once with a debug tool. The stalls behind that were the bot's, not the game's. Neither player beat the last boss unaided, and no full run on a phone exists.",
+     "e": "Opus: log/run-r1.log, log/run-r2.log, log/run-r3.log, s-50.jpg; Codex: src/tmp/road/r1/run.log, src/tmp/road/r2/run.log, src/tmp/road/r3/run.log, 26-restart.png, src/tmp/road/r3/023-end.jpg"
+    }
+   },
+   "verdict": "Yes, this is a fun MMO zone at the bar, and in story, style and sense of place it goes past it. Both reviewers would play another one. The fall through the sea floor is a real surprise, the jokes land, and the ending is earned. Three things hold it back, and none of them is content. It crashes or refreshes on Jake's iPhone, by his own report, and that comes first because the phone is where it is meant to be played. The waypoint misleads, from the first minutes on. And the camera loses the hero in the fights that matter most. Nothing in the story traps a player: the two stalls the bots hit are the bots' own. Sound, touch feel and frame rate still need Jake and a real phone.",
+   "top_strengths": [
+    "The sea that leaves and the land beneath it. Low tide changes where you can walk, and falling through the sea floor into the Dry Deep is a signature people will describe to friends.",
+    "A story with a heart: thirteen voiced quests, funny, with a turn and a supper scene that pays off the first minute.",
+    "One confident ink-and-cel style across two layers, every mood of light and many regions you never confuse.",
+    "Bosses set in their own places (a drained wreck, a moving ship, a keep under a whirlpool, a throne), fought with heavies, breaks, perfect dodges and true first-person aim.",
+    "A full, dense MMO zone for one player: a notice every 26 to 30 s, four home towns, events that start and fail without you, and ways across by foot, boat, manta, cable and lift."
+   ],
+   "top_gaps": [
+    "It crashes or refreshes on Jake's iPhone, memory suspected (his device report on the V3 build, 22 Dec, not a lane's capture). On the device the game is made for, nothing else counts until it stays up (P5, P6, and every W and M row on a phone).",
+    "The waypoint cannot be trusted (W10, W1, U9). It flips every second at the lookout in quest 2 and at the lighthouse, and points through Koa's hut, a Stiltwick hut, the harbour wall and Maw's wall.",
+    "The camera in boss fights (W5, M7, M12, G4, P4). Old Hunger, Rustjaw and Scuttle fill or block the lens, worst in portrait, so the last fight is the least comfortable.",
+    "Port Barnacle's harbour (W10, M8, P4). The whistled boat floats below a kerb or inside the breakwater, the tracker sends you the long way round, and the marker then holds the boat against the wall. Bring the boat outside the wall.",
+    "Old Hunger's flood phase and retries (W5, M7, U11). Say what to hit, and give back some food at a checkpoint.",
+    "No combat activity you choose to enter (W6). Add an arena, or repeatable contracts on the bounty board.",
+    "Levels and coins lose their meaning (M2, M5, M6). Side play puts you three levels ahead, and 5,700 sand dollars are left at the end with nothing worth buying.",
+    "The world outside events is still (M1, A7). Port folk stand at their posts and chat lines repeat. Show the routines the code already has.",
+    "Finds sit off the story's path (W8, W7). The whole story passes none of the bottles, shells, caches or vistas; vistas have no camera move, the race no arrow, and Race the Tide a clock frozen at 0:16.",
+    "The portrait screen stacks up (U3, P2). Echo titles cover their own health bar, the event beacon is a hard-edged column, and quest, event and reward lines compete."
+   ],
+   "fix_first": [
+    "The iPhone crash or refresh (P5). Measure memory and frame rate on the phone, on the V3 build and on the fix. Source: Jake's device report; no lane could see it.",
+    "The lookout waypoint in quest 2 (g01.jpg): hold the stair's foot as the target until the player is on the stair, and do the same at the lighthouse path.",
+    "The first waypoint of the game, which points through Nana Koa's hut (h02.jpg).",
+    "Port Barnacle: float the whistled boat outside the breakwater, point the tracker at her, and route the marker round the wall (c01-spot.jpg, f02-wedge.jpg). Show the board prompt from under the hull too (e02-wedge.jpg).",
+    "The camera inside a boss, Old Hunger first (Opus s-45.jpg, s-46.jpg, s-48.jpg), then the Scuttle deck.",
+    "The tide clock stuck at 0:16 in quest 4's boss step, which empties Race the Tide (src/game/wreckTide.ts, holdLow; Opus 120-*.jpg).",
+    "The echo boss title drawn over its own health bar in portrait (Opus 395-palace.jpg, 394b.jpg).",
+    "The hard-edged event beacon (Opus 034a.jpg) and the old faceted loading picture (Opus 001-load.png).",
+    "The wedge between the camp hut and the rock (Codex 113-headland.png)."
+   ],
+   "folder": "cleanroom-driftwood-r3"
+  },
+  {
    "zone": "Mossgate",
    "side": "cleanroom",
    "sha": "3fa7f64919a847b1077499d4aa4972a02abca252",

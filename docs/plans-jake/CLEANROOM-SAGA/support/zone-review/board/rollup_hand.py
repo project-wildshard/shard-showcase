@@ -6,14 +6,14 @@ and happenings with heralds and fail branches. The engine zone keeps
 one row: its NPC models (A6), Brandt and Hale, beat the clean room's
 look-alike humans. The clean room's weak spots are still animation
 (5.9) and polish (5.5).''',
-    'driftwood': '''**The clean room wins overall, 5.80 to 5.24, and the engine
-zone wins the most criteria of any pair (13).** The engine zone's three
-hand-made puzzles, sea-glass trail and Sea Chart make its non-combat
-content and exploring better than the clean room's, its quest and shop
-systems work end to end, and it has a real loader where the clean room
-has none (U2, 4 against 0). The clean room wins on combat, bosses,
-animation and polish. Its brief should borrow the engine zone's puzzle
-shape, its chat and shop UI, and its zone-complete card.''',
+    'driftwood': '''**The clean room wins overall, 7.56 to 5.24, and leads on 51
+criteria to the engine zone's none.** After its V3 build (round 3) the
+clean room leads by a point or more almost everywhere; levels,
+happenings and camera controls are the widest gaps. Three rows are
+level: non-combat activities (W7), exploring (W8) and the minimap (U6),
+where the engine zone's puzzles and sea-glass trail still hold up. The
+clean room's weak spots are its waypoint (W10, 5) and its stability on
+a real iPhone (P5, 4).''',
     'nalati': '''**The clean room wins clearly, 6.16 to 4.88, leading on 36
 criteria to the engine zone's 4.** The engine zone's wins are its camp
 NPCs in costume, a detailed loader where the clean room has none, a

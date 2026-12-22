@@ -94,7 +94,7 @@ footer{color:var(--muted);font-size:14px;padding:0 0 40px}
  <div class="zones" id="zones"></div>
 
 </main>
-<footer><div class="wrap">Merged blind reviews (one Opus and one Codex reviewer per room, merged by a third), 56 criteria in six categories. Latest round per room: Cratefall R3, Mossgate R3, Signal Dunes R2, Brasscap R2, Driftwood R2, Pine Hollow R2, Nalati R2, Sky Reach R2; Nine Dragon R1. Compiled 17 December 2026.</div></footer>
+<footer><div class="wrap">Merged blind reviews (one Opus and one Codex reviewer per room, merged by a third), 56 criteria in six categories. Latest round per room: Cratefall R3, Mossgate R3, Signal Dunes R2, Brasscap R2, Driftwood R3, Pine Hollow R2, Nalati R2, Sky Reach R2; Nine Dragon R1. Compiled 22 December 2026.</div></footer>
 <script>
 {
 const DATA = /*DATA*/null;
@@ -112,7 +112,7 @@ function col(v){
 const R = DATA.rooms, C = DATA.cats;
 const SHORT = {G: 'Graphics', W: 'World', M: 'MMO', A: 'Animation', U: 'UI and HUD', P: 'Polish'};
 document.getElementById('dek').textContent =
-  `The nine clean rooms at their latest review round. Sky Reach, remade from scratch for V2, climbs from last to fourth at 6.82. Signal Dunes leads at ${f2(R[0].overall)}, edging Cratefall; they are the only two over 7. Polish is the weakest category in every room.`;
+  `The nine clean rooms at their latest review round. Driftwood Isle's V3 takes the lead at ${f2(R[0].overall)}, up from 6.68. Signal Dunes and Cratefall are the only others over 7. Polish is the weakest category in every room.`;
 
 document.getElementById('pods').innerHTML = DATA.top.map(t => `
  <div class="pod"><h3>${esc(t.name)}</h3><ol>${t.rows.map(r =>

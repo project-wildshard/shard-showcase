@@ -2,12 +2,10 @@
 
 > Written by: Claude
 
-ZR6 of the [zone review
-plan](../../../2026-11-30-opus-zone-review-PLAN.md). Both sides from
-their merged reviews: the clean room at `035c546`
-([review](../cleanroom-pine-hollow-r2/REVIEW.md)), the engine zone at
-`3aa1ff2` ([review](../wildshard-pine-hollow/REVIEW.md)). A lead is a
-gap of 1 or more.
+ZR6 of the [zone review plan](../../../2026-11-30-opus-zone-review-PLAN.md).
+Both sides from their merged reviews: the clean room at `035c546`
+([review](../cleanroom-pine-hollow-r2/REVIEW.md)), the engine zone at `3aa1ff2`
+([review](../wildshard-pine-hollow/REVIEW.md)). A lead is a gap of 1 or more.
 
 **The clean room wins overall, 6.42 to 4.59, now by the widest margin
 of the four pairs.** After its V2 build (round 2) the clean room leads
@@ -31,59 +29,20 @@ look-alike humans. The clean room's weak spots are still animation
 
 ## Where the engine zone wins
 
-- **A6 NPC models** (6 against 5): Brandt is well made and recognisable:
-  flat cap, grey beard, rolled sleeves, braces and an apron. Hale's
-  broad hat, white beard and long brown coat give a silhouette that
-  reads at his porch without the label.
+- **A6 NPC models** (6 against 5): Brandt is well made and recognisable: flat cap, grey beard, rolled sleeves, braces and an apron. Hale's broad hat, white beard and long brown coat give a silhouette that reads at his porch without the label.
 
 ## Where the clean room wins
 
 47 criteria by a point or more. The widest gaps:
 
-- **M2 Levels from kills across clear bands; con colours; grey or yellow
-  "!" givers by level** (7 against 1): Level 1 to 15 across five banded
-  zones with banners ("Ashridge, Levels 4-6"), the level on every
-  nameplate ("9 Cave Crawler"), a level-up card and "Next: ..., from
-  Aldo Fenn" givers. Kills give XP, and the Hunter sheet shows the next
-  threshold, health growth and damage changes.
-- **M9 Camera controls** (8 against 3): Third person when holstered;
-  drawing any ranged weapon goes smoothly to first person, as D35 asks.
-  Right-click toggles the sights by default (hold is a setting) and the
-  next right-click lowers them; over-the-shoulder is an option, and the
-  talk camera frames the speaker cleanly.
-- **W11 Happenings** (8 against 4): Timer, fail branch and far signal
-  are all there: a herald with distance and countdown ("Horn to the
-  east, 110 m: Wolves at the Reed Turn in 30 s, 3 hunters on their
-  way"), a map mark and a tall smoke column, a Join prompt, answering
-  NPC hunters, waves and a 150 s timer. The fail branches are real:
-  Codex timed out the Reed Turn and later met replacement wolves at the
-  crossing, and Opus saw Howl over Stillwater and The Greywood Stirs
-  fail.
-- **M12 Verdict** (7 against 3): Both lanes would play another zone like
-  it: the climb from local places to a larger realm and a specific boss
-  arena is complete, the happenings make the forest busy, and the move
-  from rifle to bow and from docks to decks makes you want the next
-  area.
-- **P5 Stability** (6 against 2): No errors or crashes across both hand
-  sessions, a 1728 s bot run and the post-game fights, and the browser
-  error logs are empty. Deaths recover, the cart, lift, sapway and
-  ending transitions held, and 349 of 349 tests pass.
-- **W5 Special bosses** (7 against 4): Old Whitemuzzle waits in a named
-  den with a title bar, Garrick Vane taunts at the top of the Cinder
-  Lookout ("Up all those stairs, just to die at the top") and the
-  Taproot Engine has its own round arena with adds. The Hollow King is
-  fought on the crown with his own story step, title bar and opening
-  line, a readable charge, stomp, antler and root sequence and adds as
-  his health falls.
-- **W8 Exploring pays** (8 against 5): The hints point at real places:
-  Bess's rumour names one, the journal records it, and the Smuggler's
-  Crate has its own prompt above the pond. The find paid 40 silver, a
-  recipe and a level, then counted for a daily contract at the board, so
-  it paid twice.
-- **W9 Density and flow, timed over 15 min of play** (7 against 4): Both
-  hand-played 15 minutes land in band. Opus: 29 notices in about 930 s
-  (one every 32 s), an interaction every one to two minutes and four set
-  pieces.
+- **M2 Levels from kills across clear bands; con colours; grey or yellow "!" givers by level** (7 against 1): Level 1 to 15 across five banded zones with banners ("Ashridge, Levels 4-6"), the level on every nameplate ("9 Cave Crawler"), a level-up card and "Next: ..., from Aldo Fenn" givers. Kills give XP, and the Hunter sheet shows the next threshold, health growth and damage changes.
+- **M9 Camera controls** (8 against 3): Third person when holstered; drawing any ranged weapon goes smoothly to first person, as D35 asks. Right-click toggles the sights by default (hold is a setting) and the next right-click lowers them; over-the-shoulder is an option, and the talk camera frames the speaker cleanly.
+- **W11 Happenings** (8 against 4): Timer, fail branch and far signal are all there: a herald with distance and countdown ("Horn to the east, 110 m: Wolves at the Reed Turn in 30 s, 3 hunters on their way"), a map mark and a tall smoke column, a Join prompt, answering NPC hunters, waves and a 150 s timer. The fail branches are real: Codex timed out the Reed Turn and later met replacement wolves at the crossing, and Opus saw Howl over Stillwater and The Greywood Stirs fail.
+- **M12 Verdict** (7 against 3): Both lanes would play another zone like it: the climb from local places to a larger realm and a specific boss arena is complete, the happenings make the forest busy, and the move from rifle to bow and from docks to decks makes you want the next area.
+- **P5 Stability** (6 against 2): No errors or crashes across both hand sessions, a 1728 s bot run and the post-game fights, and the browser error logs are empty. Deaths recover, the cart, lift, sapway and ending transitions held, and 349 of 349 tests pass.
+- **W5 Special bosses** (7 against 4): Old Whitemuzzle waits in a named den with a title bar, Garrick Vane taunts at the top of the Cinder Lookout ("Up all those stairs, just to die at the top") and the Taproot Engine has its own round arena with adds. The Hollow King is fought on the crown with his own story step, title bar and opening line, a readable charge, stomp, antler and root sequence and adds as his health falls.
+- **W8 Exploring pays** (8 against 5): The hints point at real places: Bess's rumour names one, the journal records it, and the Smuggler's Crate has its own prompt above the pond. The find paid 40 silver, a recipe and a level, then counted for a daily contract at the board, so it paid twice.
+- **W9 Density and flow, timed over 15 min of play** (7 against 4): Both hand-played 15 minutes land in band. Opus: 29 notices in about 930 s (one every 32 s), an interaction every one to two minutes and four set pieces.
 
 ## Every criterion
 
@@ -146,5 +105,4 @@ look-alike humans. The clean room's weak spots are still animation
 | P6   | Steady frame rate at phone size, no h… |     ? |      ? | ?      |
 | P7   | Sanity check of done                   |     7 |      4 | clean  |
 
-Totals: the clean room leads on 47, the engine zone on 1, and 5 are
-level (within a point).
+Totals: the clean room leads on 47, the engine zone on 1, and 5 are level (within a point).

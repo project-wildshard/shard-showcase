@@ -27,7 +27,7 @@ def scrub(slug, t, rnd=1):
     body = t[t.index('\n## ') + 1:]
     head = f'''# Zone review, round {rnd}: {name}
 
-> Written by: Claude (Opus 5.5 merger lane)
+> Written by: Claude (Opus merger lane)
 
 A review of this game as an MMO zone, made {date} at commit
 `{sha[:7]}`. Two reviewers played it separately and scored 56 criteria

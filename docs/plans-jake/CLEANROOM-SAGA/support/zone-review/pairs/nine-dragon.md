@@ -2,12 +2,10 @@
 
 > Written by: Claude
 
-ZR6 of the [zone review
-plan](../../../2026-11-30-opus-zone-review-PLAN.md). Both sides from
-their merged reviews: the clean room at `344f9b5`
-([review](../cleanroom-nine-dragon/REVIEW.md)), the engine zone at
-`ef30ac6` ([review](../wildshard-nine-dragon/REVIEW.md)). A lead is a
-gap of 1 or more.
+ZR6 of the [zone review plan](../../../2026-11-30-opus-zone-review-PLAN.md).
+Both sides from their merged reviews: the clean room at `344f9b5`
+([review](../cleanroom-nine-dragon/REVIEW.md)), the engine zone at `ef30ac6`
+([review](../wildshard-nine-dragon/REVIEW.md)). A lead is a gap of 1 or more.
 
 **The clean room wins on almost everything, 6.14 to 3.00.**
 The engine zone's review played very little of it: it does not play
@@ -30,57 +28,21 @@ HUD is quieter (U3). The clean room's brief should borrow that light.
 
 ## Where the engine zone wins
 
-- **G3 Light and image** (7 against 6): Light is the zone's strongest
-  asset: multicoloured neon streaks across the dark wet paving, warm
-  windows and lanterns against cool rain pick out people and stairs, and
-  fog and haze layer the Well and the crossings into readable depth. The
-  grade is consistent.
-- **U3 HUD** (5 against 4): The desktop HUD is minimal: a minimap, a bag
-  button, chat, a crosshair and one toast slot. HP never shows on the
-  sampled route, and the middle is mostly open while exploring.
+- **G3 Light and image** (7 against 6): Light is the zone's strongest asset: multicoloured neon streaks across the dark wet paving, warm windows and lanterns against cool rain pick out people and stairs, and fog and haze layer the Well and the crossings into readable depth. The grade is consistent.
+- **U3 HUD** (5 against 4): The desktop HUD is minimal: a minimap, a bag button, chat, a crosshair and one toast slot. HP never shows on the sampled route, and the middle is mostly open while exploring.
 
 ## Where the clean room wins
 
 45 criteria by a point or more. The widest gaps:
 
-- **W3 Zone quests** (8 against 0): 22 main quests through all nine
-  levels: a jade-seal delivery becomes a copper-theft investigation with
-  a named culprit ("Rats do not think that big. Somebody paid them."),
-  then a tour of a failing city.
-- **W4 Zone enemies** (8 against 0): 52 enemy types over 13 archetypes,
-  each band with its own gang (rats, sweepers, Neon Visors with gunners,
-  paper-bride and wired jiangshi, porcelain guards, furnace enforcers,
-  ghost garrison, storm monks), named elites, and rares met in play
-  (Gilded and Blue-Arc Sweepers, the Fibre-Saint). Gunners, hopping
-  brides and bulky enforcers change how you enter a pack.
-- **W5 Special bosses** (7 against 0): Rat King Lo only comes out after
-  the taps are cut, three dungeon bosses have name cards and taglines
-  ("WHO WALKS MY WALL", "YOU WERE NOT ON THE LIST"), and the Dragon of
-  Nine Coils is reached by a deliberate lift ride, never by accident. It
-  has a full arena language: rise, sweep, a marked slam, breath, a rest
-  window with a pearl to strike, adds and three phases; both lanes
-  fought it by hand (to 80 % and to 6 % of its HP).
-- **W6 Combat activities** (7 against 0): Timed happenings (Neon Visor
-  Raid, Blackout, Typhoon Signal No. 10, Market Rush, Ghost Procession),
-  a bounty wall of 17 notices, three dungeons hall by hall, an opera
-  ambush and a fight on the monorail roof.
-- **W11 Happenings** (7 against 0): Happenings start on their own with a
-  banner, a countdown (2:37 for the Raid, 3:41 for the Typhoon Signal),
-  a counter and a map pin. Shek's Blackout turns the street dark at
-  once, and winning it shows a "Blackout is over" card.
-- **M2 Levels from kills across clear bands; con colours; grey or yellow
-  "!" givers by level** (7 against 0): Levels 1 to 20 come from kills,
-  with a max-HP rise you feel; each district shows its band on the map
-  ("Lv 1–3", "Lv 7–9"), nameplates carry level and name, givers show "!"
-  and "?", and level-ups land with a gold 升 card.
-- **U9 Quest HUD and quest log** (7 against 0): The tracker names the
-  quest, the step and each objective with a live counter and a hint
-  line; the world waypoint shows a label and distance, route marks name
-  the well between levels, and the log splits main, side and bounties
-  with reward and Tracking buttons.
-- **M3 A hub** (7 against 1): Nine Dragon Square is a real hub: Sergeant
-  Lam at the arch, Granny Mei's teahouse and shop, Clerk Wong at the
-  bounty wall, Keeper Tam's shrine, Mr. Ho the pawnbroker, Dr.
+- **W3 Zone quests** (8 against 0): 22 main quests through all nine levels: a jade-seal delivery becomes a copper-theft investigation with a named culprit ("Rats do not think that big. Somebody paid them."), then a tour of a failing city.
+- **W4 Zone enemies** (8 against 0): 52 enemy types over 13 archetypes, each band with its own gang (rats, sweepers, Neon Visors with gunners, paper-bride and wired jiangshi, porcelain guards, furnace enforcers, ghost garrison, storm monks), named elites, and rares met in play (Gilded and Blue-Arc Sweepers, the Fibre-Saint). Gunners, hopping brides and bulky enforcers change how you enter a pack.
+- **W5 Special bosses** (7 against 0): Rat King Lo only comes out after the taps are cut, three dungeon bosses have name cards and taglines ("WHO WALKS MY WALL", "YOU WERE NOT ON THE LIST"), and the Dragon of Nine Coils is reached by a deliberate lift ride, never by accident. It has a full arena language: rise, sweep, a marked slam, breath, a rest window with a pearl to strike, adds and three phases; both lanes fought it by hand (to 80 % and to 6 % of its HP).
+- **W6 Combat activities** (7 against 0): Timed happenings (Neon Visor Raid, Blackout, Typhoon Signal No. 10, Market Rush, Ghost Procession), a bounty wall of 17 notices, three dungeons hall by hall, an opera ambush and a fight on the monorail roof.
+- **W11 Happenings** (7 against 0): Happenings start on their own with a banner, a countdown (2:37 for the Raid, 3:41 for the Typhoon Signal), a counter and a map pin. Shek's Blackout turns the street dark at once, and winning it shows a "Blackout is over" card.
+- **M2 Levels from kills across clear bands; con colours; grey or yellow "!" givers by level** (7 against 0): Levels 1 to 20 come from kills, with a max-HP rise you feel; each district shows its band on the map ("Lv 1–3", "Lv 7–9"), nameplates carry level and name, givers show "!" and "?", and level-ups land with a gold 升 card.
+- **U9 Quest HUD and quest log** (7 against 0): The tracker names the quest, the step and each objective with a live counter and a hint line; the world waypoint shows a label and distance, route marks name the well between levels, and the log splits main, side and bounties with reward and Tracking buttons.
+- **M3 A hub** (7 against 1): Nine Dragon Square is a real hub: Sergeant Lam at the arch, Granny Mei's teahouse and shop, Clerk Wong at the bounty wall, Keeper Tam's shrine, Mr. Ho the pawnbroker, Dr.
 
 ## Every criterion
 
@@ -143,5 +105,4 @@ HUD is quieter (U3). The clean room's brief should borrow that light.
 | P6   | Steady frame rate at phone size, no h… |     ? |      ? | ?      |
 | P7   | Sanity check of done                   |     7 |      1 | clean  |
 
-Totals: the clean room leads on 45, the engine zone on 2, and 6 are
-level (within a point).
+Totals: the clean room leads on 45, the engine zone on 2, and 6 are level (within a point).
