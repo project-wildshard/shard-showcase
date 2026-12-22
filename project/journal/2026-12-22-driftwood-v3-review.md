@@ -42,3 +42,12 @@ as "live" and the leftovers test failed. It passed as soon as the load
 dropped. The limit is now 10 s, as the same file already had for `hc`.
 The file is repo-kit's: the change has to go there too, or the next stamp
 undoes it.
+
+## Both R3 drafts are in
+
+Opus gives Driftwood V3 7.94, Codex 7.03; no row differs by 3 or more, and
+Opus is higher in every category. Both met trouble with the boat in Port
+Barnacle harbour. The merger settles whether a player gets stuck there.
+Codex wasn't fully blind: the session brief prints ask A28, and that line
+holds Driftwood's R2 total. It declared so. Before the next blind Codex
+run, the open asks must not carry a score.
