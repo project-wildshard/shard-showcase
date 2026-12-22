@@ -12,3 +12,5 @@
 - A failing check is not always the game: the media adapter had switched
   cutscenes off, and the smoothness checks load it.
 - The Simulator enforces no memory limit. The proof is Jake's phone.
+- The notes' push failed on the peers script's 5 s limit at a load of 71.
+  It has 20 s now, as on the site. What the test checks is unchanged.
