@@ -15,3 +15,9 @@ commits, 148 touch neither the hooks nor the kit.
 - One test reads the whole repo, the Chrome launch check. It is its own
   step now (`test:repo`) and runs on every push.
 - Lint, typecheck, the shard check and that test run side by side.
+
+The first docs push after that took 67 s, its checks 27 s. Most of the
+rest was `script-paths.mjs`: it asked git the same `check-ignore`
+question for each of the 280 trailer scripts, 37.5 s alone. It keeps the
+answers now and takes 2.2 s, with the same findings here, on the site,
+in Signal Dunes and in sharddev.

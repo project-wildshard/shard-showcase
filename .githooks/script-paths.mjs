@@ -625,13 +625,21 @@ export function trackedExists(paths) {
 /** The repo at `root`, judged: its tracked scripts against its baseline. @param {string} root */
 export function scriptPathsVerdict(root) {
   const paths = execFileSync('git', ['ls-files', '-z'], { cwd: root, encoding: 'utf8', maxBuffer: 64 << 20 }).split('\0').filter(Boolean);
+  // One git process per path, not per question: every script asks about the same few package.json places, and showcase's
+  // 280 trailer scripts spent 37 s of a push on it (showcase A71).
+  /** @type {Map<string, boolean>} */
+  const answers = new Map();
   const ignored = (/** @type {string} */ path) => {
+    const known = answers.get(path);
+    if (known !== undefined) return known;
+    let answer = true;
     try {
       execFileSync('git', ['check-ignore', '-q', '--no-index', path], { cwd: root, stdio: 'ignore' });
-      return true;
     } catch {
-      return false;
+      answer = false;
     }
+    answers.set(path, answer);
+    return answer;
   };
   // Meta QA 11-25 row 145: a path exists when git tracks it (or a file under it), never by the disk, so an untracked
   // local folder (engine-quickfix's stray scripts/) cannot hide a finding the push gate's clean copy refuses.
