@@ -1,472 +1,505 @@
-# Pine Hollow, round 2 brief (opus draft)
+# Round-2 brief: Pine Hollow
 
-> Written by: Claude (Opus 5.5, brief writer, author tag `opus`)
+> Written by: Claude (Opus 5.6)
 
-| Field      | Value                                                      |
-|------------|------------------------------------------------------------|
-| Room       | Pine Hollow (`pine-hollow`), round 2, after the V2 build   |
-| Repo       | `~/projects/game-demos/pine-hollow-clean-room`             |
-| Review     | `cleanroom-pine-hollow-r2/REVIEW.md` (merged, 2026-12-04)  |
-| Review SHA | `035c546` (`035c546319348579e0e05c5d80d17a75182313fe`)     |
-| Author     | opus                                                       |
-| Date       | 2026-12-04                                                 |
+| Field     | Value                                      |
+|-----------|--------------------------------------------|
+| Room      | Pine Hollow (`pine-hollow`)                |
+| Round     | 2, refreshed against today's catalogue     |
+| Author    | opus                                       |
+| Date      | 2026-12-22                                 |
+| Reviewed  | `035c546319348579e0e05c5d80d17a75182313fe` |
 
-| Category                  | Score | `?` |
-|---------------------------|------:|----:|
-| G  Graphics               |  6.83 |   0 |
-| W  Zone, content, world   |  7.00 |   0 |
-| M  Good and fun MMO       |  6.92 |   0 |
-| A  Animated and detailed  |  5.88 |   0 |
-| U  UI and HUD             |  6.40 |   1 |
-| P  Polished, no slop      |  5.50 |   1 |
-| **Overall**               |  6.42 |   2 |
+| Category                | Now  | After this brief |
+|-------------------------|-----:|-----------------:|
+| P  Polished, no slop    | 5.50 |             6.67 |
+| A  Animated, detailed   | 5.88 |             7.00 |
+| U  UI and HUD           | 6.40 |             7.00 |
+| G  Graphics             | 6.83 |             7.17 |
+| M  Good and fun MMO     | 6.92 |             7.17 |
+| W  Zone and content     | 7.00 |             7.17 |
+| **Overall**             | 6.42 |         **7.03** |
 
-**Weakest categories:** P (5.50), then A (5.88), then U (6.40). G
-(6.83) and M (6.92) are also under 7; W sits at 7.00 with one row at
-5 (W10). The rows under 7 that this brief aims at: W10 5, U3 5, U5 5,
-P1 5, P2 5, P4 5, A6 5; and W1, M6, M7, M8, A2, A3, A7, U10, U11, P5
-at 6. U4 and P6 stay `?` until a real phone.
+Weakest first: polish, animation, UI. The content is there: five
+bands, three stacked realms, a full story and happenings that can be
+lost. What holds the zone back is finish, close-up models, crowded
+fights and a noisy screen, so this brief adds almost no new content.
 
-The review's verdict in one line: a whole MMO zone held back by finish
-and fairness, not content. Crowded fights, traversal traps, HUD noise
-and block-like guns, bosses and faces.
+**Changed since the review.** Only two later commits touch the game;
+the rest are media, trailers and docs.
 
-## 1. Fix first
+- `7fe9870` and `c819ab9` add an automatic rescue for a hunter who is
+  buried, wedged or caged, an Unstuck entry in Settings that also works
+  while riding, and checked landing spots for saves, respawns, doors
+  and rides. That covers being stuck for good.
+- Neither commit names the bridge edge, Castor Wood or Amber Shore, and
+  the rescue leaves a hunter alone who is pushing one way at a wall. So
+  those snags stay on the list below.
+- The better boss and creature shots in the new trailer are staging
+  for the camera, not changes to the game.
 
-No criterion scored 0 to 2. Everything below is broken or a stand-in
-on the played path; fix all of it before any borrow.
+## Fix first
 
-1. **The wave count is one ahead.** At the Reed Turn defense the
-   tracker says "Wave 2 of 2" while the toast says "Wave 1 of 2"; the
-   Barrow Sawmill does the same ("Wave 2 of 4" against "Wave 1 of
-   4"). *Check:* in every wave event, at the start of each wave, the
-   tracker, the toast and the event banner show the same number, and
-   "Wave N of N" appears only when the last wave starts.
-2. **The south bridge and the river banks trap the hunter.** Running
-   south near the bridge's edge, the hunter drops off the deck into
-   the river and sticks against the abutment, where forward and jump
-   barely move him. At Castor Wood and on the Amber Shore, several
-   headings stall until a sideways jump frees him. *Check:* ten
-   southbound and ten northbound crossings of the bridge at full run
-   along each edge, zero falls; from the water under the bridge, the
-   hunter climbs out within 10 m of swimming; Castor Wood and the
-   Amber Shore walked uphill on eight headings, no stall over 2 s.
-3. **The gate-hall camp can't spawn.** Its camp is 20 m across, but
-   nothing spawns within 26 m of the hunter, so a hunter standing in
-   the camp for "Clear the crawlers 0/5" waits over four minutes with
-   nothing to kill. *Check:* standing at the camp's centre from the
-   moment the step starts, the count reaches 5/5 within two minutes;
-   crawlers enter from tunnels or ledges inside the camp, out of
-   sight, not out of reach.
-4. **Use prompts pick the wrong target.** The archive bench 1.6 m
-   from Caelith takes his talk prompt, so "Tell Caelith what the
-   moonwell showed" opens the crafting table (a bot loops here); a
-   nearby happening's Join took the first press meant for Maren's
-   hand-in on her porch; in the packed lodge the prompt lands on the
-   wrong person. *Check:* a person beats a bench, and a bench beats an
-   event; among people, the one the hunter faces wins. From any spot
-   within reach of Caelith and the bench, the first press talks to
-   Caelith; with a Join up, the first press on Maren hands in; in the
-   lodge yard, facing each of the six nearest NPCs from 2 m talks to
-   that one.
-5. **The title traps the mouse.** On desktop, closing Settings on the
-   title leaves the pointer locked, so NEW JOURNEY can't be clicked
-   until Esc. *Check:* open Settings, close it, click NEW JOURNEY:
-   the game starts on that first click.
-6. **Willem talks ahead of the story.** At his camp he speaks of his
-   mending leg before Aldo has asked you to find him. *Check:* before
-   the rescue step, Willem is hurt and waiting and says so; his
-   mending line only plays after the rescue.
-7. **Sell ALL sells the tonics.** At Bess's, Sell ALL sold the
-   tonics with the junk, and a hunter died later without them.
-   *Check:* Sell ALL sells pelts and junk only; tonics, draughts,
-   charms, weapons and quest items stay; the button names what it
-   will sell and for how much before it does.
-8. **The hunter freezes under attack.** At level 15, with several
-   creatures on him, the hunter would not move for some seconds.
-   *Check:* under any attack, stick or key input moves the hunter
-   within 0.3 s, except a named knockdown that is telegraphed and
-   lasts at most 1 s.
-9. **Stand-ins on the played path.** The Wounded Carter's wagon is a
-   plain red box with a lantern on a stick, with no wheels, horse or
-   carter. The Great Forge has a plain red cube in it. The thane's
-   table is a flat glowing slab. Glimmerdeep's crystals are untextured
-   prisms. Aimed, the lever rifle is a flat brass-and-red block and
-   the Thunderbore a flat black one, covering the target; the
-   held-weapon picture fills about 40 % of a portrait screen.
-   *Check:* a play-camera frame of each shows a made thing: a wagon
-   with wheels, shafts, a load, a horse and a hurt carter; a forge
-   with hearth, bellows, anvil and fire; a carved table with the
-   thane's things on it; crystals with facets, inner light and
-   flaws. Aimed, both guns show a receiver, barrel, lever or drum,
-   and a rear and front sight lined up on the target, with the
-   target unblocked in the middle of the frame. At the hip in
-   portrait, the gun and hands take at most a quarter of the screen
-   height.
+Everything here is broken or misleading today. Do it before any borrow.
 
-## 2. Five borrows
+1. **The bridge edge and the banks.** Walking south over the river
+   bridge, the hunter slips off the deck, lands in the river and sticks
+   against the stone support. In Castor Wood and on the Amber Shore,
+   several headings barely move the hunter until a sideways jump.
+   *Check:* 20 crossings each way, ten of them hugging the rail, with no
+   fall. From the water below, holding forward toward either bank gets
+   the hunter out within 10 s. In both woods, eight headings from ten
+   spots each never give less than half a metre of travel in 2 s,
+   unless a wall or cliff is plainly in the way.
+2. **The first hunt.** The first four wolves scatter along the
+   shoreline, run when hurt, heal and start again, so the first new gun
+   takes about ten minutes. Put the hunt on open, dry ground beside the
+   shore path. A wolf may break off once, for 20 m at most, and doesn't
+   heal while the hunter is still after it.
+   *Check:* five fresh games, played without skipping: all four wolves
+   are down within 3 minutes of the first shot, and the Marshal's Six
+   is in hand by minute 7.
+3. **Two legends at once.** The Amber Hart wandered into the fight with
+   Old Greybark. While one legend is fighting, any other keeps at least
+   60 m away and won't join. *Check:* start each of the ten legend
+   fights and let it run 3 minutes: never two legend bars.
+4. **The gate-hall camp can be empty.** "Clear the crawlers" counts
+   inside 20 m, but nothing appears within 26 m of the hunter, so
+   standing in the middle leaves nothing to kill. *Check:* stand at the
+   centre when the step starts; the first crawler arrives within 10 s
+   and the count finishes without leaving the hall.
+5. **Prompts that take the wrong press.** The archive bench takes the
+   press meant for Caelith and opens crafting. A happening's Join
+   prompt took a hand-in on Maren's porch, and the crowded lodge offers
+   the wrong person. A waiting quest talk wins, then whoever the hunter
+   faces, then benches, then Join. *Check:* walk up to every quest
+   giver from four sides while a happening is calling; the first press
+   opens the right talk every time.
+6. **The wave count disagrees with itself.** At the Reed Turn and the
+   sawmill the tracker says "Wave 2 of 2" while the message says "Wave
+   1 of 2". *Check:* both show the same number through every wave of
+   every wave event.
+7. **The title locks the mouse.** On desktop, closing Settings on the
+   title keeps the pointer captured, so New Journey can't be clicked
+   until Esc. *Check:* open and close Settings three times, then start
+   with one click.
+8. **Willem is ahead of the story.** He talks about his mending leg
+   before anyone has asked the hunter to find him. *Check:* visit his
+   camp before, during and after the rescue: three different talks, in
+   order.
+9. **Sell All sells the tonics.** It should take only trophies and
+   scrap, and say what it will leave. *Check:* sell all with tonics,
+   herbs and a charm in the bag; all three are still there.
+10. **Stand-ins on the main path.** Replace each with a finished thing:
+    - the Wounded Carter's wagon, now a red box with a lantern on a
+      stick: a cart with wheels, a load, a horse and the carter;
+    - the plain red cube in the Great Forge;
+    - the thane's table, a flat glowing slab;
+    - Glimmerdeep's crystals: give them inner cracks, dull broken
+      bases, and dust and rubble where they meet the rock;
+    - the aimed views of Holt's Lever Rifle (a brass and red block) and
+      the Thunderbore (a black block): real receivers, sights and
+      hands.
 
-Ranked by how much each lifts the categories under 7 (P, A, U, then
-M) and the W and M rows.
+    *Check:* a picture of each from 2 m, from three sides, shows no
+    untextured face; each gun, aimed, shows a sight picture with the
+    target visible above it.
+11. **Effects that hide the fight.** The Hollow King's attack turns the
+    whole screen flat green, and the smoke marking a happening becomes
+    a flat grey wall at its foot. Keep the green to the ground he
+    threatens and the edge of the screen. Keep the smoke tall from far
+    away, and thin it to nothing within 25 m of the hunter. *Check:* in
+    both places the nearest foe is visible in every frame of a
+    10-second clip.
 
-### Borrow 1: Two at a time, and a warning from behind
+## Five borrows
 
-**Lifts:** M7 6 → 7; protects W5 7 (no legend met by accident) and
-M12 7.
+### 1. Ground you can trust, with no bad side
 
-**Build:** Hollowed creatures take turns. At most two creatures may
-be winding up or striking at the hunter at any moment (one in the
-Stillwater Woods band, levels 1 to 3); the rest of a pack circles at
-8 to 12 m, growls, feints and waits for a slot, so a Hush pack of
-four to six still reads as a pack but fights as a pair. When two
-hounds would wind up together, the second waits at least 0.6 s. A
-boss's summoned adds share the same two slots, so the Hollow King's
-late phases never put more than the King and two adds on the hunter
-at once.
+**Lifts:** P3 5 → 6, P4 5 → 6, W10 5 → 6, M8 6 → 7, G4 6 → 7. With the
+fix-first list, P5 6 → 7.
 
-When a creature outside the view starts its windup, a red arc glows
-at the screen edge on its side at least 0.5 s before the blow lands,
-growing brighter as it comes; this comes before the hit, beside the
-hit-direction ring the hunter already gets after one.
+**Build:** Walk the whole forest as a stubborn player would, and leave
+nothing that stops the hunter, blinds the camera or looks unfinished
+from behind. Four passes:
 
-Legends keep to their haunts. A legend that is led more than 40 m
-from its haunt turns back; a legend never joins a fight while another
-legend's bar is up nearby, and waits at its haunt until that fight
-ends. No legend roams onto a road the main quest uses.
+- **Feet.** Take the four tracks, the roads between camps, every
+  bridge, stair and lift landing, and 8 m of ground on both sides.
+  Every slope is one of two things: a bank the hunter runs up without
+  slowing to a crawl, or a cliff that looks like a cliff. Put a rail,
+  log or boulder wherever a path runs beside a drop that hurts. The
+  river has a way out on both banks at least every 25 m, marked by a
+  shelf of flat stones. The horse passes everywhere the road does.
+- **Lens.** The camera pulls in before it reaches a trunk, bank or
+  wall, and eases back out. Leaves and boughs within about 1.5 m of the
+  lens fade out completely: no speckled fronds, no pale slabs. In a
+  tight place the camera rises over the hunter's shoulder and never
+  goes into the rock.
+- **Finish.** Choose 24 stops: four on each track, plus the lodge, the
+  sawmill, Tanner's Camp, the Market Hall, the forge, a deep gallery,
+  Silverbough Plaza and the crown. Turn all the way round at each and
+  repair what shows: stretched bark on fallen logs, smeared banks, the
+  bare market roof, the underside of the bridge. No gallery is just
+  black; from any point in the mines at least one lamp, glowing
+  fungus, wet glint or shaft of light is in view within 15 m.
+- **Things that move.** Lanterns swing and can be shot out, hides and
+  pans on lines sway when brushed, and crates, buckets and stacked logs
+  tip and roll. Each camp and hub has at least ten such things.
 
-*Check:* a bot fights ten encounters in each band, the Hush packs and
-the King's last phase, and logs every frame: the count of creatures
-in windup or strike never exceeds two (one in levels 1 to 3). Every
-hit from a creature outside the view was preceded by an edge arc at
-least 0.5 s earlier. Lead the Amber Hart toward Old Greybark's haunt
-and start Greybark's fight: the two bars are never up together. A
-fresh level-1 hunter who stands still in the first camp loses no more
-than a third of his health in 20 s.
+*How to check:* a walking bot covers at least 3 km on foot and 2 km on
+horseback, on paths and just off them, and prints every place where 2 s
+of pushing gives less than half a metre: the list is empty. Across
+that walk the lens is never inside anything solid, and no near object
+covers more than a quarter of a portrait screen for longer than half a
+second. The 24 stops give 192 pictures, eight headings each, and
+someone who didn't build them marks none as stretched, bare or black.
 
-**Source:** Cratefall R3 (M7 7, the only room at 7): *"the game lets
-one band-1 camp robot and at most two outdoor robots attack at once
-(bosses aside) … a red edge arc warns of off-screen hits"*
-(`cleanroom-cratefall-r3/REVIEW.md`, M7). The red warnings spreading
-across a crowd are in its clip "Bladestorm in a crowd"
-(`showcase-zone-clean-room/docs/media/clips/README.md`). The legend
-rule is the rubric's own W5 line, *"never fought by accident"*, which
-Cratefall and Nalati meet by gating their set pieces.
+**Source:** The outside bar for W10 and P4, since no zone passes 6 on
+either: Breath of the Wild (things you hit move, nothing you walk on
+snags, the camera pulls in rather than clipping) and Wind Waker's
+landmark always in view. For the all-round finish, Driftwood R3, joint
+best on P3 (7): "a full turn in Port Barnacle has no bad side" and
+"backs and undersides seen from the zipline and the water are real"
+(P3 note; its `docs/media/zone/port-barnacle-quay-d.jpg`). For loose
+props, Cratefall R3's P4 note: "debris flies and settles", crates
+moved under pushing. Don't copy Driftwood's paths: its own W10 is 5.
 
-### Borrow 2: Edges that hold, and banks you can climb
+### 2. Faces you would know, and a hunter who changes
 
-**Lifts:** W10 6 → 7 (after fix-first's 5 → 6), M8 6 → 7, A2 6 → 7,
-P4 holds at 6 (after fix-first's 5 → 6).
+**Lifts:** A6 5 → 7, A7 6 → 7, A1 6 → 7, A2 6 → 7, P2 5 → 6.
 
-**Build:** Make every road, trail and route line in the forest a
-walk that never snags.
+**Build:** Remake the people who carry the story so each is known by
+outline alone, then let the camera get close enough to matter.
 
-- **Edges:** wherever a road, trail or deck runs beside water or a
-  drop of more than 1.5 m, it has an edge the hunter reads and can't
-  slip past: a rail on both sides of every bridge for its full length,
-  a split-log fence or a stone kerb on banks, a rock lip on ledges.
-  Where a river bank is a wall, rock steps or a trodden beaver ramp
-  climb out every 30 m or less.
-- **Banks:** any slope a trail or the route line crosses can be taken
-  at a run. A slope too steep to climb turns the hunter along it, as
-  a slide, never a run on the spot.
-- **Vault and climb:** logs, rocks and bank lips from knee height to
-  about 1.6 m are taken without stopping: a one-hand vault for low
-  ones, a two-hand climb for high ones, each its own motion, under a
-  second each. Fallen logs on trails become a short hop, not a wall.
-- **Feet match the ground:** the stride's pace follows how fast the
-  hunter actually moves; below a walking pace the run stops and he
-  stands, so a blocked hunter is never seen running in place.
-- **The route line walks:** the dotted line on the ground and the
-  minimap follows the walkable lane (bridges, stairs, ramps), never
-  straight across a bank, under a bridge or into the river.
-- **The four known stalls:** the Ashcloak palisade, the Glimmerdeep
-  ledge, the Silverbough heart tree and the sap ride down are walked
-  clean.
+- **Twelve people first:** Maren, Aldo, Bess, Mira the stable hand,
+  Abel the woodcutter, Willem, Tamsin the roving hunter, Lisse at the
+  lift, Halvra, the thane, Ilenne and Caelith. Each gets their own
+  build and posture, their own head, hair or hat, one large shape
+  nobody else has, and the tool of their trade in hand. Maren, for
+  example, could wear a warden's long coat with a horn at the hip;
+  Bess, a ledger and a heavy key ring. Use real skin, cloth and hair
+  that sit beside the boar and the lodge without looking cruder.
+- **Everyone else** draws on at least six bodies and eight heads across
+  the three peoples, and no two matching figures stand within 15 m of
+  each other.
+- **The talk camera.** Today the speaker is about a fifth of a portrait
+  screen tall, behind the hunter's back. Bring the lens in so the
+  speaker, from the waist up, fills at least two fifths of the screen
+  height, with no post or shoulder across the face. People blink, move
+  their mouths, look at the hunter, and use at least four hand gestures
+  and three expressions that suit the line.
+- **Three acted moments** of 5 to 10 seconds, skippable: Maren takes
+  the root sample and nearly drops it; Willem is helped to his feet;
+  the forest's people look up when the sap runs gold.
+- **Work you can watch.** Six jobs with a beginning and an end: carry
+  a log to the stack, split it, scrape a hide, sweep the porch, groom
+  the horse, sit down to eat. When a fight comes within 25 m, workers
+  drop the job and back away, hunters draw, and afterwards someone says
+  something about it.
+- **The hunter.** Give the hunter a proper face and hands. What they
+  have done shows on them: the cloak is remade at levels 5, 10 and 15
+  (patched wool, a fur collar, a mantle pinned with amber), worn charms
+  hang from the belt, and the latest legend trophy hangs on the quiver.
+  Feet plant on slopes, the legs stop when the body stops, turning on
+  the spot takes a step, and low walls get a vault of their own.
 
-*Check:* a walking bot with no teleport follows the route line for
-every main-quest step and every board contract from the lodge, from
-level 1 to the crown: zero stalls over 3 s, zero falls from a path
-into water, and the route line never leaves walkable ground. Ten
-runs at each bridge's edges, zero falls. A frame strip of a hunter
-pushing into a too-steep bank shows him sliding along it, never
-striding in place; logs of 0.5, 1.0 and 1.5 m are crossed in under a
-second each with two different motions.
+*How to check:* put the twelve side by side as black cut-outs, then as
+faces with no names: a fresh viewer tells all twelve apart both times.
+In a 60-second clip of the lodge yard, at least three jobs run from
+start to finish. A hunter pushed against a bank for 3 s isn't running
+on the spot. Four pictures of the hunter, at levels 1, 5, 10 and 15,
+can be put in order without being told. The lodge draws far too much
+for a phone already (677 draw calls against a ceiling of 330), so it
+must end this work under that ceiling.
 
-**Source:** No room does W10 or P4 well (best 6), so this is the
-catalogue's outside bar: *"a railed or blocked lethal edge wherever a
-path runs beside it, no snag on a waymarked route"* (CATALOGUE, W10),
-and *"nothing you walk on snags"* (CATALOGUE, P4, after Breath of the
-Wild). The vault and climb shape is Cratefall R3's (A2 7): *"the
-mantle onto the climb deck, the ladder ascent, the swaying-bridge run
-… are each distinct motions"*, and its W10 note *"the zone's bot
-walked every leg asked of it without sticking"*
-(`cleanroom-cratefall-r3/REVIEW.md`, A2 and W10). Its climb yard is
-`showcase-zone-clean-room/docs/media/zone/README.md`, "The west: the
-climb yard". Brasscap R2 is the closest on edges: *"the Longrope deck
-was crossed end to end without a fall"*.
+**Source:** Driftwood R3, best of all zones on A6 (9) and joint best on
+A1 (8), A2 (7) and A7 (7): "a cast you would know from a shadow", faces
+that "hold up in close shots", story talk that "is acted", charms and
+weapons that "show on his body" and a blade that visibly grows. See its
+`docs/media/hud/talking-p.jpg`, where the speaker is over a third of a
+portrait screen, and `docs/media/features/story-the-crown-d.jpg`. For
+jobs, Signal Dunes R2's A7 note (7): "walkers move between jobs",
+because Driftwood's own townsfolk mostly idle.
 
-### Borrow 3: One HUD: quiet on the phone, a full bar on desktop
+### 3. Legends worth the name, and a horse worth whistling for
 
-**Lifts:** U3 5 → 7, U5 5 → 7, U10 6 → 7, U11 6 → 7; M1 holds at 7.
+**Lifts:** A4 6 → 7, A8 6 → 7, P1 6 → 7 (after the fix-first list takes
+it from 5), P2 6 → 7 (after borrow 2). Also helps the boss fights,
+already at 7; not counted.
 
-**Build:** One set of slots, two densities.
+**Build:** Rebuild the creatures that players meet at the biggest
+moments, so that each has one shape and one idea you can describe in a
+sentence.
 
-On the phone (portrait and landscape):
+- **The Hollow King.** Now a dark stump under flat, bright green
+  antlers. Make him a stag the tree has grown through: a ribcage of
+  split bark with nothing inside but light, a long bone-pale face, and
+  antlers of weathered wood whose green light leaks from cracks and
+  moves. One antler breaks at two thirds of his health and the other at
+  one third; each is something to shoot off, and each changes how he
+  attacks: first sweeps and charges, then roots from the floor, then a
+  slow, blind, furious last stand.
+- **Duskmantle and Stormcrest.** Real wings: layered feathers, a wrist
+  and an elbow that bend, and a flap, glide and brake you can tell
+  apart. No stepped planks.
+- **The Amber Hart.** A lean white stag with visible muscle, a short coat
+  and antlers of clear amber with light moving inside, in place of the
+  fuzzy body.
+- **Old Whitemuzzle.** Not a bigger wolf: old, scarred, one ear gone,
+  heavy at the shoulder, with a howl that calls the pack and a limp to
+  read late in the fight.
+- **Meetings.** The first time the hunter meets each of the six bosses,
+  the camera gives them 4 to 6 seconds: the face fills half the screen,
+  they say one line, the name comes up, and play starts again with the
+  boss out of reach. Holding a button skips it; it never plays twice.
+- **The lodge horse.** A muscled body, a mane and tail that move, a
+  stitched saddle cloth and tack, and three coats to choose from. Four
+  gaits: walk, trot, canter and gallop, with ears and neck that answer,
+  and a rider who sits up at a walk and drops low at a gallop. Give the
+  elk and the ram the same care where the hunter can ride them.
+- **Small life.** Owls and songbirds flap, glide, land and fold their
+  wings; none is a flat shape.
 
-- **The Hunters' Horn becomes an icon with a count badge** in a
-  fixed corner. Calls go into its log and it never opens by itself.
-  Tapping it opens the log with the quick replies (Mark it, Thanks,
-  and the rest) and a Mark button per call.
-- **The woods still talk:** a hunter within about 25 m speaks his
-  call as a short line over his head in the world, so the other
-  hunters are bodies, not a card.
-- **One toast slot:** one line, 2.5 s, queued, never stacked. Repeats
-  merge ("3 contracts done: claim at the board"). Only a happening's
-  herald, or a call about something within 60 m, may take it.
-- **No cards in a fight:** a new quest, level-up or contract card
-  waits until no creature has struck for 5 s, then shows.
-- **At rest it thins:** with no fight and no change for 10 s, the
-  quest block shrinks to one line, and the place name fades after
-  arrival; level and HP stay off the top right so nothing overlaps
-  the waypoint.
-- **Seven thumbs:** drawn, at most seven action buttons in portrait
-  and in landscape, one large fire button; rarer acts (whistle,
-  crouch, swap set) go into a hold-wheel. No button moves when the
-  weapon changes.
-- **Touch words on touch:** no key letters ("M", "R to reload",
-  "Click to fire") ever show on a touch layout; each first-use hint
-  shows once, ever, and says the gesture.
+*How to check:* black cut-outs of all ten legends and six bosses in one
+line-up: no two could be mistaken, and none for its ordinary cousin.
+Pictures of each from 3 m show no flat glowing part and no stepped
+edge. The King's fight, played three times at level 15, shows both
+antlers breaking and three different attack patterns. In a side-on clip
+of the horse, each of the four gaits can be named with the sound off,
+and hooves don't slide on the ground.
 
-On desktop, the full MMO furniture round the same slots:
+**Source:** Driftwood R3 for creatures and bosses (A4 8, W5 8):
+"distinct by outline alone", and bosses who are "people, not health
+bars". Its `docs/media/combat/entrance-rustjaw-p.jpg` shows the size of
+the face at a first meeting;
+`docs/media/combat/old-hunger-beached-d.jpg` shows a last phase that
+changes the fight. Nalati R2 for the horse (A8 8, joint best, and closer
+to this zone than a sea mount): "a readable walk, trot and canter" with
+the rider "dropping into a gallop posture" (A8 note; its
+`docs/media/clips/gallop-the-wolf-road.mp4`).
 
-- **The Horn as a chat window** docked bottom left: tabs (All,
-  Hunters, Lodge, Loot), four lines, faded when idle, quick replies
-  on number keys.
-- **An action bar** along the bottom with a key on every slot: every
-  carried gun (not four of nine), the tonic and the whistle; HP above
-  it in combat and an XP bar along it always.
-- **A target frame** top centre for the creature in the sights: name,
-  level, health and its state (winding up, staggered, weak point).
-- **A buff row** by HP: the charm, rested, a draught's timer.
-- **A small menu** bottom right with keys: bag, journal, map, hunter,
-  settings.
+### 4. Two at a time, and every shot lands
 
-On every layout, the middle of the screen (30 to 70 % of the width,
-22 to 75 % of the height) holds only prompts, combat numbers, the
-crosshair and the waypoint.
+**Lifts:** M7 6 → 7, A3 6 → 7, A5 6 → 7, G6 6 → 7. With the first-hunt
+fix, M6 6 → 7 and W1 6 → 7.
 
-*Check:* a 15-minute portrait session from a new game: zero panels
-open by themselves, never more than one toast at once, and no card
-appears while a creature is fighting. A fight frame in portrait and
-in landscape has at most seven action buttons and at most two text
-blocks in the play area. On a touch layout no key letter appears. In
-a second session no first-use hint repeats. A desktop fight frame
-shows the chat window, the keyed bar with every carried gun, HP, XP,
-a target frame, a buff row and the menu, with the middle box clear.
+**Build:** Make fights fair first, then make every hit felt. The guns
+already have good rhythm; what is missing is the answer from the thing
+that was shot.
 
-**Source:** U3 has no room at 7 (best 6), so the phone half is the
-catalogue's outside bar, Jake's HUD rulings: *"nothing permanent and
-busy, one chip under the minimap that an activity takes over, one
-toast slot for 2.5 s, HP only in combat, chat as an icon with a
-badge, and right-thumb buttons that never move"* (CATALOGUE, U3). The
-badge-and-quick-replies chat is Mossgate R2's (U10 7: *"a badge opens
-a readable sheet of six quick replies on number keys"*) and Brasscap
-R2's (*"Chat is an icon with a '1 for you' badge"*). The desktop half
-is Cratefall R3's (U5 8): *"hotbar with keybinds … HP, energy and XP
-bars, a chat window with tabs, the tracker on the right, a minimap
-with clock and a micro-menu bottom right"*
-(`cleanroom-cratefall-r3/REVIEW.md`, U5); see
-`showcase-zone-clean-room/docs/media/hud/fighting-d.jpg` for the
-amount (five chat tabs, a seven-key bar, a target frame, an
-eight-icon menu) and `features/zone-chat-p.jpg` for chat on a phone.
+- **Turns.** At levels 1 to 3 only one foe attacks at a time, later no
+  more than two, and a boss's helpers count. The rest circle, growl
+  and look for an opening. A camp sends at most four at once, and
+  nothing new joins until one of them falls.
+- **Warnings.** Every attack starts with a body pose you can name: the
+  wolf drops its chest, the boar paws, the treant lifts a root. The
+  pose comes before the mark on the ground and lasts at least 0.7 s.
+  If the attacker is off screen, an amber claw mark appears at that
+  edge of the view at least 0.6 s before the blow, with a growl from
+  that side. Today the red arc only comes after the hit.
+- **Held breath.** Dodge in the last third of a second before a blow
+  and the forest goes quiet for a moment: time slows briefly and the
+  next shot counts as a weak-spot hit. It works with every weapon and
+  needs no new button.
+- **The answer.** Every creature flinches away from the side it was hit
+  on. A weak-spot hit freezes the target for a blink (about 0.05 s, and
+  0.1 s for a kill) and flashes the wound. Enough weak-spot hits put it
+  on its knees for 3 seconds, open to a finishing shot with its own
+  sound. The dead fall first, for at least half a second, and only then
+  come apart into light, so the hunter sees where the shot landed.
+- **What was hit.** Fur, bark, stone and metal each give their own
+  puff, chips or sparks, big enough to see past the gun. Muzzle flash
+  and smoke clear within a third of a second.
+- **The gun's place on screen.** On a phone held upright, the aimed gun
+  and hands cover at most a quarter of the screen, sit right of centre
+  and never rise above the sights. Now the lever rifle fills the
+  middle of the lower half.
 
-### Borrow 4: Faces you know without the nameplate
+*How to check:* let a bot stand in the thickest Greywood pack at level
+14, and in the first wolf pack at level 1, for 3 minutes each: the log
+never shows more than two attacks (one at level 1) under way together,
+and every attack from off screen has its edge mark first. Ten fights
+filmed at 60 frames a second, one for each main kind of creature, show
+the pose, the flinch, the pause and the fall in order. A player who
+dodges on time beats Old Whitemuzzle at least a third faster than one
+who only shoots.
 
-**Lifts:** A6 5 → 7, A7 6 → 7; protects M3 8 and M1 7; P2 5 → 6
-(with fix-first's stand-ins).
+**Source:** Driftwood R3 (M7 7, joint best; A3 8 and A5 8, the best):
+"at most two foes attack at once", off-screen arrows, "wind-ups read
+before the ground marker does", and "hit-stop, white flash, knockback
+and the break-and-finish beat sell each blow"; timed play did twice the
+damage of mashing. See its `docs/media/clips/anchor-drop.mp4`, and
+`docs/media/hud/aiming-the-flintlock-p.jpg` for a gun that leaves the
+portrait view open. Cratefall R3 (M7 7, joint best) for one attacker at
+level 1, measured, and the edge arc. Its weakness is the reason for the
+cap of four: a dozen foes queue up on a hero who stops.
 
-**Build:** The people of the three realms read as people, each one
-their own.
+### 5. A quiet screen in the woods, a full one at the desk
 
-- **Named people get their own look.** Every quest giver, vendor,
-  tender and keeper (Maren, Aldo, Bess, the stablehand, Willem,
-  Lisse, Old Durn, Halvra, the thane, Ilenne, Caelith and the rest
-  who give work or sell) gets a head of their own (face shape,
-  eyes, brows, nose, mouth, hair or beard), hands with fingers, and
-  one thing that names their role from 15 m: a warden's badge and
-  longbow, a huntmaster's antler-hung coat, a trader's apron and
-  scales, a lift tender's rope coil, a dwarf smith's leather and
-  hammer, an elf archivist's scroll case.
-- **The crowd varies.** Townsfolk draw from at least six bodies, six
-  outfits and eight heads per people (human, dwarf, elf), so no two
-  standing side by side match.
-- **The talk camera comes in.** Talking frames the speaker from the
-  waist up, the head in the upper third, filling 45 to 60 % of a
-  portrait screen's height; the name and a role tag ("Maren Holt,
-  Warden") sit over the line.
-- **They move while they talk.** At least three talk gestures per
-  speaker cycle with the lines (a point, an open hand, a shake of the
-  head), they blink, and their head turns to follow the hunter within
-  6 m.
-- **They react.** When a fight comes within 20 m of the lodge, a
-  camp or a hall, townsfolk stop, face it and step back or duck within
-  a second, then go back to work when it ends. Each role has its own
-  idle at its post (sweeping, carrying a load, sitting on a bench,
-  splitting wood).
+**Lifts:** U3 5 → 7, U5 5 → 7, U10 6 → 7, U11 6 → 7.
 
-*Check:* a contact sheet of every named person at talk distance with
-plates hidden: no two share a head, an outfit and a role prop, and a
-reader who has played names at least ten of twelve. A talk frame in
-portrait measures the speaker at 45 to 60 % of its height. A staged
-fight in the lodge yard: every townsperson within 20 m reacts within
-one second. Over a minute of watching the lodge, at least four
-different idles play.
+**Build:** Two layouts with one rule: something appears when it
+changes and leaves when it has been read.
 
-**Source:** Brasscap R2 (A6 7): *"The close-ups hold up: Larkin's
-face, eyes and brows, star, vest buttons and buckle; Fitch's apron
-and Kessler's hat and porch posture name their roles before the
-plate does, and each named NPC has a role tag and a look of their
-own"* (`cleanroom-brasscap-r2/REVIEW.md`, A6). The framing and the
-role tag are `brasscap-clean-room/docs/media/hud/talk-p.jpg` (the
-speaker waist-up over half the portrait frame, "ADA LARKIN · SHERIFF"),
-against this room's own `docs/media/hud/talking-p.jpg`, where Maren
-is a small figure at the far side of the porch. A7 has no room at 7,
-so the motion half is the outside bar: *"a WoW or GW2 hub: NPCs on
-routines … an idle and a talk loop each, and a few ambient
-townsfolk"* (CATALOGUE, A7).
+- **Phone, walking.** Only the minimap, one quest line, the stick and
+  the few buttons that work now. The minimap takes at most a quarter
+  of the screen's width in portrait (it takes about two fifths today),
+  and the bag, journal and settings sit in one short column. The quest
+  line shrinks to its title after 6 s and opens again when the step
+  changes or it is tapped.
+- **Phone, gun drawn.** At most seven thumb buttons: fire, aim, reload,
+  dodge, jump, swap and tonic. Crouch, holster and the four weapon
+  slots open by holding one of these. The buttons never move.
+- **One voice at a time.** One message line, in one place, for 2.5 s;
+  the rest wait their turn, and matching ones merge ("Contract done
+  x3"). During a happening its line replaces the quest line. No card
+  opens in the middle of the screen during a fight; quest and level
+  cards wait until 3 s after the last blow.
+- **The Hunters' Horn** becomes an icon with a number. It never opens
+  itself. A call that matters, with a place and a clock, gets the one
+  message line and a mark on the map; tapping the icon opens the
+  hunters' talk, with replies.
+- **Desktop.** A proper hotbar with the key printed on every slot: all
+  carried weapons with ammo, the dodge, tonic, horn and whistle, with
+  cooldowns that sweep. A target frame at the top with name, level,
+  danger colour and weak spot. A small row for what is helping or
+  hurting the hunter (rested, tonic, charm, bleeding). A list of the
+  hunters who answered a call, with their health. A chat window at the
+  bottom left with Forest, Hunters and Fight tabs that fades when idle.
+  An experience line along the bottom edge. The bag, journal and map
+  open as windows beside the action, not as stretched phone sheets.
+- **Hints.** Each is shown once per journey, when its action first
+  becomes useful, and one at a time. A touch player sees "tap" and
+  "hold", never the name of a key.
 
-### Borrow 5: A first hunt that pays by five minutes
+*How to check:* in all three layouts, take a picture every 2 s through
+the first 15 minutes. Between 30 and 70 % of the width and 22 and 75 %
+of the height there is nothing but prompts, damage numbers, the
+crosshair and the waypoint. No picture has two messages, an opened horn
+or a key name on touch. Drawn, the phone never shows more than seven
+buttons beside the stick. The desktop picture of a two-hunter fight has
+all of these at once, with nothing overlapping: hotbar, target, status
+row, hunters, chat, tracker and map.
 
-**Lifts:** W1 6 → 7, M6 6 → 7; protects W9 7 and M12 7.
+**Source:** Mossgate R3 for the quiet phone screen, the only zone at 7
+on U3: "at rest only the book, tracker, minimap and thumbs", and "an
+event can take over the next-step slot" (its
+`docs/media/hud/exploring-p.jpg`). Driftwood R3 for the desk (U5 8,
+joint best) and the horn (U10 7): "hotbar with key labels and cooldowns,
+target frame, XP bar, square map, tracker, party list and chat", and
+chat as "one icon with a badge" (its
+`docs/media/hud/elite-target-d.jpg`). Driftwood's portrait screen is not
+the model: it stacks up at the top left (U3 6). Hints: Brasscap R2's U11
+note, once and "when they matter".
 
-**Build:** Make Maren's first hunt short, readable and paid at once.
+## Projected scores
 
-- **Ground:** the first wolves stand on open, dry ground within
-  about 80 m of the lodge, clear of reeds and the shoreline banks,
-  with the lodge in view behind the hunter.
-- **Amber in the tracks:** a hit wolf leaks amber light; if it flees,
-  it leaves a trail of glowing amber in its prints that the hunter
-  follows, and it stops to stand at bay within 40 m. A wolf being
-  hunted never heals and never resets while the hunter is within
-  30 m of it.
-- **The count is small:** four wolves, met two at a time.
-- **Paid at once:** the hand-in gives level 2 and the first new gun
-  on the spot, and Bess's shop is next to the hand-in with a tonic
-  the hunter can afford from the hunt's pelts.
-- **Something to do on the way:** one hinted cache or herb patch sits
-  on the walk from the lodge to the wolves, and the first happening's
-  herald calls within the first four minutes.
+Only the criteria that change. All others keep their review score.
 
-*Check:* a new player with no prior play, from NEW JOURNEY: Maren's
-quest taken by 1:30, the first wolf down by 2:30, four of four by
-4:30, the hand-in with level 2 and a new gun by 5:30. A logging bot
-shows no hunted wolf healing or resetting, and none fleeing more than
-40 m. Three fresh hand runs all hit the 5:30 mark.
+| Id  | Now | After | Why                                       |
+|-----|----:|------:|-------------------------------------------|
+| G4  |   6 |     7 | Lens stays clear; boughs fade; small guns |
+| G6  |   6 |     7 | Impacts by surface; no wash, no smoke wall |
+| W1  |   6 |     7 | A first hunt that holds together          |
+| W10 |   5 |     6 | Named traps gone, whole network swept     |
+| M6  |   6 |     7 | First new gun by minute 7                 |
+| M7  |   6 |     7 | Two attackers, edge warnings, timed dodge |
+| M8  |   6 |     7 | Banks no longer stall foot or horse       |
+| A1  |   6 |     7 | A face, and gear that shows progress      |
+| A2  |   6 |     7 | Feet plant, legs stop, a real vault       |
+| A3  |   6 |     7 | Two guns rebuilt; hits answered           |
+| A4  |   6 |     7 | King, two owls, Hart, Whitemuzzle rebuilt |
+| A5  |   6 |     7 | Named tells, flinches, falls, wingbeats   |
+| A6  |   5 |     7 | Twelve distinct people, varied crowd      |
+| A7  |   6 |     7 | Gestures, jobs, reactions, acted moments  |
+| A8  |   6 |     7 | Horse with four gaits; birds that fly     |
+| U3  |   5 |     7 | One message line; horn is a badge         |
+| U5  |   5 |     7 | Full desktop MMO layout                   |
+| U10 |   6 |     7 | Chat on request; safe Sell All            |
+| U11 |   6 |     7 | Once each, in the player's own controls   |
+| P1  |   5 |     7 | All named stand-ins replaced              |
+| P2  |   5 |     7 | People and legends match the forest       |
+| P3  |   5 |     6 | 24 stops clean; a huge forest remains     |
+| P4  |   5 |     6 | Snags gone, props move; best zone is 6    |
+| P5  |   6 |     7 | Every known trap closed, plus the rescue  |
 
-**Source:** Cratefall R3 (W1 7, M6 7): *"Odell ten metres off with a
-yellow '!' … First Day is clear and pays at once (level 2, scrip,
-kits); Codex accepted it, broke the five mites, turned it in, bought
-a bow and reached the range inside five minutes"*
-(`cleanroom-cratefall-r3/REVIEW.md`, W1); its clip "The opening shot"
-(`showcase-zone-clean-room/docs/media/clips/README.md`) shows how
-close the first giver stands. Brasscap R2 (W1 7): *"Both played
-openings landed a first fight, a collectible, a hand-in and level 2
-in the first minutes"* (`cleanroom-brasscap-r2/REVIEW.md`, W1).
+| Category | Sum now | Sum after | Scored | Projected |
+|----------|--------:|----------:|-------:|----------:|
+| G        |      41 |        43 |      6 |      7.17 |
+| W        |      84 |        86 |     12 |      7.17 |
+| M        |      83 |        86 |     12 |      7.17 |
+| A        |      47 |        56 |      8 |      7.00 |
+| U        |      64 |        70 |     10 |      7.00 |
+| P        |      33 |        40 |      6 |      6.67 |
 
-## 3. Projected scores
+Overall: **7.03**.
 
-After the fix-first list and the five borrows. Each step moves a row
-by at most two.
+How sure this is:
 
-| Cat | Now  | After | Rows changed                           |
-|-----|-----:|------:|----------------------------------------|
-| G   | 6.83 |  6.83 | none                                   |
-| W   | 7.00 |  7.25 | W1 6→7, W10 5→7                        |
-| M   | 6.92 |  7.17 | M6 6→7, M7 6→7, M8 6→7                 |
-| A   | 5.88 |  6.50 | A2 6→7, A3 6→7, A6 5→7, A7 6→7         |
-| U   | 6.40 |  7.00 | U3 5→7, U5 5→7, U10 6→7, U11 6→7       |
-| P   | 5.50 |  6.33 | P1 5→7, P2 5→6, P4 5→6, P5 6→7         |
-| All | 6.42 |  6.85 |                                        |
+- **Polish stays under 7.** It needs two more points, from P3 and P4.
+  No zone scores above 6.5 on polish today, so 6.67 would already lead.
+  Borrow 1's checks are set at the level of a 7, so they show how close
+  it is.
+- **Animation and UI have no slack.** Each reaches 7.00 only if every
+  row in it does; one miss gives 6.88 or 6.90.
+- **U4 and P6 stay `?`** until someone plays on a real iPhone.
+- If time runs short, drop from the end of a borrow's list, not a whole
+  borrow. Borrows 1 and 2 matter most to the two weakest categories.
 
-Why each row moves:
+## Not this round
 
-- **W1 6→7:** borrow 5 (first payoff by 5:30), fix-first 4 (Maren's
-  prompt) and 5 (the title click).
-- **W10 5→7:** fix-first 2, 3 and 4 take it to 6; borrow 2 to 7.
-- **M6 6→7:** borrow 5 (the first reward at five minutes, not ten).
-- **M7 6→7:** borrow 1; fix-first 8 removes the freeze.
-- **M8 6→7:** borrow 2 (no bank stalls, vault and climb) and
-  fix-first 2.
-- **A2 6→7:** borrow 2 (stride matches speed, vault and climb poses).
-- **A3 6→7:** fix-first 9 (both aimed guns modelled); the motion
-  already earns it.
-- **A6 5→7, A7 6→7:** borrow 4.
-- **U3 5→7, U10 6→7, U11 6→7:** borrow 3, phone half.
-- **U5 5→7:** borrow 3, desktop half.
-- **P1 5→7:** fix-first 9 clears every stand-in the players named.
-- **P2 5→6:** fix-first 9 and borrow 4 narrow the finish gap between
-  people and props; plank wings, neon antlers and lumpy near foliage
-  remain.
-- **P4 5→6:** fix-first 2 and 8, borrow 2.
-- **P5 6→7:** fix-first 3, 4 and 5 remove the traps a new player
-  meets.
-- **Held:** G stays 6.83 (the King, Duskmantle and the near-camera
-  foliage are untouched); U9 and M4 stay 7 though their bugs are
-  fixed; W5, W9, M1, M3 and M12 are protected, not raised.
-
-**Least sure:** W10, U3 and A7 are rows where no room reaches 7 yet;
-if each lands at 6 instead, the overall is about 6.80.
-
-## 4. Not this round
-
-- **The Hollow King, Duskmantle, the Amber Hart and Whitemuzzle**
-  (A4, W5, W12): stump body and neon antlers, plank wings, a blob
-  body, a bigger wolf. The next round's first borrow.
-- **Day and night** (M11 6): the sun is fixed at morning; a clock
-  means re-lighting four realms and a phone cost no one has measured.
-- **Set pieces with stakes** (W6): the Wounded Carter as an ambushed
-  escort, and wave events that ask to hold, escort or interrupt.
-- **The Reed Turn smoke and the King's green wash** (G6, W11): thin
-  the smoke at its foot; tint the King's blast instead of flooding
-  the screen.
-- **The camera in foliage** (G4): pale near slabs and a camera in
-  branches; the room's camera work is unfinished on its own list.
-- **Level cons on the board** (M2): warn a low hunter off a level-14
-  bounty; grey and yellow "!" by level.
-- **A late silver sink** (M5): 2,144 silver by the canopy with
-  nothing to buy.
-- **Hub draw calls** (P6 `?`): the lodge and the Market Hall are over
-  the phone ceiling; needs a phone to judge.
-- **The horse and the birds** (A8): a blocky horse, flat birds.
-- **Hit-stop** (A3): no hit-stop was seen; small, after the guns.
-- **Dark galleries and smeared logs** (P3).
-- **Gear that shows** (A1): a charm that changes the hunter's look.
-- **The dodge sound** (M10): it waits for an event that never fires.
+- **Day and night (M11, 6).** The sun never moves. Driftwood's
+  four-part day is the model, but every hub and golden view would need
+  relighting, and M passes 7 without it. First in line next round.
+- **Late silver (M5, 7).** Over 2,000 silver by the canopy and little
+  to buy.
+- **Danger on the board (M2, 7).** A level-2 hunter gets no strong
+  warning about a level-14 bounty.
+- **Stakes for the Wounded Carter (W6, 7).** This round builds the cart
+  and carter; an ambush on the road can follow.
+- **Wave events that all play alike (W6, 7).** Vary what is held,
+  escorted or interrupted.
+- **Forest bands that blur at ground level (G5, 8).** Stillwater,
+  Ashridge and the Greywood share the same floor.
+- **A loading page worth reading (U2, 7).** No art, map or lore yet.
+- **Map pins and realm routes (U7, 7).** Pins don't say what is done,
+  and a route across realms means reading each tab.
+- **A walked run from level 1 to the ending (P7, 7).** Every full run so
+  far used teleports or staged starts.
+- **Sound (M10, 8).** Coverage is strong; the sound itself waits for
+  Jake's ears.
 
 ```json
 {"room": "Pine Hollow", "slug": "pine-hollow", "author": "opus",
  "review_sha": "035c546319348579e0e05c5d80d17a75182313fe",
- "fix_first": ["Wave count one ahead", "Bridge and bank traps",
-               "Gate-hall camp can't spawn",
-               "Use prompts pick the wrong target",
-               "Title pointer lock after Settings",
-               "Willem ahead of the story", "Sell ALL sells tonics",
-               "Hunter freezes under attack",
-               "Stand-ins: wagon, forge, table, crystals, aimed guns"],
+ "fix_first": [
+  "Bridge edge, Castor Wood and Amber Shore snags",
+  "The first hunt: wolves scatter, flee and heal",
+  "Two legends in one fight",
+  "Gate-hall camp can have nothing to kill",
+  "Prompts that take the wrong press (Caelith, Join, the lodge)",
+  "Wave count one ahead of the message",
+  "Title keeps the mouse after Settings",
+  "Willem talks ahead of the rescue",
+  "Sell All sells tonics",
+  "Stand-ins: wagon, forge cube, table, crystals, two aimed guns",
+  "Green screen wash and the smoke wall"],
  "borrows": [
-  {"title": "Two at a time, and a warning from behind",
-   "criteria": ["M7", "W5", "M12"], "source": "Cratefall R3"},
-  {"title": "Edges that hold, and banks you can climb",
-   "criteria": ["W10", "M8", "A2", "P4"],
-   "source": "outside (W10, P4); Cratefall R3 (A2)"},
-  {"title": "One HUD: quiet on the phone, a full bar on desktop",
+  {"title": "Ground you can trust, with no bad side",
+   "criteria": ["P3", "P4", "P5", "W10", "M8", "G4"],
+   "source": "outside bar; Driftwood R3; Cratefall R3"},
+  {"title": "Faces you would know, and a hunter who changes",
+   "criteria": ["A6", "A7", "A1", "A2", "P2"],
+   "source": "Driftwood R3; Signal Dunes R2"},
+  {"title": "Legends worth the name, and a horse worth whistling for",
+   "criteria": ["A4", "A8", "P1", "P2"],
+   "source": "Driftwood R3; Nalati R2"},
+  {"title": "Two at a time, and every shot lands",
+   "criteria": ["M7", "A3", "A5", "G6", "M6", "W1"],
+   "source": "Driftwood R3; Cratefall R3"},
+  {"title": "A quiet screen in the woods, a full one at the desk",
    "criteria": ["U3", "U5", "U10", "U11"],
-   "source": "outside (U3); Cratefall R3 (U5); Mossgate R2, Brasscap R2 (U10)"},
-  {"title": "Faces you know without the nameplate",
-   "criteria": ["A6", "A7", "P2"],
-   "source": "Brasscap R2 (A6); outside (A7)"},
-  {"title": "A first hunt that pays by five minutes",
-   "criteria": ["W1", "M6"], "source": "Cratefall R3, Brasscap R2"}],
- "projected": {"G": 6.83, "W": 7.25, "M": 7.17, "A": 6.5, "U": 7.0,
-               "P": 6.33}}
+   "source": "Mossgate R3; Driftwood R3; Brasscap R2"}],
+ "projected": {"G": 7.17, "W": 7.17, "M": 7.17, "A": 7.0, "U": 7.0,
+               "P": 6.67}}
 ```

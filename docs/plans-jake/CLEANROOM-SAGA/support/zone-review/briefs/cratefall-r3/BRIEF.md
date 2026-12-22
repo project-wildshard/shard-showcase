@@ -1,497 +1,498 @@
 # Round-3 brief: Cratefall
 
-> Written by: Claude (Opus 5.5, merger). Drafts by Claude (Opus 5.5)
+> Written by: Claude (Opus 5.6, merger). Drafts by Claude (Opus 5.6)
 > and Codex (GPT 6.2 sol), each blind.
 
-- **Room:** Cratefall (the Proving Yard, Brasswick hub, levels 1 to 20)
-- **Slug:** `cratefall`
-- **Repo:** `~/projects/game-demos/showcase-zone-clean-room`
-- **Review:** `cleanroom-cratefall-r3/REVIEW.md`, room SHA
-  `f565b754b7a8` (round 3, after the remaster; media from `17710a1`,
-  the same build re-shot)
-- **Author:** merged
-- **Date:** 2026-12-03
+- **Room:** Cratefall (`cratefall`). **Date:** 2026-12-22.
+- **Review:** round 3, made at `f565b754b7a8`. Overall **7.02**, third
+  of the nine rooms.
+- **A refresh.** The room has not been reviewed again. This replaces its
+  current brief because the other rooms moved.
 
-| Category                       | Score | `?` |
-|--------------------------------|------:|----:|
-| G Graphics                     |  7.17 |   0 |
-| W Good zone, content, world    |  7.42 |   0 |
-| M Good and fun MMO             |  7.17 |   0 |
-| A Well animated, well detailed |  6.75 |   0 |
-| U UI and HUD                   |  7.10 |   1 |
-| P Polished, no slop            |  6.50 |   1 |
-| **Overall**                    |  7.02 |   2 |
+| Category                 | Score | Rows under 7       |
+|--------------------------|------:|--------------------|
+| P Polished, no slop      |  6.50 | P2 6, P3 6, P4 6   |
+| A Well animated          |  6.75 | A3 6, A6 6, A7 6   |
+| U UI and HUD             |  7.10 | U3 6, U9 6         |
+| G Graphics               |  7.17 | G4 6               |
+| M Good and fun MMO       |  7.17 | M5 6               |
+| W Good zone and content  |  7.42 | W10 6              |
 
-**Weakest categories:** P (6.50) and A (6.75), the only two under 7.
-**Rows under 7:** G4, W10, M5, A3, A6, A7, U3, U9, P2, P3, P4 (all 6).
-U4 and P6 are `?` (real phone). The room is the top zone in the
-catalogue, so most borrows come from the outside bar or from the one
-or two rooms that beat it on a row.
+**Weakest:** polish, then animation, the only two under 7. The first
+four borrows go there; the fifth goes to the one weak MMO row.
 
-## 1. Fix first
+## Changed since the review
 
-No criterion scored 0 to 2. These are the broken mechanics, unfair
-deaths and leftovers the review names, with duplicates joined. Every
-item is backed by the review (its fix-first list, top gaps or a
-criterion note).
+`f565b754b7a8` to `544788c`:
 
-1. **The Lock-up gate stays shut.** In the Physics Yard's Lock-up
-   puzzle the gauge climbs past its target (it read 4 of 3) and the
-   gate never opens. Check: push crates onto two plates, then the
-   third; the gauge reads 2 of 3 with the gate shut, then 3 of 3 with
-   the gate open and passable; a crate stacked on a filled plate adds
-   nothing; reset the course and solve it again.
-2. **The scope lookout blocks the swap it asks for.** Count the Holes
-   asks for a blade-to-bow swap at each lookout, but the lookouts sit
-   on safe ground where the swap is suppressed. Check: a fresh player
-   reaches each of the three lookouts with the blade out, swaps to the
-   bow, scopes the nest and gets the count, with no workaround.
-3. **North gate or south gate.** The burrow follow-up sends the player
-   to the "north gate" for the Gatecrasher, while Odell, the map and
-   the waypoint send them south into the Pallet Docks. Check: every
-   line, offer card, tracker step and pin that names the Gatecrasher's
-   gate names the south gate, and following them from Brasswick leads
-   to it.
-4. **Quest-log bars read empty.** Every objective bar in the log draws
-   nearly empty whatever the count (5 of 5 about 6 %, 2 of 6 about
-   2 %). Check: 0 of 5 is empty, 2 of 6 fills a third, 5 of 5 is full
-   and marked ready, in portrait, landscape and desktop.
-5. **Odell up close.** His nameplate and "!" float over the bench
-   beside him, and the talk camera shows holes at his rolled cuffs.
-   Check: for every quest giver in town and at the six outposts, the
-   plate and "!" or "?" sit over that person's head at idle, while
-   talking and while turning; Odell's cuffs stay closed through his
-   greeting, offer and hand-in gestures.
-6. **Things drawn over other things.** A world-event banner draws over
-   the Character panel's header; "Quest accepted" and "LEVEL 2" land
-   over Odell's face while he talks; on a landscape phone the
-   waypoint's label covers the tracker. Check: start a drop with
-   Character open and hand in First Day; banners wait for the panel or
-   talk to close and never cover a header, close button or face; a
-   landscape sweep (874 x 402) through town, two bands and a fight
-   never overlaps waypoint and tracker.
-7. **No way back from under the Rock.** A missed turn on the Rock's
-   switchback pins Rook between planks and rock, and only the town
-   return gets him out. Check: the pocket is closed or has a clear way
-   back up; ten falls from the switchback and the next landing each
-   rejoin the route on foot within 20 s.
-8. **Snags at the stable and the shops.** Biscuit caught on the
-   stable's approach corner until a town return, and shop fronts make
-   Rook run on the spot before the talk prompt shows. Check: ten
-   mounted returns to Wren from different sides end with no snag; on
-   foot, walking straight at each vendor and service in Brasswick
-   shows the prompt before any contact.
-9. **85 HP lost on a ride.** A ride from town to Plumb Heights cost
-   85 HP with no visible cause. Check: ride the route five times by
-   day and night; a clean ride takes no damage, and every point taken
-   has a source the player saw (a robot's hit with its tell, a fall).
-10. **Robots that won't let go.** A pulled robot wakes every idle one
-    near it and the chain runs camp to camp: a level-1 player walking
-    through the first Crate Fields camps without fighting wakes 13 to
-    21 robots and, if they stop, dies in about 18 s. A supply-drop
-    guard also wanders 20 m out of the beam into another pack. Check:
-    walking from East Gate through the first five camps never has more
-    than one camp (at most four robots) awake at once; robots that
-    lose their target or stray about 25 m from their camp or drop walk
-    home; a level-1 player who stops in the fields lives at least
-    45 s; the last guard drawn toward a camp turns back and is cleared
-    at the drop with that camp still idle.
-11. **Leftovers on show.** The grapple course is still signed "TEST
-    COURSE", a dark ornate slab lies loose in the plaza at spawn, and
-    the title's view toggle says "click to switch" on the touch build.
-    Check: the course's prompt, timer and result all carry its own
-    name; the slab is gone or set into the plaza with a purpose; touch
-    builds say "tap".
-12. **A cut that opens on a sign's back.** Ringing the summit bell cuts
-    to the back of the LEDGE sign. Check: the first frame of every
-    scripted cut (summit bell, gate open, the drop, the Titan) shows
-    its subject with no sign back or wall in front of it.
-13. **Old stalls not re-checked.** The room's own records mark earlier
-    stalls (a vault wave that stopped spawning, a pocket at the docks)
-    as fixed but never re-checked. Check: a bot clears the vault's
-    waves and walks the dock pocket on this build, and the result is
-    written down.
+- **Stuck heroes are rescued** (`76d15a4`, `c079258`, `876fed8`). A hero
+  wedged on foot is moved to open ground, teleports and dismounts land
+  on open ground, and Settings has an Unstuck button. The lasting soft
+  locks under the Rock's boards and at the stable are therefore
+  covered. The watch is off while riding, and neither spot was changed,
+  so fix 7 keeps only the two routes.
+- **Wet ground, water and exposure** (merged at `764e729`). Light
+  already scores 8, so this closes no gap named below. Night in the open
+  fields was not judged again.
+- The rest is trailer, media tools and docs. The burrow line, the quest
+  bars and the "Test course" label are unchanged on `origin/main`.
 
-## 2. Five borrows
+## Fix first
 
-Ranked by how much each lifts P and A, the two categories under 7,
-then W and M. Together they bring every row now at 6 except U3 to 7.
+No row scored 0 to 2.
 
-### B1. Close-ups and back sides made to the wide-shot bar
+1. **The Lock-up Puzzle can't be finished.** In the Physics Yard the
+   counter reaches 4 of 3 and the gate stays shut. *Check:* crates on
+   the three plates open the gate in two different orders; the count
+   never passes 3, and taking a crate off lowers it.
+2. **The scope job asks for a swap the ground forbids.** In Count the
+   Holes the lookouts stand on safe ground, where changing from sword to
+   bow is blocked. *Check:* at all three lookouts, sword in hand, one
+   press brings up the scope and one nest is counted; the job then hands
+   in at Tallyline Post.
+3. **Two directions for one elite.** The burrow follow-up sends you to
+   the north gate for the Gatecrasher; Odell and the map say the south
+   gate, to the Docks. *Check:* every line, log entry, tracker step and
+   pin says south, and following them reaches the fight.
+4. **Quest-log bars never fill.** A finished 5 of 5 draws as about 6 %.
+   *Check:* 0 of 5, 2 of 6 and 5 of 5 draw as empty, a third and full,
+   in portrait, landscape and desktop.
+5. **Odell's name floats over a bench.** On arrival the nameplate and
+   "!" hang beside Odell. *Check:* walk in from the start and circle
+   Odell; at 3, 10 and 20 m both sit over Odell's head, and so do every
+   other quest giver's.
+6. **Messages land on top of things.** An event banner covers the
+   Character panel's header, "Quest accepted" and "Level 2" cover
+   Odell's face, and in landscape the waypoint label sits on the
+   tracker. *Check:* with a panel or a conversation open, banners wait
+   until it closes; over a full turn in landscape the label and the
+   tracker never touch.
+7. **Two routes that trap you.** A missed turn on the Rock's switchback
+   drops you under the boards with no walk back, and the corner by the
+   stable catches the horse. *Check:* fall from each turn and walk back
+   onto the boards within 20 s with no menu and no rescue; ride in and
+   out of the stable ten times, five at a gallop, without a stop.
+8. **A ride cost 85 health and nothing said why.** It happened between
+   town and Plumb Heights. *Check:* find the cause, then ride the road
+   five times each way, by day and by night; a clear road costs nothing,
+   and any loss shows what hit you and from where.
+9. **The first camps trap the slow and cost the rest nothing.** Walking
+   through wakes 13 to 21 robots, and a level-1 hero who stops is dead
+   in about 18 s. One who just swings loses 9 health over 22 kills, and
+   the Gatecrasher falls in 24 s at level 3. *Check, at level 1:*
+   pulling one camp never wakes the next; walking back to the East Gate
+   ends the chase; standing still in a camp takes at least 30 s to kill;
+   mashing through one camp costs 15 to 30 % of health. *At level 3:*
+   the Gatecrasher lasts at least 60 s and must be swept clear of its
+   brood twice; mashing without sweeping loses. Keep one attacker at a
+   time in this band.
+10. **Leftovers.** Each yard in the west, the Grapple Course included,
+    announces itself as "Test course", and a dark ornate slab lies loose
+    in the plaza where the game starts. *Check:* each yard is announced
+    with a line of its own; the slab is gone or has a place and a use.
+11. **Memory in the Titan's hall (a risk, not a crash seen).** Script
+    memory read 1.45 GB there against 554 MB in the west, and a phone
+    may close the page for that. *Check:* enter, fight and leave three
+    times; the peak is at most half of today's, and the third exit is
+    within 5 % of the first. Then 20 minutes on a real iPhone, the Titan
+    included, with no reload.
 
-**Lifts:** A6 6 → 7, P3 6 → 7, P2 6 → 7 (with B3's bow and fixes 5
-and 11).
+## Five borrows
 
-**Build:** Everything the player sees up close is made to the same
-standard as the wide shots of Brasswick.
+### 1. A clear lens on a clear road
 
-- **Talk-camera faces.** The six people seen most in the close-up
-  camera (Odell, Ines, Brask, Voss, Pim and Wren) each get lids that
-  wrap the eye with thickness and follow it, eyes that settle on
-  Rook, a smile that reaches the cheeks, a mouth with a lit inside
-  rather than a black hole, closed sleeves and cuffs, and hands with
-  readable fingers. Each keeps one garment or prop that names the job
-  in silhouette (Odell's work coat, Voss's apron, Pim's shop kit), and
-  the nameplate gets a role line: "Yardmaster", "Armourer", "Tinker",
-  "Stable Hand".
-- **Rock up close.** Cliffs, quarry faces and the Slagworks floor get
-  a second, smaller scale of break-up (ledges, narrow fractures,
-  chipped edges, loose stones, slab seams, slag and wear along the
-  work lanes), so a face at 2 m reads as rock, not a striated shell.
-  The red hoodoos at the Plumb Heights fork get strata, faceted edges
-  and finished backs, so they read as stone, not clay.
-- **Back sides and undersides.** At Rook's height, orbit four headings
-  and take one low view from a reachable landing or dip at: the
-  square, the Rock boardwalk (end grain, braces and rock anchors on
-  its underside), the Plumb Heights fork, the Slagworks approach and
-  floor, the Titan hall and each of the eight west courses. Every
-  sign has a painted back, every walkway a dressed underside, and no
-  corner reads unfinished.
+**Lifts:** P4 6 → 7, W10 6 → 7 (with fixes 7 and 8), G4 6 → 7 (with
+borrow 2).
 
-How to check: one sheet of the six talk-camera speakers at the
-camera's own framing, each looking at Rook, with no holes, no black
-mouth, fingers that read, and each named by face and workwear with
-the plate hidden. One orbit board per place above, four headings and
-a low view each, with no unfinished back. Three 2 m shots (a bounding
-cliff, a quarry face, the Slagworks floor) that show the second scale
-of detail, by day and after dark.
+**Build.** The view already pulls in for walls and fades people who
+stand in the way. Finish the cases where it still fails, and make the
+roads as clean as the view.
 
-**Source:** Brasscap R2 for faces (A6 7): "The close-ups hold up:
-Larkin's face, eyes and brows ... each named NPC has a role tag and a
-look of their own" (`cleanroom-brasscap-r2/REVIEW.md`, A6; media
-`brasscap-clean-room/docs/media/hud/talk-p.jpg`). Sky Reach for back
-sides (P3 7, the only zone there): "Free-camera orbits of Kitewick
-(four sides) and the Crown (four headings) hold up with no unfinished
-backs; keels have strata from below" (`cleanroom-sky-reach/REVIEW.md`,
-P3), the reason for the low view. The outside bar for slop (P2, no
-zone at 7): "a first-person weapon, a talk-camera face and a rock face
-up close are made to the same bar as the hero shot" (CATALOGUE P2).
+- **Never inside, never blank.** The lens stays outside cliffs, beams,
+  planks, stalls and robots everywhere, the grapple's landing included.
+  It pulls in at once and eases back over about half a second. When it
+  can't keep a metre and a half from Rook, it rises over his shoulder.
+- **It reads the hill.** Uphill it lifts and looks along the road;
+  downhill it looks out over the drop. Rook never walks into a frame of
+  bare ground.
+- **It frames the fight.** When something attacks, the view turns to
+  hold Rook and the attacker together, never toward a wall. If no clear
+  view holds both, it stays put and the edge warning does the job. The
+  first fight, by the Blast Wall, is the test case.
+- **It steps back for giants.** Against the six gate elites and the
+  Crate Titan it pulls back with their height. In portrait at arm's
+  length the Titan's core and the fist about to land are both in view,
+  the boss bar sits above them, and hit numbers rise beside the body.
+- **First person starts clear.** At the range, at Pim's bench and at the
+  scope lookouts the lens moves up to the rail and off the timber. The
+  summit bell is in view from its first beat, not the back of a sign.
+- **Roads that never catch you.** Three legs are walked and ridden until
+  nothing snags: East Gate to Tallyline Post, the south Docks gate to
+  Berth Nine, and Berth Nine to Benchmark Camp. A rail runs wherever the
+  road skirts a drop that hurts, and the next gate or mast shows after
+  every blind turn. Voss's counter, Pim's door and the stable can be
+  walked straight up to until their prompt shows.
+- **Loose things give way.** Barrels, small crates and trestles by the
+  road shift or topple when Rook, the horse or a thrown robot hits them.
 
-### B2. A camera that keeps the way and the fight in frame
+*Check:* sample the view ten times a second over a scripted ten minutes
+through the town's alleys, the Rock, the Climb Yard and all six bands,
+in portrait and landscape: 0 samples inside anything solid, and no
+plain surface over half the frame for longer than half a second. In 20
+first hits, five of them beside a wall, the attacker is in frame within
+0.4 s in 19, or the edge warning shows. The core or the striking fist is
+in view for 95 % of the Titan's wind-ups. All three legs, both ways, on
+foot and at a gallop, with the waypoint hidden: no stops, no falls.
 
-**Lifts:** P4 6 → 7, G4 6 → 7, W10 6 → 7 (with fixes 7 to 9 and 12).
+**Source:** the outside bar. No room scores 7 on P4 or W10. The
+catalogue names Breath of the Wild for P4 (the camera pulls in rather
+than clipping through, what you hit moves, nothing you walk on snags)
+and Wind Waker's landmark always in view, with railed edges and no
+snags, for W10. Driftwood R3 is no model here: P4 6, W10 5, and the
+camera inside its bosses is its third-largest gap
+(`cleanroom-driftwood-r3/REVIEW.md`, P4, W10 and top gaps).
 
-**Build:** The play camera works like a spring arm with collision.
-Whenever rock, a wall, a beam, a porch, a sign or a counter comes
-between it and Rook, it slides in along the line to him rather than
-passing through, and eases back out over about half a second once the
-way is clear. It never shows the inside or back face of anything.
+### 2. Six walls, and a landmark over each
 
-- **On slopes** it lifts so Rook's feet and about 10 m of ground ahead
-  stay in frame going up, and keeps the horizon in the top third going
-  down, instead of pointing into the hill.
-- **In a fight** it holds Rook and his attacker in frame together. The
-  auto-turn always picks the attacker, never the nearest wall. If the
-  attacker is off screen or hidden behind Rook for more than a second,
-  the camera swings toward it at no more than about 90° a second.
-- **Against the big ones** (the Gatecrasher, each gate elite and the
-  Titan) at melee range in portrait, it rises and widens so the
-  planted fist, the lit pylon or the exposed core and Rook all show
-  at once; the boss bar and damage numbers sit beside the weak spot,
-  never over it.
-- **In first person**, aiming close to a wall or a shop counter pulls
-  the weapon back and leaves the view open. The grapple pull and the
-  climb mantle keep the camera out of beams and decking.
-- **Roads that lead.** On four routes (Brasswick to Tallyline Post,
-  the south gate to Berth Nine, the quarry fork to Benchmark Camp, the
-  Rock boardwalk to its lookout) each fork shows its next landmark (a
-  gate, a mast, a quarry rig) in the play camera's view, and the
-  outside of every turn over a drop is railed or blocked.
+**Lifts:** P3 6 → 7, G4 6 → 7 (with borrow 1), part of P2 6 → 7.
 
-How to check: a bot lap through the Rock, the stable, the climb yard,
-the grapple course and three Plumb Heights slopes logs no frame with
-the camera inside solid geometry. In twenty recorded fights in bands 1
-to 3 on a portrait phone, the attacker is on screen in at least 95 % of
-frames. On any slope steeper than 20°, Rook's feet are in frame. At
-melee range against the Titan in portrait, its core (or planted fist)
-and Rook are both on screen in at least 90 % of frames. Walking the
-four routes both ways, the next landmark is named at every fork before
-the map is opened.
+**Build.** The zone is a bowl, so its cliffs end nearly every view.
+Today they are one pale rock with one grain, and the ground between the
+dressed spots is bare.
 
-**Source:** The outside bar; no zone reaches 7 on composition, built
-well or physics. Composition: Wind Waker's framing, "the play camera
-never sits inside a wall, porch or tent; a fight keeps the foe and the
-hero in frame" (CATALOGUE G4). Built well: "roads that lead and edges
-that hold ... a railed or blocked lethal edge wherever a path runs
-beside it, no snag on a waymarked route" (CATALOGUE W10). Physics: "a
-camera spring arm that never ends up inside rock ... the camera pulls
-in rather than clipping through" (CATALOGUE P4). The room's own notes
-list a fight-camera lift that is built but off by default, waiting on
-Jake; this borrow asks for the behaviour, and Jake's call decides
-whether that lift is the way to get it.
+- **Each band cuts its own wall.** Crate Fields: old hand-cut steps,
+  grass on the ledges, a dry stone wall running up into it. Pallet
+  Docks: sheer sawn faces with mooring rings, drains and rust runs.
+  Plumb Heights: tilted orange beds with survey marks and a scaffold.
+  The Slagworks: black glassed rock with slag frozen where it ran. Rivet
+  Row: rock held by plates, bolts and mesh. The Arc Field: scorched
+  faces with insulators and earthing straps.
+- **Something made by people on every wall:** a ladder, a mine mouth, a
+  hoist, a pipe, a painted level number. No stretch longer than 25 m
+  goes without one, and no patch of rock repeats within one view.
+- **A landmark over the wall.** From each band's road the eye always has
+  one: the Great Stack, the lattice crane, the Great Plumb, the furnace
+  stacks, the slipway hammerhead, the Great Coil. Each road view has a
+  near edge, that landmark, and the far ridge behind it.
+- **The red hoodoos** in Plumb Heights become layered stone, a hard cap
+  on a worn neck, in at least five shapes.
+- **The lanes between camps** carry a trace of the yard's work every 15
+  m or so: cable from a dead lamp to a robot asleep on it, tracks to a
+  tipped cart, dropped bolts to a lid in the grass. One trail in four
+  ends in a small find.
+- **The backs.** Finish what a player sees from the wrong side: under
+  the Rock's boards (braces, footings, worn steps), behind the course
+  signs, the wide Slagworks floor and the hoverboard slab.
+- **It costs nothing to draw.** The town's worst view is already over
+  its limit, so swap surfaces and reuse pieces.
 
-### B3. Weight in Rook's hands
+*Check:* 32 standing spots, four in each band and eight in the west,
+none picked for the view. At each, a full turn in eight frames, portrait
+and landscape: in no frame does bare ground or one rock pattern fill
+more than half the picture, and from every band's road the landmark is
+in view on the way in. Shown one frame of cliff per band with no props
+or sky, a viewer names the band 5 times out of 6. The five heaviest
+views draw no more than before.
 
-**Lifts:** A3 6 → 7 (also P2 with B1, and M9 and A5, already 7).
+**Source:** Driftwood R3, level best on P3 (7), best on G4 (7) and G5
+(9): its named landmarks "anchor almost every horizon", "a full turn in
+Port Barnacle has no bad side", backs and undersides seen from the
+zipline are real, and shape, colour and light all change by region
+(`cleanroom-driftwood-r3/REVIEW.md`, G4, G5, P3; in its repo
+`docs/media/zone/tarpot-lane-d.jpg`,
+`docs/media/zone/mossback-ruins-d.jpg` and
+`docs/media/clips/zipline.mp4`). The turn-on-the-spot check is how
+Signal Dunes R2, the other P3 7, was judged
+(`cleanroom-signal-dunes-r2/REVIEW.md`, P3).
 
-**Build:** Rook's own moves carry the hit, not only the effects.
+### 3. Nine people you would know by their shadow, and a town at work
 
-- **Blade and spear chains.** Each melee kind has a three-hit light
-  chain with three different starts (a cut, a backhand, a step-in for
-  the blade; a thrust, a sweep, a driving lunge for the spear) and a
-  heavier finisher that holds about 0.15 s before contact and carries
-  Rook's weight into the hit. The first swing at a robot 3 to 5 m away
-  closes with a lunge of up to about 3 m. Hit-stop is about 60 to
-  80 ms on light hits and 120 to 150 ms on the finisher and on a
-  break. On screen, Rook's arc is at least as large as its trail;
-  against a robot at a wall, Rook steps aside so the contact shows.
-- **Hit reactions** jolt on a light hit and shove the robot back about
-  a metre on a finisher.
-- **Deaths by family**, on top of the crate burst: the mite's lid
-  blows and it folds; the pallet jack tips onto its forks and skids;
-  the drone loses a rotor and spirals down; the welder's torch flares
-  and it slumps; the riveter topples stiff; the arc sentry shorts out
-  in a cyan crackle.
-- **The first-person bow** in three beats: fingers seat an arrow on
-  the string, the draw bends the limbs, the release snaps the string
-  and the arrow is seen to leave. A modelled bow with a string and two
-  hands with readable fingers take no more than about a quarter of the
-  portrait width. The aimed reticle is clearly different from the
-  unaimed one. Crossbow and rifle get the same hands.
+**Lifts:** A6 6 → 7, A7 6 → 7, part of P2 6 → 7.
 
-How to check: a frame-stepped clip of each melee chain shows three
-different starts and the finisher's hold; hit-stop is measured in
-frames at both lengths. One hit and one miss recorded with damage
-numbers hidden are told apart by motion alone. A sheet of six clips,
-one death per family, all different. One portrait first-person frame
-mid-draw shows the arrow nocked and both hands.
+**Build.** Some forty residents wear different hats over one face and
+one pair of shoulders. Make nine of them people, and give the town a
+shift to work.
 
-**Source:** Driftwood (clean room) for the chain (A3 7): "The sword
-chain has distinct starts and a sweep with readable reach, ending in a
-heavy finisher ... hit-stop, trails, flashes, numbers and enemy
-collapse separate contact, kill and miss"
-(`cleanroom-driftwood/REVIEW.md`, A3; media
-`driftwood-clean-room/docs/media/combat/sword-combo-p.jpg`, and
-`combat/harpoon-shot-p.jpg`, a first-person weapon held to one side).
-Brasscap R2 for the lunge and the beat (A3 7): "Knife swings lunge to
-close distance, impacts hold a short beat"
-(`cleanroom-brasscap-r2/REVIEW.md`, A3; media
-`brasscap-clean-room/docs/media/combat/knife-lunge-p.jpg`).
+- **The nine:** Odell, Ines, Brask, Voss, Pim, Wren, Tally Brock, Marlo
+  Venn and Ilse Marrow. Each gets a head of their own (skull, jaw, nose,
+  brow, age), a build of their own and one thing no one else wears or
+  carries. Odell is round-backed with a wind-creased face, Brask broad
+  and square-jawed in a captain's high collar, Pim small and quick,
+  Tally peering over ledger glasses.
+- **Finish the close-up.** Mouths close and sit level, eyes hold a small
+  light, Odell's rolled cuffs have no holes, and hands have fingers that
+  can hold a mug, a pencil or a spanner.
+- **Everyone else** shares at least five heads and three builds, and no
+  two alike stand side by side.
+- **They act what they say.** Each of the nine has a greeting, an offer,
+  a warning, a thank-you and one habit, and the pose changes when the
+  line does. Odell sorts work orders, lowers them to greet you and
+  points out the East Gate. Tally pencils in the nest count and turns
+  the ledger round to you. At the last hand-in Brask strikes the Titan
+  off the wanted sheet and hangs it on the trophy wall.
+- **Say less.** The choice to accept a job comes after two taps at most.
+- **Three rounds you can follow.** The town already has a lamplighter, a
+  porter and a clockwinder. Each gets a round of three stops or more
+  with something done by hand at each: Wim Sprocket lights the lanterns
+  at dusk, Dobbin Pike carries crates from the East Gate to the stalls,
+  and Tobias Crank tends the clock and the Mainspring.
+- **They notice.** When a supply drop crosses the sky, people in view
+  stop, look up and point. When the Titan falls, the square fills for
+  Rook's walk to Brask, hats up and the clock bell ringing. In rain they
+  pull hoods up or stand under the awnings.
 
-### B4. Brasswick on the clock
+*Check:* a black cut-out of each of the nine, hat off, is named rightly
+by someone shown the cast once, 8 of 9. Six stills of any one
+conversation show three clearly different poses with mouth, cuffs and
+hands intact. Stand in the market street at noon for 60 s: four people
+walking and one job finished. Set off a drop from the square: six heads
+turn within 3 s. Meeting Odell to an accepted job takes three taps.
 
-**Lifts:** A7 6 → 7 (also M1 and W12's human side, already 7 and 8).
+**Source:** Driftwood R3, best of all zones on A6 (9) and level best on
+A7 (7): "a cast you would know from a shadow" of six named people whose
+faces hold in close shots, and story talk that is acted, with a crown
+held overhead, a hug and a laugh over supper
+(`cleanroom-driftwood-r3/REVIEW.md`, A6 and A7; in its repo
+`docs/media/features/story-the-supper-p.jpg` and
+`docs/media/hud/talking-p.jpg`). Its open world is mostly idles, and no
+one caught the rounds it has, so the rounds come from Signal Dunes R2
+(A7 7): "walkers move between jobs", and travellers have routes and
+respond (`cleanroom-signal-dunes-r2/REVIEW.md`, A7). The room's own
+`docs/media/remaster/every-resident.jpg` shows the shared face.
 
-**Build:** The town works to the shift bell and notices what Rook
-does.
+### 4. Blows with the body behind them, and a bow held in two hands
 
-- **Routines.** At least twelve of the 38 residents keep a day of three
-  or more stops by the clock: shutters up and crates carried to market
-  in the morning, lunch on the rim of the Mainspring at midday, a
-  lamplighter walking the main street at dusk, a watchman at East Gate
-  and a few on benches and in doorways at night.
-- **Work at the post.** Odell checks a tally at the Mainspring and
-  walks back; Voss sets out a weapon at opening and puts it away at
-  dusk; Pim tinkers at the bench; Wren brushes Biscuit or forks hay.
-  Each has a work loop, a rest pose and a talk loop of their own. A
-  greeting pauses a route and it resumes after the talk. Anyone
-  holding a quest or wares for Rook can be used at every stop of the
-  routine, so the waypoint never chases them.
-- **Talk with the hands.** Over a six-line conversation each speaker
-  uses at least three gestures beyond head motion, picked by the line
-  (Odell points toward East Gate when he sends Rook there, Voss turns
-  a blade in his hands, Brask folds his arms). Accept is never more
-  than three taps away, with a tap that skips to the choice.
-- **The town reacts.** When a CRATEFALL freighter crosses, residents in
-  the square stop, look up and point within about 3 s. When the Titan
-  is down, Brasswick holds an end-of-shift party: bunting, the
-  clocktower bell, people round the Mainspring who cheer when Rook
-  walks in.
+**Lifts:** A3 6 → 7, part of P2 6 → 7.
 
-How to check: ten minutes of game clock watching the square logs at
-least twelve residents changing place; a day-to-night time-lapse shows
-the lamplighter's walk and the night posts. Odell and Voss are each
-used at both ends of their routines without waiting. A tap count from
-the first "!" to Accept with Odell is three or fewer. After a
-freighter appears, at least five residents in the square face it
-within 3 s. On the completion save, the party is in the square.
+**Build.** The elite finisher already has weight. Bring that down to the
+ordinary swing, starting with the Shop Blade and the Trainer Bow, the
+weapons a new player holds.
 
-**Source:** The outside bar; no zone reaches 7 on NPC animation: "A WoW
-or GW2 hub: NPCs on routines (open the shop, walk to the well, sit at
-night), an idle and a talk loop each, and a few ambient townsfolk who
-aren't quest givers" (CATALOGUE A7). Closest room, Brasscap R2 (A7 6):
-"Townsfolk walk, chat in poses and move about town on routines; Larkin
-and Fitch get readable turns and hand gestures", and its warning that
-a giver who walked off made the waypoint chase her
-(`cleanroom-brasscap-r2/REVIEW.md`, A7; media
-`brasscap-clean-room/docs/media/clips/main-street.mp4`). The tap count
-is the review's gap 7 ("about eight taps to Accept").
+- **Swings you can read as a shape.** The three light blows start from
+  three different sides, and each turns the hips and shoulders, not only
+  the arm. The heavy goes back behind the shoulder, holds for a breath,
+  comes over, stops for an instant on contact, and ends low. The spear
+  lunges a full stride.
+- **Two answers and a death for every family.** Each of the six machines
+  has a flinch for a light hit and a shove or stagger for a heavy, and
+  comes apart in its own way in about a second, before the usual burst
+  of planks. The mite folds and drops its lid, the pallet jack's tracks
+  run on without a hull, the drone spins into the ground, the welder
+  staggers round its own hose, the riveter sits down, the sentry folds a
+  leg and earths itself. When the Gatecrasher breaks, its drill drops
+  before the finisher lands.
+- **Less paint over the blow.** The flash sits at the point of contact
+  and is no bigger than the robot's head, the red wash stays at the
+  screen's edge, and numbers appear after the hit, off to the side.
+- **First person worth looking through.** Both hands are on the bow,
+  with real fingers, and an arrow is on the string. Drawing bends the
+  limbs and brings the string to the cheek; letting go snaps it. A held
+  bow covers no more than a quarter of a portrait screen, and the
+  crosshair closes as the draw fills. The crossbow and the rifle get the
+  same two hands, with a bolt or a round you see go in.
 
-### B5. Wear what you earn
+*Check:* the four sword blows, as outlines 200 pixels high at mid-swing,
+can be told apart. A strip of ten frames for each family shows two
+different reactions and its own death. In a filmed fight with three
+mites, numbers hidden, the moment of contact is visible on 8 hits of 10.
+In a portrait first-person still the arrow, the string and both hands
+can all be pointed to.
 
-**Lifts:** M5 6 → 7 (also A1, M6 and U8, already 7).
+**Source:** Driftwood R3, best on A3 (8) and level best on M9 (8):
+"wind-up, sweep, overhead slam into a crouch", with hit-stop, knockback
+and a break-and-finish beat, and "true first person with a fine harpoon
+model" (`cleanroom-driftwood-r3/REVIEW.md`, A3 and M9). For the amount,
+see `docs/media/clips/anchor-drop.mp4` and
+`docs/media/hud/aiming-the-harpoon-p.jpg` in its repo, beside this
+room's `docs/media/combat/bow-draw-p.jpg`, one flat limb down the left
+side. Its warning: flashes, big numbers and near foes can still hide the
+contact, which is why that has its own line here.
 
-**Build:** Rook's progress shows on Rook, and scrip is earned in steps.
+### 5. Scrip you have to choose with, and gear that shows
 
-- **Three outfit slots** in the character panel: plate (chest and
-  shoulders), boots and cell (the power pack on his back). Pim's plate,
-  boot and cell tiers become items in these slots with the stats they
-  have now. Each slot has three tiers (bands 1 and 2, bands 3 and 4,
-  bands 5 and 6), and each tier changes Rook's silhouette or colours
-  so it reads at 10 m in third person: canvas and leather, then
-  riveted plate, then navy and brass with a glowing cell. The red
-  scarf stays.
-- **Loot that is gear.** Each band's gate elite drops that band's
-  outfit piece the first time it is beaten; each named rare has a
-  chance at a fine variant with its own trim and one extra trait. Voss
-  sells the plain tier, locked by level, with price, level and stat
-  change shown before buying.
-- **Prices that climb.** From band 1 to band 6 the best piece costs
-  about fifty times more, and Voss's best item for each band is one of
-  a kind: once bought, it is gone from his counter.
-- **Course purses.** The first clear of each west course pays at most
-  half the price of band 1's best piece; repeats, medals and records
-  pay in cogs and looks (a scarf colour, a saddle blanket for Biscuit,
-  a trophy on the wall), not scrip.
+**Lifts:** M5 6 → 7. It also answers the main complaint under the core
+loop and Rook's model (both 7, held).
 
-How to check: on a fresh quest-first save, turning in First Day and
-selling its salvage buys the entry piece or the bow at level 2, not
-both. A fresh save that runs every west course before level 3 holds no
-more than about twice band 1's best price. At level 18, a bot that has
-bought one weapon and each tier as it came holds less than the price
-of one band-6 piece. Six portrait shots of Rook at 10 m, one per tier
-pair, that a viewer can tell apart. At level 10 the pack holds at
-least five items that are not salvage. The bought piece still shows
-after the save is reopened.
+**Build.** One good lap in the west pays 1,090 scrip at level 1, when a
+first upgrade costs 90 to 150 and some salvage. Prices are not the
+fault; the purses are.
 
-**Source:** Signal Dunes (M5 7, the only zone there): "rares drop fine
-items ...; shops have tiered weapons from 60 to 3375 marks gated by
-level ... with finite stock" (`cleanroom-signal-dunes/REVIEW.md`, M5;
-media `signal-dunes-clean-room/docs/media/hud/shop-p.jpg` and
-`hud/pack-p.jpg`). Brasscap R2 for gear that shows (A1 7): "Gear shows
-(a bowler and canvas duster with better gear; a higher-tier rider
-looks different)" (`cleanroom-brasscap-r2/REVIEW.md`, A1; media
-`brasscap-clean-room/docs/media/hud/character-p.jpg`). The room's own
-numbers: one course purse paid 1,090 scrip at level 1, and 13.8k sat
-unspent at level 18 (review M5).
+- **Courses pay in steps.** A first finish on a course, medals and all,
+  pays about two first upgrades, 300 scrip at most. Gold also gives
+  something scrip can't buy: a wrap for the grip, a badge on the coat, a
+  bell for the horse. Repeat laps pay pocket money.
+- **Every buy is a choice.** From level 2 to 18, a player who does the
+  main quest and one side activity a band can always afford one or two
+  of the next upgrades and never all of them. A good one takes about
+  half the purse, and its salvage comes from robots in that band.
+- **The forge shows.** Rook's blade changes shape at forge tiers 2, 4
+  and 6: a new edge, a brass spine, a lit seam down the middle. Spears,
+  bows and guns carry the same three marks.
+- **The plate shows.** Plate Lining goes from waist to chest to
+  shoulders and arms over its five tiers, and Servo Boots look like
+  servo boots, in play, in the character panel and in the ending.
+- **Things to find that aren't weapons.** Each of the six gate elites
+  drops one piece Rook wears (gloves, goggles, a belt, a lamp), with one
+  plain effect.
+- **Two town works to save for.** From level 12 and level 16 the
+  contract board offers a repair or a monument for the square, each
+  costing more than any single upgrade on sale at that level. Once paid
+  for, it stands there for good.
 
-## 3. Projected scores
+*Check:* log the purse at every level on a scripted run from 1 to 18
+with no boosts: it holds between half and twice the price of the
+cheapest next upgrade. A course-first and a quest-first start can each
+buy one upgrade by the first gate, not three. Seen from behind at play
+distance in portrait, a level-1 and a level-18 Rook differ in blade,
+plate and boots. At level 18 there is still something to save for.
 
-After the fix-first list and the five borrows. Rows now at 6 that the
-work answers move to 7; rows at 7 or more are held, even where a fix
-touches them (W7, M1, M4, P5), since each keeps other named faults or
-would need a fresh play to earn 8.
+**Source:** Driftwood R3 (M5 7, A1 8) for gear that shows and a purse
+with rivals: "boss drops grow your blade", seen at level 5, while
+weapons, charms, boat fittings and food compete
+(`cleanroom-driftwood-r3/REVIEW.md`, M2, M5, A1; in its repo
+`docs/media/hud/bag-p.jpg` and `shop-p.jpg`). It has no late sink (5,700
+coins left over) and the clothes never change, so the town works and the
+plate go past it. Mossgate R3 (M5 7) for the size of a price: one
+upgrade took 65 of 121 coins plus found material, "an upgrade worth
+buying" (`cleanroom-mossgate-r3/REVIEW.md`, M5).
 
-| Id  | Now | After | Why                                       |
-|-----|----:|------:|-------------------------------------------|
-| G4  |   6 |     7 | B2 framing and landmarks; fix 12          |
-| W10 |   6 |     7 | B2 roads, rails, slopes; fixes 7 to 9     |
-| M5  |   6 |     7 | B5 gear loot, stepped prices, purses      |
-| A3  |   6 |     7 | B3 chains, lunge, deaths, bow             |
-| A6  |   6 |     7 | B1 talk-camera faces, role lines; fix 5   |
-| A7  |   6 |     7 | B4 routines, work loops, gestures         |
-| U9  |   6 |     7 | Fixes 2, 3, 4, 6                          |
-| P2  |   6 |     7 | B1, B3's bow; fixes 5, 11                 |
-| P3  |   6 |     7 | B1 orbits, undersides, rock up close      |
-| P4  |   6 |     7 | B2 spring arm; fixes 7, 8                 |
+## Projected scores
 
-| Category | Now  | After |
-|----------|-----:|------:|
-| G        | 7.17 |  7.33 |
-| W        | 7.42 |  7.50 |
-| M        | 7.17 |  7.25 |
-| A        | 6.75 |  7.13 |
-| U        | 7.10 |  7.20 |
-| P        | 6.50 |  7.00 |
-| Overall  | 7.02 |  7.23 |
+| Row | Now | Then | Because of                               |
+|-----|----:|-----:|------------------------------------------|
+| G4  |   6 |    7 | borrows 1 and 2                          |
+| W10 |   6 |    7 | fixes 7 and 8, borrow 1                  |
+| M5  |   6 |    7 | borrow 5                                 |
+| A3  |   6 |    7 | borrow 4                                 |
+| A6  |   6 |    7 | borrow 3                                 |
+| A7  |   6 |    7 | borrow 3                                 |
+| U9  |   6 |    7 | fixes 2, 3, 4 and 6                      |
+| P2  |   6 |    7 | fix 5, borrows 2, 3 and 4                |
+| P3  |   6 |    7 | borrow 2                                 |
+| P4  |   6 |    7 | borrow 1, fix 7                          |
 
-Every category reaches 7. U3 (6) is the one row left under 7.
+| Category                |      Now | Projected |
+|-------------------------|---------:|----------:|
+| G Graphics              |     7.17 |      7.33 |
+| W Good zone and content |     7.42 |      7.50 |
+| M Good and fun MMO      |     7.17 |      7.25 |
+| A Well animated         |     6.75 |      7.13 |
+| U UI and HUD            |     7.10 |      7.20 |
+| P Polished, no slop     |     6.50 |      7.00 |
+| **Overall**             | **7.02** |  **7.23** |
 
-## 4. Not this round
+- **Polish has no slack.** It reaches 7.00 only if P2, P3 and P4 all
+  move; miss one and it is 6.83. P4 is the least sure, since no room has
+  scored 7 there.
+- **M9 stays at 7.** Borrows 1 and 4 answer all four faults the review
+  names, so an 8 is possible, but it is not counted.
+- **P5 stays at 7.** The rescue work may earn more; no one has replayed
+  it. **U3 stays at 6:** fix 6 ends overlaps, not the stacking in
+  fights.
+- U4 and P6 stay `?` until Jake plays on a phone.
 
-- **Early bite and early elites** (W1, M7, W4, W5, all 7 or more): a
-  fighting player takes almost no damage in band 1 and the Gatecrasher
-  fell in 24 s at level 3. The review's top gaps, left out only by the
-  rule against borrowing for rows at 7; fix 10 handles the trap half.
-- **HUD noise** (U3 6): tips, toasts and loot lines stack and three
-  timers can show as separate lines; one chip and one toast slot would
-  answer it. U is already 7.1.
-- **The supply drop's ending** (W11 8, G6 7): the crate just vanishes,
-  and a far-off drop keeps its line in the tracker.
-- **A fresh run to the Titan** (P7 7) and **dungeons played by a
-  person**: neither has been seen on this build.
-- **Phone:** U4 and P6 wait on a real phone; the Titan sample's 1.45 GB
-  heap is a risk, and a 74 px UI shift after a driver-made equip click
-  needs real thumbs to confirm.
-- **Loading screen's parts list** (U2 8), **night murk at 15 m** (G3
-  8), **weather that changes play** (M11 8), **chat that reads as
-  authored** (M1 7).
+## Not this round
+
+- **Message stacking in fights (U3):** tips, bounties, loot lines and
+  cooldown numbers pile up. Mossgate R3 (7) is the model next time.
+- **The supply crate just vanishes when opened (W11, G6).** Worth a
+  burst of planks and light, but both rows already score 7 or more.
+- **A quiet main road (W9):** grinding camps gives something new about
+  every 55 s, not every 20 to 40.
+- **More than kill counts in the main quest (W3).** Driftwood R3 (9) is
+  the model, but it is a round of its own.
+- **Night in the open fields (G3):** look again after the exposure work
+  before touching it.
+- **Con colours on nameplates (M2)** were not seen, and the first camps
+  all use the same small mite (W4).
+- **New sky, bounce light or water work.** The last graphics round tried
+  the first two and took them out again.
+- **Not yet played by anyone:** the two field dungeons end to end, one
+  unbroken run from level 1 to the Titan, and any of it on an iPhone.
 
 ## Where the drafts differed
 
-The drafts agreed on the rows to lift (G4, W10, P4, M5, A3, A6, A7,
-P2, P3) and on most fixes. They split the work differently.
+**Fixes**
 
-- **Bow and faces.** Codex joined the first-person bow with three
-  workshop faces in one borrow (A3, A6, P2) and gave the quarry its own
-  (P3). Opus put faces, rock and back sides together (A6, P2, P3) and
-  the bow with melee chains and deaths (A3). Kept Opus's split: it
-  keeps all of Rook's combat motion in one borrow and all close-up
-  finish in another, and the A3 row needs more than the bow (the
-  review names a small swing and generic deaths). Codex's quarry,
-  boardwalk-underside and Slagworks detail and its low view went into
-  B1; its hit-and-miss-with-numbers-hidden check into B3.
-- **How many faces and residents.** Opus asked for twelve talk-camera
-  faces and twelve residents on routines; Codex three of each. Kept six
-  faces (the Brasswick speakers players meet most; the outpost clerks
-  can follow) and twelve residents, since the outside bar for A7 is a
-  living hub and three movers would not read as one.
-- **Economy size.** Opus had four slots by four tiers plus Titan gear;
-  Codex three fittings in one track. Kept visible slot gear, cut to
-  three slots by three tiers, and took Codex's wallet checks (First
-  Day buys one of two things; purse at most half the entry price; the
-  piece survives a reload).
-- **Roads.** Codex's borrow 1 was mostly route legibility (landmarks at
-  forks, rails on drops); Opus's was the spring-arm camera. Joined:
-  the camera is the core, with Codex's four routes as the W10 part.
-- **Camera clipping** was a Codex fix-first item; it is B2's core
-  here, so it is not repeated as a fix.
-- **Fixes only Opus had:** "click" on touch, the loose slab at spawn
-  and the re-check of old stalls (kept; U1, P1 and P5 notes back them),
-  and the summit-bell cut (kept as fix 12; Codex had it inside its
-  borrow).
-- **Fixes only Codex had:** Odell's cuffs (kept, joined into fix 5)
-  and the stray supply-drop guard (kept, joined into the leash rule of
-  fix 10; the W11 note backs it).
-- **Dropped:** Codex's check that the HUD returns after a phone-panel
-  equip. The review saw the 74 px shift only after a driver-made click
-  and says it was not shown with real thumbs, so it waits for the
-  phone (Not this round).
-- **Projection.** Opus raised M1, A1 and P5 to 8; Codex held them.
-  Held them here: each is already 7, and 8 needs a fresh play. That
-  gives 7.23 overall (Opus 7.30, Codex 7.23).
+- **Both had ten of them:** the Lock-up, the scope job, the
+  Gatecrasher's gate, the log bars, Odell's plate, overlaps, the Rock
+  and the stable, the 85 health, the first camps and the "Test course"
+  label. The review supports each. The label turned out wider than one
+  sign: every west yard is announced with it.
+- **First camps.** Codex fixed only the chain of alerts and left the
+  elites for later. Opus also asked for bite. Kept both, because the
+  review puts them first and second among its gaps. Opus's targets are
+  eased: 30 s standing still, not 40, and 15 to 30 % for a camp, not 25
+  to 40, since one attacker at a time can't meet the harder pair
+  together.
+- **Memory in the Titan's hall and the loose slab** (Opus only): kept.
+  The review records both. The 700 MB target became "half of today's",
+  since no one has measured what is reachable.
+- **Camera occlusion as a fix** (Codex only): moved whole into borrow 1,
+  the summit bell included.
+- **Equipping a bow shifts the panel** (Codex only): dropped. The review
+  saw it from a scripted click and not with real thumbs.
+
+**Borrows**
+
+- **1, P4 and W10 from the outside bar in both.** Opus wrote the camera,
+  Codex the roads. Joined: the review's faults are half and half.
+  Codex's painted marker before each blind turn became a sightline,
+  since signs are already a strength.
+- **2, both, from Driftwood R3.** Opus redresses all six walls; Codex
+  dresses three stretches. Kept Opus's reach, because P3 is judged on
+  every spot a player sees, and took Codex's near edge, landmark and far
+  ridge, its work under the Rock, and its use of Driftwood's G4.
+- **3, both, from Driftwood R3.** Opus wanted ten faces, a working town
+  and reactions; Codex three faces with two gestures each. Three faces
+  leave out what A7 is marked down for: no rounds and no reaction. Kept
+  Opus's reach at nine named people, with Codex's gestures for Odell,
+  Tally and Brask. The rounds go to townsfolk the room already has.
+- **4, both, from Driftwood R3.** Codex did the first blade, the first
+  bow, the mite and the Gatecrasher; Opus all weapons and families. Kept
+  Opus's reach and Codex's order. Three reactions a family became two.
+- **5, M5 in both.** Codex borrowed Mossgate R3's mixed price, but this
+  room's upgrades already cost scrip and salvage, so only the size of
+  that price is kept, with its course-first and quest-first check.
+  Opus's visible gear is kept, since the review asks for it. Its eight
+  wearables became six, its counter try-on is cut, and its three town
+  repairs are two with no fixed price: the 13,800 purse came from a
+  boosted save, so an ordinary one has to be measured first.
+
+**Scores.** Opus projected 7.25 with M9 at 8; Codex 7.23 with M9 held.
+Held here, for the reason above.
 
 ```json
 {"room": "Cratefall", "slug": "cratefall", "author": "merged",
  "review_sha": "f565b754b7a8",
- "fix_first": ["Lock-up gate stays shut at 4/3",
-               "Scope lookout blocks the bow swap it asks for",
-               "Gatecrasher north/south gate conflict",
-               "Quest-log objective bars read empty",
-               "Odell's marker over a bench and holes at his cuffs",
-               "Banners over panels and faces; waypoint over tracker",
-               "No way back from under the Rock boardwalk",
-               "Snags at the stable corner and shop fronts",
-               "Unexplained 85 HP loss riding to Plumb Heights",
-               "Pull chains across camps and a stray drop guard",
-               "TEST COURSE, loose slab, click on touch",
-               "Summit-bell cut opens on a sign's back",
-               "Re-check old vault and dock stalls"],
- "borrows": [{"title": "Close-ups and back sides made to the wide-shot bar",
-              "criteria": ["A6", "P3", "P2"],
-              "source": "Brasscap R2, Sky Reach, outside"},
-             {"title": "A camera that keeps the way and the fight in frame",
-              "criteria": ["P4", "G4", "W10"],
-              "source": "outside (Wind Waker, PS5 spring arm, BotW)"},
-             {"title": "Weight in Rook's hands",
-              "criteria": ["A3"],
-              "source": "Driftwood (clean room), Brasscap R2"},
-             {"title": "Brasswick on the clock",
-              "criteria": ["A7"],
-              "source": "outside (WoW/GW2 hub), Brasscap R2"},
-             {"title": "Wear what you earn",
-              "criteria": ["M5"],
-              "source": "Signal Dunes, Brasscap R2"}],
+ "fix_first": [
+  "Lock-up Puzzle counts 4 of 3 and stays shut",
+  "Scope lookouts block the weapon swap they ask for",
+  "Two gate directions for the Gatecrasher",
+  "Quest-log bars never fill",
+  "Odell's nameplate floats over a bench",
+  "Banners and labels cover panels, faces and the tracker",
+  "The Rock switchback and the stable corner trap you",
+  "85 health lost on a ride with no cause shown",
+  "First camps trap the slow and cost the rest nothing",
+  "Leftovers: Test course label, loose slab in the plaza",
+  "Memory in the Titan's hall"],
+ "borrows": [
+  {"title": "A clear lens on a clear road",
+   "criteria": ["P4", "W10", "G4"],
+   "source": "outside"},
+  {"title": "Six walls, and a landmark over each",
+   "criteria": ["P3", "G4", "P2"],
+   "source": "Driftwood R3, Signal Dunes R2"},
+  {"title": "Nine people you would know by their shadow, and a town at work",
+   "criteria": ["A6", "A7", "P2"],
+   "source": "Driftwood R3, Signal Dunes R2"},
+  {"title": "Blows with the body behind them, and a bow held in two hands",
+   "criteria": ["A3", "P2"],
+   "source": "Driftwood R3"},
+  {"title": "Scrip you have to choose with, and gear that shows",
+   "criteria": ["M5"],
+   "source": "Driftwood R3, Mossgate R3"}],
  "projected": {"G": 7.33, "W": 7.5, "M": 7.25, "A": 7.13, "U": 7.2,
                "P": 7.0}}
 ```

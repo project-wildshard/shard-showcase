@@ -67,3 +67,18 @@ V1 review would describe a game that is gone.
 
 The two older scores links belong to another Claude login and can't be
 updated from this one, so the page has a new link.
+
+## Eight borrow files
+
+Driftwood's BORROW-R3 is new, and seven rooms got theirs rewritten
+against the new catalogue, each by two blind writers and a merger.
+Driftwood V3 is now a source in every one. The mergers projected lower than
+the writers: they wouldn't count physics or "built well" at 7, because
+no room has got there.
+
+Three calls worth remembering. Nalati keeps the third-person saddle
+bow, because the room's V2 plan says to take the miss. Whale Song's
+missing whale went back into Driftwood's list by hand: the review never
+saw it, but the media lane did and the code agrees. And ten wide phone
+views shot from the iPhone fix (`4cd62f8b`) look the same as the
+library, so nothing was re-shot.

@@ -1,332 +1,278 @@
-# Pine Hollow — Round 2 brief
+# Round-2 brief: Pine Hollow
 
-> Written by: codex
-> **State:** draft, 2026-12-04.
+> Codex · 2026-12-22 · Round 2 refresh
 
-V2 review SHA `035c546319348579e0e05c5d80d17a75182313fe`.
-Reviewed overall **6.42/10**.
+Reviewed at `035c546319348579e0e05c5d80d17a75182313fe` . Merged score
+**6.42** , seventh of nine clean rooms. The catalogue now includes
+Driftwood R3 at 7.56, first of nine. Pine Hollow still has its December
+4 review scores.
 
-| G | W | M | A | U | P |
+| P Polish | A Animation | U UI/HUD | G Graphics | M MMO | W Zone/content |
 |---:|---:|---:|---:|---:|---:|
-| 6.83 | 7.00 | 6.92 | 5.88 | 6.40 | 5.50 |
+| **5.50** | **5.88** | **6.40** | 6.83 | 6.92 | 7.00 |
 
-Below 7, weakest first, are P (polish), A (animation and detail),
-U (UI and HUD), G (graphics) and M (MMO play).
+Polish, animation and UI are the weakest categories, in that order.
 
 ## Fix first
 
-Make these repairs before adding features. Every scored criterion
-was above 2. Several ordinary play actions still stall or misfire.
+**Landed since review.** `7fe9870` and `c819ab9` add automatic terrain
+recovery and Journey → Unstuck, harden Continue and other placements,
+and correct the old bridge's obstructed respawn. Keep that recovery. The
+review's southbound deck drop and named bank approaches still need clean
+traversal.
 
-- **Free the title and aim controls.** Closing title Settings on
-  desktop captures the cursor and blocks New Journey. Close Settings
-  twice, click New Journey directly and reach the South Track. In
-  play, open and dismiss a panel with a ranged weapon drawn. The
-  first right-click in play should toggle aim, and the second should
-  lower the sights.
-- **Agree on the current wave.** Reed Turn and Barrow Sawmill can
-  show Wave 2 in the tracker while the toast announces Wave 1.
-  Complete both Reed Turn waves and all four at the sawmill. The
-  count starts at 1 in both places, advances once when the next wave
-  starts, and clears when the event ends. At Reed Turn, also let the
-  timer expire and check that the crossing receives the replacement
-  wolves.
-- **Unstick the bridge and banks.** The southbound bridge shoulder
-  can drop the hunter into the river against the abutment. Castor
-  Wood and Amber Shore can leave the hunter running in place. Walk
-  the bridge in both directions along its centre and inside both
-  edges, then enter the river deliberately on both sides and swim
-  to a usable exit. From three headings on each bank, walk up the
-  marked grade with ordinary forward input. The feet should agree
-  with the motion. Repeat movement under attack in the late Hush,
-  where the level-15 hunter once stopped responding for seconds.
-  Check that any intended stagger or root has a readable tell and
-  that ordinary movement resumes when it ends.
-- **Let the gate-hall camp spawn.** A hunter inside the 20 m camp
-  radius can keep the 26 m spawn exclusion active and leave "Clear
-  the crawlers 0/5" stranded. Enter Brakkenhold's gate hall on the
-  story step and stay at the centre. Engage and clear all five
-  crawlers without having to retreat from the hall. Repeat after
-  leaving and re-entering during the step. The count should match
-  actual kills and the step should advance once.
-- **Give talk and hand-in their own prompts.** The archive bench
-  can take Caelith's interaction, and the lodge crowd or an event's
-  Join prompt can take Maren's. At the archive, approach Caelith
-  with the moonwell step active and interact once with him named in
-  the prompt. Turn toward the bench and open crafting separately.
-  At the lodge, accept and hand in with Maren while a nearby event
-  is joinable. The named action should fire on the first press with
-  keyboard or touch, and the event should still be joinable on its
-  own prompt.
-- **Show Willem's recovery after the rescue.** At Tanner's Camp,
-  Willem talks as if his leg is mending before Aldo sends you. Visit
-  before accepting, during the rescue and after reporting it. Each
-  visit should match the current state, and reloading before and
-  after the rescue should preserve the appropriate dialogue.
-- **Keep supplies when selling junk.** Bess's Sell All can take
-  the tonics a hunter is relying on. Make the bulk action "Sell
-  junk" and show its contents and total before confirmation. With
-  pelts, tonics and a draught in the bag, sell the pelts in bulk,
-  verify the purse and supply counts, then deliberately sell one
-  tonic and buy it back. Repeat in portrait and on desktop.
-- **Replace the stand-ins on the played route.** The Wounded Carter
-  has a red box for a wagon. Give him a visible injured pose, a
-  hitched horse and a timber cart with wheels and an axle. At the
-  Great Forge, replace the red cube with a working hearth and
-  readable firebox. Give the thane's table a supported stone or
-  timber form and Glimmerdeep's crystals varied fractures and
-  surfaces that catch the mine light. Walk around the escort and
-  forge at normal play distance, escort the cart to its existing
-  destination, and inspect the table and crystals from two sides.
-- **Clear the two blocked sights.** Holt's Lever Rifle and the
-  Thunderbore put solid blocks over the target. Give both shaped
-  sight pictures and reduce the portrait stock and gloves so a
-  weak point stays visible. For each gun, draw, aim, shoot and
-  reload or recharge as appropriate in both touch orientations and
-  on desktop. Hold on a small target through the aim transition,
-  then check that the impact and the target's reaction are visible
-  as the weapon settles. Check that the pistol clears the desktop
-  weapon bar too.
-- **Keep threats and controls visible.** When the Reed Turn smoke
-  reaches the ground it can mask the approach. Keep the high plume
-  and thin its foot. At the Crown, keep the King's green attack
-  local to its danger area so the hunter can still read the next
-  tell and escape lane. Keep open cards clear of the landscape
-  stick and give the waypoint and combat HP space. Trigger the
-  herald, stack a reward with a quest update in combat, and dodge
-  through a Crown phase in both touch orientations. The route,
-  threat and relevant input should remain visible and usable.
-- **Stop overlapping attacks and accidental legend pulls.** Hounds
-  start their attacks together, Hush packs dogpile the hunter, and
-  the Amber Hart can join Old Greybark. Allow one simultaneous attack
-  in Stillwater and two elsewhere, including event reinforcements and
-  the King's summons. Keep the two legends out of each other's
-  engagement areas. Test a hound pack and a Hush pack for the limit,
-  fight each legend alone and walk the path between them with neither
-  boss bar activating.
-- **Check prompts and feedback at first use.** Touch players see
-  keyboard instructions, some bag controls have no accessible name,
-  and the dodge cue is silent. On a fresh touch start, check the
-  first walk, shot and reload against the actual controls. On desktop,
-  check a keyboard user can identify the bag actions. Dodge twice in
-  quick succession and check each successful dodge gives one audible
-  cue at its start.
+No scored criterion was 0–2. Clear these player-facing failures before
+the five borrows.
 
-Done when those checks pass and a fresh level-1 save walks the story
-to "The Heartpine Wakes", with ordinary movement and prompt presses
-through the Ashcloak palisade, Glimmerdeep ledge, Silverbough heart
-tree and the sap descent. Check one death and respawn along the way.
+- **Bridge, banks and signed routes.** Keep the southbound bridge lane
+  on the deck and give the river a walkable exit clear of the abutment.
+  Give the Castor Wood and Amber Shore approaches a clear footing line
+  and route the opening waypoint along the signed road to the lodge.
+  Walk both edges of the deck in both directions, swim out from the
+  abutment, and follow both bank approaches without a sideways jump,
+  forced relocation or stalled stride.
+- **Camera through solid scenery.** At the bridge foot, forest banks,
+  canopy rail and Crown rim, draw the camera in before a solid fills the
+  frame and fade foreground foliage before it hides the hunter or a
+  target. Walk and turn through a full circle at each spot in portrait
+  and landscape without the lens entering a solid or a pale slab
+  covering the player.
+- **Gate-hall spawns.** The camp's 20 m radius and 26 m spawn exclusion
+  can leave the objective at 0/5. Put five reachable crawlers in play
+  from the centre as well as from the doorway, with room to react to the
+  first one. Clear all five from a fresh approach on each route without
+  stepping out to trigger a spawn. The next story step must open on the
+  fifth kill.
+- **Talk and hand-in prompts.** Let the player select Caelith beside the
+  archive bench and Maren on the crowded porch with an event running.
+  Interact once with each talk prompt and advance the quest. The bench
+  and Join remain separately selectable.
+- **Wave numbering.** Have the Reed Turn and Barrow Sawmill tracker and
+  toast use the same current wave. Check both displays on every wave,
+  including first spawn and the last wave, and verify the tracker clears
+  on success or timeout.
+- **Title and desktop pointer.** Close Settings on the title and click
+  New Journey directly. In play, close a panel and check that the first
+  right-click toggles aim and the next click lowers the weapon.
+- **Willem's story state.** Speak to him before taking Aldo's lead,
+  during the rescue and after it. His recovery line plays only after the
+  rescue.
+- **Bulk selling and bag controls.** Sell all junk with a pelt and a
+  tonic in the bag. The pelt sells and appears in Buy Back, and the
+  tonic count stays put. Give bag controls readable accessible labels
+  and check that a keyboard user can identify and activate each focused
+  control.
+- **Attack pileups.** In the opening wolf-and-boar overlap, a Hush pack
+  and the Amber Hart and Old Greybark encounter, cap simultaneous
+  committed attacks at two, including boss adds. Give each legend its
+  own readable engagement boundary. Check that the second legend stays
+  out of the first fight, every imminent off-screen hit has a
+  directional warning, and the hunter can move as soon as a visible
+  stagger ends.
+- **Input hints and the dodge cue.** The loading tip and first-use
+  prompts must tell touch players which control to tap and desktop
+  players which key or button to use. Dodge once in each layout and hear
+  one cue when the move starts.
+- **Visible stand-ins.** Give the Wounded Carter a recognisable wheeled
+  wagon, a horse and a visible carter. Replace the Great Forge's red
+  cube with a forge part with a readable purpose. Give the lever rifle
+  and Thunderbore finished iron sights, distinct profiles and working
+  hands. Walk around the wagon and forge, then aim, fire and reload both
+  weapons in each layout. The target and the next shot's sight picture
+  must stay legible.
 
-## Five borrows, ranked
+## Five borrows
 
-### 1. Give each attacker its turn
+### 1. Finish the world at walking distance
 
-**Expected** M7 6 → 7, A5 6 → 7.
+**Lift:** P1 5 → 7, P2 5 → 7, P3 5 → 7, G4 6 → 7, G6 6 → 7.
 
-**Build**
+**Build.** Finish the ordinary approaches and reverse views in all three
+realms. At the bridge, give the fallen log intact bark and the underside
+credible supports. In Brakkenhold, give the market vault and outer
+stalls readable structure above lantern height, dress one deep gallery
+through to its far end, and give the thane's table a worked stone edge
+and Glimmerdeep's crystals fractured faces with mineral texture. Against
+the canopy sky, finish the undersides of the Whisper Lift landing and
+the Crown's far limbs. Use a lit stall, deck lantern or break in the
+trunks to draw the eye toward the next walkable opening. At the Reed
+Turn, keep smoke readable from 100 m and thin it near the ground so the
+crossing stays visible. On the Crown, put the King's warning light along
+the roots and ground it threatens.
 
-In Stillwater, one attacker may commit to a damaging move at a time.
-Everywhere else, cap committed threats at two per hunter, counting
-the wind-up through the last damaging part of the move and including
-the King and his adds. Nearby enemies can stalk, reposition or recover
-while they wait. Count across adjacent packs so luring two packs
-together still gives the same limit. Break pursuit back at each pack's
-home ground to keep a retreat usable.
+Check a walking approach and a full turn at the bridge foot, market
+hall, deep gallery, lift landing and Crown rim. Include a look up from
+below the canopy and a look back from the high deck. From normal play
+distance those views should hold up without smeared bark, flat glow
+across the lens or lit props floating in a black void. Shoot one
+uninterrupted 10-second portrait take each through the Reed Turn and
+across a Crown attack.
 
-Give the wolf lunge, Ashridge hound rush, Hush stalker strike and
-King's root sweep distinct body tells followed by a recovery the
-hunter can shoot into. When a damaging move starts outside the view,
-show an edge cue on the side it comes from for at least 0.5 s before
-impact. Keep it visible with sights raised. Plant animal feet when
-they back off on slopes.
+**Source.** Driftwood R3 leads G4, G6 and P1 and shares the best P2 and
+P3. The port holds up through a full turn, and the view off the cable
+and from the water shows finished undersides. Its distant tower and near
+rails guide the eye, and foam marks the tide line in the world. Take the
+coverage and how effects mark a physical edge.
+[Driftwood R3 finish review](../../cleanroom-driftwood-r3/REVIEW.md)
 
-Check a Stillwater pack at level 1, two converging packs at Ashridge,
-the Hush stalkers and a Crown phase with adds. Log the peak number of
-committed threats in each fight. Turn away before a wind-up and verify
-the cue gives the correct side at least 0.5 s before impact. Check one
-tell, dodge and return shot per fight in portrait.
+### 2. Make the first hunt teach the Crown fight
 
-**Source**
+**Lift:** A3 6 → 8, A4 6 → 7, A5 6 → 7, W1 6 → 7, M6 6 → 7, M7 6 → 7.
 
-Cratefall R3 uses one opening camp attacker and at most two outdoor
-attackers, with directional edge warnings and distinct wind-up poses.
-Its merge observed one peak attacker at level 1. The queue still
-killed an idle player who had pulled several camps. The numbers come
-from the M7 play check, with the telegraph shape in the current media
-for `showcase-zone-clean-room` at `17710a1`,
-`docs/media/combat/README.md`, “A telegraph: red means leave”.
-[Cratefall R3 review, M7 and A5](../../cleanroom-cratefall-r3/REVIEW.md)
+**Build.** Give Maren's four wolves two dry clearings on the signed
+trail. Use a crouch and weight shift before the lunge. A wounded wolf
+can retreat to the edge of its clearing and face the hunter again. Keep
+enough room to read the wind-up and fire before it can reset. Put the
+root clue at the end of that route so the first rifle fight leads
+directly to Maren's revolver. Have one weak-spot shot change the
+exchange visibly, with a flinch, exposed recovery and a brief impact
+beat that leaves aim responsive. Give bark, hide and metal distinct
+impact reads. Check the Lodge Rifle, lever rifle and Thunderbore for
+distinct recoil, reload and recovery silhouettes from first person, with
+impact and death readable through the shot.
 
-### 2. Make the next stretch of trail readable
+Carry that timing into the late fights. Give Duskmantle articulated
+wings with a distinct bank and dive, give the Amber Hart a clear chest
+and leg silhouette, and build the Hollow King from layered living bark
+with branching antlers. Show three different readable tells for the
+King's charge, stomp and root sweep before their markers, then give each
+a punish window. In a fresh 15-minute walk, find one fight by minute
+three and turn in the first hunt for the revolver by minute eight. In
+the Hush and on the Crown, have a player call the attack from the motion
+before reading its marker, dodge it and land a shot during the recovery.
 
-**Expected** W10 5 → 7, M8 6 → 7, G4 6 → 7, P3 5 → 6,
-P4 5 → 7. These gains include the bridge and bank repairs above.
+**Source.** Driftwood R3 led W1, M6, A3 and A5, and tied for M7 and A4.
+One lane turned in the first quest in five minutes. The first session
+paid off in a boss or an event and a weapon upgrade. Wind-ups show in
+the body before the ground tell, and hit-stop, knockback and a distinct
+recovery make timed attacks pay. The eight-second portrait sword-fight
+clip shows how much feedback a short exchange can carry.
+[Driftwood R3 combat review](../../cleanroom-driftwood-r3/REVIEW.md)
 
-**Build**
+### 3. Give the hunter and lodge cast faces, gear and gestures
 
-Dress and test five existing approaches. Use the lodge eaves from
-South Track, a bridge-end lantern on the river path, the high-water
-trail through Castor Wood and Amber Shore, the lit threshold into
-the Brakkenhold gate hall, and the rail and landing at the Whisper
-Lift into Silverbough. At each fork, make the next landmark visible
-before the turn. Lead the waypoint along the safe route to the correct
-deck, tunnel or bank. Use timber rails or rooted barriers wherever
-the waymarked path runs beside a drop, with obvious exits at deliberate
-water entries. Use packed duff, exposed roots and stone where the
-camera can see the river edges close up.
+**Lift:** A1 6 → 7, A2 6 → 7, A6 5 → 7, A7 6 → 7.
 
-As the hunter turns near trunks, walls and porch posts, draw the
-camera in before the lens intersects a solid. Keep nearby boughs and
-stippled fronds from filling the image. Walk all five approaches in
-portrait with one full turn at each junction or landing. Check the
-next bearing at every fork, one clear swim exit on either side of the
-bridge and one horse ride along the bank route. The track should keep
-forward motion and the turn should keep the hunter and a usable lane
-in view.
+**Build.** Refine the hunter's face, fingers and boots at dialogue
+distance, and let two equipped charms show on the cloak or belt. At the
+lodge, make Maren, Aldo and Bess identifiable by outfit silhouette and
+face. Give each a short action suited to the work already going on in
+the yard. Let Maren inspect the root and then look back up at the hunter
+during hand-in, and have the nearest worker turn toward an active fight
+and step clear. Give the hunter planted stops and slope turns and
+separate the vault from the climb.
 
-**Source**
+At the lodge, hide nameplates and identify all three characters by
+outline, then watch each at talk distance and see their job action
+within 30 seconds. Play the root hand-in in portrait and check that
+prop, hands and face stay visible for both beats. On a bank, film a
+start, stop, turn and vault in one unbroken play take, with the feet
+settling where the body stops.
 
-Outside bar. The catalogue's W10 asks for visible landmarks, edges
-that hold and a clear waymarked path. G4 asks for ordinary road angles
-that hold through a full turn. P4 calls for a camera that pulls in at
-rock and paths that stay clear underfoot.
-[Catalogue, W10, G4 and P4](../../CATALOGUE.md)
+**Source.** Driftwood R3 is the clear A6 leader and shares the best A1,
+A2 and A7. Its hero visibly carries changing equipment and his ordinary
+starts and stops flow. Keeper Fitch holds up in a close talk shot, and
+the crown scene gets a story beat across with face, hands and a held
+prop. Borrow that amount of acting for one existing hand-in and the
+silhouette differences for the three characters a fresh player meets.
+[Driftwood R3 animation review](../../cleanroom-driftwood-r3/REVIEW.md)
 
-### 3. Pay off Amber in the Tracks in five minutes
+### 4. Give the Hunters' Horn a badge and the fight room to breathe
 
-**Expected** W1 6 → 7, M6 6 → 7.
+**Lift:** U3 5 → 7, U5 5 → 7, U10 6 → 7, U11 6 → 7.
 
-**Build**
+**Build.** In phone travel, put the next step in one small chip beneath
+the map. Let an event take over that slot while joined and return it
+when the event ends. Put Horn messages behind a single unread badge and
+keep replies and marked leads in the opened Horn. Give rewards and
+progress one line in one toast slot for 2.5 seconds, combine duplicate
+notices and hold large quest cards until the fight clears. Show health
+in combat. Let first-use prompts fade when the player performs the
+action and keep the instructions available in Help. Keep stick and
+action anchors fixed within each orientation, up to seven thumb buttons
+in a fight, with one large primary and other targets at least 44 pt.
 
-Keep Maren's briefing and the wolves dissolving into amber light.
-From the porch, mark one dry glade on a short trail within sight of
-the lodge approach. Lay one readable set of amber tracks into it.
-Put the four quest wolves in two pairs on either side of the glade;
-leave enough clear ground for the hunter to dodge and for the waiting
-wolf to circle. A wounded wolf can break line of sight briefly and
-reappear within the glade while the hunter stays within the hunt.
-After the fourth kill, expose the root sample in view and point the
-hunter back up the dry trail. Give the current XP and Marshal's Six
-on the return. Let the hunter try one cylinder on a practice stump
-by the lodge before Aldo points them onward.
+On desktop give the ranger a keyed weapon and utility hotbar with ammo
+and cooldown, a target frame with level and health, an XP strip and an
+edge chat window with Horn and combat tabs. Bag and journal open as
+windows. Check travel, drawn combat, an event wave and a hand-in with
+unread Horn messages and a reward arriving together at 402 × 874, 874 ×
+402 and 1440 × 900. The centre stays clear of panels, the stick,
+waypoint and health stay clear of one another, and the Horn never covers
+play until opened. Repeat the first actions after Continue and check
+that their tips stay dismissed.
 
-Time two fresh portrait starts from first movement, with ordinary
-aiming and no shortcuts. Reach Maren by 1:30, see the first attack by
-2:30, and turn in the root and receive the revolver by 5:00. In each
-run, wound one wolf and let it retreat. It should remain possible to
-finish the same exchange from dry ground. In a 15-minute sample, the
-new gun should have a clear use in the next hunt.
+**Source.** Mossgate R3 leads U3 at 7. Its travel view fades health and
+the large tracker and lets an event take over the next-step slot.
+Driftwood R3 shares the U5 lead at 8 and scores 7 on U10 and U11. Its
+desktop hotbar has key labels and cooldowns, plus a target frame, XP and
+small chat. On phone chat is an icon and badge, and hints show at the
+moment of use. Use the catalogue's outside bar for touch reach and
+overlap.
+[Mossgate R3 review, U3](../../cleanroom-mossgate-r3/REVIEW.md) ·
+[Driftwood R3 HUD review](../../cleanroom-driftwood-r3/REVIEW.md)
 
-**Source**
+### 5. Make the lodge horse read at every gait
 
-Cratefall R3 chains one legible first job, five foes and a quick
-hand-in that gives a level and funds a different weapon. Codex reached
-the range with the new weapon inside five minutes. Its current media
-shows the handoff in a seven-second opening and the single counted job
-on the quest panel (`showcase-zone-clean-room` at `17710a1`,
-`docs/media/clips/README.md` and `docs/media/hud/README.md`).
-[Cratefall R3 review, W1 and M6](../../cleanroom-cratefall-r3/REVIEW.md)
+**Lift:** A8 6 → 7, M8 6 → 7.
 
-### 4. Let the hunter open the Horn
+**Build.** Give the lodge horse a shaped shoulder and neck, a bay winter
+coat and a worn leather bridle and saddle that hold up at mounting
+distance. Show a planted walk for the paddock, a clear trot on the road
+and a gallop with a longer stride, lower rider posture and distinct
+footfall timing. Give the owl by the lodge a perched pose and two
+deliberate wingbeats as it leaves. Let the horse come to an open spot
+beside the road on a whistle and give enough room at the paddock gate to
+turn or dismount.
 
-**Expected** U3 5 → 7, U10 6 → 7, U11 6 → 7.
+Whistle from 20 m on the road and board within eight seconds. Walk a
+tight turn by the paddock, trot out and sustain a gallop for eight
+seconds on the first long straight. From a portrait side view identify
+all three gaits from the footfalls and rider pose. Dismount on the open
+shoulder with footing, and trigger the owl's departure from its perch
+once in normal play.
 
-**Build**
-
-Make the Hunters' Horn an icon with an unread badge. Open reports,
-replies and lead marking from that icon. Put the tracked objective in
-one short chip under the minimap. Let an active happening use that
-chip for its current wave and time left, then restore the story step.
-Use a single edge toast slot for 2.5 s at a time. Combine repeats from
-one kill and keep the full result available in the journal. Hold
-large quest cards until the hunter is out of combat. Show HP in combat
-and keep the aim, fire and reload buttons in their usual places.
-
-Show walk, draw, aim, fire and reload hints once each, in the current
-input's terms. Check a fresh save and a reload in portrait, landscape
-and desktop. Over two minutes with Horn traffic, accept a quest, join
-a defense and finish a wave and a contract together. The unread badge
-should advance with the Horn closed, lead marking should still work,
-and the single chip and toast should leave the stick and sightline
-clear. Repeat the actions and check that the first-use hints stay seen.
-
-**Source**
-
-Outside bar. Jake's U3 rulings call for one activity chip, one toast
-for 2.5 s, combat-only HP and chat behind a badge. The catalogue also
-credits Cratefall R3 for its badged chat with quick replies and six
-first-use tips at the action that needs them.
-[Catalogue, U3](../../CATALOGUE.md)
-[Cratefall R3, U10 and U11](../../cleanroom-cratefall-r3/REVIEW.md)
-
-### 5. Let the lodge crew read by face and work
-
-**Expected** A6 5 → 7, A7 6 → 7.
-
-**Build**
-
-Make Maren, Aldo and Bess recognisable by their outline at 10 m and
-by their face and hands in the talk camera. Give Maren a rain-dark
-warden's cloak with a braided shoulder cord, Aldo a short split coat
-with a roll of trail notes, and Bess sleeves rolled for sorting stock
-and a bandolier of pouches. Give each a different face shape, stance,
-working idle and two talk beats keyed to the line. Maren checks the
-trail from the porch, Aldo updates the board, and Bess carries stock
-from a shelf and sets it on her counter. Let two existing background
-workers do a woodlot or stable task so the activity extends past
-the quest givers. When danger reaches the yard, pause the work and
-have the crew look toward the threat or step under cover, then return
-to their stations. Keep quest and shop access reliable when work ends.
-
-At the first arrival and on a return after a hunt, hide nameplates
-and identify all three roles at 10 m. Get one close conversation with
-each and see two distinct gestures across that conversation. Watch long
-enough to see a full work cycle and both background tasks, then bring a
-fight to the yard and check one threat reaction and a clean return to
-the available hand-in and shop.
-
-**Source**
-
-Brasscap R2 gives three named roles distinct faces, silhouettes and
-work clothes. The close-ups carry their eyes and brows as well as
-their gear. See A6 and the talk and shop frames in
-`brasscap-clean-room` at `55cc218`, `docs/media/hud/README.md`.
-For A7, the catalogue's outside hub bar supplies a work route and
-separate idle and talk loops, with ambient workers as well as givers.
-[Brasscap R2 review, A6](../../cleanroom-brasscap-r2/REVIEW.md)
-[Catalogue, A7](../../CATALOGUE.md)
+**Source.** Nalati R2 ties Driftwood R3 at A8, and its mount is a better
+reference for weight on four feet. Its horses have three readable gaits
+and a rider who folds forward into the gallop. The media shows one
+eight-second gallop and the review times a 30 m whistle approach at
+about four seconds. Borrow the gait contrast, tack finish and a short
+mounted route.
+[Nalati R2 review, M8 and A8](../../cleanroom-nalati-r2/REVIEW.md)
 
 ## Projected scores
 
-Estimates after the repairs and all five borrows. Each changed
-criterion is listed once. U4 and P6 remain unmeasured and are excluded.
-The overall uses the six unrounded category means.
+These are estimates from the merged review scores after the fix-first
+work and all five borrows pass their checks. Scores already at 7 or
+above carry forward. U4 and P6 stay **?** pending play on a real iPhone
+in both orientations. Check touch reach and overlap, and record frame
+time and heap over a 20-minute run that includes the lodge, market and a
+fight.
 
-| Category | Criterion changes | Reviewed → projected |
+| Category | Changed criteria | Projected |
 |---|---|---:|
-| G | G4 6 → 7, G6 6 → 7 | 6.83 → **7.17** |
-| W | W1 6 → 7, W10 5 → 7 | 7.00 → **7.25** |
-| M | M6 6 → 7, M7 6 → 7, M8 6 → 7 | 6.92 → **7.17** |
-| A | A2 6 → 7, A3 6 → 7, A5 6 → 7, A6 5 → 7, A7 6 → 7 | 5.88 → **6.63** |
-| U | U3 5 → 7, U10 6 → 7, U11 6 → 7 | 6.40 → **6.80** |
-| P | P1 5 → 7, P2 5 → 6, P3 5 → 6, P4 5 → 7, P5 6 → 7 | 5.50 → **6.67** |
-| **Overall** | | 6.42 → **6.95** |
+| P | P1 5 → 7, P2 5 → 7, P3 5 → 7, P4 5 → 7, P5 6 → 7 | 42/6 = **7.00** |
+| A | A1 6 → 7, A2 6 → 7, A3 6 → 8, A4 6 → 7, A5 6 → 7, A6 5 → 7, A7 6 → 7, A8 6 → 7 | 57/8 = **7.13** |
+| U | U3 5 → 7, U5 5 → 7, U10 6 → 7, U11 6 → 7 | 70/10 = **7.00** |
+| G | G4 6 → 7, G6 6 → 7 | 43/6 = **7.17** |
+| M | M6 6 → 7, M7 6 → 7, M8 6 → 7 | 86/12 = **7.17** |
+| W | W1 6 → 7, W10 5 → 7 | 87/12 = **7.25** |
+| **Overall** | Mean of the six category averages before rounding | **7.12** |
 
-The fix-first checks account for the effects, stride, sight and
-stability gains. The stand-in replacements and trail finish account
-for the P1 and P2 gains.
+The P4 and W10 gains depend on clean walking and camera clearance,
+following the catalogue's outside bar. The P5 gain depends on clearing
+the title, camp and hand-in blockers in a fresh run and checking
+Continue and death/retry. The horse and bank fixes together earn M8. M11
+stays at 6.
 
 ## Not this round
 
-- Remodel the Hollow King, Duskmantle and the Amber Hart and give
-  fliers articulated wingbeats.
-- Add an ambush to the Carter escort and give other wave events
-  distinct win conditions.
-- Add desktop target and party frames and a buff row.
-- Add dusk and night, new routes on revisits and a late silver sink.
-- Rebalance the full bounty ladder and mark out-of-band offers.
-- Refine the hunter's outfit, the horse and the deep gallery lighting.
-- Score touch feel and frame rate on an iPhone.
+- A day/night cycle and routes that change on a return visit.
+- A late silver sink, wider gear progression and level colours across
+  the bounty board.
+- New conditions for wave events or an ambush for the Carter's escort.
+- Changing the boss checkpoint attrition rule or adding another mount or
+  race.
 
 ```json
 {
@@ -335,48 +281,19 @@ for the P1 and P2 gains.
   "author": "codex",
   "review_sha": "035c546319348579e0e05c5d80d17a75182313fe",
   "fix_first": [
-    "Free the title and aim controls",
-    "Agree on the current wave",
-    "Unstick the bridge and banks",
-    "Let the gate-hall camp spawn",
-    "Give talk and hand-in their own prompts",
-    "Show Willem's recovery after the rescue",
-    "Keep supplies when selling junk",
-    "Replace the stand-ins on the played route",
-    "Clear the two blocked sights",
-    "Keep threats and controls visible",
-    "Stop overlapping attacks and accidental legend pulls",
-    "Check prompts and feedback at first use"
+    "Bridge, banks and signed routes", "Camera through solid scenery",
+    "Gate-hall spawns", "Talk and hand-in prompts", "Wave numbering",
+    "Title and desktop pointer", "Willem's story state",
+    "Bulk selling and bag controls", "Attack pileups",
+    "Input hints and the dodge cue", "Visible stand-ins"
   ],
   "borrows": [
-    {
-      "title": "Give each attacker its turn",
-      "criteria": ["M7", "A5"],
-      "source": "Cratefall R3"
-    },
-    {
-      "title": "Make the next stretch of trail readable",
-      "criteria": ["W10", "M8", "G4", "P3", "P4"],
-      "source": "outside"
-    },
-    {
-      "title": "Pay off Amber in the Tracks in five minutes",
-      "criteria": ["W1", "M6"],
-      "source": "Cratefall R3"
-    },
-    {
-      "title": "Let the hunter open the Horn",
-      "criteria": ["U3", "U10", "U11"],
-      "source": "outside"
-    },
-    {
-      "title": "Let the lodge crew read by face and work",
-      "criteria": ["A6", "A7"],
-      "source": "Brasscap R2"
-    }
+    {"title": "Finish the world at walking distance", "criteria": ["P1", "P2", "P3", "G4", "G6"], "source": "Driftwood R3"},
+    {"title": "Make the first hunt teach the Crown fight", "criteria": ["A3", "A4", "A5", "W1", "M6", "M7"], "source": "Driftwood R3"},
+    {"title": "Give the hunter and lodge cast faces, gear and gestures", "criteria": ["A1", "A2", "A6", "A7"], "source": "Driftwood R3"},
+    {"title": "Give the Hunters' Horn a badge and the fight room to breathe", "criteria": ["U3", "U5", "U10", "U11"], "source": "Mossgate R3"},
+    {"title": "Make the lodge horse read at every gait", "criteria": ["A8", "M8"], "source": "Nalati R2"}
   ],
-  "projected": {
-    "G": 7.17, "W": 7.25, "M": 7.17, "A": 6.63, "U": 6.80, "P": 6.67
-  }
+  "projected": {"G": 7.17, "W": 7.25, "M": 7.17, "A": 7.13, "U": 7.00, "P": 7.00}
 }
 ```

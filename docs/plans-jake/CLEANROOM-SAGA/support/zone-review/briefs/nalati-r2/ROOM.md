@@ -1,59 +1,55 @@
 # Round 2: Nalati
 
-Nalati scores 6.26 of 10 (evidence in `docs/REVIEW-R2.md`). Aim: 7
-in every category. Weakest: polish (5.83), UI and HUD (6.00),
-animation (6.00). Keep the sixteen-chapter ride, the horse work and
-the painterly steppe.
+Scored 6.26 (evidence in `docs/REVIEW-R2.md`). Aim: 6.9. Weakest: polish
+5.83, animation 6.00, UI 6.00. Keep the horse, Khan, light and easy
+riding. Riding memory must not grow.
 
 ## Fix first (confirm each is still broken)
 
-1. Mount near Marat opens his talk; the rider's actions need a fixed
-   slot. Check: 10 of 10 presses mount.
-2. Farewell first on every talk card. Check: first option never starts
-   a ride.
-3. Taken on the run stalls at night. Check: 12 tries, day, night and
-   slope, all pass.
-4. Saddle bow goes first person, bow in hands; aim toggles by
-   default. Check: drawn in 0.3 s.
-5. Camera enters rock and spray (Veil, Guardian). Check: zero lens
-   entries.
-6. Wedges on the Coiling Dragon cliff and east edge. Check: no
-   Unstuck.
-7. Barrow chasm: edge tell, fall at most 10 %. Check: edge reads from
-   10 m.
-8. Marks cover the strike button. Check: none in landscape fights.
-9. Minimap shows the surface underground. Check: shows the room.
-10. Patrols break the two-attacker cap. Check: never three.
-11. Opening: face Marat, mare stands, named tracker lines, corral beat.
-    Check: mounted by 1:00.
+1. Start facing Marat, mare beside him. Mounted within 45 s.
+2. Mount, Get down, Pitch outrank talk and races. 60/60 presses.
+3. Farewell first; races ask. No accidental starts.
+4. "Taken on the run": he arrives cantering. 20/20 whistles.
+5. Camera in rock or spray (Veil, Guardian). Zero frames.
+6. Riders held: Coiling Dragon, Sky Meadow east, Lotus rise. Never over
+   2 s.
+7. Barrow chasm: visible edge; falls cost no health.
+8. Nothing covers the strike button in landscape.
+9. The barrow gets its own small map.
+10. Saddle bow in hands, not on back; swings visibly meet foes; desktop
+    aim toggles.
+11. Fleeing wolves keep wounds, stop within 25 m. Hunt under 90 s.
+12. Every tracker line names a findable place.
+13. Rain never hides the Storm Walker; the Khan's chase explains itself.
+14. One unbroken ride, level 1 to ending.
 
 ## Borrow
 
-**Fights with teeth.** One attacker below level 4, two above; ground
-marks that read in grass, rain and night; a three-draught flask
-healing 35 %; level colours; an upgrade worth buying. Done when a
-careless rider dies in band and a careful one doesn't.
-
-**Finished stone.** Layered cliffs in four kinds, a laid-stone barrow,
-a real forge, steppe markers, not light columns. Done when a six-way
-turn at ten places shows no box rock.
-
-**A quiet HUD.** A clear middle, one toast, one prompt, a minimap
-that stays, a full desktop bar, a happening seen from 150 m, named
-loading stages. Done when no box overlaps in any moment.
-
-**Blows on a body.** Hit-stop, weapons that commit differently, two
-hit poses and a death per family, stagger, planted starts and turns.
-Done when each family's clip shows its reactions.
-
-**The Long Ear.** A badged talk channel with six replies, ten named
-riders on routes, a stall that trades in two taps. Done when 15
-minutes meets five riders.
+1. **Finished stone, clear lens.** Three layered rock types, three
+   distinct barrow rooms, a real forge, lance-and-ribbon gates replacing
+   light columns, a camera that never enters stone. Done: 24 full
+   turns show no bare blocks or clipping.
+2. **Blows that land, foes that bite.** Contact pauses, flinches,
+   family finishers, grass flattening before strikes, two attackers at
+   most, drinks mending half. Done: from level 3, an even pair costs
+   careless riders 40–60% health, careful ones under 20%.
+3. **Quiet screen, voice on the wind.** One step line, one news line, a
+   permanent small map, chat behind one icon with six replies, one-tap
+   trade. Done: no overlapping text in the flock fight; 12 different
+   chat lines in 15 minutes.
+4. **People known by their shadow.** Ten bodies and faces, acted talk,
+   three played scenes, a working camp day. Done: ten outlines named; in
+   60 s, six people do four jobs.
+5. **A blade that grows.** Rising wolf levels, danger colours, gold and
+   grey givers, Boar Spear paid by pelts, four sabre reforgings. Done:
+   spear used within 15 minutes; fights give half the experience.
 
 ## Not this round
 
-New faces, enemy silhouettes, day length, story pacing, race gold.
+First-person saddle archery, difficulty settings, loading screen, kokpar
+tuning.
 
 ## Projected
 
-G 6.83, W 7.33, M 7.00, A 6.63, U 7.10, P 6.67; overall 6.93.
+Graphics 6.83, world 7.25, MMO 6.92, animation 7.00, UI 6.80, polish
+6.83. Overall 6.94.

@@ -1,342 +1,351 @@
-# Brasscap, round 2
+# Round-2 brief: Brasscap Mesa
 
-> Written by: codex
-> **State:** draft, 2026-12-03.
-
-Brasscap Mesa was reviewed at
-`55cc2189f87db6da5b45f922bcb9060b8368cd9a`.
-Overall **6.82/10**. G 7.00, W 7.42, M 6.83, A 6.62, U 6.70, P 6.33.
-The four categories below 7, from lowest up, are polish (P),
-animation (A), UI (U) and MMO play (M).
+- **Author** codex · 2026-12-22
+- **Review SHA** `55cc2189f87db6da5b45f922bcb9060b8368cd9a`
+- **Reviewed scores** 6.82 overall (tied fifth of nine clean rooms).
+  Graphics 7.00, world and content 7.42, MMO 6.83, animation 6.62, UI
+  6.70, polish 6.33.
+- **Weakest first** Polish 6.33, animation 6.62, UI 6.70, MMO 6.83.
+- **Refresh** Brasscap’s scores still come from its R2 review. Driftwood
+  R3 now leads the nine rooms at 7.56 and was the first comparison for
+  each borrow.
 
 ## Fix first
 
-The lowest measured criterion scored 5. Clear these failures before
-adding features.
+The review has no criterion at 0–2.
 
-1. **Keep the field camera clear.** Turn against the Stage Road tent,
-   the bank porch and Perdition's shack corners. The view can enter
-   scenery or hide an attacker behind the drifter. Check a full turn
-   at each spot and a knife fight beside the shacks on phone and
-   desktop. The lens stays outside solids and keeps the engaged foe
-   readable when there is a clear fight line.
-2. **Clear snags and guard the mission edge.** Porch edges catch boots,
-   the Longrope fence stops a gallop, the Pruitt bottle start sends
-   players over a fence, and the Lazy K bank offers no clear way back.
-   The north lip outside the Deacon's door is one blind roll from a
-   lethal drop. Walk and ride the marked approaches where appropriate,
-   reach the bottle post through an open gate, turn back from the
-   ranch bank, and roll north from the door into a rail or safe ground.
-   Walk out the Mother Lode's partly blocked back door as well.
-3. **Make happening fights readable.** Three or four foes hit at once
-   at Stranded Stage, a neighbouring camp swallows the Wanted Man,
-   and Perdition wyrms erupt under shacks. Reproduce all three. The
-   stage has at most two simultaneous attackers, the wanted target
-   stays identifiable through the camp pull, and every eruption starts
-   on open ground with a visible tell and room to dodge. The attack
-   count includes shots already in flight. The crowd warning at
-   Perdition should cease once its cause is fixed.
-4. **Give the Deacon a fair opening.** A shooter on the nave floor has
-   no usable shot at the first boss. Give him a tell and a repeatable
-   opening visible from marked floor cover, with a safe way for a melee
-   player to close. At levels 6 and 8, fight from the intended entrance
-   with ordinary gear. Both styles should land damage in the opening
-   and finish the fight without leaving the intended arena.
-5. **Hold the train roof and show the next strike.** During the Queen
-   fight, glare and railing can hide the tell from the tail car; two
-   falls in an assisted fight have an unclear cause. From the tail car,
-   read the next exposed attack in first person. Ride both portals and
-   the trestle. Walk, swing and roll on a roof without losing contact.
-   Check intentional jumps and death separately, and verify return from
-   the hitching post lets the player retry the fight.
-6. **Finish Rosa's and Wen's steps in one session.** Rosa's reward and
-   Wen's first offer each stalled an assisted campaign until reload.
-   Reproduce both from their preceding objectives and advance to the
-   next tracked step without reloading. Repeat Rosa's hand-in with
-   full bags, make room, then claim once. Check that the offered
-   reward and next objective survive an interrupted conversation.
-7. **Show the next hunt and the payable daily.** The coyote marker
-   lands between packs, two counters compete for each kill, and the
-   level-4 gate hides a claim behind an empty-board line. Start fresh,
-   clear the first pack and follow the marker to the second. Show one
-   tracked count in the field while the journal retains both totals.
-   At level 3 after chapter two, the board shows the payable item
-   immediately, and the gate points to it so a claim can open the
-   next chapter when it takes the player to level 4.
-8. **Hold the talk shot.** Fitch can vanish from the close-up, Wen's
-   cage blocks it, the drifter can stand inside Hester, and steering
-   can spin the lens mid-dialogue. Open each conversation from normal
-   interaction range and from both sides. Leave a gap between bodies.
-   Keep the speaker visible in a wider shot if the close-up is blocked.
-   Move the stick during the line, then dismiss and verify control.
-9. **Make every shop tap count.** On the phone the sell stepper can
-   ignore taps, the slide-in sheet eats a tap, and the buy label can
-   report insufficient funds after a successful purchase. Open an
-   item and tap during the slide, sell two pelts from a larger stack,
-   and buy a tonic with enough for another. Check selected quantity,
-   wallet and bag after each confirmation.
-10. **Put prompts and help where they work.** With a gun drawn near an
-    interactable object, reload covers its prompt. Touch also inherits
-    keyboard hints, and fast travel assumes the rider owns a horse.
-    The drawn revolvers also splay off the aim mark. In both phone
-    layouts, tap interact and reload independently in the same scene
-    and check at the gallery that the revolvers align with the aim
-    mark and stay clear of the controls.
-    Start on touch, switch input and return to touch. The next
-    first-use hint names the visible action. Travel before acquiring
-    a horse and check the confirmation matches the trip.
-11. **Check pickups, map text and repeat deaths.** The chest by the
-    western coyotes gave nothing on the first try in combat. Opening
-    it should award once or show why it is unavailable. At the map's
-    portrait edge, select a tracked objective and read its full label.
-    Die twice from a fresh run. Both deaths should give a clear cue and
-    both wakes should restore control, with quest and bag state intact.
-12. **Recover from bad starts.** Starting a fresh development copy
-    without prepared world data currently hangs on loading. Prepare
-    the world or give the developer an actionable stop before the
-    loading screen. Reject a requested test start inside the Pump
-    House rock or put the drifter on verified ground. A normal New
-    Game still reaches Main Street.
+**Already addressed since the review**
+
+- `9cdeecd` and `524b204` added automatic recovery from buried, wedged
+  and below-world positions, a pause-menu Unstuck action, and safe save
+  and ride-exit placement. They cover the endless-fall failure mode and
+  fix embedded placements at the Brasscap Halt deck and the top of a
+  mine ladder. Initial test-spawn validation is tracked below.
+- `1cf6dd7` fixed walkers settling inside rock overhangs or sliding into
+  the next rock face. `56b7058` lets a wyrm move again after reburrowing
+  under a low shelf. The remaining Perdition fix is the emergence site
+  and its warning.
+- `0826da9` and `2452ece` improved the Queen’s surface and framing for
+  the trailer. The roof fight in normal play still needs its own checks.
+
+1. **Keep the live lens clear.** The tent wall by the stage road, the
+   bank porch and the Perdition shacks swallow the third-person camera.
+   Pull the camera in before it crosses solid scenery and ease it back
+   when the gap opens. Give the player a clear shoulder angle in melee
+   while preserving look control. Sweep a full turn at all three spots,
+   then fight a coyote and a Perdition pack in portrait and desktop. The
+   camera stays outside surfaces and a visible attack stays readable.
+   Draw, aim and holster on foot and mounted. The guns line up with the
+   aim point and clear the touch controls. Holstering gives the player
+   back the same heading.
+2. **Make the marked routes safe to travel.** The Longrope approach
+   fence stops the horse, the Pruitt bottle post is easy to reach only
+   by jumping the yard fence, and the east ranch bank gives no visible
+   way back onto the route. Give each a readable passage and allow
+   glancing contact to slide along the boundary. Rail the mission
+   forecourt where a normal dodge can send the player over the rim. Mark
+   higher-level turnoffs on the rim and at Coach Bridge before aggro
+   range, with a visible place to turn back. Walk and ride the marked
+   approaches from both sides without Unstuck. A level-3 rider can read
+   the warning and turn back before a higher-band pack joins. Ordinary
+   dodges on the marked forecourt route stay on the butte.
+3. **Make group and burrow attacks readable.** At Stranded Stage, three
+   to four attackers landed hits at once. The Wanted Man disappeared
+   among a neighbouring camp, and a dust wyrm could erupt under a
+   Perdition building with no usable tell. Share the two-attacker limit
+   across the event and nearby camp, counting foes whose attacks can
+   currently hit. Keep the Wanted Man identifiable and show the
+   direction of an off-screen attack before impact. Wyrms must find open
+   emergence points, show dust on the actual strike area and give at
+   least 0.7 s before it can hurt. Repeat both events with the nearby
+   camp alerted and bait three eruptions from Perdition doorways. Verify
+   the attacker count, warning lead time and clear emergence points.
+   Check the same crowd limit on Boiler Bess’s approach, where the
+   room’s shooter went down under crew fire. Ordinary crowding in
+   Perdition should stop flooding diagnostics.
+4. **Give the Deacon a fair firing window.** From the nave, a shooter
+   can spend the fight aiming at an unreachable target in the tower.
+   Give him a clearly signalled opening where shots from the nave
+   connect and moving between cover keeps the player in the fight. Beat
+   him at levels 6–8 with normal gear using aim and movement, with
+   visible damage in the first cycle. Check that a second attempt is
+   possible after a death.
+5. **Let the campaign continue in one session.** The assisted run
+   stopped at Rosa’s reward and at Wen’s first offer. On a naturally
+   earned save, take Rosa’s reward once, see the next objective take
+   over and accept Wen’s offer when eligible, all in one session. Check
+   that a full-bag hand-in proceeds once a slot is freed. Check the full
+   chain from a fresh level-1 run through the Queen’s hand-in and
+   closing roll, including an ordinary death and wake with quest and bag
+   state intact.
+6. **Point the first hunts and the level-4 gate somewhere useful.** The
+   opening marker lands between packs and one kill competes with another
+   counter. Point at a live pack until it is exhausted, then point at
+   the next one. Keep one active count in the tracker and show other
+   credited work in the journal. After chapter two on a level-3 save,
+   the tracker leads to the board and its first view shows the available
+   paid daily. Turn it in, reach level 4 and get the next story offer
+   without hunting for a hidden board item.
+7. **Put the right person in the talk shot.** Fitch’s normal-range
+   close-up shows empty street, Wen’s cage can block the view, the
+   drifter can stand inside Hester, and steering can spin the dialogue
+   camera. Start a conversation with each from both sides at normal
+   range. Keep the speaker in frame or use a clear wider angle, keep
+   both bodies apart and keep steering from moving the lens during
+   dialogue. Each conversation must also dismiss and return look
+   control.
+8. **Make every phone interaction respond.** The prompt sits under
+   Reload in both layouts. At the shop, the sell stepper and a tap
+   during the slide can be lost, and the price button can report
+   insufficient funds after buying. With a gun drawn, tap the interact
+   prompt and Reload independently in portrait and landscape. Open a
+   shop item and tap at the first visible opportunity, sell two from a
+   stack of three, and verify the new count, balance and price state. In
+   the first coyote fight, Fitch’s talk and hitching travel on foot,
+   check that hints and prompts name actions the device and character
+   can actually take. At the western coyote chest, one valid tap must
+   deliver loot once. If a fight bars opening it, show the reason on
+   that tap.
+9. **Check the Queen’s roof and train recovery in play.** Two assisted
+   attempts logged falls and re-seated the drifter. Replay a
+   tunnel-to-trestle circuit without the re-seat. Walk and roll on the
+   roof without falling, keep the Queen’s called attack readable from
+   the tail car and verify that a deliberate jump is the only normal
+   movement that leaves the roof. After a death the player must be able
+   to find and reboard the next train by ordinary play.
+10. **Give invalid test starts and missing world data a clear exit.**
+    Starting from an unprepared local copy stalls at loading. Verify the
+    ordinary local launch either prepares the world or gives a clear
+    action to prepare and retry. Reject the under-Pump House test spawn
+    before placing the drifter, or start them on safe ground. The first
+    controllable frame should already be safe.
 
 ## Five borrows
 
-### 1. Roads you can read at a gallop
+### 1. Break up and frame three travelled views
 
-**Lift.** W10 6 → 7, P4 6 → 7 after Fix first, G4 6 → 7.
+**Expected lift** P3 6 → 7, G4 6 → 7.
 
-**Build.** Carry the clear camera and smooth riding line along three
-routes. Use the town road to Pruitt's gate, the Longrope approach to
-the Lazy K lane, and the Coach Bridge approach to the Boot Hill fork.
-At every fork show a destination ahead in the world: a windpump,
-pennants on a bridge head, or the mission bell tower. Mark the higher
-band at the rim and at the Coach Bridge approach before a player
-crosses into aggro range. Give each warning a turnout wide enough
-for a horse to turn back. Angle fence ends and porch edges to guide
-glancing contact along the route. Keep lethal drops behind rails or
-rock where they border the road.
+**Build**
 
-**Check.** Walk each route out and back from a fresh save without a
-waypoint. The next landmark is visible at every fork. A level-1
-drifter can read each danger marker and use its turnout without
-drawing the higher pack. Repeat on horseback once a mount is
-available. Brush the road edges and turn the camera at each
-approach with zero hard snags or scenery cuts.
+Dress three short existing approaches, one on each layer. On the high
+rim, run a broken shelf and irregular groups of scrub and sandstone out
+toward a stepped mesa silhouette. On the Perdition road, use the last
+bend and boardwalk posts to frame the town and the railroad below. At
+the Mother Lode approach, let rails and timbers lead to an opening lit
+by silver veins. Dress the backs and underside visible from the landing.
+Keep the gold sunset and the different light underground.
 
-**Source.** Outside. The catalogue's Wind Waker framing and edge bar
-puts a landmark in the road view and a safe edge beside it. The
-Breath of the Wild physics bar keeps the camera outside rock and lets
-traversal continue past grazing contact.
-[Catalogue, W10, G4 and P4](../../CATALOGUE.md).
+Walk each approach in play for 10 seconds in portrait and landscape with
+the normal camera. At the bend or landing, the destination or a landmark
+showing the way should read without a label. Stop for a full turn at all
+three spots and check the reverse view walking back. Look for dressed
+backs and undersides, distinct silhouettes in daylight, and continuous
+backdrops through the turn.
 
-### 2. One warning, one answer
+**Source**
 
-**Lift.** M7 6 → 7.
+Driftwood R3 leads composition at 7 and shares the lead for 360° polish
+at 7. Landmarks stay visible through a traversal shot, and backs and
+undersides seen from moving routes are dressed. Its media shows the
+scale in an 8-second zipline with a landmark ahead and an 8-second
+ascent past finished undersides.
+[Driftwood R3 review](../../cleanroom-driftwood-r3/REVIEW.md) ·
+`docs/media/clips/README.md`, “Down the Twin Palms zipline” and “Up a
+riser, back into the sea”.
 
-**Build.** Give the first coyote packs one attacking foe at a time.
-Elsewhere in ordinary fights, let two attack while the rest circle
-or move to cover. Carry that limit across joined camps and events,
-including delayed shots and eruptions. Give a shooter picking a lane
-a visible aim tell and put the bearing at the edge of the screen
-when the shooter is out of view. Use two named encounters to teach
-different answers. Lariat Lou's rope wind-up gives time to sidestep
-and close while he reels it in. At a Perdition rare's open-air
-eruption, the moving dust seam gives time to step clear, then the
-exposed flank gives a knife or gun a short opening.
+### 2. Make the mare and the Silver Queen move with weight
 
-**Check.** Record the first hunt, the Stranded Stage, the Wanted Man
-with a camp pulled, and both named fights. Count at most one
-committed attacker at a time in the hunt and two in the group fights.
-In each named fight, with sound off, read the tell, avoid the blow,
-then land a counter in a visible window of about two seconds. Repeat
-with a gun and a blade. A player who misses the tell should feel the
-hit and get another chance to learn it.
+**Expected lift** A8 6 → 8.
 
-**Source.** Cratefall R3 measured one attacker at level 1 and an
-outdoor cap of two. Ground shapes and an edge arc signal attacks.
-Each featured foe has a tell, an answer and a brief opening, such
-as the ram with a 2.2-second counter.
-[Cratefall R3, M7](../../cleanroom-cratefall-r3/REVIEW.md).
-Media at `17710a1`, `docs/media/combat/elites/big-pallet.jpg`.
+**Build**
 
-### 3. The evening shift
+Give the mare three distinct rhythms for walk, trot and gallop. Blend a
+slow turn and a stop through planted steps. Put the drifter low in the
+saddle at full speed, let the reins and saddlebags follow the motion,
+and give the mare a defined brow, mane and tack that hold up at hitching
+distance. For the Silver Queen, replace the square-looking joints with
+overlapping silver plates. On the rise, turn and dive, let the head
+lead, then carry the motion through body and tail. Do this in the
+encounter seen from the roof.
 
-**Lift.** M1 6 → 7, M11 6 → 7, A7 6 → 7.
+Take a ten-second pass from the saddle yard onto the rough rim in the
+normal chase view. A viewer with the HUD hidden can distinguish all
+three gaits, see hoof plants on the turn and see the horse and rider
+settle at the stop. In a ten-second roof pass that includes her rise and
+turn, the Queen’s near joints keep a continuous silhouette and the tail
+follows the bend after the head. Check both sides of the train and both
+phone orientations.
 
-**Build.** Give the depot a two-shift clock within the long sunset.
-The station bell changes the shift about every six minutes, and a
-station notice shows when it will ring. On the first shift a rail
-hand checks the trestle while a wrangler brushes a horse at the
-livery. On the relief shift they walk to the depot and hitching rail
-and take up different work. Give each a work gesture and a distinct
-greeting that mentions what they actually did. Put two existing
-drifters on their own rounds. One rides to the trestle at the bell and
-the other spars with an outlaw away from quest targets. A drifter
-reports the live dust front or a cleared stretch in Talk and answers
-one quick reply. A dust front sends the rail hand to shelter and back
-out when it clears.
+**Source**
 
-The station notice gives three reasons to come back. Show when the
-board contract refreshes, the player's Rim Run best to beat, and the
-Old Thunder lead after the Silver Queen hand-in.
+Signal Dunes R2 ties Driftwood at 8 for mounts and creatures. Its
+example covers both halves of the job in normal movement: three gaits on
+a saddled land mount and a long plated creature whose breach and rolling
+body read separately. The media shows an 8-second acceleration to gallop
+and a 9-second creature traversal.
+[Signal Dunes R2 review](../../cleanroom-signal-dunes-r2/REVIEW.md) ·
+`docs/media/clips/README.md`, “A camel at the gallop” and “Riding the
+Singer”.
 
-**Check.** Let one bell pass without taking a quest. Follow both
-workers to their new posts, see a drifter pursuing their own goal,
-and get a different Talk line as conditions change. Cross a daily
-reset with the same save, claim the fresh contract once, record a
-new course time, and follow the endgame lead through its first step
-on a completion save.
+### 3. Give Main Street and the stage road people with work to do
 
-**Source.** Cratefall R3 uses a world clock with a shift change about
-eleven minutes in, named adventurers who show up and answer, and
-multiple return loops. The outside A7 bar adds role-specific work,
-idle and talk routines.
-[Cratefall R3, M1 and M11](../../cleanroom-cratefall-r3/REVIEW.md),
-[Catalogue, A7](../../CATALOGUE.md). Media at `17710a1`,
-`docs/media/features/adventurers-p.jpg` and
-`docs/media/clips/night-shift.mp4`.
+**Expected lift** A7 6 → 7, M1 6 → 7.
 
-### 4. One chip, one toast
+**Build**
 
-**Lift.** U3 5 → 7. U4 stays pending a device check.
+Act two beats in conversations already on the route. Have Larkin look
+down and mark the quarry on a wanted notice during the first job. Have
+Fitch check the action on the borrowed gun and set it down during the
+lesson. Give two named riders short jobs between the livery, telegraph
+line and stage road. One returns with news from the road. The other
+calls out the Stranded Stage when nearby and visibly helps with that
+fight, then rides on. Let the two riders greet the drifter in their own
+words.
 
-**Build.** Put one chip beneath the minimap. It shows the tracked job
-on the road and gives the place to an active happening's timer and
-distance. Keep the job in the journal and put it back when the
-happening clears. Show one short toast for 2.5 seconds and keep chat
-behind its badge. Health is visible in combat and fades afterward,
-including when the gun stays drawn. Give each orientation fixed,
-safe-area thumb slots. Keep the fire position when aiming or riding,
-use one fire control, and let a context slot offer the useful action
-for the stance. Put seldom-used actions in the weapon or item menu.
+Stand on Main Street for two minutes and see both riders pass and at
+least one stop to do its work. See both conversation gestures on the
+lines they belong to, then arrive during Stranded Stage and watch one
+rider call it out, join and leave when the timer resolves. The encounter
+can also run and resolve while the drifter stays away.
 
-**Check.** In portrait and landscape, including a short phone layout,
-walk Main Street, talk, mount, draw and reload, fight in a timed
-happening, and disengage with the gun out. The same action keeps
-its thumb position within each orientation. Count at most seven
-fight buttons, with secondary
-targets at least 44 pt and the landscape primary about 18% of screen
-height. The central 30–70% of width and 22–75% of height stays clear
-of panels and buttons. The event timer stays legible when a loot
-toast arrives and the interaction prompt remains tappable.
+**Source**
 
-**Source.** Outside. Jake's phone HUD bar sets one activity chip,
-one 2.5-second toast, combat-only health and fixed thumb slots.
-Genshin and Where Winds Meet set the quiet-at-rest example.
-[Catalogue, U3 and U4](../../CATALOGUE.md).
+Driftwood R3 shares the top score of 7 for both rows. Its eight named
+adventurers travel, fight and react in chat, and important dialogue uses
+gestures tied to the scene. The 9-second throne clip puts a specific
+two-handed action on the story beat, and the M1 notes record the
+adventurers in play.
+[Driftwood R3 review](../../cleanroom-driftwood-r3/REVIEW.md) ·
+`docs/media/clips/README.md`, “Somebody is on the Throne”.
 
-### 5. Weight on boots and hooves
+### 4. Give the fight HUD one objective and fixed thumb positions
 
-**Lift.** A2 6 → 7, A8 6 → 7.
+**Expected lift** U3 5 → 7, U5 6 → 7. Check both phone layouts without
+assigning a U4 score.
 
-**Build.** Give the drifter planted steps for a start, a stop and a
-sharp turn, with the duster following the body. Give a fence landing
-and a ledge mantle their own weight transfer. At the livery, the mare
-shifts weight while standing. On the approach to a jump, let her
-gather and push off, then touch down and resume her gait from the
-landing. Make a tight turn read as a series of hoof steps. Match
-saddle, reins and rider to the new motion.
+**Build**
 
-**Check.** Shoot one continuous third-person pass of the drifter
-stopping and reversing on the Lazy K bank, jumping the Pruitt fence
-and climbing a ledge. Shoot one lap with the mare from walk through
-gallop, over a fence and into a tight return turn. At normal speed
-the feet meet the ground, the landing visibly takes weight and the
-rider and tack stay seated. Repeat from a low side angle on the phone
-view, where slip and float are easiest to see.
+Keep one objective under the minimap. Stranded Stage can take it over
+with its timer and tally, then hand it back to the quest. Share one
+2.5-second line among arrivals, loot and results. Health appears during
+a fight and clears afterward. Put threat arrows at the edge and give
+boss name and health one shared space. On phone, use one fire control
+and at most seven right-thumb actions in a fight. The primary is about
+18% of landscape height and the others at least 44 pt. Change the action
+in an existing slot when the drifter draws, rides or talks. Keep the
+slots fixed within each orientation and put occasional gear swaps in the
+menu.
 
-**Source.** Cratefall R3 shows clear starts, stops and distinct
-mantles, and the 12-ring, four-fence riding lap shows acceleration,
-cornering and jump recovery.
-[Cratefall R3, A2, A8 and M8](../../cleanroom-cratefall-r3/REVIEW.md).
-Media at `17710a1`, `docs/media/clips/riding.mp4`.
+On desktop, give the action bar readable key labels and cooldowns,
+provide a target frame and XP readout, and size the journal and
+saddlebags windows to their content. Check exploration, drawn gun,
+mounted fight, Stranded Stage during a quest, dialogue and the Queen in
+portrait, landscape and 1440×900 desktop. During unobstructed play,
+leave the central 30–70% of width by 22–75% of height for the world,
+prompts and aiming or combat feedback. Finish or fail the stage event
+and see the quest return in the same slot. On desktop, read the key
+labels and progress on pale sand and in the mine.
+
+**Source**
+
+Mossgate R3 is the only 7 for the minimal HUD. Health fades on quiet
+legs and an event can take the next-step slot. The media shows resting,
+combat and elite layouts across all three views. Driftwood R3 ties for
+best desktop HUD at 8 and supplies the desktop pattern: key labels and
+cooldowns, plus a target frame, an XP bar and windows sized for desktop.
+[Mossgate R3 review](../../cleanroom-mossgate-r3/REVIEW.md) ·
+`docs/media/hud/README.md`, “Walking into the Hollow” and “An elite on
+the big bar” ·
+[Driftwood R3 review](../../cleanroom-driftwood-r3/REVIEW.md) ·
+`docs/media/hud/README.md`, “Exploring: the base HUD” and “Fighting: the
+target frame”.
+
+### 5. Put a late-game job on Fitch’s workbench
+
+**Expected lift** M5 6 → 7.
+
+**Build**
+
+At level 18, have Fitch offer one fitting for a gun the drifter already
+owns. Give the player a choice between a steadier sight after moving and
+a smoother action with a shorter reload. Show the change beside the
+gun’s current stats. Charge silver dollars worth about three
+level-appropriate daily payouts plus two salvage pieces earned in
+existing late Tin Hand fights. Let the player buy either fitting and
+come back later to refit for a different encounter.
+
+Earn the coin and both pieces in play, choose a fitting, and verify the
+exact purse and bag changes. Repeat the same range drill before and
+after to show the displayed change, then Continue and check the fitting
+persists. A purchase without enough coin or salvage leaves the gun and
+both balances intact.
+
+**Source**
+
+Mossgate R3 shares the top economy score of 7. Its reviewed purchase
+shows the whole transaction: 65 acorns plus three of one drop and two of
+another paid for a visible +12% staff upgrade. Put that transaction at
+the end of the gear ladder. Driftwood R3 also ran out of reasons to
+spend late-game money.
+[Mossgate R3 review](../../cleanroom-mossgate-r3/REVIEW.md) ·
+`docs/media/hud/README.md`, “Cinder Maeve’s kiln”.
 
 ## Projected scores
 
-Estimates after the checks above pass. Fix first earns one point on
-P4 for removing observed collision faults. The road pass earns the
-second by proving the behaviour in both directions across three
-routes. Each remaining gain is counted once, under its borrow.
+Changes are against the reviewed SHA and depend on the checks above
+passing in normal play. U4 and P6 remain unmeasured on an iPhone and are
+omitted from their category means.
 
-| Category | R2 | After Fix first | After five borrows | Changed rows |
-|---|---:|---:|---:|---|
-| G | 7.00 | 7.00 | 7.17 | G4 6 → 7 |
-| W | 7.42 | 7.42 | 7.50 | W10 6 → 7 |
-| M | 6.83 | 6.83 | 7.08 | M1, M7, M11 each 6 → 7 |
-| A | 6.62 | 6.62 | 7.00 | A2, A7, A8 each 6 → 7 |
-| U | 6.70 | 6.70 | 6.90 | U3 5 → 7 |
-| P | 6.33 | 6.50 | 6.67 | P4 5 → 6 → 7 |
-
-Projected overall **7.05/10**, from the unrounded category means.
-U4 and P6 are still `?` pending play on a real phone. Play across a
-shift and a daily reset before awarding M11. The clock gives the
-sunset working shifts and the estimate assumes that rhythm delivers
-real return play. The assisted campaign evidence leaves P7 at 7.
+| Category | Reviewed | Changed criteria | Projected |
+| --- | ---: | --- | ---: |
+| P · Polish | 6.33 | P2 6 → 7 from coherent live framing and interaction fixes. P3 6 → 7 from the three route orbits. P4 5 → 7 from safe placement, a collision-safe lens and clean on-foot, mounted and train contact. | 7.00 |
+| A · Animation | 6.62 | A7 6 → 7 from acted talk and road jobs. A8 6 → 8 from the mare and live Queen motion pass. | 7.00 |
+| U · UI | 6.70 | U3 5 → 7 from the context HUD. U5 6 → 7 from the desktop layout. | 7.00 |
+| M · MMO | 6.83 | M1 6 → 7 from participating riders. M5 6 → 7 from the fitting. M7 6 → 7 from readable, limited attacks and a reachable Deacon. | 7.08 |
+| G · Graphics | 7.00 | G4 6 → 7 from playable approach framing. | 7.17 |
+| W · World and content | 7.42 | W10 6 → 7 from safe, clearly marked approaches with clean traversal. | 7.50 |
+| **Overall** | **6.82** | Equal-weight mean of the six unrounded category scores. | **7.13** |
 
 ## Not this round
 
-- Fill the distant plain, reshape the box mesas and seed clues to
-  off-road caches in a dedicated exploration pass.
-- Give the Queen a playable tunnel phase and a finer close-up model.
-- Add a level-20 silver-dollar sink once the late-game spend is tested.
-- Give loading its own scene and fit the full desktop MMO panels.
-- Run the real-phone frame-rate, touch and sound review separately.
-
-Done when the repairs and five play checks pass on the current build.
+- A new loading illustration or waiting activity. The broken local
+  launch is covered above.
+- A new tunnel activity or overhaul of the Queen’s downtime. The live
+  camera, roof and creature checks come first.
+- New cache or vista quests, a larger mesa dressing pass, and a weather
+  or day-night cycle. The three approaches use the existing sunset and
+  routes.
+- A full on-foot locomotion pass. The snags and camera faults block more
+  of the current play.
+- Real-device touch, sustained frame rate, heat and audio still need a
+  playthrough on the target phone.
 
 ```json
 {
-  "room": "Brasscap",
+  "room": "Brasscap Mesa",
   "slug": "brasscap",
   "author": "codex",
   "review_sha": "55cc2189f87db6da5b45f922bcb9060b8368cd9a",
   "fix_first": [
-    "Keep the field camera clear",
-    "Clear snags and guard the mission edge",
-    "Make happening fights readable",
-    "Give the Deacon a fair opening",
-    "Hold the train roof and show the next strike",
-    "Finish Rosa's and Wen's steps in one session",
-    "Show the next hunt and the payable daily",
-    "Hold the talk shot",
-    "Make every shop tap count",
-    "Put prompts and help where they work",
-    "Check pickups, map text and repeat deaths",
-    "Recover from bad starts"
+    "Keep the live lens clear",
+    "Make the marked routes safe to travel",
+    "Make group and burrow attacks readable",
+    "Give the Deacon a fair firing window",
+    "Let the campaign continue in one session",
+    "Point the first hunts and the level-4 gate somewhere useful",
+    "Put the right person in the talk shot",
+    "Make every phone interaction respond",
+    "Check the Queen’s roof and train recovery in play",
+    "Give invalid test starts and missing world data a clear exit"
   ],
   "borrows": [
-    {
-      "title": "Roads you can read at a gallop",
-      "criteria": ["W10", "P4", "G4"],
-      "source": "outside"
-    },
-    {
-      "title": "One warning, one answer",
-      "criteria": ["M7"],
-      "source": "Cratefall R3"
-    },
-    {
-      "title": "The evening shift",
-      "criteria": ["M1", "M11", "A7"],
-      "source": "Cratefall R3"
-    },
-    {
-      "title": "One chip, one toast",
-      "criteria": ["U3"],
-      "source": "outside"
-    },
-    {
-      "title": "Weight on boots and hooves",
-      "criteria": ["A2", "A8"],
-      "source": "Cratefall R3"
-    }
+    {"title": "Break up and frame three travelled views", "criteria": ["P3", "G4"], "source": "Driftwood R3"},
+    {"title": "Make the mare and the Silver Queen move with weight", "criteria": ["A8"], "source": "Signal Dunes R2"},
+    {"title": "Give Main Street and the stage road people with work to do", "criteria": ["A7", "M1"], "source": "Driftwood R3"},
+    {"title": "Give the fight HUD one objective and fixed thumb positions", "criteria": ["U3", "U5"], "source": "Mossgate R3"},
+    {"title": "Put a late-game job on Fitch’s workbench", "criteria": ["M5"], "source": "Mossgate R3"}
   ],
-  "projected": {
-    "G": 7.17,
-    "W": 7.50,
-    "M": 7.08,
-    "A": 7.00,
-    "U": 6.90,
-    "P": 6.67
-  }
+  "projected": {"G": 7.17, "W": 7.50, "M": 7.08, "A": 7.00, "U": 7.00, "P": 7.00}
 }
 ```

@@ -1,607 +1,511 @@
 # Round-2 brief: Sky Reach
 
-> Written by: Claude (Opus 5.5, merger). Drafts by Claude (Opus 5.5)
+> Written by: Claude (Opus 5.6, merger). Drafts by Claude (Opus 5.6)
 > and Codex (GPT 6.2 sol), each blind.
 
-| Field   | Value                                                     |
-|---------|-----------------------------------------------------------|
-| Room    | Sky Reach (`sky-reach`), V2 full remake; this builds V3   |
-| Review  | `cleanroom-sky-reach-r2/REVIEW.md`, merged 2026-12-17     |
-| SHA     | `e932bcdd7b436c6e29734798d21321c2eae600ac` (game d5d15e8) |
-| Overall | 6.82, fourth of nine (R1 was 5.84)                        |
-| G W M   | 7.17, 7.25, 6.75                                          |
-| A U P   | 6.88, 6.90, 6.00                                          |
-| Weakest | P 6.00, then M 6.75, A 6.88, U 6.90                       |
-| Author  | merged (from `opus.md` and `codex.md`)                    |
-| Date    | 2026-12-17                                                |
+- **Room:** Sky Reach (`sky-reach`), clean room.
+- **Review:** the round-2 merged review of 2026-12-17, made at
+  `e932bcdd7b436c6e29734798d21321c2eae600ac`. Overall **6.82**, tied
+  fifth of the nine clean rooms.
+- **Date:** 2026-12-22. A refresh: it replaces the room's current brief.
 
-The aim is every category at 7 or more, polish first. Graphics and
-world already clear 7; polish is a full point short and the MMO feel,
-animation and HUD sit just under. The lowest rows are built well,
-every seen square metre and physics (W10, P3, P4 at 5) and world
-systems (M11 at 5), then G4, M1, M5, M7, A3, A5, A7, U3, U5, U11, P2
-and P5 at 6.
+| Category                | Score | Under 7 today           |
+|-------------------------|------:|-------------------------|
+| G Graphics              |  7.17 | G4 6                    |
+| W Zone, content, world  |  7.25 | W9 6, W10 5             |
+| M Fun MMO               |  6.75 | M1 6, M5 6, M7 6, M11 5 |
+| A Animated and detailed |  6.88 | A3 6, A5 6, A7 6        |
+| U UI and HUD            |  6.90 | U3 6, U5 6, U11 6       |
+| P Polished, no slop     |  6.00 | P2 6, P3 5, P4 5, P5 6  |
 
-Keep what works: flying is the game (the board, wind rivers, gust
-vents, the dive and catch, the Kite Run, Kitewick on its line),
-Kitewick is a real hub, the ten-chapter arc runs from Oda's paper kite
-to banking the whole town home, and the painted gold-and-plum sky
-reads from the first frame. Nothing below may slow the board, shrink
-the sky, dull the light or move the sun: the zone's own description
-fixes a golden hour that never ends.
+**Weakest first:** P, then M, A and U.
+
+**Since the review:** ten commits, all documents, trailer and capture
+tools. The game itself is unchanged, so no commit fixes a gap and every
+item below still stands.
+
+**Keep:** flying, Kitewick as a hub that flies, the painted evening
+look, the bosses' own answers (fence, vane, hauling ring) and the
+ending.
 
 ## Fix first
 
-No criterion scored 0 to 2. These are the broken mechanics, the steps
-a player can't finish and the review's fix-first list, each with the
-check that shows it is fixed. Confirm each is still broken before
-fixing it.
+Nothing scored 0 to 2. Confirm each is still broken, then fix in order.
 
-1. **The end card closes on the jump key.** When "The winds return"
-   card appears after the town comes home, its "Keep exploring" button
-   takes focus, so one press of Space dismisses the card the instant
-   it shows. Check: hold and tap Space for three seconds after the
-   card appears; the card and its run stats stay up. A deliberate tap
-   or click on Keep exploring, or Enter once the card has been up for
-   1.5 s, closes it and returns to the world exactly once.
+1. **The camera goes inside things.** It enters the ground under
+   Kitewick, a tent, the deck of the Orchard bridge (half the screen
+   black), the cliff on the low return below Fisher's Cove, Oda at
+   talking distance, and Harrow when the crossbow is drawn at melee
+   range. Pull in smoothly along the camera's own line, never pass
+   through, and ease back out. With a big foe at arm's reach in first
+   person, keep the lens outside its body. The starting kite and the
+   lamp posts should not block the view either.
+   *Check:* walk and fly the main route, both interiors and those six
+   spots, turning a full circle every 10 m. The lens is never inside a
+   solid, and one surface never covers more than half the screen for
+   over half a second. Two minutes at contact range with Harrow, Grask,
+   the Keelwarden and Butterhorn give the same result.
 
-2. **First person loses its hands and crossbow after Continue.** After
-   a Continue, drawing the bellows crossbow shows only the crosshair.
-   Check: draw, pump, fire, holster and draw again after a fresh
-   start, after a same-tab reload and Continue, and after a full
-   browser quit and Continue, from a save made with the crossbow out
-   and one made with melee out; hands, crossbow and pump dial show
-   every time. On desktop one right click still enters aim and a
-   second leaves it, also right after Continue.
+2. **Places that hold the player.** The board wedges under the Orchard
+   bridge and did not move for 30 s. The ledge under Kitewick has no way
+   off but jumping. The cliff below Fisher's Cove holds a player who
+   pushes along it.
+   *Check:* at all three, on foot and on the board, slow and at cruise
+   speed, the player is moving again within 2 s, and a visible way leads
+   back to the road within 45 s.
 
-3. **The board wedges under the Orchard bridge.** The board flies into
-   the gap under the Orchard rope bridge (near -155, 235, 13), stops
-   dead for 30 s, and the camera sits half inside the deck. Make the
-   underside shed a glancing board into clear air. Check: drive the
-   board at the underside from eight headings, low from both ends and
-   from the side, at slow and full speed; every run is moving again
-   within 2 s, the camera is never inside the deck, and a dive and
-   catch still works from there.
+3. **Edges and the first landing.** Both reviewers fell or overshot
+   early. The first board flight carries past Kitewick, the dock's first
+   view points past the stair, and from below the marker shows the top
+   of a stair whose foot is hard to find. Falling is this zone's danger
+   and stays; falling by accident on a marked path does not. Give paths
+   beside a drop a rope rail, kerb or lip that stops a walk but not a
+   jump, dash or knockback. Give the first dock a catching net or a
+   brake of wind, with a painted mark to aim at. Frame the lit foot of
+   the stair from the landing, and hold the marker there until the
+   player is on it.
+   *Check:* ten walks from Westgate through Kitewick to Goatfell with a
+   steady 10-degree steering error give at most one fall in all. Five
+   first flights in five stop on the dock with the stick held forward.
+   The marker never flips on the stair.
 
-4. **The ledge under Kitewick has no way back up.** A walker who drops
-   off the market lands on a ledge whose only exit is a jump into the
-   cloud sea, and the foot of the east stair can't be read from below.
-   Check: from the ledge, the under-market return and the low dock,
-   reach the market on foot within 45 s by a visible cue, at each of
-   Kitewick's story berths.
+4. **The first sliver hunt has no target.** On Goatfell the step names
+   several sources and marks none; one reviewer was still at 0 of 5
+   after fifteen minutes. Overlapping herds turn one fight into two.
+   Mark the nearest source suited to the player's level, make the first
+   sliver certain, and space the first herds so a shove does not start a
+   second fight.
+   *Check:* a fresh hero has one sliver within 90 s of reaching Goatfell
+   and all five within 6 minutes, with no trip back to Westgate.
 
-5. **The first arrival at Kitewick overshoots.** At the end of the
-   first wind crossing the board carries past an unmarked stop, then
-   the player hunts for the bottom of the stairs. Check: five fresh
-   runs, from three approach angles and one late brake, each stop on
-   the landing first time and reach the foot of the stairs within
-   20 s of landing.
+5. **Harrow is not finished unaided.** Neither reviewer beat the fight
+   without help: the three circling collars were too hard to hit, and
+   the health pool felt spongy. Show which collar is live, slow it for
+   long enough to fit a full pump and a release, add a gentle aim pull
+   on touch, and trim the pool.
+   *Check:* at level 12 with earned gear and ordinary touch input, a
+   player frees Zephra and wins within three tries, and the winning
+   fight lasts 4 to 6 minutes. Death and retry work in the same run.
 
-6. **The first sliver hunt stalls.** Right after chapter one, the step
-   to gather windglass slivers at Goatfell names several sources but
-   marks none, and the herds sit so close that one shove carries the
-   player into the next. A fresh player was at 0 of 5 at the
-   15-minute mark after two trips back to Westgate. Check: every
-   source shows on the map and minimap with a waypoint to the
-   nearest; the foes that count are marked; a kill over the edge
-   still credits its sliver; at least 15 m between the edges of two
-   herds; the count and next target survive leaving combat and a
-   death; a fresh unaided run has its first sliver within two minutes
-   of reaching Goatfell and 5 of 5 by 15:00 on the game clock.
+6. **Continue loses the crossbow and the calls.** After a Continue,
+   drawing the crossbow shows a crosshair with no hands or weapon, and
+   the Reach's list of calls is empty.
+   *Check:* save with the crossbow drawn and again with it stowed, with
+   one call read and one unread. After Continue, the hands, pump dial
+   and crossbow appear, it fires and holsters, and both calls and the
+   badge are as they were.
 
-7. **The final boss can't be finished unaided.** Harrow's pool (8,712
-   HP against hits of 30 to 50) is about two hundred landed hits, and
-   the circling collars in his second act could not be hit by hand
-   without tracking help. Check: at level 12 with the gear the story
-   gives, the first act takes 60 to 150 s of landed hits; a hit in his
-   recovery after the dash lane takes a visible chunk (about a
-   twentieth of the bar); each collar slows at a marked point once a
-   lap for at least 1.5 s, with a safe place to line up and another
-   chance after a miss, and one full-pump bolt breaks it; a first win
-   takes 5 to 8 minutes. A forced fall or death gives a signposted
-   retry that restores a playable arena. Three hand attempts with only
-   the aim help any player has: at least two wins, on phone and on
-   desktop.
+7. **Continue may restore an older save.** The room's own notes report
+   this after a full browser quit. The reviewers did not see it, but did
+   not try late or instant saves.
+   *Check:* ten full quits on one profile and address, five within 2 s
+   of a new objective and two right after the ending, restore the same
+   quest, level, marks, board and rewards, with nothing paid twice.
 
-8. **Oda's talk walls the opening and loops in the finale.** At the
-   start her field-signs talk stacks paragraphs between the kite
-   handoff and control; in the epilogue her first, default choice is
-   "Ask how to read the field signs", which loops the lecture. Check:
-   from the kite handoff to control takes at most three short boxes of
-   two lines and 20 s, and the rest of the signs are taught in the
-   first fight; in the epilogue, from the ending and after a Continue,
-   taking the default choice moves on to the ride and farewell, and
-   the lecture is a later choice that never repeats itself.
+8. **The end card vanishes.** "The winds return" opens with Keep
+   exploring in focus, so a player who is jumping closes it at once.
+   *Check:* hold and tap jump through the ending. The card stays until
+   its button is chosen on purpose.
 
-9. **The Reach's calls are empty.** The calls list was empty in fresh
-   play, and after a restart the calls that had come were gone. Check:
-   a world notice that belongs in Calls appears there once with the
-   right unread badge; mark one read, leave one unread, then reload
-   and fully quit and reopen the browser; Continue shows the same
-   history and badge, and the next call arrives once.
+9. **Oda's lecture and one broken line.** Before the first flight her
+   field-signs talk is a wall of stacked lines, and in the finale it is
+   the default choice and loops. One quest line reads "Choose Take the
+   line at the Kite Run pennant".
+   *Check:* before the first flight she says at most two short lines at
+   a time, and the talk can be skipped whole. In the finale the first
+   choice moves the ride on. The pennant line reads as a sentence.
 
-10. **A broken dialogue line.** A choice reads "Choose Take the line at
-    the Kite Run pennant". At the pennant, the invitation reads as
-    someone offering the Warden the line, and the choice has its own
-    label. Check: no dialogue or choice text anywhere has "Choose"
-    followed by a capitalised verb; taking the line and asking Maren
-    each do what their labels say, and taking it puts the player in
-    control of the banking town.
-
-11. **Saves late in a run.** An older checkpoint came back after a
-    full browser quit in earlier builds; it did not show this time,
-    but quitting right after a new objective or at the ending was not
-    tried. Check: quit right after a new objective appears and right
-    after the end card, five times each, comparing a same-tab reload,
-    a tab close and reopen and a full browser quit, both at once and
-    after the save settles; Continue restores the same chapter, step,
-    level, board, marks and reward state every time, with no reward
-    paid twice.
-
-12. **Prove done.** Every end-to-end run so far used save fixtures,
-    workshop starts, a route bot or aim tracking for the late game.
-    Check: one recorded run on a fresh profile at phone size, from
-    level 1 through all ten chapters to "The winds return", with
-    earned gear, ordinary inputs and the player's own kite-line
-    handoff, including a death and retry, a Continue, the three
-    collars and a deliberately dismissed end card; no fixtures,
-    workshop starts, save edits, debug helpers or extra aim help. Its
-    log has the time, level and deaths per chapter.
-
-## What carries over from round 1
-
-Each item of the brief V2 built from, judged on the round-2 review.
-
-- **Closed:** the board by minute 12 (it now comes at 1:50);
-  Butterhorn as a fair soft gate; the Crown floor seam; no happening
-  during a boss; Zephra's release is a working act; the desktop
-  right-click aim toggle; side quests keep the main quest tracked;
-  quest items out of the sell list; the two-attacker cap, telegraphs
-  and off-screen warning; the hero model (A1 8).
-- **Still open, here:** the windglass hunt and overlapping herds (fix
-  6); Harrow's length and the collar act (fix 7); a fall during Harrow
-  (unverified, fix 7); snags at the edges (fixes 3 to 5, borrow 1);
-  the bot falling on the Belfry glide and Gale Road (borrow 1's
-  check); hits that white out (borrow 3); edges and a camera that
-  pulls in (borrow 1); Kitewick's rounds and other sky-farers (borrow
-  4); a quiet HUD (borrow 5); cloned raiders and plastic faces (borrow
-  2); a level 1 to victory run (fix 12).
-- **Left for later:** the loading screen's toy, lore line and named
-  steps (half done; U2 is already 7).
+10. **A lost Lantern Tide shows nothing.** One ran out with no result
+    the player could see.
+    *Check:* let one expire with a shrine dark and finish another. Each
+    ends in its own visible result, clears its timer and gives its own
+    outcome.
 
 ## Five borrows
 
-### 1. Edges that hold, and a camera that pulls in
+### 1. Finish what a fall shows you
 
-Lifts W10 5 → 7, P4 5 → 7, G4 6 → 7, P3 5 → 6 (to 7 with borrow 2);
-M9 7 → 8 with fixes 2 and 7.
+**Lifts:** P3 5 → 7, P2 6 → 7 (with borrows 2 and 4), W10 5 → 6 (with
+fixes 2 and 3).
 
-**Build.** Falling is the danger in this sky, so the open edges stay
-open; what changes is that a marked route never drops you by surprise,
-nothing you fly or walk on traps you, and the camera never goes into
-the world.
+**Build:** Falling is half of this zone, so the undersides are streets,
+not backs. Finish **twelve** places as if they stood on the main road.
+Eight are known: the ledge under Kitewick, the foot of its stair, the
+slopes under the market deck, the underside of the Orchard bridge, the
+low-return cliff below Fisher's Cove, the Rootvault shaft, the cliffs
+seen on the way down from Westgate, and the outer faces of the small
+islands round the road. Find the other four by dropping off every named
+place in three directions and picking the worst.
 
-- **Wind-wards on marked routes.** Every edge beside a waymarked path
-  (bridges, stairs, the market rim, dock edges, ledge paths on quest
-  legs) gets a rail, a rope, a low wall, a cloth windbreak or a
-  visible cyan wind lip that pushes a walker back. On foot, an
-  unmarked edge makes the hero teeter for about 0.4 s before stepping
-  off, unless the player jumps or is on the board; a deliberate dive
-  still carries into a catch. After a fall the tracker's next leg
-  points to a landing reachable from the current height, and the
-  story objective holds. Check: the route walker covers every
-  waymarked leg of the first two chapters hugging the outer side and
-  never falls, and crosses the Belfry glide and the Gale Road unaided.
-- **No traps.** Anything the board can fly under has room to fly out
-  or is closed to the ground; if the hero has not moved for 2 s while
-  input is held, it is eased free to the nearest open space. Hero and
-  townsfolk have bodies that never overlap, in talk too. Check: a run
-  at full board speed into every bridge underside and island support
-  on the first three chapters' routes: no stall over 2 s.
-- **A way up from every low shelf.** Every ledge, shelf and underside
-  a player can land on has a way back that is not a fall: a rope
-  ladder, a vine, a gust vent, a lift, each marked by a wind ribbon.
-  Check: list the ten lowest standable places under Kitewick and the
-  main islands; from each, a waymarked path is reached on foot within
-  45 s.
-- **Landings that catch.** Every dock, pad and stop a waypoint sends a
-  board to shows the dock and the turn to the next leg before the
-  player leaves the wind, and has a cyan brake ring that slows the
-  board to walking speed within 6 to 8 m with a safe runout; the next
-  leg (a stair foot, a door) is in view from where you stop. Check:
-  arrive at Kitewick and three other docks five times each on the
-  board; every arrival stops on the pad.
-- **A camera that pulls in.** The third-person camera pulls in toward
-  the hero rather than entering a wall, tent, bridge deck, cliff or
-  foe, then eases back out; thin things (lamp posts, kite strings, the
-  starting kite) fade cleanly rather than block, and no big occluder
-  is shown as a stipple over the hero. In a fight the camera keeps the
-  hero and the foe (or its next tell) in frame. In first person at
-  melee range the camera stays at the hero's eye and a big foe's body
-  never fills the lens from inside. Bloom never hides a fighter, a
-  warning or a landing edge. Check: in a 15-minute run in portrait,
-  landscape and desktop that visits the ledge under Kitewick, the
-  foot of the east stair, the Orchard bridge underside, the low
-  return cliff, a market tent, the Rootvault and Harrow at melee
-  range, the camera is inside geometry in under 0.5 % of frames, and a
-  screenshot at each of those spots shows the hero.
+At each one:
 
-**Source.** The outside bar (no zone reaches 7 on W10, P4 or G4): Wind
-Waker and Breath of the Wild, as the catalogue puts it, "a railed or
-blocked lethal edge wherever a path runs beside it, no snag on a
-waymarked route", and "a camera spring arm that never ends up inside
-rock … the camera pulls in rather than clipping through". Closest
-rooms: Brasscap R2, W10 6 ("the Longrope deck was crossed end to end
-without a fall"; `cleanroom-brasscap-r2/REVIEW.md`, W10), and
-Cratefall R3, P4 6 (`cleanroom-cratefall-r3/REVIEW.md`, P4).
+- **Rock in three sizes:** broad layers, then ledges and cracks, then
+  moss, lichen and roots. No flat bands, no smooth cliff.
+- **Signs that people live above:** the town's own timbers, lashings and
+  brass braces carried down to the foot, mooring rings, patched nets, a
+  bucket on a rope, a lost kite, a nest. At least five props a place, no
+  two places dressed alike. The bridge gets real rope anchors and a
+  finished underside.
+- **A way back you can see:** a rope ladder, vent, winch basket or
+  arrowed path, in view within 5 s of landing.
+- **A reason to have fallen,** in six of the twelve: a chime, a purse of
+  marks, or a line scratched in the wood by the last person who fell.
 
-### 2. Every seen square metre finished, nothing plastic
+In the same pass, across the zone: cherry trees and bushes become full
+clumps instead of flat cards, the six-sided flower patches get real
+petals and leaves, and anything in front of the hero fades cleanly
+instead of breaking into dots.
 
-Lifts P3 6 → 7 (after borrow 1), P2 6 → 7, A4 7 → 8.
+**Done when:**
 
-**Build.** This world is seen from below as often as from above: every
-fall, dive, low line and recovery shows the undersides. Finish them in
-the same storybook paint as the paths, and take out the few things
-that read as stand-ins.
+- Eight views round a full turn at all twelve places, in portrait and
+  landscape, show no bare face taller than two heroes within 10 m, no
+  hole, no seam and no visible back.
+- From each place a player is back on the road within 45 s.
+- No card leaves or six-sided flowers are left at Westgate, the Orchard
+  or Fisher's Cove.
+- Westgate and Kitewick draw no more than they do today at phone size
+  (about 600 calls and 4.1 million triangles at most).
 
-- **Undersides and recovery views.** The underside of every bridge
-  (the Orchard bridge with visible cross-bracing and clear air under
-  it), Kitewick's belly and the ledge under the town (the same worked
-  timber, lashings and worn brass as the deck above), the long cliff
-  on the low return (shaped rock, warm reflected light), the
-  Rootvault shaft walls (its compass-stone and lantern language
-  carried down, so the way out reads from below), the shoulders round
-  Goatfell and the outer faces of the islands seen while falling get
-  painted rock strata, hanging roots and moss, brass and timber
-  bracing, nests, drip lanterns or kite wreckage. No plain banded face
-  larger than about 8 by 8 m without a break. Check: a six-way orbit
-  (six shots, 60 degrees apart, HUD off) at eight of these places, and
-  one moving approach from below at four of them, one into the sun;
-  no flat face fills more than a fifth of any frame, and the exit or
-  landing reads before the turn.
-- **Foliage.** The card-flat blossom on the cherry trees becomes
-  clustered crowns with depth, and the hexagon flower clumps at
-  Fisher's Cove become loose clusters of petals and stems; both keep
-  their outline when the render lowers its resolution. Check: a close
-  shot and a 30 m shot of each, in portrait.
-- **Faces.** Oda, Maren, Tam, Ilse, Corwin, Suli, Pim and Brisa get
-  painted eyes and brows, cheek colour and matte skin with no plastic
-  sheen. Check: a one-metre close-up of each in the talk camera holds.
-- **Raiders by outline.** The kite raiders become at least four builds
-  that differ in body, wing and weapon (for example a rigger on a wide
-  wing, a gunner with a long bellows gun, a boarder with grapnels and
-  a captain under a crimson sail), with two faces each. Background
-  townsfolk get at least six body and outfit builds. Check: with
-  nameplates hidden, four raider kinds named correctly from
-  silhouettes at 30 m.
-- **No cost to the frame.** Check: frame time, draw calls and
-  triangles at the eight orbit places, measured before and after, are
-  no worse.
+**Source:** Driftwood R3, level best on P3 (7). Its review: *"A full
+turn in Port Barnacle has no bad side, and far regions entered cold were
+all finished. Backs and undersides seen from the zipline and the water
+are real"* (`ZR/cleanroom-driftwood-r3/REVIEW.md`, P3). Shape in
+`driftwood-clean-room/docs/media/golden/port-barnacle-d.jpg`. Signal
+Dunes R2 ties at 7. The visible way back follows the outside bar for
+W10, since no zone does that well (Driftwood R3 is 5 there).
 
-**Source.** Signal Dunes R2, P3 7 and P2 7: "Six-way orbits at the Salt
-Road gate and in Wormgrave hold … views round the well, the repaired
-wagon and ledge routes have readable props from more than one side"
-(`cleanroom-signal-dunes-r2/REVIEW.md`, P3). Mossgate R3, P2 7: "One
-style held from title to end card" (`cleanroom-mossgate-r3/REVIEW.md`,
-P2). For the raiders, Cratefall R3, A4 8: "Every family has its own
-silhouette and story" (`cleanroom-cratefall-r3/REVIEW.md`, A4).
+### 2. Blows that land, foes that answer
 
-### 3. Hits with weight, and foes that teach their answer
+**Lifts:** A3 6 → 7, A5 6 → 7, M7 6 → 7, and helps P2.
 
-Lifts M7 6 → 7, A3 6 → 7, A5 6 → 7; G6 helped (no white-out).
+**Build:** Give the fan and glaive weight, and give each foe a body that
+shows what is coming and what just happened.
 
-**Build.** The fan and the glaive should feel like they move air and
-bodies, every common foe should show its own answer, and every foe
-should fall in its own way.
+- **Weight you can see.** The game already freezes for a moment on a
+  hit, but no reviewer noticed. Make it read: a clear stop, longer on a
+  finisher, a flash on the foe, a jolt backwards, and a burst of the
+  foe's own stuff (wool, petals, sailcloth, stone chips). Cap the glow
+  so it never hides the hero.
+- **Rhythm beats mashing.** Three fan strokes read as set, sweep and
+  planted finish. Tapped in time, the third staggers the target; mashed,
+  it does not. A dodge in the last 0.2 s before a blow becomes a
+  **wind-slip:** the scarf snaps, time slows for a breath, and the next
+  stroke lands double. A full-pump crossbow bolt has its own release and
+  its own hit.
+- **Openings that pay.** When an elite or boss is caught by its own
+  answer (the broken fence, the hauling ring, the vanes) or by a
+  wind-slip into a finisher, it topples or kneels, and the next finisher
+  takes at least 8 % of its bar in one visible bite.
+- **The body warns first.** Every attack has its own pose at least 0.3 s
+  before its mark on the ground, and a recovery the player can punish.
+  Butterhorn, the Keelwarden, Grask, the Galecaller and Harrow have a
+  separate pose for each attack.
+- **Deaths of their own.** Goats tumble, raiders' kites fold and spin
+  them away, stone sentinels come apart block by block, wind sprites
+  burst into petals. Each lasts about a second. Over an edge, the body
+  falls all the way and leaves a puff in the cloud.
+- **Raiders stop being one person.** Three builds, four faces, and a
+  sail cut for each role that can be read before the nameplate. They
+  land one after another, 2 s apart.
 
-- **Three foes, three answers.** A Cragram plants its feet, charges
-  and skids far enough to show a flank; a Rootling gathers itself,
-  leaps, then takes a beat to pull free; a Kite Raider shows a
-  committed glide and a soft landing. Each has a held windup of at
-  least 0.5 s before each attack and a readable recovery. Check: in
-  three fights against each, a player can name the counter from the
-  windup.
-- **Hit-stop and recoil.** A landed fan or glaive hit freezes the
-  frame for 50 to 80 ms, a finisher or counter (the ram reversal, a
-  charge into a fence) for 100 to 120 ms; the foe recoils for about
-  0.2 s and slides 0.5 to 1.5 m; small foes stagger on the third hit.
-  The fan is quick to first contact; the glaive commits longer and
-  hits harder. A miss gives no hit feedback. Check: frame-step a clip
-  of ten hits; every landed hit shows the pause and the recoil.
-- **Contact you can see.** A burst of torn paper and wind at the point
-  of contact, sized to the hit, in the gold and cyan of the style. No
-  hit flash covers more than a tenth of the screen or hides the hero
-  or the next threat, in any fight, Harrow included. Check: the
-  brightest frame of a Harrow fight keeps the hero readable.
-- **A string with a turn.** The fan's three-hit string ends in a gust
-  finisher that throws a light foe 4 to 6 m (off an edge if there is
-  one). Holding the button plays the string at an even rhythm; a tap
-  on the turn, when the fan glints, adds the finisher, so mashing is
-  never the best play on a phone. Check: in a log of 20 strings, the
-  timed ones deal more and throw further.
-- **Punishes that show.** A hit in a foe's recovery after a
-  telegraphed attack deals three times the damage, shows a large
-  number, and the target frame drops a chunk with a trailing bar; the
-  same goes for Harrow's punish windows and a collar strike. Check:
-  one punish on an elite is visible on the bar.
-- **Deaths, not fades.** Each family dies its own way, for at least
-  0.6 s: rams tumble and roll, the small wind sprites burst into
-  ribbons, raiders' kites tear and they spiral down into the cloud,
-  root creatures fold into the ground, sentinels crumble. Check: one
-  clip per family.
-- **Fair crowds.** Raiders land one after another, at most two at a
-  time on the deck; a third circles until one is down. One committed
-  attacker at a time on the starter route. A hit on the hero from a
-  small foe shoves at most 2 m, so it never pushes the hero into the
-  next herd. Check: across a raider landing, the log never shows a
-  third attacker.
+**Done when:**
 
-**Source.** Cratefall R3, M7 7: "the game lets one band-1 camp robot
-and at most two outdoor robots attack at once … hits are crunchy with
-streak multipliers, and elites and the Titan each ask for a specific
-answer"; A5 7: "the mite's gather and leap, the drone's hover and
-dive … deaths break apart" (`cleanroom-cratefall-r3/REVIEW.md`, M7,
-A5). Mossgate R3, A3 7: "hitstop and a red hurt edge; a short hit
-pause, stagger, rising numbers"; Signal Dunes R2, A3 7: "The mallet
-commits longer and heavier than the sword"
-(`cleanroom-mossgate-r3/REVIEW.md` and
-`cleanroom-signal-dunes-r2/REVIEW.md`, A3).
+- Against Butterhorn and Harrow, at the same level and gear, timed play
+  does at least 1.8 times the damage of tapping one button over 30 s.
+- Never more than two foes attack at once, in five minutes of fights in
+  each band.
+- With ground marks hidden, a viewer of silent clips names the attack
+  before it lands in 8 of 10.
+- Every foe family has its own death, and none fades while standing.
+- Three raiders in one frame are three different shapes.
 
-### 4. The sky keeps its own time, and other sky-farers are out in it
+**Source:** Driftwood R3, alone at the top on A3 (8) and A5 (8), level
+best on M7 (7). Its review: *"Hit-stop, white flash, knockback and the
+break-and-finish beat sell each blow, and the perfect dodge has its own
+silhouette"* (A3); *"Wind-ups read before the ground marker does"* (A5);
+*"Timed play did twice the damage of mashing against Rustjaw"* (M7).
+Shape in `driftwood-clean-room/docs/media/combat/anchor-slam-p.jpg` and
+`telegraph-p.jpg`. Its own M7 weakness is a camera inside the boss, so
+fix 1 comes first.
 
-Lifts M11 5 → 7, M1 6 → 7, A7 6 → 7, W9 6 → 7 (with fix 6), G6 7 → 8.
+### 3. The wind turns
 
-**Build.** The sun stays low and still, as this sky's golden hour
-should; what moves is the wind and the weather, and the Reach has
-other people in it.
+**Lifts:** M11 5 → 7, and helps W9.
 
-- **A wind clock.** A cycle of about 20 minutes with four turns, shown
-  as one line under the minimap ("Squall in 2:10") and on the zone
-  map: Fair (the gold sky), Squall, Clearing, and Lantern Tide folded
-  in as the cycle's evening turn, when cloud cover dims the sky and
-  Kitewick lights its lanterns, with cyan wind and warm lamps keeping
-  edges, tells and targets clear. The clock runs while the Warden is
-  elsewhere in the zone and keeps its phase through Continue. Check:
-  from one fixed view, four screenshots of the four turns; the line
-  under the minimap counts down to each, and the phase is the same
-  after a Continue.
-- **Squalls you see coming.** A windsock turns and a wharf call warns
-  a minute ahead; a plum storm wall is visible from across the zone
-  and crosses it in about three minutes: painted rain strokes,
-  lightning on the high islands, crosswinds on the bridges, wind
-  rivers that run a third faster downwind and reroute round the
-  storm, and glowing bridges that flicker. The marked crossing stays
-  usable throughout. Check: during a squall the board downwind is
-  measurably faster and one wind river takes a different line.
-- **A clearing that opens a route.** After a squall the cloud sea
-  drops 15 to 20 m for about three minutes and bares a low route with
-  a cache or a rare on it, then rises again; it never strands the
-  player (the low route always has a way up). Check: one find that
-  can only be reached in the clearing.
-- **Other sky-farers.** Six to eight named sky-farers (a name, a
-  level, a kite colour and a calling such as Rigger or Bellows-gunner)
-  ride the wind rivers on boards, fight at camps, land at docks and
-  rest in Kitewick; two to four are in view near the main routes at
-  any time. The Reach gets a "Sky-farers nearby" list with what each
-  is doing ("Tilda Varrow, 7 Rigger, chasing the Crimson Kite"), and
-  they send calls about what is happening: congratulations on a level,
-  a squall warning, a rare spotted, a joke, a flight one of them has
-  just set out on, with one-tap replies; one forecast question gets a
-  useful bearing back. Check: in 15 minutes, count sky-farers seen and
-  calls received: at least five of each; follow one setting out and
-  read its call about that flight.
-- **Kitewick at work.** Ten named townsfolk follow a three-stop round
-  on the wind clock (stall, dock, tavern or workshop) with gestures
-  that match the work; at the Lantern turn a wharf worker ties off a
-  line and lights a dock lamp; in a squall they pull in awnings, tie
-  down kites and shelter. Check: in one full cycle ten townsfolk change
-  post, and a squall screenshot shows the awnings in.
-- **Reasons to come back.** After the ending: the clearing's low
-  route, a saved best time to beat on the Kite Run, and the next
-  rotating contract from Wick, all kept through Continue. Check: after
-  the ending, do all three; the record and the next contract survive a
-  Continue.
+**Build:** The sun never moves here, so the wind is the clock. Three
+winds take turns over the whole zone, always in the same order, twelve
+minutes a round. All stay inside the gold-to-plum evening, nothing goes
+black, and the wind is always drawn.
 
-**Source.** Driftwood R2, M11 8 and M1 8: "a planet tide that exposes
-routes ('High tide, low in 2:55' under the minimap), roaming storm
-fronts"; "A 'Crew nearby' list of named sailors with levels and
-classes … Zone chat says grats on your level, warns of storms"
-(`cleanroom-driftwood-r2/REVIEW.md`, M1, M11, G6). Its weakness is a
-warning: the tide stranded the boat, so the clearing here is short and
-never strands. The rounds and shelter: Mossgate R3, A7 7, "Travellers
-walk through the yard and queue at shops … the wet spirit shivers and
-settles in the shelter scene", and Signal Dunes R2, A7 7, "walkers
-move between jobs" (`cleanroom-mossgate-r3/REVIEW.md`,
-`cleanroom-signal-dunes-r2/REVIEW.md`, A7).
+- **Fair Wind** (6 min): the zone as it is now. The Lantern Tide always
+  falls inside it, never across a turn.
+- **High Wind** (3 min): ribbons race, cloth stands straight out, and a
+  curtain of warm rain and torn blossom crosses the zone, seen coming
+  from at least 200 m. Wind rivers carry the board half as fast again,
+  and updrafts throw you up to **three high perches** out of reach at
+  any other time.
+- **Slack Wind** (3 min): sails droop, the market goes quiet, and the
+  mist between the lowest islands clears to show **three wrecks hanging
+  in it**, each with a deck to land on, a cache and a short story.
 
-### 5. One quiet HUD on the phone, a full MMO HUD on desktop
+A deep bell sounds 30 s before each turn, and windsocks start to swing.
+The present wind and the time left sit on the rim of the minimap. A wind
+board on Kitewick's dock shows what comes next, and there a player can
+call the next wind, so nobody has to wait. No main quest crossing ever
+closes, and a rider already on a perch or a wreck when the wind turns
+gets a safe way off. Each wind has one rare foe of its own.
 
-Lifts U3 6 → 7, U5 6 → 7, U11 6 → 7 (with fix 8).
+**A reason to come back.** After the ending, the same board and the
+journal open on *What the wind left:* chimes, vistas, wrecks, perches,
+contracts and rares still to find, each with a count, and one always
+tracked. Wick pins **three fresh contracts each real day**. Brisa's post
+run shows the time to beat before the start, with your best beside it.
 
-**Build.** On the phone the HUD steps back; on desktop it becomes the
-full HUD of an online sky game.
+**Done when:**
 
-- **One slot each.** One toast at a time, one line, 2.5 s, queued,
-  with repeated loot combined; loot and level lines go to a small feed
-  by the minimap that fades. One chip under the minimap that an
-  activity takes over (the wind clock, an event timer, a race time):
-  the tracked step and the event timer take turns in it rather than
-  stacking. Check: in 30 frames sampled from a busy fight with an
-  event running, never more than one toast and one chip.
-- **A clear middle.** Between 30 and 70 % of the width and 22 and 75 %
-  of the height, only prompts, combat numbers, the crosshair and the
-  waypoint. Hint cards sit in the top band. Check: 30 frames from
-  exploring, fighting and a failed crossing; nothing else in the
-  middle.
-- **Portrait rest.** The column of five menu icons folds into one menu
-  button (a kite knot) that opens a tray; the Reach badge is the only
-  call alert. HP shows on damage and in combat and fades within 4 s
-  after the fight ends. At most seven fight buttons on fixed,
-  safe-area thumb positions, every secondary at least 44 pt. Check: a
-  portrait screenshot at rest shows the minimap, one tracker line, the
-  menu button and the thumbs, nothing else; the thumb positions don't
-  move through exploring, the board, aiming and a boss.
-- **Hints once.** Each hint shows the first time and never again, with
-  a replayable field-signs entry in the log; after a failed crossing a
-  hint repeats at most once per session; a return notice clears when a
-  newer one comes. Check: fail the same crossing three times; the hint
-  shows once.
-- **Desktop at 1440 by 900.** A chat window bottom left with Calls,
-  Sky-farers and Battle tabs that collapses to an icon; HP, stamina
-  and XP bars above the hotbar with its key hints; buffs and effects
-  (fittings, wind boons, soaked in a squall) as small icons with
-  timers beside HP; a target frame with level and con colour; a boss
-  bar top centre; the minimap with the wind clock and a tracker under
-  it with room for an event or a second objective; a micro-menu bottom
-  right with its keys. Labels at least 13 px. Phone and desktop share
-  the same call history and tracked goal. Check: at 402 × 874,
-  874 × 402 and 1440 × 900, in exploring, boarding, dialogue, aiming,
-  a boss and a timed event, no HUD parts overlap and the middle stays
-  clear; one desktop fight screenshot shows every desktop part.
+- A player who stands at Westgate for 14 minutes from a fresh start sees
+  all three winds and hears three bells.
+- Shots of one view in each wind can be told apart without the HUD.
+- The wrecks can be reached only in Slack and the perches only in High,
+  and the wind board opens each on demand.
+- The main quest plays start to end in every wind.
+- A finished save opens on the list with something tracked, and the
+  daily contracts change with the date.
 
-**Source.** Mossgate R3, U3 7: "At rest only the book, tracker,
-minimap and thumbs; HP and the large tracker fade in quiet legs and HP
-comes up in combat; an event can take over the next-step slot"
-(`cleanroom-mossgate-r3/REVIEW.md`, U3). Cratefall R3, U5 8: "hotbar
-with keybinds, HP, energy and XP bars, a chat window with tabs, the
-tracker on the right, a minimap with clock and a micro-menu bottom
-right, reading like GW2"; U11 7: "Each tip … appeared once, near the
-action that needed it" (`cleanroom-cratefall-r3/REVIEW.md`, U5, U11).
-Thumb sizes: the catalogue's U4 outside bar (Genshin on a phone).
+**Source:** Driftwood R3, level best on M11 (8). Its review: *"Day and
+night, storms and a visible tide clock all change what you see and can
+reach. After the ending there are boss echoes, 39 bounties, collections
+and unmet happenings"* (M11). Shape: two states of one place, a clock
+built into the minimap, a bell that calls the change
+(`driftwood-clean-room/docs/media/zone/stepping-sands-low-p.jpg`,
+`hud/exploring-d.jpg`). The daily contracts and tracked list answer the
+weakness its review names: no daily pull, and a log that points at
+nothing after the ending.
+
+### 4. Fliers with names, a town with jobs
+
+**Lifts:** M1 6 → 7, A7 6 → 7, W9 6 → 7, and helps P2.
+
+**Build:** Give the Reach's voices bodies in the sky, and give the town
+work that a visitor can catch happening.
+
+- **Eight named fliers,** each with a level, a calling and a kite in
+  their own colours. They fly real routes between Westgate, Kitewick,
+  the Orchard, Goatfell and Mossback's back. They land, shop, fight a
+  ram, take a contract off Wick's board and rest on a rail.
+- **They turn up.** One to three join each happening by name, and it can
+  be won or lost without you. One at a time can fly with you on an
+  errand, then peel away at the dock.
+- **They say what is true.** Calls name something happening now and pin
+  it on the map. "Where can I help?" always gets one real place. A
+  level-up, a rare kill or a bad fall gets a remark. Write at least 120
+  lines, with none repeated inside 30 minutes.
+- **Six townsfolk with rounds,** Tam, Ilse, Corwin and Barrow among
+  them. Each walks three or four stops with a real action at each:
+  stretch cloth, haul and secure a line, sand a board, light a lamp,
+  chalk the contract board. A round takes 90 s to 2 minutes, so a
+  passer-by sees it. They stop to talk and then go back to work, look up
+  when a board lands hard beside them, and run for the awnings in rain.
+- **Faces that hold up close.** Repaint the six people the story talks
+  to most, Oda and Corwin first: warm skin, drawn brows and lids, a
+  mouth that moves. Give background residents at least five shapes.
+- **A sky that passes news.** Along the first fifteen minutes, place
+  sightings so something new comes into view about every 40 s: a flier
+  racing past, a ferry, a rare on a ridge, smoke over the Cinder Gull,
+  Mossback's shadow.
+
+**Done when:**
+
+- In ten minutes on Kitewick's square, at least four fliers arrive or
+  leave, two townsfolk are at work at any moment, and all six are seen
+  at three stops each.
+- Interrupt a worker, and the job resumes when the talk ends.
+- "Where can I help?" gives a place that is really active, ten times in
+  ten.
+- Two fresh fifteen-minute runs each count at least 23 new things seen
+  or heard, with no gap over 90 s. Loot, chat and repeats don't count.
+
+**Source:** Signal Dunes R2, level best on M1 (7) and A7 (7). Its
+review: *"Named adventurers and vendors walk jobs between the well,
+gates and camps … the Road Channel answers 'Where can I help?' with a
+pinned place; Nara joined and stayed with the courier"* (M1). Shape in
+`signal-dunes-clean-room/docs/media/features/market-life-d.jpg` and
+`caravan-d.jpg`. Driftwood R3 ties on both rows but is the weaker model
+here: *"Work rounds and lamplighting are in the code, but neither lane
+caught one"* (A7), which is why these rounds are short. Its cast of
+eight sets the number, and its repeating chat (M1) sets the line count.
+The pace is Driftwood R3's (W9, 8): a notice every 26 to 30 s.
+
+### 5. One line at a time, and a full desk on the desktop
+
+**Lifts:** U3 6 → 7, U5 6 → 7, U11 6 → 7 (with fix 9).
+
+**Build:** A quiet screen that says one thing, then stops.
+
+- **One chip** under the minimap holds the tracked step in two lines at
+  most. A happening takes the chip over with its name, tally and a large
+  timer, and hands the same step back when it ends or you leave.
+- **One message slot,** one line, up to 2.5 s. Loot and marks add up
+  into one counting line. Small messages are dropped, never stacked.
+- **The middle stays empty** but for prompts, damage numbers, the
+  crosshair and the waypoint. Hints move to the lower edge.
+- **Hints once per save.** Each shows the first time it matters, alone,
+  and goes when the player does the thing. A failed crossing or a
+  Continue does not bring it back; it stays in a How to fly page.
+- **Portrait at rest** shows the chip, the minimap, one menu button with
+  the Reach's badge, and the thumb buttons, which never move. The other
+  menu icons open from that button. Health shows in a fight and fades
+  4 s after it is full again.
+- **Desktop gets its own layout.** A chat window sits low on the left
+  with Calls, Journey and Battle, fading when quiet. Small icons over
+  the action bar show food, charm and wind with time left. Pack,
+  character and journal open as windows that leave the world in view.
+
+**Done when:**
+
+- Over a recorded fifteen minutes there is never more than one message
+  and one hint, and the middle holds only the four allowed things.
+- A happening during a quest shows one chip, not two, and the step comes
+  back after it.
+- No hint appears twice in one save, a fall and a Continue included.
+- At 402 x 874 and 874 x 402 nothing overlaps the thumbs or a boss's
+  title, also after rotating in mid-flight.
+- At 1440 x 900 no label is smaller than 14 px, no panels overlap in a
+  boss fight, and chat can be read without opening a menu.
+
+**Source:** U3 from Mossgate R3, the only zone at 7: *"At rest only the
+book, tracker, minimap and thumbs; HP and the large tracker fade in
+quiet legs … an event can take over the next-step slot"*
+(`mossgate-clean-room/docs/media/hud/exploring-p.jpg`). U5 from
+Driftwood R3, level best at 8: *"hotbar with key labels and cooldowns,
+target frame, XP bar, square map, tracker, party list and chat. Panels
+open as windows, not blown-up phone sheets"*
+(`driftwood-clean-room/docs/media/hud/exploring-d.jpg`). Driftwood's own
+U3 is 6, its portrait lines stack, so it is not the model for the quiet
+part; its desktop text is small, hence the 14 px floor.
 
 ## Projected scores
 
-After the fix-first list and the five borrows. Only changed criteria
-are listed; every other criterion keeps its review score. U4 and P6
-stay `?` and out of the means.
+| Category                | Now  | Projected | What moves              |
+|-------------------------|-----:|----------:|-------------------------|
+| G Graphics              | 7.17 |      7.33 | G4 6 → 7                |
+| W Zone, content, world  | 7.25 |      7.42 | W9 6 → 7, W10 5 → 6     |
+| M Fun MMO               | 6.75 |      7.08 | M1, M7 6 → 7, M11 5 → 7 |
+| A Animated and detailed | 6.88 |      7.25 | A3, A5, A7 6 → 7        |
+| U UI and HUD            | 6.90 |      7.20 | U3, U5, U11 6 → 7       |
+| P Polished, no slop     | 6.00 |      6.83 | P2 6 → 7, P3 5 → 7,     |
+|                         |      |           | P4 5 → 6, P5 6 → 7      |
+| **Overall**             | 6.82 |  **7.19** |                         |
 
-| Id  | Now | Then | Why                                          |
-|-----|----:|-----:|----------------------------------------------|
-| G4  |   6 |    7 | Borrow 1: the camera pulls in                |
-| G6  |   7 |    8 | Borrow 4 squalls; borrow 3 caps the flash    |
-| W9  |   6 |    7 | Fix 6 ends the stall; sky-farers and calls   |
-| W10 |   5 |    7 | Fixes 3 to 5; borrow 1 wards and landings    |
-| M1  |   6 |    7 | Borrow 4: sky-farers, calls, rounds          |
-| M4  |   7 |    8 | Fixes 8 to 10: calls, the text, Oda's loop   |
-| M7  |   6 |    7 | Borrow 3; fix 7 (Harrow)                     |
-| M9  |   7 |    8 | Fixes 2 and 7; borrow 1 (no lens in a boss)  |
-| M11 |   5 |    7 | Borrow 4: weather, wind clock, return loops  |
-| A3  |   6 |    7 | Borrow 3: hit-stop, recoil, contact          |
-| A4  |   7 |    8 | Borrow 2: four raider builds                 |
-| A5  |   6 |    7 | Borrow 3: windups, deaths                    |
-| A7  |   6 |    7 | Borrow 4: ten rounds, squall shelter         |
-| U3  |   6 |    7 | Borrow 5: one toast, one chip, clear middle  |
-| U5  |   6 |    7 | Borrow 5: chat window, bars, buffs           |
-| U11 |   6 |    7 | Fix 8; borrow 5 hints once                   |
-| P2  |   6 |    7 | Borrow 2: faces, foliage, no stipple         |
-| P3  |   5 |    7 | Borrows 1 and 2: undersides, six-way orbits  |
-| P4  |   5 |    7 | Fixes 3 and 4; borrow 1                      |
-| P5  |   6 |    7 | Fixes 2, 3, 4, 9 and 11                      |
-
-| Cat | Now  | Then | Sum                     |
-|-----|-----:|-----:|-------------------------|
-| G   | 7.17 | 7.50 | 45 / 6                  |
-| W   | 7.25 | 7.50 | 90 / 12                 |
-| M   | 6.75 | 7.25 | 87 / 12                 |
-| A   | 6.88 | 7.38 | 59 / 8                  |
-| U   | 6.90 | 7.20 | 72 / 10                 |
-| P   | 6.00 | 7.00 | 42 / 6                  |
-| All | 6.82 | 7.30 | mean of the six         |
-
-The risk is in P: P4 and W10 at 7 would be the best in any room (none
-is above 6), and P reaches 7 only if borrows 1 and 2 both land in
-full; with one cut, P stays near 6.7. M11 at 7 rests on weather, the
-wind clock's Lantern turn and three return loops under a fixed sun;
-if a true night is required it is 6. U5 could reach 8 if the desktop
-HUD lands whole; it is held at 7.
+- **P stops just under 7.** Both drafts projected 7.00, one by taking P4
+  to 7 and the other by taking P1 to 8. No zone has passed 6 on P4, and
+  only Driftwood R3 has an 8 on P1, so neither is counted. Either one
+  would bring P to 7.00.
+- **G4** comes from fixes 1 and 3: nearly every weakness the review
+  gives is the lens in geometry, something blocking the view, or the
+  dock's first framing.
+- **W10** stops at 6, the best any zone has.
+- **M11** needs the winds and the after-ending list together. With the
+  winds alone it is 6, and M is 7.00.
+- **P5** assumes the restart checks pass. A crash on a real iPhone would
+  undo it, and no lane can see that.
 
 ## Not this round
 
-- A true day and night: the zone's own description fixes a golden hour
-  that never ends; the wind clock's Lantern turn is the change instead.
-  Jake can rule.
-- Loot and economy (M5 6): hinted caches off the line that pay marks
-  and a fitting part, and a later fitting tier as a long sink.
-- The loading screen's toy, lore line and named steps (U2 already 7).
-- Climbing for the hero (A2 7, M8 8).
-- The minimap stacking Kitewick's layers on top of each other (U6 7).
-- Item comparison and what a stat does (U8 7).
-- New islands, chapters, a replacement finale or online services.
-- Splitting the 7.28 MB main chunk and phone frame rate (P6 `?`).
-- Audio mix and cue weight, unheard until Jake listens (M10 7).
+- A long sink for marks, and richer drops (M5 stays 6).
+- Harder puzzles than turning a shutter: W7 is already 8.
+- A loading card with progress and detail: U2 is 7.
+- Real or asynchronous other players.
+- A day and night cycle: the low, still sun is the zone's own rule.
+- The minimap over stacked platforms at Kitewick; the lit stair foot
+  should be enough for now.
+- Climbing: flying is the zone's movement, and M8 is 8.
+- The one large first download, and frame rate, heat and memory on a
+  real iPhone.
+- How the sound mix feels: nobody has listened yet.
 
 ## Where the drafts differed
 
-- **Edges and the camera: a borrow, not a fix.** Codex put the edge
-  rails, landings and camera clearance in fix first (its 1 and 4);
-  Opus made them borrow 1 from the outside bar. Kept as borrow 1: the
-  review lists them as its top two gaps, not in its fix-first list,
-  and they are the room's three lowest rows (W10, P4, G4). Codex's
-  specific parts (the late brake, return legs at the current height,
-  Oda and the Warden spaced in talk, bloom on edges, the east stair
-  and the Rootvault in the camera check) are folded in, and its
-  first-arrival overshoot stays a fix (5).
-- **Caches that pay for a fitting (Codex borrow 5, M5 and W9).** Left
-  for a later round: it lifts two 6s by one each, where borrow 1 lifts
-  three 5s and a 6 in the weakest category; W9 is lifted by fix 6 and
-  borrow 4 anyway. Its "best time on the Kite Run" and "next contract"
-  survive as return loops in borrow 4.
-- **Day and night.** Codex proposed a 15-minute day with a short
-  plum-blue night; Opus a wind clock under a fixed sun. Kept the wind
-  clock: the zone's own description and look doc fix "a golden hour
-  that never ends" and "the sun stays put". Codex's forecast on the
-  map, the clock running while away and keeping its phase through
-  Continue, the windsock and wharf warning and the through route kept
-  open are joined into it.
-- **Undersides (borrow 2).** Both had it; Opus's version also takes
-  the faces and the cloned raiders. Codex's iPhone frame target is
-  dropped as a check, since P6 stays `?` until a real phone; a
-  before-and-after frame-time guard stands in.
-- **Hits (borrow 3).** Joined: Opus's hit-stop, finisher, punishes and
-  deaths, with Codex's three foes that each teach an answer, the fan
-  against glaive commitment and a miss without feedback.
-- **HUD (borrow 5).** Joined: Opus's slots and clear middle, with
-  Codex's thumb sizes, the three screen sizes and shared call history.
-  Codex projected U5 to 8; held at 7 here.
-- **Harrow's length (fix 7).** Opus asked 6 to 10 minutes, Codex 4 to
-  6; merged at 60 to 150 s for the first act (the round-1 bar) and 5
-  to 8 minutes for a first win. Codex's "make Zephra's release read as
-  required" is dropped: the review finds the release working.
-- **Oda's opening wall (fix 8).** Only Opus had it; kept, the review
-  names it under W1 and U11.
-- **Projected W.** Opus's table gave 7.33 with both W9 and W10 raised;
-  the sum is 90 / 12 = 7.50.
+The drafts agreed on all five subjects and on the source zone of each.
+They differed in size and in a few parts.
+
+**Fixes**
+
+- **Lantern Tide's missing result:** Codex only; Opus left it for later.
+  Kept, last: the review's W11 supports it and it is small.
+- **Rails and the 10-degree walk:** mostly Opus; Codex asked for blind
+  drops to be protected. Kept, since easy falls are the review's first
+  gap.
+- **Hands, crossbow and calls after Continue:** two fixes in Codex, one
+  in Opus. Joined.
+- **Snags and landings:** one fix in Codex, two in Opus. Kept as two,
+  because their checks differ.
+- **Harrow's length:** Opus only. Kept; the review calls the pool
+  spongy.
+- Nothing was dropped as unsupported.
+
+**Borrows**
+
+- **Undersides:** Opus asked for sixteen places, Codex four. Twelve: the
+  eight the review's notes point to, and four to be found. Four would
+  not move P3 by two points. Opus's P1 lift is not counted.
+- **Combat:** Opus's fuller version, with Codex's set, sweep and finish,
+  the crossbow hit and the same-gear comparison. Opus's new balance bar
+  is dropped: the bosses already have their own answers, and the HUD is
+  being thinned. Its freeze lengths are dropped too, because the game
+  already has a freeze of about that length that nobody noticed. Codex's
+  50 % bonus for timed play was below the source's amount (double).
+- **Wind:** Opus's three winds over the whole zone, not Codex's one
+  cloud front at Kitewick, because the gap is a world that never
+  changes. Four perches and five wrecks are cut to three of each. Kept
+  from Codex: the dock's wind board, the windsocks and safety for riders
+  already committed. Opus's shrine bells are dropped, because the
+  shrines already ring for the Lantern Tide. The Tide has its own
+  twelve-minute clock, so the brief says where it falls.
+- **The time to beat:** both drafts put it on the Kite Run. The wind
+  steers that ride, so it moves to Brisa's post run, the room's timed
+  race.
+- **Fliers and town:** Opus's ten fliers and eight townsfolk are cut to
+  eight and six; Codex's two and two would be too few to notice. Rounds
+  use nearly Codex's short length, because reviewers of other zones
+  missed long ones. The interrupted job comes from Codex.
+- **Faces and raiders:** Codex put both with the undersides. They sit
+  with the people and the fights, as Opus had them.
+- **Density (W9):** Opus only; Codex left it out. Kept inside the fliers
+  borrow with a count, since the review measured it under the bar.
+- **Desktop HUD (U5):** Opus only; Codex left it out. Kept, since it is
+  the review's tenth gap, the same pass touches it, and Driftwood R3 is
+  a new and strong model.
 
 ```json
 {"room": "Sky Reach", "slug": "sky-reach", "author": "merged",
  "review_sha": "e932bcdd7b436c6e29734798d21321c2eae600ac",
- "fix_first": ["The end card closes on the jump key",
-               "First person loses its hands and crossbow after Continue",
-               "The board wedges under the Orchard bridge",
-               "The ledge under Kitewick has no way back up",
-               "The first arrival at Kitewick overshoots",
-               "The first sliver hunt stalls",
-               "The final boss can't be finished unaided",
-               "Oda's talk walls the opening and loops in the finale",
-               "The Reach's calls are empty",
-               "A broken dialogue line",
-               "Saves late in a run",
-               "Prove done: one unaided run from level 1 to the end card"],
- "borrows": [{"title": "Edges that hold, and a camera that pulls in",
-              "criteria": ["W10", "P4", "G4", "P3"],
-              "source": "outside (Wind Waker, Breath of the Wild); Brasscap R2, Cratefall R3"},
-             {"title": "Every seen square metre finished, nothing plastic",
-              "criteria": ["P3", "P2", "A4"],
-              "source": "Signal Dunes R2, Mossgate R3, Cratefall R3"},
-             {"title": "Hits with weight, and foes that teach their answer",
-              "criteria": ["M7", "A3", "A5"],
-              "source": "Cratefall R3, Mossgate R3, Signal Dunes R2"},
-             {"title": "The sky keeps its own time, and other sky-farers are out in it",
-              "criteria": ["M11", "M1", "A7", "W9", "G6"],
-              "source": "Driftwood R2, Mossgate R3, Signal Dunes R2"},
-             {"title": "One quiet HUD on the phone, a full MMO HUD on desktop",
+ "fix_first": ["The camera goes inside things",
+               "Places that hold the player",
+               "Edges and the first landing",
+               "The first sliver hunt has no target",
+               "Harrow is not finished unaided",
+               "Continue loses the crossbow and the calls",
+               "Continue may restore an older save",
+               "The end card vanishes",
+               "Oda's lecture and one broken line",
+               "A lost Lantern Tide shows nothing"],
+ "borrows": [{"title": "Finish what a fall shows you",
+              "criteria": ["P3", "P2", "W10"],
+              "source": "Driftwood R3"},
+             {"title": "Blows that land, foes that answer",
+              "criteria": ["A3", "A5", "M7", "P2"],
+              "source": "Driftwood R3"},
+             {"title": "The wind turns",
+              "criteria": ["M11", "W9"],
+              "source": "Driftwood R3"},
+             {"title": "Fliers with names, a town with jobs",
+              "criteria": ["M1", "A7", "W9", "P2"],
+              "source": "Signal Dunes R2"},
+             {"title": "One line at a time, and a full desk on the desktop",
               "criteria": ["U3", "U5", "U11"],
-              "source": "Mossgate R3, Cratefall R3"}],
- "projected": {"G": 7.5, "W": 7.5, "M": 7.25, "A": 7.38, "U": 7.2,
-               "P": 7.0}}
+              "source": "Mossgate R3 and Driftwood R3"}],
+ "projected": {"G": 7.33, "W": 7.42, "M": 7.08, "A": 7.25, "U": 7.2,
+               "P": 6.83}}
 ```

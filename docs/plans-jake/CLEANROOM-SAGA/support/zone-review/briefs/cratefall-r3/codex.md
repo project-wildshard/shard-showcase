@@ -1,244 +1,244 @@
-# Cratefall · R3 room brief
+# Round-3 brief: Cratefall
 
-> Written by: codex
-> **State:** draft, 2026-12-03.
-> **Reviewed SHA:** `f565b754b7a8` (post-remaster).
+**Author** codex · **Date** 2026-12-22
+**Reviewed build** `f565b754b7a8`
 
-**Baseline 7.02/10.** Graphics (G) 7.17, world (W) 7.42, MMO (M) 7.17,
-animation and detail (A) 6.75, UI and HUD (U) 7.10, polish (P) 6.50.
-Polish and animation are the two categories below 7. Phone HUD and
-phone frame rate are unmeasured.
+Cratefall's R3 review scored **7.02 overall**, third of nine clean rooms
+in the refreshed catalogue. Polish (**6.50**) and animation (**6.75**)
+are the two categories below 7. This refresh uses the same Cratefall
+review and the catalogue now led by Driftwood R3 at 7.56.
+
+| Category | Reviewed |
+|---|---:|
+| Graphics | 7.17 |
+| World and content | 7.42 |
+| MMO | 7.17 |
+| Animation and detail | 6.75 |
+| UI and HUD | 7.10 |
+| Polish | 6.50 |
 
 ## Fix first
 
-No scored criterion is 0–2. Clear these checks before the borrows.
+The review has no scores from 0 to 2.
 
-1. **Lock-up gate.** The Physics Yard gauge can read 4/3 with the gate
-   shut. Push crates onto two distinct marked plates, then onto the
-   third. The gauge shows 2/3 with the gate shut, then 3/3 with the gate
-   open and passable. Stacking a crate on an occupied plate adds zero.
-   Reset the course and solve it again.
-2. **Lookout weapon swap.** Count the Holes asks for the bow where safe
-   ground blocks the swap. Reach the first lookout with sword active
-   and bow equipped. Swap, aim and scan all three nests from their
-   marked lookouts, then swap back and hand in. The player can stay on
-   the safe side of each lookout throughout.
-3. **Gatecrasher directions.** The burrow follow-up sends the player
-   north, while Odell and the map send them to the south Pallet Docks
-   gate. Follow the offer, tracked objective and map from Brasswick.
-   All three agree on the south gate and lead to the Gatecrasher.
-4. **Quest-log progress.** The bars look nearly empty at any count.
-   Inspect objectives at 0/5, 2/6 and 5/5. The fills show empty, one
-   third and full, and the completed objective is marked ready.
-5. **Odell's marker.** The name and offer marker hover over a bench.
-   Approach from both sides of the street and follow Odell during a
-   turn. The marker stays above his head and changes at turn-in.
-6. **Overlapping HUD.** The world-event banner covers the Character
-   header, quest and level notices cover Odell's face, and the landscape
-   waypoint covers the tracker. Start a drop with Character open, hand
-   First Day in, and track a gate in landscape. Keep headers, close
-   controls, faces and the tracked line clear. In portrait at melee
-   range, read the Titan's exposed core with its boss bar and crit text
-   visible around it. Equip a weapon from the phone-sized panel and
-   confirm the HUD returns to its original position after closing it.
-7. **Rock boardwalk recovery.** Missing the switchback can pin Rook
-   between plank and rock. Step off the inside and outside of that turn
-   and at the next landing. Each attempt either stays on the walk or
-   reaches a landing with a visible way back onto it. Finish the climb
-   after each attempt without returning to town.
-8. **Stable and shop snags.** Biscuit catches at Wren's stable corner
-   and shop fronts catch Rook before the talk prompt. Return to Wren
-   from both sides, mounted, and walk back out after dismounting. On
-   foot, walk to Voss and Pim and back. Both talk prompts should be
-   reachable from the visible entrances without snagging.
-9. **Hidden damage on the Plumb Heights ride.** The reviewed ride lost
-   85 HP without a visible cause. Re-ride from the Docks to Benchmark
-   Camp by day and night and trace any damage to the hit that caused
-   it. A clean road run takes zero damage. Deliberately draw a roadside
-   attack and verify the tell points to the attacker or named hazard
-   before impact and that any dismount has visible feedback.
-10. **First-camp pursuit.** One alerted mite can wake a chain through
-    several Crate Fields camps. Run past the first five camps at level
-    1 without fighting, reach the nearest marked safe exit and wait 20
-    seconds. Only the camp currently engaged pursues, the pursuit ends
-    at its boundary and no next camp joins by relay. Deliberately fight
-    at the first camp and confirm one mite can attack at a time and
-    shows its tell before each hit.
-11. **Camera clipping.** The grapple camera enters a beam, close
-    first-person views can enter scenery, and fight lock can point into
-    the Blast Wall. Re-run the Grapple Course pull, aim beside the range
-    and shop walls, then fight the first mite at the Blast Wall. The
-    view stays out of solid geometry, and the mite or its directional
-    warning stays readable through windup and impact.
-12. **Grapple Course label.** Replace “TEST COURSE” with the course's
-    player-facing name. Start, finish and reset once. The prompt, timer
-    and result all show the same name.
-13. **Odell's cuffs.** The dialogue close-up exposes holes around the
-    rolled sleeves. Open his greeting and hand-in and watch the full
-    gesture from the talk camera. The cuffs stay closed throughout.
-14. **Supply-drop guard strays.** The last guard can wander outside
-    the beam into a neighbouring pack while the crate reads Guarded.
-    Draw the last guard toward a nearby camp. It breaks pursuit and
-    returns to the marked drop site. Clear it there and pry the crate
-    open with the neighbouring camp still idle.
+- **Lock-up gate.** The Physics Yard counter can reach 4/3 with the gate
+  shut. Count each of the three plates once while occupied. Push crates
+  onto all three in two different orders and enter the reward area
+  each time. Shifting one crate on and off a single plate must never
+  add a fourth count.
+- **Count the Holes lookout.** Safe ground blocks the bow swap the
+  scope prompt asks for. Start with the sword active and a bow in the
+  other slot. At each of the three lookouts, follow the prompt from the
+  marked ground and see exactly one nest credited, then turn in at
+  Tallyline Post.
+- **Gatecrasher directions.** The burrow follow-up says north while
+  Odell and the map send Rook south. From the follow-up hand-in, check
+  that dialogue, log, tracker and pin all name or lead to the same
+  south Docks gate and that following them reaches the hunt.
+- **Quest-log progress.** Objective bars stay nearly empty even when
+  the counts advance. Open the log at 0/5, 5/5 and 2/6. The fills must
+  be empty, full and one-third respectively, including after reopening.
+- **Odell's marker.** The nameplate and exclamation mark float over a
+  bench on the first approach. Walk in from spawn and circle Odell
+  while the quest is available. Both markers must stay over his head
+  and the talk prompt must resolve to him.
+- **HUD overlaps.** Start a supply drop with Character open and keep
+  its header readable and usable. In landscape, approach a long
+  waypoint label with a quest tracked and keep both labels legible.
+  In portrait, check that the Titan's health bar and crit readout
+  leave the core visible during an exposed window. Check that equipping
+  a bow by touch leaves the panel and its controls in place.
+- **Rock and stable passage.** A missed Rock switchback puts Rook in
+  the boards-and-rock pocket, and Biscuit catches at the stable return
+  corner. Close the pocket or leave a walkable way back to the stairs.
+  Ride into and back out of the stable from both sides without wedging
+  or dismounting. Check that Voss's counter and Pim's doorway can be
+  approached to prompt range without running against their fronts.
+- **Damage on the Plumb Heights ride.** Re-ride the Docks-to-Heights
+  approach by day and by night and account for any HP loss. Where a
+  machine or hazard can hit a rider, give a timely visible tell and
+  the normal hit or dismount feedback. A clear stretch must cost no HP.
+- **First-camp aggro chain.** The opening walk can pull 13–21 Mites
+  that queue up and kill a still level-1 player in about 18 seconds.
+  Keep alerts within a camp and give the pursuers a clear disengage
+  point. On a fresh run, draw the first camp, retreat to East Gate
+  without attacking, and see the pursuit break without waking a second
+  camp. One Mite can attack at a time in the first band.
+- **Camera occlusion.** Reproduce the Blast Wall auto-turn, the
+  grapple past the beam, aim from the range and shop edges, and
+  melee at the Titan's feet. From the usual lines in and out, the
+  view must stay outside solid geometry, leave the aiming centre
+  clear, and keep the current attacker or Titan tell visible in
+  portrait. Reframe the Summit Bell opening so the bell is visible
+  from its first beat.
+- **Grapple course sign.** Replace the “TEST COURSE” sign with the
+  in-world course name. Check it on approach and at the course start.
+
+**Shipped since review**
+
+- `76d15a4`, `c079258` and `876fed8` add automatic recovery on foot
+  and a menu rescue that can dismount the rider, with tested open-ground
+  placement. This addresses recovery that previously needed Return to
+  Brasswick. The Rock and stable checks above cover the passages
+  themselves.
+- `1b090fa` brings rain wetting to the town square. `764e729` also
+  ships improved water and bounded exposure. `abc67c0` measures a
+  shaded daytime alley. The review's open-field night readability gap
+  remains unverified.
+- `fe309a5` through `1581fb5` change staged trailer shots, including
+  the Titan counter and aftermath. The live-fight camera checks still
+  apply.
 
 ## Five borrows
 
-### 1. Roads and fights that stay in frame — W10 6 → 7, G4 6 → 7, P4 6 → 7
+### 1. Clean approaches at yard speed
 
-**Build:** Give four routes a readable approach in each direction.
-Start with Brasswick to Tallyline Post, the south gate to Berth Nine,
-the quarry fork to Benchmark Camp and the Rock boardwalk to its
-lookout. At each decision point use a gate, mast or quarry structure
-to show where the road goes. Rail or block the outside of turns that
-overhang a drop. On slopes and near walls, bring the follow camera in
-and up smoothly to clear stone and see the landing. Keep Rook and the
-attacking mite in view on the first fight's approach, using a direction
-cue when the next attack enters from outside the view. At the Titan,
-frame the part the player needs to read: fist, lit pylon or core. Aim
-the summit-bell cut past the ledge sign so the bell and town line up.
+**P4 6 → 7, W10 6 → 7**
 
-Walk the four routes both ways and ride the three roads. At every fork
-point out the next landmark before opening the map. Check the missed
-turn at the Rock, the summit-bell cut and one full tell-to-impact
-sequence in the first fight and in each Titan phase at phone portrait
-size. The way, landing and needed tell stay visible and the camera
-clears nearby stone, rail and roof.
+**Build** Give Rook a continuous waymarked run from East Gate to
+Tallyline, from the south Docks gate to Berth Nine, and from Berth Nine
+to Benchmark Camp. Put a painted yard marker before each blind turn
+with the next gate or mast visible by the following one. Fit quarry
+guardrails where these marked roads skirt a damaging drop. Give the
+follow camera room to shorten over ramps and past bridge posts, then
+ease back out after clearing them. In portrait, take all three legs in
+both directions on foot and on Biscuit, once at a walk and once at
+full speed. Follow the signs with the waypoint hidden. Each run must
+reach the named destination with zero collision stops, falls on the
+marked route or frames inside the road, rails or rock.
 
-**Source:** Outside bar, catalogue G4, W10 and P4. Wind Waker sets the
-landmark-at-the-fork and road-edge bar. The physics bar uses Breath of
-the Wild's close camera, which pulls in before it crosses solid rock.
+**Source** Outside bar. The catalogue's W10 bar calls for a visible
+landmark, guarded lethal edges and snag-free marked routes. Its P4
+bar calls for camera pull-in before world contact. Driftwood R3 scored
+5 and 6 here, respectively, with misleading waypoints and harbour
+and camera snags. [Catalogue](../../CATALOGUE.md)
 
-### 2. Three steps from salvage to a fitted rig — M5 6 → 7
+### 2. Quarry views that hold when you turn round
 
-**Build:** Keep Scrip and the existing salvage trade. Give Pim three
-visible fittings at levels 2, 7 and 16: a riveted wrist guard, a
-replaceable insulated shoulder plate and a final forged shoulder
-assembly. Each fitting improves one stat and changes Rook's model when
-equipped. Show the price, level and stat change before purchase. Let
-an existing named rare's salvage tune the middle fitting as an
-optional second purchase. Keep the medals, times and first-clear
-rewards on the riding lap and summit, with a smaller Scrip purse and
-one piece of ordinary salvage. Each path should feel worth taking.
+**P3 6 → 7, G4 6 → 7**
 
-On a fresh quest-first run, turn in First Day and sell its ordinary
-salvage. The wallet covers the entry fitting or the Trainer Bow at
-level 2. Buying both takes another paid job. From separate fresh
-saves, clear the riding lap and the summit first. Each purse is at
-most half the price of the entry fitting and a repeat pays the
-advertised repeat reward. Take the quest-and-camp route to level 18,
-buying the earlier fittings when they unlock. Price the final fitting
-at roughly a third of the Scrip on hand at the end of that route.
-Buy and equip it, reopen the save and check that it still shows in the
-field and on the Character screen.
+**Build** Dress three short stretches seen on normal outings. Let the
+East Gate's stone returns frame the Great Stack, give the Plumb Heights
+escarpment broken ledges and smaller spoil shapes under the survey
+tripod, and dress the Rock from below its boards with visible braces,
+footings and worn steps. At each stretch, give the walking view a near
+edge, a readable landmark and a distant ridge or skyline. Check six
+evenly spaced looks around Rook at each site, at walking height and
+from the nearest reachable higher or lower standing point. The goal
+is a clear landmark from the approach and finished joins, backs and
+undersides on the way past.
 
-**Source:** Signal Dunes, merged M5 at `5c253924807a`. Ordinary salvage
-sells, rares drop special items, and level gates separate purchases
-across a 60–3,375 mark price range. The media library's “Old Nettle's
-whips” and “Hask's camel gear” entries (`4963f2df01d5`) show an ordered
-upgrade track and a later level-gated fitting. Its M5 note also
-records the cost of having too few useful purchases early.
+**Source** Driftwood R3, G4 and P3. The port's terraced approach leads
+through the quay and stairs to the gate, and a full turn in port holds
+up. The zipline clip shows eight seconds of playable framing with
+finished surfaces below and a landmark held ahead.
+[Merged review](../../cleanroom-driftwood-r3/REVIEW.md)
 
-### 3. Bow handling and three workshop faces — A3 6 → 7, A6 6 → 7, P2 6 → 7
+### 3. Show the hit in Rook's pose
 
-**Build:** Rework the Trainer Bow in first person around three
-readable beats: nock, draw and release. Show fingers seating a shaft,
-the string and limb taking the load, then a visible recoil and return.
-Use the range to check the shaft stays lined up on short and full
-draws and clears the view on release. In Crate Fields, the opening
-blade's heavy blow should visibly carry Rook's weight into the hit and
-show a machine's stagger before the sparks clear. Record one hit and
-one miss with damage numbers hidden and check that the motion alone
-distinguishes them.
+**A3 6 → 7, P2 6 → 7** with the close-up work in borrow 4.
 
-Use normal talk distance for Odell, Voss and Pim. Give each a distinct
-face and hands shaped for the shot, with Odell's working coat, Voss's
-apron and Pim's shop kit reading in silhouette. Odell's lids follow the
-eyeball and his cheeks move with the smile. Cycle greeting, offer and
-hand-in or shop lines for all three in portrait and landscape. Check
-that eyes settle on Rook, mouths and cuffs hold through the poses and
-each resident reads by face and workwear with the nameplate hidden.
+**Build** Start with the Shop Blade and Trainer Bow, the weapons a
+fresh player sees. Give the blade's heavy three readable beats: a
+planted wind-up, edge-to-shell contact with a brief impact freeze, and
+a recovery through the hips. A Mite folds and drops its lid on the
+final hit. When the Gatecrasher breaks, its drill drops before the
+finisher lands. Give the drawn bow shaped limbs, a grip that fits both
+posed hands, and a nocked arrow whose release and string recoil are
+visible below the reticle. In portrait, record one light hit, one
+heavy, the two different finishes and one full draw and release at
+normal speed. A viewer should identify the moment of contact or
+release from the bodies and weapon with damage numbers hidden.
 
-**Source:** Brasscap R2, merged A3 and A6 at `55cc2189f87d`. A3 records
-distinct knife impact, recoil and reload beats, with the staged knife
-lunge and six-second maul clip in its media library. A6 names three
-figures whose workwear and features read in normal interactions, with
-the gunsmith doorway still for scale. For P2, the catalogue's outside
-bar asks for the same finish in weapon, talk and quarry close-ups.
+**Source** Driftwood R3, A3 and M9. Its heavy has a distinct wind-up,
+sweep and low finish, backed by hit-stop, knockback and a separate
+break-and-finish beat. The review also verifies a resolved ranged
+weapon in first person on phone and desktop. Borrow that clarity
+while keeping the weapon and reaction specific to the yard.
+[Merged review](../../cleanroom-driftwood-r3/REVIEW.md)
 
-### 4. A shift in Brasswick — A7 6 → 7
+### 4. Faces and hands that tell you who runs the yard
 
-**Build:** Give three residents distinct, visible work loops. Odell
-checks a tally at the Mainspring and walks back to his post. Voss sets
-out a weapon at opening and puts it away at dusk. One passer-by crosses
-the square to the fountain after the shift bell. Give Odell and Voss a
-rest pose and a different speaking gesture each. When a freighter drop
-starts, the passer-by stops, looks up and points once. A greeting
-pauses a route and the resident resumes it after the conversation.
-Odell's offer and Voss's wares stay accessible at their work stops.
+**A6 6 → 7, A7 6 → 7**
 
-Watch one full day-to-night change from the square and enter during
-another from East Gate. See all three residents change position or
-task, one point at the freighter, and Odell and Voss respond to a
-greeting with distinct gestures. Accept or turn in with Odell and buy
-from Voss at both ends of their routines without waiting for a reset.
+**Build** Finish three faces for the talk camera. Odell has a
+wind-creased face and clean rolled cuffs, Tally checks Rook over
+ledger glasses, and Brask has a square jaw and a captain's high
+collar. Give each two timed actions tied to existing dialogue.
+Odell taps a work order and points out the East Gate. Tally pencils
+in the nest count and turns the ledger toward Rook. Brask strikes
+the Titan off the wanted sheet and hangs it on the trophy wall at the
+final hand-in. Before First Day, approaching Odell from the square
+should catch him sorting work orders, then lowering them to greet
+Rook. Keep their hands in the portrait shot. Check that greeting
+and all three conversations. Each face must be identifiable with the
+name hidden, each pair of gestures must read at normal speed, and the
+camera must show intact mouths, cuffs and hands through the motion.
 
-**Source:** Outside bar, catalogue A7. The WoW/GW2 hub bar calls for
-time-of-day routines, distinct idles and talk loops, and ambient
-residents who never have to be on the player's quest path.
+**Source** Driftwood R3, A6 and A7. The review names six recognisable
+people whose faces hold in close shots and records a multi-beat ending
+where hands, posture and gaze carry the scene. The media library's
+Voiced Talk and Supper entries show the range from a routine talk
+shot to a staged payoff.
+[Merged review](../../cleanroom-driftwood-r3/REVIEW.md)
 
-### 5. Finish the quarry from below and behind — P3 6 → 7
+### 5. Work orders that turn salvage into a choice
 
-**Build:** Finish three exposed stretches at play distance: the Rock
-boardwalk's underside and recovery landing, the red outcrops and quarry
-wall beside the Plumb Heights fork, and the Slagworks approach through
-to the dark furnace floor. Under the boardwalk, show end grain, braces
-and rock anchors from the landing. Cut ledges and narrow fractures
-into the quarry forms so the red outcrops have distinct backs and the
-wall breaks at both road and skyline scale. At the Slagworks add slab
-seams and local chips, slag and wear along the doors and work lanes so
-the same fine grain gives way to visible larger forms underfoot.
+**M5 6 → 7**
 
-At each stretch capture four headings at Rook's height and a lower
-view from a reachable landing, dip or stair. Then walk the joins from
-both directions in daylight and after dark. Check for finished backs,
-joined supports, readable ledges and an unbroken ground surface at
-player distance. Repeat the walk without staged camera moves and
-compare the nearest and farthest quarry faces from the fork.
+**Build** At Pim's counter, give the player two useful purchases by
+the first gate, a braced grip for stagger or a tuned bow cam for
+ranged handling. Show the effect, price and salvage requirement up
+front. Price each within reach after First Day and an ordinary
+first-band job. Use field salvage for the parts, and split the
+riding and summit payouts so each medal still pays but a single
+first clear buys at most one of the two opening upgrades in scrip.
+Give Pim one later work order for an Arc Cell upgrade priced in scrip
+and Arc Field salvage. Check a fresh course-first run and a
+quest-first run. At the first gate each can afford one useful upgrade
+if it did the field work. Buying spends the displayed scrip and
+parts, and the player can demonstrate the effect in the next fight.
+At Last Light, verify that the later order is affordable from normal
+late-band earnings. Test that paying for it leaves a competing
+late purchase to save for.
 
-**Source:** Sky Reach, merged P3 at `7dfbbcf8ca59`. The Kitewick and
-Crown sweeps cover four headings each. The “Under the islands, over
-the cloud sea” golden shows why it also needs a low view: the rock
-strata and undersides still hold in the direction a player falls.
+**Source** Mossgate R3, M5. Its kiln demonstrates a meaningful
+mixed price: 65 acorns and five field drops for a +12% staff upgrade.
+Driftwood R3 also scores 7 for early choices, but its review found a
+5,700-coin end purse with no late sink. The mixed price is the part
+to take from Mossgate. Cratefall's payouts and later order still need
+their own play check.
+[Merged review](../../cleanroom-mossgate-r3/REVIEW.md)
 
 ## Projected scores
 
-Estimates after the fixes and all five checks pass. The two unmeasured
-phone rows stay `?` and are excluded. Category means use the reviewed
-rubric's scored rows and carry full precision into the overall mean.
+| Category | Reviewed | After fixes and borrows | Criterion changes |
+|---|---:|---:|---|
+| Graphics | 7.17 | 7.33 | G4 6 → 7 |
+| World and content | 7.42 | 7.50 | W10 6 → 7 |
+| MMO | 7.17 | 7.25 | M5 6 → 7 |
+| Animation and detail | 6.75 | 7.13 | A3, A6, A7 each 6 → 7 |
+| UI and HUD | 7.10 | 7.20 | U9 6 → 7 after the guidance and progress fixes |
+| Polish | 6.50 | 7.00 | P2, P3, P4 each 6 → 7 |
+| **Overall** | **7.02** | **7.23** | Mean of the six unrounded category averages |
 
-| Category | Changed criteria | Projected |
-| --- | --- | ---: |
-| G | G4 6 → 7 (framing) | 7.33 |
-| W | W10 6 → 7 (routes) | 7.50 |
-| M | M5 6 → 7 (economy) | 7.25 |
-| A | A3 6 → 7 (combat), A6 6 → 7 (cast), A7 6 → 7 (routines) | 7.13 |
-| U | U9 6 → 7 (fixed guidance and progress) | 7.20 |
-| P | P2 6 → 7 (close-ups and surfaces), P3 6 → 7 (edges), P4 6 → 7 (collisions) | 7.00 |
-| **Overall** | | **7.23** |
+Polish needs all three gains to reach 7. P2 assumes the bow, resident
+close-ups and visible marker and sign defects pass their checks. U4
+and P6 stay `?` and are excluded from the averages. A device check
+still needs to cover touch in both orientations and frame times and
+memory on the iPhone 17 Pro, including rainy Brasswick at night and
+the Titan. The scores above are projections from the reviewed build.
 
 ## Not this round
 
-- Early elite and camp difficulty tuning after the pursuit fix.
-- Skip-to-choice dialogue and a complete HUD notification priority pass.
-- A new supply-drop opening animation and new reactions to the Titan's
-  defeat.
-- Unboosted full-zone completion proof and human dungeon playthroughs.
-- The owner's real-phone touch and performance checks and board
-  sign-off.
-
-**Done when** all fix-first checks pass and each borrow passes its play
-check on the same build.
+- Retuning the early elites or the full difficulty curve after the
+  first-camp aggro fix.
+- Town-wide shift schedules and a full cast remodel.
+- A new supply-drop opening sequence or a wider rework of notification
+  priority beyond the reported overlaps.
+- New sky, bounce lighting, water or a broader rendering pass.
+- New quests, routes beyond the selected stretches or extra courses.
+- A scored fresh level-1-to-Titan replay and device scoring.
 
 ```json
 {
@@ -248,54 +248,24 @@ check on the same build.
   "review_sha": "f565b754b7a8",
   "fix_first": [
     "Lock-up gate",
-    "Lookout weapon swap",
+    "Count the Holes lookout",
     "Gatecrasher directions",
     "Quest-log progress",
     "Odell's marker",
-    "Overlapping HUD",
-    "Rock boardwalk recovery",
-    "Stable and shop snags",
-    "Hidden damage on the Plumb Heights ride",
-    "First-camp pursuit",
-    "Camera clipping",
-    "Grapple Course label",
-    "Odell's cuffs",
-    "Supply-drop guard strays"
+    "HUD overlaps",
+    "Rock and stable passage",
+    "Damage on the Plumb Heights ride",
+    "First-camp aggro chain",
+    "Camera occlusion",
+    "Grapple course sign"
   ],
   "borrows": [
-    {
-      "title": "Roads and fights that stay in frame",
-      "criteria": ["W10", "G4", "P4"],
-      "source": "outside"
-    },
-    {
-      "title": "Three steps from salvage to a fitted rig",
-      "criteria": ["M5"],
-      "source": "Signal Dunes"
-    },
-    {
-      "title": "Bow handling and three workshop faces",
-      "criteria": ["A3", "A6", "P2"],
-      "source": "Brasscap R2"
-    },
-    {
-      "title": "A shift in Brasswick",
-      "criteria": ["A7"],
-      "source": "outside"
-    },
-    {
-      "title": "Finish the quarry from below and behind",
-      "criteria": ["P3"],
-      "source": "Sky Reach"
-    }
+    {"title": "Clean approaches at yard speed", "criteria": ["P4", "W10"], "source": "outside"},
+    {"title": "Quarry views that hold when you turn round", "criteria": ["P3", "G4"], "source": "Driftwood R3"},
+    {"title": "Show the hit in Rook's pose", "criteria": ["A3", "P2"], "source": "Driftwood R3"},
+    {"title": "Faces and hands that tell you who runs the yard", "criteria": ["A6", "A7"], "source": "Driftwood R3"},
+    {"title": "Work orders that turn salvage into a choice", "criteria": ["M5"], "source": "Mossgate R3"}
   ],
-  "projected": {
-    "G": 7.33,
-    "W": 7.50,
-    "M": 7.25,
-    "A": 7.13,
-    "U": 7.20,
-    "P": 7.00
-  }
+  "projected": {"G": 7.33, "W": 7.50, "M": 7.25, "A": 7.13, "U": 7.20, "P": 7.00}
 }
 ```

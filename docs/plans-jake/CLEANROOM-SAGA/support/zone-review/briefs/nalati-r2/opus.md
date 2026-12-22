@@ -1,520 +1,476 @@
 # Round-2 brief: Nalati
 
-> Written by: Claude (opus writer, Opus 5.5)
+> Written by: Claude (opus)
 
-| Field   | Value                                                   |
-|---------|---------------------------------------------------------|
-| Room    | Nalati Grasslands (slug `nalati`)                       |
-| Repo    | `~/projects/game-demos/nalati-clean-room`               |
-| Review  | `cleanroom-nalati-r2/REVIEW.md`, merged 2026-12-15      |
-| SHA     | `08bc26a5523cfcd8e3a98497c584637227e9974e` (room)       |
-| Author  | opus                                                    |
-| Date    | 2026-12-15                                              |
-| For     | the V3 build run, after the V2 remaster                 |
+| Field      | Value                                         |
+|------------|-----------------------------------------------|
+| Room       | Nalati Grasslands (`nalati`)                  |
+| Review SHA | `08bc26a5523cfcd8e3a98497c584637227e9974e`    |
+| Overall    | 6.26, eighth of the nine clean rooms          |
+| Author     | opus                                          |
+| Date       | 2026-12-22                                    |
+| Round      | 2, a refresh; replaces the room's current one |
 
-| Category                    | Now  | ? |
-|-----------------------------|-----:|--:|
-| G Graphics                  | 6.33 | 0 |
-| W Good zone, content, world | 7.17 | 0 |
-| M Good and fun MMO          | 6.25 | 0 |
-| A Animated and detailed     | 6.00 | 0 |
-| U UI and HUD                | 6.00 | 1 |
-| P Polished, no slop         | 5.83 | 1 |
-| **Overall**                 | **6.26** | 2 |
+| Category                    | Score | Weakest rows                   |
+|-----------------------------|------:|--------------------------------|
+| P Polished, no slop         |  5.83 | P3 5, P4 5, P1 P2 P5 6         |
+| A Animated and detailed     |  6.00 | A2 5, A3 5, A7 5, A4 A5 A6 6   |
+| U UI and HUD                |  6.00 | U10 4, U3 5, U6 5              |
+| M Good and fun MMO          |  6.25 | M2 5, M7 5, five rows at 6     |
+| G Graphics                  |  6.33 | G4 5, G2 6, G6 6               |
+| W Good zone, content, world |  7.17 | W1 6, W10 6                    |
 
-Seventh of nine rooms; Signal Dunes R2 leads at 7.10.
+**Since the review: nothing in the game has changed.** The twelve
+commits after the review's SHA touch only docs, the media tools and the
+trailer. No gap below has been fixed, so every one still stands.
 
-**Weakest:** P (5.83), then U and A (6.00), M (6.25), G (6.33). W is
-the only category at 7. The lowest rows: U10 (chat) at 4; G4, M2, M7,
-A2, A3, A7, U3, U6, P3 and P4 at 5.
+## Rules for this round
 
-**The aim.** Nalati is already a real horse game with a deep world.
-What holds it back is the fight: in band nobody dies, one flask heals
-everything, and in tall grass and rain the foes and their wind-ups are
-hidden, so getting stronger rarely matters. Around that sit the
-polish faults: box cliffs, a camera that goes into rock and spray,
-prompts that steal each other, and a HUD that stacks mid-fight. This
-brief puts combat and polish first, then the HUD and the chat, and
-aims every category at 7.
+- **Riding stays easy.** The riding help (the horse steers round trunks,
+  leans toward the way, never stops dead) was asked for: "way easier,
+  stickier, and arcadey". The fights below get teeth; herding, taming,
+  races and travel don't get harder.
+- **Memory is nearly spent.** Riding measured 1,177 MB against a cap of
+  1,200, and no real phone has been measured. New stone, people and
+  sound must replace something or share it. The riding figure ends the
+  round no higher than it started.
+- **Fix first comes first.** The five borrows assume it is done.
 
 ## Fix first
 
-Everything here is broken or misses a rule the game already sets
-itself. Do it before any borrow. No criterion scored 0–2.
+Nothing in polish scored 0 to 2. These are broken, or stop a player.
 
-**F1. The Mount prompt talks to Marat instead.** With Marat in range,
-pressing the action shown as Mount opens his small talk; it happened
-twice in play. Where: the first minute, beside the lent mare. Fix:
-the action does what its prompt says, always; talk has its own
-prompt. Check: with Marat and the mare both in range, 10 of 10 presses
-of Mount put the rider in the saddle.
-
-**F2. "Taken on the run" stalls at night.** The whistled horse comes
-at a walk (1.9 m/s on a slope) or stops 8 m short, so the running
-mount never offers itself, and the step never says how fast he must
-come. Fix: he comes at a gallop on any ground and passes within mount
-reach; the step names the speed it needs and shows it as he comes.
-Check: six night tries and six day tries, two of each on a slope, all
-pass first time.
-
-**F3. The rider's own actions lose their slot.** At the race start
-the Sky Circuit prompt replaces Get down, so you can't dismount there;
-in camp, people's prompts hide Get down and Pitch your yurt. Fix: the
-rider's own actions (Mount, Get down, Pitch your yurt) have a fixed
-slot no person or activity can take; talk and activities use a
-second. Check: at the Sky Circuit start and in the middle of Aq Bulaq
-with three people in range, Get down shows and works.
-
-**F4. A quick pick starts a race.** Talk cards list activities before
-Farewell, so a fast tap started a race or a courier ride (twice in
-play). Fix: Farewell sits first, in the same place on every card, and
-an activity asks once before it starts. Check: pressing the first
-option on every talk card in the valley never starts a ride.
-
-**F5. The camera goes inside rock and spray.** Behind the Veil the
-frame filled with spray, then solid rock, hiding the rider and the
-puzzle; in the Guardian's room it showed floor and torch, then cut the
-Guardian off at the waist. The game's own test rider flags lens
-failures on 249 of 104,842 and 637 of 77,366 frames. Fix: the camera
-pulls in ahead of rock, yurt walls and spray; spray thins near the
-lens; the Guardian's room uses a framing that keeps him and the rider
-in shot. Check: zero lens failures through the Veil puzzle and the
-Guardian fight, and fewer than 1 in 5,000 frames over a full run.
-
-**F6. Riders wedge.** The rider stuck on a Coiling Dragon cliff at 554
-of 585 m, and at the Running Ground's east edge (x 251.3) until Rest
-then Unstuck; two of six riders aimed at the Coiling Dragon from
-Panlong circle the spruce near (66, -144). Fix: smooth those edges and
-give the climb a line a horse keeps. Check: the scripted rider reaches
-the top from Panlong on 6 of 6 seeds and rides the east edge with no
-Unstuck.
-
-**F7. Landscape marks cover the strike button.** In landscape a
-target plate and event marks drew over the primary button. Fix: no
-plate, mark or banner ever enters a thumb button's rectangle. Check:
-landscape frames of the yearling fight, the flock attack and the Khan
-show no HUD element over any thumb button.
-
-**F8. The minimap shows the surface in the barrow.** Fix: underground
-it shows the barrow's own rooms. Check: in every barrow room the
-minimap shows the room you stand in.
-
-**F9. The barrow chasm.** A gap with no tell costs 25 % of health per
-fall. Fix: mark the edge (broken flagstones, a rope across, dust
-drifting up) and let a fall cost at most 10 % and set you back at the
-near lip. Check: walking the hall, the edge reads from 10 m; a fall
-costs 10 % or less.
-
-**F10. The bow in the saddle stays over the shoulder.** On foot,
-drawing the bow goes to first person; in the saddle the view stays
-behind the rider and the bow stays on his back. The game's own camera
-rule is that any drawn ranged weapon goes first person and melee stays
-third, and on a horse archers' steppe the saddle is the main case.
-Fix: drawing in the saddle blends to first person over the horse's
-neck with the bow in both hands and a crosshair, and the rider can
-turn in the saddle to shoot behind; holstering blends back. On
-desktop, right-click aim is a toggle by default. Check: at a canter
-the draw reaches first person within 0.3 s with the bow in the hands;
-with default settings two right clicks enter and leave aim.
-
-**F11. The first minutes fumble.** The game starts facing away from
-Marat, who stands behind the rider; the tracker says only "Here"; the
-lent mare wanders and her prompt flickers between Mount and Whistle
-(about 1.5 minutes lost); the corral fills with no moment; the
-chapter-two wolf hunt drifts into an 85 s to 2.5 min dead stretch as a
-wounded wolf flees into the grass; the Rim of the Sky step names "the
-whole valley below" on a hillside. Fix: start facing Marat; every
-tracker line names a person or place; the mare stands until mounted
-and shows one prompt; closing the corral gate is a beat (the gate
-swings, Marat's line, the reward); a fled wolf leaves a trail and the
-step says it fled; the Rim step leads to the spot that shows the
-valley. Check: a fresh save is mounted by 1:00 and has chapter one
-done by 4:00, with no stretch over 60 s without something new in the
-first ten minutes.
-
-### Carry-over from round 1
-
-For the merger; strip before the room. Each round-1 item, and whether
-the V2 run closed it, from the round-2 review's evidence.
-
-| Round-1 item                         | Now    | Goes to    |
-|--------------------------------------|--------|------------|
-| Fix 1 loading screen with steps      | open   | Not this   |
-| Fix 2 at most one attacker early     | open   | Borrow 1   |
-| Fix 3 attack marks through grass     | open   | Borrow 1   |
-| Fix 4 no high riders by low quests   | part   | Borrow 1   |
-| Fix 5 waymarked climb to the meadow  | part   | F6         |
-| Fix 6 no snags on the way            | open   | F6         |
-| Fix 7 camera never inside rock       | open   | F5, B2     |
-| Fix 8 the Rim frames the valley      | part   | F11        |
-| Fix 9 right-click aim toggles        | part   | F10        |
-| Fix 10-12 Escape, coat, lambs        | closed | -          |
-| Borrow 1 the first wolf teaches      | part   | Borrow 1   |
-| Borrow 2 riders, talk badge, raid    | open   | B5, B4     |
-| Borrow 3 a quiet HUD                 | open   | Borrow 4   |
-| Borrow 4 horse, giants, barrow       | part   | Borrow 2   |
-| Borrow 5 talk that holds up close    | open   | Not this   |
-
-"Part": built but the review still names the fault (marks and an
-off-screen arc exist but grass hides wind-ups; the aim toggle exists
-but is opt-in; horses and the Khan are done but the barrow is one
-texture). Items 10-12 are not named as faults in the round-2 review.
+1. **The opening stalls at the mare.** The game starts with Marat behind
+   the player's back, the tracker says only "Here", and the lent mare
+   wanders while her prompt flickers between Mount and Whistle. It cost
+   one player about two and a half minutes. Start facing Marat, name him
+   and the metres to him, and keep the mare standing by him until she is
+   mounted. When the last sheep is in, the corral answers: the gate
+   swings shut, the herders shout, the dog barks. *Check:* on five fresh
+   saves, played by someone following only the screen, the rider is up
+   within 45 s and the flock is moving within 90.
+2. **The prompt does something else.** With Marat in range, Mount opens
+   his small talk. By the Sky Circuit post the race prompt replaces "Get
+   down", so you can't dismount. In camp, people's prompts crowd out
+   "Pitch your yurt". What the button says is what it does, and the
+   horse's prompt and the story step's prompt always outrank talk and
+   races. *Check:* 20 presses at each of the three spots, 60 of 60
+   right.
+3. **Farewell is last in the list.** A quick pick starts a race or a
+   courier ride nobody wanted. Put Farewell first and picked, and ask
+   once before a race or ride starts. *Check:* tapping quickly through
+   ten different talks never starts an activity.
+4. **"Taken on the run" stalls.** At night, or on a slope, the horse
+   comes at a walk or stops 8 m short, and the step never says how fast
+   he must be. He comes at a canter or better at any hour and slope,
+   passes within arm's reach, and the step shows his pace against the
+   pace it needs. *Check:* 20 whistles by day and night, on the flat and
+   on a slope: a mount on the run is offered every time.
+5. **The camera ends up inside things.** Behind the Veil it sits in
+   spray, then in solid rock, and hides the rider and the puzzle. In the
+   Guardian's vault it shows the floor, then cuts off his upper body.
+   *Check:* solve the Veil basin and beat the Guardian in both phone
+   shapes with the rider in view throughout, and the Guardian's head and
+   weapon in view at every wind-up.
+6. **Places that hold a rider.** A cliff on the Coiling Dragon near the
+   top (554 m of 585), the east edge of the Sky Meadow on the way to the
+   Running Ground (only Rest, then Unstuck, frees you), and the rise
+   into the Lotus. *Check:* ten scripted rides through each, from
+   different approaches, with no hold over 2 s and no Unstuck.
+7. **The barrow chasm is a trick.** The gap has no tell, and each fall
+   takes a quarter of your health. Break the floor's edge visibly, light
+   it, let grit fall into it, and put a fallen rider back on the near
+   side for no more than a twentieth of their health. *Check:* a
+   first-time player stops at the edge; the cost is measured.
+8. **Marks cover the strike button.** In landscape, a target plate or an
+   event mark can sit on the main button. *Check:* across a whole
+   landscape fight, nothing is drawn over any thumb button.
+9. **The saddle bow is the wrong view.** On foot, drawing the bow goes
+   to first person. In the saddle it stays behind the rider, with the
+   bow still on their back, on a horse archer's steppe. From the saddle
+   too, the draw goes first person: bow and hands in view, the horse's
+   neck and ears below, free to turn and shoot behind. On a computer,
+   right-click aim is a toggle from the first launch, and the weapon
+   wheel opens on the weapon you asked for. *Check:* draw, turn, loose
+   and holster at stand, trot and gallop; first person each time, and a
+   smooth return.
+10. **The first wolf hunt drifts.** In chapter two a wounded wolf runs
+    off through tall grass and heals (4 to 38 health seen), and nothing
+    says it has left. A wolf that runs keeps its wounds, leaves a trail
+    you can see, and stops within 25 m. *Check:* ten plays of the step;
+    none takes over 90 s once the first wolf is met.
+11. **The tracker misleads.** Besides "Here": it measured to the Ford
+    while Marat stood somewhere else, and the Rim step named "the whole
+    valley below" on a bare hillside. Every step names a thing you can
+    see or a place on the map, and its metres lead there. *Check:* read
+    all sixteen chapters' lines, each at the spot where it first shows.
+12. **Rain hides the giant.** The brightest rain strokes cover the Storm
+    Walker as you ride at him. Thin the rain between the rider and him,
+    and let lightning draw his outline. *Check:* in 20 frames spread
+    over the fight, his whole outline reads in at least 18.
 
 ## Five borrows
 
-### 1. Fights with teeth that read in the grass
+### 1. Finished stone, and a lens that never enters it
 
-Lifts M7 5 → 7, M6 6 → 7, M5 6 → 7, M2 5 → 6.
+Lifts P3 5 → 7, P4 5 → 6, P1 6 → 7, P2 6 → 7, G4 5 → 7, G2 6 → 7,
+G6 6 → 7.
 
-**Build.** Fights in the valley are won by reading a foe and answering
-it, not by drinking.
+**Build.** The camp, the horses and the far view are finished. The stone
+is not, and the camera keeps running into it. Fix both together.
 
-- **Two at a time.** Outside boss fights at most two foes attack the
-  rider at once, and below level 4 only one. The rest circle at the
-  edge: wolves pace and howl in the grass, raiders wheel their horses
-  15–20 m out and wait their turn. A patrol passing a fight joins the
-  circle, not the attack.
-- **Every attack shows before it lands, wherever you are.** Each
-  wind-up draws a mark on the ground that sits above the grass and
-  reads in rain, at dusk and at night: ochre as it starts, red when it
-  is time to leave. No wind-up is shorter than 0.5 s. A foe in tall
-  grass rises out of it as it winds up (a wolf's back and head, a
-  leopard's tail) and the grass parts along its run. A blow from
-  outside the view throws a red arc on that edge of the screen.
-- **The flask is a choice.** One draught heals 35 % over 1.5 s and a
-  hit spills it. The flask holds three draughts and refills at any
-  camp fire or from the healer for tenge; the healer sells a fourth
-  and fifth draught and a stronger brew as upgrades. Falling costs a
-  few tenge and you wake at the last fire.
-- **Levels matter.** Plates are coloured by the level gap (grey,
-  green, white, yellow, orange, red); no quest step sends a rider at a
-  pack three or more levels above him; the land's level rises with
-  distance from Aq Bulaq. Each elite asks for one answer: the leopard's
-  leap is dodged sideways, the stone spearman's thrust is ridden past,
-  a raider captain is unhorsed with a lance at the gallop.
-- **Wounded foes keep their wounds.** A fleeing wolf leaves a blood
-  trail in the grass and keeps its wounds for 60 s. It heals only once
-  you lose it by more than 40 m, and the tracker says it fled.
+- **Three stones, each its own.** Pale layered crag rock for the passes
+  and Leopard Crags. Dark wet rock with moss for the Snow Lotus ravine
+  and the Veil. Round river stone for the Künes. Each has drawn layers
+  and cracks, a lighter worn edge, lichen or snow on its upper faces,
+  grass hanging over its lip and loose stones at its foot. Within 15 m
+  of any road or trail, no single flat tone covers more than about 2 m.
+- **The barrow is three rooms, not one wall.** The outer room is timber
+  and rotted felt. The Hall of the Forty has painted plaster with a
+  frieze of forty riders, broken where the roof has come in. The vault
+  is gold over dark stone. A player shown a picture of any wall can say
+  which room it is.
+- **The smith's stall is a forge.** Hearth, bellows, anvil, water
+  trough, a rack of half-made blades, a hide awning with scorch marks.
+  It replaces the plain box and flat canopy.
+- **No glowing columns.** A race gate is two planted lances with a
+  horsehair standard and a ribbon between them, lit from below at night.
+  A find shows itself the steppe's way: a kite circling, larks going up,
+  a thread of smoke, ribbon tied to a stone.
+- **A camera with manners.** It shortens smoothly before it reaches
+  stone, felt, trunk or spray, and never ends inside one. When it has
+  less than 2 m it rises over the shoulder and whatever still blocks the
+  view fades. In the vault and behind the Veil the view is set wider and
+  higher from the doorway on. Spray thins as the lens nears it.
 
-**Check**, with the scripted rider over a full run:
+*Check:* stand at 24 marked spots (six on the passes, four in the Lotus,
+two behind the Veil, four in camp, five in the barrow, three on the high
+meadow) and turn a full circle in portrait and landscape: no bare
+blocks, no lens inside anything, rider visible all the way round. Then a
+full scripted story run reports no camera failures, where the last two
+reported 249 and 637 bad frames. A 30-minute ride steered on purpose at
+walls and trunks is never held for more than 2 s.
 
-- In every open-world fight, never more than two attackers at once,
-  and one below level 4.
-- A careless rider (attacks only, never dodges, drinks under 30 %)
-  dies at least once in each band from level 4 up and to at least half
-  the elites. A rider who steps out of every red mark beats every
-  in-band elite and Altyn Khan with three draughts or fewer.
-- Frames in Wolf Meadows' tall grass, in rain on Tengri's Table and at
-  night show the mark of every wind-up.
-- By level 10 the rider has spent tenge on a flask upgrade.
+**Source.** Driftwood R3 for the finish: P1 8, P3 7, G2 8, G4 7, G6 8,
+all best in the catalogue. Its P3 note: "A full turn in Port Barnacle
+has no bad side ... Backs and undersides seen from the zipline and the
+water are real." See its `docs/media/golden/port-barnacle-p.jpg`. Don't
+copy its event beacon, which its own review calls "a pale column with a
+hard vertical edge", or its boss-fight camera. The camera comes from the
+**outside bar** for P4, since no zone reaches 7: a spring arm that never
+ends up inside rock, with Breath of the Wild as the reference.
 
-**Source.** Cratefall R3, the only room with fair fights at 7 (M7 7):
-"the game lets one band-1 camp robot and at most two outdoor robots
-attack at once ... Orange and red ground rings telegraph attacks, a
-red edge arc warns of off-screen hits ... elites and the Titan each
-ask for a specific answer". Media:
-`showcase-zone-clean-room/docs/media/combat/telegraph-p.jpg` ("Red
-floor shapes mean leave; each attack has its own wind-up pose; the
-shortest is 0.5 s"). Its own weakness (band 1 had no bite for a
-careless bot) is why the check uses a careless rider. The flask as a
-sink follows Mossgate R3 (M5 7): a kiln upgrade for 65 acorns and a
-death fee in acorns
-(`mossgate-clean-room/docs/media/hud/shop-kiln-p.jpg`).
-Round 1: fixes 2–4 and borrow 1 carry over, still open.
+### 2. Blows that land, and foes that answer
 
-### 2. Finished stone and a camera that pulls in
+Lifts A3 5 → 7, A5 6 → 7, A4 6 → 7, A2 5 → 6, M7 5 → 7, M6 6 → 7.
 
-Lifts P1 6 → 7, P2 6 → 7, P3 5 → 6, P4 5 → 6, G2 6 → 7, G4 5 → 6,
-W10 6 → 7.
+**Build.** Fights are safe, hard to see and light. Give them weight,
+then teeth.
 
-**Build.** The far views are finished; the near stone is not. Finish
-every surface a rider meets on the roads and climbs, and keep the
-camera out of it.
+- **Weight.** Every cut has a wind-up, a contact and a recovery you can
+  see. On contact both bodies hold for about 70 ms on a light blow and
+  150 ms on a heavy one. The foe flinches away from the side it was hit
+  and gives 0.3 to 1 m of ground. From the saddle, the blow lands where
+  the blade passes, never to one side of it.
+- **Break, then finish.** Heavy blows, guards on time and gallop hits
+  wear down a foe's footing, shown as a thin line under its health. When
+  it goes, the foe drops open for about two seconds, and one finishing
+  move is offered. One for each of the seven families: the wolf pinned,
+  the boar turned over, the raider dragged from the saddle, the leopard
+  thrown from its leap, the stone warrior split, the ghost's lance taken
+  and turned on him, the wight's mask struck off.
+- **A dodge worth timing.** Slipping a blow in its last fifth of a
+  second slows the world for half a second, and the next cut counts
+  double.
+- **Two deaths for each family**, chosen by where the blow came from.
+  Stone warriors shed flakes as they are hurt and lose an arm near the
+  end, so they stop looking stiff.
+- **The grass gives them away.** You can still hide in it, and so can
+  they, until they strike. As a foe gathers itself the grass presses
+  flat in a ring about 3 m across, and it rises above the blades to
+  attack.
+- **A fair crowd.** At most two foes strike at once, mounted or on foot.
+  The rest circle, howl or wheel their horses. A patrol that arrives
+  mid-fight waits at about 25 m until one of the two is down.
+- **Teeth.** A flask mends about a third of your health over three
+  seconds, you carry three, and a camp fire refills them. A pair of
+  foes at your own level takes 40 to 60 % off a rider who only swings,
+  and under 20 % off one who dodges. A named elite at your level kills
+  the first and not the second. The pause panel gets three choices,
+  changeable at any time: Easy Grass, Open Steppe (the start) and Hard
+  Winter.
+- **Told apart by outline.** Each family's rare and elite carries one
+  shape no cousin has: a torn ear and a white ruff, a broken tusk, a
+  wolf pelt over the helm, a standard on the back.
+- **The rider's own body.** A planted foot on a hard turn, two steps to
+  stop from a run, a knee bend on landing that grows with the drop, and
+  feet that meet the slope.
 
-- **Cliffs.** Replace every stacked-box cliff and crag seen from a
-  road, the passes, the Veil route or the crags with layered stone in
-  the valley's own character: pale and rust strata in bands, a broken
-  top edge with turf hanging over the lip, scree fans at the foot,
-  spruce and juniper rooted on ledges, snow in the high cracks. At
-  least four kinds (river bank, Lotus ravine, pass, high crag), so one
-  face never repeats within a view.
-- **The barrow.** Laid stone courses and timber lintels, at least
-  three wall treatments across its rooms, felt hangings, offerings in
-  niches (bowls, bridles, arrowheads), and gold in the chamber that
-  catches the torchlight.
-- **Markers of the steppe, not columns of light.** Gates and finds are
-  marked with things that belong here: a ribbon-tied cairn, a horse
-  skull on a pole, a hawk circling a find. The glowing columns go; the
-  HUD waypoint carries direction.
-- **The smithy.** The smith's flat canopy and box counter become a
-  working forge: an anvil on a stump, leather bellows, a quench
-  trough, tongs and horseshoes on a rail, a felt awning.
-- **The camera pulls in.** It shortens before rock, yurt walls or
-  spray reach the lens, and in narrow places (behind the Veil, the
-  barrow, the Guardian's room) takes a set framing that keeps rider
-  and foe in shot.
-- **It holds up all the way round.** At ten places (Aq Bulaq, the Künes
-  ford, the Crossroads, Panlong's pass, the foot of the Veil, the Rim,
-  the leopard crags, the Field of Kings, the barrow hall, the gold
-  chamber), a full turn shows no box rock, no unfinished back and no
-  bare slab.
+*Check:* two scripted riders fight at-level pairs in all seven families,
+one only swinging and one dodging, and the health they lose falls in the
+bands above. A log of a full story run never shows a third striker.
+Black-on-white outlines of the 14 rares and elites are sorted into the
+right family, and rare from elite, by someone who has not seen them. In
+a clip of ten wind-ups in tall grass, the foe can be seen before all
+ten.
 
-**Check:** a six-way turn at each of the ten places, shot as one
-sheet, shows no box cliff and no unfinished back; no untextured box
-face is visible from any road; the test rider's lens check fails
-fewer than 1 in 5,000 frames over a full run.
+**Source.** Driftwood R3: A3 8 and A5 8 are the catalogue's best, and M7
+7 shares the lead. Its notes: "Hit-stop, white flash, knockback and the
+break-and-finish beat sell each blow", and "Timed play did twice the
+damage of mashing against Rustjaw, and at most two foes attack at once."
+See `docs/media/clips/anchor-drop.mp4` and
+`docs/media/features/difficulty-p.jpg`. The held-back crowd also follows
+Cratefall R3 (M7 7), where the merge "measured never more than one
+attacker at level 1".
 
-**Source.** No room does composition or physics well (G4 and P4 best
-6), so the outside bar from the catalogue: Breath of the Wild's camera
-that pulls in rather than clipping, Wind Waker's framed views, and
-Jake's *"not … a low texture, blurry cliff"* (OB13). The orbit check
-follows Signal Dunes R2 (P3 7): "Six-way orbits at the Salt Road gate
-and in Wormgrave hold, with dunes and mesas on every side" (its
-`O/frames/orbit-montage.jpg`). Mossgate R3 (P1 7, P2 7) is the bar
-for one finish everywhere. Round 1: fix 7 and the barrow half of
-borrow 4 carry over, still open.
+### 3. A quiet screen, a true little map and a voice on the wind
 
-### 3. Blows that land on a body
+Lifts U10 4 → 7, U3 5 → 7, U6 5 → 7, U5 6 → 7, U11 6 → 7, M4 6 → 7.
 
-Lifts A3 5 → 7, A5 6 → 7, A2 5 → 6, G6 6 → 7.
+**Build.** The screen is calm on a ride and crowded in a fight. The
+small map leaves when it is needed. There is no chat at all.
 
-**Build.** Every blow lands on a body, not as a number in the grass.
+- **One line for the way, one for news.** The top line holds the tale's
+  step, and a happening borrows that line while it lasts. One news line
+  shows one thing for 2.5 s; the rest queue. During a fight, new skills,
+  lessons, chapter lines and finds wait until three seconds after the
+  last foe is down. The middle of the screen holds only prompts, damage,
+  the crosshair and the waymark.
+- **Health when it matters.** The rider's bar shows in a fight or when
+  hurt, at one fixed place off the rider's body. Common foes have only
+  the plate over them; the long bar across the top is for elites and
+  bosses.
+- **The small map stays.** On foot, in the saddle and in a fight, in all
+  three layouts. Foes that have seen you are red, camp folk blue, jobs
+  gold. Places not yet found show as faint question marks. Underground
+  it becomes a plan of the barrow's rooms with the way out marked.
+- **Word on the Wind.** Chat is one icon with a count on the phone and a
+  small window on a computer. Two pages: *Valley* is the talk of riders
+  and camps; *Mine* keeps loot, coin, experience and every line you
+  missed, which now leave the view. Ten named riders of the valley speak
+  there about what is really happening: a raid, a rare seen, a race
+  time, your last deed. There are six one-tap answers, and "Where am I
+  needed?" gets a reply with a place pinned on your map. When a rider
+  says they are going to a raid, you find them there. No more than two
+  lines a minute, and none repeats within ten minutes.
+- **A quicker counter.** "Trade" is its own prompt at the smith's stall.
+  Each row has its price as a button: tap to buy or sell one, hold for
+  several. "Sell all pelts and scraps" is one button. Every weapon and
+  garment shows the difference against what is worn.
+- **A full desk on a computer.** A level and experience line, skills
+  with a sweep while they recover, the flask and its count, a target
+  frame, a short list of riders nearby, and keyed buttons for bag,
+  journal, map and chat. Bar and map stay up in the saddle.
+- **Hints once.** Each lesson shows the first time it is useful, in the
+  signs of the device in hand, and "Click to look around" does not come
+  back after every panel.
 
-- **Hit-stop.** A light hit holds the frame about 40 ms, a heavy or a
-  gallop pass 80–100 ms, with a small camera kick the way the blow
-  went.
-- **Weapons commit differently.** The sabre is quick with a short
-  follow-through; the spear's thrust holds a beat before it lands and
-  at the gallop becomes a couched lance; the axe rises high and lands
-  late and hard. Each heavy has its own wind-up of 0.3–0.6 s.
-- **Each family reacts its own way,** with two hit poses (a flinch
-  and a stagger) and a death of its own: wolves yelp, skid sideways
-  and roll; raiders jolt in the saddle, and a lance or a heavy at the
-  gallop unhorses them; balbal stones chip, crack and topple in
-  pieces; ghost riders smear and scatter like smoke; wights fold to
-  the floor. No death is only a fade.
-- **Stagger.** Heavies fill a stagger bar; when it is full the foe
-  reels for 2–3 s and takes more.
-- **From the saddle, the blow lands on the blade's line.** The foe hit
-  is the one the edge crossed, within half a metre, never one picked
-  elsewhere.
-- **Effects serve the body.** Sparks never outgrow the foe, and rain
-  and spray thin for a few metres round the foe you face.
-- **The rider's own body.** On foot, starts lean in, stops plant a
-  foot, sharp turns pivot instead of sliding, and a jump lands in a
-  crouch.
+*Check:* record the flock fight, a chapter ending and the Khan in all
+three layouts. No two texts overlap, no more than one news line shows at
+once, and nothing but the allowed things sits in the middle. The small
+map is there in every frame of play and shows rooms in the barrow. In 15
+minutes at least 12 different lines arrive, and at least one named rider
+is then met in the field. Buying one thing and selling ten takes under
+15 s from the stall.
 
-**Check:** a clip of each of the seven families shows two hit poses
-and its own death; frame steps show the hit-stop; in 30 s of the flock
-fight every hit shows a body reaction; a gallop-pass clip shows the
-struck foe on the blade's line; a foot clip shows a start, a stop, a
-turn and a landing with no foot slide.
+**Source.** Mossgate R3 for the quiet: U3 7, the catalogue's only 7 ("HP
+and the large tracker fade in quiet legs and HP comes up in combat; an
+event can take over the next-step slot"), and U6 7 ("Foes red, folk
+blue"); see `docs/media/hud/exploring-p.jpg`. Driftwood R3 for the rest:
+U5 8, U6 7 ("it changes for the Dry Deep"), U10 7 ("one icon with a
+badge on the phone and a small window on desktop"); see
+`docs/media/hud/target-frame-d.jpg`. Its own quiet HUD is only a 6. The
+answer with a pinned place is Signal Dunes R2's (M1, U10 7). The limit
+on repeats answers Driftwood's weakness: its cast of eight "soon
+repeat".
 
-**Source.** Signal Dunes R2 (A3 7, A5 7): "The mallet commits longer
-and heavier than the sword, swings carry trails and big numbers, the
-unseat throws Rusk ... hit stops, reactions and deaths read in
-ordinary fights". Media:
-`signal-dunes-clean-room/docs/media/combat/maul-p.jpg`. Mossgate R3
-(A3 7) adds the hit pause and stagger, and its weakness ("Foe deaths
-are a fade") is the warning. The stagger bar follows Cratefall's
-Broken state (`showcase-zone-clean-room/docs/media/combat/broken-p.jpg`,
-"a full stagger meter breaks a robot for 3-5 s"); the starts, stops
-and turns follow Cratefall R3 (A2 7). New this round.
+### 4. People you would know from their shadow
 
-### 4. A HUD that steps back in a fight
+Lifts A7 5 → 7, A6 6 → 7, M1 6 → 7.
 
-Lifts U3 5 → 7, U6 5 → 7, U5 6 → 7, U11 6 → 7, U9 6 → 7.
+**Build.** Camp folk dress well, but share one body, one plain face and
+one way of standing.
 
-**Build.** The HUD shows only what the moment needs and leaves the
-middle of the screen to the steppe.
+- **Ten people, ten outlines.** The ten the story uses most, Marat,
+  Grandfather Sarybai, Temirkhan and Erbol among them, each get their
+  own height, build, stance and age, a face made for them, and one thing
+  always with them: a staff, a child on the hip, a hawk glove, a burnt
+  apron. Others may share bodies, but no two alike stand in one view.
+- **Talk is acted.** Each of the ten has six gestures of their own, a
+  way of listening, and a face that changes with the line. They blink
+  and look at you, and at whatever they are talking about.
+- **Five scenes played, not told.** Being handed the sabre; naming the
+  stallion; striking the camp before the climb; the feast; the last
+  return. In each, somebody does something with their hands to somebody
+  or something, in three or more shots of 15 to 40 s in all, and it can
+  be skipped.
+- **A clear shot of the speaker.** The talk camera moves until face and
+  hands are clear. A horse, a flag line or a yurt wall never stands
+  between; the player's horse steps aside.
+- **A camp with a day.** Four sets of work through the hours: milking
+  and fires at dawn; felt beating, shoeing and carrying water by day;
+  flocks in and lamps lit one by one at dusk; song at the fire at night.
+  At least eight people have two or more posts and walk between them.
+- **They notice you.** Heads turn as you pass, someone jumps back from a
+  gallop, and children run beside the horse for a few steps. After a
+  chapter, three people have a new line about what you did. When wolves
+  come to the flock, some run for the fence and some pick up sticks.
 
-- **Six moments, six lists:** exploring on foot, riding, fighting,
-  aiming, talking, a boss. In a fight: health, the target's plate,
-  the thumb actions and the minimap, with the quest cut to one line.
-- **The middle stays clear.** Between 30 and 70 % of the width and 22
-  and 75 % of the height, draw only prompts, hit numbers, the
-  crosshair and the waypoint.
-- **One toast slot,** 2.5 s each, queued. New-skill lessons wait until
-  the fight ends; a line spoken during a fight takes one line at the
-  bottom edge and the rest goes to the journal.
-- **One prompt at a time,** by a fixed order: the rider's own action
-  first, then talk, then activities.
-- **A happening takes the quest line:** its name, its countdown and
-  its distance. In the world it shows too: the camp horn sounds and a
-  smoke column rises from the place, seen from 150 m.
-- **The minimap stays** in a fight and in the saddle on every layout.
-  It shows foes as red dots, people as blue, givers' marks, the next
-  step, and a "?" for an unfound place within 60 m.
-- **Desktop gets a full bar:** every weapon and skill with its key,
-  health and experience bars, a target frame with level and colour,
-  a small menu row (bag, rider, journal, map, chat, settings), and
-  chat as an icon with a badge.
+*Check:* the ten in black outline are named by someone who has met them
+once. In all ten first talks, in both phone shapes, the speaker's face
+is unblocked throughout. Stand in the middle of camp for 60 s at dawn,
+noon, dusk and night: at least six people are doing four different
+things, and at least two walk from one post to another. The camp costs
+no more memory than before.
 
-**Check:** frames of the six moments in portrait, landscape and
-desktop show nothing in the middle band but the four allowed things,
-at most one toast and one prompt, and no box over another; the flock
-attack frame shows health, plate, minimap and actions only; the
-minimap is on screen in every fight and gallop frame.
+**Source.** Driftwood R3: A6 9, the best of any zone, and A7 7, a shared
+best. Its notes: "A cast you would know from a shadow", and "Story talk
+is acted: Marin holds the crown overhead, hugs, sits and laughs over
+supper." See `docs/media/hud/talking-p.jpg` and
+`docs/media/features/story-the-supper-p.jpg`. Its town is weak ("over
+12 s in the port square the vendor only shifted weight"), so the camp's
+day comes from Signal Dunes R2 (A7 7: "walkers move between jobs"); see
+its `docs/media/features/market-life-d.jpg`.
 
-**Source.** Mossgate R3, the only room at 7 on the HUD (U3 7): "At
-rest only the book, tracker, minimap and thumbs; HP and the large
-tracker fade in quiet legs and HP comes up in combat; an event can
-take over the next-step slot". Media:
-`mossgate-clean-room/docs/media/hud/exploring-p.jpg`. Its minimap (U6
-7): "Foes red, folk blue, fires, quest marks, rim ticks". The desktop
-bar follows Cratefall R3 (U5 8): "hotbar with keybinds, HP, energy and
-XP bars, a chat window with tabs, the tracker on the right, a minimap
-with clock and a micro-menu". Round 1: borrow 3 and the raid signal in
-borrow 2 carry over, still open.
+### 5. A blade that grows with the rider
 
-### 5. The Long Ear: riders of the valley, their talk, a quick trade
+Lifts M2 5 → 7, M5 6 → 7, and holds M6 at 7.
 
-Lifts U10 4 → 7, M1 6 → 7, M4 6 → 7, A7 5 → 6.
+**Build.** Levels come from errands, the early valley is all level 1,
+and coin buys little. Make getting stronger something you see, pay for
+and need.
 
-**Build.** News on the steppe travels by word of mouth, the "long
-ear". Give it a channel and the riders behind it.
+- **Fighting makes the level.** From level 2 on, at least half of the
+  experience in each level comes from foes beaten: wild ones, bounties,
+  raids and the fights inside chapters. Errands and finds pay more in
+  coin and tack and less in experience.
+- **The valley climbs.** Wolves by the camp are level 1, by the Elm 2
+  and 3, at the far end of Wolf Meadows 4. No player fights only level 1
+  for more than four minutes. The map writes each region's levels on it,
+  and the name that appears as you ride in says them too.
+- **Danger has a colour.** Level numbers on plates run grey, green,
+  gold, orange and red against your own level, explained once by the
+  first orange foe.
+- **Givers have a colour.** Gold "!" for work you can do now; grey, with
+  the level it needs, for work too hard; none for work far beneath you.
+  The bounty board marks its three the same way.
+- **The kylysh is reforged.** At levels 5, 10, 15 and 20 Temirkhan can
+  remake the first sabre, for coin and one trophy from a named foe of
+  that band. Each time it changes shape in the hand and on the hip (a
+  bronze guard and red tassel, a longer curve with silver inlay, a
+  storm-dark blade, gold from the mound), and gains one move: a wider
+  sweep, a cut that throws the wind ahead of it, a charge that chains to
+  a second foe, a finishing ride-through. Other weapons can be made
+  stronger by one step in each band, so no choice is wasted.
+- **Coin with somewhere to go.** From level 3 there is always something
+  useful costing about what a player earns in the next ten minutes: the
+  reforging, tack that changes how the horse looks and runs, a hot meal
+  that lasts one long fight. Pelts and fangs are what the smith asks
+  for, so they are worth keeping.
 
-- **The Long Ear** is an icon with an unread badge until opened.
-  Inside: the valley's talk, the clan's talk, and what was said to
-  you (the spoken lines the HUD let go). Six one-tap replies (greet,
-  any news?, which way?, well ridden, a joke, farewell) that the named
-  riders answer.
-- **Riders of the valley.** At least ten named riders of other auls,
-  each with a level and a calling (horse-breaker, eagle hunter,
-  courier, kokpar player, trader's son), ride routes on the day clock
-  between the camps, the ford, the pastures and the fire. Met on the
-  road, they raise a hand or call out within 10 m, and what they say
-  in the Long Ear matches what they are doing ("Erzhan, 9: raiders at
-  the ford, two of us holding"). They warn of storms, cheer a level,
-  report a happening and rib you after a race: at least 60 lines, none
-  twice in 15 minutes. They never take your kills or join your
-  fights.
-- **Trade without the talk.** Walking up to the smith's stall opens
-  his goods. Each item card compares against what you wear (green and
-  red differences), shows the price and has one large Buy. Sell every
-  trophy in one tap and buy back any of the last five sold. Landscape
-  shows at least eight rows.
+*Check:* a log of a full story run shows where every point of experience
+came from, and at least half of each level from 2 on came from fights.
+Level 3 foes are met by minute eight. Four pictures of the sabre are put
+in order at a glance. Each reforging cuts the time to beat the same
+stone warrior by at least a fifth. A run that takes the four reforgings
+and three pieces of tack reaches the ending with less coin than the
+dearest thing on sale.
 
-**Check:** a fresh 15 minutes meets five named riders; a new line
-lights the badge and reading clears it; every reply gets an answer;
-buy, sell-all and buyback each take two taps or fewer from the stall;
-every slot's card shows its differences.
-
-**Source.** Signal Dunes R2 (U10 7): "Chat is an unread badge on the
-menu, opening a Road Channel with reports, companions, a combat log
-and six one-tap replies ...; the shop buys, sells and buys back in a
-tap with a legible comparison". Media:
-`signal-dunes-clean-room/docs/media/hud/shop-p.jpg`. The riders follow
-Driftwood R2 (M1 8): "A 'Crew nearby' list of named sailors with
-levels and classes ... doing things ... Zone chat says grats on your
-level, warns of storms"; their routes follow Signal Dunes R2 (A7 7),
-"road travellers have routes, can respond or join". Round 1: the
-riders and the talk badge of borrow 2 carry over, still open.
+**Source.** Driftwood R3: M6 8, the best of any zone; M2 7 and M5 7,
+shared bests. Its notes: "the sword visibly grows at level 5" and
+"Fight, level, new weapon, harder place works from the first crab." Its
+sword grows at levels 5, 10, 15 and 20 and gains a new heavy swing; see
+`docs/media/combat/breaking-wave-p.jpg`. Paying in coin and trophies is
+Mossgate R3's kiln (M5 7: 65 acorns and five materials for +12 % damage,
+"an upgrade worth buying"). The coin limit answers Driftwood's weakness,
+5,700 left at the end. Danger colours and gold givers are Brasscap R2's
+(M2 7). No zone was seen with grey givers; those come from the outside
+bar, *"like WoW"*.
 
 ## Projected scores
 
-After the fix-first list and the five borrows. Unchanged rows are not
-listed. U4 and P6 stay `?` until a real phone.
+If every check above passes:
 
-| Id  | Now | After | By                               |
-|-----|----:|------:|----------------------------------|
-| G2  |   6 |     7 | B2 cliffs, barrow, smithy        |
-| G4  |   5 |     6 | F5, F11 facing, B2 camera        |
-| G6  |   6 |     7 | B1 marks in rain, B3 effects     |
-| W1  |   6 |     7 | F1, F11                          |
-| W10 |   6 |     7 | F6, F9, F3, B2                   |
-| M1  |   6 |     7 | B5 riders and their talk         |
-| M2  |   5 |     6 | B1 level colours, rising bands   |
-| M4  |   6 |     7 | F1, F4, B5 channel and trade     |
-| M5  |   6 |     7 | B1 flask as a sink               |
-| M6  |   6 |     7 | B1 fights that make level matter |
-| M7  |   5 |     7 | B1, B3                           |
-| M9  |   6 |     8 | F10 saddle bow, toggle default   |
-| A2  |   5 |     6 | B3 rider's body                  |
-| A3  |   5 |     7 | B3, F10 bow in the hands         |
-| A5  |   6 |     7 | B3 reactions, B1 rising wind-ups |
-| A7  |   5 |     6 | B5 riders on routes              |
-| U3  |   5 |     7 | B4                               |
-| U5  |   6 |     7 | B4 desktop bar                   |
-| U6  |   5 |     7 | B4, F8                           |
-| U9  |   6 |     7 | F11 tracker lines, B4            |
-| U10 |   4 |     7 | B5                               |
-| U11 |   6 |     7 | B4 lessons wait, one toast       |
-| P1  |   6 |     7 | B2                               |
-| P2  |   6 |     7 | B2, B4 no text over fights       |
-| P3  |   5 |     6 | B2 ten-place turn                |
-| P4  |   5 |     6 | F5, F6, B2 camera                |
-| P5  |   6 |     7 | F1–F4, F6                        |
+| Category |  Now |   Then | What changes                           |
+|----------|-----:|-------:|----------------------------------------|
+| P        | 5.83 |   6.83 | P1 7, P2 7, P3 7, P4 6, P5 7           |
+| A        | 6.00 |   7.00 | A2 6, A3 7, A4 7, A5 7, A6 7, A7 7     |
+| U        | 6.00 |   7.00 | U3 7, U5 7, U6 7, U9 7, U10 7, U11 7   |
+| M        | 6.25 |   7.00 | M1 M2 M4 M5 M6 M7 M9, each to 7        |
+| G        | 6.33 |   7.00 | G2 7, G4 7, G6 7                       |
+| W        | 7.17 |   7.25 | W1 7                                   |
+| Overall  | 6.26 |   7.01 |                                        |
 
-| Category | Now  | After |
-|----------|-----:|------:|
-| G        | 6.33 |  6.83 |
-| W        | 7.17 |  7.33 |
-| M        | 6.25 |  7.00 |
-| A        | 6.00 |  6.63 |
-| U        | 6.00 |  7.00 |
-| P        | 5.83 |  6.67 |
-| Overall  | 6.26 |  6.91 |
+From fix first alone: W1 (1), M9 (9), U9 (1, 4, 11) and P5 (2, 4, 6).
 
-Honest reading: M and U reach 7, W holds; G, A and P close in but
-stay under it. G is held by composition (G4), where no room has passed
-6. A is held by people: NPC models and motion (A6 6, A7 6) and enemy
-silhouettes (A4 6). P is held by the turn test on the broad
-mountainsides (P3) and physics (P4), where no room has passed 6
-either. W11 could reach 8 once the happening shows in the world, but
-one 15-minute run met no happening, so it is left at 7.
+- **There is no slack.** A, U, M and G land exactly on 7, so one row
+  falling short drops its category under. If the nine rows asked to rise
+  by two or more (P3, G4, A3, A7, M2, M7, U3, U6, U10) each land one
+  short, the overall is about 6.8.
+- **P stops at 6.83.** P4 is held at 6 because no zone has scored more.
+  If the camera and wedge checks pass cleanly it could reach 7, and P
+  with it.
+- **U10 rises by three** because it is half missing, not poor: the shop
+  works and there is no chat.
+- **W10 stays at 6.** The snags go, but 6 is the best any zone has.
+- **U4 and P6 stay `?`** until a real phone is used.
 
 ## Not this round
 
-- The loading screen is one still and one line (U2 6): named load
-  steps, tips and a toy would lift it; open since round 1.
-- People up close (A6 6, A7 5): shared bodies, plain faces, mitten
-  hands, few talk gestures; open since round 1.
-- Enemy silhouettes (A4 6): raiders are recoloured riders, rares
-  differ by tint and size more than shape.
-- Levels come from quests and finds as much as kills (M2).
-- The 16-minute day lands night mid first session and some night
-  scenes go murky (G3 7).
-- Altyn Khan's chase sits at 59 % until caught (W5 8).
-- Story steps of 5–30 s rush the tale (W3 7).
-- Races start from a prompt hit by accident; gold at 60 s feels out of
-  reach (W7 8; F4 covers part).
-- One long frame near the camp, texture uploads in one frame (P6 `?`,
-  the room's own open item).
-- Bag compare on hover, and materials sharing the gear grid (U8 7).
-- The zone map is a small square in landscape (U7 7).
-- Kokpar is touchy to tune and was never won by script (W6 7).
-- Horse manes and tails are flat cards up close (A8 8).
+- **A real iPhone.** Memory, heat, frame rate and touch need the phone
+  itself. It matters more now: Driftwood's new build crashes or
+  refreshes on Jake's iPhone, memory suspected, and this room runs close
+  to its own cap.
+- **The loading screen (U2 6).** One still and one line. Named steps,
+  tips and a small toy, as Cratefall R3 and Signal Dunes R2 have (both
+  8), is the cheapest next point if U needs slack.
+- **Happenings in the first session (W11 7).** One 15-minute run met
+  none, and the flock attack is announced only by a chat line. A horn
+  and smoke seen across the valley would help.
+- **Kokpar.** Its rivals score first and the room calls its tuning
+  touchy; neither reviewer played it.
+- **The Khan's chase.** His health holds at 59 % until you catch him,
+  which reads as a stall. W5 is already 8.
+- **A 16-minute day.** Night lands in the middle of a first session and
+  some night scenes go flat.
+- **Finds off the Veil (W8 7).** Most pay a toast and experience.
+- **Lookalike lowland meadows, and thin grass between places** (G5, W2).
+- **Flat manes and tails up close, and the unseen eagle in flight**
+  (A8 8).
+- **Recorded music or voices.** Everything is synthesised, and nobody
+  has judged the sound yet.
 
 ```json
 {"room": "Nalati", "slug": "nalati", "author": "opus",
  "review_sha": "08bc26a5523cfcd8e3a98497c584637227e9974e",
- "fix_first": ["Mount prompt opens Marat's talk",
-               "Taken on the run stalls at night",
-               "Rider's own actions keep a fixed slot",
-               "Farewell first; activities confirm",
-               "Camera inside rock and spray (Veil, Guardian)",
-               "Riders wedge (Coiling Dragon, east edge)",
-               "Landscape marks cover the strike button",
-               "Minimap shows the surface in the barrow",
-               "Barrow chasm: a tell and a 10 % fall",
-               "Saddle bow goes first person; aim toggle default",
-               "The opening: facing, mare, tracker, corral, wolf hunt"],
- "borrows": [{"title": "Fights with teeth that read in the grass",
-              "criteria": ["M7", "M6", "M5", "M2"],
-              "source": "Cratefall R3 (Mossgate R3 for the sink)"},
-             {"title": "Finished stone and a camera that pulls in",
-              "criteria": ["P1", "P2", "P3", "P4", "G2", "G4", "W10"],
-              "source": "outside bar (Signal Dunes R2 orbit check)"},
-             {"title": "Blows that land on a body",
-              "criteria": ["A3", "A5", "A2", "G6"],
-              "source": "Signal Dunes R2 (Mossgate R3, Cratefall R3)"},
-             {"title": "A HUD that steps back in a fight",
-              "criteria": ["U3", "U6", "U5", "U11", "U9"],
-              "source": "Mossgate R3 (Cratefall R3 desktop bar)"},
-             {"title": "The Long Ear: riders, talk, quick trade",
-              "criteria": ["U10", "M1", "M4", "A7"],
-              "source": "Signal Dunes R2 (Driftwood R2 riders)"}],
- "projected": {"G": 6.83, "W": 7.33, "M": 7.0, "A": 6.63, "U": 7.0,
-               "P": 6.67}}
+ "fix_first": ["The opening stalls at the mare",
+               "The prompt does something else",
+               "Farewell is last in the list",
+               "Taken on the run stalls",
+               "The camera ends up inside things",
+               "Places that hold a rider",
+               "The barrow chasm is a trick",
+               "Marks cover the strike button",
+               "The saddle bow is the wrong view",
+               "The first wolf hunt drifts",
+               "The tracker misleads",
+               "Rain hides the giant"],
+ "borrows": [
+   {"title": "Finished stone, and a lens that never enters it",
+    "criteria": ["P3", "P4", "P1", "P2", "G4", "G2", "G6"],
+    "source": "Driftwood R3, and outside for the camera"},
+   {"title": "Blows that land, and foes that answer",
+    "criteria": ["A3", "A5", "A4", "A2", "M7", "M6"],
+    "source": "Driftwood R3, with Cratefall R3"},
+   {"title": "A quiet screen, a true little map and a voice on the wind",
+    "criteria": ["U10", "U3", "U6", "U5", "U11", "M4"],
+    "source": "Mossgate R3 and Driftwood R3, with Signal Dunes R2"},
+   {"title": "People you would know from their shadow",
+    "criteria": ["A7", "A6", "M1"],
+    "source": "Driftwood R3, with Signal Dunes R2"},
+   {"title": "A blade that grows with the rider",
+    "criteria": ["M2", "M5", "M6"],
+    "source": "Driftwood R3, with Mossgate R3 and Brasscap R2"}],
+ "projected": {"G": 7.0, "W": 7.25, "M": 7.0, "A": 7.0, "U": 7.0,
+               "P": 6.83}}
 ```

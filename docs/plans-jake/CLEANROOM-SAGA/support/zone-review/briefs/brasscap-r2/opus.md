@@ -1,478 +1,497 @@
-# Brasscap Mesa, round 2 brief (opus draft)
+# Round-2 brief: Brasscap Mesa
 
-> Written by: Claude (opus writer, blind to the other draft)
+> Written by: Claude (opus)
 
-- **Room:** Brasscap Mesa (`brasscap`), repo
-  `~/projects/game-demos/brasscap-clean-room`
-- **Round:** R2, after the paused remaster; a fresh review
-- **Review SHA:** `55cc2189f87db6da5b45f922bcb9060b8368cd9a`
+- **Room:** Brasscap Mesa (`brasscap`)
+- **Review:** round 2, at `55cc2189f87db6da5b45f922bcb9060b8368cd9a`
 - **Author:** opus
-- **Date:** 2026-12-03
+- **Date:** 2026-12-22. A refresh; it replaces the room's current brief.
+- **Overall:** 6.82
 
-| Category                    | Score | Rows under 7             |
-|-----------------------------|------:|--------------------------|
-| G Graphics                  |  7.00 | G4 6, G6 6               |
-| W Zone, content, world      |  7.42 | W10 6                    |
-| M Good and fun MMO          |  6.83 | M1 6, M5 6, M7 6, M11 6  |
-| A Animated, detailed        |  6.62 | A2 6, A7 6, A8 6         |
-| U UI and HUD                |  6.70 | U2 6, U3 5, U5 6         |
-| P Polished, no slop         |  6.33 | P2 6, P3 6, P4 5         |
-| **Overall**                 |  6.82 | U4 and P6 are `?`        |
+| Category                       | Now  | Aim  |
+|--------------------------------|-----:|-----:|
+| P Polished, no slop            | 6.33 | 7.00 |
+| A Well animated, well detailed | 6.62 | 7.12 |
+| U UI and HUD                   | 6.70 | 7.10 |
+| M Good and fun MMO             | 6.83 | 7.08 |
+| G Graphics                     | 7.00 | 7.17 |
+| W Good zone, content, world    | 7.42 | 7.50 |
 
-**Weakest categories:** P (6.33), A (6.62), U (6.70) and M (6.83).
-G and W are at 7 or more, but each has rows under 7 that the borrows
-below reach on the way (G4, W10).
+Weakest first: polish, animation, UI, then the MMO rows. Graphics and
+content are at the bar and only need to stay there.
 
-The room is already the second-best zone. What holds it down is how it
-feels moment to moment: the camera inside the scenery, the drifter and
-the horse stopping dead on fences and porches, fights with more
-attackers than tells, a crowded phone fight HUD, and the Deacon as a
-wall mid-campaign. The fix-first list and borrows 1 to 3 go at those;
-4 and 5 go at the two thin rows a player meets in the first minute (a
-lonely road, a plain loading still).
+## Already fixed since the review
 
-## 1. Fix first
+Checked in the commits after the review's SHA. Spend nothing on these:
 
-No criterion scored 0 to 2. These are the broken or misleading
-mechanics, each with where a player meets it and the check that shows
-it is fixed.
+- **Stuck in the world.** A drifter who is buried, wedged, out of the
+  world or below it is now pulled out, every teleport ends on open
+  ground, and the pause menu has an Unstuck button. This also ends the
+  endless fall from a bad debug start point.
+- **Loading into rock.** A save made in an older world wakes at a
+  hitching post.
+- **Walking foes inside rock.** They now stop at overhangs and corners.
+  Dust wyrms coming up inside buildings is a different fault. No commit
+  names it, so it is still in the list below.
 
-1. **The talk close-up misses its speaker.** Talking to Fitch at an
-   ordinary range framed an empty street and a post, with no Fitch in
-   it (Wen in her cage fails the same way). Where: the second job's
-   giver, minutes into a fresh save. Check: talk to every named NPC
-   from where a player naturally stops (2 to 6 m, any side, including
-   through a shop counter); in every close-up the speaker's head is in
-   the middle third of the frame. A sweep of all of them logs zero
-   misses.
-2. **The phone shop eats taps.** In portrait the sell quantity stepper
-   does not answer taps, a tap made while the item sheet slides in is
-   swallowed, the sheet needs its own dismiss and hides the list, and
-   after a purchase the shop button can read "Not enough money" while
-   the wallet can pay. Where: the gunsmith and the mercantile, the
-   first time a player sells pelts. Check: in portrait, by taps only,
-   sell 3 of 5 pelts with the stepper, buy a tonic straight after, and
-   buy a second; every tap lands, the button always matches the wallet,
-   and the list stays visible beside or above the item card.
-3. **The interaction prompt draws under the reload button.** With guns
-   out next to anything usable, the prompt pill sits beneath reload in
-   both phone layouts. Where: the shooting gallery, the bottle fence,
-   any door with a gun drawn. Check: in portrait and landscape, with a
-   gun drawn beside a prompt, no prompt box overlaps any button box.
-4. **The Deacon is a wall.** The first boss, at levels 6 to 8, stands
-   in his bell tower above the nave; a player who shoots and rolls from
-   the floor barely marks him in 100 s, and one who stands still is
-   dead in about 15 s. Where: the mission dungeon, the main quest's
-   middle. Check: give the fight a way up (a stair or ladder to a
-   gallery level with him, or a phase where the bell's fall brings him
-   down to the nave) so a level-7 drifter in quest-reward gear can hit
-   him from where he can be hit back; a shoot-and-roll player with no
-   damage help wins in 2 to 4 minutes in at least 3 of 5 tries, and
-   loses at least 1 of 5 standing still.
-5. **Dust wyrms erupt inside buildings.** In Perdition, wyrms surface
-   from under the shacks and killed a geared level-8 drifter in 12 s
-   with nothing to read first. Where: the ghost town, on the main route
-   through the canyon. Check: no wyrm surfaces within 3 m of a wall or
-   under a roof; every eruption is preceded by at least 1.2 s of
-   ground swell, dust and sound; a geared level-8 drifter standing
-   still near two wyrms lives at least 20 s.
-6. **The story stalls twice.** Rosa's hand-in and Wen's first offer
-   did not come up until the save was reloaded. Where: the later main
-   quest chapters. Check: the full story run from chapter 1 to the
-   final hand-in completes with no reload, and by hand both steps come
-   up the first time the drifter walks up to the giver.
-7. **The level-4 gate points nowhere.** After chapter two the tracker
-   names a level gate while the daily that pays the last of that level
-   sits behind the board's "Nothing new on the board" line. Where: the
-   board in Brasscap at level 3, about 10 minutes in. Check: with a
-   payable daily, the board's first line names it and its pay, and the
-   level gate's tracker line names the board with a waypoint on it.
-8. **The opening hunts point poorly.** The first hunt's marker sits
-   between two separate packs, and a quest counter (0/6) and a board
-   contract (1/8) count the same coyotes as two lines. Where: the first
-   five minutes. Check: the marker sits on the nearer pack until it is
-   clear, then moves to the next; a kill that counts for two jobs shows
-   as one tracker line with both counts on it.
-9. **Touch players read keyboard words.** Hints follow the last input
-   device, so a phone can read "H drinks a tonic" or "click to
-   continue". Where: the first fight and the first conversation on a
-   phone. Check: on a touch build, every hint and dialogue line names
-   the on-screen button or says "tap", over a full first session.
-10. **An open drop at the mission door.** The ground outside the
-    Deacon's door has an unrailed edge about 5 m away; a blind roll
-    falls about 34 m. Check: roll blind from the forecourt in eight
-    directions; no fall of more than 4 m.
-11. **Small breaks.** A conversation stays open while the camera spins
-    if the stick is pushed during it (lock the camera or close the
-    talk); Perdition floods the console with one crowd warning; the
-    New Game button shows the browser's blue focus ring. Check: the
-    console stays quiet over a 15-minute session through Perdition,
-    and the title shows no focus ring on touch.
-12. **Developer side, not player facing.** The dev server on an
-    unbaked tree stalls the loader on a parse error; a debug teleport
-    point inside rock falls forever. Check: the dev server bakes the
-    world when stale (or says so on screen), and a debug teleport
-    snaps to the ground or refuses.
+The other commits are the trailer, media tools and docs. No commit
+touches the lens, the HUD, the shop, the Deacon or the stalled quests.
 
-## 2. Five borrows
+## Fix first
 
-### Borrow 1: A lens that stays out of the scenery, a body that slides
+In this order, before any new work.
 
-Lifts P4 5 → 7, G4 6 → 7, W10 6 → 7, and helps M7 and P3.
+1. **The Deacon can't be fairly fought.** The first boss stands in his
+   tower above the nave, and a player who shoots and rolls barely marks
+   him in 100 s. Bring him down, or give clear shots at him from the
+   nave floor, for at least half of the fight, and give his fire a
+   wind-up that can be seen from there.
+   *Check:* a level-8 drifter in shop gear, shooting and rolling from
+   the floor, beats him in 60 to 150 s in at least three tries of five.
+2. **Dust wyrms come up inside Perdition's buildings.** They killed a
+   well-geared level-8 drifter in 12 s from under a shack. A wyrm may
+   only surface on open ground, at least 2 m from any wall, after a
+   second of heaving dust on the spot.
+   *Check:* 50 eruptions along Perdition's street: none inside or under
+   a building, every one with its second of warning.
+3. **Too many attackers in happenings.** Three to four foes hit at once
+   at the Stranded Stage, and the Wanted Man got lost among a camp that
+   was already fighting. Hold every happening to two attackers at a
+   time, guns included, and never start a hunt within 60 m of a live
+   camp.
+   *Check:* logs of ten happenings never show a third attacker winding
+   up, and the wanted man is the nearest foe when his fight starts.
+4. **The main quest stalls twice.** Rosa's hand-in and Wen's first offer
+   each stopped an assisted run until the save was reloaded.
+   *Check:* both chapters go through three times each from a save made
+   just before them, with no reload.
+5. **The interact prompt is drawn under the reload button** in portrait
+   and landscape when a gun is out. Give the prompt its own place.
+   *Check:* no two touch targets overlap in any stance, either way up.
+6. **Selling on the phone.** The sell quantity buttons ignore taps, a
+   tap while the item sheet slides in is lost, and the buy button can
+   read "Not enough money" straight after a purchase.
+   *Check:* sell 1, 5 and all of a stack of pelts with taps alone; tap
+   Buy during the slide and it still buys once.
+7. **Talk close-ups of nobody.** Fitch's close-up framed an empty street
+   and a post at normal range, and Wen in her cage gets no close-up. The
+   drifter also stands inside Hester while she talks, and the view spins
+   if you steer during a talk.
+   *Check:* talk to all 17 speaking characters from three sides: the
+   face is in frame every time, the two bodies are at least 0.8 m
+   apart, and the view holds still.
+8. **The bounty board says "Nothing new on the board" while it can pay a
+   daily,** and the level-4 gate after chapter two doesn't mention it.
+   Open the board on what it can pay today, and have the tracker name
+   the board and the levels still needed.
+   *Check:* a level-3 save after chapter two shows "Level 4 needed, see
+   the bounty board" with a waypoint, and one press shows the daily.
+9. **The first hunt points between two packs, and two counters count one
+   coyote** (0 of 6 and 1 of 8). Put the marker on the nearest living
+   pack and move it when that pack is down. Show one line for a kill
+   that counts twice.
+   *Check:* from the trailhead, walking at the marker always reaches
+   living coyotes until the count is full.
+10. **First-person guns splay off the aim mark,** with wedge-shaped
+    wrists and the touch buttons on top of them. Both barrels must point
+    at the mark, held in two readable hands, clear of the thumbs.
+    *Check:* aimed stills of every gun in all three layouts: the barrel
+    line meets the mark, and no button covers a hand.
+11. **Hint words follow the last device used,** so a touch player reads
+    "H" or "Click". On a touch screen, show the button's own picture.
+    *Check:* a full touch session with a mouse plugged in shows no key
+    names.
+12. **Lethal edges and hard country with no warning.** A roll off the
+    mission forecourt drops about 34 m, and the harder side of the rim
+    and the Coach Bridge look like any other road. Rail the forecourt,
+    and post a weathered sign with the level at every road into a harder
+    band.
+    *Check:* 20 blind rolls in the forecourt stay on it; every crossing
+    into a higher band passes a sign that reads from 15 m.
+13. **Small and technical.** Remove the "solid crowds" warning that
+    floods the console in Perdition. When the baked world is missing,
+    show a plain message in place of a stalled loading bar.
+    *Check:* ten minutes in Perdition with a clean console.
 
-**Build:** The camera and the drifter's body should never fight the
-town and the canyon.
+## Five borrows, ranked
 
-- *The lens.* Give the over-the-shoulder camera a spring arm: when a
-  wall, porch roof, tent side, shack or rock comes between lens and
-  drifter, the arm shortens toward him at once and eases back out
-  over about 0.3 s once clear. Thin things (posts, cactus, rails,
-  bushes, townsfolk, wagon wheels) fade to a ghost instead of pushing
-  the lens. Under a porch roof the lens drops and shortens rather than
-  tucking under the boards. The lens is never inside a tent, a porch
-  or a shack wall.
-- *Fight framing.* With a foe targeted, the arm swings to the shoulder
-  that shows both the drifter and the foe, from the side, both inside
-  the middle 70 % of the frame. The auto-turn toward a melee target is
-  gentle (no faster than about 120 degrees a second) and never runs
-  while the player is turning the view, so the heading is not lost.
-- *The body.* Walls, fences, porch edges, tent sides and the ranch
-  bank slide the drifter along them instead of stopping him dead,
-  for any approach more than about 30 degrees off head-on; a step or
-  kerb under knee height steps up without a jump. The mare does the
-  same along a fence line and keeps at least half her speed. The
-  drifter never stands inside a person at talk range: he stops a
-  half-step short.
-- *Edges.* Wherever a road, path or forecourt runs within 3 m of a
-  drop of more than 4 m, put a rail, fence, low wall or lip that a
-  blind roll cannot clear, in the town's own timber and stone.
+### 1. The lens and the drifter never catch
 
-How to check:
+**Lifts:** P4 5 → 6, G4 6 → 7, W10 6 → 7, M7 6 → 7 (with fixes 1 to 3),
+and part of P3.
 
-- Record a scripted 10-minute walk and fight route (Main Street's
-  porches, the tent camp by the stage road, Perdition's shacks, the
-  Pruitt yard, the Longrope approach) on desktop and phone: zero
-  frames with the lens inside a solid, and fewer than 1 frame in 100
-  with anything but a faded prop between lens and drifter (today it
-  is about 1 in 25).
-- Of 24 fight frames on desktop, the target is on screen and not
-  behind the drifter in at least 21 (today 14).
-- Run straight at 20 fences, walls and porch edges at 30 and 45
-  degrees, on foot and at a gallop: the drifter keeps moving in all
-  40 runs, and the mare keeps at least half her speed.
-- Roll blind in eight directions from every railed edge: no fall over
-  4 m.
+**Build.** Two promises that hold everywhere on the mesa: the lens is
+never inside anything, and a push on the stick always moves you.
 
-**Source:** the outside bar (no zone does camera and body collision
-well; best is 6). The catalogue's P4 bar: *"a camera spring arm that
-never ends up inside rock ... nothing you walk on snags, and the
-camera pulls in rather than clipping through"* (Breath of the Wild);
-its G4 bar: *"the play camera never sits inside a wall, porch or
-tent; a fight keeps the foe and the hero in frame"*; its W10 bar: *"a
-railed or blocked lethal edge wherever a path runs beside it, no snag
-on a waymarked route"*. The room's own review shows the gap:
-`opus/cap/p-22-tostage.png` (tent wall fills the screen),
-`opus/cap/p-77.png`, `opus/cap/d-04-wyrm-grid.jpg`, and the room's
-critic count of foes behind the hero in 10 of 24 desktop fight frames
-(its `NEXT.md`, play round 3).
+- **The lens has a body.** Treat it as a ball about 0.3 m across on a
+  spring from the drifter's shoulder. Canvas, porch roofs, shack walls,
+  rock and bridge timbers stop it. It pulls in at once and eases back
+  out over about half a second. Under 1.2 m it rises over the shoulder
+  and the drifter fades, so the screen is never one wall.
+- **Thin things fade.** Poles, cactus, bushes, fence rails and
+  townsfolk between lens and drifter go see-through. They never push
+  the lens.
+- **Fights are framed from the side.** With a foe inside 8 m, the lens
+  drifts to the shoulder that shows both the drifter and the nearest
+  attacker. In portrait it also sits a metre further back. The player's
+  own thumb always wins, and the lens never turns by itself faster than
+  a slow pan.
+- **The drifter slides.** Running at a wall, porch or fence at an angle
+  carries you along it. Boardwalk edges and sills up to knee height are
+  stepped over without a jump. Post and barrel corners are rounded.
+- **The mare picks her way.** At a fence line she turns along it. At a
+  gallop she jumps a yard fence. She never stops dead except square on
+  to a wall or at a drop.
+- **Clear lines.** Open the straight way from the road to Pruitt's
+  bottle post, through the Longrope approach, and up the bank at Anvil
+  Butte, with a gate, a gap or a worn path.
 
-### Borrow 2: Fights you can read: two guns on you, a tell before every blow
+*Check:*
 
-Lifts M7 6 → 7, W5 7 → 8 (with the Deacon fix), and helps M12.
+- Full turns at 20 spots (Main Street's porches, the tents on the way to
+  the stage, Perdition's shacks, the mission nave, the Hollow, a train
+  roof) in all three layouts: no frame with the lens inside a solid.
+- Twelve straight runs on foot and six at a gallop through town,
+  Pruitt's yard, the Lazy K and Perdition: no stop longer than half a
+  second except square on to a wall.
+- Ten recorded fights: the nearest attacker is in view and not hidden by
+  the drifter in at least nine frames of ten.
 
-**Build:** Keep the fights hard but fair, so every death can be
-blamed on a choice.
+**Source.** The outside bar for W10 and P4, where no zone reaches 7: a
+camera spring arm that never ends up inside rock, and Breath of the Wild
+as the reference (nothing you walk on snags, the camera pulls in). It is
+not borrowed from Driftwood R3, whose own camera (G4 weakness, gap 3)
+and routes (W10, 5) are its weak rows. The need: Brasscap's P4, G4 and
+W10 notes and its top gaps 1 and 4. The room's own notes add that the
+foe was behind the hero in 10 of 24 desktop fight frames.
 
-- *Two at a time.* At most two foes are in an attack at the drifter
-  at once anywhere outdoors, counting gunmen, riders, cutthroats,
-  wyrms and anything a happening brings, together; in the levels 1
-  to 3 country, at most one. The rest hold back in character:
-  reloading behind a wagon, circling on horseback, calling out
-  ("Your turn's coming, stranger"). Bosses and dungeons may break the
-  rule only in a named phase.
-- *Happenings own their fight.* While a happening runs (the stranded
-  stage, the wanted man), a camp within 40 m holds its fire until the
-  drifter shoots at it, and the happening's featured foe takes the
-  first of the two slots, with his light pillar staying over him into
-  the fight.
-- *A tell before every heavy blow.* Any blow that can take more than a
-  quarter of the drifter's health shows a tell at least 1.2 s before
-  it lands (1.5 to 2 s for elites and bosses): a gunman's raised
-  barrel with a glint, a rider's lasso circling overhead, a wyrm's
-  ground swell and dust ring, a bruiser's wind-up with the tin arm
-  back. A tell from off screen shows as an edge warning on the side it
-  comes from. The tell is the brightest thing about the foe; hit
-  glyphs and plates are dimmer than the creature they mark.
-- *Each elite asks one question.* Every named elite gets one move the
-  player must answer, shown the first time it is used: for example
-  Lariat Lou ropes the drifter off his feet unless the rope is shot or
-  the roll comes on the circling tell; Iron Voss's hammered-tin front
-  rings off bullets until dynamite or a flank shot knocks a plate
-  loose. More health alone is not an elite.
+### 2. No bare side, out to the horizon
 
-How to check:
+**Lifts:** P1 7 → 8, P2 6 → 7 (with fixes 5, 7, 9 and 10), P3 6 → 7, and
+part of G4.
 
-- A bot run through one camp in every band and both early happenings
-  logs the number of foes in an active attack every frame: never more
-  than two, and never more than one in the levels 1 to 3 country.
-- A damage log for the same run: every hit above 25 % of max health
-  had its tell on screen (or its edge warning) at least 1.2 s before.
-- Against each elite, a bot that uses the answer wins in under half
-  the time of one that ignores it, or the one that ignores it loses.
-- The wanted man is the first foe to engage in 5 of 5 tries with his
-  camp neighbour nearby.
+**Build.** Stand anywhere on the mesa, turn all the way round, and every
+bearing looks meant.
 
-**Source:** Cratefall R3 (M7 7, W5 8, the best in any zone). It lets
-one band-1 camp robot and at most two outdoor robots attack at once,
-draws orange and red ground rings before attacks and a red edge arc
-for off-screen hits, and its elites each ask for one answer (sweep the
-brood, overload the pylon, strike the planted fist); every killing
-blow at its boss was on screen with a 1.4 to 2.2 s tell.
-`ZR/cleanroom-cratefall-r3/REVIEW.md` (M7 and W5 notes); its
-`docs/media/combat/elites/README.md` holds 13 mechanic sheets, one per
-elite's answer.
+- **Far country with shapes.** Replace the stacked boxes with at least
+  eight different far landforms (a broken mesa, twin fins, an arch, a
+  leaning spire), in the same red bands and white strata as the near
+  cliffs, at two depths of haze. The haze fades over a deep soft band,
+  never on a ruled line.
+- **A plain with something on it.** Carry the ground out to the horizon
+  with dark belts of brush, dry washes, a far wagon road with a thread
+  of dust on it, a line of telegraph poles and one lone water tower.
+- **A landmark on every road.** From any point on a road, at least one
+  of the mission bell tower, the Widow's Needle, the No. 1 headframe,
+  the Preacher, the Sentinels or Anvil Butte stands clear against the
+  sky.
+- **Four mesa tops, four grounds.** Stage Road, Telegraph Hill, the
+  Needles and the Lazy K each get their own soil tint and their own lead
+  plant, out of at least five kinds, growing in clumps with bare ground
+  between, not in an even sprinkle.
+- **Something every 25 m of road:** a broken wheel, a cairn, a steer's
+  skull, a spool and ladder left by a line crew, a dry trough. At least
+  a third of these point to a real find within 40 m.
+- **No plain blocks up close.** Tent sides get seams, patches, guy ropes
+  and a sag. The mission's stones get chipped edges, mortar and fallen
+  plaster. Box rocks become split boulders. The cliff pattern breaks
+  into ledges and rubble, so it no longer reads as paving. The glowing
+  yellow cube at Pruitt's fence becomes a painted post with a lantern
+  and a bottle on top. The gallery's flat ducks become dented tin on
+  stands.
 
-### Borrow 3: A quiet phone fight HUD, a full desktop HUD
+*Check:*
 
-Lifts U3 5 → 7, U5 6 → 7, and helps M9 and the phone HUD.
+- Six stills round the compass at 12 spots, including the high rim, the
+  plain behind town, the Lazy K and the mission forecourt, in portrait
+  and desktop: no bare flat surface fills more than a quarter of any
+  frame, and a landmark shows in at least four of the six.
+- Someone who doesn't know the zone sorts 16 unlabelled ground-level
+  stills into the four mesa tops and gets at least 13 right.
+- No untouched box, slab or cube within 10 m of any road, camp or
+  contest.
+- The phone's draw and triangle budgets still pass.
 
-**Build:** One HUD system over three layouts, where the middle of the
-screen belongs to the game.
+**Source.** Driftwood R3 (clean room): P1 8, P3 7 and G4 7, each the
+catalogue's best. Its P3 note: "a full turn in Port Barnacle has no bad
+side", with real backs and undersides. Its G4 note: three landmarks
+"anchor almost every horizon". See its media library's golden frames
+"The Crown Stones and the Grinning Gull" (named landmarks all round the
+horizon) and "The Shell Dunes" ("dense and varied, not an empty floor").
+The need: Brasscap's P1 and P3 notes and its own high-rim golden.
 
-- *Phone, guns out: seven buttons.* With a gun drawn, at most seven
-  thumb buttons, one large fire button (about 18 % of a landscape
-  phone's height) and every other at least 44 pt, icons only. Pick the
-  seven by how often a fight needs them (fire, aim, reload, roll, jump
-  and two more); the rest (weapon swap, melee, lariat, dynamite,
-  tonic if it is not one of the seven, whistle, emote) go into one
-  wheel opened from the weapon chip. Nothing locked is drawn.
-- *The middle is clear.* Between 30 and 70 % of the width and 22 and
-  75 % of the height, draw only prompts, combat text, the crosshair
-  and the waypoint. The happening card moves up into the one chip
-  under the minimap, which shows its name and its clock; the tracker
-  hides while that chip is taken. Toasts use one slot, one line at a
-  time, gone after 2.5 s; loot and pelt lines go only to the ledger.
-- *Health only in a fight,* not whenever a gun is out. The arrival
-  banner never sits on the tracker.
-- *The guns stay clear.* In first person, no thumb button covers the
-  revolvers' grip, barrel or sight; move the guns or the buttons
-  until they never meet.
-- *Desktop: a full frontier HUD.* A hotbar with key caps; health,
-  grit (or energy) and experience bars; a row of effect icons with
-  timers (tonic, bleeding, dust-blind, well-fed); a small Talk window
-  bottom left with tabs (All, Town, Posse, Ledger) that collapses to
-  its icon; the tracker on the right; the minimap with the place name;
-  a micro-menu with its keys. Menus open as large windows (at least
-  60 % of the screen) with body type at least 15 px, no empty panes.
+### 3. Weight in the blow, the boots and the mare
 
-How to check:
+**Lifts:** A2 6 → 7, A8 6 → 7, A3 7 → 8.
 
-- Count buttons in a gun fight in portrait and landscape at level 20:
-  seven or fewer.
-- In 20 fight frames per phone layout, nothing but prompts, combat
-  text, the crosshair and the waypoint inside the middle rectangle.
-- Raise a level-up, a toast, a loot line and a happening at once: one
-  line shows, the happening sits in the chip, and the toast is gone
-  in 2.5 s.
-- At 1440x900: the bars, the effect row, the Talk tabs and the hotbar
-  keys are all on screen, and every panel's body type measures at
-  least 15 px.
+**Build.** Every body on the mesa has mass, and you can see where it
+lands.
 
-**Source:** two parts. The phone half is the outside bar (no zone's
-fight HUD is quiet; best is 6): the HUD rulings in
-`ZR/WHAT-GOOD-LOOKS-LIKE.md` and the rubric's U3 to U5 anchors (one
-chip under the minimap, one toast slot for 2.5 s, HP only in combat,
-an action budget of seven, the middle kept for the game). Cratefall
-R3 shows the amount: "The cluster at its peak: seven buttons" and a
-quick wheel for rare actions, and "The notice lane shows one thing at
-a time" (its `docs/media/hud/README.md`). The desktop half is
-Cratefall R3 (U5 8): *"hotbar with keybinds, HP, energy and XP bars, a
-chat window with tabs, the tracker on the right, a minimap with clock
-and a micro-menu"* (`ZR/cleanroom-cratefall-r3/REVIEW.md`, U5).
+- **Boots that plant.** Feet meet slopes, steps and boardwalks without
+  sliding or hanging. A full reverse at a run digs a heel in and throws
+  dust. A turn on the spot takes a step. Landings come in three sizes by
+  height, from a bent knee to a hand on the ground. Cutting off a swing
+  or a landing blends; it never pops. On the phone a soft dark patch
+  sits under each boot.
+- **Blows that move people.** Each weapon has its own wind-up, contact
+  and follow-through: the knife is quick and close, the sabre a long
+  cut, the pick a hook, the maul a slow overhead that ends in a crouch.
+  Contact freezes for a blink on a light hit and about twice as long on
+  a heavy one. A knife rocks a man back a step, a sabre two, and a maul
+  takes him off his feet. A bullet turns the shoulder it hits.
+- **A finish.** A staggered man can be finished with one blow that
+  belongs to the weapon in hand: four for melee, one for a gun fired
+  from the hip.
+- **Deaths with a beat.** At least four falls for people and two for
+  each beast, chosen by where the blow came from: over a rail, onto the
+  knees, spun round, thrown.
+- **A mare worth whistling for.** Walk, trot, canter and gallop each
+  read by leg and head. She leans into a turn, blends from a slow pivot
+  into a run over half a second, and pulls up within a few lengths when
+  you let go. The rider sinks low at full gallop. Give her a dappled
+  coat, a mane that moves, and stitched tack. When whistled she trots
+  into view, slows and turns side-on to be mounted.
+- **The Queen in silver, not boxes.** Cover her in small overlapping
+  plates of ore that catch the low sun and slide over each other as she
+  bends. The trailer already shows her with a finer hide made only for
+  the camera; bring that look into the game.
 
-### Borrow 4: Other drifters on the mesa, townsfolk with their own day
+*Check:*
 
-Lifts M1 6 → 7, A7 6 → 7.
+- Slow-motion clips on a flat street, a slope and the mission stair: no
+  boot slides more than a hand's width while planted.
+- One clip per melee weapon with the sound and numbers off: a stranger
+  can order them light to heavy, and the maul's victim lands at least
+  2 m away.
+- Ten kills in a row show at least four different falls.
+- Side-on stills of the mare at four speeds are told apart unlabelled,
+  and she stops within 6 m of a full gallop.
+- The Queen alongside the train at 10 m shows no flat face bigger than
+  the drifter's hat.
 
-**Build:** The mesa should feel like other people are working it too.
+**Source.** Driftwood R3 (clean room), A3 8, the catalogue's best:
+"wind-up, sweep, overhead slam into a crouch. Hit-stop, white flash,
+knockback and the break-and-finish beat sell each blow"; and A2 7: run,
+sprint, jump, land and stop "flow without popping", with "dust at the
+feet". See its clips "Bosun's Anchor" and "A beach fight with the
+sword". The horse comes from Nalati R2 (clean room), A8 8, the better
+source for a horse: dappled coats, a readable walk, trot and canter, and
+the rider dropping into a gallop posture; its clips "A gallop down the
+Wolf Road" and "Whistle and he comes".
 
-- *Named drifters.* Eight to twelve other drifters, each with a name,
-  a title under it ("Twice Hanged", "Owes the Bank") and a level in a
-  band: bounty hunters, prospectors, a travelling tooth-puller, a
-  railroad detective who may not be one. They ride the roads between
-  places, fight in the camps of their own band (their own fights;
-  they never take the drifter's kills, loot or quest credit), rest
-  at the saloon and the hitching posts, and one or two arrive by name
-  at a happening within a minute of it starting.
-- *They talk.* In the Talk panel they call out what is going on ("Red
-  Wyrm up by the Needles!", "Stage is stuck on the east road, anyone
-  near?"), mark the drifter's level-ups and big kills, complain about
-  the dust, and answer the quick replies (Howdy, News?, Tip hat) and
-  emotes when they are near. Every line is tied to something that
-  happened in this session or this place.
-- *Townsfolk with a day.* Each named giver walks a loop of at least
-  three stops over about ten minutes (Fitch opens his shutters and
-  tests a rifle out back; the barkeep sweeps the porch; the sheriff
-  walks the street and sits on the jail porch), and their marker
-  follows them; when the drifter has a hand-in, the giver waits at
-  their post. No two townsfolk say the same line on one visit, and
-  each giver's summons is their own.
-- *Talk and reaction.* In close-up each named NPC has at least four
-  gestures (point, hat tip, lean on the counter, arms crossed) picked
-  by the mood of the line. During a raid on town, townsfolk duck into
-  doorways and come out after; they cheer the drifter past when it is
-  won.
+### 4. A quiet screen, a proper desktop, and the drifter in the glass
 
-How to check:
+**Lifts:** U3 5 → 7, U5 6 → 7, U8 7 → 8, and it helps M7.
 
-- In a fresh 15-minute session: at least six sightings of named
-  drifters, at least one at a happening, and at least ten Talk lines
-  about something that happened in that session.
-- Over the same session, no line repeated by two townsfolk.
-- Each named giver is seen at two or more places in ten minutes, and
-  their marker is on them every time the map is opened.
-- A talk sweep shows four or more distinct gestures per named NPC.
+**Build.** The screen shows what this moment needs and nothing else.
 
-**Source:** Cratefall R3 (M1 7, the only zone at 7): *"Simulated
-adventurers chat about what is happening, turn up at the supply drop by
-name ... and answer quick replies; Kestrel reacted to a level-up"*
-(`ZR/cleanroom-cratefall-r3/REVIEW.md`, M1). Its
-`docs/media/features/README.md` shows the shape: a named level-4
-adventurer with a title on the field road, who *"fight[s], travel[s]
-and chat[s] in the open world as ambient life; they never join the
-player's party or touch their fights or loot"*, and zone chat with
-tabs, quick replies and emotes that adventurers answer. For the
-townsfolk, the A7 outside bar (no zone does NPC animation well; best
-6): *"NPCs on routines (open the shop, walk to the well ...), an idle
-and a talk loop each, and a few ambient townsfolk"*.
+- **At rest on the phone:** the level badge, one line of quest, the
+  minimap, the stick and at most four thumb buttons (jump, roll, draw,
+  and horse or use). The five menu buttons fold into one saddlebag
+  button with a badge. Health, money and the longer quest text fade when
+  nothing changes, and health shows only in a fight or when hurt.
+- **In a fight, seven thumb buttons at most,** in every stance. Melee:
+  strike, two skills, roll, jump, draw, belt. Guns out: fire, aim,
+  reload, one skill, roll, holster, belt. The belt is one button: a tap
+  uses the tonic, a hold opens dynamite and lariat. Two skills never
+  share one picture (today both are a star).
+- **One line, one toast.** A happening takes over the quest line while
+  it runs and hands it back after. News waits its turn in one slot.
+  Coins, pelts and count-ups go to the ledger in Talk. The middle of the
+  screen holds only the mark, hit numbers, the waypoint and the prompt.
+- **A full desktop screen.** Beside the action bar add a row of what is
+  helping or hurting you, with time left; sweeping clocks on skills; and
+  a foldable Talk window at bottom left with talk and loot tabs. Target
+  on top, quest at right, menus bottom right, as they stand. Small type
+  is at least 14 px, on a dark plate where the ground is bright.
+- **The drifter himself in the Rider panel.** Replace the flat coat
+  outline with the real drifter, lit, turning under a drag, wearing and
+  carrying what is equipped. A new hat or gun shows on him at once. The
+  empty pane at the right opens on the best thing you carry for the slot
+  you last touched, with its change in numbers beside what you wear. On
+  the phone, the item sheet leaves the list in view.
+- **Own pictures.** Every weapon and piece of clothing gets its own
+  item picture. No generic discs.
 
-### Borrow 5: A loading screen worth the wait
+*Check:*
 
-Lifts U2 6 → 8, and helps U1.
+- Count thumb buttons (not the stick, saddlebag or minimap) at rest, in
+  melee, with guns out, mounted, on the train and in a boss fight, both
+  ways up: at most four at rest and seven in any fight, none
+  overlapping, each at least 44 px.
+- In a ten-minute recording that includes a happening during a fight,
+  never two toasts at once, and never a card between 30 and 70 % of the
+  width and 22 and 75 % of the height.
+- Ten seconds after a fight, health is gone from the phone screen.
+- On desktop, drink a tonic and stand in fire: both show in the row with
+  time left.
+- Change hat, coat and gun: each change shows on the turning drifter
+  within a second.
 
-**Build:** Replace the still of Main Street with a loading screen a
-player would watch.
+**Source.** For the quiet phone, Mossgate R3, U3 7, the only zone at 7:
+"at rest only the book, tracker, minimap and thumbs", health up only in
+combat, and "an event can take over the next-step slot"; its media still
+"In a fight" shows five thumb buttons and one quest line. Driftwood R3
+is at 6 there, with lines stacked at the top left, so it isn't the model
+for the phone. For desktop and the character, Driftwood R3 (clean room),
+U5 8 and U8 8: hotbar with key labels and cooldowns, target frame, party
+list, chat, "panels open as windows, not blown-up phone sheets", and
+"your hero turns in 3D beside clear slots"; its HUD stills "The bag" and
+"Fighting: the target frame".
 
-- *A toy.* A small thing to play while it loads, in the room's own
-  fiction: tin cans tossed up off a fence rail to tap before they
-  land, with a count and a best kept between loads. It answers a tap
-  at once and needs no instructions beyond one line.
-- *Lore and tips.* A rotating front page of the town paper (a
-  headline and two lines: the Tin Hand, the Silver Queen sightings,
-  the railroad's boasts) and a rotating practical tip (the roll's
-  safe window, calling the horse, the board's dailies), each changing
-  about every six seconds.
-- *A different view.* Behind it, one of at least four landmarks the
-  title does not show (the Longrope over the drop, the train on the
-  trestle, the Hollow's lanterns, the Mother Lode's silver), so the
-  title's drift down Main Street becomes the reveal, not a repeat.
-- *Progress in words.* Keep the stage words ("Laying track",
-  "Lighting the lamps"), one per part as it loads, with no file sizes
-  or counts on screen.
+### 5. The train is the mesa's clock, and folk live by it
 
-How to check:
+**Lifts:** M11 6 → 7, M1 6 → 7, A7 6 → 7.
 
-- Across five loads, at least four different backdrops and five
-  different tips.
-- The can toy responds to a tap within a frame and keeps a best.
-- No number, size or file name is on the loading screen.
-- On a cached fast load, the screen holds at least 3 s, or until the
-  player taps, so one tip can be read.
+**Build.** The sun never moves here, so the train tells the time. It
+already runs its loop for ever. Make every lap something you can read,
+plan by and watch people answer.
 
-**Source:** Cratefall R3 (U2 8, the best in any zone): *"a
-crate-stacking mini-game, zone lore, rotating practical tips, a
-landmark from the opening behind it, and per-part progress"*
-(`ZR/cleanroom-cratefall-r3/REVIEW.md`, U2), seen in its
-`docs/media/features/README.md`, "Install and loading". Its weakness
-(a developer's parts list with sizes, a toy too small and gone in 4 s)
-is why this build keeps the progress in words and holds the screen.
+- **A clock you can see.** A small brass dial on the rim of the minimap
+  counts down to the train's next pass through Brasscap Halt, and says
+  whether it is in the canyon or the tunnel. The whistle carries to the
+  rim, and the smoke shows from town.
+- **The lap changes where you can go.** While the train is in the
+  canyon, signal lamps go red, the trestles are no place to stand, and
+  you can jump aboard at three marked spots. While it is in the tunnel
+  the lamps go green: the handcar run opens, and half of each Tin Hand
+  camp by the line walks out to lie in wait at the track, so the
+  stockade behind them is thin until the whistle blows again.
+- **Town works to the whistle.** At least ten named townsfolk have a
+  round of three stops, with a job done by hand at each. A porter wheels
+  crates off the Long Drop's cage to the depot, Mags sweeps the step and
+  rings the saloon bell, Reed walks a horse to the trough, Quint checks
+  crates against a list, Larkin meets the lift. When the whistle blows
+  they down tools and look; when the freight comes up they carry it.
+- **The silver run.** Every fourth lap the train pulls an armoured car.
+  Talk names it a lap ahead, a drifter you have met says they will ride
+  too and is there on the roof, and the strongbox pays only if it is
+  opened before the tunnel. Miss it and Talk says who got it. The first
+  one each real day pays double, listed on the bounty board.
+- **Talk is acted.** Each of the 17 speaking characters gets at least
+  three hand or body moves of their own, a face that changes between
+  lines, a turn toward you from 3 m away, and a reaction of their own
+  when a job is handed in. No line is heard from two people, and none
+  repeats within ten minutes.
 
-## 3. Projected scores
+*Check:*
 
-After the fix-first list and the five borrows. Rows not listed stay
-as they are.
+- Stand on Main Street for two laps: at least eight people leave a post,
+  do a visible job elsewhere and come back.
+- The dial is within two seconds of the true pass on five laps running.
+- Count the guards in a stockade by the line in both halves of a lap:
+  about half are gone during the tunnel leg.
+- Four laps bring one silver run, announced one lap ahead, with another
+  named rider aboard; a run left alone ends by itself and is reported.
+- With the sound off, a watcher tells Larkin, Fitch, Mags and Reed apart
+  by how they move while talking.
 
-| Id  | Now | After | Why                                         |
-|-----|----:|------:|---------------------------------------------|
-| G4  |   6 |     7 | Lens out of walls, fights framed (B1)       |
-| W5  |   7 |     8 | Deacon reachable (fix 4), elite answers (B2)|
-| W10 |   6 |     7 | Slide-along, railed edges (B1, fix 10)      |
-| M1  |   6 |     7 | Named drifters and their talk (B4)          |
-| M7  |   6 |     7 | Two-attacker cap, tells, wyrm fix (B2, B1)  |
-| M12 |   7 |     8 | Its three named wear points fixed           |
-| A7  |   6 |     7 | Routines, own lines, gestures, talk camera  |
-| U2  |   6 |     8 | Toy, lore, tips, landmarks (B5)             |
-| U3  |   5 |     7 | Seven buttons, clear middle, one slot (B3)  |
-| U5  |   6 |     7 | Bars, effects, Talk tabs, big panels (B3)   |
-| P4  |   5 |     7 | Spring arm, slide-along, no wyrms in walls  |
-| P5  |   7 |     8 | Story stalls, camera spin, console flood    |
+**Source.** Driftwood R3 (clean room), M11 8 (level with the best): "a
+visible tide clock" that changes "what you see and can reach", built
+into the minimap (its U6 note, and the HUD still "Exploring: the base
+HUD"), and W12 9, where most systems use that one idea. Its A7 7 gives
+the acted talk: people "blink, use their hands and turn to you". Its
+townsfolk "mostly stand at their posts" (M1 weakness), so the working
+rounds come from Signal Dunes R2, A7 7 and M1 7: walkers who "move
+between jobs", named travellers who join in, and its feature still
+"Lastwater market life".
 
-| Category                    |  Now | After |
-|-----------------------------|-----:|------:|
-| G Graphics                  | 7.00 |  7.17 |
-| W Zone, content, world      | 7.42 |  7.58 |
-| M Good and fun MMO          | 6.83 |  7.08 |
-| A Animated, detailed        | 6.62 |  6.75 |
-| U UI and HUD                | 6.70 |  7.20 |
-| P Polished, no slop         | 6.33 |  6.83 |
-| **Overall**                 | 6.82 |  7.10 |
+## Projected scores
 
-Held back on purpose: P3 stays 6 (the lens no longer shows the backs
-of things, but the empty plain and box mesas remain); P2 stays 6 (the
-rock stencil and the first-person gun models are untouched); U9 stays
-7 although fix 8 cleans the opening's tracker; A stays the weakest
-category because no borrow touches the drifter's feet or the horse.
+After the fix-first list and all five borrows. Rows not listed keep
+their score. U4 and P6 stay `?`: they need a real phone.
 
-## 4. Not this round
+| Id  | Now | Then | Because                                      |
+|-----|----:|-----:|----------------------------------------------|
+| G4  |   6 |    7 | Lens out of walls; a landmark on every road  |
+| W10 |   6 |    7 | Slides, clear lines, rails and signs         |
+| M1  |   6 |    7 | Folk with rounds; named riders turn up       |
+| M7  |   6 |    7 | Two attackers, fair wyrms, foes in view      |
+| M11 |   6 |    7 | A clock you plan by; a daily silver run      |
+| A2  |   6 |    7 | Planted boots, turns and landings            |
+| A3  |   7 |    8 | Knockback, finishes and varied falls         |
+| A7  |   6 |    7 | Work rounds and acted talk                   |
+| A8  |   6 |    7 | Four gaits; the Queen's silver hide          |
+| U3  |   5 |    7 | Seven buttons, one line, one toast           |
+| U5  |   6 |    7 | Effects row, Talk window, readable type      |
+| U8  |   7 |    8 | The real drifter; no empty pane              |
+| P1  |   7 |    8 | No plain blocks, cubes or box mesas          |
+| P2  |   6 |    7 | Fitch, guns, prompt and counters fixed       |
+| P3  |   6 |    7 | Every bearing dressed                        |
+| P4  |   5 |    6 | Lens and body fixed; no zone is past 6 yet   |
 
-- The far country: empty plain, one cactus, box mesas and ruled haze
-  (G1, G2, P3); the room's paused remaster already lists them.
-- Effects with weight: small hit sparks, the river's drawn strokes,
-  the storm's one muddy value (G6).
-- First-person guns: splayed off the aim mark, slab arms, a cut
-  instead of a smooth swap (A1, M9, P2).
-- The drifter's feet: slip on turns and landings, no contact shadow
-  on the phone (A2, G3).
-- The horse's light feet and abrupt turns, and the Queen as pale
-  boxes up close (A8, A4).
-- The Queen's dead tunnel stretches: give the roof player a job while
-  she is out of reach (W5, W12).
-- A late-game sink: shops stop at level 17 and loot is sell fodder
-  (M5); a tiered shop to level 20 with mount tack is the next borrow.
-- More weather and return clocks inside the one long sunset (M11).
-- Hinted finds: clues to caches before their prompt (W8).
-- Danger flagged from the road, a grey "!" for jobs too high (W2, M2).
-- The rider sheet's flat paper doll and generic item icons (U8).
-- A new save with no horse until later (M8).
-- An unassisted run from level 1 to the Queen (P7), and the real
-  iPhone for touch feel and frame rate (U4, P6).
+| Category | Now  | Then |
+|----------|-----:|-----:|
+| G        | 7.00 | 7.17 |
+| W        | 7.42 | 7.50 |
+| M        | 6.83 | 7.08 |
+| A        | 6.62 | 7.12 |
+| U        | 6.70 | 7.10 |
+| P        | 6.33 | 7.00 |
+| Overall  | 6.82 | 7.16 |
+
+Where it could fall short:
+
+- **Polish has no slack.** It needs all four of its rows. If P1 stays at
+  7, polish ends at 6.83.
+- **W10 at 7 would be a first.** No zone has reached it, so it rests on
+  borrow 1's runs passing. At 6, W still holds 7.42.
+- **U3 may land at 6.** UI would still be at 7.00.
+
+## Not this round
+
+- **Loading screen (U2 6):** a still with a bar. A toy, tips and lore is
+  a cheap next step, but UI reaches 7 without it.
+- **Late money (M5 6):** nothing to buy after level 17, and the
+  staged late save holds over $10,000. It wants a long sink of its own.
+- **Effects (G6 6):** the river's repeated white strokes and the storm's
+  one muddy value.
+- **The Queen's tunnel legs:** the roof has little to do while she is
+  out of reach.
+- **Boiler Bess and Old Thunder:** no clean real fight on record. Test
+  them once the lens and the attacker limit are in.
+- **Grey "!" for jobs you're too low for:** in the zone's description,
+  not seen in play.
+- **An earlier taste of the train or a duel:** both come late for a
+  first-hour player.
+- **No horse on a new save:** the early walks are long without her.
+- **Day and night:** left out on purpose. The one long sunset is the
+  zone's look, so the train carries the time.
+- **Real phone:** frame rate, heat, thumb feel and sound are unmeasured.
 
 ```json
 {"room": "Brasscap Mesa", "slug": "brasscap", "author": "opus",
  "review_sha": "55cc2189f87db6da5b45f922bcb9060b8368cd9a",
- "fix_first": ["Talk close-up misses its speaker",
-               "Phone shop eats taps",
-               "Prompt under the reload button",
-               "The Deacon is a wall",
-               "Dust wyrms erupt inside buildings",
-               "Story stalls at Rosa and Wen",
-               "Level-4 gate points nowhere",
-               "Opening hunts point poorly",
-               "Touch players read keyboard words",
-               "Open drop at the mission door",
-               "Small breaks: talk spin, console flood, focus ring",
-               "Dev side: unbaked loader, debug teleport fall"],
+ "fix_first": [
+  "The Deacon can't be fairly fought",
+  "Dust wyrms come up inside Perdition's buildings",
+  "Too many attackers in happenings",
+  "The main quest stalls at Rosa and Wen",
+  "Interact prompt drawn under the reload button",
+  "Selling on the phone",
+  "Talk close-ups of nobody",
+  "The board hides its daily and the level-4 gate",
+  "First hunt marker and double counters",
+  "First-person guns splay off the aim mark",
+  "Hint words follow the last device",
+  "Lethal edges and hard country with no warning",
+  "Console warning and the unbaked loader"],
  "borrows": [
-  {"title": "A lens that stays out of the scenery, a body that slides",
-   "criteria": ["P4", "G4", "W10"], "source": "outside"},
-  {"title": "Fights you can read: two guns on you, a tell before every blow",
-   "criteria": ["M7", "W5"], "source": "Cratefall R3"},
-  {"title": "A quiet phone fight HUD, a full desktop HUD",
-   "criteria": ["U3", "U5"], "source": "outside; Cratefall R3"},
-  {"title": "Other drifters on the mesa, townsfolk with their own day",
-   "criteria": ["M1", "A7"], "source": "Cratefall R3; outside"},
-  {"title": "A loading screen worth the wait",
-   "criteria": ["U2"], "source": "Cratefall R3"}],
- "projected": {"G": 7.17, "W": 7.58, "M": 7.08, "A": 6.75, "U": 7.2,
-               "P": 6.83}}
+  {"title": "The lens and the drifter never catch",
+   "criteria": ["P4", "G4", "W10", "M7", "P3"],
+   "source": "outside"},
+  {"title": "No bare side, out to the horizon",
+   "criteria": ["P1", "P2", "P3", "G4"],
+   "source": "Driftwood R3"},
+  {"title": "Weight in the blow, the boots and the mare",
+   "criteria": ["A2", "A8", "A3"],
+   "source": "Driftwood R3, Nalati R2"},
+  {"title": "A quiet screen, a proper desktop, and the drifter in the glass",
+   "criteria": ["U3", "U5", "U8", "M7"],
+   "source": "Mossgate R3, Driftwood R3"},
+  {"title": "The train is the mesa's clock, and folk live by it",
+   "criteria": ["M11", "M1", "A7"],
+   "source": "Driftwood R3, Signal Dunes R2"}],
+ "projected": {"G": 7.17, "W": 7.5, "M": 7.08, "A": 7.12, "U": 7.1,
+               "P": 7.0}}
 ```
