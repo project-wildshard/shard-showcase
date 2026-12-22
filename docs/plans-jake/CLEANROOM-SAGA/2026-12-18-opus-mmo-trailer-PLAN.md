@@ -2,12 +2,13 @@
 
 > Written by: Claude
 
-> **State:** held, 2026-12-20: waiting on Jake's watch (G2). Final cut
+> **State:** held, 2026-12-22: G2 passed, Jake watched it ("trailer is
+> done thanks"), no changes. Don't ask again. Not posted: MT22 waits
+> for his "post it". Final cut
 > built (voice B, Jake's pick) in `tmp/mmo-trailer/final/`: web copy,
 > master, poster, captions. Blind reviews 6, 6.5, 6.5, 6.5 (r3, r4);
 > on 2026-12-20 Jake chose to finish after r4's two fixes rather than
-> chase the 8. Nothing is public before he has watched it and said so.
-> After his word: publish, then delete the lanes' kept takes and layers.
+> chase the 8. After his word: publish, then delete the lanes' kept takes and layers.
 > Coordinator: this session (Opus). Lanes work from
 > [the lane brief](support/trailers/mmo-lane-brief.md). Asks: A59, A60.
 
