@@ -15,3 +15,8 @@ It uses ripgrep now, which gave the same counts in two seconds.
 One hole: Nine Dragon has 1,284 commits from 12-18 to 12-20 with no
 transcripts on the MacBook. The commit count gave it away, not the
 dollars. The totals are too low until the machine that ran them saves.
+
+The push took an hour: at a load of 70 to 80 the gate's stopwatch tests
+failed one after another. The other session's `lsof` fix let it through.
+Then Jake asked for two Driftwood fixes (A69). The mouse camera shipped
+first, since it was ready; the iPhone refresh is still being worked on.
