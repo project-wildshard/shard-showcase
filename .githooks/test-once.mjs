@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Run a test command, or reuse its last green run on the very same code (showcase A71: "can we make prepush faster").
+// Run a test command, or reuse its last green run on the very same code (Jake, 2026-12-22: "can we make prepush faster").
 //
 //   node .githooks/test-once.mjs [--ignore docs/,src/] [--keep src/test/] -- pnpm test
 //

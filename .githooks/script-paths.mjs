@@ -487,7 +487,7 @@ function hashless(text) {
  */
 export function movedFindings({ paths, read, exists }) {
   // Meta QA 11-25 row 119: the move counts wherever its new place exists. A file still tracked at the old place is a
-  // stray, flagged on its own; it used to turn the whole move off (nine-dragon's `node scripts/preview-server.mjs`).
+  // stray, flagged on its own; it used to turn the whole move off (one shard's `node scripts/preview-server.mjs`).
   const moves = LEAN_MOVES.filter(([, to]) => exists(to));
   /** @type {string[]} */
   const findings = [];
@@ -625,8 +625,8 @@ export function trackedExists(paths) {
 /** The repo at `root`, judged: its tracked scripts against its baseline. @param {string} root */
 export function scriptPathsVerdict(root) {
   const paths = execFileSync('git', ['ls-files', '-z'], { cwd: root, encoding: 'utf8', maxBuffer: 64 << 20 }).split('\0').filter(Boolean);
-  // One git process per path, not per question: every script asks about the same few package.json places, and showcase's
-  // 280 trailer scripts spent 37 s of a push on it (showcase A71).
+  // One git process per path, not per question: every script asks about the same few package.json places, and a repo
+  // with 280 scripts spent 37 s of each push on it.
   /** @type {Map<string, boolean>} */
   const answers = new Map();
   const ignored = (/** @type {string} */ path) => {
