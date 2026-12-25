@@ -5,7 +5,7 @@
 ZR7 of the [zone review plan](../../2026-11-30-opus-zone-review-PLAN.md):
 for each of the 56 criteria, the zone that does it best and why, from
 the newest merged review of each of the 13 zones (rebuilt by ZR14;
-superseded rounds left out: cleanroom-brasscap, cleanroom-cratefall, cleanroom-cratefall-r2, cleanroom-driftwood, cleanroom-driftwood-r2, cleanroom-mossgate, cleanroom-mossgate-r2, cleanroom-nalati, cleanroom-pine-hollow, cleanroom-signal-dunes, cleanroom-sky-reach).
+superseded rounds left out: cleanroom-brasscap, cleanroom-brasscap-r2, cleanroom-cratefall, cleanroom-cratefall-r2, cleanroom-driftwood, cleanroom-driftwood-r2, cleanroom-mossgate, cleanroom-mossgate-r2, cleanroom-nalati, cleanroom-pine-hollow, cleanroom-signal-dunes, cleanroom-sky-reach).
 The briefs borrow from here. Borrow the shape and the amount, never
 the content: a room takes how Cratefall paces its happenings, not its
 supply drop.
@@ -24,11 +24,11 @@ supply drop.
 | Zone                        |  All |    G |    W |    M |    A |    U |    P |
 |-----------------------------|-----:|-----:|-----:|-----:|-----:|-----:|-----:|
 | Driftwood R3 (clean room)   | 7.56 |  8.2 |  7.8 |  7.7 |  7.9 |  7.3 |  6.5 |
+| Brasscap R3                 | 7.21 |  7.3 |  7.8 |  7.4 |  7.4 |  6.8 |  6.5 |
 | Signal Dunes R2             | 7.10 |  7.3 |  7.3 |  7.0 |  7.2 |  7.2 |  6.5 |
 | Cratefall R3                | 7.02 |  7.2 |  7.4 |  7.2 |  6.8 |  7.1 |  6.5 |
 | Mossgate R3                 | 6.94 |  7.2 |  7.2 |  7.2 |  6.9 |  7.2 |  6.0 |
 | Sky Reach R2                | 6.82 |  7.2 |  7.2 |  6.8 |  6.9 |  6.9 |  6.0 |
-| Brasscap R2                 | 6.82 |  7.0 |  7.4 |  6.8 |  6.6 |  6.7 |  6.3 |
 | Pine Hollow R2 (clean room) | 6.42 |  6.8 |  7.0 |  6.9 |  5.9 |  6.4 |  5.5 |
 | Nalati R2 (clean room)      | 6.26 |  6.3 |  7.2 |  6.2 |  6.0 |  6.0 |  5.8 |
 | Nine Dragon (clean room)    | 6.14 |  6.5 |  6.9 |  6.2 |  6.0 |  5.7 |  5.5 |
@@ -64,10 +64,10 @@ scenery and show seams up close.
 
 ### G3 Light and image
 
-**Best 8:** Driftwood R3 (clean room), Brasscap R2, Cratefall R3, Signal Dunes R2.
+**Best 8:** Brasscap R3, Driftwood R3 (clean room), Cratefall R3, Signal Dunes R2.
 
+- *Brasscap R3:* The light does a painter's work: a warm key from the west, violet shade, long shadows over the street, lantern pools in the tunnel and bounced orange inside the mission. Lamplight makes the captive coach feel small, and from the lift cage the whole palette opens into lavender sky.
 - *Driftwood R3 (clean room):* Dawn, noon, dusk, night and storm each have their own palette, with long warm shadows under people and props. Lit windows, the lighthouse beam, caustics and light shafts through the sea ceiling do real work, so water and dry floor read as different spaces.
-- *Brasscap R2:* Long raking late sun throws long shadows down the street and picks the bridge cables out of the sky; the warm grade, emissive windows and lanterns hold one late-afternoon image everywhere. A dark cave light model makes the Hollow's lantern pools and the Mother Lode's cool light glow, and each reads its depth its own way.
 
 **Engine candidate:** tone mapping, ambient occlusion and soft shadows as one shared lighting stack (the PS5-feel plan's first gap).
 
@@ -85,8 +85,9 @@ scenery and show seams up close.
 
 ### G6 Effects
 
-**Best 8:** Driftwood R3 (clean room).
+**Best 8:** Brasscap R3, Driftwood R3 (clean room).
 
+- *Brasscap R3:* Powder smoke that hangs, shell cases, star flashes on a telegraph, burning decks, bells that knock walls down, spray and scales when the Queen turns. Dust makes the far car roofs fade, and train steam gets in the way of a real aiming choice.
 - *Driftwood R3 (clean room):* Foam, wakes, caustics, rain, lightning and waterspouts all match the drawn style. Hits have chunky sparks, rings and big numbers, and foam marks the tide line. The whirlpool ride is the best effect in the zone.
 
 **Engine candidate:** a shared hit, spark and weather effect library, so every zone gets readable impacts.
@@ -100,8 +101,9 @@ tops out under 7, and both new round-2 reviews name a traversal trap.
 
 ### W1 First five minutes
 
-**Best 8:** Driftwood R3 (clean room).
+**Best 8:** Brasscap R3, Driftwood R3 (clean room).
 
+- *Brasscap R3:* Control in seconds on a moving train, with Sam chained up ahead as a concrete reason to move, a fight, a jump over the cars, and a title card after a scene that says what the place does to people. By five minutes you have ridden the lift, signed your name in the deputy's book and lost your hat to a gunman.
 - *Driftwood R3 (clean room):* It opens in a storm at sea, voiced, and washes you ashore with one goal: find your sister. By 1:40 the Opus player had talked, fought, levelled and met an ambush; by 2:30 an event was running. The Codex player turned in the first quest inside five minutes.
 
 ### W2 Zone depth
@@ -112,36 +114,38 @@ tops out under 7, and both new round-2 reviews name a traversal trap.
 
 ### W3 Zone quests
 
-**Best 9:** Driftwood R3 (clean room).
+**Best 9:** Brasscap R3, Driftwood R3 (clean room).
 
+- *Brasscap R3:* Thirteen main quests tell one story about counting people, with turns you act in: the hat, the duel at the card table, the chase for the foreman, the bell, the coach. A whistle lesson pays off when Sam is back on the engine, a headcount is really paid for, and the ending reads your own name from the book you signed. Bounties overlap the main job with their own reward.
 - *Driftwood R3 (clean room):* Thirteen main quests tell one voiced story with a turn, a confession, a villain with a reason and an ending that lands. Allies you helped come back in the last fight, and a supper pays off the first scene. Side quests are short and funny, and the writing is the best of any part here.
 
 ### W4 Zone enemies
 
-**Best 8:** Brasscap R2, Cratefall R3, Mossgate R3, Nine Dragon (clean room), Signal Dunes R2, Driftwood R3 (clean room), Sky Reach R2.
+**Best 8:** Brasscap R3, Cratefall R3, Mossgate R3, Nine Dragon (clean room), Signal Dunes R2, Driftwood R3 (clean room), Sky Reach R2.
 
-- *Brasscap R2:* Several types per band (coyotes, rattlers, rustlers; Tin Hand cutthroats, gunhands, riders, bruisers; dust wyrms, cougars, scorpions; claim jumpers, sappers, lode crawlers, tunnel wyrms, bats; tinplate guards and marksmen), a rare for every common (Rustler Pistolero, Red Wyrm, Rustler Foreman, Ghost Bat, an albino wyrmling) and named elites as soft gates (Lariat Lou, Iron Voss). Both reviewers fought in every band.
+- *Brasscap R3:* Twenty-nine base types, a rare form for nearly each, and fourteen named elites by band. In play they differ: cutthroats rush, dynamiters lob, acolytes bless each other, stovepipe bruisers soak, jumpers swing picks among bats, and a rider elite rides out of shotgun range and closes again.
 - *Cratefall R3:* Six robot families with distinct shapes (crate mite, pallet jack, plumb drone, welder, riveter, arc sentry), night-shift and announced rare variants (Lucky Lid, Rare Crate Mite), mixed packs (the Docks forklift, mite and drone) and 11 elites holding the band gates as soft gates. Later bands change the problem with elevation, flame, fire lanes and arc pressure.
 
 ### W5 Special bosses
 
-**Best 8:** Driftwood R3 (clean room), Nalati R2 (clean room), Signal Dunes R2, Cratefall R3, Mossgate R3, Sky Reach R2.
+**Best 8:** Brasscap R3, Driftwood R3 (clean room), Nalati R2 (clean room), Signal Dunes R2, Cratefall R3, Mossgate R3, Sky Reach R2.
 
+- *Brasscap R3:* Two were won by hand in the game as shipped, and both are set pieces: the Deacon's mission falls in and floods and you ring the bell to live, and the Queen lifts a coach of 21 people who answer to their names while you shoot her coil. Bess tears her train in two and Hobb's wharf burns row by row, each met by hand in part. Every boss tells you its rule in one line.
 - *Driftwood R3 (clean room):* Each boss is a set piece in its own arena: a drained wreck, a sailing ship, a keep under a whirlpool, the throne itself. Rustjaw uses his bell, Maw his rings and marines, and Old Hunger has three real phases with separate tentacles to break. Fight lines make Maw and Scuttle people, not health bars.
-- *Nalati R2 (clean room):* Altyn Khan is a set piece, played by hand by both: a Golden Key opens the door, a sleeper wakes in a gold chamber with a line of verse, then bursts out and flees on a golden horse, so phase 2 is a gallop chase ending in a mounted hit. Karabas, the Captain, Kara Bek, the Storm Walker and the Guardian each come at a distinct quest beat with their own arena or posture.
 
 ### W6 Combat activities
 
-**Best 8:** Cratefall R3.
+**Best 8:** Brasscap R3, Cratefall R3.
 
+- *Brasscap R3:* Played by hand: the bottle fence, Fitch's tin gallery (580 points, gold), the quick-draw duel, a three-wave raid on Main Street with a clock and a shouted warning for each wave, and the siege of the Lazy K. A roving elite with escorts and standing bounties add other reasons to draw, and the raid makes you watch the road, not a marker.
 - *Cratefall R3:* Each activity has its own rule: camps with a "camp cleared" payoff, three rolling bounties, a break-count board job, a roaming rare, the guarded timed supply drop, the gauntlet's sealed multi-wave court (its first wave played), the vault, the Titan with Overtime and double-time reruns, and the Storm Hour beacons.
 
 ### W7 Non-combat activities
 
-**Best 8:** Driftwood R3 (clean room), Nalati R2 (clean room), Nine Dragon (clean room), Signal Dunes R2, Sky Reach R2, Brasscap R2, Driftwood (engine).
+**Best 8:** Brasscap R3, Driftwood R3 (clean room), Nalati R2 (clean room), Nine Dragon (clean room), Signal Dunes R2, Sky Reach R2, Driftwood (engine).
 
+- *Brasscap R3:* A foot race on the rim with a start line, clapping people and light gates, a horse race with best times, a lift out of a storm, a faro table, named lookouts, and an ore cart that drops 60 m on the curves, the best two dozen seconds of travel in the game. They ask for quite different attention, from a small change of aim to holding a line at speed.
 - *Driftwood R3 (clean room):* The Flying-Fish Race, lost once and won once, is a proper little event. You can cross the bared Stepping Sands on foot, dive, grapple, ride ziplines and root lifts, and take Skimmer through the sea floor. There are tide bells, a three-lever riddle and ten vistas.
-- *Nalati R2 (clean room):* The heart of the zone, and it all worked: the sheep drive, wild-herd taming with a lean meter, staying on a bucking horse, naming the stallion, the 22-gate Sky Circuit race (bronze, 88.8 s), a courier ride (bronze, 51.7 s), draining the Veil basin, climbing twelve holds to a viewpoint, and pitching the yurt and resting by the fire. Each pays in story, treasure, progress or a view.
 
 ### W8 Exploring pays
 
@@ -151,13 +155,14 @@ tops out under 7, and both new round-2 reviews name a traversal trap.
 
 ### W9 Density and flow, timed over 15 min of play
 
-**Best 8:** Driftwood R3 (clean room).
+**Best 8:** Brasscap R3, Driftwood R3 (clean room).
 
+- *Brasscap R3:* Both timed runs of the first 900 seconds meet the bar: a notice every 10 to 25 s in one and about every 35 s in the other, an interaction about every 40 to 60 s, and three to six set pieces. It breathes too, with the talk on the bench after the roofs and the walk home beside Amos.
 - *Driftwood R3 (clean room):* Both lanes timed 15 minutes on their own and hit the target: 34 and 30 notices, one per 26 to 30 s, with a set piece at least every 5 minutes. It ebbs well: sail, land, fight, climb, storm, quiet town.
 
 ### W10 Built well
 
-**No room does this well.** Best 6: Brasscap R2, Cratefall R3, Nalati R2 (clean room).
+**No room does this well.** Best 6: Brasscap R3, Cratefall R3, Nalati R2 (clean room).
 
 **Outside bar:** Roads that lead and edges that hold. Wind Waker's rule of a
 landmark always in view, and Jake's own: no enemies near spawn and no
@@ -167,21 +172,22 @@ edge wherever a path runs beside it, no snag on a waymarked route, and
 the level band rising with distance from the hub, never a 7–9 pack
 beside a 1–3 quest.
 
-Closest today (Brasscap R2): Roads, telegraph lines and pennants lead to places, and the waypoint and tracker always point true. Both long bridges went where the skyline promised, the Longrope deck was crossed end to end without a fall, and the Lazy K hitching post took a fresh character home.
+Closest today (Brasscap R3): One mesa on five levels, tied by a lift, bridges, stairs, a wire, an ore railway and a train that really runs, with trails drawn on the map as far as your goal. The lift sign, rungs and station stairs say what they are for, five or more houses on Main Street open, and a missed jump on the train is put right.
 
 ### W11 Happenings
 
-**Best 8:** Driftwood R3 (clean room), Brasscap R2, Cratefall R3, Pine Hollow R2 (clean room).
+**Best 8:** Driftwood R3 (clean room), Brasscap R3, Cratefall R3, Pine Hollow R2 (clean room).
 
 - *Driftwood R3 (clean room):* Seven kinds, each with a timer, a tally and a real fail branch, and both lanes saw won and lost results. A light column marks them from afar, other sailors call them in chat, and one ran out by itself while the player was away.
-- *Brasscap R2:* Both reviewers saw all three parts in play: a timer (Stranded Stage 1:51, Wanted Man 2:25), a fail branch (Stranded Stage "out of time" when it expired or was left; Wanted Man failed on a death) and a signal from afar (a light pillar over the Pistolero). They turned up on their own, one during a conversation, and the media adds a raid, a stampede, a silver strike, mail sacks and wyrm sign.
+- *Brasscap R3:* The raid has three waves and a three minute clock with Mags calling the direction, the Silver Strike throws a beam of light you can see from the ranch, and the stage is held up on the road. They start by themselves, run down in front of you and can be lost.
 
 **Engine candidate:** a happenings framework: a clock, a fail branch, a beacon seen across the zone, and a payout.
 
 ### W12 Its own pillars, a signature moment, the original zone's charm
 
-**Best 9:** Driftwood R3 (clean room).
+**Best 9:** Brasscap R3, Driftwood R3 (clean room).
 
+- *Brasscap R3:* The game knows what it is: a railway, a ledger of names, a whistle, and a town that will not be counted as stock. The first coach is full of people you cannot reach; at the end they stand up and answer by name, lanterns take the place of the dead, and a button lets you say Here. Opus had not met that in another game.
 - *Driftwood R3 (clean room):* The sea that leaves, and the land beneath it, is a true signature, and most systems use it. Low tide changes where you can walk, and falling through the sea floor into a sky made of water is a moment people will describe to friends.
 
 ## M Good and fun MMO
@@ -194,42 +200,41 @@ two-attacker rule at the top of their gaps.
 
 ### M1 Feels alive like an MMO
 
-**Best 7:** Cratefall R3, Signal Dunes R2, Driftwood R3 (clean room), Mossgate R3, Pine Hollow R2 (clean room).
+**Best 7:** Brasscap R3, Cratefall R3, Signal Dunes R2, Driftwood R3 (clean room), Mossgate R3, Pine Hollow R2 (clean room).
 
+- *Brasscap R3:* People sweep, dance, sit in the hotel lobby and talk as you pass, a dog wanders the street, drifters with names and levels ride the roads, events run on their own clock and the train keeps its timetable. After the end the whole town hangs lanterns under a banner that says Welcome home.
 - *Cratefall R3:* Simulated adventurers chat about what is happening, turn up at the supply drop by name (Dace Morrow, Hollis Brae) and answer quick replies; Kestrel reacted to a level-up; residents and adventurers pass through the square; rares are called out; night shifts, storms and supply traffic run without you.
-- *Signal Dunes R2:* Named adventurers and vendors walk jobs between the well, gates and camps; caravans move on the roads; happenings start without you; the Road Channel answers 'Where can I help?' with a pinned place; Nara joined and stayed with the courier.
 
 **Engine candidate:** presence: async ghosts, leaderboards and notes first, then chat and other players (GW2 §7).
 
 ### M2 Levels from kills across clear bands; con colours; grey or yellow "!" givers by level
 
-**Best 7:** Driftwood R3 (clean room), Brasscap R2, Cratefall R3, Nine Dragon (clean room), Pine Hollow R2 (clean room), Sky Reach R2.
+**Best 7:** Driftwood R3 (clean room), Brasscap R3, Cratefall R3, Nine Dragon (clean room), Pine Hollow R2 (clean room), Sky Reach R2.
 
 - *Driftwood R3 (clean room):* Bands are clear by place, and the main path keeps pace: the bot ended at level 19 to 20 with no grind. Bar colours and level numbers show danger, the log gives each quest a level, and the sword visibly grows at level 5.
-- *Brasscap R2:* Levels came from kills and hand-ins, 1 to 4 in the first 11 to 15 minutes for both; plates show each foe's level with con colours, the minimap and map show yellow "!" givers and "?" turn-ins, the journal lists side jobs by level, and the bands read in combat.
+- *Brasscap R3:* Levels 1 to 20 over six bands, with the band on every place card, foe names coloured by the gap, real XP on kills, and new skills and gear locks as you climb. The jumps from 8 to 13 to 16 can be felt.
 
 ### M3 A hub
 
-**Best 8:** Brasscap R2, Cratefall R3, Driftwood R3 (clean room), Mossgate R3, Pine Hollow R2 (clean room), Signal Dunes R2, Sky Reach R2.
+**Best 8:** Brasscap R3, Cratefall R3, Driftwood R3 (clean room), Mossgate R3, Pine Hollow R2 (clean room), Signal Dunes R2, Sky Reach R2.
 
-- *Brasscap R2:* Brasscap is one walkable street with a sheriff, a gunsmith, a mercantile, a doctor, a saloon, a livery, a hitching post with fast travel and a wanted board, all named on the map. From the town itself you can tell where to buy, whom to see for story work and where to collect the daily.
+- *Brasscap R3:* Main Street is a true hub: sheriff, gunsmith, store, saloon, stable, telegraph, doctor and hotel, most open to walk into, each with a person who has something to say. The bounty board has three jobs of today, wanted posters with woodcut faces and a railway car to do up in five steps, and a paper prints your last quest as its headline.
 - *Cratefall R3:* Brasswick has quest givers who talk (Odell, Brask and more), Voss's armoury with weapons, supplies and selling, Pim's workshop upgrades, Wren's stable, a contract board, a trophy wall and a fast-travel network; each job sits in its own named place. The eastern Tallyline post has its own clerk, vendor, board and mast and stays useful.
 
 ### M4 Quests, chat and shops work as systems
 
-**Best 8:** Brasscap R2, Mossgate R3, Signal Dunes R2, Driftwood R3 (clean room).
+**Best 8:** Brasscap R3, Mossgate R3, Signal Dunes R2, Driftwood R3 (clean room).
 
-- *Brasscap R2:* Every system worked first time for both: accept (Fitch's offer card), track (the objective changed), turn in with a reward card and a reward choice, talk (a "News?" reply), buy (a knife, auto-equipped; a tonic for $8) and sell (a coyote pelt for $3), with bags and wallet changing correctly.
+- *Brasscap R3:* Accept, track, hand in, talk, buy, sell and fit all work and share one look, and both reviewers did each by hand. Selling shows your purse after it, a gun is compared with either of the two you carry, and a bought restorative gave the 280 HP it promised.
 - *Mossgate R3:* Accept with a reward card, track, turn in with a reward screen; buy and sell with matching purse and pack changes, hold-to-sell a stack; a chat question gets a real reply.
 
 **Engine candidate:** quests, chat and shops as engine systems with one data shape, not rebuilt per zone.
 
 ### M5 Loot and economy
 
-**Best 7:** Mossgate R3, Driftwood R3 (clean room), Pine Hollow R2 (clean room), Signal Dunes R2.
+**Best 8:** Brasscap R3.
 
-- *Mossgate R3:* Acorns, oddments with sell prices and kiln uses, weapons by level, a death fee in acorns. The kiln took 65 acorns plus three Moss Tufts and two Acorn Caps for the staff's +12 % damage (purse 121 to 56): an upgrade worth buying.
-- *Driftwood R3 (clean room):* Weapons with different feels, charms, boat fittings and food give real choices. Early coins matter, food changes a fight, and boss drops grow your blade.
+- *Brasscap R3:* Five rarities, 54 weapons with traits, gun fittings, dynamite, tonics, hats that show, and money with somewhere to go: a $90 lever gun as an early goal, a $2,605 double gun, a name cut into it, a $700 tune of your own from the fiddler. A list of wants for you and the town keeps the purse useful.
 
 ### M6 Core loop
 
@@ -239,10 +244,10 @@ two-attacker rule at the top of their gaps.
 
 ### M7 Combat is fun
 
-**Best 7:** Driftwood R3 (clean room), Cratefall R3.
+**Best 7:** Brasscap R3, Driftwood R3 (clean room), Cratefall R3.
 
+- *Brasscap R3:* Blade and gun swap by one button and play differently; the roll has a perfect window, blades and mauls stagger, guns reload and fan, and each hand weapon has two skills. Telegraphs are honest: a star at the muzzle, a ring on the floor, a word on the glass, a red wedge for a shot from behind.
 - *Driftwood R3 (clean room):* Combos, a heavy, a whirl, guard breaks, perfect dodges and finishers, with ground telegraphs and off-screen arrows. Timed play did twice the damage of mashing against Rustjaw, and at most two foes attack at once on the default setting.
-- *Cratefall R3:* The fairness rules are built in and hold: the game lets one band-1 camp robot and at most two outdoor robots attack at once (bosses aside), and this merge measured never more than one attacker at level 1. Orange and red ground rings telegraph attacks, a red edge arc warns of off-screen hits, hits are crunchy with streak multipliers, and elites and the Titan each ask for a specific answer (sweep the brood, overload the pylon, strike the planted fist).
 
 **Engine candidate:** an attack-slot cap (at most two attackers) and off-screen warnings in the combat core.
 
@@ -257,19 +262,19 @@ two-attacker rule at the top of their gaps.
 
 ### M9 Camera controls
 
-**Best 8:** Driftwood R3 (clean room), Mossgate R3, Pine Hollow R2 (clean room), Signal Dunes R2.
+**Best 8:** Brasscap R3, Driftwood R3 (clean room), Mossgate R3, Pine Hollow R2 (clean room), Signal Dunes R2.
 
+- *Brasscap R3:* Drawing a gun goes to first person at once and holstering comes back, with hands, sights and reloads drawn for it, and blades and mauls stay in third person. On a desk right click aims, stays when you let go, and a second click ends it: both reviewers checked the toggle.
 - *Driftwood R3 (clean room):* Right-click aim is a toggle, checked in both lanes, and drawing goes to true first person with a fine harpoon model on phone and desktop. Three aim feels, aim help, turn-to-aim and inverted look are settings.
-- *Mossgate R3:* Drawing the sling or a bow goes first person over the hands with a crosshair and holstering returns to third (portrait). On desktop two right clicks entered and left first person, with the blend measured 0 to 1 to 0: a toggle, as D35 asks.
 
 **Engine candidate:** the D35 camera rig: over the shoulder, first person on aim, and a spring arm with collision.
 
 ### M10 Audio
 
-**Best 8:** Pine Hollow R2 (clean room), Driftwood R3 (clean room), Cratefall R3.
+**Best 8:** Brasscap R3, Pine Hollow R2 (clean room), Driftwood R3 (clean room), Cratefall R3.
 
+- *Brasscap R3:* Coverage only: 39 recorded music and effect files and 640 voice lines. There are tunes for the street, the canyon, the mine, Boot Hill, the train, the fight and all seven named bosses, beds for street, canyon and storm, and separate guns, blows, steps and cries. The page was seen to load them during play.
 - *Pine Hollow R2 (clean room):* Generative calm themes by place (lodge, Stillwater, Ashridge, the east, the Hush, the Heartpine, elven, dwarven) with tension, combat, boss and victory cues; a live Web Audio trace switched into combat, dwarven and elven music. Four-layer shots with bolt and reload sounds, voices for 14 creature archetypes, wind-ups timed to the telegraph, surface impacts and footsteps, ride and mechanism cues, and ambience beds with weather and positioned loops.
-- *Driftwood R3 (clean room):* 13 recorded music tracks cover day, night, sail, town, deep, trench, underwater, combat, bosses and finale, and the game was seen switching between them by place and fight. 505 voice clips cover story and townsfolk, with four volume sliders and subtitle sizes.
 
 **Engine candidate:** an audio director: music by place and fight state, with one mix.
 
@@ -284,10 +289,10 @@ two-attacker rule at the top of their gaps.
 
 ### M12 Verdict
 
-**Best 8:** Driftwood R3 (clean room), Mossgate R3.
+**Best 8:** Brasscap R3, Driftwood R3 (clean room), Mossgate R3.
 
+- *Brasscap R3:* Yes, from both. The coach over the trestle, the names, the lamps that replace the last people in line and the button that says Here land harder than any item reward, and then you walk into a street full of people you brought home.
 - *Driftwood R3 (clean room):* Both reviewers would play the next zone, one mostly to see these people again, the other to see where the movement goes. The ending is warm and earned, and Keep exploring is offered straight away.
-- *Mossgate R3:* Yes from both lanes: Codex beat Old Hush with ordinary inputs and wanted another zone built on a rule this strong; the waking land, the cast and the writing pull you on.
 
 ## A Well animated, well detailed
 
@@ -299,32 +304,33 @@ rose from 4.2 to 5.9 but its look-alike humans stay the low point.
 
 ### A1 Main character model
 
-**Best 8:** Driftwood R3 (clean room), Mossgate R3, Signal Dunes R2, Sky Reach R2.
+**Best 8:** Brasscap R3, Driftwood R3 (clean room), Mossgate R3, Signal Dunes R2, Sky Reach R2.
 
+- *Brasscap R3:* Three drifters with their own build, hair and clothes, and gear that shows: coat, vest and bowler early, brass shoulder plates, a miner's cap and a slung rifle by level 20. A red blanket reads from behind even in dust, and the close-up at the roll call holds up to a full screen face.
 - *Driftwood R3 (clean room):* Kit has a clear silhouette, big hair, scarf, patched shorts and a face that acts. The anchor, sword, harpoon gun and charms show on his body, and the blade visibly grows.
-- *Mossgate R3:* The lamplighter is an appealing chibi with cap, hair, scarf, mantle and boots, readable in third person and holding up close in the rain shelter; staff, bow, greatsword and axe show on the body.
 
 ### A2 Main character motion
 
-**Best 7:** Driftwood R3 (clean room), Sky Reach R2, Cratefall R3, Mossgate R3, Nine Dragon (clean room).
+**Best 7:** Driftwood R3 (clean room), Brasscap R3, Sky Reach R2, Cratefall R3, Mossgate R3, Nine Dragon (clean room).
 
 - *Driftwood R3 (clean room):* Run, sprint, jump, land and stop flow without popping in stepped frames, with dust at the feet. Swimming, sailing, riding and the zipline have their own poses.
-- *Sky Reach R2:* Runs, footfalls, the board lean, a flowing scarf, the dive spread and the board catch read as distinct travel states without the action bar.
+- *Brasscap R3:* The run has weight and changes with slope, a committed crouch carries through the roll and comes up in gun stance, and the hero climbs ladders, hauls up on ledges, sits a horse and steadies in a cart. The hand on the lift lever sells it even at close range.
 
 **Engine candidate:** locomotion with starts, stops and turns, shared by every hero.
 
 ### A3 Combat animations
 
-**Best 8:** Driftwood R3 (clean room).
+**Best 8:** Driftwood R3 (clean room), Brasscap R3.
 
 - *Driftwood R3 (clean room):* The anchor swings with real weight: wind-up, sweep, overhead slam into a crouch. Hit-stop, white flash, knockback and the break-and-finish beat sell each blow, and the perfect dodge has its own silhouette.
+- *Brasscap R3:* The blade is on the target twelve frames into the cut and through it nineteen frames later, the maul comes down with real weight, and its contact flash leads into a stagger and a fallen body. The lever gun is worked by hand, hits stop the frame for a moment, and beaten men drop, kneel or fold.
 
 ### A4 Enemy models
 
-**Best 8:** Cratefall R3, Driftwood R3 (clean room), Signal Dunes R2.
+**Best 8:** Brasscap R3, Cratefall R3, Driftwood R3 (clean room), Signal Dunes R2.
 
+- *Brasscap R3:* The Silver Queen is a real monster, plated and huge against the train, and Old Thunder's ribbed plates and open jaw have a quite different outline. The Deacon, Bess, Ma Hobb in her copper apron, the stovepipe bruisers and the tin guards in the forge light all read by shape alone.
 - *Cratefall R3:* Every family has its own silhouette and story: a crate on legs, a tracked pallet jack with forks, a quadcopter drone, a masked welder, a riveter biped, a tesla sentry tripod; the Gatecrasher is a spiked hazard-striped crate with a drill, and the Titan a fifteen-metre stack of crates.
-- *Driftwood R3 (clean room):* Pirates, golems, stalkers, bone hounds and gulls carrying food are distinct by outline alone. Rustjaw's bell and shell read at once, and Old Hunger, with a wreck on his back and a lamp on his brow, is a superb design.
 
 ### A5 Enemy animations
 
@@ -340,10 +346,10 @@ rose from 4.2 to 5.9 but its look-alike humans stay the low point.
 
 ### A7 NPC animations
 
-**Best 7:** Driftwood R3 (clean room), Signal Dunes R2, Mossgate R3.
+**Best 7:** Brasscap R3, Driftwood R3 (clean room), Signal Dunes R2, Mossgate R3.
 
+- *Brasscap R3:* People lean, work, hammer, take off their hats and answer when their name is read, and passengers carry luggage after the end. The homecoming is a street of paired dancers, clapping onlookers and a fiddler up on a crate, and talks have cuts, gestures and lip movement.
 - *Driftwood R3 (clean room):* Story talk is acted: Marin holds the crown overhead, hugs, sits and laughs over supper. People blink, use their hands and turn to you.
-- *Signal Dunes R2:* Tamsin and the specialists gesture through dialogue; walkers move between jobs (refilling, watching the road); road travellers have routes, can respond or join, and change state when they follow the courier.
 
 ### A8 Mounts and creatures
 
@@ -405,16 +411,16 @@ or landscape.
 
 ### U6 Minimap
 
-**Best 7:** Driftwood R3 (clean room), Brasscap R2, Cratefall R3, Mossgate R3, Nine Dragon (clean room), Pine Hollow R2 (clean room), Sky Reach R2, Driftwood (engine).
+**Best 7:** Driftwood R3 (clean room), Cratefall R3, Mossgate R3, Nine Dragon (clean room), Pine Hollow R2 (clean room), Sky Reach R2, Brasscap R3, Driftwood (engine).
 
 - *Driftwood R3 (clean room):* Drawn like a sea chart, round on phone and square on desktop, with the tide clock built in. Quest, event, vendor and fire marks are clear, and it changes for the Dry Deep.
-- *Brasscap R2:* A round parchment minimap with a facing cone, "!" and "?" givers, posts, camps and the place name beneath; the river and caves change its colour, it reads at a glance, and on the phone it doubles as the map button.
+- *Cratefall R3:* Round, north-marked and readable at a glance, with roads, walls, gates, quest pins, enemy dots and the player arrow, plus a clock on desktop; it sits in the corner without taking the fight centre.
 
 **Engine candidate:** the minimap.
 
 ### U7 World map and zone map
 
-**Best 8:** Driftwood R3 (clean room), Mossgate R3, Signal Dunes R2, Sky Reach R2.
+**Best 8:** Driftwood R3 (clean room), Mossgate R3, Signal Dunes R2, Sky Reach R2, Brasscap R3.
 
 - *Driftwood R3 (clean room):* Three layers (Surface, Sea, Dry Deep), fog with a percent, a legend, rumoured places and pins. Both players planned real trips from it. Capped at 8 for a single zone.
 - *Mossgate R3:* A drawn map with hills and under-hills layers, an index of countries with levels and fires lit, pins, fog on unwalked countries, a legend and zoom: enough to plan a route at zone scale (single-zone room, capped at 8).
@@ -431,16 +437,16 @@ or landscape.
 
 ### U9 Quest HUD and quest log
 
-**Best 7:** Mossgate R3, Signal Dunes R2, Sky Reach R2, Brasscap R2, Nine Dragon (clean room), Pine Hollow R2 (clean room).
+**Best 7:** Brasscap R3, Mossgate R3, Signal Dunes R2, Sky Reach R2, Nine Dragon (clean room), Pine Hollow R2 (clean room).
 
+- *Brasscap R3:* One line with an arrow says the next thing to do, and in a boss fight it becomes the rule of the fight, such as Rope her tender, or leap when the gap is small. The journal keeps the story, side jobs and wants apart, and ticks off done steps.
 - *Mossgate R3:* The tracker updates as fires are lit, packs counted and rewards ready; the log orders chapters with objectives, a progress bar, tracked state and rewards.
-- *Signal Dunes R2:* The chip shows the next step with a count, the diamond names the next turn, and the Journal reads as chapters with the why of each step, gated offers, the active hunt and the live action; a followed hunt or Chart pin changed the route, and Proving progress survived a death.
 
 **Engine candidate:** the quest tracker and log.
 
 ### U10 Chat and shop UI
 
-**Best 7:** Driftwood R3 (clean room), Signal Dunes R2, Brasscap R2, Cratefall R3, Mossgate R3, Sky Reach R2.
+**Best 7:** Driftwood R3 (clean room), Signal Dunes R2, Brasscap R3, Cratefall R3, Mossgate R3, Sky Reach R2.
 
 - *Driftwood R3 (clean room):* Chat is one icon with a badge on the phone and a small window on desktop, split into Zone and Ledger. The shop is clear, with prices, owned counts and sell-all.
 - *Signal Dunes R2:* Chat is an unread badge on the menu, opening a Road Channel with reports, companions, a combat log and six one-tap replies (one gave a useful gate pin); the shop buys, sells and buys back in a tap with a legible comparison.
@@ -449,10 +455,10 @@ or landscape.
 
 ### U11 Hints once, the first time; no dev chrome for players
 
-**Best 7:** Brasscap R2, Cratefall R3, Driftwood R3 (clean room), Mossgate R3, Signal Dunes R2.
+**Best 7:** Cratefall R3, Driftwood R3 (clean room), Mossgate R3, Signal Dunes R2.
 
-- *Brasscap R2:* Coach hints appear once, when they matter ("Under fire, keep moving", "Hurt: H drinks a tonic", and movement, gun and map hints), and neither reviewer found dev chrome in the title or the play flow.
 - *Cratefall R3:* Each tip (Getting around, Fighting, Skills, Night shift, Two weapons, Ranged weapons) appeared once, near the action that needed it, in player terms; the plain play URL shows no developer drawer or perf chrome.
+- *Driftwood R3 (clean room):* Hints come once at the moment of use (move, swim, ride, dive, whistle) in plain words, and death gives one useful tip. A How to play page sits in the menu, and no dev text was seen.
 
 **Engine candidate:** hints once, and no dev chrome in a player build.
 
@@ -471,10 +477,10 @@ common fault, and frame rate (P6) waits on a real phone.
 
 ### P2 No slop
 
-**Best 7:** Driftwood R3 (clean room), Mossgate R3, Signal Dunes R2.
+**Best 7:** Driftwood R3 (clean room), Brasscap R3, Mossgate R3, Signal Dunes R2.
 
 - *Driftwood R3 (clean room):* One hand seems to have made everything, from buttons to bosses. The text is edited, funny and free of filler.
-- *Mossgate R3:* One style held from title to end card: warm hatching, the waking palette, the paper-and-serif UI; rain, boar fur and flame belong to the same world.
+- *Brasscap R3:* One hand across the whole game: sign painting, brass, paper, inks, colour and voice agree from the title to the end book, in town and at the ranch. The writing is far better than the genre needs.
 
 ### P3 Every seen m² polished; holds up in a 360° orbit
 
@@ -485,20 +491,20 @@ common fault, and frame rate (P6) waits on a real phone.
 
 ### P4 Physics works
 
-**No room does this well.** Best 6: Cratefall R3, Driftwood R3 (clean room).
+**No room does this well.** Best 6: Brasscap R3, Cratefall R3, Driftwood R3 (clean room).
 
 **Outside bar:** The PS5-feel plan's order (PS5, 2026-11-11): a camera spring
 arm that never ends up inside rock, then props and bodies that react.
 The reference is Breath of the Wild: things you hit move, nothing you
 walk on snags, and the camera pulls in rather than clipping through.
 
-Closest today (Cratefall R3): Collisions held through long sessions; debris flies and settles; the Physics Yard ball reached its cradle, crates moved under pushing, the grapple pull landed where aimed, and both climb bridges and the horse jumps carried the player.
+Closest today (Brasscap R3): Bodies fall and settle well, decks break under you, the train and the lift carry you through curves and fights without a jitter, and you can swim, wade and be hauled out. Jumps between decks of different height work, and a miss can be put right.
 
 **Engine candidate:** physics and the camera's collision with the world.
 
 ### P5 Stability
 
-**Best 7:** Cratefall R3, Signal Dunes R2, Brasscap R2.
+**Best 7:** Cratefall R3, Signal Dunes R2, Brasscap R3.
 
 - *Cratefall R3:* No page errors across long sessions with deaths, night, supply drops, checkpoint loads, landscape and desktop reflows, mast travel, the Titan and the hand-in; no fall through the world, and this merge's bot run was clean too.
 - *Signal Dunes R2:* No page errors over about two hours; deaths respawn after 3.2 s; production saved, died, restored and loaded Continue; the earned run kept materials, quests and companion through transitions.
@@ -515,10 +521,10 @@ full feature, full graphics quality in the browser"*.
 
 ### P7 Sanity check of done
 
-**Best 7:** Cratefall R3, Driftwood R3 (clean room), Nalati R2 (clean room), Nine Dragon (clean room), Pine Hollow R2 (clean room), Sky Reach R2, Brasscap R2.
+**Best 7:** Brasscap R3, Cratefall R3, Driftwood R3 (clean room), Nalati R2 (clean room), Nine Dragon (clean room), Pine Hollow R2 (clean room), Sky Reach R2.
 
+- *Brasscap R3:* Death and restart are clean: Gone to Boot Hill, then up at the Halt in about four seconds, or hauled back aboard in the middle of the Queen fight with her health kept. The end is a true zone complete: the roll call, the street fair under Welcome home, credits, then play goes on. The last quest was seen marked done.
 - *Cratefall R3:* All three parts seen. Fresh saves played by hand to level 3, the Gatecrasher and the Docks; death returns you to Brasswick or the last lit outpost at full health with nothing lost; the Titan from the zone's own checkpoint (boosted: level 18 and 20) died in about 4 to 5 minutes of bot play and the Brask hand-in showed a Zone Complete card with time, level, kills, elites, medals, drops, Tally % and times down.
-- *Driftwood R3 (clean room):* All three parts were seen. Bots cleared all 13 quests from level 1 to the ending without an edited save, death and retry work with boss checkpoints, and the ending has a proper card with Keep exploring.
 
 ## No room does this well, in one list
 

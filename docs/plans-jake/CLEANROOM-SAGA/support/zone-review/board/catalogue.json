@@ -19,7 +19,7 @@
  },
  "G3": {
   "best": [
-   "Brasscap R2",
+   "Brasscap R3",
    "Cratefall R3",
    "Driftwood R3 (clean room)",
    "Signal Dunes R2"
@@ -49,6 +49,7 @@
  },
  "G6": {
   "best": [
+   "Brasscap R3",
    "Driftwood R3 (clean room)"
   ],
   "max": 8,
@@ -58,6 +59,7 @@
  },
  "W1": {
   "best": [
+   "Brasscap R3",
    "Driftwood R3 (clean room)"
   ],
   "max": 8,
@@ -76,6 +78,7 @@
  },
  "W3": {
   "best": [
+   "Brasscap R3",
    "Driftwood R3 (clean room)"
   ],
   "max": 9,
@@ -85,7 +88,7 @@
  },
  "W4": {
   "best": [
-   "Brasscap R2",
+   "Brasscap R3",
    "Cratefall R3",
    "Driftwood R3 (clean room)",
    "Mossgate R3",
@@ -100,6 +103,7 @@
  },
  "W5": {
   "best": [
+   "Brasscap R3",
    "Cratefall R3",
    "Driftwood R3 (clean room)",
    "Mossgate R3",
@@ -114,6 +118,7 @@
  },
  "W6": {
   "best": [
+   "Brasscap R3",
    "Cratefall R3"
   ],
   "max": 8,
@@ -123,7 +128,7 @@
  },
  "W7": {
   "best": [
-   "Brasscap R2",
+   "Brasscap R3",
    "Driftwood R3 (clean room)",
    "Nalati R2 (clean room)",
    "Nine Dragon (clean room)",
@@ -147,6 +152,7 @@
  },
  "W9": {
   "best": [
+   "Brasscap R3",
    "Driftwood R3 (clean room)"
   ],
   "max": 8,
@@ -156,7 +162,7 @@
  },
  "W10": {
   "best": [
-   "Brasscap R2",
+   "Brasscap R3",
    "Cratefall R3",
    "Nalati R2 (clean room)"
   ],
@@ -167,7 +173,7 @@
  },
  "W11": {
   "best": [
-   "Brasscap R2",
+   "Brasscap R3",
    "Cratefall R3",
    "Driftwood R3 (clean room)",
    "Pine Hollow R2 (clean room)"
@@ -179,6 +185,7 @@
  },
  "W12": {
   "best": [
+   "Brasscap R3",
    "Driftwood R3 (clean room)"
   ],
   "max": 9,
@@ -188,6 +195,7 @@
  },
  "M1": {
   "best": [
+   "Brasscap R3",
    "Cratefall R3",
    "Driftwood R3 (clean room)",
    "Mossgate R3",
@@ -201,7 +209,7 @@
  },
  "M2": {
   "best": [
-   "Brasscap R2",
+   "Brasscap R3",
    "Cratefall R3",
    "Driftwood R3 (clean room)",
    "Nine Dragon (clean room)",
@@ -215,7 +223,7 @@
  },
  "M3": {
   "best": [
-   "Brasscap R2",
+   "Brasscap R3",
    "Cratefall R3",
    "Driftwood R3 (clean room)",
    "Mossgate R3",
@@ -230,7 +238,7 @@
  },
  "M4": {
   "best": [
-   "Brasscap R2",
+   "Brasscap R3",
    "Driftwood R3 (clean room)",
    "Mossgate R3",
    "Signal Dunes R2"
@@ -242,12 +250,9 @@
  },
  "M5": {
   "best": [
-   "Driftwood R3 (clean room)",
-   "Mossgate R3",
-   "Pine Hollow R2 (clean room)",
-   "Signal Dunes R2"
+   "Brasscap R3"
   ],
-  "max": 7,
+  "max": 8,
   "nobody": false,
   "outside": "",
   "engine": ""
@@ -263,6 +268,7 @@
  },
  "M7": {
   "best": [
+   "Brasscap R3",
    "Cratefall R3",
    "Driftwood R3 (clean room)"
   ],
@@ -283,6 +289,7 @@
  },
  "M9": {
   "best": [
+   "Brasscap R3",
    "Driftwood R3 (clean room)",
    "Mossgate R3",
    "Pine Hollow R2 (clean room)",
@@ -295,6 +302,7 @@
  },
  "M10": {
   "best": [
+   "Brasscap R3",
    "Cratefall R3",
    "Driftwood R3 (clean room)",
    "Pine Hollow R2 (clean room)"
@@ -316,6 +324,7 @@
  },
  "M12": {
   "best": [
+   "Brasscap R3",
    "Driftwood R3 (clean room)",
    "Mossgate R3"
   ],
@@ -326,6 +335,7 @@
  },
  "A1": {
   "best": [
+   "Brasscap R3",
    "Driftwood R3 (clean room)",
    "Mossgate R3",
    "Signal Dunes R2",
@@ -338,6 +348,7 @@
  },
  "A2": {
   "best": [
+   "Brasscap R3",
    "Cratefall R3",
    "Driftwood R3 (clean room)",
    "Mossgate R3",
@@ -351,6 +362,7 @@
  },
  "A3": {
   "best": [
+   "Brasscap R3",
    "Driftwood R3 (clean room)"
   ],
   "max": 8,
@@ -360,6 +372,7 @@
  },
  "A4": {
   "best": [
+   "Brasscap R3",
    "Cratefall R3",
    "Driftwood R3 (clean room)",
    "Signal Dunes R2"
@@ -389,6 +402,7 @@
  },
  "A7": {
   "best": [
+   "Brasscap R3",
    "Driftwood R3 (clean room)",
    "Mossgate R3",
    "Signal Dunes R2"
@@ -458,7 +472,7 @@
  },
  "U6": {
   "best": [
-   "Brasscap R2",
+   "Brasscap R3",
    "Cratefall R3",
    "Driftwood R3 (clean room)",
    "Mossgate R3",
@@ -474,6 +488,7 @@
  },
  "U7": {
   "best": [
+   "Brasscap R3",
    "Driftwood R3 (clean room)",
    "Mossgate R3",
    "Signal Dunes R2",
@@ -495,7 +510,7 @@
  },
  "U9": {
   "best": [
-   "Brasscap R2",
+   "Brasscap R3",
    "Mossgate R3",
    "Nine Dragon (clean room)",
    "Pine Hollow R2 (clean room)",
@@ -509,7 +524,7 @@
  },
  "U10": {
   "best": [
-   "Brasscap R2",
+   "Brasscap R3",
    "Cratefall R3",
    "Driftwood R3 (clean room)",
    "Mossgate R3",
@@ -523,7 +538,6 @@
  },
  "U11": {
   "best": [
-   "Brasscap R2",
    "Cratefall R3",
    "Driftwood R3 (clean room)",
    "Mossgate R3",
@@ -545,6 +559,7 @@
  },
  "P2": {
   "best": [
+   "Brasscap R3",
    "Driftwood R3 (clean room)",
    "Mossgate R3",
    "Signal Dunes R2"
@@ -566,6 +581,7 @@
  },
  "P4": {
   "best": [
+   "Brasscap R3",
    "Cratefall R3",
    "Driftwood R3 (clean room)"
   ],
@@ -576,7 +592,7 @@
  },
  "P5": {
   "best": [
-   "Brasscap R2",
+   "Brasscap R3",
    "Cratefall R3",
    "Signal Dunes R2"
   ],
@@ -594,7 +610,7 @@
  },
  "P7": {
   "best": [
-   "Brasscap R2",
+   "Brasscap R3",
    "Cratefall R3",
    "Driftwood R3 (clean room)",
    "Nalati R2 (clean room)",

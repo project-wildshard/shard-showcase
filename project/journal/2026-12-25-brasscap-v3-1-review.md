@@ -32,8 +32,20 @@ The engine session next door asked for quiet on the graphics card, twice;
 both lanes wrote captions and rows meanwhile, and it cost about 23
 minutes.
 
-The two drafts are the closest pair yet: no row splits by 3. The Opus one
+The two drafts are as close as Signal Dunes R2's: no row splits by 3. The Opus one
 saw some bosses with their switched-off moments turned on, so the merger
 is told to score only what a player gets. It also found the frame counter
 on by default for everybody, which the room's own source confirms
 (`fps: true` in `src/ui/panels.ts`).
+
+## R3 merged, second of nine
+
+7.21, a little under both drafts, because where they sat a point apart
+the other draft or a still usually showed the fault the higher score had
+missed. World ties Driftwood for best. UI and polish are the two under 7,
+and the frame counter alone took U11 from 7 to 4: one default in one
+file.
+
+The scores page has yet another link, since the last one lives on a
+different Claude login. Its paragraphs had crept back to "up from 5.94",
+which Jake asked to leave out, so those are gone again.
