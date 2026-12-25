@@ -49,3 +49,18 @@ file.
 The scores page has yet another link, since the last one lives on a
 different Claude login. Its paragraphs had crept back to "up from 5.94",
 which Jake asked to leave out, so those are gone again.
+
+## The follow file, and a fault in our own pictures
+
+Both writers picked the same five subjects, so the merge was mostly
+wording: one voice in a fight, no bare backs, a trail that ends at the
+door, belongings to track down, and weather that bites. The lamplit
+evenings after the credits are marked as Jake's call, because the still
+sunset was a choice. Projected 7.67, under both drafts.
+
+The Opus writer noticed the hot bar's slots drawn over each other in the
+desktop stills. That one is ours. The media adapter lets the game lay
+itself out for touch and then relabels it as desktop, and V3's new bar
+has already placed its slots by then. Neither the media lane nor my own
+check caught it, and the pictures were live by the time a brief writer
+did. The game's bar is fine. The desktop stills are being shot again.
