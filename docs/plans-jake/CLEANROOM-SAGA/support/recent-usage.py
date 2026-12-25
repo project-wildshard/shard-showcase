@@ -32,10 +32,9 @@ cu = load("codex_usage", "codex-usage.py")
 def claude(since):
     """{room: Counter(<family>_usd, <family>_tok, <family>_calls)}, messages in the window."""
     out, seen = collections.defaultdict(collections.Counter), set()
-    for f in fu.ROOT.glob(fu.PREFIX + "*-clean-room/**/*.jsonl"):
+    for z, f in fu.transcripts():
         if f.stat().st_mtime < since:
             continue
-        z = f.relative_to(fu.ROOT).parts[0][len(fu.PREFIX):-len("-clean-room")].replace("-zone", "")
         for line in f.open(errors="replace"):
             if '"usage"' not in line:
                 continue

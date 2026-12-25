@@ -5,8 +5,8 @@ sub-agent threads included). Each OpenAI response is counted once, by its
 response_id in a token_usage_record (rollouts without those fall back to
 token_count events and the turn's model). A rollout belongs to the clean room
 it ran in (its cwd under ~/projects/game-demos). A job run from a scratch
-folder belongs to the room whose Claude transcript names that scratch folder
-(the session that started it), else to the room its own text names most.
+folder belongs to the room in that folder's path, else to the room whose Claude
+transcripts name the folder most, else to the room its own text names most.
 
 Codex, unlike Fable, records its weekly meter (rate_limits.primary.used_percent,
 account-wide). Each rise of the meter is shared among the rooms by the Codex $
@@ -46,9 +46,7 @@ spec = importlib.util.spec_from_file_location("fable_usage", HERE / "fable-usage
 fable_usage = importlib.util.module_from_spec(spec)  # machine() and its ALIASES
 spec.loader.exec_module(fable_usage)
 CODEX = pathlib.Path.home() / ".codex" / "sessions"
-CLAUDE = pathlib.Path.home() / ".claude" / "projects"
 DEMOS = pathlib.Path.home() / "projects" / "game-demos"
-CLAUDE_PREFIX = re.sub(r"[^A-Za-z0-9]", "-", str(DEMOS)) + "-"
 
 # $/MTok list price, standard tier, short context (OpenAI pricing page, 2026-12-22):
 # input, cached input, output. Output includes reasoning.
@@ -64,6 +62,7 @@ ALSO = {"driftwood-astra-1": "driftwood"}
 ROOM_CWD = re.compile(r"/projects/game-demos/([A-Za-z0-9-]+)")
 ROOM_TEXT = re.compile(r"game-demos/([A-Za-z0-9-]+)-clean-room")
 SCRATCH = re.compile(r"(/private/tmp/claude-501/[^\"\\]*?/scratchpad)")
+SCRATCH_ROOM = re.compile(r"-game-demos-([A-Za-z0-9-]+-clean-room)/")
 IDLE = 10 * 60  # as cleanroom-stats.py: a longer gap between events is idle
 # The first clean room (the Showcase, 11-25). Codex before it was other work,
 # and its meter weeks would only blur the $ per 100% of a week.
@@ -101,8 +100,11 @@ def is_room(name):
 
 
 def scratch_rooms(keys):
-    """{scratch folder: room} from the clean rooms' Claude transcripts that name it."""
-    out = {}
+    """{scratch folder: room}: the room its own path names, else the one whose Claude
+    transcripts name it most (other rooms' sessions quote it too, when they look at that work)."""
+    out = {k: zone(m[1]) for k in keys if (m := SCRATCH_ROOM.search(k))}
+    keys = set(keys) - set(out)
+    named = collections.defaultdict(collections.Counter)
     if not keys:
         return out
     # ripgrep reads the transcripts (gigabytes) in seconds, macOS grep in minutes; same matches.
@@ -111,10 +113,11 @@ def scratch_rooms(keys):
     with tempfile.NamedTemporaryFile("w", suffix=".txt") as pats:
         pats.write("\n".join(sorted(keys)) + "\n")
         pats.flush()
-        for d in sorted(CLAUDE.glob(CLAUDE_PREFIX + "*-clean-room")):
+        for room, d in fable_usage.folders():
             r = subprocess.run([*search, "-f", pats.name, str(d)], capture_output=True, text=True)
-            for k in set(r.stdout.split()):
-                out.setdefault(k, zone(d.name[len(CLAUDE_PREFIX):]))
+            for k, n in collections.Counter(r.stdout.split()).items():
+                named[k][room] += n
+    out.update((k, c.most_common(1)[0][0]) for k, c in named.items())
     return out
 
 

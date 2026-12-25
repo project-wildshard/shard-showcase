@@ -60,11 +60,11 @@ def is_prompt(d):
                                        for b in c) and not any(b.get("type") == "tool_result" for b in c)
 
 
-def time_stats(zone_dir):
+def time_stats(files):
     """Agent, Fable and wall hours, Fable calls and prompts for one room's transcripts."""
     hours = collections.Counter()
     calls, seen, intervals, prompts = collections.Counter(), set(), [], 0
-    for f in zone_dir.glob("**/*.jsonl"):
+    for f in files:
         main = "subagents" not in f.parts
         events = []
         for line in f.open(errors="replace"):
@@ -158,10 +158,13 @@ def live():
     """This machine's spend and time per room, from its own transcripts."""
     usd, span, tok = fable_usage.tally()
     cx = codex_usage.tally()
+    files = collections.defaultdict(list)
+    for z, f in fable_usage.transcripts():
+        files[z].append(f)
     rows = {}
     for room in sorted(DEMOS.glob("*-clean-room")):
         z = zone_of(room)
-        t = time_stats(fable_usage.ROOT / (fable_usage.PREFIX + room.name))
+        t = time_stats(files[z])
         a, b = span.get(z, ("", ""))
         rows[z] = {"room": z, "fable_usd": round(usd[(z, "fable")], 2),
                    "opus_usd": round(usd[(z, "opus")], 2),

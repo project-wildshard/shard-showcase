@@ -30,6 +30,8 @@ ROOT = pathlib.Path.home() / ".claude" / "projects"
 # character other than a letter or digit turned into "-".
 PREFIX = re.sub(r"[^A-Za-z0-9]", "-", str(DEMOS)) + "-"
 STATS = HERE / "stats"
+# Folders that are a clean room's own work under another name.
+ALSO = {"nine-dragon-v2-plan": "nine-dragon"}
 # Hostnames to the short names the stats/ files use.
 ALIASES = {"jakes-personal-macbook-m5-max": "macbook", "jakes-mac-mini": "mac-mini"}
 
@@ -43,6 +45,20 @@ RATES = {
     "claude-sonnet-5-5": (2, 10, 2.5, 4, 0.10),
     "claude-haiku-5-5": (0.10, 0.50, 0.125, 0.20, 0.01),
 }
+
+
+def folders():
+    """[(zone, transcript folder)] of every clean room on this machine, ALSO's included."""
+    out = [(d.name[len(PREFIX):-len("-clean-room")].replace("-zone", ""), d)
+           for d in sorted(ROOT.glob(PREFIX + "*-clean-room"))]
+    return out + [(z, ROOT / (PREFIX + n)) for n, z in ALSO.items() if (ROOT / (PREFIX + n)).is_dir()]
+
+
+def transcripts():
+    """(zone, file) for every clean-room transcript on this machine, subagents included."""
+    for zone, d in folders():
+        for f in d.glob("**/*.jsonl"):
+            yield zone, f
 
 
 def machine():
@@ -86,8 +102,7 @@ def tally():
     cache writes and cache reads); tokens[(zone, family + "_out")] is output only.
     """
     seen, usd, span, tokens = set(), collections.defaultdict(float), {}, collections.Counter()
-    for f in ROOT.glob(PREFIX + "*-clean-room/**/*.jsonl"):
-        zone = f.relative_to(ROOT).parts[0][len(PREFIX):-len("-clean-room")].replace("-zone", "")
+    for zone, f in transcripts():
         for line in f.open(errors="replace"):
             if '"usage"' not in line:
                 continue
