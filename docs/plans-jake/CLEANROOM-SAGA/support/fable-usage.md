@@ -1,7 +1,7 @@
 # Fable usage per clean room
 
 > Written by: Claude. Two machines, added up: the Mac mini's snapshot
-> (2026-12-25 16:29 UTC) and the MacBook's (2026-12-25 16:43 UTC). Each
+> and the MacBook's, both 2026-12-25, about 17:45 UTC. Each
 > machine saves its own,
 > `stats/<machine>.csv`, with `python3 -I cleanroom-stats.py --save`. To
 > refresh this table, run that on each machine, then
@@ -30,7 +30,10 @@ Fable dollars.
 | **total**    |      4,854 |      1,732 |   6,586 |       1098% |
 
 One weekly Fable allowance taken as $600 at list price (Jake,
-2026-11-30: *"lets assume its like 600$"*).
+2026-11-30: *"lets assume its like 600$"*). Measured since on the
+accounts' own meters: $558 fills Fable's weekly limit, and the rooms
+filled it 11.8 times over. Weeklies per room, Opus included, are in
+[cleanroom-stats.md](cleanroom-stats.md#at-a-glance).
 
 ## Codex: Astra and Sol
 
@@ -45,7 +48,7 @@ claude & codex ) stats"*: Sky Reach's V2, the eighth room past V1.
 
 | Clean room         | mac-mini |  macbook | Astra $ | Sol $ | Week % |
 |--------------------|---------:|---------:|--------:|------:|-------:|
-| nine-dragon        |    1,634 |        4 |   1,517 |   121 |  86.2% |
+| nine-dragon        |    1,635 |        4 |   1,518 |   121 |  86.3% |
 | signal-dunes       |        0 |    1,610 |   1,371 |   238 |  85.5% |
 | brasscap           |        7 |    1,304 |   1,311 |     1 |  60.6% |
 | sky-reach          |    1,205 |        0 |     948 |   257 |  69.7% |
@@ -54,9 +57,9 @@ claude & codex ) stats"*: Sky Reach's V2, the eighth room past V1.
 | pine-hollow        |      164 |        0 |     164 |     0 |  21.0% |
 | nalati             |        0 |       67 |      23 |    44 |   6.5% |
 | driftwood          |        0 |       60 |      58 |     2 |   8.0% |
-| (not a clean room) |      192 |    1,248 |     744 |   696 | 133.5% |
+| (not a clean room) |      192 |    1,260 |     757 |   696 | 134.4% |
 | (not in rollouts)  |        0 |        0 |       0 |     0 |  14.0% |
-| **total**          |    4,982 |    4,292 |   7,609 | 1,665 | 683.0% |
+| **total**          |    4,983 |    4,305 |   7,622 | 1,665 | 684.0% |
 
 Per machine. The Mac mini:
 
@@ -80,8 +83,8 @@ The MacBook:
 | nalati             |   46 |    6.4 |     6.7 |     316 |  1,839 |      15 |
 | driftwood          |  191 |    2.8 |     4.6 |     942 |    137 |       0 |
 | nine-dragon        |   30 |    0.3 |     1.0 |     121 |      0 |       0 |
-| (not a clean room) |  781 |   74.5 |   129.1 |   7,040 | 23,603 |      41 |
-| **total**          | 1,075 |  125.5 |   278.1 |  40,193 | 32,596 |     149 |
+| (not a clean room) |  781 |   75.1 |   129.7 |   7,240 | 23,603 |      41 |
+| **total**          | 1,075 |  126.0 |   278.7 |  40,393 | 32,596 |     149 |
 
 Runs are rollouts (sessions, sub-agent threads and jobs); Astra # and
 Sol # are responses.
@@ -90,7 +93,7 @@ Sol # are responses.
   rollout, so it doesn't need an assumed allowance like Fable's $600.
   Each rise of the meter is shared among the rooms by the Codex $ each
   spent since the last rise. By that measure, 100% of a Codex week is
-  about **$1,386** of list-price Codex ($9,273 over the 669% both
+  about **$1,386** of list-price Codex ($9,288 over the 670% both
   machines' rollouts moved).
 - **One meter, both machines.** The two machines are on one Codex
   account and read the same meter (3,594 paired readings agree
@@ -108,7 +111,7 @@ Sol # are responses.
 - **(not a clean room)** is Codex in shard-showcase, shard-format,
   engine and other repos: mostly Sol lanes.
 - **Dollars and meter disagree by room.** Driftwood's $60 moved 8.0%,
-  Nine Dragon's $1,638 86.2%, Brasscap's $1,312 60.6%, Signal Dunes'
+  Nine Dragon's $1,638 86.3%, Brasscap's $1,312 60.6%, Signal Dunes'
   $1,610 85.5%, Sky Reach's $1,205 69.7% and Mossgate's
   $1,187 122.6%. The meter doesn't track list price exactly, so read
   both. Signal Dunes and Sky Reach, both on gpt-6.3-astra, took about
@@ -167,7 +170,7 @@ it resets 2026-12-19 04:48 UTC).
   price page, checked 2026-12-22). These are list-price
   equivalents, not what the subscription bills.
 - **% of a week** is each session's Fable $ ÷ $600, the value Jake
-  settled on for one weekly allowance. The transcripts don't record the
+  settled on for one weekly allowance (measured since: $558). The transcripts don't record the
   meter, so the $600 comes from two checks that agree: Jake's meter
   read 315% in all on 11-29 (two accounts used up, one reset used
   up, 15% of the current week), and the $1,878 counted then ÷ 3.15 ≈

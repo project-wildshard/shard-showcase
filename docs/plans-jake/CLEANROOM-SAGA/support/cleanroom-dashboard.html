@@ -46,17 +46,19 @@
   <header class="cr-head" id="top">
     <p class="cr-kicker">Wildshard · clean-room saga</p>
     <h1 class="cr-title">Clean Room Stats</h1>
-    <p class="cr-lede">Nine clean rooms in <b data-draw="span" data-source="hourly" data-field="hour" class="dash-skeleton">—</b> days: <b data-draw="total" data-source="totals" data-row="0" data-field="code" class="dash-skeleton">—</b> lines of code and <b data-draw="total" data-source="totals" data-row="0" data-field="commits" class="dash-skeleton">—</b> commits, for <b data-draw="total" data-source="totals" data-row="0" data-field="fable_usd" class="dash-skeleton">—</b> of Fable (<b data-draw="total" data-source="totals" data-row="0" data-field="weeks" class="dash-skeleton">—</b> weekly allowances) over <b data-draw="total" data-source="totals" data-row="0" data-field="agent_h" class="dash-skeleton">—</b> agent hours.</p>
-    <p class="cr-asof">Every room's Claude Code transcripts and git history on the Mac mini, <span data-draw="range" data-source="hourly" data-field="hour">—</span>. Dollars are API list price; one weekly Fable allowance is taken as $600.</p>
+    <p class="cr-lede">Nine clean rooms in <b data-draw="span" data-source="hourly" data-field="hour" class="dash-skeleton">—</b> days: <b data-draw="total" data-source="totals" data-row="0" data-field="code" class="dash-skeleton">—</b> lines of code and <b data-draw="total" data-source="totals" data-row="0" data-field="commits" class="dash-skeleton">—</b> commits, for <b data-draw="total" data-source="totals" data-row="0" data-field="total_usd" class="dash-skeleton">—</b> of Claude and Codex at list price, <b data-draw="total" data-source="totals" data-row="0" data-field="weeks" class="dash-skeleton">—</b> weekly allowances, over <b data-draw="total" data-source="totals" data-row="0" data-field="real_h" class="dash-skeleton">—</b> real hours and <b data-draw="total" data-source="totals" data-row="0" data-field="agent_h" class="dash-skeleton">—</b> agent hours.</p>
+    <p class="cr-asof">Every room's Claude and Codex sessions on the Mac mini and the MacBook, and its git history, <span data-draw="range" data-source="hourly" data-field="hour">—</span>. Dollars are API list price. Weekly allowances are measured on the accounts' own meters.</p>
   </header>
 
   <section id="totals" class="cr-tiles">
     <div class="cr-tile" id="tile-code"><span class="cr-tile-label">Code lines</span><span class="cr-tile-value dash-skeleton" data-draw="total" data-source="totals" data-row="0" data-field="code">—</span></div>
     <div class="cr-tile" id="tile-commits"><span class="cr-tile-label">Commits</span><span class="cr-tile-value dash-skeleton" data-draw="total" data-source="totals" data-row="0" data-field="commits">—</span></div>
-    <div class="cr-tile" id="tile-files"><span class="cr-tile-label">Tracked files</span><span class="cr-tile-value dash-skeleton" data-draw="total" data-source="totals" data-row="0" data-field="files">—</span></div>
+    <div class="cr-tile" id="tile-usd"><span class="cr-tile-label">Claude + Codex, list price</span><span class="cr-tile-value dash-skeleton" data-draw="total" data-source="totals" data-row="0" data-field="total_usd">—</span></div>
     <div class="cr-tile" id="tile-fable"><span class="cr-tile-label">Fable spend</span><span class="cr-tile-value dash-skeleton" data-draw="total" data-source="totals" data-row="0" data-field="fable_usd">—</span></div>
-    <div class="cr-tile" id="tile-weeks"><span class="cr-tile-label">Weekly Fable allowances</span><span class="cr-tile-value dash-skeleton" data-draw="total" data-source="totals" data-row="0" data-field="weeks">—</span></div>
+    <div class="cr-tile" id="tile-weeks"><span class="cr-tile-label">Weekly allowances</span><span class="cr-tile-value dash-skeleton" data-draw="total" data-source="totals" data-row="0" data-field="weeks">—</span></div>
     <div class="cr-tile" id="tile-opus"><span class="cr-tile-label">Opus spend</span><span class="cr-tile-value dash-skeleton" data-draw="total" data-source="totals" data-row="0" data-field="opus_usd">—</span></div>
+    <div class="cr-tile" id="tile-codex"><span class="cr-tile-label">Codex spend</span><span class="cr-tile-value dash-skeleton" data-draw="total" data-source="totals" data-row="0" data-field="codex_usd">—</span></div>
+    <div class="cr-tile" id="tile-real"><span class="cr-tile-label">Real hours</span><span class="cr-tile-value dash-skeleton" data-draw="total" data-source="totals" data-row="0" data-field="real_h">—</span></div>
     <div class="cr-tile" id="tile-agent"><span class="cr-tile-label">Agent hours</span><span class="cr-tile-value dash-skeleton" data-draw="total" data-source="totals" data-row="0" data-field="agent_h">—</span></div>
     <div class="cr-tile" id="tile-fableh"><span class="cr-tile-label">Fable agent hours</span><span class="cr-tile-value dash-skeleton" data-draw="total" data-source="totals" data-row="0" data-field="fable_agent_h">—</span></div>
     <div class="cr-tile" id="tile-turns"><span class="cr-tile-label">Fable turns</span><span class="cr-tile-value dash-skeleton" data-draw="total" data-source="totals" data-row="0" data-field="fable_turns">—</span></div>
@@ -71,7 +73,7 @@
 
   <section class="cr-card" id="spend">
     <h2 class="cr-h2">Where the work went</h2>
-    <p class="cr-note">Fable and Opus spend per room, with its code lines beside it.</p>
+    <p class="cr-note">Spend per room, Fable (solid), Opus (light) and Codex (faint), with its code lines beside it.</p>
     <div class="cr-chart" data-draw="spend" data-source="room_table"></div>
   </section>
 
@@ -83,6 +85,7 @@
         <option value="fable_usd">Fable $ per hour</option>
         <option value="commits">Commits per hour</option>
         <option value="opus_usd">Opus $ per hour</option>
+        <option value="codex_usd">Codex $ per hour</option>
       </select>
     </div>
     <div class="cr-legend" data-draw="legend"></div>
@@ -90,14 +93,14 @@
   </section>
 
   <section class="cr-card" id="burn">
-    <h2 class="cr-h2">Fable burn, stacked by room</h2>
-    <p class="cr-note">Running Fable spend since the first room opened. Each dashed line is another $600 weekly allowance used up.</p>
+    <h2 class="cr-h2">Weekly allowances burned, stacked by room</h2>
+    <p class="cr-note">Claude and Codex weeklies used since the first room opened. Each dashed line is another weekly allowance gone.</p>
     <div class="cr-chart cr-tall" data-draw="burn" data-source="hourly"></div>
   </section>
 
   <section class="cr-card" id="rooms">
     <h2 class="cr-h2">Rooms</h2>
-    <p class="cr-note">Sorted by Fable spend.</p>
+    <p class="cr-note">Sorted by spend.</p>
     <div class="cr-tablewrap">
       <table class="cr-table" data-source="room_table" data-row-key="room">
         <thead>
@@ -107,11 +110,13 @@
             <th data-field="tests">Test lines</th>
             <th data-field="files">Files</th>
             <th data-field="commits">Commits</th>
+            <th data-field="total_usd">Total $</th>
             <th data-field="fable_usd">Fable $</th>
             <th data-field="opus_usd">Opus $</th>
-            <th data-field="week_pct">% of a week</th>
+            <th data-field="codex_usd">Codex $</th>
+            <th data-field="weeks">Weeklies</th>
             <th data-field="usd_per_kloc">$ per kLOC</th>
-            <th data-field="wallclock_h">Wallclock h</th>
+            <th data-field="real_h">Real h</th>
             <th data-field="agent_h">Agent h</th>
             <th data-field="fable_agent_h">Fable agent h</th>
             <th data-field="fable_turns">Fable turns</th>
@@ -126,20 +131,19 @@
   <details id="method">
     <summary>How it's counted</summary>
     <ul>
-      <li><b>Source.</b> The Claude Code transcripts of each clean room on the Mac mini (main session and every subagent) and each room's git history. Refreshed by running cleanroom-hourly.py and cleanroom-stats.py --csv in docs/plans-jake/CLEANROOM-SAGA/support.</li>
-      <li><b>Fable $ and Opus $</b> are API list price for each message, each message counted once. They are list-price equivalents, not what the subscription bills. <b>Weekly allowances</b> are Fable $ divided by $600, the value Jake settled on for one week.</li>
-      <li><b>Agent hours</b> add up the active time of every transcript: a gap of up to 10 minutes between two events counts as work. Agents side by side each count, so an hour can hold more than one agent hour. <b>Wallclock hours</b> count a room's side-by-side agents once.</li>
-      <li><b>Fable turns</b> are Fable API calls. <b>Prompts</b> are messages a person typed into a room's main session.</li>
-      <li><b>Code lines</b> are cloc's code lines in git-tracked files, without data and prose. <b>Test lines</b> are the part under tests/; some rooms keep tests in src/, so 0 doesn't mean untested. <b>$ per kLOC</b> is Fable $ per 1,000 code lines.</li>
+      <li><b>Source.</b> The Claude Code transcripts and Codex rollouts of each clean room on both machines (main sessions and every subagent) and each room's git history. Refreshed by cleanroom-usage-dashboard.py in docs/plans-jake/CLEANROOM-SAGA/support.</li>
+      <li><b>Fable $, Opus $ and Codex $</b> are API list price for each message, each message counted once. They are list-price equivalents, not what the subscription bills. <b>Weekly allowances</b> are Claude's all-models week and Codex's week added, each measured on the accounts' own meters. Since the holiday 2x (12-21) a Claude week holds nearly twice as much.</li>
+      <li><b>Agent hours</b> add up the active time of every transcript: a gap of up to 10 minutes between two events counts as work. Agents side by side each count, so an hour can hold more than one agent hour. <b>Real hours</b> count a room's side-by-side agents once.</li>
+      <li><b>Fable turns</b> are Fable API calls. <b>Prompts</b> are messages a person typed into a room's main Claude session.</li>
+      <li><b>Code lines</b> are cloc's code lines in git-tracked files, without data and prose. <b>Test lines</b> are the part under tests/; some rooms keep tests in src/, so 0 doesn't mean untested. <b>$ per kLOC</b> is Claude and Codex $ per 1,000 code lines.</li>
       <li>Days are in your local time.</li>
     </ul>
   </details>
 </div>
 
 <script>
-  // Shared helpers. A fixed reference: one weekly Fable allowance = $600 (Jake, 2026-11-30).
+  // Shared helpers.
   window.CR = (() => {
-    const WEEK = 600;
     const HOUR = 3600e3;
     const n = (v) => (v === null || v === undefined || v === '') ? 0 : +v;
     let cache = null, cacheKey = null;
@@ -149,11 +153,11 @@
       if (cacheKey === d.data) return cache;
       const rows = d.data.map((r) => ({
         t: Date.parse(r.hour), room: r.room,
-        fable_usd: n(r.fable_usd), opus_usd: n(r.opus_usd), fable_turns: n(r.fable_turns),
+        fable_usd: n(r.fable_usd), opus_usd: n(r.opus_usd), codex_usd: n(r.codex_usd), weeks: n(r.weeks), fable_turns: n(r.fable_turns),
         agent_h: n(r.agent_h), fable_agent_h: n(r.fable_agent_h), wall_h: n(r.wall_h),
         prompts: n(r.prompts), commits: n(r.commits),
       }));
-      const byRoom = d3.rollup(rows, (v) => d3.sum(v, (r) => r.fable_usd), (r) => r.room);
+      const byRoom = d3.rollup(rows, (v) => d3.sum(v, (r) => r.fable_usd + r.opus_usd + r.codex_usd), (r) => r.room);
       const rooms = [...byRoom.keys()].sort((a, b) => byRoom.get(b) - byRoom.get(a));
       const start = d3.min(rows, (r) => r.t), end = d3.max(rows, (r) => r.t) + HOUR;
       cache = { rows, rooms, start, end };
@@ -164,8 +168,8 @@
     const usd = (v) => '$' + d3.format(',.0f')(v);
     const fmt = {
       code: d3.format(','), tests: d3.format(','), files: d3.format(','), commits: d3.format(','),
-      fable_usd: usd, opus_usd: usd, weeks: d3.format('.1f'),
-      agent_h: d3.format(',.0f'), fable_agent_h: d3.format(',.0f'), wallclock_h: d3.format(',.0f'),
+      total_usd: usd, fable_usd: usd, opus_usd: usd, codex_usd: usd, weeks: d3.format('.1f'),
+      agent_h: d3.format(',.0f'), fable_agent_h: d3.format(',.0f'), real_h: d3.format(',.0f'),
       fable_turns: d3.format(','), prompts: d3.format(','),
     };
     function tip(el) {
@@ -196,24 +200,23 @@
       el.replaceChildren(p);
     }
     const when = d3.timeFormat('%a %b %-d, %-I %p');
-    return { WEEK, HOUR, hourly, color, fmt, usd, tip, failed, when, metric: 'agent_h' };
+    return { HOUR, hourly, color, fmt, usd, tip, failed, when, metric: 'agent_h' };
   })();
 </script>
 
 <script>
   dash.calc('totals', {
     title: 'All nine rooms, all time',
-    description: 'Every room summed: code, files, commits, spend, hours, turns and prompts, with Fable $ as $600 weekly allowances.',
+    description: 'Every room summed: code, files, commits, spend, weekly allowances, hours, turns and prompts.',
     inputs: ['rooms'],
     fn: (rooms) => {
       const sum = (k) => rooms.reduce((s, r) => s + +(r[k] || 0), 0);
-      const fable = sum('fable_usd');
       return [{
         rooms: rooms.length, code: sum('code'), tests: sum('tests'), files: sum('files'), commits: sum('commits'),
-        fable_usd: Math.round(fable), opus_usd: Math.round(sum('opus_usd')),
-        weeks: Math.round(fable / 600 * 10) / 10, // one weekly Fable allowance = $600
+        total_usd: Math.round(sum('total_usd')), fable_usd: Math.round(sum('fable_usd')), opus_usd: Math.round(sum('opus_usd')),
+        codex_usd: Math.round(sum('codex_usd')), weeks: Math.round(sum('weeks') * 10) / 10,
         agent_h: Math.round(sum('agent_h')), fable_agent_h: Math.round(sum('fable_agent_h')),
-        wallclock_h: Math.round(sum('wallclock_h')),
+        real_h: Math.round(sum('real_h')),
         fable_turns: sum('fable_turns'), prompts: sum('prompts'),
       }];
     },
@@ -221,20 +224,20 @@
 
   dash.calc('room_table', {
     title: 'Rooms, all time',
-    description: 'Build, spend and time per room, with Fable $ per 1,000 code lines and share of a $600 week.',
+    description: 'Build, spend, weekly allowances and time per room, with list-price $ per 1,000 code lines.',
     inputs: ['rooms'],
     fn: (rooms) => rooms.map((r) => {
-      const code = +r.code, fable = +r.fable_usd;
+      const code = +r.code, total = +r.total_usd;
       return {
         room: r.room, code, tests: +r.tests, files: +r.files, commits: +r.commits,
-        fable_usd: Math.round(fable), opus_usd: Math.round(+r.opus_usd),
-        week_pct: Math.round(fable / 600 * 100), // one weekly Fable allowance = $600
-        usd_per_kloc: code ? Math.round(fable / code * 10000) / 10 : null,
-        wallclock_h: Math.round(+r.wallclock_h * 10) / 10,
+        total_usd: Math.round(total), fable_usd: Math.round(+r.fable_usd), opus_usd: Math.round(+r.opus_usd), codex_usd: Math.round(+r.codex_usd),
+        weeks: Math.round(+r.weeks * 100) / 100,
+        usd_per_kloc: code ? Math.round(total / code * 10000) / 10 : null,
+        real_h: Math.round(+r.real_h * 10) / 10,
         agent_h: Math.round(+r.agent_h * 10) / 10, fable_agent_h: Math.round(+r.fable_agent_h * 10) / 10,
         fable_turns: +r.fable_turns, prompts: +r.prompts,
       };
-    }).sort((a, b) => b.fable_usd - a.fable_usd),
+    }).sort((a, b) => b.total_usd - a.total_usd),
   });
 </script>
 
@@ -291,7 +294,7 @@
     const days = d3.timeDay.range(d3.timeDay.floor(new Date(h.start)), new Date(h.end)).map((x) => +x);
     const cell = d3.rollup(h.rows, (v) => ({
       agent_h: d3.sum(v, (r) => r.agent_h), fable_usd: d3.sum(v, (r) => r.fable_usd),
-      opus_usd: d3.sum(v, (r) => r.opus_usd), commits: d3.sum(v, (r) => r.commits), prompts: d3.sum(v, (r) => r.prompts),
+      opus_usd: d3.sum(v, (r) => r.opus_usd), codex_usd: d3.sum(v, (r) => r.codex_usd), commits: d3.sum(v, (r) => r.commits), prompts: d3.sum(v, (r) => r.prompts),
     }), (r) => r.room, (r) => +d3.timeDay.floor(new Date(r.t)));
     const tot = (room) => d3.sum(h.rows.filter((r) => r.room === room), (r) => r.agent_h);
     const rooms = h.rooms;
@@ -330,7 +333,7 @@
           const [x, y] = d3.pointer(ev, el);
           tt.show(`${room} · ${d3.timeFormat('%a %b %-d')(new Date(t))}`, [
             `${d3.format('.1f')(c.agent_h || 0)} agent hours`,
-            `${CR.usd(c.fable_usd || 0)} Fable · ${CR.usd(c.opus_usd || 0)} Opus`,
+            `${CR.usd(c.fable_usd || 0)} Fable · ${CR.usd(c.opus_usd || 0)} Opus · ${CR.usd(c.codex_usd || 0)} Codex`,
             `${c.commits || 0} commits · ${c.prompts || 0} prompts`,
           ], x, y);
         })
@@ -340,7 +343,7 @@
 </script>
 
 <script>
-  // Horizontal bars: Fable + Opus $ per room, code lines printed beside.
+  // Horizontal bars: Fable + Opus + Codex $ per room, code lines printed beside.
   dash.draw('spend', (el) => {
     const d = dash.data('room_table');
     if (d.status !== 'ok') return CR.failed(el, d.status, 'the rooms');
@@ -350,29 +353,31 @@
     const h = CR.hourly();
     const order = h ? h.rooms : rows.map((r) => r.room);
     el.replaceChildren();
-    const svg = d3.select(el).append('svg').attr('role', 'img').attr('aria-label', 'Bars of Fable and Opus spend per room, with code lines');
+    const svg = d3.select(el).append('svg').attr('role', 'img').attr('aria-label', 'Bars of Fable, Opus and Codex spend per room, with code lines');
     const probe = svg.append('g');
     const lw = d3.max(rows, (r) => probe.append('text').attr('class', 'cr-label').text(r.room).node().getComputedTextLength()) || 60;
-    const rw = d3.max(rows, (r) => probe.append('text').attr('class', 'cr-label').text(`${CR.usd(r.fable_usd + r.opus_usd)} · ${d3.format('.0f')(r.code / 1000)}k lines`).node().getComputedTextLength()) || 80;
+    const rw = d3.max(rows, (r) => probe.append('text').attr('class', 'cr-label').text(`${CR.usd(r.total_usd)} · ${d3.format('.0f')(r.code / 1000)}k lines`).node().getComputedTextLength()) || 80;
     probe.remove();
     const m = { top: 4, left: lw + 10, right: rw + 12, bottom: 4 };
     const rowH = 28;
     const H = m.top + rows.length * rowH + m.bottom;
     svg.attr('height', H).attr('viewBox', `0 0 ${W} ${H}`);
-    const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.fable_usd + r.opus_usd) || 1]).range([m.left, W - m.right]);
+    const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.total_usd) || 1]).range([m.left, W - m.right]);
     const tt = CR.tip(el);
     const g = svg.append('g').selectAll('g').data(rows).join('g').attr('transform', (r, i) => `translate(0,${m.top + i * rowH})`);
     g.append('text').attr('class', 'cr-label').attr('x', m.left - 8).attr('y', rowH / 2 + 3).attr('text-anchor', 'end').text((r) => r.room);
     g.append('rect').attr('x', m.left).attr('y', 5).attr('height', rowH - 10).attr('rx', 2)
       .attr('width', (r) => Math.max(0, x(r.fable_usd) - m.left)).style('fill', (r) => CR.color(order, r.room));
     g.append('rect').attr('x', (r) => x(r.fable_usd)).attr('y', 5).attr('height', rowH - 10).attr('rx', 2)
-      .attr('width', (r) => Math.max(0, x(r.fable_usd + r.opus_usd) - x(r.fable_usd))).style('fill', (r) => CR.color(order, r.room)).style('fill-opacity', 0.35);
-    g.append('text').attr('class', 'cr-label').attr('x', (r) => x(r.fable_usd + r.opus_usd) + 6).attr('y', rowH / 2 + 3)
-      .text((r) => `${CR.usd(r.fable_usd + r.opus_usd)} · ${d3.format('.0f')(r.code / 1000)}k lines`);
+      .attr('width', (r) => Math.max(0, x(r.fable_usd + r.opus_usd) - x(r.fable_usd))).style('fill', (r) => CR.color(order, r.room)).style('fill-opacity', 0.55);
+    g.append('rect').attr('x', (r) => x(r.fable_usd + r.opus_usd)).attr('y', 5).attr('height', rowH - 10).attr('rx', 2)
+      .attr('width', (r) => Math.max(0, x(r.total_usd) - x(r.fable_usd + r.opus_usd))).style('fill', (r) => CR.color(order, r.room)).style('fill-opacity', 0.25);
+    g.append('text').attr('class', 'cr-label').attr('x', (r) => x(r.total_usd) + 6).attr('y', rowH / 2 + 3)
+      .text((r) => `${CR.usd(r.total_usd)} · ${d3.format('.0f')(r.code / 1000)}k lines`);
     g.append('rect').attr('x', 0).attr('y', 0).attr('width', W).attr('height', rowH).style('fill', 'transparent')
       .on('pointermove', (ev, r) => {
         const [px, py] = d3.pointer(ev, el);
-        tt.show(r.room, [`${CR.usd(r.fable_usd)} Fable (solid) · ${CR.usd(r.opus_usd)} Opus (light)`, `${d3.format(',')(r.code)} code lines · ${d3.format(',')(r.commits)} commits`, `$${r.usd_per_kloc} of Fable per 1,000 lines`], px, py);
+        tt.show(r.room, [`${CR.usd(r.fable_usd)} Fable (solid) · ${CR.usd(r.opus_usd)} Opus (light) · ${CR.usd(r.codex_usd)} Codex (faint)`, `${d3.format(',')(r.code)} code lines · ${d3.format(',')(r.commits)} commits`, `$${r.usd_per_kloc} per 1,000 lines · ${r.weeks} weeklies`], px, py);
       })
       .on('pointerleave', () => tt.hide());
   });
@@ -387,8 +392,8 @@
     const W = el.clientWidth;
     if (!W) return;
     const k = CR.metric;
-    const label = { fable_usd: 'Fable $', agent_h: 'agents at work', commits: 'commits', opus_usd: 'Opus $' }[k];
-    const fmtV = { fable_usd: CR.usd, opus_usd: CR.usd, agent_h: d3.format('.1f'), commits: d3.format(',') }[k];
+    const label = { fable_usd: 'Fable $', agent_h: 'agents at work', commits: 'commits', opus_usd: 'Opus $', codex_usd: 'Codex $' }[k];
+    const fmtV = { fable_usd: CR.usd, opus_usd: CR.usd, codex_usd: CR.usd, agent_h: d3.format('.1f'), commits: d3.format(',') }[k];
     const hours = d3.range(h.start, h.end, CR.HOUR);
     const idx = new Map(h.rows.map((r) => [r.room + '|' + r.t, r]));
     const stackRows = hours.map((t) => { const o = { t }; h.rooms.forEach((room) => { o[room] = (idx.get(room + '|' + t) || {})[k] || 0; }); return o; });
@@ -434,7 +439,7 @@
 </script>
 
 <script>
-  // Cumulative Fable $, stacked by room, with a dashed line per $600 week.
+  // Cumulative weekly allowances, stacked by room, with a dashed line per week.
   dash.draw('burn', (el) => {
     const d = dash.data('hourly');
     const h = CR.hourly();
@@ -442,16 +447,16 @@
     const W = el.clientWidth;
     if (!W) return;
     const hours = d3.range(h.start, h.end + CR.HOUR, CR.HOUR);
-    const idx = new Map(h.rows.map((r) => [r.room + '|' + r.t, r.fable_usd]));
+    const idx = new Map(h.rows.map((r) => [r.room + '|' + r.t, r.weeks]));
     const run = Object.fromEntries(h.rooms.map((r) => [r, 0]));
     const rows = hours.map((t) => { const o = { t }; h.rooms.forEach((room) => { run[room] += idx.get(room + '|' + (t - CR.HOUR)) || 0; o[room] = run[room]; }); return o; });
     const series = d3.stack().keys(h.rooms.slice().reverse())(rows);
     const total = d3.sum(h.rooms, (r) => run[r]);
 
     el.replaceChildren();
-    const svg = d3.select(el).append('svg').attr('role', 'img').attr('aria-label', 'Stacked area of running Fable spend by room, with a line for each $600 weekly allowance');
+    const svg = d3.select(el).append('svg').attr('role', 'img').attr('aria-label', 'Stacked area of weekly allowances used so far by room, with a line for each one');
     const y = d3.scaleLinear().domain([0, total * 1.04]);
-    const probe = svg.append('text').attr('class', 'cr-label').text(CR.usd(total));
+    const probe = svg.append('text').attr('class', 'cr-label').text(d3.format('.0f')(total));
     const left = probe.node().getComputedTextLength() + 10;
     probe.remove();
     const m = { top: 10, right: 58, bottom: 24, left };
@@ -460,16 +465,16 @@
     const x = d3.scaleTime().domain([h.start, h.end]).range([m.left, W - m.right]);
     y.range([H - m.bottom, m.top]);
 
-    svg.append('g').attr('transform', `translate(${m.left},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(CR.usd)).call((g) => g.select('.domain').remove());
+    svg.append('g').attr('transform', `translate(${m.left},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(d3.format('.0f'))).call((g) => g.select('.domain').remove());
     svg.append('g').attr('transform', `translate(0,${H - m.bottom})`).call(d3.axisBottom(x).ticks(Math.max(2, Math.floor(W / 110))).tickFormat(d3.timeFormat('%b %-d')));
 
     const area = d3.area().x((p) => x(p.data.t)).y0((p) => y(p[0])).y1((p) => y(p[1])).curve(d3.curveLinear);
     svg.append('g').selectAll('path').data(series).join('path').attr('d', area).style('fill', (s) => CR.color(h.rooms, s.key)).style('fill-opacity', 0.85);
 
-    const weeks = d3.range(1, Math.floor(total / CR.WEEK) + 1);
-    const ref = svg.append('g').selectAll('g').data(weeks).join('g').attr('transform', (k) => `translate(0,${y(k * CR.WEEK)})`);
+    const weeks = d3.range(1, Math.floor(total) + 1);
+    const ref = svg.append('g').selectAll('g').data(weeks).join('g').attr('transform', (k) => `translate(0,${y(k)})`);
     ref.append('line').attr('class', 'cr-ref').attr('x1', m.left).attr('x2', W - m.right);
-    ref.append('text').attr('class', 'cr-label').attr('x', W - m.right + 6).attr('y', 4).text((k) => (k === 1 ? '1 week' : `${k} weeks`));
+    ref.append('text').attr('class', 'cr-label').attr('x', W - m.right + 6).attr('y', 4).text((k) => (k === 1 ? '1 week' : k % 4 === 0 ? `${k} weeks` : ''));
 
     const tt = CR.tip(el);
     svg.append('rect').attr('x', m.left).attr('y', m.top).attr('width', W - m.left - m.right).attr('height', H - m.top - m.bottom)
@@ -480,7 +485,7 @@
         const row = rows[i];
         const sum = d3.sum(h.rooms, (r) => row[r]);
         const lead = h.rooms.slice().sort((a, b) => row[b] - row[a]).slice(0, 4);
-        tt.show(CR.when(new Date(row.t)), [`${CR.usd(sum)} Fable so far · ${d3.format('.1f')(sum / CR.WEEK)} weeks`, ...lead.map((r) => `${r}: ${CR.usd(row[r])}`)], px, py);
+        tt.show(CR.when(new Date(row.t)), [`${d3.format('.1f')(sum)} weeklies so far`, ...lead.map((r) => `${r}: ${d3.format('.2f')(row[r])}`)], px, py);
       })
       .on('pointerleave', () => tt.hide());
   });
@@ -491,16 +496,16 @@
     const d = dash.data('room_table');
     if (d.status !== 'ok') {
       tbody.replaceChildren();
-      if (d.status === 'error') { const tr = tbody.insertRow(); const td = tr.insertCell(); td.colSpan = 14; td.className = 'cr-fail'; td.textContent = "Couldn't load the rooms."; }
+      if (d.status === 'error') { const tr = tbody.insertRow(); const td = tr.insertCell(); td.colSpan = 16; td.className = 'cr-fail'; td.textContent = "Couldn't load the rooms."; }
       return;
     }
     const h = CR.hourly();
     const order = h ? h.rooms : d.data.map((r) => r.room);
     const k = d3.format(','), h1 = d3.format(',.1f');
     const cols = [
-      ['code', k], ['tests', k], ['files', k], ['commits', k], ['fable_usd', CR.usd], ['opus_usd', CR.usd],
-      ['week_pct', (v) => v + '%'], ['usd_per_kloc', (v) => (v == null ? '–' : d3.format('.1f')(v))],
-      ['wallclock_h', h1], ['agent_h', h1], ['fable_agent_h', h1], ['fable_turns', k], ['prompts', k],
+      ['code', k], ['tests', k], ['files', k], ['commits', k], ['total_usd', CR.usd], ['fable_usd', CR.usd], ['opus_usd', CR.usd],
+      ['codex_usd', CR.usd], ['weeks', d3.format('.2f')], ['usd_per_kloc', (v) => (v == null ? '–' : d3.format('.1f')(v))],
+      ['real_h', h1], ['agent_h', h1], ['fable_agent_h', h1], ['fable_turns', k], ['prompts', k],
     ];
     tbody.replaceChildren(...d.data.map((r) => {
       const tr = document.createElement('tr');

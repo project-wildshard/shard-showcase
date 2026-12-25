@@ -1,13 +1,15 @@
 """Clean-room activity per room per hour (UTC), for the Clean Room Stats dashboard.
 
 One pass over this machine's clean-room transcripts (the same ones
-fable-usage.py and cleanroom-stats.py read) plus each room's git log.
-Prints CSV: one row per room per hour that saw any activity.
+fable-usage.py and cleanroom-stats.py read) and Codex rollouts, plus each
+room's git log. Prints CSV: one row per room per hour that saw any
+activity. Save it on each machine; cleanroom-usage-dashboard.py adds them:
 
-  python3 -I cleanroom-hourly.py > hourly.csv
+  python3 -I cleanroom-hourly.py > stats/weekly/<machine>-hourly.csv
 
-Columns: hour (UTC, ISO), room, fable_usd, opus_usd, fable_turns,
-agent_h, fable_agent_h, wall_h, prompts, commits. Dollars and turns are
+Columns: hour (UTC, ISO), room, fable_usd, opus_usd, codex_usd,
+fable_turns, agent_h, fable_agent_h, wall_h, prompts, commits. agent_h and
+wall_h are Claude and Codex together; prompts are Claude's. Dollars and turns are
 counted as in fable-usage.py (each message once, list price). Hours are
 counted as in cleanroom-stats.py (gaps of up to 10 minutes are work),
 each gap booked to the hour it starts in; wall_h is the room's union of
@@ -37,6 +39,7 @@ def load(name, file):
 
 fu = load("fable_usage", "fable-usage.py")
 cs = load("cleanroom_stats", "cleanroom-stats.py")
+cu = cs.codex_usage
 HOUR = 3600
 
 
@@ -44,11 +47,11 @@ def hour_of(t):
     return int(t // HOUR) * HOUR
 
 
-def room_rows(room, seen):
-    zone = room.name[: -len("-clean-room")].replace("-zone", "")
+def room_rows(room, files, seen):
+    zone = cs.zone_of(room)
     b = collections.defaultdict(collections.Counter)  # hour -> metric -> value
     intervals = []
-    for f in (fu.ROOT / (fu.PREFIX + room.name)).glob("**/*.jsonl"):
+    for f in files:
         main = "subagents" not in f.parts
         events = []
         for line in f.open(errors="replace"):
@@ -83,6 +86,12 @@ def room_rows(room, seen):
                 if current and current.split("-")[1] == "fable":
                     b[hour_of(t0)]["fable_agent_h"] += gap / HOUR
                 intervals.append((t0, t1))
+    for a, c in cu.SPANS_BY_ROOM.get(zone, []):  # each Codex run's active gaps
+        b[hour_of(a)]["agent_h"] += (c - a) / HOUR
+        intervals.append((a, c))
+    for (t, r, _), usd in cu.TIMELINE[0].items():
+        if r == zone:
+            b[hour_of(t)]["codex_usd"] += usd
     end = 0.0
     for a, c in sorted(intervals):
         a = max(a, end)
@@ -97,16 +106,20 @@ def room_rows(room, seen):
     return zone, b
 
 
-COLS = ["fable_usd", "opus_usd", "fable_turns", "agent_h", "fable_agent_h", "wall_h", "prompts", "commits"]
+COLS = ["fable_usd", "opus_usd", "codex_usd", "fable_turns", "agent_h", "fable_agent_h", "wall_h", "prompts", "commits"]
 
 
 def main():
     out = csv.writer(sys.stdout, lineterminator="\n")
     out.writerow(["hour", "room"] + COLS)
+    cu.tally()
+    files = collections.defaultdict(list)
+    for z, f in cs.fable_usage.transcripts():
+        files[z].append(f)
     seen = set()
     rows = []
     for room in sorted(DEMOS.glob("*-clean-room")):
-        zone, b = room_rows(room, seen)
+        zone, b = room_rows(room, files[cs.zone_of(room)], seen)
         for h, c in b.items():
             rows.append((h, zone, c))
     for h, zone, c in sorted(rows, key=lambda r: (r[0], r[1])):

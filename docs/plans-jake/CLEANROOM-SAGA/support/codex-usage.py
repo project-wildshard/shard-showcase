@@ -240,12 +240,13 @@ def tally(since=None):
                 end = b
         out[room]["wall_h"] = wall / 3600
     share_meter(out, meter, spend, since)
-    global TIMELINE
-    TIMELINE = compact(spend, meter)
+    global TIMELINE, SPANS_BY_ROOM
+    TIMELINE, SPANS_BY_ROOM = compact(spend, meter), spans
     return {r: c for r, c in out.items() if any(c.values())}
 
 
 TIMELINE = None  # this machine's compact timeline, set by tally()
+SPANS_BY_ROOM = {}  # {room: [(start, end)]} of its active Codex time, set by tally()
 
 
 def compact(spend, meter):
