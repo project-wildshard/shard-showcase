@@ -53,8 +53,8 @@ and why. Start the file with:
 ```markdown
 # Round-1 brief: <Room>
 
-> Written by: Claude (Opus 5.5, merger). Drafts by Claude (Opus 5.5)
-> and Codex (GPT 6.2 sol), each blind.
+> Written by: Claude (Opus 5.6, merger). Drafts by Claude (Opus 5.6)
+> and Codex (GPT 6.3 Astra), each blind.
 ```
 
 End it with exactly one JSON block in the writer brief's shape, with

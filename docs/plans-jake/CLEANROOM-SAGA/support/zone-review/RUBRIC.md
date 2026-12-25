@@ -271,10 +271,11 @@ applied the same calls by hand.)
 
 ## What a review hands back
 
-Each zone is reviewed twice, blind, by an Opus 5.5 subagent and a
-Codex GPT 6.2 sol lane, both at high effort; a third Opus subagent
-merges the two into `support/zone-review/<side>-<slug>/REVIEW.md`
-(D42). Each draft, and the merge, holds:
+Each zone is reviewed twice, blind, by an Opus 5.6 subagent at high
+effort and a Codex GPT 6.3 Astra lane (`gpt-6.3-astra`) at medium
+effort (D47); a third Opus 5.6 subagent at high effort merges the two
+into `support/zone-review/<side>-<slug>/REVIEW.md` (D42). Each draft,
+and the merge, holds:
 
 - the room's SHA, idle and level with origin when the lane started;
 - the score table, all 56 criteria. Beside every score: a short

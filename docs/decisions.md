@@ -185,3 +185,11 @@ the shard itself.
   starts a Fable lane. This supersedes the Fable parts of D31, D34,
   D40 and D41, and the bible's old "graphics work fable only". Codex
   keeps its jobs: target pictures and the second review.
+- **D47**: 2026-12-25: the zone reviews' scorers are Codex on GPT 6.3
+  Astra at medium effort and Claude on Opus 5.6 at high effort. Jake:
+  *"i think we want to update the scoring system to use astra 6.3
+  medium & opus 5.6 high for scoring"*. It changes D42's models and
+  nothing else: still two blind drafts and an Opus merge, for reviews
+  and briefs. Brasscap R3 is the first round scored this way. Earlier
+  rounds keep their scores, so a room scored before it was marked by a
+  different Codex (GPT 6.2 sol, high).
