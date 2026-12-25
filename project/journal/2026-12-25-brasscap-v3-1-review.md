@@ -21,3 +21,19 @@ number for the same reason: the session brief prints it to the Codex
 lane.
 
 The media lane and both reviewers run side by side from `5244717b`.
+
+## The media, and both drafts
+
+The media lane took 2 h 24 min: 185 stills in three views, 20 clips and
+the trailer, pinned on the site at room `20758275`. V3 stages its bosses
+as set pieces, so every fight had to be stepped to its moment, and two
+fights nearly got captions for scenes that are switched off in the build.
+The engine session next door asked for quiet on the graphics card, twice;
+both lanes wrote captions and rows meanwhile, and it cost about 23
+minutes.
+
+The two drafts are the closest pair yet: no row splits by 3. The Opus one
+saw some bosses with their switched-off moments turned on, so the merger
+is told to score only what a player gets. It also found the frame counter
+on by default for everybody, which the room's own source confirms
+(`fps: true` in `src/ui/panels.ts`).
