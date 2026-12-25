@@ -64,3 +64,12 @@ itself out for touch and then relabels it as desktop, and V3's new bar
 has already placed its slots by then. Neither the media lane nor my own
 check caught it, and the pictures were live by the time a brief writer
 did. The game's bar is fine. The desktop stills are being shot again.
+
+## Closed
+
+166 desktop stills and one clip re-shot, bars checked across the whole
+set this time, and the site moved to them. Two things in the pictures
+look like the game's own: train, zipline and ladder hints talk about a
+"stick" on a desktop, and a thin orange streak slants down the sky by Old
+Thunder and Ma Hobb. Neither is in the follow file, since no reviewer
+scored them; they are here so the next run can look.
