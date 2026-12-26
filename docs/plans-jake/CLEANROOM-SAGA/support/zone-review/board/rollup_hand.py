@@ -20,37 +20,41 @@ quieter HUD and a map with neighbours and fog. The clean room's world
 (7.08, the best W of any room after Cratefall) and its MMO systems are
 far ahead. Its brief should take the engine zone's loader and HUD rules
 and its NPC costume bar.''',
-    'nine-dragon': '''**The clean room wins on almost everything, 6.14 to 3.00.**
+    'nine-dragon': '''**The clean room wins on almost everything, 6.79 to 3.00.** Its city
+was torn down and rebuilt for round 2, and it now leads on 51 criteria.
 The engine zone's review played very little of it: it does not play
 under `wildshard dev` and on staging its content was thin, so its W, M
-and A scores sit near 2. Its two wins are real, though: neon on wet
-paving is the best light of any Nine Dragon (G3, 7), and its desktop
-HUD is quieter (U3). The clean room's brief should borrow that light.''',
+and A scores sit near 2. It keeps one row, audio coverage (M10, 7
+against 6); a quiet HUD (U3) is level. Its neon on wet paving, once the
+best light of the two, is now behind (G3, 7 against 8).''',
 }
 
 CAT_NOTES = {
-    'G': '''Graphics is the strongest category. Driftwood R3 leads at 8.2, and
-Brasscap R3, Signal Dunes R2 and Pine Hollow R3 follow at 7.3; only
-Nalati is under 7. Composition from the road (G4) is still the weak
+    'G': '''Graphics is the strongest category. Driftwood R3 leads at 8.2, then
+Nine Dragon R2 at 7.5, and Brasscap R3, Signal Dunes R2 and Pine Hollow
+R3 follow at 7.3; only Nalati is under 7. Composition from the road (G4) is still the weak
 row: only Driftwood reaches 7, because the camera ends up inside the
 scenery and shows seams up close.''',
     'W': '''Content is plentiful: every room is over 7, with Driftwood R3 and
-Brasscap R3 level at 7.8, then Cratefall R3 and Pine Hollow R3 at 7.4.
-Density (W9) reaches 8 in Driftwood and Brasscap. Built well (W10:
+Brasscap R3 level at 7.8, then Cratefall R3, Pine Hollow R3 and Nine
+Dragon R2 at 7.4. Nine Dragon's side games are the best anywhere (W7,
+9). Density (W9) reaches 8 in Driftwood and Brasscap. Built well (W10:
 paths, edges, snags) still tops out at 6 everywhere.''',
     'M': '''Driftwood R3 (7.7), Brasscap R3 (7.4) and Pine Hollow R3 (7.2) lead,
 and Mossgate, Cratefall and Signal Dunes reach 7. Fair fights (M7)
-reach 7 in Driftwood, Brasscap, Cratefall and Pine Hollow, and no
-higher; feeling alive (M1) also stops at 7.''',
+reach 8 in Nine Dragon R2 alone, with 7 in Driftwood, Brasscap,
+Cratefall and Pine Hollow; feeling alive (M1) stops at 7. Nine Dragon
+(6.7) is held down by its camera (M9, 4) and its one kind of sword.''',
     'A': '''Driftwood R3 leads at 7.9, then Brasscap R3 (7.4) and Signal Dunes
 R2 (7.2). Its people are the best by two points (A6, 9), while Pine
-Hollow's are the weakest (5). NPC animation (A7) reaches 7 in four
+Hollow's are the weakest (5). NPC animation (A7) reaches 7 in five
 rooms and 8 in none. Mounts and creatures (A8) reach 8 in Driftwood,
 Signal Dunes, Sky Reach and Nalati.''',
     'U': '''Driftwood R3 (7.3), Signal Dunes R2 and Mossgate R3 (7.2) and
 Cratefall R3 (7.1) clear 7. A quiet HUD (U3) reaches 7 only in
 Mossgate. Pine Hollow R3 (6.5) drops on chat that opens over the
-controls (U10, 5), its desktop HUD (U5, 5) and noise (U3, 5).''',
+controls (U10, 5), its desktop HUD (U5, 5) and noise (U3, 5). Nine
+Dragon R2 (6.3) shows its workshop to players (U11, 4) and has no chat.''',
     'P': '''No zone reaches 7. Pine Hollow R3 is closest at 6.7 and has the best
 start-to-ending proof (P7, 8); Driftwood, Brasscap, Cratefall and
 Signal Dunes sit at 6.5. Physics and camera collision (P4, best 6) are

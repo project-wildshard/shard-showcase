@@ -18,3 +18,11 @@
   fresh install beside it.
 - Trailer and clips came first, the menus and systems last: every one of
   those needs its own scene set up.
+- The merge settled three arguments by playing them. The train of mission 2
+  has no roof on a desktop because one shader passes one value too many; a
+  phone draws a simpler coach and looks fine, which is why it slipped by.
+  The bow is a promise nobody can collect. The hero sinking into the cable
+  car roof takes an hour of idling, so it costs no points.
+- The rebuilt city beats its old self but not most of its neighbours: the
+  places, the fights and the side games are strong, the everyday game
+  between missions is thin.
