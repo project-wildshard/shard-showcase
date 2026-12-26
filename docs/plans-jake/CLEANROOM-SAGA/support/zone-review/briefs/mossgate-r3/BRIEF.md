@@ -1,13 +1,14 @@
 # Round-3 brief: Mossgate Hollow
 
-> Written by: Claude (Opus 5.6, merger). Drafts by Claude (Opus 5.6)
-> and Codex (GPT 6.2 sol), each blind.
+> Written by: Claude (Opus 5.6, merger), 2026-12-26. Drafts by Claude
+> (Opus 5.6) and Codex (GPT 6.3 Astra), each blind.
 
 - **Room:** Mossgate Hollow. **Round:** 3, a refresh against today's
-  catalogue. It replaces the room's current brief. 2026-12-22.
+  catalogue. It replaces the room's current brief.
 - **Review:** the merged round-3 review, made at
-  `ae09faebbeda30cb0ea820b91f81305dc0e18909`. Overall **6.94**, two
-  criteria unscored (phone touch and phone frame rate).
+  `ae09faebbeda30cb0ea820b91f81305dc0e18909`. Overall **6.94**, sixth of
+  the eight rooms with a current review. Two criteria are unscored
+  (phone touch and phone frame rate).
 
 | Category                | Score | Criteria under 7       |
 |-------------------------|------:|------------------------|
@@ -18,479 +19,444 @@
 | U UI and HUD            |  7.20 | none                   |
 | W Zone, content, world  |  7.25 | W10 5                  |
 
-- **Weakest:** P, then A. The other four are over 7, and three of them
-  have one or two rows holding them down.
-- **Aim:** every scored row at 6 or more, and A, P3, P5 and P7 at 7.
+- **Weakest:** P, then A. Nothing scored 0 to 2.
+- **Aim:** no scored row under 6, and animation over 7.
+- **Keep:** the land waking round each flame, the glide, the fight over
+  the Cold Hearth, the writing.
 
 ## Fix first
 
-**Already fixed since the review: being trapped by the land.** A hero
-who is wedged or buried is now set free by the game, and the menu has an
-Unstuck button whose first press works in the middle of a fight. The
-quarry wall is no longer a trap that only death ends. Don't spend a fix
-on it, only a recheck: at the foot of the quarry wall, with a Cobble
-hitting you, get out alive three times out of three. The wall filling
-the view there is still open; borrow 1 covers it.
+**Already fixed since the review: being trapped by the land.** Commits
+`7d9ed0c7`, `b8ff8527` and `354d83a7` free a wedged or buried hero by
+themselves, without false rescues, and add an Unstuck button whose first
+press works in a fight. The quarry wall is no longer a trap that only
+death ends, so no fix is spent on it. The wall filling the view there is
+still open (borrow 2). The other commits are docs, media and trailer
+work; none plainly fixes anything below.
 
-No commit since the review touches the rest.
-
-1. **The fall into the Long Stair.**
+1. **The drop into the Long Stair.**
    - *Wrong:* a few steps east of Maeve's kiln, a jump to the south-east
-     drops the hero through the ground into the Long Stair. A level-3
-     hero lands among level-18 Hushlings and dies, and the barred door
-     is bypassed. The new rescue doesn't help: to the game, he is simply
-     standing in a cave.
-   - *Fixed when:* 200 jumps round the kiln and the well-house, in every
-     direction, on foot, rolling and on the boar, all land above ground
-     while the door is barred, with no rescue firing. Do the same where
-     any other tunnel runs close under walkable grass. The door still
-     lets you in once the story opens it.
-2. **The first packs swarm.**
-   - *Wrong:* four mosslings go for a level-1 hero together in the
-     meadow, and three snuffers wind up at once at a thicket brazier.
-     The meadow pack killed one new player twice in six minutes.
-   - *Fixed when:* one foe at a time attacks a hero of level 1 to 3, and
-     never more than two after that. Near and far attackers share that
-     one count, from the start of the windup to the end of the blow.
-     Those waiting circle, taunt or creep. Log every windup for ten
-     minutes in each of the six surface bands. Three fresh 15-minute
-     runs have at most one death each, and a hero who stands still must
-     still lose health.
-3. **Waking far from where you fell.**
-   - *Wrong:* when snuffers put out the last fire you lit, you wake by
-     the Hollow's pond, however far off that is. One death in the
-     thicket cost 169 m, and snuffing fires is what snuffers do.
-   - *Fixed when:* you wake by the nearest fire still burning that you
-     could walk to: on the same side of the ground, over or under the
-     hills, and not behind a closed gate. The pond is only the last
-     resort. In each of the six surface countries and one below, put out
-     the last-lit fire with another lit nearby and die: seven of seven
-     wake at the nearer fire.
-4. **Foes where they don't belong.**
-   - *Wrong:* a high-level bog toad wandered on to the Stepping Stones
-     and killed a level-2 hero in mid-run, and Burrbeard can start his
-     fight with someone just walking the road before his chapter.
-   - *Fixed when:* nothing hostile comes within 20 m of a course while
-     its clock runs, unless the course is a fight; run each of the
-     thirteen once at its lowest level, and the Stepping Stones three
-     times with a toad beside the bank. Burrbeard holds his own marked
-     ground and fights only when you step on to it: walk the road past
-     him five times and he never starts.
-5. **Praise for a run that scored nothing.**
-   - *Wrong:* a run of 0 points on the Archery Green can be handed in,
-     and Pip says you hit a rolling wheel.
-   - *Fixed when:* the hand-in needs what the quest asks for, and Pip's
-     line matches the board: one for a wheel, one for butts and birds
-     only, one kind line for nothing at all with "try again" next to
-     it. The reward pays once. Hand in the worst possible run to every
-     other course giver and check the same.
-6. **An arrow that gives up at walls.**
-   - *Wrong:* the arrow is no help at the low wall by Marigold's cart,
-     at the mill on the way to the Ford, or on the quarry floor below
-     Flint, and the Ford's wet bank slides you back down.
-   - *Fixed when:* at each of the three, the arrow points at the next
-     turn you can really take (the stile, the plank, the ramp) and holds
-     it until you have passed it. Follow it blindly from three starts at
-     each place: nine of nine arrive with no turning back and no snag.
-     The wet bank has one plain way up that never slides you back.
-7. **Small things that mislead.**
-   - *Wrong:* when your carried flame has died, a cold brazier asks for
-     a flame but never says yours went out or where to get another. The
-     Cold Hearth's step is cut off with dots. On desktop "Click to
-     return" stays up if the browser refuses the mouse. In zone chat,
-     "where was it?" answers with the newest sighting, not the one you
-     asked about.
-   - *Fixed when:* the prompt says the flame is out and names the
-     nearest burning fire, and the arrow leads there and then back to
-     the step. Every main step reads in full in the log in portrait. The
-     return chip goes away or works on the next click. With two rares
-     called out, asking about the older one gives its bearing and
-     distance.
+     goes through the ground into the barred Long Stair. A level-3 hero
+     lands among level-18 Hushlings and dies. The new rescue doesn't
+     help, because a cave floor counts as open ground.
+   - *Where:* the Hollow's safe yard, from the first minutes.
+   - *Fixed when:* with the stair barred, 200 running jumps in eight
+     directions, spread round the kiln and the well-house, all land in
+     the yard, with no rescue firing. Do the same wherever a tunnel runs
+     close under grass. Once the story opens the door, the stair is
+     walked down as before.
+2. **Waking far from where you fell.**
+   - *Wrong:* if the last fire you lit has been snuffed, you wake at the
+     Hollow pond, however far off. Snuffers put fires out on purpose, so
+     it happens often.
+   - *Where:* the Oldoak Thicket in chapter 3, a 169 m walk back.
+   - *Fixed when:* you wake by the last fire if it burns, and otherwise
+     by the nearest burning one you could walk to: same side of the
+     ground, not behind a closed gate. The pond is the last resort.
+     Light three Thicket fires, have the last snuffed, die: you wake at
+     the nearer of the other two, and the message names it. Repeat once
+     in each surface country and once below.
+3. **Packs that swarm.**
+   - *Wrong:* four mosslings struck a level-1 hero together, and three
+     snuffers wound up at once at a brazier. Near and far attackers are
+     counted apart, and deeper country allows an extra one.
+   - *Where:* the first pack on the meadow road, about three and a half
+     minutes in, and the Thicket's braziers.
+   - *Fixed when:* one shared count covers near and far, from the start
+     of the windup to the end of the blow: one foe while the hero is
+     level 1 or 2, two after that, in every band. Old Hush's helpers
+     keep to it too. The rest circle, hop and jeer. Log twenty pack
+     fights over the six bands: never over. A new player who fights back
+     wins the first pack four times in five; one who stands still loses.
+4. **Foes that come uninvited.**
+   - *Wrong:* a high-level bog toad killed a level-2 hero halfway across
+     the Stepping Stones, and Burrbeard can start his fight with someone
+     walking past before his chapter.
+   - *Where:* timed courses that cross wild country; the road by
+     Burrbeard.
+   - *Fixed when:* from countdown to result card, retries included, no
+     roaming foe or its shot reaches the runner. Run each of the 13
+     courses once, and the Stepping Stones twice with a toad drawn to
+     the start; off the course the toad fights again. Pass Burrbeard on
+     the road five times and he never starts; step on to his own marked
+     ground and he does.
+5. **Praise for a zero.**
+   - *Wrong:* an archery run of 0 points and 0 of 14 hits can be handed
+     in, and Pip cheers a rolling wheel you never hit.
+   - *Where:* the Archery Green's quest.
+   - *Fixed when:* a zero run leaves the job open, with a kind line and
+     a tip. Hit only a still butt and Pip never mentions a wheel. Hit a
+     wheel, hand in, and a second talk pays nothing. Check every other
+     course giver's lines against a zero, a poor and a good run.
+6. **A route that goes quiet.**
+   - *Wrong:* when the flame you carry burns out, the next brazier just
+     won't light and nothing says why. The arrow is little help at the
+     low wall by Marigold's cart, at the mill and on the quarry floor.
+   - *Where:* the Stile brazier in chapter 2, and those three places.
+   - *Fixed when:* the cold brazier says "Your flame has gone out" and
+     the arrow turns to the nearest burning fire until you carry one
+     again. At the three places it points through the opening or up the
+     ramp, never at a wall. Walk each both ways, in portrait and
+     landscape, by the arrow alone: twelve of twelve arrive with no jump
+     at a wall and no pause over ten seconds.
 
-## Five borrows
+Dropped: a separate fix to reshape the quarry pocket (Codex). The trap
+is gone since the review; what is left of it is in borrow 2.
 
-### 1. A lens that keeps its subject
+## Five borrows, ranked
 
-**Lifts:** G4 6 → 7, M7 6 → 7 (with fix 2), P4 5 → 6 (with fixes 1 and
-6).
+### 1. The long climb, earned from first flame to last
 
-**Build.** One rule for every fight and every story shot: what matters
-is in the picture. Today a phone fight shows the hero at the bottom edge
-looking at trees while the foe is out of frame, and three story shots
-miss their subject.
+**Lifts:** P7 6 → 7, M2 6 → 7. With fix 1, proves P5 5 → 7.
 
-- **Both of you in the picture.** From the first windup the lens eases
-  back and up, within half a second, until the hero and the foe he faces
-  are both whole in the frame. The hero stands between 15 and 25 % of
-  the frame's height, clear of the thumb buttons. A second attacker is
-  in the frame too, or has his mark at its edge at least 0.6 seconds
-  before the blow lands.
-- **Never in the stone.** The lens slides along a wall or lifts over it;
-  it never goes inside rock, trunk, hedge, rail or cottage. Backed
-  against a cliff, it climbs and looks down over the hero's head.
-  Whatever still stands between lens and hero is cut away in the hero's
-  shape.
-- **The thumb wins.** Any drag on the view is obeyed at once and left
-  alone for two seconds.
-- **The great fights have a third subject.** Against Old Hush the lens
-  also keeps the hearth, or an edge mark in the hearth's colour when he
-  pulls you to the far wall. Every elite and boss shows his head and his
-  weapon at each windup.
-- **Three story shots, framed again.** The meadow's last brazier shows
-  the fire and the daisies opening behind it, not the tower's blank
-  wall. Burrbeard's exit shows Burrbeard going, not an empty lift. Old
-  Hush's defeat shows his face and the hearth as he folds down, not the
-  hero's hat. Then walk every other scripted shot in the main line by
-  the same rule.
+**Build:**
 
-*Check.* Stage eight fights: the first meadow pack, the Ford bank, the
-quarry floor with your back to the wall, a thicket brazier, the bog
-causeway, the ridge, the Great Barrow and the Cold Hearth. Film 20
-seconds of each in portrait and landscape and take two frames a second.
-In at least 90 % of the 640 frames the hero and his foe are both in view
-and not hidden; in none is the lens inside something; and no near
-surface fills half the frame for longer than half a second. In the three
-story shots, played from their live triggers in portrait, landscape and
-desktop, the subject is whole and in the middle half of the frame for at
-least two thirds of the shot.
+- **One honest run.** A new save plays all 13 chapters, from Wren's note
+  through Old Hush to Keep playing, on one build in the portrait phone
+  layout. No immortal hero, raised health, moved foes, jumps ahead or
+  rebuilt save. A walking player may do it, with only the stick and
+  buttons a person has. On the way, die once just after earning quest
+  credit, and close the game once with a hand-in waiting: credit, fires,
+  gear and the reward all come back, and the reward pays once. If it
+  stops anywhere, fix that and start again from the note. Then do it
+  once more on desktop.
+- **A line for each chapter:** time, level in, level out, deaths, share
+  of experience won by fighting. Put right any chapter that takes more
+  than three deaths, stalls for over two minutes, or starts with the
+  hero below its own level.
+- **Rest before the deep fights.** The great barrow, the sunken mill and
+  the stone giant each have one fire to light and rest at before the
+  last room, with a basket of seed cakes beside it.
+- **Levels won by fighting.** At least half the experience from level 1
+  to 20 comes from foes. Finding a place pays a tenth of a level at
+  most, and after chapter 1 no quest pays a whole level. The main path
+  still arrives on level with no grinding.
+- **Names that tell the danger.** The five danger colours can't be read
+  in play today. Make them plain on sleeping paper and on painted grass:
+  ash grey, green, straw yellow, ember orange, and deep red with a small
+  snuffed candle at four or more levels above you. The target's bar, the
+  map dot and the fingerposts' level numbers use the same five. One tip
+  explains them at the first orange name.
+- **Elders who wait for you.** A giver too high for you wears a grey "!"
+  with the level under it, big enough to read across the yard, and has
+  one funny line about coming back. When you reach that level the mark
+  turns yellow with a spark, and one short line says who has work.
 
-**Source.** Driftwood R3 for framing: G4 7, the only zone there
-(*"Cutscenes frame faces and hands well, and the ending is composed shot
-by shot"*), and M7 7 for *"ground telegraphs and off-screen arrows"*.
-See `docs/media/features/story-the-supper-d.jpg` in its repo. It isn't
-the model for the fight lens: *"The camera fails in the big fights"* is
-its own weakness. No zone reaches 7 on P4, so the wall rule comes from
-the catalogue's outside bar, Breath of the Wild: *"the camera pulls in
-rather than clipping through"*.
+**Check:** both runs reach the end card and Keep playing with no page
+error, no fall through the land and no forced rescue. The table shows
+half the experience from foes and nobody a level short. At phone size,
+names at −5, −2, 0, +2 and +5 levels read as five colours, on pale
+ground and on green. Fennick's mark is grey at level 6 and yellow at 7
+without a reload.
 
-### 2. A sky under the hills, and no blank wall
+**Source:** Pine Hollow R3 (P7, 8, the only 8): a fresh walker went from
+level 1 to the last boss and the ending "with no forged save, no skips
+and no teleports, with one death", Continue restored a pending hand-in,
+and the end card led into free play
+(`cleanroom-pine-hollow-r3/REVIEW.md`, P7, `story3.log`, `resume.json`).
+Its M2 (7): two bots kept pace on the story alone "with no grinding".
+Brasscap R3 (M2, 7) puts the band on every place card and colours names
+by the gap. Both are weak where this goes further: Brasscap's first
+hand-in paid 800 XP against 150 from fights, and neither was seen
+turning a grey giver yellow.
 
-**Lifts:** P3 6 → 7. G2, P1 and W12 should feel it too; not counted.
+### 2. A lens that keeps the fight in view
 
-**Build.** Off the roads the land goes plain: flat dark floors under a
-black nothing below the hills, and big pale faces above them. Finish
-both.
+**Lifts:** G4 6 → 7, M7 6 → 7 (with fix 3), P4 5 → 6 (with fix 1).
 
-- **A roof you can look up at.** In each of the seven countries under
-  the hills the roof is the underside of the hill: folded bands of earth
-  and rock with painted light on their edges, and the roots of what
-  grows above hanging through. You can tell where you are by looking up:
-  the Great Oak's roots over the Root Halls, lamp-lit beams of root over
-  the Lantern Market, rivers of glowworms over their caves, bog water
-  dripping over the Drowned Places, old laid stone over the Barrow
-  Roads, dressed steps and arches down the Long Stair, smoke-black rock
-  with one thread of daylight over the Cold Hearth.
-- **The roof wakes.** The land's own magic, upside down: light a fire
-  under the hills and colour runs up the nearest root and out across the
-  roof for about four seconds, to 40 m round, and stays. Every fire down
-  there does it. The first one, in the Root Halls, holds the lens on the
-  roof while it happens.
-- **Floors with a lie to them.** Each country has its own ground: leaf
-  mould over ridges of root, laid flags with ruts, blue silt with still
-  pools, drowned boards, an ash-ringed, cracked floor for the Cold
-  Hearth. No more than 8 m of level bare floor in a line, arenas apart,
-  and an arena's floor carries its own mark.
-- **The Toadstool Drop.** From the lip you see the bottom glowing far
-  below. The shaft's wall has shelves of fungus, roots and old rope
-  pegs, the caps have gills when seen from below, and each cap you land
-  on lights the ring of wall beside it, so the way down is a lit spiral
-  above you by the end.
-- **Pale faces.** The Ford bank, the quarry walls, the bog's banks, the
-  sluice's panels and the slopes behind the archery butts get ledges,
-  broken corners, seams of a second stone, tongues of moss, ferns, seeps
-  and nests, carried round every corner. Seen from 3 m, no bare patch is
-  larger than 4 m by 4 m. Asleep, the same detail shows in pencil.
+**Build:**
 
-*Check.* Pick three spots by lot, off the road, in each of the fourteen
-countries. At each, turn through eight headings in portrait: 336 frames.
-Open sky and water apart, not one has a single flat tone over more than
-40 % of it or near-black over more than 30 %. Stand in each
-under-country and look straight up: a fresh agent given only the seven
-pictures and the seven names matches them all. Nothing gets heavier: no
-place draws more than today's worst place, and memory after a walk
-through all fourteen is no higher than before the work.
+- **The fight fits the phone.** When a foe has noticed you, the view
+  rises and eases back until the hero's whole body and the foe about to
+  strike are both in the picture. In portrait the hero's feet sit about
+  a quarter of the way up the screen, never on its bottom edge. Your
+  thumb always wins: after you turn the view, it helps again only when
+  you've left it alone for two seconds.
+- **A warning from outside.** A foe winding up off screen puts one mark
+  on the edge, on its own side, at least 0.6 seconds before the blow. It
+  holds through the windup and keeps clear of the right thumb. It works
+  on slopes and with helpers round the Cold Hearth.
+- **Never inside the stone.** By a wall the view slides to the open side
+  or lifts over before it comes closer, and returns without a jolt.
+  Whatever still stands between you and the hero thins out in one clean
+  piece. Start at the quarry floor, the mill sluice, the yard wall by
+  Marigold's cart and the Cold Hearth's far wall.
+- **Shots that look at their subject.** Go through every scripted shot.
+  Known misses: the meadow's fourth brazier plays over a blank tower
+  wall, Burrbeard leaves an empty rope lift behind, and Old Hush falls
+  behind the hero's hat. Each shot gets a second place to stand if its
+  first is blocked. Look past the Ford's fire into the waking meadow,
+  stay with Burrbeard until he's gone, and hold Old Hush's face and
+  going-out candle through his last line.
+- **Honest banks.** A slope either carries the hero or looks like rock
+  and lets him slide to a safe ledge. Nobody runs on the spot or stands
+  on a near-upright bank. Start with the Ford bank, the quarry rim and
+  floor, and the bog's shores.
 
-**Source.** Driftwood R3: P3 7, level with the best, and G2 8 and P1 8,
-the best. Its under-land is *"a full second map with its own town, not a
-cave"*, *"Backs and undersides seen from the zipline and the water are
-real"*, and it is called *"a second wow as strong as the first"*. The
-shape to take is a ceiling that is the view, and a different floor for
-each place: `docs/media/zone/dry-deep-ceiling-d.jpg` and
-`docs/media/zone/lanternroot-p.jpg` in its repo. The memory line in the
-check is a warning from the same review: that build refreshes or crashes
-on Jake's iPhone, memory suspected.
+**Check:** film 24 fights, four in each of the six bands, split between
+portrait, landscape and desktop. The hero's whole body is in frame for
+95% of fight time and the striking foe for 90%; no wall covers half the
+picture for over half a second. Turn away from ten attacks in each phone
+layout: ten of ten warn in time to roll. Every scripted shot, begun from
+two opposite sides in all three layouts, shows its subject clear for its
+whole line. Push at 100 bank spots for two seconds each: the hero moves
+on, slides or stops, and never runs in place.
 
-### 3. One honest climb, from level 1 to Old Hush
+**Source:** for P4 the outside bar, as no zone passes 6: Breath of the
+Wild, where nothing you walk on snags and "the camera pulls in rather
+than clipping through" (`CATALOGUE.md`, P4). For the shots, Driftwood R3
+(G4, 7, the only 7): cutscenes "frame faces and hands well, and the
+ending is composed shot by shot" (its
+`docs/media/features/story-the-supper-p.jpg`). For the warning, Brasscap
+R3 (M7, 7): a star at the muzzle, a ring on the floor and "a red wedge
+for a shot from behind". Driftwood (M7, 7) adds off-screen arrows and
+two attackers at most (`fair-difficulty.json`). Both have boss cameras
+that lose the fight; don't copy those.
 
-**Lifts:** M2 6 → 7, P7 6 → 7. It is also the proof behind P5 and W10.
+### 3. Painted all the way round
 
-**Build.** You can always tell what you can fight, the borders hold, and
-the whole road has been walked once without help.
+**Lifts:** P3 6 → 7. Firms up G2 and P1 at 7.
 
-- **Danger you can read.** Foes' names are already tinted by level, and
-  players don't notice. Use one scale everywhere: grey (5 or more levels
-  below you), green (2 to 4 below), yellow (within 1), orange (2 or 3
-  above), red (4 or more above). Make it strong enough to read on a
-  phone over pale ground, and use the same five on the target's frame,
-  the minimap, and each country's levels on the map and the fingerposts.
-  The first orange foe you meet brings one short hint, once.
-- **Givers by level.** A grey "!" stands over anyone whose work is still
-  too high for you, seen from 40 m, with the level it needs when you
-  come near. It turns yellow the moment you reach that level, and one
-  line says who: "Fennick has work for you now."
-- **Levels from fighting.** At least 60 % of each level's experience
-  comes from fights. Take the share from hand-ins and finds and give it
-  to foes; don't cut the total, because the main line alone must still
-  bring you to every chapter at its level.
-- **Borders that hold.** Roaming foes turn back at the edge of their
-  country. On a road, nothing is more than three levels over what the
-  last fingerpost promised.
-- **A fair last fight.** A level-20 hero with the weapon the main line
-  gives and no kiln work beats Old Hush in four minutes or less of good
-  play; today that is about seven. A well-forged weapon still makes it
-  about two and a half. Trim his health, not his attacks, his helpers or
-  the hearth. At the last fire before each dungeon boss and before him,
-  a pot on the coals fills you up to three cakes each time you wake
-  there, so a second try is never a bare one.
-- **The proof.** One unbroken run from a new save to the ending card on
-  the phone layout with ordinary touch input: no protected hero, no
-  moved foe, no rebuilt save. On the way, close the game once under the
-  hills and Continue, turn the phone once in the middle of a fight, die
-  once in the thicket, and lose once to Old Hush and win the rematch.
-  Level, pack, chapter and lit fires are the same after each. After the
-  card, press Keep playing, reload, and the finished story is still
-  there.
+**Build:** the road and the yard are finished; the ground a fight pushes
+you on to isn't. Give each plain place a history you can see.
 
-*Check.* The run's log shows the level at the start of every chapter
-(never more than one from the chapter's own), the share of experience
-from fights at each level, every death and wake, and the total time. It
-has no page errors, no falls through the land and no rescues. A fresh
-agent shown ten foes in the five colours picks out the ones to leave
-alone.
+- **Five banks above the hills:**
+  - *quarry walls:* mason's drill lines, half-cut blocks still in the
+    rock, rusty wedges, ledges with ferns, rain stains;
+  - *bog shores:* shelves of cut peat, root mats, drowned fence posts, a
+    tide line of reeds;
+  - *the Ford bank:* undercut roots, burrow mouths, smooth stones laid
+    in bands, no bare angular joins;
+  - *the mill sluice:* patched planks, moss, wet marks, a chain and its
+    wheel;
+  - *the high slopes asleep:* long pencil contours, sheep tracks and
+    lone stones, so they aren't one ivory wash.
+- **Four places under the hills,** each with its own floor, its own roof
+  and one great shape seen from the way in:
+  - *Root Halls:* leaf mould and running roots, arches of living root,
+    and one root as thick as a cottage;
+  - *Long Stair:* a vaulted roof, steps worn hollow, wall niches of
+    burnt-out candles, a row of stopped bells;
+  - *Cold Hearth:* drifts of ash, cracked hearthstones, a soot-black
+    ribbed roof, and a chimney throat with one grey star of daylight;
+  - *Toadstool Drop:* a round wall you can see, ringed with glowing
+    gills and drifting spores, brighter toward the bottom, so the next
+    cap always stands out.
+- **Amount:** at the hero's height, no more than 6 m of bare face
+  anywhere a foe can chase you. Three sizes of thing on every bank: one
+  seen from the road, one at arm's length, one at your feet.
+- **It wakes too.** Each has its own small answer to a flame lit near
+  it: ferns uncurl, candle stubs catch, spores lift.
 
-**Source.** Driftwood R3: M2 7 and P7 7, both level with the best.
-*"Bands are clear by place, and the main path keeps pace: the bot ended
-at level 19 to 20 with no grind"*, and *"Bots cleared all 13 quests from
-level 1 to the ending without an edited save, death and retry work with
-boss checkpoints"*. Its two misses are the warnings here: *"The colours'
-meaning is never explained"* and *"used-up food means a bare retry"*.
-The grey or gold marks over givers are Sky Reach R2's (M2 7), and the
-reload, death and turn-the-phone steps are Cratefall R3's (P5 7:
-*"deaths, night, supply drops, checkpoint loads, landscape and desktop
-reflows"*), because Driftwood's own P5 is 4.
+**Check:** stand at 27 spots off the road, three in each of the nine
+places, half of them where fights happen. Turn a full circle in eight
+steps and look up and down, asleep and awake, in portrait and on
+desktop; check from a moving lift and in mid-bounce too. Leaving out
+sky, water and mist, no picture has more than a quarter of it in one
+flat tone, and no roof is plain black. With the names hidden, someone
+who has played tells the four places below apart from one still each.
+The busiest view costs no more draw calls than today.
+
+**Source:** Driftwood R3 (P3, 7; G2, 8): a full turn in its port "has no
+bad side", far regions entered cold "were all finished", and backs and
+undersides seen from the zipline and the water are real (its
+`docs/media/golden/port-barnacle-p.jpg`, `lanternroot-p.jpg`). Signal
+Dunes R2 (P3, 7) held six-way orbits at a gate and in a deep place, the
+test used here. Pine Hollow R3 and Brasscap R3 score 6, so neither is
+used.
 
 ### 4. Folk you'd know by their shadow
 
-**Lifts:** A6 6 → 7.
+**Lifts:** A6 6 → 7. Firms up A7 at 7.
 
-**Build.** Today everyone in the Hollow is one block body with mitten
-hands and one face, told apart by hat and colour. Twelve people get a
-body and a face of their own: Wren, Granny Teasel, Fennick, Old Ashby,
-Marigold, Cinder Maeve, Bryony, Osier, Pip, Sedge, Glim and Dunmow at
-the Kettle and Wick.
+**Build:** today everyone has the same round face, block body and mitten
+hands; only the hat and coat change. Rebuild eight named folk from the
+body out.
 
-- **Builds.** At least five different ones, from about three quarters of
-  the hero's height to a third taller: a bent back, a barrel chest, a
-  long thin reach, a low round one, a child's size. Shoulders, hips,
-  elbows and knees show under the cloth; nobody is a cone on legs.
-- **The outline says the job.** Wren leans forward with wick scissors at
-  the waist; Granny Teasel is low and round-shouldered with a
-  twig-handled basket; Fennick is spare, with a crook and a knotted
-  cape; Marigold is square, with a pack of hanging pans; Maeve has broad
-  forearms, tongs and a scorched apron; Bryony stands wide in high boots
-  with a lead rope; Osier has a half-made basket on one arm; Sedge has
-  the pole. The thing is held in a hand and used.
-- **Faces.** Each has its own nose, brow, jaw and eye shape, and shows
-  its age. Four looks each: at rest, glad, worried, cross. Hands have a
-  thumb and fingers that close round things.
-- **One piece of work each.** Everyone has one job they do with their
-  hands, 8 to 20 seconds long, and stops to turn to you when you come
-  within 3 m.
-- Passing adventurers and market folk draw on the same five builds, so a
-  crowd of eight never shows the same outline three times.
+- **A body of their own.** Wren is long and upright with a pole and a
+  narrow wick case. Granny Teasel is a small bent hook of a woman, a
+  basket tucked under one elbow. Marigold is all skirts and panniers.
+  Maeve is square across the shoulders, sleeves rolled, in one heavy
+  kiln glove. Fennick is long and loose with a drover's crook. Old Ashby
+  is a thin standing stone with a beard. Bryony is short, square and
+  booted. Pip is knees and elbows.
+- **A face of their own:** nose, jaw, brow, hairline and age, with four
+  looks each: at rest, pleased, worried, cross. Keep the smiles they
+  give at a hand-in. Hands have fingers that close round things.
+- **One job and one habit each.** Teasel counts stitches and loses her
+  place; Maeve rakes the kiln and shields her eyes; Bryony is dragged a
+  step by a boar. In talk each uses their own gesture at least once, in
+  place of the shared one.
+- **Everyone else** comes in six builds, old and young, and two that are
+  alike never stand side by side.
 
-*Check.* Print the twelve as black shapes 120 pixels high: a fresh agent
-given the twelve names and jobs matches ten. From six metres in a
-portrait walk, with names hidden, the six you meet first can still be
-told apart. In the talk shot no hand is a mitten and no two of the
-twelve share a face. Stand in the yard for three minutes: at least six
-people do something with their hands.
+**Check:** print the eight as black shapes, without hats, at the size
+they have across the yard on a phone. A player who has met them once
+names at least six. Each face fills a phone screen with no straight
+edges or mitten hands, and fingers grip their tools. Watch each for
+thirty seconds without speaking: at least six do their job. No two
+passers-by within 5 m share a build and a hat.
 
-**Source.** Driftwood R3: A6 9, the best in the catalogue (*"A cast you
-would know from a shadow"*, with faces that *"hold up in close shots"*).
-See `docs/media/features/voiced-talk-p.jpg` in its repo. Its background
-folk *"repeat a few bodies and hats"* and mostly idle at their posts,
-hence the crowd rule and the one piece of work each.
+**Source:** Driftwood R3 (A6, 9, the best by two points): "a cast you
+would know from a shadow", with faces "drawn with real character" that
+"hold up in close shots" (its `docs/media/features/voiced-talk-p.jpg`).
+The review names six such people; its background folk repeat bodies and
+hats, hence the last rule. Brasscap R3 (A6, 7) gives a crowd different
+faces, ages and working clothes, but its close-ups are hard. Pine Hollow
+R3 is the weakest here (5).
 
 ### 5. A boar worth whistling for
 
-**Lifts:** A8 6 → 7. M8 gets better inside its 7.
+**Lifts:** A8 6 → 7. Firms up M8 at 7.
 
-**Build.** The boar looks small and plain under his rider. He is meant
-to charge at well over twice a runner's speed, yet the review's players
-got about 7 m/s out of him, hardly more than running. The zone promises
-a headlong, snorting charge.
+**Build:** the zone promises "a headlong, snorting charge". In the
+review the boar was a small plain barrel, hardly faster than running.
 
-- **First, let him run.** Find out why a player on a phone doesn't reach
-  the charge, and make it the natural thing: stick held full, one press,
-  and he is at full charge within a second and a half. The loaner too.
-- **The beast.** Bigger: his shoulder at the hero's chest, wide enough
-  to fill a gate. A bristling ridge down the back, a low heavy head,
-  curved tusks, a hump of shoulder and tucked haunches that work as he
-  runs. A proper saddle cloth, girth and bridle.
-- **Three paces you can name from the side.** Walk, trot and charge,
-  each with its own footfall, lean and dust. The rider rises with the
-  trot, goes flat along the neck in the charge while the lens drops and
-  widens, and sits back when the boar digs in to stop.
-- **Weight.** He plants his outside feet in a tight turn, gathers before
-  a wall and lands forefeet first. Hedges burst. A wall up to the hero's
-  waist is cleared with no loss of speed; at a higher one he props and
-  slides along it, never running on the spot. A stop from the charge is
-  a skid of 5 or 6 m.
-- **He is somebody.** Four things he does when left alone: rooting,
-  scratching on a post, shaking off rain, falling asleep. The one you
-  win over differs from Bryony's loaner: his own coat, a torn ear, a
-  lantern on the bridle.
-- **The drifters.** The seed spirits beside a long glide are plain green
-  blobs. Make three kinds, with husks, feathery tails and faces that
-  show against the sky. They draw in on a gust, copy your turns and peel
-  off before you land.
+- **Find his lost speed first.** He is meant to trot at about 12 m/s and
+  charge at about 16, but players only reached 7. Find what holds him
+  back (thumbs, turns, slopes, hedges) and put it right.
+- **A proper beast:** about half as big again, with a high shoulder
+  hump, a dark bristle mane that lifts as he speeds up, tusks, a wet
+  snout, ears that turn, mud to the knee. Bryony's tack goes on him: a
+  patched blanket, a rope bridle, a small bell. The loaner and the one
+  you win differ in hide, tusks and temper.
+- **Three gaits you can tell from behind:** walk, trot and charge. In
+  the charge his head goes down, the stride opens, the rider drops low
+  and leans into turns, and clods fly.
+- **He goes through things.** Hedges burst, low walls are cleared in one
+  leap, small foes tumble. At a cliff he digs in and skids; he never
+  runs in place against it.
+- **He's somebody.** Whistle and he's trotting into view within four
+  seconds, from the side, never parked across the lens. Left alone he
+  roots for acorns, shakes off water, and sits down when you talk too
+  long.
+- **The glide's seed spirits, too.** Today they're plain green blobs.
+  Make three kinds, with stalk hats, small faces and their own way of
+  drifting. They look at you, copy your turns, and scatter and regroup
+  at each hoop.
+- **The Boar Run checked again:** from every gate the next is in sight,
+  not behind a hedge, and the medals fit his real speed.
 
-*Check.* Eight still frames from the side, two in each pace and two
-standing: a fresh agent sorts them by pace. On the phone layout, 100 m
-of open downs from a standing start takes under 8 seconds, on your own
-boar and on the loaner. Ride ten hedges and ten low walls at the charge
-without dropping below 9 m/s. Three laps of the Boar Run show the next
-hoop from every bend, and its medal times are set again if laps get
-faster. On one glide, pick out all three spirits against sky and against
-pale rock.
+**Check:** on the phone layout, 100 m of flat road from a running start
+takes under nine seconds at a trot and under seven at a charge. In
+stills from behind and the side, a viewer names all three gaits. Three
+laps of the Boar Run have no stop over half a second against a wall or
+hedge. Twenty whistles in twenty places bring him within four seconds.
+The three spirits read apart at phone size.
 
-**Source.** Nalati R2: A8 8, *"The horses are the zone's best assets"*,
-with *"a readable walk, trot and canter"* and *"the rider dropping into
-a gallop posture"*, and 14.3 m/s about 1.4 s after the burst *"with a
-lower gallop camera"* (M8). See
-`docs/media/clips/gallop-the-wolf-road.mp4` in its repo. Driftwood R3
-was looked at first and is level at A8 8, but its mounts are a boat and
-a swimming manta; a boar needs a four-legged gallop.
+**Source:** Nalati R2 (A8, 8): "a readable walk, trot and canter", the
+stride opening at full burst "with the rider dropping into a gallop
+posture" (its `docs/media/clips/gallop-the-wolf-road.mp4`). Driftwood R3
+(A8, 8) adds a mount that "banks as you steer" and creatures that keep
+you company. Pine Hollow R3 and Brasscap R3 score 7: one rider looks
+rigid at speed, the other's horse "parks across the lens", which the
+Build guards against.
 
 ## Projected scores
 
-| Category | Now  | After    | What moves                       |
-|----------|-----:|---------:|----------------------------------|
-| G        | 7.17 | 7.33     | G4 6 → 7                         |
-| W        | 7.25 | 7.33     | W10 5 → 6                        |
-| M        | 7.17 | 7.33     | M2 6 → 7, M7 6 → 7               |
-| A        | 6.88 | 7.13     | A6 6 → 7, A8 6 → 7               |
-| U        | 7.20 | 7.20     | nothing; no row is under 7       |
-| P        | 6.00 | 6.83     | P3 6 → 7, P4 5 → 6, P5 5 → 7,    |
-|          |      |          | P7 6 → 7                         |
-| Overall  | 6.94 | **7.19** |                                  |
+| Category | Now  | Then | What changes                   |
+|----------|-----:|-----:|--------------------------------|
+| P        | 6.00 | 6.83 | P3 6→7, P4 5→6, P5 5→7, P7 6→7 |
+| A        | 6.88 | 7.13 | A6 6→7, A8 6→7                 |
+| G        | 7.17 | 7.33 | G4 6→7                         |
+| M        | 7.17 | 7.33 | M2 6→7, M7 6→7                 |
+| U        | 7.20 | 7.20 | none                           |
+| W        | 7.25 | 7.33 | W10 5→6                        |
+| Overall  | 6.94 | 7.19 |                                |
 
-- **P5** goes to 7 because only the Long Stair fall and the quarry trap
-  held it at 5; no session logged an error. A real phone could still
-  change that: nobody has run this build on one, and one session held
-  632 MB.
-- **P4 and W10** stop at 6 because no zone has done better on either.
-- **P stays just under 7.** If borrow 2 clears every blank face the
-  review names, P1 could reach 8, which makes P 7.00 and the overall
-  7.22. That is the upside, not the forecast.
+- **P4 and W10 stop at 6,** the best any zone has. The fall and the
+  snags go, but a first pass at the lens won't be perfect.
+- **P5 at 7** needs fix 1 and a whole run with no fall, on top of the
+  rescue work already in.
+- **P7 at 7** is one honest run. With both runs finished it could be 8,
+  as in the source, and P would then reach 7.00.
+- The other rows hold. U4 and P6 stay unknown until a real phone.
 
 ## Not this round
 
-- **Phone frame rate, heat and memory.** Unmeasured. The worst place
-  draws about 2.5 million triangles, so ask for a real iPhone run around
-  borrow 2.
-- **Thin rain, dark wet nights** and washed-out glide views at phone
-  size (G3, G6).
-- **People's daily rounds**, somewhere else to be after dark, and an
-  acted scene for each chapter (A7 is at 7).
-- **Small foes fade out** instead of falling with their own end (A3 is
-  at 7), and some share a shape: Gloomling, Road Bogle, Hushling (A4).
-- **Bounty rows that are mostly kill counts** (W6), and secrets that
-  only show up close (W8).
-- **Mistfall and the stampede** were not seen to the end by any
-  reviewer, and the shrine's rain doesn't show its time left from afar
-  (W11).
-- **Acorns pile up early**, with little to buy before level 4 (M5).
-- **No gear slots or paper doll**, and gear doesn't change the hero's
-  look (U8, A1).
-- **HUD crowding in the first fights**, and four thumb circles on a
-  quiet walk (U3, U11).
-- **The loading picture** repeats the title's view (U2).
+- **Old Hush's health** (28,194; about seven minutes under-geared):
+  change it only if borrow 1's runs show it.
+- **Foes sharing one body** (Gloomling, Road Bogle, Hushling), and foe
+  deaths that only fade.
+- **Bounty board, rain shrine and finds:** risk, time left and early
+  signs are hard to read from afar.
+- **Acorns** pile up with little to buy before level 4.
+- **Chat** repeats, and can answer about the wrong sighting.
+- **Night under rain** is near black at phone size.
+- **Screens:** gear slots, stacked loot lines, large tip cards.
+- **Toads idle in deep water:** unconfirmed by the review.
+- **A real iPhone** for touch, frame rate, memory and sound.
 
 ## Where the drafts differed
 
-**Fixes**
+**Fixes.**
 
-- **Both had:** the Long Stair fall, the packs, the far wake, Pip's
-  praise, the toad on the Stepping Stones and the dead flame. Joined.
-  From Codex: no rescue may fire in the jump test, the wake respects
-  closed gates, the reward pays once.
-- **The quarry wall pinch (Codex): not a fix.** Opus had it as already
-  solved, and the save commits show it: automatic rescue, plus an
-  Unstuck button that works in a fight. It is a recheck, and its view is
-  in borrow 1.
-- **Three story shots (Opus a fix, Codex part of a borrow): moved to
-  borrow 1.** The review calls them real but keeps them out of its
-  fix-first list, and they are the same job as the fight lens.
-- **Burrbeard on the road (Codex; Opus left it out): kept** in fix 4.
-  The review names it under W5.
-- **The arrow at three walls and the wet bank (Codex, in a borrow): kept
-  as fix 6.** The review ranks local route cues ninth of its gaps.
-- **The cut-off step, the return chip and the chat reply (Codex): kept**
-  as one small fix, 7. All three are in the review's notes.
+- *Both had:* the Long Stair, waking, Pip, roamers on courses, and
+  packs. Kept, with Opus's counts and Codex's edge cases (retries,
+  gates, a second hand-in).
+- *Attackers:* Opus wanted one at level 1 and 2, Codex two throughout.
+  Kept Opus's, because the first pack killed a new hero twice, with
+  Codex's single count over the whole blow. The room's own rules now
+  count near and far apart and add one in deeper country, so the fix
+  says to join them.
+- *Burrbeard on the road:* Codex only. Kept; the review names it (W5).
+- *The quarry pinch:* Codex only. Dropped as a fix, since the rescue
+  commits answer it; its floor and view are in borrow 2.
+- *The cold brazier:* Opus had it as a fix, Codex inside a borrow. Kept
+  as a fix, joined with the arrow's quiet spots.
 
-**Borrows**
+**Borrows.**
 
-- **Folk and the boar:** both drafts, same sources. Folk takes Opus's
-  twelve people and builds with Codex's props. Its daily rounds and
-  thirteen acted scenes are dropped, because A7 is already at 7.
-- **The boar's speed is corrected.** Opus asked for a charge of 13 to
-  14 m/s. The room's boar is already set to go faster than that, at the
-  reviewed version too, so the job is to let players reach it.
-- **The lens:** a full borrow in Opus, half of one in Codex. Kept as a
-  full one, since it is the review's third-largest gap and lifts three
-  rows. Opus's deaths for small foes are dropped (A3 is at 7).
-- **The land:** Opus did all fourteen countries, Codex four places. Kept
-  Opus's, because the review names void roofs and flat floors across the
-  whole under-land, and added Codex's quarry corners and cap gills.
-- **The climb:** Opus's levels and colours joined with Codex's reloads,
-  deaths and rematch. Codex left levels out, but M2 is one of M's two
-  rows under 7. Opus wrote the colours as new; the room already tints
-  names and has a grey mark on its map, so the ask is to make them read.
-- **Walkable approaches (Codex) isn't a borrow.** Its route half is fix
-  6 and its lens half is borrow 1. The Tumbledown ball check is dropped;
-  the review names no fault there.
-- **Projections:** both drafts had P at 7.00, Codex through P4 at 7 and
-  Opus through P1 at 8. Neither is counted: no zone is above 6 on P4,
-  and P1 is a hope.
+- *The run and the levels:* Codex split them over two borrows, Opus had
+  one. Kept as one. Codex's reload and pending reward are in. Its rule
+  that required kills alone carry the main route is not: no zone does
+  that, so half the experience is the target.
+- *The lens:* Opus only as a borrow; Codex spread it over three. Kept
+  Opus's, with Codex's shots from two sides and its warning test.
+- *A clear way back to the road:* Codex only, claiming P4 and W10 at 7.
+  Not kept as a borrow: no zone passes 6 on either, and the review's
+  faults there are bugs. Its route cues are fix 6 and its slopes are in
+  borrow 2. Its woven hurdles are out; no unfair ledge was reported.
+- *Painted all round:* both. Opus's nine places, with Codex's vaulted
+  stair, glowing gills and checks from the lift and in mid-bounce.
+- *Folk by shadow:* both; eleven people against six. Eight here: the
+  ones a new player meets, and no more than one pass can finish.
+- *The boar:* Opus only; Codex put it off. Kept, because animation is
+  the second weakest category. Its speeds were changed: Opus asked for a
+  7 m/s trot and a 12 m/s charge, but the room already sets him at about
+  12 and 16. The gap is that players don't reach it.
+- *Danger colours and grey givers:* both asked for them as new. The room
+  has both; the review couldn't read them in play, so the Build asks for
+  that.
+
+**Scores.** Opus projected 7.22 and Codex 7.21, both with P at 7.00.
+Here P7 stops at 7 and P4 at 6, so P is 6.83 and the overall 7.19.
 
 ```json
 {"room": "Mossgate Hollow", "slug": "mossgate", "author": "merged",
  "review_sha": "ae09faebbeda30cb0ea820b91f81305dc0e18909",
- "fix_first": ["The fall into the Long Stair",
-               "The first packs swarm",
+ "fix_first": ["The drop into the Long Stair",
                "Waking far from where you fell",
-               "Foes where they don't belong",
-               "Praise for a run that scored nothing",
-               "An arrow that gives up at walls",
-               "Small things that mislead"],
+               "Packs that swarm",
+               "Foes that come uninvited",
+               "Praise for a zero",
+               "A route that goes quiet"],
  "borrows": [
-  {"title": "A lens that keeps its subject",
+  {"title": "The long climb, earned from first flame to last",
+   "criteria": ["P7", "M2", "P5"],
+   "source": "Pine Hollow R3, with Brasscap R3"},
+  {"title": "A lens that keeps the fight in view",
    "criteria": ["G4", "M7", "P4"],
-   "source": "Driftwood R3, with outside (Breath of the Wild)"},
-  {"title": "A sky under the hills, and no blank wall",
+   "source": "outside (Breath of the Wild), with Driftwood R3 and Brasscap R3"},
+  {"title": "Painted all the way round",
    "criteria": ["P3"],
-   "source": "Driftwood R3"},
-  {"title": "One honest climb, from level 1 to Old Hush",
-   "criteria": ["M2", "P7"],
-   "source": "Driftwood R3, with Sky Reach R2 and Cratefall R3"},
+   "source": "Driftwood R3, with Signal Dunes R2"},
   {"title": "Folk you'd know by their shadow",
    "criteria": ["A6"],
    "source": "Driftwood R3"},
   {"title": "A boar worth whistling for",
    "criteria": ["A8"],
-   "source": "Nalati R2"}],
+   "source": "Nalati R2, with Driftwood R3"}],
  "projected": {"G": 7.33, "W": 7.33, "M": 7.33, "A": 7.13, "U": 7.2,
                "P": 6.83}}
 ```

@@ -35,3 +35,13 @@ The catalogue's hand-written notes still spoke of rounds from early
 December, so they are new too. The V3.1 game went live on the site with its
 old pictures, because the re-shoot is still running; the site's daily bump is
 held for this room so it can't pick up a half-new library.
+
+## The rooms' borrow files
+
+Two writers per room worked blind from the new catalogue, and a merger
+checked their asks against each room's code. That paid off: several asks were
+for things a room already has, like Signal Dunes' two-attacker limit, so
+those now say what to finish. The mergers were stricter than the writers on
+polish, since no room has got physics past 6. The weekly limit stopped the
+last two merges and the media shoot for an hour; all three picked up from
+their files on disk.

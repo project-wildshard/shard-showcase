@@ -1,522 +1,518 @@
 # Round-3 brief: Driftwood Isle
 
-> Written by: Claude (Opus 5.6, merger). Drafts by Claude (Opus 5.6)
-> and Codex (GPT 6.2 sol), each blind.
+> Written by: Claude (Opus 5.6, merger), 2026-12-26. Drafts by Claude
+> (Opus 5.6) and Codex (GPT 6.3 Astra), each blind.
 
-- **Room:** Driftwood Isle (`driftwood`). **Author:** merged.
-  **Date:** 2026-12-22.
+- **Room:** Driftwood Isle (`driftwood`), round 3, refreshed. This
+  replaces the room's earlier round-3 brief.
 - **Review:** `cleanroom-driftwood-r3/REVIEW.md`, at
   `a7e9b133dcec0460ba436767edca9a2940c8e2d3`.
-- **Overall:** 7.56, first of the nine rooms.
-- **Weakest:** Polished 6.50, then UI 7.30. No row scored 0 to 2.
+- **Overall:** 7.56, first of the eight rooms with a current review.
+- **Aim:** the rows below 8, polish and UI first.
 
-| Category        |  Now | Rows below 8                               |
-|-----------------|-----:|--------------------------------------------|
-| G Graphics      | 8.17 | G4 7                                       |
-| W Zone, content | 7.83 | W10 **5**, W6 7, W8 7                      |
-| M Fun MMO       | 7.67 | M1 7, M2 7, M5 7, M7 7                     |
-| A Animated      | 7.88 | A2 7, A7 7                                 |
-| U UI and HUD    | 7.30 | U3 **6**, U9 **6**, U2, U6, U10, U11 at 7  |
-| P Polished      | 6.50 | P5 **4**, P4 **6**, P2 7, P3 7, P7 7       |
+| Category          |  Now | Rows below 8                               |
+|-------------------|-----:|--------------------------------------------|
+| P: Polished       | 6.50 | P5 4, P4 6, P2 7, P3 7, P7 7               |
+| U: UI and HUD     | 7.30 | U3 6, U9 6, U2 7, U6 7, U10 7, U11 7       |
+| M: Fun MMO        | 7.67 | M1 7, M2 7, M5 7, M7 7                     |
+| W: World          | 7.83 | W10 5, W6 7, W8 7                          |
+| A: Animated       | 7.88 | A2 7, A7 7                                 |
+| G: Graphics       | 8.17 | G4 7                                       |
 
-U4 and P6 are `?` until a real phone measures them.
+P6 (frame rate) and U4 (the HUD on a phone) are `?` until the game is
+played on a real iPhone.
 
-**The aim.** The story, the style and the held-up sea are already past
-the bar, so add no places and no main quests. Three things hold the room
-back: a crash on the phone, a marker that misleads, and a camera that
-loses the big fights. Mend those first. Then give a player something to
-choose, something to save for, and a port worth standing still in.
+**Keep:** the ink-and-cel look, the sea that leaves, the Dry Deep, the
+story and its voices, the cast, the title screen. Nothing below touches
+them.
 
-**One rule for all five borrows.** None of them may raise the peak
-memory that fix 1 settles on. Build from the people, props and finds the
-game already has, and run fix 1's phone check again after borrows 4
-and 5.
+## Already changed since the review
+
+- **The iPhone that kept refreshing: worked on, not proven.**
+  `19a002a7` stops the page restarting in a ring. `fce155e2`, `f133bf7a`
+  and `2b9d9370` cut the memory and triangles a phone needs, and a small
+  iPhone starts lighter. The last one says "No real iPhone has run it".
+  Fix 1 asks for the proof and whatever it turns up, not the same work
+  again.
+- **The view that swung by itself with a mouse: fixed** by `9a267130`.
+  No fix is spent on it. Phone and pad keep their camera help by design.
+- Every other commit is pictures, trailers, tests or documents. None
+  touches a gap below.
 
 ## Fix first
 
-Confirm each is still broken before mending it.
+First confirm each is still broken. Fixes 2 to 6 come before any borrow.
+Fix 1 needs a person with an iPhone, so do the Mac's part at once and
+carry on; the room can't call itself done without the phone's part.
 
-1. **The game reloads or crashes on the iPhone.** It happened on Jake's
-   own phone, on this build; memory is suspected. The memory and
-   frame-rate fix is already being built, so don't start a second one.
-   *Check, on a real iPhone 17 Pro in Safari:* take this build and the
-   fixed one over the same route, cold and then warm. Go from the camp
-   to Port Barnacle by boat, down into the Dry Deep and back three
-   times, through a storm and a boss, and once into the background and
-   back. The fixed build runs 30 minutes with no reload, and Continue
-   brings back the last save. After the third trip down, memory is
-   within 10 % of where it started, as far as the phone lets you read
-   it. Aim for a steady 60 frames a second and write down the worst ten
-   seconds.
-2. **The marker flips, or won't let go.** At the lookout, in A Boat of
-   Your Own, it swaps between the stair's foot and its top about once a
-   second, so a player who follows it never climbs. The lighthouse path
-   does the same. After a riser, the tracker still says to ride it up
-   when Kit is already at the surface. *Check:* a walker that only heads
-   for the marker reaches the lookout within 60 s, and then the
-   lighthouse door, with no swap back even if it stops or sidesteps at
-   the stair's foot. The riser line clears within 1 s of surfacing, at
-   Lanternroot and at the Palace.
-3. **The marker points through walls.** The first one of the game runs
-   through Nana Koa's hut and leaves Kit at her counter. Others run
-   through a Stiltwick hut and Maw's wall. *Check:* the same walker
-   passes all three with no stop over 3 s. From a fresh save, following
-   only the marker, the first quest is handed in within five minutes.
-4. **Port Barnacle's harbour holds the boat.** The whistled Sandpiper
-   floats below a kerb or inside the breakwater. The tracker says 21 m
-   by the stairs when she is 9 m ahead, and the next marker then pins
-   her against the wall. Bring her to a clear berth outside the wall,
-   point at her, and lead the way out through the harbour mouth.
-   *Check:* whistle from ten spots on the quay and harbour floor, at
-   high and at low tide. Kit boards within 20 s each time without a
-   jump, and holding the stick at the next marker clears the harbour
-   within 30 s. The Board prompt also shows within 2 s from under the
-   hull.
-5. **The camera ends up inside bosses.** Old Hunger is the worst: in
-   portrait the frame is often one flat wall of blue or pink. Then come
-   the sail and rails on Captain Scuttle's deck, and planks at the lens
-   with Bosun Rustjaw. Look at Cindermaw and the Pearl Warden too.
-   *Check:* film every phase in portrait and landscape, circling close
-   and with Kit's back to a wall or rail. No frame has the lens inside a
-   body, a hull or a sail.
-6. **Old Hunger's flood phase doesn't explain itself.** Nothing says his
-   tentacles are the target, every death gives the same roll tip, and a
-   retry starts without the food you used. Say it in the tracker for
-   that phase, make the death tip name what killed you, and top Kit up
-   to three meals at the checkpoint, lent for that fight only. *Check:*
-   a tester who has never seen the fight names the target within 20 s.
-   Two deaths in a row each lead to a retry with three meals, and none
-   are left over to sell.
-7. **Boarding the Gull opens with a gang-up.** Several blows can land at
-   once, and Kit can turn himself to a rail or away from the threat.
-   Start with two pirates, space the blows, and turn him only toward a
-   foe who can reach him. *Check:* in ten boardings no two hits land
-   within 0.6 s of each other, and one dodge answers each blow.
-8. **The tide clock stops at 0:16** during the boss step of Low Tide at
-   the Marigold, so Race the Tide has no race. *Check:* start the race
-   in that step. The clock reaches zero and the sea comes in. Early and
-   late give different results. Rustjaw can still be reached and beaten,
-   with a safe way off the sand.
-9. **A boss cancels the happening you were in.** Raids and events vanish
-   when a boss starts nearby. *Check:* the event waits, comes back after
-   the fight with its count and the time it had left, and then pays once
-   or fails.
-10. **Boss text overlaps in portrait.** An echo boss writes its title
-    over its own health bar, and the purse sits under a boss's name.
-    *Check:* at 402x874, with the largest text setting, no two pieces of
-    text touch in any boss or echo fight.
-11. **Two things in plain sight look unfinished.** The event beacon is a
-    pale column with a hard edge that can fill a third of the screen;
-    give it a soft edge and fade it out within 15 m. The loading picture
-    is older, faceted art with another planet and other clouds; replace
-    it with today's sea and camp shore, and give the toy, the tip and
-    the progress line room of their own. *Check:* beside a frame of the
-    game, both look drawn by one hand, and the beacon still shows from
-    across the water.
-12. **Bare faces up close.** The camp cliff, the ground under the
-    lookout, the thick steps and the seabed between landmarks go blank
-    near the lens. The dotted fade on leaves and rocks breaks the clean
-    line. *Check:* a full turn at 2 m from each shows ink lines, growth
-    or props in every frame. No swim along the sea floor, or down the
-    dive, goes 30 m without something to look at.
-13. **Kit wedges between the camp hut and the rock behind it.** *Check:*
-    walk, sprint and roll in from both ends, 20 tries. He always walks
-    out within 2 s.
-14. **Levels run ahead and are never explained.** Players were level 6
-    on the second quest and three levels over by the lamp. Taper what
-    weaker foes teach, show a giver's level beside the quest mark, and
-    explain the bar colours once, at the first foe that isn't an even
-    match. *Check:* two fresh runs. Story only never needs grinding.
-    Story plus every happening on the way is never more than two levels
-    over the quest in hand.
-15. **Small dead ends.** The race has no arrow to the next ring. A row
-    in the sell list only works on its small price; make the whole row
-    work, one item a tap, and let food be bought five at a time. After
-    the ending the log points at nothing; list the echoes, bounties and
-    finds still open. With a mouse, the first right-click only takes the
-    pointer, and chat is awkward to click into. The Whale Song happening
-    never draws its whale. *Check:* do each one
-    once, by touch or mouse, and it works the first time.
-16. **Nobody has seen one whole run.** *Check:* on the build that ships,
-    one fresh save goes from the storm to the end card in one piece, by
-    touch, with no edited save and no debug move. It includes a death, a
-    retry and a Continue, and it beats Old Hunger. Then one on the real
-    phone.
+1. **The game must stay up on an iPhone.** A player's own iPhone 13
+   refreshed the page over and over, memory suspected. The lighter
+   build has only been seen in a simulator, which has no memory limit.
+   - **Check:** on a real iPhone 13, 45 minutes that take in the camp,
+     Port Barnacle, the Maelstrom, Lanternroot and the Palace: no
+     reload, no lost picture, no lost progress. A restart that works by
+     itself still counts as a failure. Write down memory, frame times
+     and heat at each stop.
+2. **The mark that flips on the stairs.** In quest 2 the tracker swaps
+   between the foot and the top of the lookout stair about once a
+   second. A player who follows it goes to and fro and never climbs. The
+   lighthouse stair does the same.
+   - **Check:** walking only at the mark, Kit is on the lookout within
+     45 s of the quest's start. Stand still for 10 s halfway up each
+     stair: the words don't change once.
+3. **Marks that point through walls, or at work already done.** The
+   game's first mark runs through Nana Koa's hut, and Kit stands at her
+   counter. Others run through a Stiltwick hut and the wall of Admiral
+   Maw's keep. At the top of a riser the tracker still says to ride it.
+   - **Check:** at each place, holding the stick at the mark never
+     leaves Kit pressed against something solid for more than 2 s. The
+     riser's line is gone within 1 s of reaching the surface.
+4. **The boat in Port Barnacle's harbour.** The whistled Sandpiper
+   floats below a kerb or inside the breakwater. The tracker sends Kit
+   21 m back up the quay when she is 9 m ahead. Once aboard, the mark
+   pins her against the wall. Under her hull at low tide there is no
+   prompt to board.
+   - **Check:** whistle from ten spots round the harbour, its floor
+     included, five at high water and five at low. She comes to open
+     water beside a landing Kit can reach; he is aboard within 20 s with
+     no jump, from under the hull too, and out of the harbour 20 s later
+     by steering at the mark.
+5. **The lens inside a boss.** Inside Old Hunger a portrait screen is
+   one flat blue or pink wall. Captain Scuttle and Rustjaw put planks,
+   sail or themselves against the lens. The room's own list adds
+   Cindermaw and the Pearl Warden.
+   - **Check:** record all five fights in portrait, landscape and on a
+     desk, backing into every arena edge. The lens is never inside a
+     body, a hull or a wall, and Kit is never out of sight for more than
+     half a second.
+6. **Old Hunger's flood.** Nothing says his tentacles are the target, a
+   retry gives no food back, and every death shows the same tip about
+   rolling.
+   - **Check:** when the water first rises one line says to break the
+     tentacles, and one that can be hurt looks different from one that
+     can't. Die three times running: each retry starts with at least two
+     meals (any that were lent are gone when the fight ends), and the
+     tip names what killed Kit.
+7. **The tide clock stuck at 0:16.** During Rustjaw's step the sea's
+   clock stands still, so Race the Tide has no race in it.
+   - **Check:** the clock is never seen frozen. Win once before the sea
+     comes in and once after: both leave a way out and neither stops the
+     story.
+8. **Three misses in plain sight.** The loading picture is an older,
+   faceted look the game no longer has. The event beacon is a pale
+   column with a hard edge that takes a third of the screen from close
+   by. In portrait a boss echo writes its title over its own health bar,
+   with the purse under it.
+   - **Check:** the loading picture shows today's sky, planet and foam,
+     with one step and one tip at a time, clear of the stone-skipping
+     toy. The beacon can be seen from the next island, has soft edges,
+     and thins to nothing within 15 m. No echo's title touches its bar.
+9. **Small snags.** Starting a boss wipes a raid that is running nearby.
+   Kit wedges between the camp hut and the rock behind it. The first
+   right-click on a desk only takes the mouse. A sell row is dead except
+   for its small price, and buying is one tap an item.
+   - **Check:** a raid waits while a boss fight runs, then goes on with
+     the time it had. Sixty seconds of pushing behind the hut never
+     holds Kit. The first right-click aims. A tap anywhere on a sell row
+     sells one; food and powder can be bought 1, 5 or as many as the
+     purse allows.
+10. **One whole run.** No single run has gone from start to end.
+    - **Check:** on the build that ships, in the phone's shape, one
+      fresh save goes from level 1 through all 13 quests to the end card
+      and Keep exploring, with a death and a retry on the way: no edited
+      save, no debug move, no change of build. The test player must push
+      the stick at the top of a riser and hop a kerb, as a person would.
+      Quit once with a hand-in pending: Continue pays it exactly once.
 
 ## Five borrows
 
-### 1. Every big fight has its own camera, and bodies are solid
+Two rules hold for all five. On a phone no place draws more triangles
+than the camp does now (about 683,000), and nothing here adds more than
+10 MB of memory. No thumb button moves from where it is.
 
-**Lifts:** P4 6 → 7, G4 7 → 8, M7 7 → 8, with fixes 4 to 7 and 13. It
-also protects W5 and M12.
+### 1. Every fight stays in the picture
 
-**Build:**
+**Lifts:** P4 6 → 7, G4 7 → 8, M7 7 → 8; helps W5, M12, A5.
 
-- Give each of the six story bosses its own framing, set for portrait
-  first. The camera backs off and rises until Kit's whole body and the
-  part of the boss about to strike are both in view. It eases there in
-  about half a second and never snaps.
-- Old Hunger gets a wide framing for each of his three phases. On the
-  Gull, any sail, rail or mast between the lens and Kit fades to a clean
-  ink outline, not to dots.
-- Everywhere else, the camera tucks in before a wall, an awning or a
-  bush fills the view, and eases back in the open. If there is no room,
-  it looks over Kit's shoulder. One surface never fills the screen.
-- Bodies keep their distance. No foe stands inside Kit, and big foes
-  push him aside.
-- Things you hit move. At least a dozen crates, buoys, barrels and
-  lanterns tip, roll or float, then settle: some at the camp, the
-  Marigold, the Gull's deck and Port Barnacle's quay.
+**Build.** Fix 5 takes the lens out of the bosses. This makes the camera
+good everywhere, and makes the places you fight in answer back.
 
-**How to check:** film each boss for three minutes in portrait. In 95 %
-of wind-ups Kit and the striking part are both in frame, and in the rest
-the warning shows at the screen's edge. The lens is inside something
-solid for zero frames in all six fights and in a 15-minute walk through
-the camp, the lookout, Stiltwick, the quay and the Palace. With the
-floor warnings off, a tester dodges half of Old Hunger's blows by
-watching his body.
+- **One arm for the camera.** It draws in smoothly before a wall,
+  awning, hull or leaf reaches it, and lets out slowly after. If space
+  runs out, only the thing in the way fades, cleanly and without dots.
+  It never turns the player's view to do it.
+- **A fight lens for each of the nine bosses:** Rustjaw, Greatmaw,
+  Scuttle, Cindermaw, Maw, the Pearl Warden, the Mother of Lures, the
+  Gale-Rider and Old Hunger. It steps back and up as the boss gets
+  nearer, so Kit stands in the lower third and the striking limb and
+  where it lands stay in view. The player's thumb always wins over it.
+  With a mouse it changes only the distance, never the direction.
+- **Fair decks.** At most two foes strike at once, a bomb in the air
+  counted as one, and on the Grinning Gull the opening blows come one
+  after another, so one dodge answers one warning. Kit's turn-to-face
+  never picks a foe behind a wall or behind a nearer foe.
+- **Bodies keep apart.** No foe stands inside Kit at arm's length.
+- **Things that move when hit.** Forty loose things over eight fighting
+  places (barrels, crates, buckets, pots, Rustjaw's cargo) tumble, float
+  when the sea takes them, and settle. They never block a path. A phone
+  moves at most twelve at once.
 
-**Source:** outside bar, since no zone passes 6 on P4. Breath of the
-Wild, as the catalogue sets it out: "things you hit move, nothing you
-walk on snags, and the camera pulls in rather than clipping through".
-The gap is in the room's own P4, G4 and M7 notes ("Inside Old Hunger the
-portrait frame is often one flat blue or pink wall").
+**Check.** Record each of the nine fights for 90 s in all three screen
+shapes. Kit is in view in at least 97 of 100 frames, and no frame is
+filled by a belly or a wall. Every hit Kit takes had its wind-up on
+screen, or an arrow at the edge, for at least 0.5 s before it landed.
+One full turn of the camera at the camp awning, the wreck's rail, the
+Gull's mast and the Throne never shows the inside of anything. Hit any
+of the forty things and it moves.
 
-### 2. A marker you can follow with your eyes shut
+**Source.** The outside bar for P4, where no zone passes 6: a spring arm
+that never ends up inside rock, then props and bodies that react, after
+Breath of the Wild (catalogue, P4). Two attackers at most, telegraphs
+and off-screen warnings are from the same page's combat bar. The newest
+rooms show the need, not the answer: in Brasscap R3 a boss's "underside
+filled the whole frame" (P4 6), and Pine Hollow R3's camera "pushes into
+porch walls" (P4 6).
 
-**Lifts:** W10 5 → 7, U9 6 → 8, with fixes 2 to 4. It also protects W1.
+### 2. A mark you can walk to
 
-**Build:**
+**Lifts:** W10 5 → 7, U9 6 → 7; helps W1, W7, M8, U6.
 
-- The marker only ever stands on ground, water or a rope that Kit can
-  reach from where he is, in a line he can walk, swim or sail without
-  meeting a wall.
-- A journey is a chain of named legs: "Up the lookout stair", "Along the
-  quay to the Sandpiper", "Down the Trench chain". One leg shows at a
-  time. It changes when Kit gets there, and never changes back unless he
-  strays 15 m.
-- Each leg ends on something you can see from its start. Where there is
-  nothing, build it: a lantern post, a painted oar, a pennant, a gull on
-  a pole. About 20 new signs should do for the thirteen quests.
-- The marker and the sea chart show a small tick, up or down, when the
-  goal is more than 4 m above or below Kit.
-- Any lip up to half a metre, on a stair, kerb or dock, is walked and
-  not jumped.
-- If Kit gets no nearer for 20 s, a short trail of foam or glowing
-  specks runs along the next 20 m, then fades.
+**Build.** Fixes 2 to 4 repair the worst places. This replaces the
+straight line that made them.
 
-**How to check:** a walker that knows nothing but the marker makes every
-journey in all thirteen quests, on foot, by boat and by manta. It never
-stops for more than 5 s, no leg swaps back, and every leg's end can be
-seen from its start. It then walks the lookout, the lighthouse,
-Stiltwick, the quay, Maw's keep and the Palace landing in both
-directions, the quay at both tides. Last, one new player reaches the
-lookout and boards at Port Barnacle without asking the way.
+- **The mark is always the next thing Kit can reach,** on foot, by rope,
+  by water or by boat: a doorway, a stair's foot, a jetty, a gap in a
+  wall. It knows the tide. When the Stepping Sands are bare it walks him
+  over them, and when they are not it sends him to the boat.
+- **It holds still.** A step changes when Kit reaches it, or when he has
+  clearly gone another way for 8 s. It never goes back and forth.
+- **The line sharpens as he nears:** a place, then a landing, then a
+  person by name, always with metres that agree with the mark.
+- **A landmark at every way out.** From the gates and jetties of each
+  home town, one tall thing on the way to the goal is in clear view: the
+  lighthouse, a Crown Stone, Emberpeak, the great root.
+- **The path itself reads.** Painted shells on stair posts, rope rails,
+  paired harbour buoys and a strand of bubbles at a riser mark the six
+  ways that lose people most: the camp to the lookout, the lookout
+  stair, the lighthouse stair, the Port quay out to sea, the Stiltwick
+  ring walk and the risers. From each sign the next one is in sight.
+- **Above or below.** On a stair or in a riser the small map turns to a
+  side view with Kit, the landing and the height left, and turns back on
+  arrival. Elsewhere a goal more than 6 m over or under him has a small
+  arrow. The next race ring is the brightest thing on it.
 
-**Source:** outside bar, since no zone passes 6 on W10. Wind Waker's
-"rule of a landmark always in view", and "no snag on a waymarked route".
-The named legs take their shape from Sky Reach R2, whose waypoint "names
-each leg … and points at single bridges, stairs and vents, never across
-empty air" (its W10 note;
-`sky-reach-clean-room/docs/media/hud/explore-p.jpg`).
+**Check.** A test player that knows only the mark, pushes the stick at
+it and takes the prompts it is offered goes through every step of all
+thirteen main quests, at high water and at low. It reaches each goal in
+at most one and a half times the shortest way, and never makes less than
+1 m of progress in 5 s while walking. With the tracker hidden, the
+signs alone lead up the lookout stair, the lighthouse stair and a riser.
+Miss a race ring and find it again without opening the big map.
 
-### 3. One voice at a time on the screen
+**Source.** The outside bar for W10, where no zone passes 6: Wind
+Waker's landmark always in view and no snag on a waymarked route. The
+short line that sharpens from a place to a person is Pine Hollow R3 (U9
+7), and the small map that becomes a cut-away side view inside a tall
+place is its U6 (7). Its line, and Brasscap R3's, still run into walls
+(W10 6 in both), so only the wording and the side view are taken.
 
-**Lifts:** U3 6 → 7, U11 7 → 8, P2 7 → 8, with fixes 6, 10 and 11.
+### 3. One line at a time
 
-**Build:**
+**Lifts:** U3 6 → 7, U10 7 → 8, U11 7 → 8.
 
-- On a quiet walk the phone shows the sea chart, one line of what to do
-  next, the marker, the thumb buttons and the small edge buttons.
-  Nothing else. Health comes up when Kit is hurt or fighting, and the
-  purse only when it changes, in a shop or in the bag.
-- That one line is a slot in one fixed place: the next turn or action,
-  with its count. A happening takes it over while Kit is in it, with its
-  timer and tally. A boss takes it from the happening. The quest comes
-  back after. They never stack.
-- Short notices share one place, one at a time, about 2.5 s each. Loot
-  from one fight adds up into one line, such as "3 shells, 40 sand
-  dollars". During a boss, only danger shows.
-- A new hint waits for the spoken line to finish. Chat stays behind its
-  badge in a fight.
-- No hint sits under a thumb button and no notice under the stick, in
-  portrait or landscape. The thumb buttons never move.
+**Build.** The screen already changes with what Kit is doing. Now it
+also goes quiet, and it stops saying five things at once.
 
-**How to check:** capture twelve moments in portrait and landscape:
-quiet walk, crab fight, raid, race, boss, echo, sail, dive, manta, aim,
-talk, shop. Turn the phone in the middle of one event. No capture has
-two notices at once, two lines of what to do, or text on text. The
-middle of the screen holds only prompts, damage numbers, the marker and
-the crosshair. In the first 15 minutes no hint starts while someone is
-speaking.
+- **At rest, upright:** the small map, one line, one menu button with a
+  badge for unread chat, and the thumb buttons. Health goes when it is
+  full. The purse shows for 3 s when it changes, and in shops. Fight
+  buttons go faint with no foe near and wake in the same place.
+- **One line has the floor.** Quest, happening, boss and race share one
+  place under the map. The most urgent takes it: boss, then a happening
+  Kit has joined, then a race, then the quest. The quest's line comes
+  back by itself, and the happening's clock goes on being true.
+- **In a boss fight the line is the boss's rule,** eight words at most,
+  what to do now, and it changes with the phase. Old Hunger's three
+  phases have three lines.
+- **One toast at a time,** for 2.5 s, never under the stick or a thumb.
+  The loot of one fight adds up into one toast. Banners for places,
+  levels and titles wait until no foe is near.
+- **A first-time hint speaks alone,** once, and nothing else shows until
+  it has gone or been obeyed.
+- **Talk and chat stay out of the way.** A tap anywhere on the talk
+  panel goes on. Open chat takes no more than a third of an upright
+  screen and never opens itself. On a desk the player can type a line,
+  nearby sailors can answer it, and closing chat gives the mouse back.
 
-**Source:** Mossgate R3, best on U3 at 7: "At rest only the book,
-tracker, minimap and thumbs … an event can take over the next-step slot"
-(its U3 note; `mossgate-clean-room/docs/media/hud/exploring-p.jpg`). The
-same note warns of loot lines "three deep under the tracker", hence the
-summed line.
+**Check.** Twelve moments (rest, a town, sailing, diving, riding, talk,
+aiming, four foes, a happening, a boss, an echo, a level gained in a
+fight) in all three screen shapes: 36 pictures, no two boxes touching,
+no words under a thumb, nothing in the middle but prompts, damage and
+the crosshair. After 6 s at rest an upright screen shows at most four
+things besides the thumb buttons. In 15 minutes of play two toasts are
+never seen together and no hint comes twice.
 
-### 4. Ring the bell at Halo Atoll, and something worth the money
+**Source.** Mossgate R3, the only zone at 7 on U3: at rest only book,
+tracker, map and thumbs, health only in a fight, and an event takes over
+the next-step slot (its `docs/media/hud/exploring-p.jpg`). Its faults
+are left behind: four large buttons with no threat near and loot lines
+three deep. The line that "becomes the rule of the fight" is Brasscap R3
+(U9 7). The single 2.5 s toast is the outside HUD bar. Pine Hollow R3 is
+the warning: chat that opens over the controls (U10 5).
 
-**Lifts:** W6 7 → 8, M5 7 → 8. It also feeds M3 and M11.
+### 4. The Bilge Cup, and a purse worth filling
 
-**Build:**
+**Lifts:** W6 7 → 8, M5 7 → 8; helps M2, M3, M6, M11, A1.
 
-- **The ring.** Once The Ray in the Net is done, the tide bell on Halo
-  Atoll's islet offers a second choice beside the tide: a fight. The
-  lagoon drains and leaves a bowl of wet sand. Six waves come, each
-  mixing two kinds of foe that need different answers, with an elite in
-  the third and the sixth. After every wave the sea takes back some
-  sand, so the last is fought on a small dry patch.
-- **Three tides to choose:** one at the level you first get there, one
-  about level 12, one at level 20. The level 20 tide goes on until you
-  fall, with medals at 3, 10 and 15 waves. You can walk out between
-  waves with what you have won. At most two foes attack at once, and no
-  raid or story scene breaks in.
-- **Notices to pick.** The bounty board keeps its joke titles and adds
-  three jobs, new each dawn. Port Barnacle and Lanternroot get a board
-  of their own. Each card shows its level, its rule and its pay before
-  you take it, and nothing counts until you do. One job is a fight with
-  a condition (bat three bombs back, finish a golem with a heavy). One
-  is a hunt for a marked beast on a bar that only low tide bares: take
-  too long and the sea closes over it. One needs no fight (a race time,
-  a cache, a vista). They pay sand dollars and named scraps, and little
-  experience.
-- **Something to save for.** At Emberroot Forge, Brakka tempers each of
-  Kit's main weapons in five steps, for sand dollars and scraps that
-  today are only sold. A step is a gain you can feel and see on the
-  weapon. Prices climb from about 150 to about 900 a step, more than
-  9,000 in all, on top of the boat's fittings.
+**Build.** A fight you choose, jobs that change, and somewhere for the
+money to go. A finished game has 5,700 sand dollars and nothing to buy.
 
-**How to check:** all three tides are entered, lost, left and won by
-touch, and the first takes four to six minutes. The bell still turns the
-tide. Nine cards show across the three boards at one dawn, all
-different, and at least six of them can't be finished by ordinary kills
-on the story's path. The low-tide hunt is failed once and won once, and
-each success pays once. A save fresh from the ending, with about 5,700
-sand dollars, can buy less than two thirds of the tempering. At levels
-5, 10 and 15 there is always one wanted thing about ten minutes of play
-away.
+- **The Bilge Cup.** Beside the Keel, Port Barnacle's upturned hull, is
+  an old dock pit with a crowd on its rim and a bookmaker who has never
+  once been right. Step in, pick a level (6, 12 or 20) and hold for five
+  waves, each called before it comes. **The water rises after each
+  one:** dry sand, ankles, waist, then two waves swum. Land weapons are
+  best at the start, the trident or the water barrel at the end. Four to
+  six minutes, three medals by time, a rope ladder out at any moment and
+  a best time on the wall.
+- **Three jobs a day.** The camp's bounty board keeps its joke titles
+  and adds three jobs at each dawn, for the lands Kit has reached. Each
+  has a rule that changes how you fight: bat back three bombs, beat a
+  Swift elite without eating, clear a camp before the tide is in. Copies
+  hang in Port Barnacle, Stiltwick and Lanternroot, and any of them
+  pays.
+- **After the ending** the log lists the Cup, the jobs and the boss
+  echoes by name and place, never just "look for marks".
+- **About 10,000 sand dollars of wants,** every one seen in the world:
+  - four outfits for Kit, 400 to 1,200, that show in play and in every
+    scene; the red neckerchief stays;
+  - looks for the Sandpiper: three painted sails at 300, a carved
+    figurehead at 900, her name on the stern for 250;
+  - Castaway Camp in five steps, 500 to 1,500, such as a real kitchen, a
+    second jetty and a dance floor. Each can be seen from the beach and
+    each gives one small thing, such as a free hot meal a day.
+  - Pick any one as your want, and the purse shows how far off it is.
+- **Levels keep their meaning.** Jobs and the Cup pay money, not levels.
+  A giver's tag shows the quest's level, and the first time a name comes
+  up red or grey one hint says what the colours mean.
 
-**Source:** Cratefall R3, best on W6 at 8: "Each activity has its own
-rule", with a "sealed multi-wave court", jobs by count, and an endless
-run with medals at 3, 10 and 15 waves (`after-hours-long-shift-p.jpg`
-and `contracts-p.jpg` in
-`showcase-zone-clean-room/docs/media/features/`). Its weakness, jobs
-that "pay for the same ordinary kills", is why six of the nine must not.
-The money sink follows Mossgate R3's M5 note: 65 coins and five named
-scraps for +12 % damage, "an upgrade worth buying"
-(`mossgate-clean-room/docs/media/hud/shop-kiln-p.jpg`).
+**Check.** The Cup can be entered, won, lost and left at all three
+levels, with never more than two foes striking at once, and its last
+wave cannot be fought standing. Its level 20 sends level 20 foes. Over
+five game days no set of three jobs repeats. Every want changes a
+picture taken before and after. A finished save with 5,700 can buy
+little more than half of them.
 
-### 5. A port that keeps hours, and talk worth overhearing
+**Source.** Brasscap R3 on both halves: W6 8 (a gallery with medals and
+a three-wave raid with a clock and a shouted warning for each wave) and
+M5 8, the only zone there (hats that show, a $700 tune of your own, a
+list of wants for you and the town), with three jobs of the day and a
+railway car done up in five steps (M3 8). Its faults are turned round:
+its raid sends level 10 men at a level 20 player, and $7,000 is left at
+the end. The sealed court of waves you choose, with medals, is Cratefall
+R3 (W6 8; the Long Shift in its `docs/media/features/README.md`). Its
+jobs that all pay for the same plain kills are why each job here has a
+rule.
 
-**Lifts:** M1 7 → 8, A7 7 → 8, W8 7 → 8.
+### 5. The port at work, and talk that is true
 
-**Build:**
+**Lifts:** M1 7 → 8, A7 7 → 8; helps W8, W7, M3, W11.
 
-- Eight named people in Port Barnacle, and two each in the camp,
-  Stiltwick and Lanternroot, keep a day of at least three stops. Odessa
-  checks the moorings at low tide, a lamplighter goes round at dusk, a
-  dockhand hauls nets from the quay to the market, and the day ends at
-  the Soggy Biscuit. Each stop has its own work for the hands, and you
-  can see them walk between stops. Rounds that already exist count, once
-  a player can catch them. Anyone with a quest to give or finish stays
-  marked and can be talked to on the way.
-- They notice things. A raid sends them indoors and they cheer when it
-  is won. They look up when the tide bell rings, and mention the last
-  boss Kit beat.
-- A slate on the quay tells how the last happenings really ended, also
-  the ones that ran while Kit was away.
-- Twelve true rumours, six above the sea and six below. Each names a
-  real place ("Something blinks under Turtle Rock when the tide's right
-  out"). The log keeps it, and the find is there. A rumoured find pays
-  twice: what is in it, and a job on the board.
-- Move some of the finds the game already has, so that at least ten of
-  the thirteen main quests pass one in plain sight, within 20 m of the
-  way, with a glint you can see from 30 m. The first bottle from Marin
-  lies on the beach where Kit washes up.
-- The adventurers' talk grows until no line comes twice in 30 minutes,
-  and half of it is about something that just happened.
+**Build.** The people are the best thing here to look at. They already
+have short work rounds; both reviewers stood in the port and never saw
+one. Let the player catch them living, and let what they say lead
+somewhere.
 
-**How to check:** stand on the quay for two minutes at dawn, noon, dusk
-and night. Each time at least two people walk somewhere and three work
-with their hands, and no two of the four scenes match. Follow two of
-them from stop to stop, and hand in a quest on the way. Sail away from
-an event, come back, and read its true result on the slate. A plain
-story run that never leaves the marked way comes within 20 m of at least
-ten finds, where today it meets none. A tester follows three rumours
-from the log to the find with no debug move.
+- **Work you can see from the landing.** In Port Barnacle eight people
+  work with their hands in plain view, in chains: a net mender hauls and
+  knots, a porter stoops, takes the bundle in both arms and carries it
+  to the crane, the crane swings it aboard. Three do the same in the
+  camp, three in Stiltwick and two in Lanternroot. They step round Kit,
+  stop to trade or talk, and then go on. A shopkeeper is never more than
+  a few steps from the counter.
+- **Dusk is a sight.** One lamplighter goes along the quay and lights
+  ten lamps one after another. Shutters close and the Soggy Biscuit
+  fills.
+- **They take notice.** In a raid they stow the nets and run in. If Kit
+  wins they come out and cheer; if it is lost, two stalls stand broken
+  until dawn and people say so. After a boss falls three of them have
+  something new to say about him. After the supper Marin's colours fly
+  on the boats.
+- **Sixteen sailors, not eight.** Each is known for one thing they are
+  seen doing (fishing, racing, trading, hunting one beast), and is
+  already at a happening when Kit gets there. Their lines come from what
+  has just happened near them.
+- **Twelve rumours.** Overheard once from people at work, each names a
+  landmark and a sign, never a pin: a glint under a stone thumb when the
+  sands are bare. The log keeps them as they were said. What they lead
+  to is something to see and keep, not coins.
+- **The story walks past some.** Eight of the finds that exist lie
+  within 25 m of the main way and in plain sight of it. A vista takes
+  the camera for 4 s, sweeps a view with nothing in front of it, and a
+  tap ends it.
 
-**Source:** Signal Dunes R2 for the rounds: "Named adventurers and
-vendors walk jobs between the well, gates and camps" (M1 note, 7;
-`signal-dunes-clean-room/docs/media/features/market-life-p.jpg`). Pine
-Hollow R2, best on W8 at 8, for the rumours: one names a real place,
-"the journal records it", and the find "paid twice" (W8 note;
-`pine-hollow-clean-room/docs/media/hud/journal-p.jpg` and
-`hunting-board-p.jpg`). No zone passes 7 on M1 or A7. The slate comes
-from the outside bar: a world that goes on without you, and notes before
-live players.
+**Check.** Stand on the landing for 60 s at any hour but deep night: at
+least four people walk, at least three do different jobs, and one bundle
+goes from hand to hand. Noon, dusk, a raid and the day after the supper
+give four different pictures with chat hidden. Trade with a worker in
+the middle of a round: nothing is dropped and it goes on. No sailor's
+line comes twice in 30 minutes. A test player who does only the story
+ends with at least 6 finds, not 0.
+
+**Source.** Brasscap R3: people who sweep, dance, hammer and talk as you
+pass, passengers who carry luggage, and a town that changes with the
+story (M1 7, A7 7; its `docs/media/features/town-held-p.jpg` and
+`town-home-p.jpg`). Pine Hollow R3: named hunters who are already
+fighting when you arrive (M1 7), and townsfolk's rumours that the
+journal keeps and that prove true (W8 7). Their faults are turned round:
+Brasscap's hotel guests sit through a raid and nobody mentions a lost
+one, its vendors wander off, and Pine Hollow pins a cache on the map as
+you near it. No zone passes 7 on these rows, so the amounts here are
+higher than either source's.
 
 ## Projected scores
 
-| Category | Now  | Then | Rows that change                          |
-|----------|-----:|-----:|-------------------------------------------|
-| G        | 8.17 | 8.33 | G4 7 → 8                                  |
-| W        | 7.83 | 8.17 | W10 5 → 7, W6 7 → 8, W8 7 → 8             |
-| M        | 7.67 | 8.00 | M1, M2, M5, M7 each 7 → 8                 |
-| A        | 7.88 | 8.00 | A7 7 → 8                                  |
-| U        | 7.30 | 7.80 | U3 6 → 7, U9 6 → 8, U2 and U11 7 → 8      |
-| P        | 6.50 | 7.50 | P5 4 → 7, P4 6 → 7, P2 and P7 7 → 8       |
-| Overall  | 7.56 | 7.97 | every category at 7.5 or more             |
+If the ten fixes and five borrows land and pass their checks:
 
-- M2, U2 and P7 rise from fixes 14, 11 and 16, not from a borrow.
-- **P5 rests on the phone.** If the crash fix isn't proven on a real
-  iPhone, P5 stays at 4, P ends at 7.00 and the overall at 7.88.
-- P3 stays at 7: fix 12 mends the named spots, but nobody has turned
-  round in every place.
-- U4 and P6 stay `?`.
+| Category      |  Now | Then | What changes                          |
+|---------------|-----:|-----:|---------------------------------------|
+| P: Polished   | 6.50 | 7.50 | P5 4 → 7, P4 6 → 7, P2 and P7 7 → 8   |
+| U: UI and HUD | 7.30 | 7.80 | U3, U9 6 → 7; U2, U10, U11 7 → 8      |
+| M: Fun MMO    | 7.67 | 7.92 | M1, M5 and M7 7 → 8                   |
+| W: World      | 7.83 | 8.08 | W10 5 → 7, W6 7 → 8                   |
+| A: Animated   | 7.88 | 8.00 | A7 7 → 8                              |
+| G: Graphics   | 8.17 | 8.33 | G4 7 → 8                              |
+| **Overall**   | 7.56 | 7.94 | every category at 7.5 or more         |
 
-**What takes it past 8.** The room lands about 0.03 short, and one P row
-is worth just under 0.03. So it takes two of them: P3 and P4 at 8 bring
-it to 8.02.
+- **P5 rests on a real iPhone.** Without that proof it stays at 4, P is
+  7.00 and the whole is 7.86.
+- **P7 at 8** has a precedent: one unbroken run from level 1, a death on
+  the way and a restored hand-in earned Pine Hollow R3 its 8.
+- **M1, A7, M7 and G4 at 8 are the bold ones.** No zone has reached 8 on
+  any of them. If all four stay at 7 the whole is 7.86.
+- U3, U9, P4 and W10 are held at 7, the most any zone has reached or
+  more. M2, U6 and W8 are helped but held at 7. P6 and U4 stay `?`.
 
-- *P3:* a full turn at close range in all 37 places, and the long
-  seabed swims dressed as well as the port.
-- *P4:* no clipping anywhere, not only in the boss fights.
+### What takes the room past 8
 
-Then the phone decides. If U4 and P6 come back at 8, the projected 7.97
-becomes 7.98. At 5 each, it drops to 7.86.
+The five borrows stop just short. The first three rows below carry it to
+8.02, and all seven to 8.08.
 
-## The last brief, item by item
+1. **P4 to 8.** Nothing in reach clips: feet never hang off a cliff, the
+   boat never catches on a shallow, house fronts are solid.
+2. **P3 to 8.** What the lens finds in ordinary play holds up close: the
+   camp cliff, the ground under the lookout, thick steps and the empty
+   seabed on the long swims.
+3. **A2 to 8.** Feet plant on a slope, a turn on the spot has weight and
+   a stop has a brace in it. It is the hero, on screen the whole time.
+4. **U3 to 8.** The quiet screen holds through a crowded boss fight on a
+   phone, not only on a beach.
+5. **U9 to 8.** A new player finishes the first four quests without once
+   opening the map.
+6. **W8 to 8.** Players solve the rumours from their words alone, and
+   what they find is worth showing someone.
+7. **M2 to 8.** A player who does every side job on the way is no more
+   than one level over at the lighthouse lamp.
 
-Judged from the new review and the last brief, not from new play.
-
-| Last round                           | Now                              |
-|--------------------------------------|----------------------------------|
-| Fix 1, the way to the Trench         | Closed; the dive is bare: fix 12 |
-| Fix 2, the Throne's sockets          | Closed by the story runs         |
-| Fix 3, Dark Lamp marker, Fitch       | Marker open: fix 2               |
-| Fix 4, tracker names the live step   | Partly open: fixes 2 to 4        |
-| Fix 5, food and a fair last boss     | Open: fixes 6 and 16             |
-| Fix 6, hits on a seated or far hero  | Not reported; confirm            |
-| Fix 7, Old Pincer off the trail      | A fair elite; confirm the 40 m   |
-| Fix 8, how many attack at once       | Open on the Gull's deck: fix 7   |
-| Fix 9, the Sandpiper at low tide     | Open at Port Barnacle: fix 4     |
-| Fix 10, steps and docks, no jump     | Partly open: borrow 2            |
-| Fix 11, mouse mode at phone width    | Not judged; confirm              |
-| Borrow 1, bosses you answer          | Mostly closed; food is fix 6     |
-| Borrow 2, hits with weight           | Closed; bosses barely flinch     |
-| Borrow 3, a camera that pulls in     | Open: fix 5, borrow 1            |
-| Borrow 4, the Dry Deep, lit, filled  | Closed but for the long descent  |
-| Borrow 5, starts, stops, hand-ins    | Partly open: slopes; borrow 5    |
+A steady frame rate measured on a real iPhone would also turn P6 from
+`?` into a number. No work on a Mac can do that.
 
 ## Not this round
 
-- New islands, main quests or bosses: depth and story already score 9.
-- Feet that skate uphill and the weightless turn on the spot (A2).
-- A flinch for bosses on ordinary hits (A3).
-- More bodies for common pirates and port folk (A4, A6), and outfits for
-  Kit (A1): they cost memory on the phone.
-- A slow camera sweep at each vista (W7), and tougher weak elites (W4).
-- Typed chat, choosing hotbar keys and bigger desktop text (U5, U10).
-- Telling crowded minimap dots apart, and its low contrast (U6).
-- How to get between the map's three layers (U7).
-- Skimmer hidden under the surface line, and few land animals (A8).
-- The sound: nobody has listened yet, and that is Jake's call (M10).
+- **Hero motion on slopes (A2) and bare close-up ground (P3):** real
+  gaps, first in line next (above).
+- **The long empty dive and thin seabed between landmarks:** new places
+  cost a phone memory. Wait for the iPhone's numbers.
+- **Players running three levels ahead (M2):** jobs that pay money stop
+  it growing. Measure again once the lookout no longer costs minutes.
+- **Outer islets that are one chest and one view:** a rumour or two
+  lands there; no rebuild.
+- **Old Hunger's plain belly, Rustjaw's uneven mouth:** look again once
+  the lens keeps its distance.
+- **More moves for small crabs and gulls, more bodies for pirates and
+  port folk:** A4, A5 and A6 are at 8 or 9.
+- **Errand steps in early quests, hotbar keys, a weekly goal:** those
+  rows are at 8 or 9.
+- **The sound itself:** nobody has listened. It needs ears.
 
 ## Where the drafts differed
 
-**Fixes.** Both lists agreed on the crash, the stairs, the walls, the
-riser, the harbour, the boss camera, the flood phase, the tide clock,
-the lost event, the echo title, the beacon and loading picture, the hut
-wedge and the whole run.
+Both drafts found the same five weak spots, so all five borrows are
+joint ones. The differences are in what goes inside them.
 
-- **Only Opus: bare faces, and levels as a fix.** Both kept: the review
-  names them (P3, M2). Codex put levels inside a borrow. For the check I
-  took Codex's "within two levels", since happenings should still teach
-  something.
-- **Only Codex: the first right-click and the chat focus.** Kept in fix
-  15; the review notes both (M9, M4).
-- **Only Codex: dialogue buttons and the bag at narrow desktop width.**
-  Dropped as a fix: the review set those captures aside. It stays in the
-  table above as "confirm".
-- **Only Opus: Whale Song may have no whale.** The review doesn't
-  mention it. Kept, in fix 15, by the coordinator: the game moves a
-  point through the sea and nothing draws it (checked in the code).
-- **Food on a retry.** Opus refills three meals; Codex lends two for
-  that fight only. I took three, lent: a fight that beat a reviewer
-  three times running needs the larger help, and lending stops farming.
-- **Scuttle's deck.** Opus had it in the camera borrow, Codex in the
-  flood fix. It is a fix of its own here.
+**Fixes**
 
-**Borrows.**
+- **iPhone first, and nothing new until it holds (Opus); fix 1 of 12
+  (Codex).** Kept first, but it doesn't hold up the rest: it needs a
+  person's phone. Codex's rule that a self-restart is still a failure is
+  kept.
+- **The whole run:** inside fix 1 (Opus), its own fix (Codex). Kept as
+  its own: a Mac can do it today. Codex's pending hand-in is kept.
+- **The riser line:** inside the marks (Opus), its own fix (Codex).
+  Joined. The stall there was the test player's, so what is left is one
+  line of text.
+- **Shop rows:** in a borrow (Opus), a fix (Codex). Kept as a fix; the
+  review calls the row dead.
+- **Old Hunger's retry:** three meals (Opus), two on loan (Codex). Two,
+  with the loan, so dying doesn't become a way to earn food.
+- **The unseen whale in Whale Song (Opus only): dropped.** The review
+  doesn't mention it.
+- **The raid wiped by a boss (Opus only): kept.** W6 and W11 both name
+  it.
+- **Cindermaw and the Pearl Warden (Opus only): kept** in the lens fix
+  and marked as the room's own finding; the review names the other
+  three.
 
-- **Camera and marker.** Codex joined them in one borrow, Opus made two.
-  I kept two: they are the two lowest rows a borrow can move (W10 5, P4
-  6), and each needs its own check. Codex's six approaches, both ways
-  and at both tides, are in the marker's check. Its rails beside lethal
-  drops are out, since the review found no such drop. Loose props: Opus
-  asked for 30, Codex for six; a dozen is enough to notice.
-- **One line on the screen.** Both proposed it, from the same source. I
-  kept Opus's text with Codex's rule for purse and health. Codex's
-  regrouped log is out: the log already reads well.
-- **A fight you choose.** Opus built a ring at Halo Atoll, Codex two
-  watches off the bounty board. I took the ring, because the review asks
-  for an arena and it uses the sea that leaves. Codex's low-tide hunt
-  became one of the jobs, with its rule, level and pay shown up front.
-  Opus's extra job by the real calendar is out, to keep it small.
-- **Money.** Codex wanted two new boat fittings, Opus tempering, paint,
-  figureheads and outfits. The boatwright already sells nine fittings,
-  one of them for grip in turns, for 3,550 sand dollars in all
-  (`driftwood-clean-room/docs/media/hud/shop-p.jpg`). So I kept only the
-  tempering, which adds the long sink without new models.
-- **A living port.** Opus asked for 24 people on rounds, Codex for
-  three. I took 14: the review says rounds are in the code but were
-  never caught, so the work is showing them. Codex's slate that reports
-  real results is in.
-- **Rumours.** Codex gave them a borrow with three, Opus 24 inside the
-  port. I took twelve inside the port, paying a board job in place of
-  Codex's boat plans, and moved existing finds, as Codex asked, instead
-  of adding more.
+**Borrows**
 
-**Scores.** The drafts projected 7.97 and 7.98. Codex had P4 and U3 at
-8. I hold both at 7, because no zone has passed 6 on P4 or 7 on U3.
-U9 at 8 would also pass every zone today (best 7), but both drafts and I
-put it there: the log is already clear, and only the marker was wrong.
-Opus counted U2 and U11, and I agree, since fixes 6 and 11 answer the
-review's main complaint in each.
+- **1, the camera:** Opus's fight lens and loose things, with Codex's
+  clear line to the lens, bombs counted as attackers and staggered
+  opening on the Gull. P4 is projected at 7 (Opus), not 8 (Codex): no
+  zone has passed 6.
+- **2, the mark:** Opus's route that knows the tide, with Codex's
+  painted signs and side view. Opus's guide bird is dropped: signs and
+  a true mark do that job for less. U9 at 7, not Codex's 8, and U6 held.
+- **3, one line:** nearly the same in both. The boss's rule moved here
+  from Opus's borrow 1, since it shares the slot. U3 at 7, not Codex's
+  8: the best zone is at 7.
+- **4, the fight you choose:** Opus's Bilge Cup over Codex's harbour
+  watch. The review asks for an arena or contracts, and the room already
+  has raids; a pit that floods uses its signature. Codex's reef sail and
+  night lights are dropped, since the boatwright already sells a reefed
+  sail and a lantern. M2 held at 7, not Opus's 8.
+- **5, the port:** Codex's bundle passed from hand to hand and view from
+  the landing, with Opus's lamplighter, sailors and rumours (twelve, not
+  fourteen). W8 held at 7, not Opus's 8: the best zones with rumours are
+  at 7.
 
 ```json
 {"room": "Driftwood Isle", "slug": "driftwood", "author": "merged",
  "review_sha": "a7e9b133dcec0460ba436767edca9a2940c8e2d3",
- "fix_first": [
-  "The iPhone crash or reload, checked on a real phone",
-  "The marker that flips at stairs or won't let go after a riser",
-  "The marker through walls, Nana Koa's hut first",
-  "Port Barnacle's harbour and the whistled boat",
-  "The camera inside bosses",
-  "Old Hunger's flood phase, its tip and the food on a retry",
-  "The gang-up when boarding the Gull",
-  "The tide clock frozen at 0:16",
-  "Bosses that cancel a happening",
-  "Boss text overlaps in portrait",
-  "The hard-edged beacon and the old loading picture",
-  "Bare faces up close and the thin seabed",
-  "The wedge behind the camp hut",
-  "Levels that run ahead, and unexplained colours",
-  "Small dead ends: race arrow, sell row, log after the ending, mouse",
-  "One whole run on the build that ships"],
- "borrows": [
-  {"title": "Every big fight has its own camera, and bodies are solid",
-   "criteria": ["P4", "G4", "M7"], "source": "outside"},
-  {"title": "A marker you can follow with your eyes shut",
-   "criteria": ["W10", "U9"], "source": "outside"},
-  {"title": "One voice at a time on the screen",
-   "criteria": ["U3", "U11", "P2"], "source": "Mossgate R3"},
-  {"title": "Ring the bell at Halo Atoll, and something worth the money",
-   "criteria": ["W6", "M5"], "source": "Cratefall R3"},
-  {"title": "A port that keeps hours, and talk worth overhearing",
-   "criteria": ["M1", "A7", "W8"], "source": "Signal Dunes R2"}],
- "projected": {"G": 8.33, "W": 8.17, "M": 8.0, "A": 8.0, "U": 7.8,
+ "fix_first": ["The game must stay up on an iPhone",
+               "The mark that flips on the stairs",
+               "Marks that point through walls",
+               "The boat in Port Barnacle's harbour",
+               "The lens inside a boss",
+               "Old Hunger's flood",
+               "The tide clock stuck at 0:16",
+               "Three misses in plain sight",
+               "Small snags",
+               "One whole run"],
+ "borrows": [{"title": "Every fight stays in the picture",
+              "criteria": ["P4", "G4", "M7"],
+              "source": "outside"},
+             {"title": "A mark you can walk to",
+              "criteria": ["W10", "U9"],
+              "source": "outside, with Pine Hollow R3"},
+             {"title": "One line at a time",
+              "criteria": ["U3", "U10", "U11"],
+              "source": "Mossgate R3, with Brasscap R3"},
+             {"title": "The Bilge Cup, and a purse worth filling",
+              "criteria": ["W6", "M5"],
+              "source": "Brasscap R3, with Cratefall R3"},
+             {"title": "The port at work, and talk that is true",
+              "criteria": ["M1", "A7"],
+              "source": "Brasscap R3, with Pine Hollow R3"}],
+ "projected": {"G": 8.33, "W": 8.08, "M": 7.92, "A": 8.0, "U": 7.8,
                "P": 7.5}}
 ```

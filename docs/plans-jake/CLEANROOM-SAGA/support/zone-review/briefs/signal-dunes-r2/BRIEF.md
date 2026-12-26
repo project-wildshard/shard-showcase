@@ -1,572 +1,446 @@
 # Round-2 brief: Signal Dunes
 
-> Written by: Claude (Opus 5.6, merger). Drafts by Claude (Opus 5.6)
-> and Codex (GPT 6.2 sol), each blind.
+> Written by: Claude (Opus 5.6, merger), 2026-12-26. Drafts by Claude
+> (Opus 5.6) and Codex (GPT 6.3 Astra), each blind.
 
 | Field      | Value                                                 |
 |------------|-------------------------------------------------------|
 | Room       | Signal Dunes (`signal-dunes`)                         |
 | Review SHA | `2cbb10ae537464a17e0d3399ecfb03529de80792`            |
-| Overall    | 7.10, second of the nine rooms                        |
-| Categories | G 7.33, W 7.33, M 7.00, A 7.25, U 7.20, P 6.50        |
-| Weakest    | P (6.50, the only one under 7), then M (7.00)         |
+| Overall    | 7.10, third of the eight rooms with a current review  |
+| Categories | P 6.50, M 7.00, U 7.20, A 7.25, G 7.33, W 7.33        |
+| Weakest    | P (the only one under 7), then M                      |
 | Under 7    | W10 5, P4 5; G4, M2, M7, M8, A2, U3, U6, P7 all 6     |
+| Unscored   | U4 and P6, until Jake plays it on a phone             |
 | Author     | merged                                                |
-| Date       | 2026-12-22                                            |
 
-**What changed since the review: nothing a player meets.** The 12
-commits from the review SHA to `6ffdc00` touch only docs, the media
-library and the trailer tools; no game source differs. `659ecb4` ("the
-slide on the slope, the Finback dodged") and `b6e7d5c` ("the slide stays
-on the sand") sound like fixes, but both only restage trailer shots. So
-every gap below is still open and none was dropped.
+**Since the review: nothing a player meets has changed.** The 13 commits
+up to `55e07af` touch only documents, the media library and the trailer
+tools; no game file differs. `659ecb4` ("the slide on the slope, the
+Finback dodged") and `b6e7d5c` ("the slide stays on the sand") restage
+trailer shots. Every gap below is still open, and none was dropped.
+
+**The aim.** The big moments already score 8. What holds the room back
+is the ground between them: one clean road from the first step to the
+credits, a lens that stays out of the rock, sand that carries you,
+fights that reward reading, and a quieter screen. No new chapters,
+bosses or places.
 
 ## Fix first
 
-No Polish criterion scored 0 to 2. These are broken, unfair or
-misleading. Confirm each is still broken, then fix them in this order,
-before any new work.
+No criterion scored 0 to 2. These are broken, unfair or misleading.
+Confirm each is still broken, then fix them in this order, before the
+borrows.
 
-1. **The camel sticks on Lastwater's walls and pots.** A courier riding
-   out to a caravan's call gets caught on the east wall and its pots
-   until the clock runs out, and lining up with the pen gate takes
-   several tries. The camel should slide along a wall and push pots
-   aside.
-   *Check:* ten rides from the pen to caravan calls, covering all four
-   gates, with the stick held along the marked way. The camel never
-   stands still for more than 1 s, nobody dismounts or backs up, and
-   every ride arrives before the approach clock ends.
-2. **The way marker changes its mind and leads the wrong way.** In the
-   erg it flips between the windward shoulder, the low sand and the
-   dune's nose while the distance grows from 87 to 152 m. The foot route
-   to Old Clatter climbs a loose bank that slides the courier back to
-   the same shelf under Finback attack. The first road points close to a
-   gap in Lastwater's south wall that looks like the way in and isn't.
-   The marker in the world and the quest line can show different
-   distances. Hold each turn until the courier reaches it or clearly
-   leaves the route, keep foot routes on firm ground, and close the
-   false gap or make it a real entrance.
-   *Check:* walk exactly where the marker says on 20 erg crossings, five
-   trips to Old Clatter and five first arrivals at Lastwater. No turn
-   comes back after it was passed, the distance left never grows for
-   more than 5 s, both distances agree, and a new courier is inside the
-   town within 20 s of touching its wall.
-3. **The crown climb throws the climber off and hides its prompt.** On
-   Uzur-Tor, after the last lash landing, the crown prompt stays hidden
-   until the courier faces it exactly. The room's own pilot was also
-   shrugged off the crown four times in three minutes.
-   *Check:* land the last lash 20 times, facing any way. The prompt
-   shows within 1 s each time. In ten climbs, no fall comes without a
-   warning the player could have acted on.
-4. **The camera buries itself, and bodies overlap.** Wormgrave's ribs,
-   golem crystal and the mountain's rock fill the lens in fights. Imra
-   is hidden behind the wreck's tent frame in her first words, the
-   riding view sits on the camel's rump, and a Vault Warden can stand
-   inside the courier.
-   *Check:* a fight in the ribs, a golem fight, the leg fight and three
-   warden fights at arm's length, each with a full turn of the camera,
-   in portrait, landscape and desktop. The lens never enters a solid,
-   the courier and the attacker stay visible, and no two bodies overlap
-   for longer than a hit. Imra's face and the road ahead of the camel
-   are clear as soon as the camera settles.
-5. **The first road kills new couriers.** At minute 3 a level 8 Horned
-   Strider joins two level 3 jackals beside the first road, and the
-   courier wakes 200 m back with an empty walk. Dune Rays at level 3 are
-   deadly and hard to hit with the bow. Stand the strider off the road
-   as a clearly posted danger, and give the ray a readable wind-up and
-   a moment when it can be hit.
-   *Check:* ten new games walked from the wreck to Lastwater. Never more
-   than two attackers at once, and no foe more than two levels above the
-   courier within 40 m of the road. A death wakes the courier on safe
-   ground within 60 m of where they fell. A level 3 courier with the bow
-   beats one Dune Ray in at least eight tries of ten.
-6. **A failed caravan just vanishes.** When its clock runs out, the line
-   leaves the tracker with no result.
-   *Check:* let it fail three ways (never arrive, lose the wagon, run
-   out of time) and win it once. Each failure gives one line saying what
-   was lost and why, a wreck stays on the road for a while, and the job
-   tracked before comes back by itself.
-7. **Loose banks trap the courier, and a tempting drop maims.** On some
-   steep edges, walking forward becomes a slide back down, again and
-   again. The view from the watch-post invites a drop that takes 80 of
-   145 health.
-   *Check:* a courier caught on any loose bank beside a marked way can
-   step sideways to firm ground within 3 s. At the watch-post, the
-   inviting side lands on sand that can be slid down for no damage; any
-   side that hurts has a rail, or a rope with a warning flag.
-8. **People are hard to talk to.** Even within 2 m, the talk prompt
-   stays invisible until the courier faces the person exactly. The same
-   button once opened Hask's shop instead of his quest line. Nettle's
-   marker sits behind a wall, and other givers stand behind canvas,
-   fences or a crowd.
-   *Check:* walk up to every giver and vendor in Lastwater from the
-   nearest street, by touch and by key. The prompt shows by 2 m
-   whichever way the courier faces and names the right person. Quest and
-   trade are separate choices, with a waiting quest first.
-9. **The first lash lesson grabs the wrong thing.** Told to catch the
-   loop on the load, the courier is pulled to a cliff ledge 26 m up.
-   *Check:* 20 casts from anywhere around the load during that lesson,
-   the ledge in view, all catch the loop and move the lesson on.
-10. **Touch players are told to press mouse buttons.** Hints said "LMB"
-    and "RMB" on a touch layout, and switching device leaves the old
-    words up. (Seen on an emulated phone, so try a real one too.)
-    *Check:* use touch, mouse and gamepad in turn. The next hint always
-    names the control last used.
+1. **The camel sticks in Lastwater.** It catches on the east wall and
+   its pots, and takes several tries to line up with the pen gate, until
+   the caravan rescue runs out of time.
+   *Check:* five rides from the pen to the rescue through each town
+   gate, some walking and some galloping, brushing both sides of the
+   gate. No stop over one second, no backing up, no dismounting, and
+   every ride arrives with time on the clock.
+2. **The route mark changes its mind.** In the erg it flips between
+   "windward shoulder", "low sand" and "dune's nose" while the distance
+   grows from 87 to 152 m, and the mark in the world disagrees with the
+   quest chip. At Lastwater the first cue points beside a gap in the
+   south wall that is not a way in.
+   *Check:* follow the mark alone from ten scattered points in the erg,
+   missing one turn on purpose. A turn once passed never comes back, and
+   the route distance left never grows by more than 10 m except after
+   the missed turn. Chip and Chart give the same route distance, and the
+   mark in the world says it is the distance to the next turn. The south
+   gap is a real way in or plainly shut.
+3. **Loose banks trap you.** The drawn foot route to Old Clatter crosses
+   a bank that slides the courier back to the same shelf while Finbacks
+   attack.
+   *Check:* ten walks along the drawn route arrive without one slide
+   back. No drawn foot route crosses sand too steep to climb, and every
+   shelf beside one has a firm way off it.
+4. **The mountain's crown.** After the last lash landing the crown
+   prompt shows only when the courier faces it exactly, and one climber
+   was thrown off four times in three minutes. *Check:* the prompt shows
+   within half a second in 20 landings out of 20, whichever way the
+   courier faces. The warning before each shrug can be seen from every
+   hold, and a courier who heeds it stays on, ten times out of ten.
+   After a miss a hold is within reach.
+5. **The first road kills new players.** At minute 3 a level 8 Horned
+   Strider, which notices you from 24 m, joins two level 3 jackals on a
+   level 1 or 2 hero. The respawn is then an empty 200 m walk. Dune rays
+   are deadly at level 3 and hard to hit.
+   *Check:* the strider's whole patrol stays more than 24 m from the
+   marked road. Ten new games reach the town gate and never have three
+   foes roused at once. A death past First Sight resumes at First Sight.
+   A level 3 hero with the starting bow downs a dune ray without dying
+   in eight tries out of ten.
+6. **The lens goes inside things.** Golem crystal, Wormgrave ribs, a
+   pole and the boss's rock bury the fight. *Check:* one full turn each
+   way, locked on, against a rib, a golem and the crown. The lens is
+   inside something in no frame. (Borrow 2 goes further.)
+7. **A lost caravan just vanishes.** The line leaves the tracker and
+   nothing says what happened.
+   *Check:* lose one while away and one while there, and win one. Each
+   gives one distinct result, naming what was lost or saved; the Road
+   Channel keeps it, and the earlier job's bearing comes back.
+8. **The lash lesson catches the wrong thing.** "Catch the loop" can
+   grab a cliff ledge 26 m up instead of the load. *Check:* 20 casts
+   from every side of the yard, with the ledge in view, all catch the
+   load. After the lesson the ledge can be caught again.
+9. **Talking is fussy.** The prompt stays hidden inside 2 m until the
+   hero faces the person exactly, the talk key once opened Hask's shop
+   instead of his quest, and Nettle is marked through a wall. *Check:*
+   the prompt shows for the nearest person you can reach within 2 m at
+   any facing, by key and by tap. A waiting quest comes before trade,
+   which is a separate choice. Each giver's mark leads to the side you
+   can reach.
+10. **Mouse words on a phone.** Touch players were told to press LMB and
+    RMB.
+    *Check:* swap between touch and mouse twice during the first
+    lessons. Each hint names the control last used, and a touch start
+    never shows a mouse or keyboard word.
 
-## Five borrows
+## Five borrows, ranked
 
-### 1. The desert gives way
+### 1. One unaided road, from the wreck to the credits
 
-**Lifts:** P4 5 → 7 (one point from the fixes, one from this),
-G4 6 → 7.
+*Lifts:* P7 6 → 7.
 
-**Build:**
+**Build.** Nobody has yet been seen to go from New Game to the ending
+without help. Make that the thing this round proves, and mend whatever
+stops it.
 
-Make what is within the courier's reach answer to touch, and make the
-camera a good witness to it.
+- **One courier walks it all.** A test player starts at New Game and
+  uses only the controls a person has: no edited save, no jump across
+  the map, no given level or gear, no outside healing, no turning of the
+  courier. It plays all ten chapters, Dead Air to The Long Signal, then
+  the Heart, the three talks, the ledger and the credits, and carries on
+  into free roam.
+- **Two whole runs on one build,** one in portrait and one in landscape,
+  each in a single save, with at most three deaths each. It meets each
+  chapter inside that chapter's level band without going back to grind.
+- **A log a person can read:** for each chapter the time taken, the
+  level on arrival, each death with its cause, and the longest spell
+  with no progress. A spell over 60 seconds is treated as a fault in the
+  game first and in the test player second.
+- **A finale that is quick to try again.** Broken cores already stay
+  broken; keep that. Show on return which part of the mountain is still
+  whole, and light the first lash hold you can use. The walk back takes
+  30 seconds at most, and a fall during the crown climb costs one stage
+  of the climb, not all of it.
+- **Continue works anywhere.** Quit and reload once in every chapter,
+  one of those times with a finished job not yet handed in. It is still
+  there, and pays exactly once.
 
-- **The lens is never inside anything.** It rides on a soft arm behind
-  the courier. When rock, a rib or a golem comes between them, the arm
-  shortens within 0.2 s and eases back out over about 0.6 s. With no
-  room left, it rises over the shoulder instead of pressing in. Thin
-  things (poles, feathers, tent ropes, rib tips) fade away and never
-  move the lens.
-- **It frames on purpose.** In a fight it keeps the courier and the foe
-  about to strike in view. In talk the speaker's face is clear from the
-  first word. On the camel it sits higher and to one side, so the gait
-  and the road ahead both show. Along the four roads into Lastwater, the
-  mountain or a signal spire is in view nearly all the way, and banner
-  poles, stakes and cart ruts point toward the next place.
-- **Loose things move.** Six kinds: clay pots, baskets, crates, awning
-  poles with their cloth, old bones and glass stalks. Place at least 80,
-  starting where the zone is bare: the outside of the town wall, the
-  four road gates, the first 200 m of the Salt Road and the Undercroft's
-  halls.
-- **They know what hit them.** A scimitar splits a jar. The lash yanks a
-  crate over. A slide scatters bones. The camel shoulders baskets aside.
-  A golem's slam bounces everything within 6 m. About one in six hides a
-  few marks. Things settle within 2 s, never jitter, and are back the
-  next day.
-- **Bodies hold their ground.** Foes and townsfolk stop at arm's length
-  and are nudged, never passed through.
+*Check:* both logs end in free roam with no outside help listed. Then
+fight the finale from the earned Chapter 9 save with real inputs, dying
+once on purpose at the legs, the chest and the crown. Each death comes
+back as above.
 
-*Check:*
+**Source.** Pine Hollow R3, P7 at 8, the catalogue's best: a fresh
+walker went from level 1 to the last boss at 15 and the ending "with no
+forged save, no skips and no teleports, with one death on the way", and
+Continue restored a pending hand-in
+(`cleanroom-pine-hollow-r3/REVIEW.md`, P7;
+`pine-hollow-clean-room/docs/media/features/the-ending-p.jpg`). That run
+was a bot's, with one targeting correction; nobody has done it by hand.
 
-- Turn the camera a full circle at 30 spots, five in each of the six
-  districts, and record two fights each in the ribs, the glass trees and
-  the Undercroft. No frame has the lens inside a solid, the courier is
-  visible in at least 95 % of frames, and no single near surface covers
-  more than 40 % of the screen for longer than half a second.
-- Walk each road from its gate to town. The mountain or a spire is in
-  frame at least 80 % of the way.
-- Hit one of each loose kind with the scimitar, the lash, a slide and
-  the camel. All six react each time, and none is still moving after
-  2 s.
-- At most 20 loose things move at once, and the frame rate and memory in
-  Lastwater's square are no worse than before.
+### 2. A lens that stays out of the rock, in a world that gives way
 
-**Source:**
+*Lifts:* P4 5 → 6, G4 6 → 7 (and helps M7).
 
-- P4: the outside bar, because no zone passes 6. The catalogue names
-  Breath of the Wild: "things you hit move, nothing you walk on snags,
-  and the camera pulls in rather than clipping through."
-- Closest zone for the props: Cratefall R3, P4 6: "debris flies and
-  settles ... crates moved under pushing." Driftwood R3 also scores 6,
-  but its notes say the camera "passes into wrecks, bodies and awnings,
-  and foes stand inside the hero", so it is no model here.
-- G4: Driftwood R3, 7, the only zone at 7: its landmarks "anchor almost
-  every horizon, and the camp's clothesline, mast and rails lead the
-  eye." Take its road views (`docs/media/golden/`), not its boss-fight
-  lens.
+**Build.**
 
-### 2. The mountain, felled without help
+- **The lens pulls in, never through.** When something comes between it
+  and the courier it slides in or steps to the clearer shoulder, then
+  eases back out when the way is open. Thin things (poles, feathers,
+  ropes, awnings) fade while they are in the way.
+- **Big foes get room.** Against golems, Mother Carrion, Rusk, the
+  Cantor and the mountain's legs the lens stands further back and
+  higher, so the courier's whole body and the foe's striking limb are
+  both in view.
+- **The crown climb faces out.** The lens swings off the rock to show
+  the courier, the next hold and the desert far below. It should be the
+  best view in the game, and today it is bare stone.
+- **The saddle shows the road.** On Patience the lens sits behind and to
+  one side, with her legs and the road ahead in view, not her rump.
+- **Talks show faces.** Every named person's first talk has a clear line
+  to both faces, Imra's past her tent frame first of all.
+- **The next landmark is always in sight.** From each of the four road
+  gates one landmark (the mountain, the palms, an arch, the ribs) stands
+  clear in the frame within five seconds of walking. From each marked
+  turn you can see the next pennant or stake, in firm sand.
+- **Things give way.** Pots, crates, baskets and stools topple or slide
+  when the courier or a camel hits them. Foes stop a body's width short,
+  so a warden no longer stands inside the hero.
 
-**Lifts:** P7 6 → 7. It also protects W5 and M12, where the crown climb
-is the main complaint.
+*Check:* fight locked on in six tight places (two among the ribs, two
+with golems, the Red Gate slot, the Hall of Wardens), turning the lens
+all the way round each way. Courier and target are both visible, not
+just centred, in 95 frames of 100, and the lens is inside something in
+none. Repeat on the crown climb and in every named person's first talk.
+Gallop through the market: at least ten props move and Patience never
+stops dead. Walk and ride all four roads both ways and see the next
+marker after every turn.
 
-**Build:**
+**Source.** The outside bar for P4, where no zone passes 6: a spring arm
+that never ends up inside rock, then props and bodies that react, after
+Breath of the Wild; and for the road, Wind Waker's landmark always in
+view (`CATALOGUE.md`, P4 and W10). For framing, Driftwood R3, G4 at 7
+and the only zone there: its landmarks "anchor almost every horizon" and
+its cutscenes "frame faces and hands well"
+(`cleanroom-driftwood-r3/REVIEW.md`, G4). Its lens still fails in the
+big fights, so the fight checks here are set above it.
 
-Make the last chapter something one player can finish alone, and prove
-it with a whole journey.
+### 3. Sand that carries you
 
-- **Four acts, each kept once won:** the legs, the chest, the crown and
-  the Heart. A courier who dies wakes beside the mountain at the start
-  of the act they reached, with full health and a full waterskin, and is
-  fighting again within 10 s.
-- **A climb with resting places.** The crown route has five ledges, and
-  each lash catch and its landing can be seen from the one before.
-  Before the mountain shrugs, dust pours off the rock, the ground note
-  drops and a callout says "Hold fast" for a full 2 s. Bracing in that
-  time always holds. A courier who misses it drops to the last ledge,
-  not to the desert floor, and loses at most 15 % of their health.
-- **A climb worth looking at.** On the crown the camera swings out from
-  the rock to show the courier, the next lip with a glint on it, and
-  Lastwater tiny below.
-- **It says what to hit.** The core that can be broken now pulses, and
-  broken ones go dark. After 20 s without a hit on it, a voice on the
-  Road Channel says where to aim.
-- **The ending comes to the courier.** The Lastwater ledger opens within
-  a minute of the Heart strike, with no walk round three people first;
-  their farewells wait in town. Beside the time, level, falls and finds,
-  it counts chapters out of ten and named hunts out of nine. It names
-  three things still undone, each with a pin on the Chart, and its main
-  button is Keep exploring.
+*Lifts:* M8 6 → 7, A2 6 → 7 (and, with fixes 1 to 3, W10 5 → 6).
 
-*Check:*
+**Build.** The run, the surf, the lash and the saddle are each good
+alone. Join them, so a player crosses the desert without stopping.
 
-- One journey in portrait touch and one in landscape, each from a new
-  game to the ledger in a single save: ordinary controls and earned gear
-  only, no staged travel, no outside healing, no edited save. Record
-  level, time and deaths at each of the ten chapters.
-- Ten crown climbs by a pilot that braces on the warning: no falls. Ten
-  that never brace: every fall ends on the last ledge.
-- Die once on the Salt Road and once in each act. Each time the courier
-  wakes at the right place with progress kept and the next aim clear.
-- After the ledger, close the game fully and Continue. The finished
-  world comes back, free to roam.
+- **The slide lasts as long as the slope.** One press holds until the
+  sand flattens, a jump or a second press; today it drops to a walk
+  after a second. It steers, it is visibly faster the steeper it gets,
+  up to about 15 m/s on the Razor, and a crest left at speed throws the
+  courier at least 12 m. Landing on a down slope goes straight back into
+  the slide.
+- **Loose sand tells the truth.** Sand too steep to climb looks
+  different: paler, and streaming. Pushing up it slows you, then turns
+  into a slide you can steer, never a snap downhill.
+- **A safe way down from every vista.** A slide face, a soft drift or a
+  lash hold sits under each view that invites a jump. The watch-post's
+  26 m drop, which cost 80 of 145 health, comes first.
+- **A camel worth calling.** The whistle brings Patience within reach in
+  about four seconds. Her easy pace on a road beats the courier's own
+  run, about 8 m/s against 6.5 (she walks at 3.3 now). The gallop stays
+  as it is.
+- **A race you can read.** In the Dry Run the rideable bank is marked
+  before the trough, early enough to take it at a gallop.
+- **A body that knows the slope.** Uphill, a short stride and a forward
+  lean; downhill, braced and leaning back; across, the lower leg long.
+  The surf crouch carries through launch and landing. On a long lash the
+  hands take the weight and a boot sets before the courier stands, with
+  no hanging pause at release. Feet stay on the sand and don't skate.
 
-**Source:**
+*Check:* from the Razor's crest through Threadneedle Arch to the Bone
+Road: run, surf, launch, land, whistle, ride. Five passes out of five
+have no stop over one second and no second press to keep the slide.
+Three laps of the Dry Run finish with no stall against a bank. The five
+highest vistas each have a way down costing at most a tenth of health.
+Stepped frames on gentle, middling and steep sand show both boots within
+a hand's width of the ground, and no standing frame in the middle of a
+slide.
 
-- Driftwood R3, P7 7, tied for best: "Bots cleared all 13 quests from
-  level 1 to the ending without an edited save, death and retry work
-  with boss checkpoints, and the ending has a proper card with Keep
-  exploring." See
-  `docs/media/features/story-the-end-card-p.jpg` in its repo.
-- Three of its traps to avoid. P7: "No single run went from start to
-  end", so one unbroken run is the check here. W5: "food is not refilled
-  for a retry, and nothing says his tentacles are the target." M11: "The
-  log after the ending does not point at any of what is left."
+**Source.** For the chain, Driftwood R3, M8 at 8, the newest of the two
+best: run, sprint, jump, glide, climb and zipline "all chain", and its
+boat comes to a whistle
+(`driftwood-clean-room/docs/media/clips/zipline.mp4`). The speed is Sky
+Reach R2's, also 8, a board at 15 to 16 m/s. For the body, Brasscap R3,
+A2 at 7, level with the catalogue's best: "the run has weight and
+changes with slope, a committed crouch carries through the roll", and
+its horse answers a whistle in about three seconds
+(`cleanroom-brasscap-r3/REVIEW.md`, A2 and M8).
 
-### 3. The answering blow
+### 4. Read it, answer it, and know who's ready for you
 
-**Lifts:** M7 6 → 7.
+*Lifts:* M7 6 → 7, M2 6 → 7 (and steadies W1).
 
-**Build:**
+**Build.** The warnings are first class and the game already limits how
+many foes strike at once. What is missing is room to read them, a reward
+for doing it, and levels that speak.
 
-The desert's fighters already name their moves before they strike. Give
-the player something great to do with that warning.
+- **Two press, the rest wait.** Count everything together: wild animals,
+  flyers, raiders, storm-born rares and a caravan's attackers. A strike
+  counts from its first windup until its blow, shot or wake has passed.
+  At most two at any moment, and one until level 3. A waiting jackal
+  circles outside its own leap, and a waiting ray banks visibly away.
+- **Timing beats mashing.** A dodge in the last moment opens the foe for
+  about two seconds, and it shows. A player who reads the warnings does
+  about twice the damage of one who only presses strike.
+- **Leaders who last.** At level, Rusk and the Cantor each take at least
+  a minute. Pressing strike and nothing else loses to both.
+- **The strong stand at gates.** The level 8 strider becomes a named old
+  beast posted beside a side road, its level showing from 40 m. You
+  choose that fight; it never comes to the main road.
+- **Marks over every giver.** A gold "!" means work for you now. A grey
+  "!" means not yet, and walking up says "Come back at level 6". A "?"
+  means come and be paid. The same marks show on the Chart, the small
+  map and the bounty board, and Imra explains them once.
+- **Fighting levels you.** From level 1 to 5 at least a third of all
+  experience comes from kills and hunts, and the end of Chapter 2 still
+  finds the player at about level 4.
 
-- **The turn.** Dodge in the last quarter second before a named move
-  lands and the sand hangs in the air for half a second. The next blow
-  is an answering blow: a bigger swing, double damage and its own sound.
-- **Three answers the desert teaches.** Step aside from a strider's
-  charge and punish the skid. Roll across a Finback's wake and strike
-  its flank. Lash Rusk out of the saddle when his charge leaves him
-  open. Each leaves the foe open for at least 2 s.
-- **Guards that break.** Every foe bigger than a skitterer has a guard,
-  shown as a thin line under its health. Answering blows and heavy
-  swings wear it down; quick swings barely mark it. When it breaks, the
-  foe reels for 3 s.
-- **A finish for each way of fighting.** Five in all: scimitar, spear,
-  daggers, maul and whip. The whip's drags the foe off its feet. Each is
-  one button on a reeling foe and lasts under 1.5 s, with the camera
-  kept clear.
-- **Two at a time, everywhere.** No more than two foes attack at once,
-  on roads, in happenings and in the Undercroft, even when a wild pack
-  wanders into an event. The rest circle at 6 m or more and visibly
-  wait. An attacker out of frame shows at the screen edge at least half
-  a second before its blow lands.
-- **Named foes need it.** Each of the nine hunts, Rusk and the Cantor
-  has at least two moves where the turn is the best answer, and lasts 90
-  to 180 s for a courier of its level.
-- **Taught once.** The last skitterer at the wreck winds up slowly with
-  a single hint. The first jackal is the test.
+*Check:* record every strike in 30 mixed fights, five of them during a
+happening and one a wild pack pulled into a rescue. No instant has more
+than two strikes under way, shots in flight included, or more than one
+below level 3. Fight Rusk and the Cantor twice at level, once reading
+and once mashing, and note time, damage and result. Walk Lastwater at
+levels 1, 5 and 10: the marks change to match.
 
-*Check:*
+**Source.** Driftwood R3, M7 at 7, level with the catalogue's best:
+"timed play did twice the damage of mashing against Rustjaw, and at most
+two foes attack at once" (`cleanroom-driftwood-r3/REVIEW.md`, M7). The
+softer start is Cratefall R3's, where the merge measured never more than
+one attacker at level 1; its warning, that a first band can lose all its
+bite, is why the cap here lifts at level 3. For the marks, Sky Reach R2,
+M2 at 7: its "!" givers "are gold or grey", where the Pine Hollow R3 and
+Brasscap R3 reviews could not confirm a grey one.
 
-- Two pilots at the same level and gear, one only swinging, one turning
-  and answering. The second does at least one and a half times the
-  damage per minute to a strider, a golem and Rusk.
-- Log attackers through ten fights in every district, a caravan rescue
-  joined by a wild pack, and a storm: never three at once.
-- At its own level, each named foe beats the swing-only pilot at least
-  half the time, and loses to the answering pilot within three tries.
-- With the sound off, and the threat starting in and out of frame, each
-  of the three answers can be read and landed.
-- All five finishes seen in portrait with the foe in view throughout.
+### 5. A quiet screen with a small round map
 
-**Source:**
+*Lifts:* U3 6 → 7, U6 6 → 7 (and helps W10 and U9).
 
-- Driftwood R3, M7 7, tied for best: "Combos, a heavy, a whirl, guard
-  breaks, perfect dodges and finishers ... Timed play did twice the
-  damage of mashing against Rustjaw, and at most two foes attack at once
-  on the default setting." Its A3 (8) adds that "the perfect dodge has
-  its own silhouette". See `docs/media/combat/telegraph-p.jpg` and
-  `rustjaw-p.jpg` in its repo.
-- Cratefall R3 (M7 7) backs the cap of two, and its W5 shows the test: a
-  careless attack-only bot "died five times in five minutes" where a
-  competent one won in 221 s.
+**Build.** At rest the phone screen is good. In a fight captions,
+tracker, event card, boss bar, warning and toast all speak at once, and
+a phone player has no small map at all.
 
-### 4. One line from crest to saddle
+- **A brass sand-glass of a map on the phone.** Round, top right, in
+  portrait and landscape, at most a quarter of the portrait width. It
+  shows roads, walls and the gaps in them, firm sand, water, buildings,
+  people, foes, the giver marks, one route line and a wedge for where
+  you face. The compass moves into its rim. In the Undercroft it shows
+  the level you are on. A tap opens the Chart.
+- **Readable on bright sand, and when it matters.** Dark lines on pale
+  ground, checked at noon on the flats. It stays up when the bow or
+  rifle is drawn. Where more than four dots would overlap it shows one
+  with a number, and the followed person or place is always drawn on
+  top.
+- **One line of purpose.** A single slot holds the job. A rescue or a
+  race takes that slot over, with its clock and its bearing, then gives
+  it back when it ends or is dismissed. Never both.
+- **Warnings go to the edge.** "A jackal gathers to leap · left" becomes
+  a mark on the left edge with the creature's sign, brighter as the
+  strike nears. Words stay as an option for players who want captions.
+- **The middle belongs to the desert.** Between 30 and 70 % of the width
+  and 22 and 75 % of the height, only prompts, damage numbers, the
+  reticle and the waypoint are drawn.
+- **Health comes and goes.** It appears with the first threat and fades
+  five seconds after the last, unless you are hurt.
+- **One toast at a time,** 2.5 seconds each. Loot joins into one line.
+  In a fight everything but danger waits until it's over.
+- **Thumbs stay put.** The controls keep their places, with at most
+  seven pads in a fight.
 
-**Lifts:** M8 6 → 7, A2 6 → 7. It also makes W10's fixes last.
+*Check:* capture every second of a rare fight in a sandstorm, a caravan
+rescue with another job tracked, the Cantor and the leg fight, in
+portrait and in landscape. No frame has more than the one slot, one
+target bar and one toast, and none has a caption in the middle. Health
+is gone from ten safe scenes out of ten. Starting outside the south
+wall, a player finds a real gate, then Nettle, from the small map alone.
 
-**Build:**
-
-Every big dune face is meant to be a slide. Make the slide last, make it
-flow into the other ways to move, and make the sand say where it is
-safe.
-
-- **A slide lasts as long as the slope does,** with no second press. It
-  starts near 8 m/s, reaches 14 on a steep face and about 20 on the
-  Razor. The stick carves left and right. Rising ground slows it gently
-  to a run.
-- **Crests launch.** Leaving a lip at speed throws the courier 15 to
-  40 m. In the air, a one-second prompt offers what is in reach: crack
-  the lash at a rock lip, or whistle. Whistle, and Patience gallops in
-  beside the landing so the courier drops into the saddle already
-  moving.
-- **Four marked lines,** each at least 12 s long, flagged with striped
-  poles at the crest and ending on a road: the Razor through
-  Threadneedle Arch, the watch-post chute, one in Wormgrave and one on
-  the dunes below the mountain. Each keeps a best time.
-- **The sand tells the truth.** Firm sand is pale, with ruts and stakes.
-  Loose sand is darker and visibly streaming. No marked way climbs loose
-  sand.
-- **The Dry Run reads at speed.** The next two gates are always in view,
-  and its line stays on firm sand.
-- **The camel earns its keep.** With the stick held full on a road, its
-  ordinary pace is at least a courier's run (about 6.5 m/s), and its
-  gallop is about twice that.
-- **Feet belong to the ground.** Boots tilt and plant on slopes. The
-  body leans into a climb and digs its heels in on the way down. A full
-  run takes two dusty steps to stop. There are three landings: light,
-  deep and rolling, and letting go of the lash swings straight into one
-  of them.
-
-*Check:*
-
-- From the Razor's crest: slide, launch, whistle, saddle and gallop to
-  the Bone Road without dropping below 6 m/s, five times out of five.
-- Ride each of the four lines ten times using only the stick. At least
-  nine reach the road, and none ends in a hollow the courier can't
-  leave.
-- Walk every marked way in both directions. The courier is never slid
-  backward and never held in place for more than 1 s.
-- Run a camel round the Dry Run at racing pace: every gate passed with
-  no stop against a slope.
-- Side-on captures of standing, climbing, descending and stopping on a
-  steep bank, and of the first Farseer lash landing, show no boot
-  floating or sunk by more than a few centimetres, and no skating.
-
-**Source:**
-
-- Driftwood R3, M8 8, tied for best: "Running, sprint, double jump,
-  glide, climbing, swimming, grapple and ziplines all chain", with a
-  boat that "comes to a whistle". Its A2 (7) gives the feet: moves that
-  "flow without popping in stepped frames, with dust at the feet", and
-  poses of their own for each ride. See `docs/media/clips/zipline.mp4`
-  in its repo.
-- The catch in mid-air is Sky Reach R2's (M8 8): "the dive at 42 m/s
-  with a 'Catch' prompt and the catch after a drop". See
-  `docs/media/clips/dive-and-catch.mp4` in its repo.
-- The honest sand is the outside bar for W10 ("no snag on a waymarked
-  route"); no zone passes 6 there, and Driftwood R3 is at 5.
-
-### 5. The wayfinder's glass
-
-**Lifts:** M2 6 → 7, U6 6 → 7, U3 6 → 7. With fix 6, W11 7 → 8.
-
-**Build:**
-
-Give the phone a small round glass to read the ground by, let it carry
-who has work for you, and clear the rest of the screen.
-
-- **The glass.** A round brass-rimmed map in the top right, about 92 px
-  across in portrait and 84 in landscape. It takes the place of the
-  phone's compass strip. It draws roads, walls with their real openings,
-  wells, people, the next turn, and foes that have noticed you. A small
-  tick shows when a mark is above or below. A tap opens the Chart. Under
-  the ground it becomes the Undercroft's plan.
-- **A storm clock on its rim.** An arc of sand fills as the next
-  sandstorm nears, and a small sun or moon shows the hour, so a glance
-  says whether to set out.
-- **Work marked by level.** Over people's heads, on the glass and on the
-  Chart alike: a yellow "!" for a job you can take now, a grey "!" with
-  the level it needs for one you can't yet, and a "?" when a reward is
-  waiting. The Journal and bounty notices show each job's level in the
-  same five danger colours as foes, and one hint explains the colours
-  the first time a red one shows.
-- **Early levels come from fighting.** Up to level 4, at least half of
-  all experience is from foes.
-- **A quiet screen.** At rest: the menu, the glass, one quest line and
-  the thumb buttons. Health leaves 5 s after it is full and the fight is
-  over. In a fight the quest line shrinks to its icon, and only one
-  sound caption shows at a time, at the edge the threat comes from. A
-  happening takes over the quest line and the glass's next turn, then
-  hands them back. One short message shows at a time, for 2.5 s; the
-  rest go to the log.
-
-*Check:*
-
-- In portrait and landscape, a new player reaches Lastwater's gate,
-  Brask, Nettle and Hask using only the glass, without opening the
-  Chart.
-- At level 2, at least two yellow marks and two grey ones are visible
-  from a walk round Lastwater. A grey one turns yellow at the level it
-  named, over the giver's head and on the Chart.
-- Record a jackal fight, the caravan rescue, a storm and the Cantor. The
-  middle of the screen (30 to 70 % across, 22 to 75 % down) holds only
-  prompts, damage numbers, the crosshair and the way marker. There are
-  never two messages at once.
-- Stand in Lastwater at full health for 10 s: no health bar.
-- The thumb buttons are in exactly the same places as before, and
-  nothing overlaps the glass.
-- From a new game to level 4, total the experience by source: foes give
-  at least half.
-
-**Source:**
-
-- U6: Driftwood R3, 7, tied for best: "Drawn like a sea chart, round on
-  phone and square on desktop, with the tide clock built in. Quest,
-  event, vendor and fire marks are clear." It "does not show that a
-  target is above you", hence the tick. See
-  `docs/media/hud/exploring-p.jpg` in its repo.
-- M2: Sky Reach R2, 7: its "'!' givers are gold or grey". Brasscap R2,
-  also 7, adds "?" turn-ins on both maps and a journal that "lists side
-  jobs by level", but no grey "!" was seen there. Driftwood R3 also has
-  7, but its notes say "a giver's level is not obvious".
-- U3: Mossgate R3, 7, the only zone at 7 (Driftwood R3 is at 6): "HP and
-  the large tracker fade in quiet legs and HP comes up in combat; an
-  event can take over the next-step slot." Compare its
-  `docs/media/hud/exploring-p.jpg` and `fight-p.jpg`.
+**Source.** Mossgate R3, U3 at 7 and the only zone there: at rest just
+the menu, tracker, small map and thumbs, health only in combat, and "an
+event can take over the next-step slot"
+(`mossgate-clean-room/docs/media/hud/exploring-p.jpg`, `fight-p.jpg`).
+The map is Pine Hollow R3's, U6 at 7, level with the best: roads, water,
+buildings, people, enemies, a facing wedge and the guide line, and a
+side view inside. The size, crowd, contrast and stay-up rules answer
+what the reviews held against the two newest maps: Pine Hollow's takes
+two fifths of the portrait width and knots up in town; Brasscap's is
+brown on brown and leaves the screen when a gun is drawn.
 
 ## Projected scores
 
-Recomputed for these ten fixes and five borrows, not averaged from the
-drafts. Each category is the mean of its scored criteria.
+| Category | Now  | After | What changes                             |
+|----------|-----:|------:|------------------------------------------|
+| P        | 6.50 |  6.83 | P4 5 → 6, P7 6 → 7                       |
+| M        | 7.00 |  7.25 | M2 6 → 7, M7 6 → 7, M8 6 → 7             |
+| U        | 7.20 |  7.40 | U3 6 → 7, U6 6 → 7                       |
+| A        | 7.25 |  7.38 | A2 6 → 7                                 |
+| G        | 7.33 |  7.50 | G4 6 → 7                                 |
+| W        | 7.33 |  7.42 | W10 5 → 6                                |
+| Overall  | 7.10 |  7.30 |                                          |
 
-| Category | Now  | After | What moves                             |
-|----------|-----:|------:|----------------------------------------|
-| G        | 7.33 |  7.50 | G4 6 → 7                               |
-| W        | 7.33 |  7.50 | W10 5 → 6, W11 7 → 8                   |
-| M        | 7.00 |  7.25 | M2 6 → 7, M7 6 → 7, M8 6 → 7           |
-| A        | 7.25 |  7.38 | A2 6 → 7                               |
-| U        | 7.20 |  7.40 | U3 6 → 7, U6 6 → 7                     |
-| P        | 6.50 |  7.00 | P4 5 → 7, P7 6 → 7                     |
-| Overall  | 7.10 |  7.34 | Every category at 7 or more            |
-
-| Id  | Change | Comes from                                          |
-|-----|--------|-----------------------------------------------------|
-| G4  | 6 → 7  | Fix 4, borrow 1                                     |
-| W10 | 5 → 6  | Fixes 1, 2 and 7; borrow 4 keeps it there           |
-| W11 | 7 → 8  | Fix 6, and borrow 5's takeover of the quest line    |
-| M2  | 6 → 7  | Borrow 5                                            |
-| M7  | 6 → 7  | Fix 5, borrow 3                                     |
-| M8  | 6 → 7  | Fixes 1 and 7, borrow 4                             |
-| A2  | 6 → 7  | Borrow 4                                            |
-| U3  | 6 → 7  | Borrow 5                                            |
-| U6  | 6 → 7  | Borrow 5                                            |
-| P4  | 5 → 7  | Fixes 1, 3, 4 and 7 give one; borrow 1 the other    |
-| P7  | 6 → 7  | Fix 3, borrow 2                                     |
-
-**Where this could miss.** P lands on 7.00 with nothing to spare, and it
-rests on P4, which no zone has taken past 6. If P4 stops at 6, P is 6.83
-and the overall 7.31. W10 is held at 6 for the same reason: both drafts
-said 7, but no zone passes 6 and a full rebuild elsewhere still scored
-5. The likeliest spare point is P5: the fixes remove every near-lock the
-review names, but it isn't counted. U4 and P6 stay `?` until Jake plays
-on a phone.
+Polish stops just short of 7. P4 and W10 are held at 6 because no zone
+has passed that. P7 is held at 7 because the room's own test players
+have twice stopped in the finale; if both unaided runs land as written,
+8 is earned, polish reaches 7.00 and the overall 7.32. The other fixes
+mend rows already at 7 or 8 (W1, W11, M3, M4, U9, U11, P5) and raise
+none. U4 and P6 stay out of the sums until Jake plays on a phone.
 
 ## Not this round
 
-- **Bare faces:** the Undercroft walls, the glass trees, the perimeter
-  plaster and the gate pillars need new surfaces; borrow 1 only dresses
-  around them (G2, P1, P2, P3 are at 7).
-- **Finds nobody notices:** one new run found no cache and saw no hint
-  of one; rumours that name a real place would help (W8, 7).
-- **Quiet company:** the Road Channel is slow and its replies are few,
-  and nothing shows other players' traces (M1, 7).
-- **Town errands:** chapter 2 crosses Lastwater several times (W3, 8).
-- **Pack details:** one dagger icon for every blade, the comparison
-  below the fold in portrait, an empty model frame while it loads (U8,
-  7).
-- **Crude warnings on the ground:** the big orange wedge and plain red
-  shapes deserve better drawing (G6, 7).
-- **People:** the townsfolk share one body and repeat simple idles (A6
-  and A7, 7).
-- **Money:** a long use for marks late in the game, and the room's own
-  open economy check (M5, 7).
-- **Earned coverage:** wins, losses and hand-ins for all nine hunts and
-  three contracts, beyond the balance work in borrow 3 (W6, 7).
-- **Chime order** has no hint in the world before the first failure (W7,
-  8).
-- **Phone load and memory:** the 5.3 MB main download, the cold start
-  and 20 minutes of play need timing on a phone. Memory reached 1.46 GB
-  once, after a long session of debug jumps (P5, P6).
-- **Sound** is unheard until Jake listens (M10, 7).
+- The open erg between sites is thin, and the Undercroft walls, glass
+  trees and road gates are plainer than the rest (G2, P2, P3).
+- Jackals and striders are simpler than the other creatures, and
+  townsfolk share one body (A4, A6).
+- Caches aren't hinted: one of two players found none in 15 minutes (W8,
+  already 7).
+- Every blade has the same dagger icon in the Pack, and the comparison
+  falls below the fold in portrait (U8, already 7).
+- Chapter 2 crosses the same town several times (W3, already 8).
+- No long sink for marks was seen, and the economy check is open (M5).
+- No trace of other players: ghosts, notes or shared times (M1).
+- The orange wedge and red ground shapes for danger are crude (G6).
+- The large first download and its cost on a phone (P6) need a device.
 
 ## Where the drafts differed
 
-**Fixes.** The drafts agreed on nearly all of them. Opus listed twelve
-and Codex ten; joined, they make ten. The review supports every item, so
-none was dropped.
+The two agreed on nine of the ten fixes and on the shape of all five
+borrows. What differed, and what was kept:
 
-- **Joined.** Opus's separate items for the south wall gap and the
-  overlapping warden went into fixes 2 and 4, where Codex had them.
-- **Camel's rump view:** Codex only, as a fix. Kept in fix 4; the review
-  names it under G4 and A8.
-- **Loose banks:** Codex had the sideways escape as a fix, Opus put it
-  in a borrow. Kept as fix 7 beside the watch-post drop, because the
-  review calls these banks near soft locks.
-- **The slide that stops and the Dry Run's line:** Codex had them as
-  fixes. Moved to borrow 4, which rebuilds the slide anyway; the review
-  ranks them as gaps and doesn't list them under fix first.
-- **All four roads both ways:** Codex's check, kept in borrow 4.
-
-**Borrows.** Both drafts chose P7, M7, and M8 with A2.
-
-- **The desert gives way (P4, G4): Opus only. Kept, and ranked first.**
-  P4 is the lowest score in the weakest category. Codex counted on fixes
-  alone to lift it by two points, which no zone's record supports. Cut
-  from eight kinds and 120 props to six and 80, since the phone's frame
-  rate and memory are unmeasured.
-- **Givers and glass:** Codex had two borrows (M2 from Brasscap R2, U3
-  and U6 from Mossgate R3) and Opus one. Kept as one, which made room
-  for P4. The round glass with a clock on its rim is Driftwood's shape;
-  the grey "!" is Sky Reach's, because Brasscap's review saw none; the
-  quiet screen is Mossgate's, in both drafts.
-- **The mountain:** Opus's acts, ledges and called shrug, with Codex's
-  full close and Continue, its visible next catch and its Salt Road
-  death check.
-- **The answering blow:** Opus's turn, guards and finishes, with Codex's
-  three named answers, half-second edge warning and sound-off check. The
-  damage target is one and a half times, Codex's floor, not Opus's 1.8.
-- **Crest to saddle:** Opus's text, with Codex's Farseer landing check.
-  Codex asked for a gallop 20 % faster than a sprint; Opus's target,
-  about twice a run, is kept.
-
-**Scores.** Opus projected 7.35 and Codex 7.34. This merge counts W10 at
-6, not 7, and keeps Opus's W11 at 8: the review's two complaints there,
-the silent failure and the compass that doesn't follow an event, are
-both fixed.
+- **Fixes.** Codex listed the close camera as a fix and Opus only as a
+  borrow; it is in the review's own fix-first list, so it is fix 6, and
+  borrow 2 goes further. Opus split the route mark, Old Clatter and the
+  south wall gap in three, Codex joined them; they are now two, the mark
+  and the loose banks. Codex's slide, Dry Run and watch-post fix moved
+  to borrow 3: the review calls them weak, not broken. Every item kept
+  is in the review; none was dropped as unsupported.
+- **The camera borrow.** Codex led with sightlines along the road, Opus
+  with the lens. Both are in borrow 2, lens first, since P4 and G4 turn
+  on it. Codex's rope along Old Clatter's drop was left out: fix 3 moves
+  the route instead.
+- **P4 and W10.** Codex projected 7 for both, Opus 6. Kept 6: no zone
+  has passed it.
+- **P7.** Opus projected 8, Codex 7. Kept 7, with the case for 8 stated.
+- **What the room already has.** Opus asked for a finale that keeps
+  broken cores and for a cap of two strikes; the room's build has both.
+  So borrow 1 keeps the first and adds a quick way back, and borrow 4
+  puts its weight on waiting foes, one count for everything and a paid
+  dodge.
+- **Marks and levels (M2).** Opus had them, Codex deferred them. Kept:
+  the review names the missing marks and MMO is the second-weakest
+  category. The share of experience from fighting came down from half to
+  a third, because the zones at 7 lean on hand-ins too and half could
+  force grinding.
+- **Elites.** Opus wanted longer fights with all nine hunts, Codex none.
+  Kept for Rusk and the Cantor, the two the review saw die fast.
+- **Movement.** Opus borrowed from the two zones at 8, Codex from
+  Brasscap. Both kept: the chain from the first, the body from the
+  second. Opus's catch in mid-fall, pennant course with a best time and
+  faster gallop were cut; the review likes the gallop, and the Dry Run
+  is already the race.
+- **The ending.** Opus's list of what is still out there was cut: the
+  review saw the ending and free roam work.
+- **Small map.** Opus's crowd rule and Codex's fixed thumbs were both
+  kept. The contrast and stay-up rules are the merger's, from the
+  Brasscap R3 review.
 
 ```json
 {"room": "Signal Dunes", "slug": "signal-dunes", "author": "merged",
  "review_sha": "2cbb10ae537464a17e0d3399ecfb03529de80792",
- "fix_first": [
-  "Camel sticks on Lastwater's walls and pots",
-  "Way marker flips and leads the wrong way",
-  "Crown climb throws the climber off and hides its prompt",
-  "Camera buries itself and bodies overlap",
-  "First road kills new couriers",
-  "Failed caravan vanishes with no result",
-  "Loose banks trap the courier and the watch-post drop maims",
-  "Talk prompt hidden, wrong service opens, givers behind walls",
-  "First lash lesson grabs a cliff ledge",
-  "Touch players get mouse-button hints"],
+ "fix_first": ["Camel sticks in Lastwater",
+               "Route mark changes its mind",
+               "Loose banks trap you",
+               "Crown prompt hides and the climb throws you",
+               "First road kills new players",
+               "Lens goes inside things",
+               "Lost caravan vanishes",
+               "Lash lesson catches the wrong ledge",
+               "Talk prompt is fussy",
+               "Mouse words on a phone"],
  "borrows": [
-  {"title": "The desert gives way", "criteria": ["P4", "G4"],
-   "source": "outside (Breath of the Wild), Cratefall R3 for props, Driftwood R3 for G4"},
-  {"title": "The mountain, felled without help", "criteria": ["P7"],
-   "source": "Driftwood R3"},
-  {"title": "The answering blow", "criteria": ["M7"],
-   "source": "Driftwood R3"},
-  {"title": "One line from crest to saddle", "criteria": ["M8", "A2"],
-   "source": "Driftwood R3 and Sky Reach R2"},
-  {"title": "The wayfinder's glass",
-   "criteria": ["M2", "U6", "U3", "W11"],
-   "source": "Driftwood R3, Sky Reach R2 and Mossgate R3"}],
- "projected": {"G": 7.5, "W": 7.5, "M": 7.25, "A": 7.38, "U": 7.4,
-               "P": 7.0}}
+  {"title": "One unaided road, from the wreck to the credits",
+   "criteria": ["P7"], "source": "Pine Hollow R3"},
+  {"title": "A lens that stays out of the rock, in a world that gives way",
+   "criteria": ["P4", "G4"], "source": "outside, Driftwood R3"},
+  {"title": "Sand that carries you",
+   "criteria": ["M8", "A2", "W10"],
+   "source": "Driftwood R3, Sky Reach R2, Brasscap R3"},
+  {"title": "Read it, answer it, and know who's ready for you",
+   "criteria": ["M7", "M2"],
+   "source": "Driftwood R3, Cratefall R3, Sky Reach R2"},
+  {"title": "A quiet screen with a small round map",
+   "criteria": ["U3", "U6"], "source": "Mossgate R3, Pine Hollow R3"}],
+ "projected": {"G": 7.5, "W": 7.42, "M": 7.25, "A": 7.38, "U": 7.4,
+               "P": 6.83}}
 ```

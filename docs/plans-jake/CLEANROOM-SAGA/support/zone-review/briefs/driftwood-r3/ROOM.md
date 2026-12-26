@@ -1,58 +1,57 @@
 # Round 3: Driftwood Isle
 
-Driftwood scores 7.56/10 (evidence: `docs/REVIEW-R3.md`); aim for 8.
-Weakest: Polished 6.5, UI 7.3. Keep the story, ink style and held-up
-sea. No borrow may raise peak phone memory.
+Score 7.56 (evidence in `docs/REVIEW-R3.md`). Aim: the rows below 8,
+polish (6.50) and UI (7.30) first. Keep the look, tide, Dry Deep, story
+and cast.
 
 ## Fix first (confirm each is still broken)
 
-1. iPhone crash (fix landed, unproven): 30 minutes on a real one, no reload.
-2. Marker flips at lookout, lighthouse, risers: never swaps back.
-3. Marker through Koa's hut, Stiltwick, Maw's wall: no 3 s stops.
-4. Port Barnacle: boat berths outside the wall; board in 20 s.
-5. Camera inside bosses: zero frames.
-6. Old Hunger's flood: name the target; retries lend three meals.
-7. Boarding the Gull: hits 0.6 s apart.
-8. Tide clock stuck at 0:16: reaches zero, Rustjaw beatable.
-9. Bosses cancel happenings: resume them after.
-10. Boss text: no portrait overlaps.
-11. Beacon's hard edge, old loading art: match the game.
-12. Bare cliff, lookout underside, seabed: full turns at 2 m hold.
-13. Camp hut wedge: out in 2 s.
-14. Levels: explain colours; never over two ahead.
-15. Race arrow, sell row, post-ending log, right-click, Whale Song's
-    missing whale: each works.
-16. One unedited run, storm to end card, on phone.
+1. iPhone refreshes: 45 minutes on a real iPhone 13, no reload.
+   Meanwhile, carry on.
+2. Lookout and lighthouse marks flip: following them climbs both.
+3. Marks through walls (Koa's hut, Stiltwick, Maw's keep), stale riser
+   text: never pinned over 2 s.
+4. Port Barnacle whistle: aboard in 20 s, no jump, either tide; the mark
+   leads out.
+5. Lens inside Old Hunger, Scuttle, Rustjaw, Cindermaw, Pearl Warden:
+   never.
+6. Old Hunger's flood: say "break the tentacles"; retries start with two
+   meals; tips name the killer.
+7. Tide clock sticks at 0:16: never frozen.
+8. Old loading picture, hard-edged beacon, echo title over its bar:
+   gone.
+9. Bosses wipe raids; camp hut wedge; first right-click doesn't aim;
+   dead sell rows; no buy quantity: fixed.
+10. One unbroken run, level 1 to end card, shipping build, phone-shaped.
 
 ## Borrow
 
-**1. A camera per boss.** Kit and the striking limb stay framed; sails
-fade to outline; bodies never overlap; a dozen props move. Done: 95% of
-wind-ups framed.
+Phone: no place over 683,000 triangles; thumb buttons never move.
 
-**2. A marker to trust.** Named legs, each ending somewhere visible;
-up/down ticks. Done: a marker-only walker finishes all thirteen quests'
-journeys, never stopping over 5 s.
-
-**3. One voice at a time.** One next-step line, taken over by happening,
-then boss; one 2.5 s notice. Done: twelve moments, both orientations, no
-stacking.
-
-**4. Ring Halo Atoll's bell.** Six waves on shrinking sand, three
-levels, the last endless; three boards, three jobs each dawn; Brakka
-tempers weapons in five steps, 9,000 sand dollars. Done: first
-trial 4-6 minutes; six of nine jobs aren't plain kills.
-
-**5. A port that keeps hours.** Fourteen people work three stops daily;
-a slate reports happenings' ends; twelve true rumours; existing
-finds moved beside the story's path. Done: three working, two walking at
-any hour; ten finds within 20 m.
+1. **Every fight stays in the picture.** A camera arm that shortens
+   before walls, a lens per boss, two attackers at most, forty loose
+   props that tumble. Done: Kit visible in 97% of frames across nine
+   fights, every hit warned 0.5 s ahead.
+2. **A mark you can walk to.** Always the next reachable step, tide
+   included; painted shells, buoys and bubbles; a side-view minimap on
+   climbs. Done: a bot following only the mark finishes 13 quests.
+3. **One line at a time.** Boss rule, happening, race or quest share one
+   slot; one 2.5 s toast; quiet at rest; typed desktop chat. Done: 12
+   moments, three layouts, nothing overlaps.
+4. **The Bilge Cup.** A dock pit by the Keel: five waves, rising water,
+   levels 6, 12, 20, medals. Three daily jobs with rules. 10,000 dollars
+   of visible wants: outfits, boat looks, camp. Done: 5,700 buys about
+   half.
+5. **The port at work.** Net mender to porter to crane, a lamplighter at
+   dusk, raid reactions, sixteen sailors, twelve rumours without pins.
+   Done: three jobs seen any daytime minute; a story-only run ends
+   with six finds.
 
 ## Not this round
 
-New islands, quests, bosses, outfits; typed chat.
+Slope footwork, bare close-up ground, empty seabed, sound mix.
 
 ## Projected
 
-Graphics 8.3, World 8.2, MMO 8.0, Animated 8.0, UI 7.8, Polished 7.5;
-overall 7.97. Past 8: places survive a close turn, nothing clips.
+Graphics 8.33, world 8.08, MMO 7.92, animation 8.00, UI 7.80, polish
+7.50. Overall 7.94.
