@@ -45,3 +45,7 @@ those now say what to finish. The mergers were stricter than the writers on
 polish, since no room has got physics past 6. The weekly limit stopped the
 last two merges and the media shoot for an hour; all three picked up from
 their files on disk.
+
+Sky Reach and Nalati landed last, both trimmed to the 400-word limit. Nalati
+is the one room whose brief does not promise 7: its merger would not count
+on doing better than any room has yet.
