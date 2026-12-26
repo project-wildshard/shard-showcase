@@ -49,3 +49,12 @@ their files on disk.
 Sky Reach and Nalati landed last, both trimmed to the 400-word limit. Nalati
 is the one room whose brief does not promise 7: its merger would not count
 on doing better than any room has yet.
+
+## The media, and the end of A77
+
+The library is all V3.1 now and live on the site. The trailer kept its shots,
+order and music; only the game under them is new. 54 captions own up to a weak
+shot, and the shoot found faults the review had only half seen: a rock hanging
+over the Stillwater dock, and subtitles running into the aim button in
+portrait. Nobody has listened to the trailer yet. Its frames stay in the room's
+`tmp/media-v31/frames` until Jake has watched it.
