@@ -1,11 +1,10 @@
 TAKES = {
-    'pine-hollow': '''**The clean room wins overall, 6.42 to 4.59, now by the widest margin
-of the four pairs.** After its V2 build (round 2) the clean room leads
-on 47 criteria, with banded levels, a camera that goes to the sights,
-and happenings with heralds and fail branches. The engine zone keeps
+    'pine-hollow': '''**The clean room wins overall, 6.94 to 4.59.** After its V3.1 build
+(round 3) the clean room leads on 49 criteria. The engine zone keeps
 one row: its NPC models (A6), Brandt and Hale, beat the clean room's
-look-alike humans. The clean room's weak spots are still animation
-(5.9) and polish (5.5).''',
+people, whose faces are still its weakest art. Three rows are level:
+audio coverage (M10), a quiet HUD (U3) and the desktop HUD (U5). The
+clean room's weak spots are animation and UI, both 6.5.''',
     'driftwood': '''**The clean room wins overall, 7.56 to 5.24, and leads on 51
 criteria to the engine zone's none.** After its V3 build (round 3) the
 clean room leads by a point or more almost everywhere; levels,
@@ -30,35 +29,32 @@ HUD is quieter (U3). The clean room's brief should borrow that light.''',
 }
 
 CAT_NOTES = {
-    'G': '''Graphics is the strongest category: every clean room is at 6.0 or
-more, and Mossgate R2 and Cratefall R3 (both 7.2) and Brasscap R2 (7.0)
-clear 7. Mossgate and Cratefall share the best look (G1, 8).
-Composition from the road (G4) is still the weak row: no zone reaches
-7 (best 6), because the rebuilt rooms put the camera inside the
-scenery and show seams up close.''',
-    'W': '''Content is plentiful: Cratefall R3 and Brasscap R2 (7.4), Mossgate R2
-(7.3), Nalati (7.1) and Pine Hollow R2 (7.0) clear 7. Density (W9)
-reaches 8 in Mossgate; built well (W10: paths, edges, snags) still
-tops out under 7, and both new round-2 reviews name a traversal trap.''',
-    'M': '''Mossgate R2 (7.3) and Cratefall R3 (7.2) clear 7; Pine Hollow R2
-(6.9) and Brasscap R2 (6.8) are close. Feeling alive (M1) now reaches 7
-in Cratefall, Mossgate and Pine Hollow. Fair fights (M7) reach 7 only
-in Cratefall R3: both new round-2 reviews put packs past the
-two-attacker rule at the top of their gaps.''',
-    'A': '''No zone reaches 7; Mossgate R2 is closest at 6.9, then Cratefall R3 at
-6.8. Enemy models (A4) reach 8 in Cratefall and Mossgate, and Mossgate
-alone reaches 8 on mounts and creatures (A8). NPC animation (A7) is
-still the weakest row in the rubric (best 6). Pine Hollow's clean room
-rose from 4.2 to 5.9 but its look-alike humans stay the low point.''',
-    'U': '''Mossgate R2 and Cratefall R3 clear 7 (7.1); Brasscap R2 follows at
-6.7, Pine Hollow R2 at 6.4, and the rest sit under 6. Mossgate alone
-reaches 8 on the minimap and the maps (U6, U7). Loading screens (U2)
-reach 8 only in Cratefall and Mossgate, and a HUD that is never quiet
-(U3: best 6) still pulls every room down.''',
-    'P': '''No zone reaches 7; Mossgate R2 leads at 6.7, then Cratefall R3 at 6.5.
-Mossgate is the first room at 7 or more on no placeholder (P1, 8) and
-no slop (P2, 7). Physics and camera collision (P4, best 6) are the
-common fault, and frame rate (P6) waits on a real phone.''',
+    'G': '''Graphics is the strongest category. Driftwood R3 leads at 8.2, and
+Brasscap R3, Signal Dunes R2 and Pine Hollow R3 follow at 7.3; only
+Nalati is under 7. Composition from the road (G4) is still the weak
+row: only Driftwood reaches 7, because the camera ends up inside the
+scenery and shows seams up close.''',
+    'W': '''Content is plentiful: every room is over 7, with Driftwood R3 and
+Brasscap R3 level at 7.8, then Cratefall R3 and Pine Hollow R3 at 7.4.
+Density (W9) reaches 8 in Driftwood and Brasscap. Built well (W10:
+paths, edges, snags) still tops out at 6 everywhere.''',
+    'M': '''Driftwood R3 (7.7), Brasscap R3 (7.4) and Pine Hollow R3 (7.2) lead,
+and Mossgate, Cratefall and Signal Dunes reach 7. Fair fights (M7)
+reach 7 in Driftwood, Brasscap, Cratefall and Pine Hollow, and no
+higher; feeling alive (M1) also stops at 7.''',
+    'A': '''Driftwood R3 leads at 7.9, then Brasscap R3 (7.4) and Signal Dunes
+R2 (7.2). Its people are the best by two points (A6, 9), while Pine
+Hollow's are the weakest (5). NPC animation (A7) reaches 7 in four
+rooms and 8 in none. Mounts and creatures (A8) reach 8 in Driftwood,
+Signal Dunes, Sky Reach and Nalati.''',
+    'U': '''Driftwood R3 (7.3), Signal Dunes R2 and Mossgate R3 (7.2) and
+Cratefall R3 (7.1) clear 7. A quiet HUD (U3) reaches 7 only in
+Mossgate. Pine Hollow R3 (6.5) drops on chat that opens over the
+controls (U10, 5), its desktop HUD (U5, 5) and noise (U3, 5).''',
+    'P': '''No zone reaches 7. Pine Hollow R3 is closest at 6.7 and has the best
+start-to-ending proof (P7, 8); Driftwood, Brasscap, Cratefall and
+Signal Dunes sit at 6.5. Physics and camera collision (P4, best 6) are
+the common fault, and frame rate (P6) waits on a real phone.''',
 }
 
 OUTSIDE = {

@@ -22,6 +22,7 @@
    "Brasscap R3",
    "Cratefall R3",
    "Driftwood R3 (clean room)",
+   "Pine Hollow R3 (clean room)",
    "Signal Dunes R2"
   ],
   "max": 8,
@@ -108,6 +109,7 @@
    "Driftwood R3 (clean room)",
    "Mossgate R3",
    "Nalati R2 (clean room)",
+   "Pine Hollow R3 (clean room)",
    "Signal Dunes R2",
    "Sky Reach R2"
   ],
@@ -132,6 +134,7 @@
    "Driftwood R3 (clean room)",
    "Nalati R2 (clean room)",
    "Nine Dragon (clean room)",
+   "Pine Hollow R3 (clean room)",
    "Signal Dunes R2",
    "Sky Reach R2",
    "Driftwood (engine)"
@@ -143,9 +146,16 @@
  },
  "W8": {
   "best": [
-   "Pine Hollow R2 (clean room)"
+   "Cratefall R3",
+   "Driftwood R3 (clean room)",
+   "Mossgate R3",
+   "Nalati R2 (clean room)",
+   "Pine Hollow R3 (clean room)",
+   "Signal Dunes R2",
+   "Sky Reach R2",
+   "Driftwood (engine)"
   ],
-  "max": 8,
+  "max": 7,
   "nobody": false,
   "outside": "",
   "engine": ""
@@ -164,7 +174,8 @@
   "best": [
    "Brasscap R3",
    "Cratefall R3",
-   "Nalati R2 (clean room)"
+   "Nalati R2 (clean room)",
+   "Pine Hollow R3 (clean room)"
   ],
   "max": 6,
   "nobody": true,
@@ -176,7 +187,7 @@
    "Brasscap R3",
    "Cratefall R3",
    "Driftwood R3 (clean room)",
-   "Pine Hollow R2 (clean room)"
+   "Pine Hollow R3 (clean room)"
   ],
   "max": 8,
   "nobody": false,
@@ -199,7 +210,7 @@
    "Cratefall R3",
    "Driftwood R3 (clean room)",
    "Mossgate R3",
-   "Pine Hollow R2 (clean room)",
+   "Pine Hollow R3 (clean room)",
    "Signal Dunes R2"
   ],
   "max": 7,
@@ -213,7 +224,7 @@
    "Cratefall R3",
    "Driftwood R3 (clean room)",
    "Nine Dragon (clean room)",
-   "Pine Hollow R2 (clean room)",
+   "Pine Hollow R3 (clean room)",
    "Sky Reach R2"
   ],
   "max": 7,
@@ -227,7 +238,7 @@
    "Cratefall R3",
    "Driftwood R3 (clean room)",
    "Mossgate R3",
-   "Pine Hollow R2 (clean room)",
+   "Pine Hollow R3 (clean room)",
    "Signal Dunes R2",
    "Sky Reach R2"
   ],
@@ -270,7 +281,8 @@
   "best": [
    "Brasscap R3",
    "Cratefall R3",
-   "Driftwood R3 (clean room)"
+   "Driftwood R3 (clean room)",
+   "Pine Hollow R3 (clean room)"
   ],
   "max": 7,
   "nobody": false,
@@ -292,7 +304,7 @@
    "Brasscap R3",
    "Driftwood R3 (clean room)",
    "Mossgate R3",
-   "Pine Hollow R2 (clean room)",
+   "Pine Hollow R3 (clean room)",
    "Signal Dunes R2"
   ],
   "max": 8,
@@ -304,8 +316,7 @@
   "best": [
    "Brasscap R3",
    "Cratefall R3",
-   "Driftwood R3 (clean room)",
-   "Pine Hollow R2 (clean room)"
+   "Driftwood R3 (clean room)"
   ],
   "max": 8,
   "nobody": false,
@@ -326,7 +337,8 @@
   "best": [
    "Brasscap R3",
    "Driftwood R3 (clean room)",
-   "Mossgate R3"
+   "Mossgate R3",
+   "Pine Hollow R3 (clean room)"
   ],
   "max": 8,
   "nobody": false,
@@ -477,7 +489,7 @@
    "Driftwood R3 (clean room)",
    "Mossgate R3",
    "Nine Dragon (clean room)",
-   "Pine Hollow R2 (clean room)",
+   "Pine Hollow R3 (clean room)",
    "Sky Reach R2",
    "Driftwood (engine)"
   ],
@@ -513,7 +525,7 @@
    "Brasscap R3",
    "Mossgate R3",
    "Nine Dragon (clean room)",
-   "Pine Hollow R2 (clean room)",
+   "Pine Hollow R3 (clean room)",
    "Signal Dunes R2",
    "Sky Reach R2"
   ],
@@ -541,6 +553,7 @@
    "Cratefall R3",
    "Driftwood R3 (clean room)",
    "Mossgate R3",
+   "Pine Hollow R3 (clean room)",
    "Signal Dunes R2"
   ],
   "max": 7,
@@ -583,7 +596,8 @@
   "best": [
    "Brasscap R3",
    "Cratefall R3",
-   "Driftwood R3 (clean room)"
+   "Driftwood R3 (clean room)",
+   "Pine Hollow R3 (clean room)"
   ],
   "max": 6,
   "nobody": true,
@@ -594,6 +608,7 @@
   "best": [
    "Brasscap R3",
    "Cratefall R3",
+   "Pine Hollow R3 (clean room)",
    "Signal Dunes R2"
   ],
   "max": 7,
@@ -610,15 +625,9 @@
  },
  "P7": {
   "best": [
-   "Brasscap R3",
-   "Cratefall R3",
-   "Driftwood R3 (clean room)",
-   "Nalati R2 (clean room)",
-   "Nine Dragon (clean room)",
-   "Pine Hollow R2 (clean room)",
-   "Sky Reach R2"
+   "Pine Hollow R3 (clean room)"
   ],
-  "max": 7,
+  "max": 8,
   "nobody": false,
   "outside": "",
   "engine": ""

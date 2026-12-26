@@ -146,7 +146,7 @@ L = ['# The strengths catalogue', '', HEAD.rstrip(), '',
 for z in order:
     c = cat_scores(z)
     L.append(f"| {label(z['folder']):27} | {c['all']:4.2f} | " + ' | '.join(f"{c[x]:4.1f}" for x in 'GWMAUP') + ' |')
-L += ['', 'No zone reaches 7 in every category. Cratefall leads or shares the',
+L += ['', 'No zone reaches 7 in every category. Driftwood leads or shares the',
       'lead on most criteria, so the catalogue names a second zone wherever',
       'one is level with it, to spread the borrowing.', '']
 nobody = []

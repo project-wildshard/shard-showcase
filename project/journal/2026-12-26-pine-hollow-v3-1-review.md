@@ -22,3 +22,16 @@ Hollow and has no second blind draft. Every fix carried over, because the
 room's game code has not changed since its review. Brasscap is the new
 source for blows and for money; the people of the town move up to second.
 The Nine Dragon session took that room's media, review and borrow file.
+
+## R3 merged
+
+The two drafts lay close, and the merger spent its time on whose fault a
+fault was. Several went away: a horse wedged on a bridge never wedged again
+in 13 rides, and the text that ran together came from using a mouse at phone
+size. One got worse: the hunters' chat card opens itself over the move stick,
+and while it is open the stick does nothing.
+
+The catalogue's hand-written notes still spoke of rounds from early
+December, so they are new too. The V3.1 game went live on the site with its
+old pictures, because the re-shoot is still running; the site's daily bump is
+held for this room so it can't pick up a half-new library.
