@@ -10,3 +10,9 @@
 - Foes got softer with every gun, because their level never moves. The
   first cure (health by the best weapon) made a new hammer blunt the old
   pistol; the balance test caught it. Blade and gun count alike now.
+- A bot that could not finish quest 12 looked like our doing. It failed
+  the same way on the live code: Sam had been moved, and the nearest
+  spot of the bot's map was 3 cm too far from him. Comparing with the
+  live version first saved a hunt through the fixes.
+- The automatic gun's hits came eight a second and their numbers read
+  as one ("225" for 25 and 26). One number per foe counts up now.
