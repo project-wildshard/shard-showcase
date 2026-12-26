@@ -10,3 +10,11 @@
   clips start from nothing.
 - The review waits for the media this time, as Jake put it, which also keeps
   this Mac from running two rooms' reviewers at once.
+- The review did not wait for the media after all: the reviewers shoot what
+  they cite themselves. A weekly usage limit stopped three lanes at once;
+  all of them went on from their own notes, nothing was lost.
+- Both reviewers were kept from the builder's notes. The room's installed
+  packages were older than its lock file, so the build for them came from a
+  fresh install beside it.
+- Trailer and clips came first, the menus and systems last: every one of
+  those needs its own scene set up.
