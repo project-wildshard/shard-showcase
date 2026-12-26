@@ -26,3 +26,8 @@
 - The rebuilt city beats its old self but not most of its neighbours: the
   places, the fights and the side games are strong, the everyday game
   between missions is thin.
+- The borrow brief: both writers wanted a bow, the wash house and a street
+  that talks. The room's own story already names an arc crossbow and no
+  bow, so the crossbow won.
+- The scores page lives on the other Claude account, so this round made a
+  second one; the old link keeps the old city.
