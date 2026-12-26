@@ -58,3 +58,7 @@ shot, and the shoot found faults the review had only half seen: a rock hanging
 over the Stillwater dock, and subtitles running into the aim button in
 portrait. Nobody has listened to the trailer yet. Its frames stay in the room's
 `tmp/media-v31/frames` until Jake has watched it.
+
+On the way out: what was left only in chat (the trailer nobody has heard, the
+unnamed model, the "Weak:" captions, three small faults) is now ZR36. The
+scratchpad is empty; only the trailer frames and the review's captures stay.
