@@ -14,3 +14,11 @@ its plans quote its own. The reviewers get source trees with nearly all of
 
 The site still serves the V2 build: the daily pin bump had not reached this
 room when the work began.
+
+## Cratefall's borrow file first
+
+Jake wanted this one at once, by one subagent, so it did not wait for Pine
+Hollow and has no second blind draft. Every fix carried over, because the
+room's game code has not changed since its review. Brasscap is the new
+source for blows and for money; the people of the town move up to second.
+The Nine Dragon session took that room's media, review and borrow file.
