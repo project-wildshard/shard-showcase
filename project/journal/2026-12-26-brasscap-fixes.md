@@ -16,3 +16,7 @@
   live version first saved a hunt through the fixes.
 - The automatic gun's hits came eight a second and their numbers read
   as one ("225" for 25 and 26). One number per foe counts up now.
+- The bot failed the finale once more after the gun went in: it pressed
+  the last blow's button only with the Queen in its sights. And it had
+  always answered "Later" to side quests, Old Thunder's too. Both were
+  the bot; the runs pass now. What is left of the day is ZR33.
