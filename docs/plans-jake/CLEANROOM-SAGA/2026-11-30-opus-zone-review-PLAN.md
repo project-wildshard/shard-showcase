@@ -246,10 +246,11 @@ ZR37, from Nine Dragon V2's review and media of 2026-12-26 (A78):
 - Done 2026-12-27, on Jake's word ("yes fix the train roof"): the coaches
   of missions 2 and 19 are drawn on a computer again (room `2f786361`,
   showcase `12ab818`). It was the first fix of `docs/BORROW-R2.md`.
-- Pictures from before that fix show the train without its roof: the
-  trailer's Rail King shot (10.0 to 11.7 s) and the clip `train-roof`;
-  `combat/rail-king` has no desktop view. Being shot again since
-  2026-12-27, on Jake's word ("sure").
+- Done 2026-12-27, on Jake's word ("sure"): the trailer's Rail King shot
+  (10.0 to 11.7 s), the clip `train-roof` and the desktop view of
+  `combat/rail-king` are taken again with the roof on (room `04972604`,
+  showcase `cf3908e`). The new shot's frames, 103 MB, stay in the room's
+  `tmp/motion` until Jake has watched it.
 - Faults the shoot saw that `docs/BORROW-R2.md` does not name one by one:
   a rising cut at the Night Market's water post crashed the physics
   twice; a phone turned with the street map open keeps the upright size;
