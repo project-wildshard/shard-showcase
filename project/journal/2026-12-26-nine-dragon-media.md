@@ -31,3 +31,10 @@
   bow, so the crossbow won.
 - The scores page lives on the other Claude account, so this round made a
   second one; the old link keeps the old city.
+- Closed the same evening. Two usage limits stopped lanes in the middle;
+  because each had pushed as it went, both times they only had to look
+  round and carry on.
+- The site build took ten minutes for a change of pictures: a new pin
+  fetches and installs the whole room again, on a Mac that was busy.
+- The shoot found faults the reviewers had not, mostly on wide phones:
+  a camera that has to frame every screen sees what a player skips.
