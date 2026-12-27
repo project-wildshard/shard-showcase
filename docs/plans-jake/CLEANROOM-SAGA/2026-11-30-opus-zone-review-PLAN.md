@@ -242,11 +242,14 @@ ZR36, from Pine Hollow's V3.1 media of 2026-12-26 (A77):
 
 ZR37, from Nine Dragon V2's review and media of 2026-12-26 (A78):
 
-- Jake's to do: watch the 30 s trailer with the sound on; nobody has
-  heard it. Then delete its frames, `tmp/motion` in the room (1.5 GB).
-- Jake's to say: whether the coach roof of mission 2 is mended now, ahead
-  of the next build run. It is missing on every desktop load, and the
-  live site has it: one shader passes 17 values where 16 are allowed.
+- Done 2026-12-27: Jake watched the 30 s trailer; its frames are deleted.
+- Done 2026-12-27, on Jake's word ("yes fix the train roof"): the coaches
+  of missions 2 and 19 are drawn on a computer again (room `2f786361`,
+  showcase `12ab818`). It was the first fix of `docs/BORROW-R2.md`.
+- Pictures from before that fix show the train without its roof: the
+  trailer's Rail King shot (10.0 to 11.7 s) and the clip `train-roof`;
+  `combat/rail-king` has no desktop view. Being shot again since
+  2026-12-27, on Jake's word ("sure").
 - Faults the shoot saw that `docs/BORROW-R2.md` does not name one by one:
   a rising cut at the Night Market's water post crashed the physics
   twice; a phone turned with the street map open keeps the upright size;
