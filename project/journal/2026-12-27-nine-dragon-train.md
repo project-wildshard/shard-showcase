@@ -22,3 +22,5 @@ frames went the same hour.
 - The showcase refused my push once. A test asks the Mac who holds a folder
   and gives it 10 seconds; with a load of 60 it got no answer and called
   every folder live. Alone it passes.
+- Closed: roof and new shot are live and looked at there. What the retake
+  turned up besides is in ZR37.

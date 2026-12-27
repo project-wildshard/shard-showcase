@@ -260,6 +260,17 @@ ZR37, from Nine Dragon V2's review and media of 2026-12-26 (A78):
   with empty hands where the story gives him two cleavers; the Night
   Market floor switches detail in view on a long fall. The next build run
   takes them.
+- Seen in the retake, for the next build run: the Rail King's length of
+  rail is a plain grey bar, and his coat hem folds jaggedly.
+- The room's `tools/ship.mjs` reports 2 type mistakes on main; with fresh
+  packages there are none. Done when its `node_modules` is installed again
+  and ship is silent.
+- `leftovers-report.test.mjs` (repo-kit) fails on a very busy Mac: `lsof`
+  gets 10 s, and without an answer every folder counts as live. It refused
+  a showcase push on 2026-12-27. Done when the test no longer depends on
+  the machine's load.
+- Jake's to do: play it on his iPhone 13; only a phone-sized window on the
+  MacBook has been tried. And watch the retaken shot, then its frames go.
 - The room's own `README.md` still describes the old levels 1 to 6.
 - The scores page has a second address since the change of account; the
   old one shows round 1 for Nine Dragon.
