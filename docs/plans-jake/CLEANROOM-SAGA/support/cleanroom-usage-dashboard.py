@@ -40,8 +40,9 @@ for f in sorted((SUPPORT / "stats").glob("*.csv")):
 # except Nalati, whose V2 is under way but not on the site yet (Jake, 2026-12-15:
 # "7/9 are on V2+ ; only 2 are on V1 ( sky reach & nine dragon )"), and Sky Reach, whose V2
 # ran on the Mac mini on Codex 12-16 to 12-17, the eighth (Jake, 2026-12-17: "that 8th zone").
-# Driftwood is V3 since 2026-12-22 (A67), Brasscap V3.1 since 12-25; Nine Dragon's V2 is under way.
-VERSIONS = {"showcase": "V3", "mossgate": "V3", "brasscap": "V3.1", "pine-hollow": "V2",
+# Driftwood is V3 since 2026-12-22 (A67), Brasscap V3.1 since 12-25, Pine Hollow V3.1 (A77) and
+# Nine Dragon V2 (A78) since 12-26, the Showcase V4 since 12-27 (A80).
+VERSIONS = {"showcase": "V4", "mossgate": "V3", "brasscap": "V3.1", "pine-hollow": "V3.1",
             "driftwood": "V3", "signal-dunes": "V2", "nalati": "V2", "sky-reach": "V2",
             "nine-dragon": "V2"}
 
@@ -98,7 +99,7 @@ for k in sorted(weeks):
 
 code = pathlib.Path(__file__).read_text()
 meta = [{"label": "usage_dash.py", "value": code, "type": "code", "lang": "python"},
-        {"label": "Input", "value": "shard-showcase docs/plans-jake/CLEANROOM-SAGA/support/stats/*.csv (mac-mini 2026-12-25 16:29 UTC, macbook 2026-12-25 16:43 UTC)"}]
+        {"label": "Input", "value": "shard-showcase docs/plans-jake/CLEANROOM-SAGA/support/stats/*.csv (mac-mini 2026-12-28 14:40 UTC, macbook 2026-12-25 16:43 UTC)"}]
 summary = [{"real_h_once": round(weekly["(any room)"]["real_h"], 1),
             **{"usd_per_" + k: round(v) for k, v in rates.items()}}]
 for name, rows in (("rooms", out), ("codex", codex), ("weeks", week_rows), ("summary", summary)):

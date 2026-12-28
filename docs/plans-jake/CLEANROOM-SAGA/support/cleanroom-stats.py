@@ -162,8 +162,10 @@ def live():
     for z, f in fable_usage.transcripts():
         files[z].append(f)
     rows = {}
-    for room in sorted(DEMOS.glob("*-clean-room")):
-        z = zone_of(room)
+    # Every checkout, and every room with sessions here whose checkout is gone (Nine Dragon's, 12-26).
+    zones = {zone_of(room) for room in DEMOS.glob("*-clean-room")} | set(files) | {
+        z for z in cx if not z.startswith("(")}
+    for z in sorted(zones):
         t = time_stats(files[z])
         a, b = span.get(z, ("", ""))
         rows[z] = {"room": z, "fable_usd": round(usd[(z, "fable")], 2),

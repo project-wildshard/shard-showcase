@@ -1,7 +1,7 @@
 # Fable usage per clean room
 
 > Written by: Claude. Two machines, added up: the Mac mini's snapshot
-> and the MacBook's, both 2026-12-25, about 17:45 UTC. Each
+> of 2026-12-28 14:40 UTC and the MacBook's of 2026-12-25. Each
 > machine saves its own,
 > `stats/<machine>.csv`, with `python3 -I cleanroom-stats.py --save`. To
 > refresh this table, run that on each machine, then
@@ -42,39 +42,40 @@ opus claude usage, we need to do something ismilar for measuring astra
 & sol codex sessions"*; 2026-12-15: *"merge the macbook & mini totals
 correctly"*, *"for both claude & codex"*. `python3 -I codex-usage.py`
 prints these, both machines' rollouts since 11-25 (the first clean
-room), as of 2026-12-25. The machine columns are Codex $.
+room), the Mac mini's to 2026-12-28 and the MacBook's to 12-25. The
+machine columns are Codex $.
 Jake, 2026-12-17: *"we worked on that 8th zone with astra ( update
 claude & codex ) stats"*: Sky Reach's V2, the eighth room past V1.
 
-| Clean room         | mac-mini |  macbook | Astra $ | Sol $ | Week % |
+| Clean room         |  macbook | mac-mini | Astra $ | Sol $ | Week % |
 |--------------------|---------:|---------:|--------:|------:|-------:|
-| nine-dragon        |    1,635 |        4 |   1,518 |   121 |  86.3% |
-| signal-dunes       |        0 |    1,610 |   1,371 |   238 |  85.5% |
-| brasscap           |        7 |    1,304 |   1,311 |     1 |  60.6% |
-| sky-reach          |    1,205 |        0 |     948 |   257 |  69.7% |
-| mossgate           |    1,187 |        0 |     887 |   300 | 122.6% |
-| showcase           |      591 |        0 |     586 |     6 |  75.4% |
-| pine-hollow        |      164 |        0 |     164 |     0 |  21.0% |
-| nalati             |        0 |       67 |      23 |    44 |   6.5% |
-| driftwood          |        0 |       60 |      58 |     2 |   8.0% |
-| (not a clean room) |      192 |    1,260 |     757 |   696 | 134.4% |
+| showcase           |        0 |    3,308 |   3,302 |     6 | 204.6% |
+| nine-dragon        |        4 |    1,635 |   1,518 |   121 |  86.3% |
+| signal-dunes       |    1,610 |        0 |   1,371 |   238 |  85.5% |
+| brasscap           |    1,304 |        7 |   1,311 |     1 |  60.6% |
+| sky-reach          |        0 |    1,205 |     948 |   257 |  69.7% |
+| mossgate           |        0 |    1,187 |     887 |   300 | 122.6% |
+| pine-hollow        |        0 |      422 |     422 |     0 |  32.9% |
+| nalati             |       67 |        0 |      23 |    44 |   6.5% |
+| driftwood          |       60 |        0 |      58 |     2 |   8.0% |
+| (not a clean room) |    1,260 |      216 |     781 |   696 | 135.4% |
 | (not in rollouts)  |        0 |        0 |       0 |     0 |  14.0% |
-| **total**          |    4,983 |    4,305 |   7,622 | 1,665 | 684.0% |
+| **total**          |    4,305 |    7,981 |  10,621 | 1,665 | 826.0% |
 
 Per machine. The Mac mini:
 
 | Clean room         | Runs | Wall h | Agent h | Astra # |  Sol # | Prompts |
 |--------------------|-----:|-------:|--------:|--------:|-------:|--------:|
-| nine-dragon        | 1,056 |   35.9 |    86.7 |  20,585 |  4,585 |     104 |
-| sky-reach          |   13 |   20.0 |    61.2 |  11,632 |  8,066 |      86 |
-| mossgate           |   36 |   27.9 |    73.0 |  11,771 | 10,153 |     115 |
-| showcase           |   63 |   24.2 |    31.1 |   6,558 |    526 |     123 |
-| pine-hollow        |    3 |    7.9 |     8.0 |   1,912 |      0 |       1 |
+| showcase           |  262 |   48.0 |   138.4 |  43,026 |    526 |     152 |
+| nine-dragon        | 1,058 |   36.0 |    86.8 |  20,599 |  4,585 |     104 |
+| sky-reach          |   13 |   20.0 |    61.2 |  11,632 |  8,066 |      62 |
+| mossgate           |   36 |   27.9 |    73.0 |  11,771 | 10,153 |      51 |
+| pine-hollow        |   32 |   11.2 |    18.0 |   5,235 |      0 |      35 |
 | brasscap           |   32 |    0.3 |     0.8 |     140 |      0 |       0 |
-| (not a clean room) |  141 |    6.3 |    13.1 |   2,093 |    882 |      19 |
-| **total**          | 1,344 |  122.5 |   273.9 |  54,691 | 24,212 |     448 |
+| (not a clean room) |  143 |    7.8 |    14.6 |   2,522 |    882 |      18 |
+| **total**          | 1,576 |  151.2 |   392.8 |  94,925 | 24,212 |     422 |
 
-The MacBook:
+The MacBook, 12-25 (its prompts still include replayed ones, see below):
 
 | Clean room         | Runs | Wall h | Agent h | Astra # |  Sol # | Prompts |
 |--------------------|-----:|-------:|--------:|--------:|-------:|--------:|
@@ -93,7 +94,7 @@ Sol # are responses.
   rollout, so it doesn't need an assumed allowance like Fable's $600.
   Each rise of the meter is shared among the rooms by the Codex $ each
   spent since the last rise. By that measure, 100% of a Codex week is
-  about **$1,386** of list-price Codex ($9,288 over the 670% both
+  about **$1,513** of list-price Codex ($12,286 over the 812% both
   machines' rollouts moved).
 - **One meter, both machines.** The two machines are on one Codex
   account and read the same meter (3,594 paired readings agree
@@ -111,12 +112,12 @@ Sol # are responses.
 - **(not a clean room)** is Codex in shard-showcase, shard-format,
   engine and other repos: mostly Sol lanes.
 - **Dollars and meter disagree by room.** Driftwood's $60 moved 8.0%,
-  Nine Dragon's $1,638 86.3%, Brasscap's $1,312 60.6%, Signal Dunes'
+  Nine Dragon's $1,639 86.3%, Brasscap's $1,312 60.6%, Signal Dunes'
   $1,610 85.5%, Sky Reach's $1,205 69.7% and Mossgate's
   $1,187 122.6%. The meter doesn't track list price exactly, so read
   both. Signal Dunes and Sky Reach, both on gpt-6.3-astra, took about
-  $1,750-1,860 per 100%; the Showcase and Pine Hollow, on Astra 6.2,
-  about $780.
+  $1,750-1,860 per 100%; the Showcase and Pine Hollow, on Astra 6.2 to
+  12-04, about $780, and on 6.3 from 12-26 about $2,100.
 - **Nine Dragon** is Codex sessions in its folder on the Mac mini
   ($1,197 of Astra on 12-20 alone) and about 1,000 small jobs from its
   Claude sessions. **Brasscap** is 18 runs on the MacBook.
@@ -129,7 +130,9 @@ Sol # are responses.
   its Claude session: in the room and look-loop jobs from scratch
   folders. On the Mac mini, **Mossgate** and **the Showcase** ran
   Codex beside their Claude sessions (the Showcase from 12-01, Mossgate
-  mostly on 12-06), and **Pine Hollow** one Astra batch on 12-04.
+  mostly on 12-06), and **Pine Hollow** one Astra batch on 12-04. On
+  12-26 Codex took over both: **Pine Hollow**'s V3.1 ($258) and **the
+  Showcase**'s V4 ($2,717 to 12-27), a swarm of Astra lanes.
 
 ## Last 24 hours on the MacBook
 
@@ -191,9 +194,14 @@ it resets 2026-12-19 04:48 UTC).
   rollout belongs to the clean room it ran in; a scratch-folder job to
   the room in that folder's path, else the room whose Claude transcripts
   name it most (until 2026-12-25 it was the first by alphabet, which
-  gave Driftwood's jobs to Brasscap once Brasscap quoted them). Hours, turns and
+  gave Driftwood's jobs to Brasscap once Brasscap quoted them). A run in
+  its own `/private/tmp/<name>-XXXXXXXX` folder (the Showcase's blind
+  playtests and critics, $348) goes to the room whose rollouts name that
+  folder most. Hours, turns and
   prompts are counted as for Claude; prompts are typed into a Codex TUI
-  session only, never a job's brief.
+  session only, never a job's brief. Until 2026-12-28 a forked sub-agent's
+  replay of its parent's prompts counted too (Mossgate showed 115, now
+  51), and so did a session whose one prompt was a lane's brief.
 - **Not counted:** Fable used outside the clean-room folders. The only
   such use on the Mac mini is $21 in project-wildshard-meta on 11-17
   and 11-18, a week earlier.

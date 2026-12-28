@@ -6,7 +6,9 @@ response_id in a token_usage_record (rollouts without those fall back to
 token_count events and the turn's model). A rollout belongs to the clean room
 it ran in (its cwd under ~/projects/game-demos). A job run from a scratch
 folder belongs to the room in that folder's path, else to the room whose Claude
-transcripts name the folder most, else to the room its own text names most.
+transcripts name the folder most, else to the room its own text names most. A run
+in its own /private/tmp/<name>-XXXXXXXX folder (a blind playtest or critic) belongs
+to the room whose rollouts name that folder most.
 
 Codex, unlike Fable, records its weekly meter (rate_limits.primary.used_percent,
 account-wide). Each rise of the meter is shared among the rooms by the Codex $
@@ -63,6 +65,7 @@ ROOM_CWD = re.compile(r"/projects/game-demos/([A-Za-z0-9-]+)")
 ROOM_TEXT = re.compile(r"game-demos/([A-Za-z0-9-]+)-clean-room")
 SCRATCH = re.compile(r"(/private/tmp/claude-501/[^\"\\]*?/scratchpad)")
 SCRATCH_ROOM = re.compile(r"-game-demos-([A-Za-z0-9-]+-clean-room)/")
+TMP = re.compile(r"/tmp/([a-z]+-[A-Za-z0-9]{8})\b")  # a run's own mktemp folder
 IDLE = 10 * 60  # as cleanroom-stats.py: a longer gap between events is idle
 # The first clean room (the Showcase, 11-25). Codex before it was other work,
 # and its meter weeks would only blur the $ per 100% of a week.
@@ -127,7 +130,8 @@ WANT = ('"session_meta"', '"turn_context"', '"token_usage_record"', '"token_coun
 
 def read(f):
     """One rollout: cwd, source, calls [(t, response_id, model, usage)], event times, prompts, meter."""
-    s = {"cwd": "", "source": "", "calls": [], "times": [], "prompts": [], "meter": [], "rooms": collections.Counter()}
+    s = {"cwd": "", "source": "", "calls": [], "times": [], "prompts": [], "meter": [], "rooms": collections.Counter(),
+         "tmp": collections.Counter()}
     model, fallback = None, []
     raw = zstd.open(f, "rt", errors="replace") if f.suffix == ".zst" else f.open(errors="replace")
     with raw as fh:
@@ -135,6 +139,8 @@ def read(f):
             head = line[:200]
             if "game-demos/" in line:
                 s["rooms"].update(ROOM_TEXT.findall(line[:100000]))
+            if "/tmp/" in line:
+                s["tmp"].update(TMP.findall(line[:100000]))
             if not head.startswith('{"timestamp":"'):
                 continue
             s["times"].append(ts(head[14:38]))
@@ -142,7 +148,7 @@ def read(f):
                 continue
             d = json.loads(line)
             t, kind, p = d["timestamp"], d.get("type"), d.get("payload") or {}
-            if kind == "session_meta":
+            if kind == "session_meta" and not s["cwd"]:  # the first: a forked sub-agent replays its parent's after
                 s["cwd"] = p.get("cwd", "")
                 src = p.get("source")
                 s["source"] = src if isinstance(src, str) else "subagent"
@@ -196,13 +202,22 @@ def tally(since=None):
         if m:
             keys.add(m[1])
     by_scratch = scratch_rooms(keys)
+    by_tmp = collections.defaultdict(collections.Counter)  # {tmp folder: rooms whose rollouts name it}
+    for s in sessions:
+        m = ROOM_CWD.search(s["cwd"])
+        if m and is_room(m[1]):
+            for k, n in s["tmp"].items():
+                by_tmp[k][zone(m[1])] += n
     out, seen, spend, spans = collections.defaultdict(collections.Counter), set(), [], collections.defaultdict(list)
     meter = []
     for s in sessions:
         m = ROOM_CWD.search(s["cwd"])
         sc = SCRATCH.search(s["cwd"])
+        tm = TMP.search(s["cwd"])
         if m and is_room(m[1]):
             room = zone(m[1])
+        elif tm and tm[1] in by_tmp:
+            room = by_tmp[tm[1]].most_common(1)[0][0]
         elif sc and sc[1] in by_scratch:
             room = by_scratch[sc[1]]
         elif sc and s["rooms"]:
@@ -229,7 +244,8 @@ def tally(since=None):
             continue
         secs, sp = active(s["times"], since)
         c["agent_h"] += secs / 3600
-        c["prompts"] += sum(1 for t in s["prompts"] if t >= since)
+        if not tm and len(s["prompts"]) > 1:  # one prompt alone is a lane's brief, typed by an agent
+            c["prompts"] += sum(1 for t in s["prompts"] if t >= since)
         c["sessions"] += 1
         spans[room or "(not a clean room)"] += sp
     for room, sp in spans.items():

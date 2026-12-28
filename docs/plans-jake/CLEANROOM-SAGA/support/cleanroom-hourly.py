@@ -47,8 +47,8 @@ def hour_of(t):
     return int(t // HOUR) * HOUR
 
 
-def room_rows(room, files, seen):
-    zone = cs.zone_of(room)
+def room_rows(zone, room, files, seen):
+    """room is its checkout, None when it's gone from this machine (no commits then)."""
     b = collections.defaultdict(collections.Counter)  # hour -> metric -> value
     intervals = []
     for f in files:
@@ -100,7 +100,7 @@ def room_rows(room, files, seen):
             b[hour_of(a)]["wall_h"] += (cut - a) / HOUR
             a = cut
         end = max(end, c)
-    log = cs.run("git", "log", "--format=%ct", cwd=room).split()
+    log = cs.run("git", "log", "--format=%ct", cwd=room).split() if room else []
     for t in log:
         b[hour_of(int(t))]["commits"] += 1
     return zone, b
@@ -118,8 +118,11 @@ def main():
         files[z].append(f)
     seen = set()
     rows = []
-    for room in sorted(DEMOS.glob("*-clean-room")):
-        zone, b = room_rows(room, files[cs.zone_of(room)], seen)
+    checkouts = {cs.zone_of(room): room for room in DEMOS.glob("*-clean-room")}
+    for zone in sorted(set(checkouts) | set(files) | set(cu.SPANS_BY_ROOM)):
+        if zone.startswith("("):
+            continue
+        zone, b = room_rows(zone, checkouts.get(zone), files[zone], seen)
         for h, c in b.items():
             rows.append((h, zone, c))
     for h, zone, c in sorted(rows, key=lambda r: (r[0], r[1])):
