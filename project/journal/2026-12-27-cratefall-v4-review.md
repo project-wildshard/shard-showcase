@@ -18,3 +18,13 @@ The build from that list has the same hash as the room's own.
 
 The site takes the V4 game first and its pictures later, as with Pine Hollow.
 The zone is held until the library is whole.
+
+## Both drafts in, and the media live
+
+The Mini lost power at about 19:26 with all four lanes mid-run. The lane briefs had been in a temp folder that a reboot
+wipes, so they live in `tmp/cf4-lanes/` now, and both reviewers resumed in the sessions they had.
+
+Codex and Opus each scored all 56 rows blind. They land close overall and split widest on P5: Codex's bot fell through
+the floor of the Training Vault's climb, a room the Opus reviewer skipped with a saved flag. The merger plays that room.
+
+The V4 pictures, clips and trailer are in the room at `e5df411d` and live on the showcase site.
