@@ -1,0 +1,65 @@
+{
+  "guides": 45072,
+  "changed": 1370,
+  "maxDisplacementMm": 143.96966993808746,
+  "unchangedRootsAndFourPoints": true,
+  "states": [
+    {
+      "frame": 0,
+      "yaw": 0,
+      "pitch": 0,
+      "tested": 31556,
+      "vetoes": 0,
+      "meshes": 7
+    },
+    {
+      "frame": 0,
+      "yaw": -18,
+      "pitch": -7,
+      "tested": 31556,
+      "vetoes": 0,
+      "meshes": 7
+    },
+    {
+      "frame": 0,
+      "yaw": 18,
+      "pitch": -7,
+      "tested": 31556,
+      "vetoes": 0,
+      "meshes": 7
+    },
+    {
+      "frame": 0,
+      "yaw": -18,
+      "pitch": 7,
+      "tested": 31556,
+      "vetoes": 0,
+      "meshes": 7
+    },
+    {
+      "frame": 0,
+      "yaw": 18,
+      "pitch": 7,
+      "tested": 31556,
+      "vetoes": 0,
+      "meshes": 7
+    },
+    {
+      "frame": 13,
+      "yaw": 0,
+      "pitch": 0,
+      "tested": 31556,
+      "vetoes": 0,
+      "meshes": 7
+    },
+    {
+      "frame": 37,
+      "yaw": 0,
+      "pitch": 0,
+      "tested": 31556,
+      "vetoes": 2,
+      "meshes": 7
+    }
+  ],
+  "newSegmentMeshHitsAfterVeto": 0
+}

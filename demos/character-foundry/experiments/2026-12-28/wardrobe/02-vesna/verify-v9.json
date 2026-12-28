@@ -1,0 +1,119 @@
+{
+  "base": "4c728330b9eb411444a7a5aa92de8561fb1214e608bcb227e57bb060938b8c9a",
+  "native": "4b9e7b3d8aa5264da06d630e82100e24a9189c3b36a188047af934e046d80200",
+  "unchangedGroom": "3ee6764029343b33fc12de17726b64d159cf7de60eb1004c7b0ca4d09c066777",
+  "sideReport": {
+    "frontDraftDepthMm": 233,
+    "backDraftDepthMm": 203,
+    "frontFreeMountMm": 137.575,
+    "backFreeMountMm": 110.084,
+    "sharedDiagonalMm": 185.54,
+    "existingSilverHemPreserved": true
+  },
+  "matched": [
+    {
+      "a": "front",
+      "b": "back",
+      "mm": 162.196,
+      "mismatchMm": 2.842170943040401e-14
+    },
+    {
+      "a": "front",
+      "b": "back",
+      "mm": 135.165,
+      "mismatchMm": 2.842170943040401e-14
+    },
+    {
+      "a": "front",
+      "b": "hem-front-4",
+      "mm": 215.639,
+      "mismatchMm": 2.842170943040401e-14
+    },
+    {
+      "a": "front",
+      "b": "hem-front-5",
+      "mm": 327.52,
+      "mismatchMm": 5.684341886080802e-14
+    },
+    {
+      "a": "back",
+      "b": "hem-back-2",
+      "mm": 287.276,
+      "mismatchMm": 0
+    },
+    {
+      "a": "back",
+      "b": "hem-back-3",
+      "mm": 218.181,
+      "mismatchMm": 2.842170943040401e-14
+    },
+    {
+      "a": "hem-front-4",
+      "b": "hem-front-5",
+      "mm": 46,
+      "mismatchMm": 0
+    },
+    {
+      "a": "hem-back-2",
+      "b": "hem-back-3",
+      "mm": 43,
+      "mismatchMm": 0
+    },
+    {
+      "a": "front",
+      "b": "handkerchief-mobility-godet-front",
+      "mm": 137.575,
+      "mismatchMm": 8.526512829121202e-14
+    },
+    {
+      "a": "back",
+      "b": "handkerchief-mobility-godet-back",
+      "mm": 110.084,
+      "mismatchMm": 5.684341886080802e-14
+    },
+    {
+      "a": "handkerchief-mobility-godet-front",
+      "b": "handkerchief-mobility-godet-back",
+      "mm": 185.54,
+      "mismatchMm": 0
+    }
+  ],
+  "geometry": {
+    "neutral": {
+      "triangles": 11745,
+      "minArea": 0.00000822112641482368,
+      "matchedPairs": [
+        19,
+        16,
+        32,
+        48,
+        42,
+        32,
+        8,
+        7,
+        21,
+        17,
+        28
+      ]
+    },
+    "bent": {
+      "triangles": 11745,
+      "minArea": 0.00000822112641482368,
+      "matchedPairs": [
+        19,
+        16,
+        32,
+        48,
+        42,
+        32,
+        8,
+        7,
+        21,
+        17,
+        28
+      ]
+    }
+  },
+  "source": "https://www.jp.square-enix.com/nierautomata/assets/img/character/id01_image.png",
+  "scope": "Original pair of charcoal gusset pieces supplies extra cut fabric from free upper-facing hem arcs while preserving the original skirt point, pale trim, yoke, and exact wearer. Intended movement allowance is an untested design goal. No exact wearer, fit, drape, or render."
+}

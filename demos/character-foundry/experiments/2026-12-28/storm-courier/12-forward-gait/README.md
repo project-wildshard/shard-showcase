@@ -1,0 +1,8 @@
+# 12 — Storm Courier: forward-gait prototype
+Private motion diagnostic, not showcase-ready. Same #03 Storm Courier VRM and #08 V2 jacket as #09; same face/MToon, body, hair, garment meshes, materials, skeleton, and separate reach. Only gait tracks and world movement change.
+
+Reproduce beside #09: install pinned Three.js 0.187.0, Playwright 1.65.0 and @sparticuz/chromium 143.0.4 in ../../capture-runtime/deps/node_modules; run sha256sum -c source-dependencies.sha256 and node capture.cjs here. The viewer Walk button advances over a fixed grid; runtime-proof.json includes bind checks, target errors, and a separate 200 Hz playback trace. Eleven real 1200x1540 captures include a matched nine-frame profile and two three-quarter views.
+
+The wearer faces +Z and travels +1.692m in 1.88s. Each leg has 61% stance: its ankle moves backward at root speed locally while its world target stays planted. An eased lifted swing then advances the foot. Native ankle positions solve against these targets with normal knee bend. Skin, jacket and bones move together; fixed lighting and grid do not.
+
+377 playback samples: worst heel/toe longitudinal marker excursion 12.0mm over 10 stance windows with 12 fixed vertices per marker, not a collision pass. Lowest sampled sole −0.879mm relative to neutral, above the rendered floor. Hand joints ≥890mm above neutral floor; hand-to-coat contact not measured. Maximum ankle target error <0.001mm on authored keys. Hips descend up to 71mm from neutral; slightly crouched. A 59mm trial failed the ankle target gate because of a solver branch flip. Existing collar/cuff imperfections remain.

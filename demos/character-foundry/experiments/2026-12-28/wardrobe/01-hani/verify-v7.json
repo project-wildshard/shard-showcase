@@ -1,0 +1,159 @@
+{
+  "base": "57bcd26f1a2dbf2febe2431bcd0536079f8e47e3b6416b2decf78e8f6b065b86",
+  "native": "0fd2891741f43679afd411d3b2dc34da76bde3081f1bcec44a6843fb9f74c60f",
+  "unchangedGroom": "475084721186d59bb9288359f394bb9bc40c224e706f57fb581551d3eae16e60",
+  "sideReport": {
+    "oxbloodDraftDepthMm": 265,
+    "ivoryDraftDepthMm": 253,
+    "waistMountMm": 129.6,
+    "sideMountMm": 35.585,
+    "commonSeamMm": 237.118,
+    "existingCrossoverAndBackTailsIntact": true
+  },
+  "matched": [
+    {
+      "a": "front",
+      "b": "back",
+      "mm": 195.807,
+      "mismatchMm": 0
+    },
+    {
+      "a": "front",
+      "b": "back",
+      "mm": 230.79,
+      "mismatchMm": 0
+    },
+    {
+      "a": "front",
+      "b": "back",
+      "mm": 134.43,
+      "mismatchMm": 0
+    },
+    {
+      "a": "front",
+      "b": "back",
+      "mm": 195.807,
+      "mismatchMm": 0
+    },
+    {
+      "a": "front",
+      "b": "willow-sash-front",
+      "mm": 360,
+      "mismatchMm": 0
+    },
+    {
+      "a": "back",
+      "b": "willow-sash-back",
+      "mm": 360,
+      "mismatchMm": 0
+    },
+    {
+      "a": "willow-sash-front",
+      "b": "willow-sash-back",
+      "mm": 58,
+      "mismatchMm": 0
+    },
+    {
+      "a": "willow-sash-front",
+      "b": "willow-sash-back",
+      "mm": 58,
+      "mismatchMm": 0
+    },
+    {
+      "a": "willow-sash-front",
+      "b": "willow-sash-tail-1",
+      "mm": 52.56,
+      "mismatchMm": 0
+    },
+    {
+      "a": "willow-sash-front",
+      "b": "willow-sash-tail-2",
+      "mm": 41.4,
+      "mismatchMm": 0
+    },
+    {
+      "a": "back",
+      "b": "willow-long-rear-fall",
+      "mm": 154.667,
+      "mismatchMm": 2.842170943040401e-14
+    },
+    {
+      "a": "back",
+      "b": "willow-curve-rear-facing",
+      "mm": 183.871,
+      "mismatchMm": 1.1368683772161603e-13
+    },
+    {
+      "a": "willow-long-rear-fall",
+      "b": "willow-curve-rear-facing",
+      "mm": 202.428,
+      "mismatchMm": 0
+    },
+    {
+      "a": "willow-sash-front",
+      "b": "willow-side-cross-fall",
+      "mm": 129.6,
+      "mismatchMm": 1.1368683772161603e-13
+    },
+    {
+      "a": "front",
+      "b": "willow-shell-side-turn",
+      "mm": 35.585,
+      "mismatchMm": 4.973799150320701e-14
+    },
+    {
+      "a": "willow-side-cross-fall",
+      "b": "willow-shell-side-turn",
+      "mm": 237.118,
+      "mismatchMm": 0
+    }
+  ],
+  "geometry": {
+    "neutral": {
+      "triangles": 8574,
+      "minArea": 0.000007048869631397762,
+      "matchedPairs": [
+        8,
+        10,
+        6,
+        8,
+        41,
+        41,
+        7,
+        7,
+        7,
+        6,
+        23,
+        27,
+        30,
+        20,
+        6,
+        35
+      ]
+    },
+    "bent": {
+      "triangles": 8574,
+      "minArea": 0.000007048869631397762,
+      "matchedPairs": [
+        8,
+        10,
+        6,
+        8,
+        41,
+        41,
+        7,
+        7,
+        7,
+        6,
+        23,
+        27,
+        30,
+        20,
+        6,
+        35
+      ]
+    }
+  },
+  "source": "https://www.sa.playblackdesert.com/es-mx/GameInfo/Class?classType=15",
+  "scope": "Original paired offset front-side overlay: long oxblood waist-mounted bias panel joined to shorter pale side-mounted counterfold. Existing sash ornaments and rear skirt tail preserved. Native draft only; no exact wearer, model fit, collision, drape, or render."
+}

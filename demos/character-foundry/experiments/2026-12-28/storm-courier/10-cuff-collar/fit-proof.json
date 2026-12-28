@@ -1,0 +1,94 @@
+{
+  "source": "storm-courier-neutral.blend",
+  "source_face_body_shape_sha256": {
+    "Body": "93a0423b437c594f32cd6435ad4ac004747ae1e01ecda6f45a3d378f50fb4129",
+    "Face": "77a40946a42cdb1a4a46eb8e9773d1cd6bc9211b10def50bf9e49beea8c40c0a"
+  },
+  "sewn_panel_count": 6,
+  "shared_armhole_edges": 72,
+  "non_manifold_welds": 0,
+  "source_skeleton": "Armature",
+  "source_bone_count": 67,
+  "weight_layers": 6,
+  "fit": [
+    {
+      "pose": "bind",
+      "visible_skin_triangles": 5279,
+      "coat_shell_triangles": 13736,
+      "skin_shell_triangle_pairs": 0,
+      "original_sash_shell_tests": [
+        {
+          "part": "Bias-cut rust waist sash",
+          "shell_contact_pairs": 0
+        },
+        {
+          "part": "Sash upper rib",
+          "shell_contact_pairs": 0
+        },
+        {
+          "part": "Wind dragged sash tail",
+          "shell_contact_pairs": 0
+        },
+        {
+          "part": "Wind dragged sash tail.001",
+          "shell_contact_pairs": 0
+        }
+      ],
+      "coat_vertex_count": 6866,
+      "posed_coat_checksum": "149cb160fe450cb6ae4ac01faa6238d57975f7cdfa05f4a997869147cc24a9ee"
+    },
+    {
+      "pose": "relaxed",
+      "visible_skin_triangles": 5279,
+      "coat_shell_triangles": 13736,
+      "skin_shell_triangle_pairs": 0,
+      "original_sash_shell_tests": [
+        {
+          "part": "Bias-cut rust waist sash",
+          "shell_contact_pairs": 0
+        },
+        {
+          "part": "Sash upper rib",
+          "shell_contact_pairs": 0
+        },
+        {
+          "part": "Wind dragged sash tail",
+          "shell_contact_pairs": 0
+        },
+        {
+          "part": "Wind dragged sash tail.001",
+          "shell_contact_pairs": 0
+        }
+      ],
+      "coat_vertex_count": 6866,
+      "posed_coat_checksum": "79a8ec69dc15162c73a35e5b928711684f140c5f95aa6c6bb4d7e79cf842d10a"
+    },
+    {
+      "pose": "one-arm-reach",
+      "visible_skin_triangles": 5279,
+      "coat_shell_triangles": 13736,
+      "skin_shell_triangle_pairs": 0,
+      "original_sash_shell_tests": [
+        {
+          "part": "Bias-cut rust waist sash",
+          "shell_contact_pairs": 0
+        },
+        {
+          "part": "Sash upper rib",
+          "shell_contact_pairs": 0
+        },
+        {
+          "part": "Wind dragged sash tail",
+          "shell_contact_pairs": 0
+        },
+        {
+          "part": "Wind dragged sash tail.001",
+          "shell_contact_pairs": 0
+        }
+      ],
+      "coat_vertex_count": 6866,
+      "posed_coat_checksum": "91577d353ae4fb390d8a3ba2a3c3980360e3da592218dc21ae900235f1e2937c"
+    }
+  ],
+  "limits": "Torso and upper arm skin were partly removed in 03; this tests only preserved visible skin vs main shell, not full body or cloth-on-cloth. A fitted shell, not a simulated sewing solve."
+}

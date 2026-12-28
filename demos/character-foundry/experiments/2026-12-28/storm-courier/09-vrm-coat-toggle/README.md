@@ -1,0 +1,12 @@
+# 09 — Storm Courier: reversible jacket graft
+Private technical proof, not a release candidate. The original #03 VRM wearer runs with its #06 Defined MToon face, original body, head, hair, and exposed orange sash. This viewer toggles from the original jacket to 27 #08 V2 jacket primitives on the same live skeleton. It does not export a replacement VRM.
+
+## Reproduce
+Keep this directory at `anime-cleanroom/09-vrm-coat-toggle`. The three sibling inputs are listed in `source-dependencies.sha256`; run `sha256sum -c source-dependencies.sha256` from here. Capture dependencies are Three.js 0.187.0, Playwright 1.65.0 and @sparticuz/chromium 143.0.4 in `../../capture-runtime/deps/node_modules`. From this directory run `node capture.cjs`. Local routing serves dependencies and assets without a network server. For live use, serve the same URL mappings in capture.cjs and omit the ?qa=1 query parameter.
+
+## Runtime results
+- Both rigs have 67 joints in the same name order and zero inverse-bind difference. Donor yaw 0 differs by 2.0 matrix units because the VRM 1.0 receiver adds a 180-degree yaw facing correction. With donor yaw 180 degrees, maximum effective rest-matrix difference is 2.22e-16. Source inverses and explicit bind matrices were not altered.
+- All 1,367 preserved-body sample vertices and 977 post-graft jacket sample vertices agree with their appropriate neutral references within 4.5e-16 m. The candidate binds onto the original live Skeleton, updates its world matrix after bind, then discards the separate donor hierarchy.
+- The original standing screenshot after restoring the original coat is byte-identical to the initial screenshot. This browser check is a stronger test than a source-only toggle implementation.
+- Genuine in-place 2-cycle walk (1.88 seconds); a separate upper-body reach. Frame update: animation mixer, VRM humanoid update, world matrices, then skeleton evaluation. Across 97 independent playback samples, the lowest retained boot sole stays within 4.17 mm of neutral through a baked pelvis height adjustment. Horizontal foot lock and root motion are not implemented.
+- Front captures are 1200 x 1540 real browser frames. The orange sash is retained, not replaced/hidden, and reads clean in the current neutral framing. Visible jagged lining at the throat, a notch in the neutral cuff and an outer opening in reach make this a fitting study, not polished output. No new collision pass is claimed for the graft/clip. The separate #10 cuff candidate is not included.

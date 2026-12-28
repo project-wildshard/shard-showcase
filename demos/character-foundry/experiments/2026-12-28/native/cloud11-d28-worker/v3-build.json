@@ -1,0 +1,31 @@
+{
+  "sourceSHA": "62b753e6606279b11536c060e93d42a11f548b586e168936392f0ba522a0203d",
+  "outSHA": "133712baf1087fdab2d64534ffcae77c9b2a8f9948501f46e068585d7d9817fc",
+  "geometry": {
+    "verts": 2702,
+    "touchedTriangles": 5724,
+    "maxMM": 1.714121258728055,
+    "minJacobian": 0.7698529637127771,
+    "noFlips": true,
+    "vertexHeightMinimum": 1.6467115879058838
+  },
+  "revisedDiffusePixels": 5912,
+  "paintedHood": [
+    {
+      "range": [
+        346,
+        432
+      ],
+      "medianHoodPixels": 2.9657389686098554,
+      "maximumHoodPixels": 4.145159411083566
+    },
+    {
+      "range": [
+        589,
+        672
+      ],
+      "medianHoodPixels": 2.744866094452423,
+      "maximumHoodPixels": 4.688275148673032
+    }
+  ]
+}

@@ -1,0 +1,239 @@
+{
+  "base": "4b9e7b3d8aa5264da06d630e82100e24a9189c3b36a188047af934e046d80200",
+  "native": "ff90ebc8895e9191b6a7ed4511baca6495557bd065be0193476534e7ddc83d90",
+  "unchangedGroom": "3ee6764029343b33fc12de17726b64d159cf7de60eb1004c7b0ca4d09c066777",
+  "sideReport": [
+    {
+      "where": "front",
+      "centerDepthMm": 20,
+      "baselineCenterDepthMm": 52,
+      "upperBilateralArcMm": 153.378,
+      "originalSideDepthMm": 46
+    },
+    {
+      "where": "back",
+      "centerDepthMm": 71,
+      "baselineCenterDepthMm": 52,
+      "upperBilateralArcMm": 152.595,
+      "originalSideDepthMm": 46
+    }
+  ],
+  "matched": [
+    {
+      "a": "front",
+      "b": "back",
+      "mm": 76.42,
+      "mismatchMm": 0
+    },
+    {
+      "a": "front",
+      "b": "back",
+      "mm": 76.42,
+      "mismatchMm": 0
+    },
+    {
+      "a": "front",
+      "b": "stand-front",
+      "mm": 142.435,
+      "mismatchMm": 2.842170943040401e-14
+    },
+    {
+      "a": "back",
+      "b": "stand-back",
+      "mm": 142.435,
+      "mismatchMm": 2.842170943040401e-14
+    },
+    {
+      "a": "stand-front",
+      "b": "stand-back",
+      "mm": 46,
+      "mismatchMm": 0
+    },
+    {
+      "a": "stand-front",
+      "b": "stand-back",
+      "mm": 46,
+      "mismatchMm": 0
+    },
+    {
+      "a": "front",
+      "b": "gothic-bishop-L",
+      "mm": 88.351,
+      "mismatchMm": 9.947598300641403e-14
+    },
+    {
+      "a": "front",
+      "b": "gothic-bishop-L",
+      "mm": 70.385,
+      "mismatchMm": 1.9895196601282805e-13
+    },
+    {
+      "a": "back",
+      "b": "gothic-bishop-L",
+      "mm": 70.385,
+      "mismatchMm": 2.842170943040401e-14
+    },
+    {
+      "a": "back",
+      "b": "gothic-bishop-L",
+      "mm": 82.281,
+      "mismatchMm": 1.1368683772161603e-13
+    },
+    {
+      "a": "gothic-bishop-L",
+      "b": "gothic-bishop-L",
+      "mm": 198.587,
+      "mismatchMm": 0
+    },
+    {
+      "a": "gothic-bishop-L",
+      "b": "gothic-bishop-L",
+      "mm": 228.222,
+      "mismatchMm": 2.842170943040401e-14
+    },
+    {
+      "a": "gothic-bishop-L",
+      "b": "gothic-wrist-fall-L",
+      "mm": 349.401,
+      "mismatchMm": 0
+    },
+    {
+      "a": "gothic-wrist-fall-L",
+      "b": "gothic-wrist-fall-L",
+      "mm": 43,
+      "mismatchMm": 0
+    },
+    {
+      "a": "front",
+      "b": "gothic-bishop-R",
+      "mm": 88.351,
+      "mismatchMm": 9.947598300641403e-14
+    },
+    {
+      "a": "front",
+      "b": "gothic-bishop-R",
+      "mm": 70.385,
+      "mismatchMm": 1.9895196601282805e-13
+    },
+    {
+      "a": "back",
+      "b": "gothic-bishop-R",
+      "mm": 70.385,
+      "mismatchMm": 2.842170943040401e-14
+    },
+    {
+      "a": "back",
+      "b": "gothic-bishop-R",
+      "mm": 82.281,
+      "mismatchMm": 1.1368683772161603e-13
+    },
+    {
+      "a": "gothic-bishop-R",
+      "b": "gothic-bishop-R",
+      "mm": 198.587,
+      "mismatchMm": 0
+    },
+    {
+      "a": "gothic-bishop-R",
+      "b": "gothic-bishop-R",
+      "mm": 228.222,
+      "mismatchMm": 0
+    },
+    {
+      "a": "gothic-bishop-R",
+      "b": "gothic-wrist-fall-R",
+      "mm": 349.401,
+      "mismatchMm": 0
+    },
+    {
+      "a": "gothic-wrist-fall-R",
+      "b": "gothic-wrist-fall-R",
+      "mm": 43,
+      "mismatchMm": 0
+    },
+    {
+      "a": "front",
+      "b": "shaped-window-facing-left",
+      "mm": 110.045,
+      "mismatchMm": 1.4210854715202004e-14
+    },
+    {
+      "a": "front",
+      "b": "shaped-window-facing-right",
+      "mm": 110.045,
+      "mismatchMm": 2.842170943040401e-14
+    },
+    {
+      "a": "shaped-window-facing-left",
+      "b": "shaped-window-facing-right",
+      "mm": 15,
+      "mismatchMm": 0
+    }
+  ],
+  "geometry": {
+    "neutral": {
+      "triangles": 10438,
+      "minArea": 0.000009052870519665746,
+      "matchedPairs": [
+        11,
+        11,
+        19,
+        19,
+        7,
+        7,
+        12,
+        10,
+        10,
+        11,
+        21,
+        24,
+        51,
+        7,
+        12,
+        10,
+        10,
+        11,
+        21,
+        24,
+        51,
+        7,
+        19,
+        19,
+        4
+      ]
+    },
+    "bent": {
+      "triangles": 10438,
+      "minArea": 0.000009052870519665746,
+      "matchedPairs": [
+        11,
+        11,
+        19,
+        19,
+        7,
+        7,
+        12,
+        10,
+        10,
+        11,
+        21,
+        24,
+        51,
+        7,
+        12,
+        10,
+        10,
+        11,
+        21,
+        24,
+        51,
+        7,
+        19,
+        19,
+        4
+      ]
+    }
+  },
+  "source": "https://www.jp.square-enix.com/nierautomata/assets/img/character/id01_image.png",
+  "scope": "Original reshaped collar roll: lowered the center front and raised the center back, replacing the two free fabric boundary curves while preserving the original neckline and existing side seam endpoints. Same yoke, sleeves, V9 skirt and exact Pale Bevel V5. No actual wearer, fit or render."
+}

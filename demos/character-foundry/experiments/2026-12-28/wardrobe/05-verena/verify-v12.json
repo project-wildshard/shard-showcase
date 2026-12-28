@@ -1,0 +1,283 @@
+{
+  "base": "8cbf0a5b051584d53141bb811c0f9569904bc8402a41f2565cd38085f822f9ed",
+  "native": "de005b28f8d5d2eb0655dad972cd51956f415cbbb3d3e1737f1e6f35feba5b4f",
+  "unchangedGroom": "1c973b414bc0b9f8622fcd8c0ab541acf264995c809f57f443e0b36c77f8191d",
+  "sideReport": [
+    {
+      "side": "right",
+      "outerHipPeplumDepthMm": 101,
+      "coveredArcMm": 112.915
+    },
+    {
+      "side": "left",
+      "outerHipPeplumDepthMm": 89,
+      "coveredArcMm": 113.238
+    }
+  ],
+  "matched": [
+    {
+      "a": "front-2-2",
+      "b": "back",
+      "mm": 48.662,
+      "mismatchMm": 0
+    },
+    {
+      "a": "front-2-2",
+      "b": "back",
+      "mm": 48.662,
+      "mismatchMm": 0
+    },
+    {
+      "a": "front-2",
+      "b": "back",
+      "mm": 70.069,
+      "mismatchMm": 2.842170943040401e-14
+    },
+    {
+      "a": "front",
+      "b": "back",
+      "mm": 70.069,
+      "mismatchMm": 5.684341886080802e-14
+    },
+    {
+      "a": "back",
+      "b": "rear-collar-stand",
+      "mm": 191.753,
+      "mismatchMm": 5.684341886080802e-14
+    },
+    {
+      "a": "front-2-2",
+      "b": "left-lapel-return",
+      "mm": 120.357,
+      "mismatchMm": 2.842170943040401e-14
+    },
+    {
+      "a": "front-2-2",
+      "b": "right-lapel-return",
+      "mm": 120.357,
+      "mismatchMm": 5.684341886080802e-14
+    },
+    {
+      "a": "rear-collar-stand",
+      "b": "left-lapel-return",
+      "mm": 54,
+      "mismatchMm": 0
+    },
+    {
+      "a": "rear-collar-stand",
+      "b": "right-lapel-return",
+      "mm": 54,
+      "mismatchMm": 0
+    },
+    {
+      "a": "front",
+      "b": "front-2-2",
+      "mm": 165.409,
+      "mismatchMm": 0
+    },
+    {
+      "a": "front-2",
+      "b": "front-2-2",
+      "mm": 177.052,
+      "mismatchMm": 2.842170943040401e-14
+    },
+    {
+      "a": "front-2",
+      "b": "dusk-sleeve-L",
+      "mm": 97.79,
+      "mismatchMm": 7.105427357601002e-14
+    },
+    {
+      "a": "front-2-2",
+      "b": "dusk-sleeve-L",
+      "mm": 85.62,
+      "mismatchMm": 1.9895196601282805e-13
+    },
+    {
+      "a": "back",
+      "b": "dusk-sleeve-L",
+      "mm": 183.404,
+      "mismatchMm": 0
+    },
+    {
+      "a": "dusk-sleeve-L",
+      "b": "dusk-sleeve-L",
+      "mm": 476.881,
+      "mismatchMm": 0
+    },
+    {
+      "a": "dusk-sleeve-L",
+      "b": "dusk-pale-cuff-L",
+      "mm": 190,
+      "mismatchMm": 0
+    },
+    {
+      "a": "dusk-pale-cuff-L",
+      "b": "dusk-pale-cuff-L",
+      "mm": 30,
+      "mismatchMm": 0
+    },
+    {
+      "a": "front",
+      "b": "dusk-sleeve-R",
+      "mm": 71.739,
+      "mismatchMm": 1.9895196601282805e-13
+    },
+    {
+      "a": "front-2-2",
+      "b": "dusk-sleeve-R",
+      "mm": 111.672,
+      "mismatchMm": 4.689582056016661e-13
+    },
+    {
+      "a": "back",
+      "b": "dusk-sleeve-R",
+      "mm": 183.404,
+      "mismatchMm": 0
+    },
+    {
+      "a": "dusk-sleeve-R",
+      "b": "dusk-sleeve-R",
+      "mm": 476.881,
+      "mismatchMm": 0
+    },
+    {
+      "a": "dusk-sleeve-R",
+      "b": "dusk-pale-cuff-R",
+      "mm": 190,
+      "mismatchMm": 0
+    },
+    {
+      "a": "dusk-pale-cuff-R",
+      "b": "dusk-pale-cuff-R",
+      "mm": 30,
+      "mismatchMm": 0
+    },
+    {
+      "a": "dusk-pale-cuff-L",
+      "b": "dusk-embroidered-cuff-L-0",
+      "mm": 48.795,
+      "mismatchMm": 4.973799150320701e-14
+    },
+    {
+      "a": "dusk-pale-cuff-L",
+      "b": "dusk-embroidered-cuff-L-1",
+      "mm": 55.688,
+      "mismatchMm": 1.4210854715202004e-14
+    },
+    {
+      "a": "dusk-pale-cuff-L",
+      "b": "dusk-embroidered-cuff-L-2",
+      "mm": 99.445,
+      "mismatchMm": 7.105427357601002e-14
+    },
+    {
+      "a": "dusk-pale-cuff-R",
+      "b": "dusk-embroidered-cuff-R-0",
+      "mm": 48.795,
+      "mismatchMm": 4.973799150320701e-14
+    },
+    {
+      "a": "dusk-pale-cuff-R",
+      "b": "dusk-embroidered-cuff-R-1",
+      "mm": 55.688,
+      "mismatchMm": 1.4210854715202004e-14
+    },
+    {
+      "a": "dusk-pale-cuff-R",
+      "b": "dusk-embroidered-cuff-R-2",
+      "mm": 99.445,
+      "mismatchMm": 8.526512829121202e-14
+    },
+    {
+      "a": "back",
+      "b": "dusk-black-peplum-right",
+      "mm": 112.915,
+      "mismatchMm": 9.947598300641403e-14
+    },
+    {
+      "a": "back",
+      "b": "dusk-black-peplum-left",
+      "mm": 113.238,
+      "mismatchMm": 0
+    }
+  ],
+  "geometry": {
+    "neutral": {
+      "triangles": 11714,
+      "minArea": 0.00001823652446678451,
+      "matchedPairs": [
+        4,
+        4,
+        6,
+        6,
+        25,
+        16,
+        16,
+        8,
+        8,
+        13,
+        14,
+        12,
+        11,
+        21,
+        54,
+        25,
+        5,
+        9,
+        13,
+        21,
+        54,
+        25,
+        5,
+        9,
+        10,
+        18,
+        9,
+        10,
+        18,
+        17,
+        17
+      ]
+    },
+    "bent": {
+      "triangles": 11714,
+      "minArea": 0.000012417803365783665,
+      "matchedPairs": [
+        4,
+        4,
+        6,
+        6,
+        25,
+        16,
+        16,
+        8,
+        8,
+        13,
+        14,
+        12,
+        11,
+        21,
+        54,
+        25,
+        5,
+        9,
+        13,
+        21,
+        54,
+        25,
+        5,
+        9,
+        10,
+        18,
+        9,
+        10,
+        18,
+        17,
+        17
+      ]
+    }
+  },
+  "source": "https://www.thewitcher.com/us/en/witcher3",
+  "scope": "Original tailcoat contour: a high 52mm rear hem inset and matched dark peplum flares on the hips, leaving middle waist open for the retained independent girdle. Exact collar, sleeves, ivory pointed cuffs and outside outfit preserved. Native draft/synthetic meshing only; no actual wearer, fit, drape or render."
+}

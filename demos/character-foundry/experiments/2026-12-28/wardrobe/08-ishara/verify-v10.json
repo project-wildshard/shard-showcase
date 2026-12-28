@@ -1,0 +1,335 @@
+{
+  "base": "0f48329e49267937b8a83ad39b67a0fb40175051bf1d81e3f7b2753bb884b068",
+  "native": "dc5c6821a9b2a62070b3900449a8bec775316f1011cfe4f8cdfd556dd100eb8b",
+  "unchangedGroom": "c6cdddea5f9bfb17f8715f8397ddb1791cd191a703444bec151ba1894b2833d4",
+  "sideReport": {
+    "ivoryDraftDepthMm": 249,
+    "garnetDraftDepthMm": 174,
+    "frontMountMm": 141.915,
+    "oppositeFrontMountMm": 102.315,
+    "joinedReturnMm": 151.344,
+    "shoulderCapsAndLaceSleevesExact": true
+  },
+  "matched": [
+    {
+      "a": "front-2",
+      "b": "back",
+      "mm": 69.44,
+      "mismatchMm": 0
+    },
+    {
+      "a": "right-2",
+      "b": "back",
+      "mm": 69.44,
+      "mismatchMm": 1.4210854715202004e-14
+    },
+    {
+      "a": "front-3",
+      "b": "back",
+      "mm": 184.911,
+      "mismatchMm": 6.821210263296962e-13
+    },
+    {
+      "a": "front-3",
+      "b": "back",
+      "mm": 162.849,
+      "mismatchMm": 0
+    },
+    {
+      "a": "front-2",
+      "b": "back",
+      "mm": 169.208,
+      "mismatchMm": 0
+    },
+    {
+      "a": "right-3",
+      "b": "back",
+      "mm": 184.911,
+      "mismatchMm": 4.547473508864641e-13
+    },
+    {
+      "a": "right-3",
+      "b": "back",
+      "mm": 162.849,
+      "mismatchMm": 5.684341886080802e-14
+    },
+    {
+      "a": "right-2",
+      "b": "back",
+      "mm": 169.208,
+      "mismatchMm": 2.842170943040401e-14
+    },
+    {
+      "a": "back",
+      "b": "rear-collar-stand",
+      "mm": 166.114,
+      "mismatchMm": 5.684341886080802e-14
+    },
+    {
+      "a": "front-2",
+      "b": "left-lapel-return",
+      "mm": 42.268,
+      "mismatchMm": 1.4210854715202004e-14
+    },
+    {
+      "a": "right-2",
+      "b": "right-lapel-return",
+      "mm": 42.268,
+      "mismatchMm": 4.263256414560601e-14
+    },
+    {
+      "a": "rear-collar-stand",
+      "b": "left-lapel-return",
+      "mm": 41,
+      "mismatchMm": 0
+    },
+    {
+      "a": "rear-collar-stand",
+      "b": "right-lapel-return",
+      "mm": 41,
+      "mismatchMm": 0
+    },
+    {
+      "a": "front-3",
+      "b": "front-2",
+      "mm": 140.731,
+      "mismatchMm": 0
+    },
+    {
+      "a": "right-3",
+      "b": "right-2",
+      "mm": 140.731,
+      "mismatchMm": 0
+    },
+    {
+      "a": "front",
+      "b": "front-3",
+      "mm": 227.995,
+      "mismatchMm": 0
+    },
+    {
+      "a": "right",
+      "b": "right-3",
+      "mm": 227.995,
+      "mismatchMm": 0
+    },
+    {
+      "a": "right-3",
+      "b": "side-fan-pearl",
+      "mm": 94.981,
+      "mismatchMm": 8.526512829121202e-14
+    },
+    {
+      "a": "side-fan-pearl",
+      "b": "side-fan-rose-facing",
+      "mm": 251.617,
+      "mismatchMm": 5.684341886080802e-14
+    },
+    {
+      "a": "right-2",
+      "b": "pearl-sleeve-L",
+      "mm": 185.71,
+      "mismatchMm": 5.684341886080802e-14
+    },
+    {
+      "a": "back",
+      "b": "pearl-sleeve-L",
+      "mm": 185.71,
+      "mismatchMm": 8.526512829121202e-14
+    },
+    {
+      "a": "pearl-sleeve-L",
+      "b": "pearl-sleeve-L",
+      "mm": 469.596,
+      "mismatchMm": 0
+    },
+    {
+      "a": "pearl-sleeve-L",
+      "b": "pearl-cuff-L",
+      "mm": 194,
+      "mismatchMm": 0
+    },
+    {
+      "a": "pearl-cuff-L",
+      "b": "pearl-cuff-L",
+      "mm": 31,
+      "mismatchMm": 0
+    },
+    {
+      "a": "front-2",
+      "b": "pearl-sleeve-R",
+      "mm": 185.71,
+      "mismatchMm": 8.526512829121202e-14
+    },
+    {
+      "a": "back",
+      "b": "pearl-sleeve-R",
+      "mm": 185.71,
+      "mismatchMm": 8.526512829121202e-14
+    },
+    {
+      "a": "pearl-sleeve-R",
+      "b": "pearl-sleeve-R",
+      "mm": 469.596,
+      "mismatchMm": 0
+    },
+    {
+      "a": "pearl-sleeve-R",
+      "b": "pearl-cuff-R",
+      "mm": 194,
+      "mismatchMm": 0
+    },
+    {
+      "a": "pearl-cuff-R",
+      "b": "pearl-cuff-R",
+      "mm": 31,
+      "mismatchMm": 0
+    },
+    {
+      "a": "ivory-contoured-left",
+      "b": "garnet-waist-flare-left",
+      "mm": 61.315,
+      "mismatchMm": 0
+    },
+    {
+      "a": "ivory-contoured-right",
+      "b": "garnet-waist-flare-right",
+      "mm": 61.315,
+      "mismatchMm": 0
+    },
+    {
+      "a": "vanguard-coal-cap-L",
+      "b": "vanguard-gold-turn-a-L",
+      "mm": 99.925,
+      "mismatchMm": 1.7053025658242404e-13
+    },
+    {
+      "a": "vanguard-coal-cap-L",
+      "b": "vanguard-gold-turn-b-L",
+      "mm": 108.681,
+      "mismatchMm": 5.684341886080802e-14
+    },
+    {
+      "a": "vanguard-coal-cap-R",
+      "b": "vanguard-gold-turn-a-R",
+      "mm": 99.925,
+      "mismatchMm": 1.7053025658242404e-13
+    },
+    {
+      "a": "vanguard-coal-cap-R",
+      "b": "vanguard-gold-turn-b-R",
+      "mm": 108.681,
+      "mismatchMm": 5.684341886080802e-14
+    },
+    {
+      "a": "front",
+      "b": "vanguard-ivory-skirt-drop",
+      "mm": 141.915,
+      "mismatchMm": 8.526512829121202e-14
+    },
+    {
+      "a": "right",
+      "b": "vanguard-ruby-under-turn",
+      "mm": 102.315,
+      "mismatchMm": 1.4210854715202004e-14
+    },
+    {
+      "a": "vanguard-ivory-skirt-drop",
+      "b": "vanguard-ruby-under-turn",
+      "mm": 151.344,
+      "mismatchMm": 0
+    }
+  ],
+  "geometry": {
+    "neutral": {
+      "triangles": 14831,
+      "minArea": 0.000013706770322507875,
+      "matchedPairs": [
+        5,
+        5,
+        13,
+        11,
+        12,
+        13,
+        11,
+        12,
+        22,
+        6,
+        6,
+        6,
+        6,
+        10,
+        10,
+        15,
+        15,
+        12,
+        29,
+        16,
+        16,
+        40,
+        23,
+        4,
+        16,
+        16,
+        40,
+        23,
+        4,
+        8,
+        8,
+        15,
+        17,
+        15,
+        17,
+        21,
+        16,
+        23
+      ]
+    },
+    "bent": {
+      "triangles": 14831,
+      "minArea": 0.000013706770322507875,
+      "matchedPairs": [
+        5,
+        5,
+        13,
+        11,
+        12,
+        13,
+        11,
+        12,
+        22,
+        6,
+        6,
+        6,
+        6,
+        10,
+        10,
+        15,
+        15,
+        12,
+        29,
+        16,
+        16,
+        40,
+        23,
+        4,
+        16,
+        16,
+        40,
+        23,
+        4,
+        8,
+        8,
+        15,
+        17,
+        15,
+        17,
+        21,
+        16,
+        23
+      ]
+    }
+  },
+  "source": "https://us-east-1-bandai.graphassets.com/AXzioIclSWilEjFtsMJPwz/A5BFWnObROmwK4H0n5yw",
+  "scope": "Original asymmetric skirt layering: lower pearl drop and shorter garnet return sewn to two independent free front hem arcs and to one another. Previous shoulder caps, lace sleeves, yoke, exact face/body and Rosepin V5 retained. No authorized exact wearer, drape/motion/fit or photo."
+}

@@ -1,0 +1,255 @@
+{
+  "base": "69732842ed1c59dad5b71e04aae93be863a393eeacb6b5a1bf242fc834f78f9b",
+  "native": "cd3880dc0546836ae38849c82eb7e25de087e54823ec3ce5bce96162612fa4b3",
+  "unchangedGroom": "76f3e14758f52bddf3f1606ee9a9421173b0efe03009263b51abe36e1d681106",
+  "sideReport": {
+    "necklineStandDraftDepthMm": 112,
+    "lapelCrossingDraftDepthMm": 104,
+    "freeNecklineMountMm": 77.63,
+    "freeLapelMountMm": 90.984,
+    "sharedDiagonalMm": 97.719,
+    "existingYokeAndRawSeamsPreserved": true
+  },
+  "matched": [
+    {
+      "a": "front-2",
+      "b": "back",
+      "mm": 52.202,
+      "mismatchMm": 0
+    },
+    {
+      "a": "front",
+      "b": "back",
+      "mm": 54.12,
+      "mismatchMm": 0
+    },
+    {
+      "a": "front",
+      "b": "back",
+      "mm": 134.404,
+      "mismatchMm": 0
+    },
+    {
+      "a": "front-2",
+      "b": "back",
+      "mm": 134.523,
+      "mismatchMm": 0
+    },
+    {
+      "a": "front",
+      "b": "front-2",
+      "mm": 200.369,
+      "mismatchMm": 0
+    },
+    {
+      "a": "front-2",
+      "b": "dark-hollow-lapel",
+      "mm": 105.549,
+      "mismatchMm": 2.842170943040401e-14
+    },
+    {
+      "a": "front",
+      "b": "ember-drape-L",
+      "mm": 128.207,
+      "mismatchMm": 0
+    },
+    {
+      "a": "back",
+      "b": "ember-drape-L",
+      "mm": 128.207,
+      "mismatchMm": 0
+    },
+    {
+      "a": "ember-drape-L",
+      "b": "ember-drape-L",
+      "mm": 403.636,
+      "mismatchMm": 0
+    },
+    {
+      "a": "ember-drape-L",
+      "b": "ember-return-L",
+      "mm": 390.415,
+      "mismatchMm": 0
+    },
+    {
+      "a": "ember-return-L",
+      "b": "ember-return-L",
+      "mm": 69,
+      "mismatchMm": 0
+    },
+    {
+      "a": "front-2",
+      "b": "ember-drape-R",
+      "mm": 123.17,
+      "mismatchMm": 4.263256414560601e-14
+    },
+    {
+      "a": "back",
+      "b": "ember-drape-R",
+      "mm": 123.17,
+      "mismatchMm": 4.263256414560601e-14
+    },
+    {
+      "a": "ember-drape-R",
+      "b": "ember-drape-R",
+      "mm": 91.93,
+      "mismatchMm": 1.4210854715202004e-14
+    },
+    {
+      "a": "ember-drape-R",
+      "b": "ember-return-R",
+      "mm": 220.341,
+      "mismatchMm": 0
+    },
+    {
+      "a": "ember-return-R",
+      "b": "ember-return-R",
+      "mm": 21,
+      "mismatchMm": 0
+    },
+    {
+      "a": "front",
+      "b": "tapered-waist-front",
+      "mm": 49.208,
+      "mismatchMm": 2.1316282072803006e-13
+    },
+    {
+      "a": "front-2",
+      "b": "tapered-waist-front-2",
+      "mm": 142.19,
+      "mismatchMm": 1.9895196601282805e-13
+    },
+    {
+      "a": "back",
+      "b": "tapered-waist-back",
+      "mm": 191.397,
+      "mismatchMm": 0
+    },
+    {
+      "a": "tapered-waist-front",
+      "b": "tapered-waist-front-2",
+      "mm": 87,
+      "mismatchMm": 0
+    },
+    {
+      "a": "tapered-waist-front",
+      "b": "tapered-waist-back",
+      "mm": 46.69,
+      "mismatchMm": 0
+    },
+    {
+      "a": "tapered-waist-front-2",
+      "b": "tapered-waist-back",
+      "mm": 46.69,
+      "mismatchMm": 0
+    },
+    {
+      "a": "ember-return-L",
+      "b": "left-cuff-feather-1",
+      "mm": 80.993,
+      "mismatchMm": 1.7053025658242404e-13
+    },
+    {
+      "a": "ember-return-L",
+      "b": "left-cuff-feather-2",
+      "mm": 81.774,
+      "mismatchMm": 4.263256414560601e-14
+    },
+    {
+      "a": "ember-return-L",
+      "b": "left-cuff-feather-3",
+      "mm": 82.65,
+      "mismatchMm": 1.4210854715202004e-14
+    },
+    {
+      "a": "front",
+      "b": "ember-rising-crossover",
+      "mm": 77.63,
+      "mismatchMm": 1.1368683772161603e-13
+    },
+    {
+      "a": "dark-hollow-lapel",
+      "b": "ember-plum-cross-return",
+      "mm": 90.984,
+      "mismatchMm": 4.263256414560601e-14
+    },
+    {
+      "a": "ember-rising-crossover",
+      "b": "ember-plum-cross-return",
+      "mm": 97.719,
+      "mismatchMm": 0
+    }
+  ],
+  "geometry": {
+    "neutral": {
+      "triangles": 8812,
+      "minArea": 0.000012668593680624924,
+      "matchedPairs": [
+        6,
+        6,
+        14,
+        14,
+        21,
+        16,
+        14,
+        14,
+        38,
+        44,
+        9,
+        13,
+        13,
+        9,
+        25,
+        3,
+        6,
+        17,
+        22,
+        11,
+        6,
+        6,
+        13,
+        13,
+        13,
+        12,
+        14,
+        15
+      ]
+    },
+    "bent": {
+      "triangles": 8812,
+      "minArea": 0.000012668593680624924,
+      "matchedPairs": [
+        6,
+        6,
+        14,
+        14,
+        21,
+        16,
+        14,
+        14,
+        38,
+        44,
+        9,
+        13,
+        13,
+        9,
+        25,
+        3,
+        6,
+        17,
+        22,
+        11,
+        6,
+        6,
+        13,
+        13,
+        13,
+        12,
+        14,
+        15
+      ]
+    }
+  },
+  "source": "https://wutheringwaves.kurogames.com/en/main/news/detail/1061",
+  "scope": "Sewn asymmetric two-piece raised neckline crossing joins the original ivory front to the existing charcoal-wine lapel along free edges. Prior yoke, both sleeves, rear skirt, other outfit and exact Emberfan V3 preserved. Source only, no exact wearer or fit/render proof."
+}

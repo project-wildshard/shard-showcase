@@ -1,0 +1,182 @@
+[
+  {
+    "path": "01-cage/storm-courier-clay.glb",
+    "bytes": 1614516,
+    "generator": "Khronos glTF Blender I/O v4.3.47",
+    "extension_names": [],
+    "skin_count": 0,
+    "skins": [],
+    "animation_count": 0,
+    "animations": [],
+    "mesh_count": 82,
+    "primitives": 82,
+    "rest_scene_bounds": {
+      "min": [
+        -0.31371986865997314,
+        0.012124508619308472,
+        -0.1327015459537506
+      ],
+      "max": [
+        0.31371983885765076,
+        1.8418691158294678,
+        0.14848999679088593
+      ],
+      "extent": [
+        0.6274397075176239,
+        1.8297446072101593,
+        0.28119154274463654
+      ],
+      "note": "Conservative transformed primitive AABBs, ignoring morph, skin, animation."
+    },
+    "position_vertices_sum": 43988,
+    "triangle_count_known_sum": 84064,
+    "max_morphs_per_primitive": 0,
+    "check_scope": "Offline numerical smoke tests only; no visual, playback, material, or collision certification.",
+    "accessors_checked": 220,
+    "accessors_total": 220,
+    "issues": [],
+    "warnings": []
+  },
+  {
+    "path": "03-vrm/storm-courier.vrm",
+    "bytes": 6225368,
+    "generator": "Khronos glTF Blender I/O v4.3.47",
+    "extension_names": [
+      "KHR_materials_unlit",
+      "VRMC_vrm",
+      "VRMC_materials_mtoon"
+    ],
+    "skin_count": 1,
+    "skins": [
+      {
+        "name": "Armature",
+        "joints": 67,
+        "inverse_bind_accessor": 18,
+        "binding_nodes": [
+          67,
+          68,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121
+        ]
+      }
+    ],
+    "animation_count": 0,
+    "animations": [],
+    "mesh_count": 54,
+    "primitives": 64,
+    "rest_scene_bounds": {
+      "min": [
+        -0.7816996574401855,
+        0.0004947283305227757,
+        -0.12700000405311584
+      ],
+      "max": [
+        0.7806820273399353,
+        1.8116520643234253,
+        0.18053148686885834
+      ],
+      "extent": [
+        1.5623816847801208,
+        1.8111573359929025,
+        0.3075314909219742
+      ],
+      "note": "Conservative transformed primitive AABBs, ignoring morph, skin, animation."
+    },
+    "position_vertices_sum": 17283,
+    "triangle_count_known_sum": 29963,
+    "max_morphs_per_primitive": 54,
+    "check_scope": "Offline numerical smoke tests only; no visual, playback, material, or collision certification.",
+    "accessors_checked": 1323,
+    "accessors_total": 1323,
+    "issues": [],
+    "warnings": []
+  },
+  {
+    "path": "04-implicit/v3-fixed/storm-courier-04-v3.glb",
+    "bytes": 2857252,
+    "generator": "Khronos glTF Blender I/O v4.3.47",
+    "extension_names": [],
+    "skin_count": 0,
+    "skins": [],
+    "animation_count": 0,
+    "animations": [],
+    "mesh_count": 100,
+    "primitives": 100,
+    "rest_scene_bounds": {
+      "min": [
+        -0.2764873688560313,
+        0.03500000014901161,
+        -0.1141753831773088
+      ],
+      "max": [
+        0.2769044172438238,
+        1.913922667503357,
+        0.15399999916553497
+      ],
+      "extent": [
+        0.5533917860998552,
+        1.8789226673543453,
+        0.26817538234284377
+      ],
+      "note": "Conservative transformed primitive AABBs, ignoring morph, skin, animation."
+    },
+    "position_vertices_sum": 76871,
+    "triangle_count_known_sum": 145420,
+    "max_morphs_per_primitive": 0,
+    "check_scope": "Offline numerical smoke tests only; no visual, playback, material, or collision certification.",
+    "accessors_checked": 303,
+    "accessors_total": 303,
+    "issues": [],
+    "warnings": []
+  }
+]

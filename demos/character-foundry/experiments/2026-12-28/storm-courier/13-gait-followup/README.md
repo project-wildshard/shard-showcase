@@ -1,0 +1,8 @@
+# 13 — Storm Courier shorter-step follow-up
+Private gait study. Same exact hashed #03 human/VRM, #08 V2 jacket and #09 MToon runtime; body, skin, hair, outfit, rig and separate reach untouched. Only gait pose and timing change. Uses #12's world-forward path and neutral sole markers rather than fitting a constant speed to the rejected #11 track.
+
+The #13 stride slows world travel 0.90→0.82 m/s but shortens each two-step cycle from 0.94→0.80 seconds (128→150 steps/min). The traveled distance per step drops 423→328mm. Lower stance reach permits raising the hips 24mm: sink 71→47mm from neutral. The target solver uses previous angles, a damped line search, and negative knee flex only. Swing clearance target drops 104→77mm. No new garment collision certification.
+
+Results: +Z path, 1.312m over two cycles; 321 sampled states at 200Hz. Worst heel/toe longitudinal marker span 9.72mm vs #12 12.00mm. Lowest sole −0.876mm relative to neutral (still above grid plane). Minimum hand-joint floor height 914mm; hand-to-coat collision not tested. Worst solved ankle error under 0.001mm. The separate 31mm hip-sink trial failed (427mm max target error, 406mm slide, 48mm sole penetration) and is not shown. See rejected-31mm-summary.json.
+
+Frames and close phase matches against #12 show a modestly straighter gait but the knees remain bent through midstance, so not a clear showcase improvement. Reproduce with Three.js 0.187.0, Playwright 1.65.0, and @sparticuz/chromium 143.0.4 installed in ../../capture-runtime/deps/node_modules. From this folder check pinned source SHA256s then run node capture.cjs. Eight-plus real 1200x1540 profile/three-quarter fixed-floor motion frames and full metrics are provided.

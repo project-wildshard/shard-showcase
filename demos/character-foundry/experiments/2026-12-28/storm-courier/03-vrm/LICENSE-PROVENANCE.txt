@@ -1,0 +1,15 @@
+UPSTREAM BASE — CC0 1.0
+Base_Male, VRoid Project (pixiv Inc.), originally published as a VRoid base model.
+Exact fetched asset: https://handy.moe/3d/files/base-male.vrm
+Mirror record: https://handy.moe/3d/base-male/
+First-party licensing authority: https://vroid.pixiv.help/hc/en-us/articles/4402614652569-Do-VRoid-Studio-s-sample-models-come-with-conditions-of-use
+The VRM 0.x asset's own metadata: title Base_Male, author VRoid Project in Japanese, licenseName CC0, allowedUserName Everyone, commercialUssageName Allow, model license settings allow modification and redistribution. An upstream signed-in model fetch was not required.
+CC0 text: https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+New source and adaptation: private Wildshard clean-room design, not released or presented as a Pixiv authored character. Source VRM1 meta restricts distribution of this new combined study. No other game mesh, costume model, character identity, or texture was sourced.
+
+Toolchain references (applications/software not distributed):
+- Blender https://www.blender.org/
+- Three.js https://github.com/mrdoob/three.js
+- Three VRM v3.4.5 https://github.com/pixiv/three-vrm
+- VRM1 convention and extension specification https://vrm.dev/en/vrm/gltf/vrm10_details/

@@ -1,0 +1,68 @@
+{
+  "originalPaths": 40597,
+  "newPaths": 2200,
+  "originalPathDataByteExact": true,
+  "scalpRadiusMm": [
+    0.85,
+    3.38
+  ],
+  "states": [
+    {
+      "frame": 0,
+      "yaw": 0,
+      "pitch": 0,
+      "probes": 50600,
+      "removed": 0,
+      "targetMeshes": 2
+    },
+    {
+      "frame": 0,
+      "yaw": -18,
+      "pitch": -7,
+      "probes": 50600,
+      "removed": 0,
+      "targetMeshes": 2
+    },
+    {
+      "frame": 0,
+      "yaw": 18,
+      "pitch": -7,
+      "probes": 50600,
+      "removed": 0,
+      "targetMeshes": 2
+    },
+    {
+      "frame": 0,
+      "yaw": -18,
+      "pitch": 7,
+      "probes": 50600,
+      "removed": 0,
+      "targetMeshes": 2
+    },
+    {
+      "frame": 0,
+      "yaw": 18,
+      "pitch": 7,
+      "probes": 50600,
+      "removed": 0,
+      "targetMeshes": 2
+    },
+    {
+      "frame": 13,
+      "yaw": 0,
+      "pitch": 0,
+      "probes": 50600,
+      "removed": 0,
+      "targetMeshes": 2
+    },
+    {
+      "frame": 37,
+      "yaw": 0,
+      "pitch": 0,
+      "probes": 50600,
+      "removed": 0,
+      "targetMeshes": 6
+    }
+  ],
+  "zeroNewCheckedIntersections": true
+}

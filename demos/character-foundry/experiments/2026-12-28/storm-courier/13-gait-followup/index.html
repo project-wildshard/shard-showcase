@@ -1,0 +1,298 @@
+<!doctype html><html><head><meta charset=utf-8><script type=importmap>{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script><style>body{margin:0;background:#17232d}canvas{display:block}#ui{position:absolute;top:14px;left:14px;color:#f0eee8;font:15px sans-serif;background:#1a2832e8;padding:12px;border-radius:10px}button{margin:3px}</style></head><body><div id=ui><b>13 • Storm Courier</b><br><button id=old>Original coat</button><button id=coat>Sewn coat</button><button id=idle>Standing</button><button id=walk>Walk</button><button id=reach>Reach</button></div><script type=module>
+import * as T from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {VRMLoaderPlugin} from '/three-vrm.module.js';
+const DEG=Math.PI/180;
+const slim=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
+const rx=[/^01tailoredcroppedweather/,/^continuousrolledcoathem/,/^fittedtaperedsleeve/,/^rolledleathercuff/,/^cuffstitch/,/^insetupperarmbinding/,/^ivoryhighstandcollar/,/^ivorysplitfoldedcollar/,/^stormlapel/,/^thinpipedlapel/,/^asymmetricboundclosure/,/^forgedbrassbridge/];
+const drx=[/^[rl]rolledcuff/,/^[rl]setinarmholetopstitch/,/^08sixpanelcoat/,/^croppedbinding/,/^stitchedpaneledge/,/^foldedstormfacinglapel/,/^pipedrolledlapeledge/,/^tallboundlinencollarpetal/,/^chestpocketboundwelt/,/^doubleendedbrassclasp/];
+const chk=(x,m)=>{if(!x)throw Error(m)};
+const meshList=root=>{let a=[];root.traverse(o=>{if(o.isSkinnedMesh)a.push(o)});return a};
+const errM=(a,b)=>Math.max(...a.elements.map((v,i)=>Math.abs(v-b.elements[i])));
+const M=(bone,inv,bm)=>new T.Matrix4().multiplyMatrices(bone.matrixWorld,inv).multiply(bm);
+try{
+const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+renderer.setSize(600,770);renderer.setPixelRatio(2);renderer.outputColorSpace=T.SRGBColorSpace;document.body.appendChild(renderer.domElement);
+const scene=new T.Scene();scene.background=new T.Color(0x17232d);
+const l=new GLTFLoader();l.register(p=>new VRMLoaderPlugin(p));
+const [orig,plain]=await Promise.all([l.loadAsync('/receiver.vrm'),new GLTFLoader().loadAsync('/garment.glb')]);
+const v=orig.userData.vrm,h=v.humanoid;chk(v.meta.metaVersion==='1','Wrong avatar format');
+scene.add(v.scene);
+const detached=new T.Group();detached.add(plain.scene);scene.add(detached);
+const donorMeshes=meshList(plain.scene);
+const receiverMeshes=meshList(v.scene);
+let jacket=donorMeshes.filter(o=>drx.some(r=>r.test(slim(o.name))));
+let old=receiverMeshes.filter(o=>rx.some(r=>r.test(slim(o.name))));
+const receiverRoot=receiverMeshes.find(o=>slim(o.name).startsWith('body')&&o.skeleton.bones.length===67);
+chk(receiverRoot&&jacket.length>=20&&old.length>=20,'Missing exact pair old:'+old.length+' new:'+jacket.length);
+const sk=receiverRoot.skeleton, jointNames=sk.bones.map(b=>b.name);
+chk(new Set(jointNames).size===67,'bone ambiguity');
+const snapInverses=JSON.stringify(sk.boneInverses.map(m=>m.elements.slice()));
+const donorsInverses=jacket.map(o=>JSON.stringify(o.skeleton.boneInverses.map(m=>m.elements.slice())));
+v.update(0); scene.updateMatrixWorld(true);
+let compare=[];
+for(const phi of [0,Math.PI]){
+ detached.rotation.y=phi;scene.updateMatrixWorld(true);
+ let top=0,eff=0,ibm=0,Bmat=0;
+ for(const o of [...jacket,donorMeshes.find(o=>slim(o.name).startsWith('body'))]){
+  const j=o.skeleton.bones.map(b=>b.name);
+  chk(JSON.stringify(j)===JSON.stringify(jointNames),'ordered joint mismatch: '+o.name);
+  for(let i=0;i<67;i++){
+   const d=o.skeleton.boneInverses[i],b=sk.boneInverses[i];
+   ibm=Math.max(ibm,errM(d,b));
+   top=Math.max(top,errM(o.skeleton.bones[i].matrixWorld,sk.bones[i].matrixWorld));
+   eff=Math.max(eff,errM(M(o.skeleton.bones[i],d,o.bindMatrix),M(sk.bones[i],b,o.bindMatrix)));
+  }
+  Bmat=Math.max(Bmat,errM(o.bindMatrix,receiverRoot.bindMatrix));
+ }
+ compare.push({yawDeg:phi/DEG,boneWorldMax:top,effectiveMax:eff,inverseMax:ibm,donorVsReceiverBindMax:Bmat});
+}
+const aligned=compare.reduce((a,b)=>a.effectiveMax<=b.effectiveMax?a:b);
+chk(aligned.effectiveMax<3e-5&&aligned.inverseMax<3e-6,'unsafe pair '+JSON.stringify(compare));
+detached.rotation.y=aligned.yawDeg*DEG;scene.updateMatrixWorld(true);
+function sampleWorld(o,i){return o.getVertexPosition(i,new T.Vector3()).applyMatrix4(o.matrixWorld)}
+function landmarks(a,b,strict){
+ const na=a.geometry.attributes.position.count,nb=b.geometry.attributes.position.count;
+ if(na!==nb){if(strict)throw Error('landmark mesh size mismatch '+a.name+' '+na+' '+nb);return null}
+ a.skeleton.update();b.skeleton.update();let e=0,p=0,c=0;
+ const baseA=a.geometry.attributes.position, baseB=b.geometry.attributes.position;
+ for(let i=0;i<na;i+=Math.max(1,Math.floor(na/46))){
+  p=Math.max(p,new T.Vector3().fromBufferAttribute(baseA,i).distanceTo(new T.Vector3().fromBufferAttribute(baseB,i)));
+  e=Math.max(e,sampleWorld(a,i).distanceTo(sampleWorld(b,i)));c++;
+ }
+ return {source:a.name,target:b.name,samples:c,positionsMax:p,worldMax:e};
+}
+const preserved=[];
+for(const o of donorMeshes){
+ if(!/^(body|face|biascutrustwaistsash|sashupperrib|winddraggedsashtail|courierraisedbeltplaque|closecroppedfittedscalp|sweptfringe)/.test(slim(o.name)))continue;
+ const b=receiverMeshes.find(p=>p.name===o.name);
+ if(b){const m=landmarks(o,b,false);if(m)preserved.push(m);}
+}
+chk(preserved.some(q=>slim(q.source).startsWith('face'))&&preserved.some(q=>slim(q.source).startsWith('body')),'no exact independently matched face/body landmark pairs');
+chk(preserved.every(x=>x.worldMax<3e-5),'landmark mismatch '+JSON.stringify(preserved.filter(x=>x.worldMax>=3e-5)));
+const coatRoot=new T.Group();coatRoot.name='JacketOnlyReceiverSkin';scene.add(coatRoot);
+const graft=[];
+for(const o of jacket){
+ const c=new T.SkinnedMesh(o.geometry,o.material);c.name='Sewn_'+o.name;
+ c.bindMode=o.bindMode;
+ c.matrixAutoUpdate=false;c.matrix.copy(o.matrixWorld);coatRoot.add(c);c.updateMatrixWorld(true);
+ c.bind(sk,o.bindMatrix.clone()); c.updateMatrixWorld(true); // explicit donor bind; do not recalculate or mutate either source's inverse arrays.
+ c.frustumCulled=false;
+ const p=landmarks(o,c,true);chk(p.worldMax<3e-5,'graft altered neutral '+JSON.stringify(p));graft.push(p);
+}
+chk(JSON.stringify(sk.boneInverses.map(m=>m.elements.slice()))===snapInverses,'receiver inverses mutated');
+chk(jacket.every((o,i)=>JSON.stringify(o.skeleton.boneInverses.map(x=>x.elements.slice()))===donorsInverses[i]),'donor inverses mutated');
+scene.remove(detached);
+const oldVis=old.map(o=>o.visible);
+function switchCoat(useSewn){coatRoot.visible=useSewn;old.forEach((o,i)=>o.visible=useSewn?false:oldVis[i]);}
+switchCoat(true);
+const skinSet=new Set();
+v.scene.traverse(o=>{if(o.isMesh)for(const m of [o.material].flat())if(m.isMToonMaterial&&m.name==='M00_000_00_Face_00_SKIN')skinSet.add(m);});
+chk(skinSet.size===1,'MToon face not active');
+const skin=[...skinSet][0];skin.shadingShiftFactor=-.22;skin.shadingToonyFactor=.86;skin.shadeColorFactor.lerp(new T.Color('#8c5677'),.22);
+const key=new T.DirectionalLight(0xffe4cb,2.1);key.position.set(-1,2.2,4.5);scene.add(key);
+const fill=new T.DirectionalLight(0xbed4ff,.65);fill.position.set(4,1,-2);scene.add(fill);
+scene.add(new T.AmbientLight(0xf0f5ff,.65));
+const lean=new T.Vector3(.1,.4,-1),ks=[];
+function q(x,y,z){const a=new T.Quaternion();a.setFromEuler(new T.Euler(x*DEG,y*DEG,z*DEG,'YXZ'));return a}
+const nt=n=>h.getNormalizedBoneNode(n);
+for(const n of ['hips','chest','leftUpperArm','rightUpperArm','leftLowerArm','rightLowerArm','leftUpperLeg','rightUpperLeg','leftLowerLeg','rightLowerLeg','leftFoot','rightFoot'])chk(nt(n),'Normalized bone unavailable '+n);
+const root=h.normalizedHumanBonesRoot;const mixer=new T.AnimationMixer(root);const baseHip=nt('hips').position.clone();
+const actions={};
+function clip(name,times,perframe){
+ const tracks=[];
+ const frames=times.map((sec,i)=>perframe(sec,i));
+ for(const n of Object.keys(frames[0])){
+  const arr=[];
+  if(n==='hipsTranslation'){
+   for(const f of frames)arr.push(...f[n]);
+   tracks.push(new T.VectorKeyframeTrack(nt('hips').uuid+'.position',times,arr));
+  }else{
+   for(const f of frames)arr.push(...f[n].toArray());
+   tracks.push(new T.QuaternionKeyframeTrack(nt(n).uuid+'.quaternion',times,arr));
+  }
+ }
+ return new T.AnimationClip(name,times.at(-1),tracks);
+}
+const neutral=()=>({leftUpperArm:q(0,0,-69),rightUpperArm:q(0,0,69),leftLowerArm:q(-4,0,-2),rightLowerArm:q(-4,0,2),
+  hips:q(0,0,0),chest:q(0,0,0),leftUpperLeg:q(0,0,0),rightUpperLeg:q(0,0,0),leftLowerLeg:q(0,0,0),rightLowerLeg:q(0,0,0),leftFoot:q(0,0,0),rightFoot:q(0,0,0),hipsTranslation:baseHip.toArray()});
+const frames=[
+ {upper:22,knee:5,foot:-8},{upper:17,knee:12,foot:1},{upper:3,knee:9,foot:7},{upper:-11,knee:5,foot:13},
+ {upper:-18,knee:22,foot:18},{upper:-10,knee:46,foot:4},{upper:6,knee:56,foot:-8},{upper:19,knee:24,foot:-11},
+];
+actions.stand=mixer.clipAction(clip('Stand',[0,1],neutral));
+actions.walk=mixer.clipAction(clip('Courier two authored in-place gait cycles',Array.from({length:17},(_,i)=>i*.1175),(_,i)=>{
+ const af=frames[i%8],bf=frames[(i+4)%8],phase=i*Math.PI/4;
+ return {leftUpperArm:q(-af.upper*.65,0,-64),rightUpperArm:q(-bf.upper*.65,0,64),leftLowerArm:q(-10,0,-3),rightLowerArm:q(-10,0,3),
+ hips:q(0,3.4*Math.sin(phase),2.2*Math.sin(phase)),chest:q(0,-5.9*Math.sin(phase),-1.5*Math.sin(phase)),
+ leftUpperLeg:q(af.upper,0,-1),rightUpperLeg:q(bf.upper,0,1),leftLowerLeg:q(-af.knee,0,0),rightLowerLeg:q(-bf.knee,0,0),leftFoot:q(af.foot,0,0),rightFoot:q(bf.foot,0,0),
+ hipsTranslation:baseHip.clone().add(new T.Vector3(.021*Math.sin(phase),-.035+.012*Math.cos(phase*2),0)).toArray()};
+}));
+actions.reach=mixer.clipAction(clip('Courier separate reach',[0,.38,.76,1.21,1.56],(t,i)=>{
+ const a=[0,.56,1,1,0][i];const f=neutral();f.rightUpperArm=q(-45*a,26*a,69-27*a);f.rightLowerArm=q(-28*a,0,2);f.chest=q(-3*a,11*a,-2*a);return f
+}));
+let active;
+function step(mode,t){if(active!==mode){mixer.stopAllAction();h.resetNormalizedPose();actions[mode].reset().setLoop(T.LoopOnce,1).play();actions[mode].clampWhenFinished=true;active=mode}
+ mixer.setTime(t); // animation mixer → VRM humanoid / expression update → world / skeleton matrices
+ v.update(0);scene.updateMatrixWorld(true);sk.update();
+}
+const cam=new T.OrthographicCamera(-.75,.75,1,-1,.1,12);
+function draw(a,scale,y,useSewn,mode,t){
+ switchCoat(useSewn);step(mode,t);
+ const az=a*DEG;cam.position.set(3.8*Math.sin(az),y+.14,3.8*Math.cos(az));cam.lookAt(0,y,0);
+ cam.left=-scale*.5*600/770;cam.right=scale*.5*600/770;cam.top=scale*.5;cam.bottom=-scale*.5;cam.updateProjectionMatrix();renderer.render(scene,cam);
+}
+window.draw=draw;
+function path(q){return h.getRawBoneNode(q).getWorldPosition(new T.Vector3())}
+// Bake an in-place vertical contact correction. This does not solve horizontal foot locking.
+const sole=[];
+step('stand',0);
+for(const o of receiverMeshes){
+ if(!slim(o.name).startsWith('body')||slim(o.name).includes('outline'))continue;
+ const n=o.geometry.attributes.position.count;
+ for(let i=0;i<n;i++){const p=sampleWorld(o,i);if(p.y<.104&&Math.abs(p.x)>.035)sole.push([o,i]);}
+}
+chk(sole.length>=100,'Cannot identify adequate sole sample coverage');
+function solesY(){let y=Infinity;for(const [o,i] of sole)y=Math.min(y,sampleWorld(o,i).y);return y}
+const ground=solesY();
+const floor=new T.Mesh(new T.PlaneGeometry(5,5),new T.MeshStandardMaterial({color:0x17232d,roughness:.96}));
+floor.position.y=ground-.006;floor.rotation.x=-Math.PI*.5;scene.add(floor);
+const srcClip=actions.walk.getClip(), duration=srcClip.duration;
+const contactTimes=[],contactPositions=[];
+let originalLift=0;
+for(let i=0;i<=64;i++){
+ const t=duration*i/64;step('walk',Math.min(t,duration-.00001));
+ const lift=solesY()-ground;originalLift=Math.max(originalLift,lift);
+ contactTimes.push(t);const y=nt('hips').position.y-lift;
+ contactPositions.push(nt('hips').position.x,y,nt('hips').position.z);
+}
+mixer.stopAllAction();active=null;
+actions.walk=mixer.clipAction(new T.AnimationClip('Courier — two authored in-place gait cycles with height bake',duration,[
+ ...srcClip.tracks.filter(t=>t.name!==nt('hips').uuid+'.position'),
+ new T.VectorKeyframeTrack(nt('hips').uuid+'.position',contactTimes,contactPositions)
+]));
+
+// Author new sagittal stance/swing angles for the unchanged normalized VRM rig.
+const speed=.82, cycle=.80, stance=.62, hipSink=.047;
+const gaitDuration=cycle*2, keyCount=Math.round(gaitDuration/.01);
+const sides=['left','right'];
+step('stand',0);
+const ank=Object.fromEntries(sides.map(n=>[n,path(n+'Foot')]));
+const footGroups={};
+for(const n of sides){
+ const arr=sole.map(m=>[m,sampleWorld(...m)]).filter(([,p])=>Math.sign(p.x)===Math.sign(ank[n].x)&&p.y<ground+.025).sort((a,b)=>a[1].z-b[1].z);
+ footGroups[n]={heel:arr.slice(0,12).map(([m])=>m),toe:arr.slice(-12).map(([m])=>m)};
+}
+const evalPose=()=>{v.update(0);scene.updateMatrixWorld(true);sk.update()};
+function setAngles(side,u,k,pitch){
+ nt(side+'UpperLeg').quaternion.copy(q(u,0,0));
+ nt(side+'LowerLeg').quaternion.copy(q(k,0,0));
+ nt(side+'Foot').quaternion.copy(q(pitch-u-k,0,0));
+}
+const keys=[],generated=[], prior={};
+mixer.stopAllAction();active=null;h.resetNormalizedPose();
+for(let i=0;i<=keyCount;i++){
+ const t=i*.01,f=neutral();
+ const swing=Math.sin(t/cycle*2*Math.PI);
+ f.leftUpperArm=q(16*swing,0,-69);f.rightUpperArm=q(-16*swing,0,69);
+ f.leftLowerArm=q(-9,0,-2);f.rightLowerArm=q(-9,0,2);
+ f.chest=q(1,2.7*swing,0);
+ f.hipsTranslation=baseHip.clone().add(new T.Vector3(0,-hipSink+.006*(1-Math.cos(t/cycle*4*Math.PI)),0)).toArray();
+ nt('hips').position.fromArray(f.hipsTranslation);evalPose();
+ for(const n of sides){
+  const phase=((t/cycle+(n==='right'?.5:0))%1+1)%1;
+  const span=speed*cycle*stance;
+  const x=Math.max(0,(phase-stance)/(1-stance));
+  const lift=.077*Math.sin(Math.PI*x)**2;
+  // Match stance tangent at both boundaries, no velocity kink at lift-off or touchdown.
+  const herm=x*x*(3-2*x), tangent=-speed*cycle*(1-stance);
+  const z=ank[n].z+(phase<=stance ? span*.5-speed*cycle*phase : -span*.5+span*herm+tangent*x*(1-x)*(1-2*x));
+  const y=ank[n].y+lift+.001;
+  const pitch=-9*Math.sin(2*Math.PI*x)*Math.sin(Math.PI*x);
+  let [u,k]=prior[n]||[12,-36];
+  const query=(a,b)=>{setAngles(n,a,b,pitch);evalPose();return path(n+'Foot');};
+  for(let iter=0;iter<20;iter++){
+   const p=query(u,k), ez=z-p.z,ey=y-p.y;
+   if(Math.hypot(ez,ey)<.000001)break;
+   const pu=query(u+.1,k),pk=query(u,k+.1);
+   const az=(pu.z-p.z)*10,ay=(pu.y-p.y)*10,bz=(pk.z-p.z)*10,by=(pk.y-p.y)*10;
+   const det=az*by-ay*bz;
+   if(Math.abs(det)<1e-8)break;
+   const du=T.MathUtils.clamp((ez*by-ey*bz)/det,-12,12),dk=T.MathUtils.clamp((az*ey-ay*ez)/det,-12,12);
+   let found=false;
+   for(const div of [1,2,4,8,16]){
+    const uu=u+du/div,kk=T.MathUtils.clamp(k+dk/div,-117,-1);
+    const p2=query(uu,kk);
+    if(Math.hypot(z-p2.z,y-p2.y)<Math.hypot(ez,ey)){u=uu;k=kk;found=true;break}
+   }
+   if(!found)break;
+  }
+  const solved=query(u,k);prior[n]=[u,k];
+  generated.push({t,side:n,phase,kneePitch:k,error:Math.hypot(solved.y-y,solved.z-z)});
+  for(const bn of ['UpperLeg','LowerLeg','Foot'])f[n+bn]=nt(n+bn).quaternion.clone();
+ }
+ keys.push(f);
+}
+mixer.stopAllAction(); active=null;h.resetNormalizedPose();
+actions.walk=mixer.clipAction(clip('Courier — authored forward gait 2 cycles',Array.from({length:keyCount+1},(_,i)=>i*.01),(_,i)=>keys[i]));
+const translation=t=>speed*(t-cycle);
+function move(z){v.scene.position.z=z;coatRoot.position.z=z;scene.updateMatrixWorld(true);sk.update();}
+const grid=new T.GridHelper(5,50,0x526574,0x3a4f5e);grid.position.y=ground-.004;scene.add(grid);grid.visible=false;
+const posed=[];
+for(let i=0;i<=keyCount*2;i++){
+ const t=.005*i;step('walk',Math.min(t,gaitDuration-.000001));move(translation(t));
+ const val={t,minSoleY:solesY()-ground,hip:path('hips').toArray(),handY:Math.min(...['leftHand','rightHand'].map(n=>path(n).y-ground)),feet:{}};
+ for(const n of sides){
+  const phase=((t/cycle+(n==='right'?.5:0))%1+1)%1;
+  val.feet[n]={phase,markers:Object.fromEntries(Object.entries(footGroups[n]).map(([zone,refs])=>{
+   const average=refs.map(m=>sampleWorld(...m)).reduce((a,b)=>a.add(b),new T.Vector3()).multiplyScalar(1/refs.length);
+   return [zone,average.toArray()];
+  }))};
+ }
+ posed.push(val);
+}
+move(0);
+const contactWindows=[];
+for(const n of sides)for(const zone of ['heel','toe']){
+ let list=[];
+ const flush=()=>{if(list.length<8){list=[];return};const m=list.map(v=>v.feet[n].markers[zone]),ss=m.map(p=>p[2]);
+ const ys=m.map(p=>p[1]-ground), xs=m.map(p=>p[0]);
+ contactWindows.push({side:n,zone,start:list[0].t,end:list.at(-1).t,n:list.length,slipZ:Math.max(...ss)-Math.min(...ss),slipX:Math.max(...xs)-Math.min(...xs),markerYMin:Math.min(...ys),markerYMax:Math.max(...ys)});list=[];};
+ for(const row of posed){if(row.feet[n].phase<stance-.0001)list.push(row);else flush();}flush();
+}
+const forward={speed,duration:gaitDuration,cycles:2,targetTravel:speed*gaitDuration,observedHipTravel:posed.at(-1).hip[2]-posed[0].hip[2],angles:generated,maxIkError:Math.max(...generated.map(a=>a.error)),minSole:Math.min(...posed.map(o=>o.minSoleY)),maxSole:Math.max(...posed.map(o=>o.minSoleY)),minHandJointClearance:Math.min(...posed.map(o=>o.handY)),contactWindows,posed};
+window.drawForward=(t,az=90,useSewn=true)=>{
+ switchCoat(useSewn);step('walk',Math.min(t,gaitDuration-.000001));move(translation(t));grid.visible=true;
+ const r=az*DEG;cam.position.set(4*Math.sin(r),.99,4*Math.cos(r));cam.lookAt(0,.90,0);
+ cam.left=-1.3;cam.right=1.3;cam.top=1.3*770/600;cam.bottom=-cam.top;cam.updateProjectionMatrix();renderer.render(scene,cam);
+ grid.visible=false;move(0);
+};
+const refMesh=coatRoot.children.find(o=>slim(o.name).includes('sixpanel'));const steady=[];
+function verts(o){const n=o.geometry.attributes.position.count;let a=[];for(let i=0;i<n;i+=Math.max(1,Math.floor(n/51)))a.push(sampleWorld(o,i));return a}
+step('stand',0);const base=verts(refMesh);
+const reach=[];
+for(const t of [0,.38,.76,1.00,1.40]){
+ step('reach',t);reach.push({t,hand:path('rightHand').toArray(),maxCoatDeform:Math.max(...verts(refMesh).map((p,i)=>p.distanceTo(base[i])))});
+}
+const walk=[];
+for(let i=0;i<=96;i++){
+ const t=(actions.walk.getClip().duration*.999)*i/96;step('walk',t);
+ walk.push({t:t,lowestSoleOffsetFromStand:solesY()-ground,leftFoot:path('leftFoot').toArray(),rightFoot:path('rightFoot').toArray(),rightHand:path('rightHand').toArray(),maxCoatDeform:Math.max(...verts(refMesh).map((p,i)=>p.distanceTo(base[i])))});
+}
+const capture=()=>{const b=Array.from(v.scene.children.map(o=>o.uuid));return {uuid:v.scene.uuid,children:b,skinning:sk.uuid,face:skin.uuid}};
+const snap=capture();switchCoat(false);switchCoat(true);switchCoat(false);
+chk(old.every((o,i)=>o.visible===oldVis[i])&&!coatRoot.visible,'not reversible');
+chk(JSON.stringify(capture())===JSON.stringify(snap),'wearer swapped');
+chk(JSON.stringify(sk.boneInverses.map(m=>m.elements.slice()))===snapInverses,'inverse changed after motion');
+const varied=walk.map(x=>x.leftFoot[2]-x.rightFoot[2]);
+chk(forward.observedHipTravel>1,'forward travel not actual');
+chk(Math.max(...reach.map(x=>x.maxCoatDeform))>.12,'reach coat deformation not active');
+draw(29,1.25,1.25,true,'stand',0);
+window.done={forward,compare,aligned,recipientBones:jointNames.length,keeperLandmarks:preserved,graftLandmarks:graft,originalCoatMeshes:old.length,donorCoatMeshes:jacket.length,originalVisibleRestored:true,recipientMToonFace:skin.name,sourceInversesUnchanged:true,sourceSceneUnchanged:true,walk:{seconds:actions.walk.getClip().duration,cycles:2,inPlace:false,minRelativeFootZ:Math.min(...varied),maxRelativeFootZ:Math.max(...varied),contactVertices:sole.length,originalMaxSoleLift:originalLift,inPlaceLocalMaxAbsSoleOffset:Math.max(...walk.map(p=>Math.abs(p.lowestSoleOffsetFromStand))),horizontalFootLock:false,samples:walk},reach};
+let useSewn=true,mode='stand',clock0=performance.now(),manual=new URLSearchParams(location.search).has('qa');
+if(manual)document.getElementById('ui').style.display='none';
+for(const [id,f] of [['old',()=>useSewn=false],['coat',()=>useSewn=true],['idle',()=>mode='stand'],['walk',()=>mode='walk'],['reach',()=>mode='reach']])document.getElementById(id).onclick=()=>{f();clock0=performance.now()};
+function tick(n){if(!manual){let t=(n-clock0)/1000;if(mode==='walk'){drawForward(Math.min(t,gaitDuration-.000001),70,useSewn);requestAnimationFrame(tick);return}if(mode==='reach')t=Math.min(t,actions.reach.getClip().duration-.01);draw(29,mode==='walk'?1.94:1.25,mode==='walk'?.89:1.25,useSewn,mode,t);requestAnimationFrame(tick)}}
+if(!manual)requestAnimationFrame(tick);
+}catch(e){window.done={error:String(e),stack:e.stack};document.body.textContent='08 coat not attached: '+e.message;}
+</script></body></html>

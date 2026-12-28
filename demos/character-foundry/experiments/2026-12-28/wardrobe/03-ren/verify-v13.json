@@ -1,0 +1,101 @@
+{
+  "base": "9955707eb31e6c6feef5e1eb0baec4dd76b37adb1aa2a47c6216fbe27ad1b086",
+  "native": "196ad20ded1a9130ab76604ddc734e36f2240216fc221b17d81d302dd4e12438",
+  "unchangedGroom": "085c21be5fb8ce39b9ffa403a1897da03fdbd4d946f41736e1e3d7b00649eb50",
+  "sideReport": [
+    {
+      "side": "right",
+      "rawHemSpreadMm": 66,
+      "slantedSideJoinMm": 101.805,
+      "apexToHemMm": 96.308
+    },
+    {
+      "side": "left",
+      "rawHemSpreadMm": 54,
+      "slantedSideJoinMm": 95.237,
+      "apexToHemMm": 91.329
+    }
+  ],
+  "matched": [
+    {
+      "a": "front",
+      "b": "back",
+      "mm": 151.817,
+      "mismatchMm": 0
+    },
+    {
+      "a": "front",
+      "b": "back",
+      "mm": 62.396,
+      "mismatchMm": 5.684341886080802e-14
+    },
+    {
+      "a": "front",
+      "b": "back",
+      "mm": 68.964,
+      "mismatchMm": 2.842170943040401e-14
+    },
+    {
+      "a": "front",
+      "b": "back",
+      "mm": 151.817,
+      "mismatchMm": 0
+    },
+    {
+      "a": "front",
+      "b": "knuckle-swing-godet-right",
+      "mm": 101.805,
+      "mismatchMm": 1.4210854715202004e-14
+    },
+    {
+      "a": "back",
+      "b": "knuckle-swing-godet-right",
+      "mm": 101.805,
+      "mismatchMm": 7.105427357601002e-14
+    },
+    {
+      "a": "front",
+      "b": "knuckle-swing-godet-left",
+      "mm": 95.237,
+      "mismatchMm": 7.105427357601002e-14
+    },
+    {
+      "a": "back",
+      "b": "knuckle-swing-godet-left",
+      "mm": 95.237,
+      "mismatchMm": 5.684341886080802e-14
+    }
+  ],
+  "geometry": {
+    "neutral": {
+      "triangles": 8090,
+      "minArea": 0.000009632297794937017,
+      "matchedPairs": [
+        18,
+        8,
+        9,
+        18,
+        18,
+        18,
+        17,
+        17
+      ]
+    },
+    "bent": {
+      "triangles": 8090,
+      "minArea": 0.000009632297794937017,
+      "matchedPairs": [
+        18,
+        8,
+        9,
+        18,
+        18,
+        18,
+        17,
+        17
+      ]
+    }
+  },
+  "source": "https://blog.playstation.com/2020/02/13/new-final-fantasy-vii-remake-screenshots-show-red-xiii-side-quests-and-more",
+  "scope": "Original integral skirt-godet cut: lower side stitch intervals replaced by two genuinely sewn graphite fabric inserts, leaving upper join and all knife pleats unchanged. Adds cut hem allowance only; movement, exact wearer fit, cloth simulation and render remain unverified."
+}

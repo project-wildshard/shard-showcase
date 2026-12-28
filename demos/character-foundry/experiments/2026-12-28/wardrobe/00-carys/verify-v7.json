@@ -1,0 +1,129 @@
+{
+  "base": "2493e41f7a6098a706c232b9fd3e66dec9d4dd3a7f617dc0b925669977eb84ca",
+  "native": "69732842ed1c59dad5b71e04aae93be863a393eeacb6b5a1bf242fc834f78f9b",
+  "unchangedGroom": "76f3e14758f52bddf3f1606ee9a9421173b0efe03009263b51abe36e1d681106",
+  "sideReport": {
+    "vermilionDraftDepthMm": 184,
+    "plumDraftDepthMm": 141,
+    "existingHemMountArcsMm": [
+      138.967,
+      151.543
+    ],
+    "joinedEdgeMm": 119.436,
+    "originalCrossoverAndSkirtIntact": true
+  },
+  "matched": [
+    {
+      "a": "front-2",
+      "b": "back",
+      "mm": 231.315,
+      "mismatchMm": 0
+    },
+    {
+      "a": "front-2",
+      "b": "back",
+      "mm": 257.493,
+      "mismatchMm": 0
+    },
+    {
+      "a": "front-2",
+      "b": "back",
+      "mm": 185.903,
+      "mismatchMm": 0
+    },
+    {
+      "a": "front-2",
+      "b": "back",
+      "mm": 226.271,
+      "mismatchMm": 0
+    },
+    {
+      "a": "front-2",
+      "b": "waistband-front",
+      "mm": 357.461,
+      "mismatchMm": 5.684341886080802e-14
+    },
+    {
+      "a": "back",
+      "b": "waistband-back",
+      "mm": 356,
+      "mismatchMm": 0
+    },
+    {
+      "a": "waistband-front",
+      "b": "waistband-back",
+      "mm": 33,
+      "mismatchMm": 0
+    },
+    {
+      "a": "waistband-front",
+      "b": "waistband-back",
+      "mm": 33,
+      "mismatchMm": 0
+    },
+    {
+      "a": "front",
+      "b": "front-2",
+      "mm": 523.938,
+      "mismatchMm": 0
+    },
+    {
+      "a": "back",
+      "b": "ember-vermilion-rear-flight",
+      "mm": 138.967,
+      "mismatchMm": 1.1368683772161603e-13
+    },
+    {
+      "a": "back",
+      "b": "ember-wine-rear-flight",
+      "mm": 151.543,
+      "mismatchMm": 8.526512829121202e-14
+    },
+    {
+      "a": "ember-vermilion-rear-flight",
+      "b": "ember-wine-rear-flight",
+      "mm": 119.436,
+      "mismatchMm": 0
+    }
+  ],
+  "geometry": {
+    "neutral": {
+      "triangles": 8092,
+      "minArea": 0.000014305030464623059,
+      "matchedPairs": [
+        16,
+        18,
+        13,
+        16,
+        46,
+        46,
+        5,
+        5,
+        36,
+        21,
+        23,
+        18
+      ]
+    },
+    "bent": {
+      "triangles": 8092,
+      "minArea": 0.000014305030464623059,
+      "matchedPairs": [
+        16,
+        18,
+        13,
+        16,
+        46,
+        46,
+        5,
+        5,
+        36,
+        21,
+        23,
+        18
+      ]
+    }
+  },
+  "source": "https://wutheringwaves.kurogames.com/en/main/news/detail/1061",
+  "scope": "Original asymmetrical phoenix-tail color blocking and cut: separate tapered vermilion and plum panels stitched to different existing rear skirt hem arcs and joined to each other, not a color tweak. Native draft only; no exact wearer, fit, drape, motion or render. Original crossover, sleeves, yoke, face/body and Emberfan V3 unchanged."
+}

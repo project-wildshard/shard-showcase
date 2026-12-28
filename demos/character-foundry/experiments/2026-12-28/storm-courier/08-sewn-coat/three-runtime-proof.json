@@ -1,0 +1,33 @@
+[
+  {
+    "source": "03 base GLB",
+    "skinCount": 64,
+    "bones": 67,
+    "faceMorphs": 54,
+    "clothShaderMaterials": [],
+    "maxActualCoatVertexDisplacement": 0,
+    "sampleCount": 0,
+    "mtoon": 0,
+    "calls": 68,
+    "triangles": 30923
+  },
+  {
+    "source": "08 altered GLB",
+    "skinCount": 70,
+    "bones": 67,
+    "faceMorphs": 54,
+    "coatName": "08_•_Six-panel_coat_with_welded_inset_sleeves_1",
+    "clothShaderMaterials": [
+      "D01 Weathered woven indigo",
+      "D02 Reinforced side wool",
+      "D03 Dark back twill",
+      "D07 Ink facings",
+      "D04 Natural linen interior"
+    ],
+    "maxActualCoatVertexDisplacement": 0.35844040242760633,
+    "sampleCount": 91,
+    "mtoon": 0,
+    "calls": 74,
+    "triangles": 34799
+  }
+]

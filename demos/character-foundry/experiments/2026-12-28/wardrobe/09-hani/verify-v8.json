@@ -1,0 +1,214 @@
+{
+  "base": "0fd2891741f43679afd411d3b2dc34da76bde3081f1bcec44a6843fb9f74c60f",
+  "native": "07b38e61d8b3d304f4053980952c0b529c03fd407e42b413612bffedff2f1bce",
+  "unchangedGroom": "475084721186d59bb9288359f394bb9bc40c224e706f57fb581551d3eae16e60",
+  "sideReport": [
+    {
+      "side": "left",
+      "depthMm": 108,
+      "upperNewArcMm": 86.186,
+      "lowerNewArcMm": 109.738,
+      "underFoldJoinMm": 81.878
+    },
+    {
+      "side": "right",
+      "depthMm": 66,
+      "upperNewArcMm": 43.852,
+      "lowerNewArcMm": 39.634
+    }
+  ],
+  "matched": [
+    {
+      "a": "front-2",
+      "b": "back",
+      "mm": 56.754,
+      "mismatchMm": 0
+    },
+    {
+      "a": "front",
+      "b": "back",
+      "mm": 56.754,
+      "mismatchMm": 0
+    },
+    {
+      "a": "front",
+      "b": "back",
+      "mm": 157.114,
+      "mismatchMm": 0
+    },
+    {
+      "a": "front-2",
+      "b": "back",
+      "mm": 156.607,
+      "mismatchMm": 0
+    },
+    {
+      "a": "front",
+      "b": "front-2",
+      "mm": 266.723,
+      "mismatchMm": 0
+    },
+    {
+      "a": "front",
+      "b": "willow-sleeve-L",
+      "mm": 148.935,
+      "mismatchMm": 5.684341886080802e-14
+    },
+    {
+      "a": "back",
+      "b": "willow-sleeve-L",
+      "mm": 148.935,
+      "mismatchMm": 5.684341886080802e-14
+    },
+    {
+      "a": "willow-sleeve-L",
+      "b": "willow-sleeve-L",
+      "mm": 441.239,
+      "mismatchMm": 0
+    },
+    {
+      "a": "willow-sleeve-L",
+      "b": "willow-cuff-L",
+      "mm": 419.871,
+      "mismatchMm": 0
+    },
+    {
+      "a": "willow-cuff-L",
+      "b": "willow-cuff-L",
+      "mm": 54,
+      "mismatchMm": 0
+    },
+    {
+      "a": "front-2",
+      "b": "willow-sleeve-R",
+      "mm": 138.395,
+      "mismatchMm": 8.526512829121202e-14
+    },
+    {
+      "a": "back",
+      "b": "willow-sleeve-R",
+      "mm": 138.395,
+      "mismatchMm": 8.526512829121202e-14
+    },
+    {
+      "a": "willow-sleeve-R",
+      "b": "willow-sleeve-R",
+      "mm": 441.239,
+      "mismatchMm": 0
+    },
+    {
+      "a": "willow-sleeve-R",
+      "b": "willow-cuff-R",
+      "mm": 398.79,
+      "mismatchMm": 0
+    },
+    {
+      "a": "willow-cuff-R",
+      "b": "willow-cuff-R",
+      "mm": 54,
+      "mismatchMm": 0
+    },
+    {
+      "a": "front-2",
+      "b": "willow-wrap-collar-left",
+      "mm": 141.064,
+      "mismatchMm": 0
+    },
+    {
+      "a": "back",
+      "b": "willow-wrap-collar-rear",
+      "mm": 159.752,
+      "mismatchMm": 1.4210854715202004e-13
+    },
+    {
+      "a": "front",
+      "b": "willow-wrap-collar-right",
+      "mm": 68.251,
+      "mismatchMm": 1.8474111129762605e-13
+    },
+    {
+      "a": "willow-wrap-collar-left",
+      "b": "willow-wrap-collar-rear",
+      "mm": 35,
+      "mismatchMm": 0
+    },
+    {
+      "a": "willow-wrap-collar-right",
+      "b": "willow-wrap-collar-rear",
+      "mm": 35,
+      "mismatchMm": 0
+    },
+    {
+      "a": "willow-wrap-collar-left",
+      "b": "willow-ivory-crossover-tongue",
+      "mm": 67,
+      "mismatchMm": 0
+    },
+    {
+      "a": "willow-wrap-collar-left",
+      "b": "willow-oxblood-inner-neck-turn",
+      "mm": 81.878,
+      "mismatchMm": 2.2737367544323206e-13
+    }
+  ],
+  "geometry": {
+    "neutral": {
+      "triangles": 10944,
+      "minArea": 0.000012900560420141598,
+      "matchedPairs": [
+        7,
+        7,
+        17,
+        17,
+        28,
+        16,
+        16,
+        38,
+        48,
+        7,
+        15,
+        15,
+        38,
+        45,
+        7,
+        19,
+        21,
+        10,
+        5,
+        5,
+        9,
+        13
+      ]
+    },
+    "bent": {
+      "triangles": 10944,
+      "minArea": 0.000012900560420141598,
+      "matchedPairs": [
+        7,
+        7,
+        17,
+        17,
+        28,
+        16,
+        16,
+        38,
+        48,
+        7,
+        15,
+        15,
+        38,
+        45,
+        7,
+        19,
+        21,
+        10,
+        5,
+        5,
+        9,
+        13
+      ]
+    }
+  },
+  "source": "https://www.sa.playblackdesert.com/es-mx/GameInfo/Class?classType=15",
+  "scope": "New asymmetric cut on both native collar drafts: wide rising plum crossing with a sewn oxblood underfold and recessed tapered opposite low return. Original collar/neck body join seams, ivory tongue, sleeves, drapes, exact face/body and Plum Coil V7 retained. Synthetic mesher only and no wearer, fit, drape or photo."
+}

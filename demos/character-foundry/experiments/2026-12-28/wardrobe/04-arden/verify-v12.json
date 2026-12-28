@@ -1,0 +1,278 @@
+{
+  "base": "322eba8f7c78f7d8b955a909172f9de55f6a2c8d99af12221ccdb6854876b218",
+  "native": "dd0805a29af25b7b215c7b6de2679522682e83b6975017cc74a9c58d32193194",
+  "unchangedGroom": "91a74d6b2ef73c726a4ed0385e308bdacdfc5d0cc8320e59220ea8808b31e885",
+  "sideReport": {
+    "originalNeckSpanMm": 150,
+    "openNotchWidthMm": 96,
+    "openNotchDepthMm": 119,
+    "existingTorsoSeams": 31,
+    "remainingShoulderControlPreserved": true
+  },
+  "matched": [
+    {
+      "a": "front-2-2",
+      "b": "back",
+      "mm": 82.492,
+      "mismatchMm": 0
+    },
+    {
+      "a": "front-2-2",
+      "b": "back",
+      "mm": 82.492,
+      "mismatchMm": 0
+    },
+    {
+      "a": "front-2",
+      "b": "back",
+      "mm": 149.544,
+      "mismatchMm": 0
+    },
+    {
+      "a": "front",
+      "b": "back",
+      "mm": 121.214,
+      "mismatchMm": 0
+    },
+    {
+      "a": "front",
+      "b": "front-2-2",
+      "mm": 208.999,
+      "mismatchMm": 0
+    },
+    {
+      "a": "front-2",
+      "b": "front-2-2",
+      "mm": 230.128,
+      "mismatchMm": 0
+    },
+    {
+      "a": "front-2-2",
+      "b": "binding-left-front",
+      "mm": 96.654,
+      "mismatchMm": 0
+    },
+    {
+      "a": "front-2-2",
+      "b": "binding-right-front",
+      "mm": 83.422,
+      "mismatchMm": 5.684341886080802e-14
+    },
+    {
+      "a": "back",
+      "b": "binding-left-back",
+      "mm": 81.756,
+      "mismatchMm": 0
+    },
+    {
+      "a": "back",
+      "b": "binding-right-back",
+      "mm": 81.756,
+      "mismatchMm": 2.842170943040401e-14
+    },
+    {
+      "a": "binding-left-front",
+      "b": "binding-left-back",
+      "mm": 17,
+      "mismatchMm": 0
+    },
+    {
+      "a": "binding-right-front",
+      "b": "binding-right-back",
+      "mm": 17,
+      "mismatchMm": 0
+    },
+    {
+      "a": "front-2",
+      "b": "relay-bicep-L",
+      "mm": 91.39,
+      "mismatchMm": 0
+    },
+    {
+      "a": "back",
+      "b": "relay-bicep-L",
+      "mm": 93.056,
+      "mismatchMm": 4.263256414560601e-14
+    },
+    {
+      "a": "relay-bicep-L",
+      "b": "relay-bicep-L",
+      "mm": 53.342,
+      "mismatchMm": 0
+    },
+    {
+      "a": "relay-bicep-L",
+      "b": "relay-emerald-binding-L",
+      "mm": 172.445,
+      "mismatchMm": 0
+    },
+    {
+      "a": "relay-emerald-binding-L",
+      "b": "relay-emerald-binding-L",
+      "mm": 10,
+      "mismatchMm": 0
+    },
+    {
+      "a": "front",
+      "b": "relay-bicep-R",
+      "mm": 78.158,
+      "mismatchMm": 1.1368683772161603e-13
+    },
+    {
+      "a": "back",
+      "b": "relay-bicep-R",
+      "mm": 93.056,
+      "mismatchMm": 4.263256414560601e-14
+    },
+    {
+      "a": "relay-bicep-R",
+      "b": "relay-bicep-R",
+      "mm": 53.342,
+      "mismatchMm": 0
+    },
+    {
+      "a": "relay-bicep-R",
+      "b": "relay-emerald-binding-R",
+      "mm": 159.214,
+      "mismatchMm": 0
+    },
+    {
+      "a": "relay-emerald-binding-R",
+      "b": "relay-emerald-binding-R",
+      "mm": 10,
+      "mismatchMm": 0
+    },
+    {
+      "a": "back",
+      "b": "cyan-shoulder-saddle",
+      "mm": 45.455,
+      "mismatchMm": 6.394884621840902e-14
+    },
+    {
+      "a": "cyan-shoulder-saddle",
+      "b": "cyan-wing-blade-1",
+      "mm": 37.336,
+      "mismatchMm": 2.1316282072803006e-14
+    },
+    {
+      "a": "cyan-shoulder-saddle",
+      "b": "cyan-wing-blade-2",
+      "mm": 18.164,
+      "mismatchMm": 1.0302869668521453e-13
+    },
+    {
+      "a": "glove-cuff-L",
+      "b": "glove-cuff-L",
+      "mm": 61.21,
+      "mismatchMm": 0
+    },
+    {
+      "a": "glove-cuff-L",
+      "b": "glove-pad-1-L",
+      "mm": 33.814,
+      "mismatchMm": 7.815970093361102e-14
+    },
+    {
+      "a": "glove-cuff-L",
+      "b": "glove-pad-2-L",
+      "mm": 37.191,
+      "mismatchMm": 7.815970093361102e-14
+    },
+    {
+      "a": "glove-cuff-R",
+      "b": "glove-cuff-R",
+      "mm": 61.21,
+      "mismatchMm": 0
+    },
+    {
+      "a": "glove-cuff-R",
+      "b": "glove-pad-1-R",
+      "mm": 33.814,
+      "mismatchMm": 1.4921397450962104e-13
+    },
+    {
+      "a": "glove-cuff-R",
+      "b": "glove-pad-2-R",
+      "mm": 37.191,
+      "mismatchMm": 1.4921397450962104e-13
+    }
+  ],
+  "geometry": {
+    "neutral": {
+      "triangles": 5396,
+      "minArea": 0.00001030531878504874,
+      "matchedPairs": [
+        6,
+        6,
+        11,
+        9,
+        15,
+        16,
+        17,
+        15,
+        15,
+        15,
+        4,
+        4,
+        16,
+        17,
+        10,
+        30,
+        3,
+        14,
+        17,
+        10,
+        28,
+        3,
+        5,
+        4,
+        3,
+        11,
+        7,
+        7,
+        11,
+        7,
+        7
+      ]
+    },
+    "bent": {
+      "triangles": 5396,
+      "minArea": 0.000010305198015441662,
+      "matchedPairs": [
+        6,
+        6,
+        11,
+        9,
+        15,
+        16,
+        17,
+        15,
+        15,
+        15,
+        4,
+        4,
+        16,
+        17,
+        10,
+        30,
+        3,
+        14,
+        17,
+        10,
+        28,
+        3,
+        5,
+        4,
+        3,
+        11,
+        7,
+        7,
+        11,
+        7,
+        7
+      ]
+    }
+  },
+  "source": "User supplied JND Stellar Blade green-and-ivory EVE still, reverse side",
+  "scope": "Actual rear textile cut, not color: upper back panel is opened into an asymmetric neckline scoop while protecting the cyan ribbon saddle on an unchanged De Casteljau subcurve. Maintains sleeve, wrist, front shell and hip pieces. Native topology/mesh only; no exact wearer fit, cloth/drape/movement, or render."
+}

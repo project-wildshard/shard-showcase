@@ -1,0 +1,71 @@
+{
+  "base": "a9f2456ab166eaac17f28465fc5718d492c38ee1c5c21496c5c98dab605360ee",
+  "native": "43f97a54802a8bf26aa3d0ff5b23312bdba71220828b70708dc930a125e971b2",
+  "unchangedGroom": "d710b3d02a4f08ff5d5f90bc73babfa26d4ab5f55b4846ea5d9fafbaa589b924",
+  "sideReport": {
+    "frontFlankDraftDepthMm": 190,
+    "rearReturnDraftDepthMm": 195,
+    "frontMountMm": 93.209,
+    "rearMountMm": 114.824,
+    "joinedReturnMm": 171.814,
+    "oppositeSideStillOpen": true
+  },
+  "matched": [
+    {
+      "a": "front",
+      "b": "back",
+      "mm": 143.601,
+      "mismatchMm": 0
+    },
+    {
+      "a": "front",
+      "b": "back",
+      "mm": 138.317,
+      "mismatchMm": 5.684341886080802e-14
+    },
+    {
+      "a": "front",
+      "b": "gilt-coat-sidebridge-forward",
+      "mm": 93.209,
+      "mismatchMm": 8.526512829121202e-14
+    },
+    {
+      "a": "back",
+      "b": "gilt-coat-sidebridge-back",
+      "mm": 114.824,
+      "mismatchMm": 5.684341886080802e-14
+    },
+    {
+      "a": "gilt-coat-sidebridge-forward",
+      "b": "gilt-coat-sidebridge-back",
+      "mm": 171.814,
+      "mismatchMm": 0
+    }
+  ],
+  "geometry": {
+    "neutral": {
+      "triangles": 8714,
+      "minArea": 0.000004484064635165113,
+      "matchedPairs": [
+        17,
+        16,
+        14,
+        17,
+        26
+      ]
+    },
+    "bent": {
+      "triangles": 8714,
+      "minArea": 0.000004484064635165113,
+      "matchedPairs": [
+        17,
+        16,
+        14,
+        17,
+        26
+      ]
+    }
+  },
+  "source": "https://gmedia.playstation.com/is/image/SIEPDC/clair-obscur-lune-screenshot-05-en-15may25?$1200px$",
+  "scope": "Original asymmetric side construction: an indigo contour and antique leather return structurally close part of one open flank beneath the wrap, preserve other flank and the previous front/neckline. Source only; exact wearer/drape and fit/render not available."
+}

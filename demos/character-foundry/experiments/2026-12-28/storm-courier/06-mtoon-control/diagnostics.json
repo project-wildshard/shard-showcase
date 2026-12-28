@@ -1,0 +1,180 @@
+{
+  "diag": {
+    "meta": "1",
+    "expressions": 12,
+    "mtoon": 60,
+    "posedSkinDisplacement": 0.5397476459635356,
+    "blinkMorphDisplacement": 1
+  },
+  "rows": [
+    {
+      "variant": "control",
+      "az": 0,
+      "shift": 0.045,
+      "toony": 0.72,
+      "key": [
+        0,
+        0.4392101320049427,
+        0.8983843609192009
+      ],
+      "face": "M00_000_00_Face_00_SKIN",
+      "toneMapping": 0,
+      "exposure": 1
+    },
+    {
+      "variant": "control",
+      "az": -57,
+      "shift": 0.045,
+      "toony": 0.72,
+      "key": [
+        -0.7534485222053929,
+        0.4392101320049427,
+        0.4892951914036255
+      ],
+      "face": "M00_000_00_Face_00_SKIN",
+      "toneMapping": 0,
+      "exposure": 1
+    },
+    {
+      "variant": "control",
+      "az": 57,
+      "shift": 0.045,
+      "toony": 0.72,
+      "key": [
+        0.7534485222053929,
+        0.4392101320049427,
+        0.4892951914036255
+      ],
+      "face": "M00_000_00_Face_00_SKIN",
+      "toneMapping": 0,
+      "exposure": 1
+    },
+    {
+      "variant": "defined",
+      "az": 0,
+      "shift": -0.22,
+      "toony": 0.86,
+      "key": [
+        0,
+        0.4392101320049427,
+        0.8983843609192009
+      ],
+      "face": "M00_000_00_Face_00_SKIN",
+      "toneMapping": 0,
+      "exposure": 1
+    },
+    {
+      "variant": "defined",
+      "az": -57,
+      "shift": -0.22,
+      "toony": 0.86,
+      "key": [
+        -0.7534485222053929,
+        0.4392101320049427,
+        0.4892951914036255
+      ],
+      "face": "M00_000_00_Face_00_SKIN",
+      "toneMapping": 0,
+      "exposure": 1
+    },
+    {
+      "variant": "defined",
+      "az": 57,
+      "shift": -0.22,
+      "toony": 0.86,
+      "key": [
+        0.7534485222053929,
+        0.4392101320049427,
+        0.4892951914036255
+      ],
+      "face": "M00_000_00_Face_00_SKIN",
+      "toneMapping": 0,
+      "exposure": 1
+    },
+    {
+      "variant": "ink",
+      "az": 0,
+      "shift": -0.32,
+      "toony": 0.93,
+      "key": [
+        0,
+        0.4392101320049427,
+        0.8983843609192009
+      ],
+      "face": "M00_000_00_Face_00_SKIN",
+      "toneMapping": 0,
+      "exposure": 1
+    },
+    {
+      "variant": "ink",
+      "az": -57,
+      "shift": -0.32,
+      "toony": 0.93,
+      "key": [
+        -0.7534485222053929,
+        0.4392101320049427,
+        0.4892951914036255
+      ],
+      "face": "M00_000_00_Face_00_SKIN",
+      "toneMapping": 0,
+      "exposure": 1
+    },
+    {
+      "variant": "ink",
+      "az": 57,
+      "shift": -0.32,
+      "toony": 0.93,
+      "key": [
+        0.7534485222053929,
+        0.4392101320049427,
+        0.4892951914036255
+      ],
+      "face": "M00_000_00_Face_00_SKIN",
+      "toneMapping": 0,
+      "exposure": 1
+    },
+    {
+      "variant": "soft",
+      "az": 0,
+      "shift": -0.16,
+      "toony": 0.67,
+      "key": [
+        0,
+        0.4392101320049427,
+        0.8983843609192009
+      ],
+      "face": "M00_000_00_Face_00_SKIN",
+      "toneMapping": 0,
+      "exposure": 1
+    },
+    {
+      "variant": "soft",
+      "az": -57,
+      "shift": -0.16,
+      "toony": 0.67,
+      "key": [
+        -0.7534485222053929,
+        0.4392101320049427,
+        0.4892951914036255
+      ],
+      "face": "M00_000_00_Face_00_SKIN",
+      "toneMapping": 0,
+      "exposure": 1
+    },
+    {
+      "variant": "soft",
+      "az": 57,
+      "shift": -0.16,
+      "toony": 0.67,
+      "key": [
+        0.7534485222053929,
+        0.4392101320049427,
+        0.4892951914036255
+      ],
+      "face": "M00_000_00_Face_00_SKIN",
+      "toneMapping": 0,
+      "exposure": 1
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,80 @@
+{
+  "guides": 24500,
+  "changed": 4951,
+  "maxDisplacementMm": 185.83469092845917,
+  "unchangedRootsAndFourPoints": true,
+  "states": [
+    {
+      "frame": 0,
+      "yaw": 0,
+      "pitch": 0,
+      "tested": 114632,
+      "vetoes": 33,
+      "meshes": 5
+    },
+    {
+      "frame": 0,
+      "yaw": -18,
+      "pitch": -7,
+      "tested": 113873,
+      "vetoes": 0,
+      "meshes": 5
+    },
+    {
+      "frame": 0,
+      "yaw": 18,
+      "pitch": -7,
+      "tested": 113873,
+      "vetoes": 0,
+      "meshes": 5
+    },
+    {
+      "frame": 0,
+      "yaw": -18,
+      "pitch": 7,
+      "tested": 113873,
+      "vetoes": 0,
+      "meshes": 5
+    },
+    {
+      "frame": 0,
+      "yaw": 18,
+      "pitch": 7,
+      "tested": 113873,
+      "vetoes": 0,
+      "meshes": 5
+    },
+    {
+      "frame": 13,
+      "yaw": 0,
+      "pitch": 0,
+      "tested": 113873,
+      "vetoes": 0,
+      "meshes": 4
+    },
+    {
+      "frame": 37,
+      "yaw": 0,
+      "pitch": 0,
+      "tested": 113873,
+      "vetoes": 0,
+      "meshes": 7
+    }
+  ],
+  "newSegmentMeshHitsAfterVeto": 0,
+  "sameBodyAs": "Alphen-Opposite-Sleeve-V17.glb",
+  "maxCrownYmm": [
+    1827.1981477737427,
+    1823.7532377243042
+  ],
+  "frontMedianTipXmm": {
+    "-1": [
+      10.473689995706081,
+      -90.36380052566528
+    ],
+    "1": [
+      95.44357657432556,
+      92.2459214925766
+    ]
+  }
+}

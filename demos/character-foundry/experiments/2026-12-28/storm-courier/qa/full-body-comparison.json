@@ -1,0 +1,48 @@
+{
+  "title": "Storm courier \u00b7 full body",
+  "subtitle": "Five independent builds from the same brief.",
+  "footer": "Actual prototype captures. Angle, lighting and scale differ; not a controlled render test.",
+  "renders": [
+    {
+      "path": "../01-cage/out/full.png",
+      "sha256": "c6693b722c9616459912d45878499025af6d7fc81de7a987fecdb6c888aa892e",
+      "label": "Cage + sculpt",
+      "technique": "Blender edge-loop head cage",
+      "caption": "23\u00b0 \u00b7 Original model; static geometry."
+    },
+    {
+      "path": "../02-three/evidence/full.png",
+      "sha256": "2d5b7574008288675aff3b4826317cdd6fe48758784e54fd567107be3c7542bf",
+      "label": "Procedural Three.js",
+      "technique": "WebGL geometry + toon shader",
+      "caption": "13\u00b0 \u00b7 Browser-native generator; no imported avatar.",
+      "crop": [
+        0.24,
+        0.068,
+        0.76,
+        0.938
+      ]
+    },
+    {
+      "path": "../03-vrm/vrm-three-quarter.png",
+      "sha256": "f9c4876cbde61ff56445cbbba85fdbc2d56cad8042ac750245619d4aa47f939e",
+      "label": "VRM tailoring",
+      "technique": "Rig-first avatar + custom layers",
+      "caption": "40\u00b0 \u00b7 67-bone skin retained; no animation clip included."
+    },
+    {
+      "path": "../04-implicit/v3-fixed/three-quarter.png",
+      "sha256": "a7df687cd00bf7caa5f6a162a9598284e26f7383d9f83f74437b424360f01030",
+      "label": "Implicit sculpt",
+      "technique": "SDF union + marching tetrahedra",
+      "caption": "42\u00b0 \u00b7 High-resolution static mesh; not game-optimized."
+    },
+    {
+      "path": "../05-pattern/full.png",
+      "sha256": "a75734e9ff2fcd82cf34e7579d3fda7270e1c33a87a4998da5228e07a62bee7c",
+      "label": "Pattern construction",
+      "technique": "Drafted panels + dress form",
+      "caption": "21\u00b0 \u00b7 Panel seams drafted; cloth behavior not simulated."
+    }
+  ]
+}

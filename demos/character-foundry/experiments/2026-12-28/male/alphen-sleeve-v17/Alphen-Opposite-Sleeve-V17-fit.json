@@ -1,0 +1,156 @@
+[
+  {
+    "pose": 0.0,
+    "contacts": {}
+  },
+  {
+    "pose": 0.07333333333333333,
+    "contacts": {}
+  },
+  {
+    "pose": 0.14666666666666667,
+    "contacts": {}
+  },
+  {
+    "pose": 0.22000000000000003,
+    "contacts": {}
+  },
+  {
+    "pose": 0.29333333333333333,
+    "contacts": {}
+  },
+  {
+    "pose": 0.36666666666666664,
+    "contacts": {}
+  },
+  {
+    "pose": 0.44000000000000006,
+    "contacts": {}
+  },
+  {
+    "pose": 0.5133333333333334,
+    "contacts": {}
+  },
+  {
+    "pose": 0.5866666666666667,
+    "contacts": {}
+  },
+  {
+    "pose": 0.66,
+    "contacts": {}
+  },
+  {
+    "pose": 0.7333333333333333,
+    "contacts": {}
+  },
+  {
+    "pose": 0.8066666666666668,
+    "contacts": {}
+  },
+  {
+    "pose": 0.8800000000000001,
+    "contacts": {}
+  },
+  {
+    "pose": 0.9533333333333334,
+    "contacts": {}
+  },
+  {
+    "pose": 1.0266666666666668,
+    "contacts": {}
+  },
+  {
+    "pose": 1.1,
+    "contacts": {}
+  },
+  {
+    "pose": 1.1733333333333333,
+    "contacts": {}
+  },
+  {
+    "pose": 1.2466666666666668,
+    "contacts": {}
+  },
+  {
+    "pose": 1.32,
+    "contacts": {}
+  },
+  {
+    "pose": 1.3933333333333335,
+    "contacts": {}
+  },
+  {
+    "pose": 1.4666666666666666,
+    "contacts": {}
+  },
+  {
+    "pose": 1.54,
+    "contacts": {}
+  },
+  {
+    "pose": 1.6133333333333335,
+    "contacts": {}
+  },
+  {
+    "pose": 1.6866666666666668,
+    "contacts": {}
+  },
+  {
+    "pose": 1.7600000000000002,
+    "contacts": {}
+  },
+  {
+    "pose": 1.8333333333333335,
+    "contacts": {}
+  },
+  {
+    "pose": 1.9066666666666667,
+    "contacts": {}
+  },
+  {
+    "pose": 1.9800000000000002,
+    "contacts": {}
+  },
+  {
+    "pose": 2.0533333333333337,
+    "contacts": {}
+  },
+  {
+    "pose": 2.126666666666667,
+    "contacts": {}
+  },
+  {
+    "pose": 2.2,
+    "contacts": {}
+  },
+  {
+    "pose": {
+      "negativeXArmRotation": 0
+    },
+    "contacts": {}
+  },
+  {
+    "pose": {
+      "negativeXArmRotation": -15
+    },
+    "contacts": {}
+  },
+  {
+    "pose": {
+      "negativeXArmRotation": -28
+    },
+    "contacts": {}
+  },
+  {
+    "pose": {
+      "negativeXArmRotation": 15
+    },
+    "contacts": {}
+  },
+  {
+    "pose": {
+      "negativeXArmRotation": 28
+    },
+    "contacts": {}
+  }
+]

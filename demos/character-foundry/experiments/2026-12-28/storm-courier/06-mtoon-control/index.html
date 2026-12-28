@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset=utf-8><script type=importmap>{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script><style>html,body{margin:0;overflow:hidden;background:#101723}</style></head><body><script type=module>
+import * as T from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {VRMLoaderPlugin} from './three-vrm.module.js';
+try {
+const r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(900,1200);r.setPixelRatio(1);r.outputColorSpace=T.SRGBColorSpace;document.body.appendChild(r.domElement);
+const s=new T.Scene();s.background=new T.Color(0x17232d);const loader=new GLTFLoader();loader.register(p=>new VRMLoaderPlugin(p));
+const gltf=await loader.loadAsync('./storm-courier.vrm');const v=gltf.userData.vrm;
+if(!v||v.meta.metaVersion!=='1')throw Error('No VRM1 runtime');
+s.add(v.scene);
+const h=v.humanoid;
+const key=new T.DirectionalLight(0xffe4cb,2.1);key.position.set(2,3,-4);s.add(key);const fill=new T.DirectionalLight(0xbed4ff,.65);fill.position.set(-4,1,2);s.add(fill);s.add(new T.AmbientLight(0xf0f5ff,.65));
+const ss=new Set();
+v.scene.traverse(o=>{if(o.isMesh){for(const m of [o.material].flat())if(m.isMToonMaterial&&m.name==='M00_000_00_Face_00_SKIN')ss.add(m);}});
+if(ss.size!==1)throw Error('Expected exactly one distinct face material; got '+ss.size);
+const skin=[...ss][0],origSkin=[skin.shadingShiftFactor,skin.shadingToonyFactor];
+const shade=skin.shadeColorFactor.clone();
+const light=new T.Vector3(0,2.2,4.5).normalize();
+window.control=(variant,az)=>{
+ const data={control:[...origSkin,0],defined:[-.22,.86,.22],ink:[-.32,.93,.38],soft:[-.16,.67,.16]};
+ if(!data[variant])throw Error('Unknown preset');let [shift,toony,tint]=data[variant];
+ const a=az*Math.PI/180;
+ key.position.set(Math.sin(a)*Math.hypot(light.x,light.z),light.y,Math.cos(a)*Math.hypot(light.x,light.z));
+ skin.shadingShiftFactor=shift;skin.shadingToonyFactor=toony;
+ skin.shadeColorFactor.copy(shade).lerp(new T.Color('#8c5677'),tint);
+ window.draw(24,.56,1.57);
+ return {variant,az,shift:skin.shadingShiftFactor,toony:skin.shadingToonyFactor,key:key.position.toArray(),face:skin.name,toneMapping:r.toneMapping,exposure:r.toneMappingExposure};
+};
+const c=new T.OrthographicCamera(-.75,.75,1,-1,.1,12);
+let diag={meta:v.meta.metaVersion,expressions:v.expressionManager.expressions.length,mtoon:0,posedSkinDisplacement:null,blinkMorphDisplacement:null};v.scene.traverse(o=>{if(o.isMesh){for(const m of [o.material].flat())if(m.isMToonMaterial)diag.mtoon++;}});
+const a=h.getNormalizedBoneNode('leftUpperArm'),b=h.getNormalizedBoneNode('rightUpperArm'),raw=h.getRawBoneNode('leftHand');
+v.update(0);s.updateMatrixWorld(true);const orig=raw.getWorldPosition(new T.Vector3());a.rotation.z=-1.23;b.rotation.z=1.23;v.update(0);s.updateMatrixWorld(true);
+diag.posedSkinDisplacement=raw.getWorldPosition(new T.Vector3()).distanceTo(orig);
+const blink=v.expressionManager.getExpression('blink');v.expressionManager.setValue('blink',1);v.update(0);
+let w=0;v.scene.traverse(o=>{if(o.morphTargetInfluences)w=Math.max(w,...o.morphTargetInfluences)});diag.blinkMorphDisplacement=w;v.expressionManager.setValue('blink',0);v.update(0);
+window.draw=(degrees,scale,z)=>{
+ const a=degrees*Math.PI/180;
+ c.position.set(3.1*Math.sin(a),z+(scale<1?.085:.16),3.1*Math.cos(a));c.lookAt(0,z,0);c.left=-scale*.375;c.right=scale*.375;c.top=scale*.5;c.bottom=-scale*.5;c.updateProjectionMatrix();r.render(s,c);
+};
+window.draw(0,2.02,.9);window.done=diag;
+}catch(e){window.done={error:String(e),stack:e.stack};}
+</script></body></html>

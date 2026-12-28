@@ -1,0 +1,103 @@
+{
+  "base": "196ad20ded1a9130ab76604ddc734e36f2240216fc221b17d81d302dd4e12438",
+  "native": "3543830cafbf69079a41b073bce6a800775b0989b8719fd8142380d672ce8e11",
+  "unchangedGroom": "085c21be5fb8ce39b9ffa403a1897da03fdbd4d946f41736e1e3d7b00649eb50",
+  "sideReport": [
+    {
+      "side": "L",
+      "formerDepthMm": 41,
+      "newAsymPeakMm": 67,
+      "forearmJoinMm": 168,
+      "sewnUnderturnMm": 64.529
+    },
+    {
+      "side": "R",
+      "formerDepthMm": 41,
+      "newAsymPeakMm": 62,
+      "forearmJoinMm": 168,
+      "sewnUnderturnMm": 63.583
+    }
+  ],
+  "matched": [
+    {
+      "a": "tapered-wrap-L",
+      "b": "tapered-wrap-L",
+      "mm": 207.719,
+      "mismatchMm": 0
+    },
+    {
+      "a": "oxblood-bind-L",
+      "b": "oxblood-bind-L",
+      "mm": 41.11,
+      "mismatchMm": 0
+    },
+    {
+      "a": "tapered-wrap-L",
+      "b": "oxblood-bind-L",
+      "mm": 168,
+      "mismatchMm": 0
+    },
+    {
+      "a": "tapered-wrap-R",
+      "b": "tapered-wrap-R",
+      "mm": 207.719,
+      "mismatchMm": 0
+    },
+    {
+      "a": "oxblood-bind-R",
+      "b": "oxblood-bind-R",
+      "mm": 41.11,
+      "mismatchMm": 0
+    },
+    {
+      "a": "tapered-wrap-R",
+      "b": "oxblood-bind-R",
+      "mm": 168,
+      "mismatchMm": 0
+    },
+    {
+      "a": "oxblood-bind-L",
+      "b": "ren-curved-gauntlet-facing-L",
+      "mm": 64.529,
+      "mismatchMm": 2.842170943040401e-14
+    },
+    {
+      "a": "oxblood-bind-R",
+      "b": "ren-curved-gauntlet-facing-R",
+      "mm": 63.583,
+      "mismatchMm": 5.684341886080802e-14
+    }
+  ],
+  "geometry": {
+    "neutral": {
+      "triangles": 5526,
+      "minArea": 0.00001259597435859749,
+      "matchedPairs": [
+        31,
+        7,
+        25,
+        31,
+        7,
+        25,
+        12,
+        12
+      ]
+    },
+    "bent": {
+      "triangles": 5526,
+      "minArea": 0.00001259595753713456,
+      "matchedPairs": [
+        31,
+        7,
+        25,
+        31,
+        7,
+        25,
+        12,
+        12
+      ]
+    }
+  },
+  "source": "https://blog.playstation.com/2020/02/13/new-final-fantasy-vii-remake-screenshots-show-red-xiii-side-quests-and-more",
+  "scope": "Re-cut cuff closure shape using curved asymmetric free edges and two charcoal interior cloth underturns attached to them. Whole forearm body, guards, previous skirt/pleats/suspenders, exact face/body and Night Ribbon retained. No wearable fit/photo verified."
+}
