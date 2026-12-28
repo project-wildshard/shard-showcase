@@ -6,8 +6,8 @@
 > today (A81): the nine rooms stand at $41,259, 18.6 weeklies (11.8
 > Claude, 6.7 Codex), 500 real hours and 3,444 agent hours. Both
 > dashboards were made anew on Jake's WildShard account. Done: CS1,
-> CS2, CS4, CS5, CS7, CS8. Open: CS3, the Codex meter per model; and
-> CS6, a public dashboard for signed-out visitors.
+> CS2, CS4, CS5, CS7, CS8. Open: CS3, the Codex meter per model; CS6,
+> a public dashboard for signed-out visitors; and CS9, loose ends of A81.
 >
 > Asks: A43, A47, A48, A52, A56, A67, A72, A74, A81.
 
@@ -21,3 +21,4 @@
 | CS6 | **The dashboard for signed-out visitors.** Jake wants it public (A56), but signed out it shows only "Sign in to Claude to see this content" (opened 2026-12-18 in a browser with no account): this artifact type keeps its page in a database that needs a sign-in. A plain HTML artifact with the numbers inside it would show. | a browser with no account sees the per-room numbers at a public link, or Jake says sign-in is fine. | open |
 | CS7 | **The dashboard's 12-25 numbers.** The public dashboard (`RfLNzqaWVdWbNm9rHdkcxK`) belongs to another claude.ai account than the MacBook session of A67 was signed in to ("not found"), so it still shows 12-18: Driftwood as V2 and no Nine Dragon V2. From a session on that account: `python3 -I cleanroom-usage-dashboard.py <dir>`, then upload the three JSON files. | the dashboard shows Driftwood at V3, Brasscap at V3.1 and the 12-25 totals. | done 2026-12-25 (A74): the account can be edited from the MacBook after all; this dashboard and Clean Room Stats (`4Q2cgSZtvm8uLR9BrNDkrt`) both show the 12-25 numbers, with weeklies, real hours and agent hours |
 | CS8 | **The MacBook after 12-25, and both dashboards.** A81 first read the Mac mini alone. | `stats/macbook*.csv` are saved after 12-28 and both dashboards show the same totals as `cleanroom-stats.md`. | done 2026-12-28: the MacBook read over SSH from a temp folder ($14 of new Codex in Brasscap, nothing in Nine Dragon). The old public pair is on an account this session can't edit, so Jake asked for new ones: `EkhvWE161B5NDW4pMxmRKy` (usage) and `4gPqEt3TfZMpEe5uT2wJCS` (stats), private until Jake shares them |
+| CS9 | **Loose ends of A81.** Both new dashboards rendered clean on the mini in a test page with the real data, but nobody has seen them load on claude.ai. The slim log copies made for speed are still on disk: `/private/tmp/claude-501/s/010455465352/scratchpad/home` (mini, 4 GB) and `/tmp/a81-usage` (MacBook, 6 GB). They hold symlinks to the real rooms, so never follow links when deleting; the real logs in `~/.claude` and `~/.codex` stay. | Both pages are seen open on claude.ai with $41,259, and both copies are gone. | open |

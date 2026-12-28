@@ -27,3 +27,6 @@ $41,259 and 18.6 weeklies. The old public dashboards are on another claude.ai
 account, so Jake asked for new ones on this one. The usage page wasn't in the
 repo; it was rebuilt from the MacBook's leftovers of 12-25 and is saved now, so
 the next account switch is only an upload.
+
+Left in the plan as CS9: seeing both dashboards load on claude.ai, and deleting
+the two slim log copies (an agent's delete was blocked).
