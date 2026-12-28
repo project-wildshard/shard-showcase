@@ -21,4 +21,9 @@ The logs are 69 GB, and each script reads them all. One parallel pass wrote a
 slim copy first, and the scripts ran on that in 35 seconds. The six rooms that
 hadn't run since 12-25 came out with the same dollars, to the cent.
 
-Left: the MacBook since 12-25, and the two public dashboards (CS8).
+Then Jake asked for the artifacts too. The MacBook was read the same way over
+SSH and had only $14 of new clean-room Codex, so the nine rooms end the day at
+$41,259 and 18.6 weeklies. The old public dashboards are on another claude.ai
+account, so Jake asked for new ones on this one. The usage page wasn't in the
+repo; it was rebuilt from the MacBook's leftovers of 12-25 and is saved now, so
+the next account switch is only an upload.

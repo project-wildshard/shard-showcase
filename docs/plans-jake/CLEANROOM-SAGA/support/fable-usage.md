@@ -1,7 +1,7 @@
 # Fable usage per clean room
 
 > Written by: Claude. Two machines, added up: the Mac mini's snapshot
-> of 2026-12-28 14:40 UTC and the MacBook's of 2026-12-25. Each
+> and the MacBook's, both 2026-12-28, about 14:45 UTC. Each
 > machine saves its own,
 > `stats/<machine>.csv`, with `python3 -I cleanroom-stats.py --save`. To
 > refresh this table, run that on each machine, then
@@ -42,25 +42,24 @@ opus claude usage, we need to do something ismilar for measuring astra
 & sol codex sessions"*; 2026-12-15: *"merge the macbook & mini totals
 correctly"*, *"for both claude & codex"*. `python3 -I codex-usage.py`
 prints these, both machines' rollouts since 11-25 (the first clean
-room), the Mac mini's to 2026-12-28 and the MacBook's to 12-25. The
-machine columns are Codex $.
+room), as of 2026-12-28. The machine columns are Codex $.
 Jake, 2026-12-17: *"we worked on that 8th zone with astra ( update
 claude & codex ) stats"*: Sky Reach's V2, the eighth room past V1.
 
-| Clean room         |  macbook | mac-mini | Astra $ | Sol $ | Week % |
+| Clean room         | mac-mini |  macbook | Astra $ | Sol $ | Week % |
 |--------------------|---------:|---------:|--------:|------:|-------:|
-| showcase           |        0 |    3,308 |   3,302 |     6 | 204.6% |
-| nine-dragon        |        4 |    1,635 |   1,518 |   121 |  86.3% |
-| signal-dunes       |    1,610 |        0 |   1,371 |   238 |  85.5% |
-| brasscap           |    1,304 |        7 |   1,311 |     1 |  60.6% |
-| sky-reach          |        0 |    1,205 |     948 |   257 |  69.7% |
-| mossgate           |        0 |    1,187 |     887 |   300 | 122.6% |
-| pine-hollow        |        0 |      422 |     422 |     0 |  32.9% |
-| nalati             |       67 |        0 |      23 |    44 |   6.5% |
-| driftwood          |       60 |        0 |      58 |     2 |   8.0% |
-| (not a clean room) |    1,260 |      216 |     781 |   696 | 135.4% |
+| showcase           |    3,308 |        0 |   3,302 |     6 | 200.8% |
+| nine-dragon        |    1,635 |        4 |   1,518 |   121 |  86.3% |
+| signal-dunes       |        0 |    1,610 |   1,371 |   238 |  85.5% |
+| brasscap           |        7 |    1,318 |   1,325 |     1 |  61.0% |
+| sky-reach          |    1,205 |        0 |     948 |   257 |  69.7% |
+| mossgate           |    1,187 |        0 |     887 |   300 | 122.6% |
+| pine-hollow        |      422 |        0 |     422 |     0 |  32.8% |
+| nalati             |        0 |       67 |      23 |    44 |   6.5% |
+| driftwood          |        0 |       60 |      58 |     2 |   8.0% |
+| (not a clean room) |      216 |    1,313 |     834 |   696 | 138.8% |
 | (not in rollouts)  |        0 |        0 |       0 |     0 |  14.0% |
-| **total**          |    4,305 |    7,981 |  10,621 | 1,665 | 826.0% |
+| **total**          |    7,981 |    4,372 |  10,688 | 1,665 | 826.0% |
 
 Per machine. The Mac mini:
 
@@ -75,17 +74,17 @@ Per machine. The Mac mini:
 | (not a clean room) |  143 |    7.8 |    14.6 |   2,522 |    882 |      18 |
 | **total**          | 1,576 |  151.2 |   392.8 |  94,925 | 24,212 |     422 |
 
-The MacBook, 12-25 (its prompts still include replayed ones, see below):
+The MacBook:
 
 | Clean room         | Runs | Wall h | Agent h | Astra # |  Sol # | Prompts |
 |--------------------|-----:|-------:|--------:|--------:|-------:|--------:|
-| signal-dunes       |    9 |   27.1 |    65.6 |  15,933 |  6,985 |      76 |
-| brasscap           |   18 |   14.4 |    71.1 |  15,841 |     32 |      17 |
-| nalati             |   46 |    6.4 |     6.7 |     316 |  1,839 |      15 |
+| signal-dunes       |    9 |   27.1 |    65.6 |  15,933 |  6,985 |      60 |
+| brasscap           |   20 |   14.9 |    71.7 |  15,968 |     32 |       0 |
+| nalati             |   46 |    6.4 |     6.7 |     316 |  1,839 |       0 |
 | driftwood          |  191 |    2.8 |     4.6 |     942 |    137 |       0 |
 | nine-dragon        |   30 |    0.3 |     1.0 |     121 |      0 |       0 |
-| (not a clean room) |  781 |   75.1 |   129.7 |   7,240 | 23,603 |      41 |
-| **total**          | 1,075 |  126.0 |   278.7 |  40,393 | 32,596 |     149 |
+| (not a clean room) |  792 |   77.0 |   132.1 |   8,077 | 23,603 |      29 |
+| **total**          | 1,088 |  128.5 |   281.7 |  41,357 | 32,596 |      89 |
 
 Runs are rollouts (sessions, sub-agent threads and jobs); Astra # and
 Sol # are responses.
@@ -94,7 +93,7 @@ Sol # are responses.
   rollout, so it doesn't need an assumed allowance like Fable's $600.
   Each rise of the meter is shared among the rooms by the Codex $ each
   spent since the last rise. By that measure, 100% of a Codex week is
-  about **$1,513** of list-price Codex ($12,286 over the 812% both
+  about **$1,521** of list-price Codex ($12,353 over the 812% both
   machines' rollouts moved).
 - **One meter, both machines.** The two machines are on one Codex
   account and read the same meter (3,594 paired readings agree
@@ -112,7 +111,7 @@ Sol # are responses.
 - **(not a clean room)** is Codex in shard-showcase, shard-format,
   engine and other repos: mostly Sol lanes.
 - **Dollars and meter disagree by room.** Driftwood's $60 moved 8.0%,
-  Nine Dragon's $1,639 86.3%, Brasscap's $1,312 60.6%, Signal Dunes'
+  Nine Dragon's $1,639 86.3%, Brasscap's $1,326 61.0%, Signal Dunes'
   $1,610 85.5%, Sky Reach's $1,205 69.7% and Mossgate's
   $1,187 122.6%. The meter doesn't track list price exactly, so read
   both. Signal Dunes and Sky Reach, both on gpt-6.3-astra, took about
@@ -120,7 +119,7 @@ Sol # are responses.
   12-04, about $780, and on 6.3 from 12-26 about $2,100.
 - **Nine Dragon** is Codex sessions in its folder on the Mac mini
   ($1,197 of Astra on 12-20 alone) and about 1,000 small jobs from its
-  Claude sessions. **Brasscap** is 18 runs on the MacBook.
+  Claude sessions. **Brasscap** is 20 runs on the MacBook.
 - **Driftwood** is 191 small jobs from its Claude sessions: 151 for V2
   (concept-art targets, textures, look-loop gap lists, plus the
   `driftwood-astra-1` folder) and 40 for V3 on 12-22, Astra and Sol. **Signal Dunes** is one Codex TUI session

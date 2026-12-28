@@ -5,8 +5,8 @@ each machine's <machine>.csv (Claude and Codex per room) and its Codex timeline
 (<machine>-codex-spend.csv, <machine>-codex-meter.csv), merged by codex-usage.py's merged().
 and the weeklies and real hours of claude-weeklies.py (stats/weekly/).
 Writes rooms.json, codex.json, weeks.json and summary.json, each {rows, meta}, the data files of the
-Clean-room usage dashboard (https://claude.ai/artifact/RfLNzqaWVdWbNm9rHdkcxK), and cleanroom-rooms.csv
-and cleanroom-hourly.csv, those of Clean Room Stats (https://claude.ai/artifact/4Q2cgSZtvm8uLR9BrNDkrt).
+Clean-room usage dashboard (https://claude.ai/artifact/EkhvWE161B5NDW4pMxmRKy), and cleanroom-rooms.csv
+and cleanroom-hourly.csv, those of Clean Room Stats (https://claude.ai/artifact/4gPqEt3TfZMpEe5uT2wJCS).
 Those two need stats/weekly/<machine>-rooms.csv (cleanroom-stats.py --csv) and <machine>-hourly.csv
 (cleanroom-hourly.py) from each machine too:
 
@@ -99,7 +99,7 @@ for k in sorted(weeks):
 
 code = pathlib.Path(__file__).read_text()
 meta = [{"label": "usage_dash.py", "value": code, "type": "code", "lang": "python"},
-        {"label": "Input", "value": "shard-showcase docs/plans-jake/CLEANROOM-SAGA/support/stats/*.csv (mac-mini 2026-12-28 14:40 UTC, macbook 2026-12-25 16:43 UTC)"}]
+        {"label": "Input", "value": "shard-showcase docs/plans-jake/CLEANROOM-SAGA/support/stats/*.csv (mac-mini 2026-12-28 14:40 UTC, macbook 2026-12-28 14:50 UTC)"}]
 summary = [{"real_h_once": round(weekly["(any room)"]["real_h"], 1),
             **{"usd_per_" + k: round(v) for k, v in rates.items()}}]
 for name, rows in (("rooms", out), ("codex", codex), ("weeks", week_rows), ("summary", summary)):

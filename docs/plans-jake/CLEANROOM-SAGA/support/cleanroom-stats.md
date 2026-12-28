@@ -1,9 +1,8 @@
 # Clean-room stats
 
 > Written by: Claude. Two machines, added up, each read by its own
-> scripts: the **Mac mini** on 2026-12-28 at 14:40 UTC (A81), the
-> **MacBook** on 2026-12-25 at about 17:45 UTC. The Mac mini ran the
-> nine one-shots (11-25 to 12-06), Sky Reach's V2 (on Codex alone,
+> scripts on 2026-12-28 (A81): the **Mac mini** at 14:40 UTC, the
+> **MacBook** at 14:50 UTC. The Mac mini ran the nine one-shots (11-25 to 12-06), Sky Reach's V2 (on Codex alone,
 > 12-16 to 12-17), nearly all of Nine Dragon's V2 (12-18 to 12-26,
 > Claude and Codex), Pine Hollow's V3.1 (Codex, 12-26) and the
 > Showcase's V4 (Cratefall, Codex, 12-26 to 12-27); its snapshot is
@@ -12,7 +11,7 @@
 > (12-12 to 12-15), Signal Dunes' V2 (on Codex alone, from 12-13), a
 > day of Nine Dragon's V2 (12-21 to 12-22) and Brasscap's V3 (12-22 to
 > 12-24). Its snapshot is [stats/macbook.csv](stats/macbook.csv);
-> whatever it ran after 12-25 isn't here yet.
+> since 12-25 it has added only $14 of Codex, in Brasscap.
 >
 > To refresh it, run `python3 -I cleanroom-stats.py --save` (it's in
 > this folder) on each machine that has run clean rooms. It rewrites
@@ -31,21 +30,19 @@
 > stats/weekly/<machine>-hourly.csv` and `cleanroom-stats.py --csv >
 > stats/weekly/<machine>-rooms.csv`. Then `claude-weeklies.py` prints
 > its two tables.
-> Both machines, for sharing: the Clean-room usage dashboard
-> (https://claude.ai/artifact/RfLNzqaWVdWbNm9rHdkcxK, public: Jake,
-> 2026-12-18, *"yes should be public"*, though
-> its numbers need a Claude sign-in; the private copy on his other
-> account, 5rjKXDM6t8uKcQZpkGYtxQ, stops at 12-18),
-> dollars, weeklies, real hours and agent hours per room with each
-> room's version. Its data
-> comes from `python3 -I cleanroom-usage-dashboard.py <dir>` over the
-> saved stats.
-> The older Clean Room Stats dashboard
-> (https://claude.ai/artifact/4Q2cgSZtvm8uLR9BrNDkrt, public,
-> same account) shows the rooms' code, commits and every hour as well.
-> Both still show 2026-12-25 and take their data from that one
-> script, which writes the second one's two CSVs too; its page is
+> Both machines, to look at: the Clean-room usage dashboard
+> (https://claude.ai/artifact/EkhvWE161B5NDW4pMxmRKy), dollars,
+> weeklies, real hours and agent hours per room with each room's
+> version, and Clean Room Stats
+> (https://claude.ai/artifact/4gPqEt3TfZMpEe5uT2wJCS), which shows the
+> rooms' code, commits and every hour as well. Both were made on
+> 2026-12-28 on Jake's WildShard account and start private to it.
+> Their data comes from `python3 -I cleanroom-usage-dashboard.py <dir>`
+> over the saved stats; their pages are
+> [cleanroom-usage-page.html](cleanroom-usage-page.html) and
 > [cleanroom-dashboard.html](cleanroom-dashboard.html).
+> The public pair they follow (RfLNzqaWVdWbNm9rHdkcxK and
+> 4Q2cgSZtvm8uLR9BrNDkrt) is on another account and stops at 12-25.
 > Open work (the Codex meter per model) is in
 > [the stats plan](../2026-12-08-opus-cleanroom-stats-PLAN.md).
 > The older 12-01 dashboard
@@ -68,21 +65,21 @@ machines, from `claude-weeklies.py` and the tables below.
 | Clean room   | Total $ | Claude wk | Codex wk | Weeklies | Real h | Agent h |
 |--------------|--------:|----------:|---------:|---------:|-------:|--------:|
 | nine-dragon  |  17,741 |      3.82 |     0.86 |     4.68 |  144.4 | 2,017.7 |
-| brasscap     |   5,549 |      1.73 |     0.61 |     2.33 |   58.7 |   438.5 |
-| showcase     |   5,151 |      1.35 |     2.05 |     3.40 |   73.3 |   240.8 |
+| brasscap     |   5,563 |      1.73 |     0.61 |     2.33 |   59.2 |   439.0 |
+| showcase     |   5,151 |      1.35 |     2.01 |     3.36 |   73.3 |   240.8 |
 | nalati       |   3,434 |      2.05 |     0.07 |     2.11 |   56.1 |   203.8 |
 | mossgate     |   2,326 |      0.71 |     1.23 |     1.94 |   38.3 |   136.0 |
 | driftwood    |   2,113 |      1.03 |     0.08 |     1.11 |   28.8 |   162.0 |
 | signal-dunes |   1,965 |      0.27 |     0.85 |     1.12 |   43.0 |    89.4 |
 | sky-reach    |   1,521 |      0.23 |     0.70 |     0.93 |   33.3 |    80.4 |
 | pine-hollow  |   1,445 |      0.63 |     0.33 |     0.96 |   23.8 |    74.7 |
-| **total**    |  41,245 |     11.82 |     6.77 |    18.58 |  499.7 | 3,443.3 |
+| **total**    |  41,259 |     11.82 |     6.73 |    18.55 |  500.2 | 3,443.8 |
 
 - **Weeklies** are shares of a weekly allowance at the size it had then:
   Claude's all-models week, and Codex's.
 - **Real h** is when anything ran in the room, Claude or Codex, so it is
   more than the Claude-only Wall h below. Counting rooms that ran side by
-  side once, it is 375.6 hours. **Agent h** adds every agent up.
+  side once, it is 375.8 hours. **Agent h** adds every agent up.
 
 ### What fills a Claude week
 
@@ -120,8 +117,8 @@ meter, by account:
 
 | Machine    | Fable $ | Week % | Opus $ | Wall h | Agent h | Fable agent h |
 |------------|--------:|-------:|-------:|-------:|--------:|--------------:|
-| macbook    |   1,732 |   289% |  6,657 |  109.9 |   676.7 |          82.3 |
 | mac-mini   |   4,854 |   809% | 17,192 |  260.0 | 2,239.3 |         235.7 |
+| macbook    |   1,732 |   289% |  6,657 |  109.9 |   676.7 |          82.3 |
 | **total**  |   6,586 |  1098% | 23,849 |  369.8 | 2,916.1 |         318.0 |
 
 The Mac mini since its last save (12-25 16:30 UTC to 12-28 14:40 UTC),
@@ -129,18 +126,18 @@ all of it Opus 5.6 and gpt-6.3-astra. Weeklies add Claude's and Codex's:
 
 | Run on the Mac mini     | Claude $ | Codex $ | Total $ | Weeklies | Real h |
 |-------------------------|---------:|--------:|--------:|---------:|-------:|
-| Showcase V4, 12-26 on   |       37 |   2,717 |   2,753 |     1.30 |   24.4 |
+| Showcase V4, 12-26 on   |       37 |   2,717 |   2,753 |     1.26 |   24.4 |
 | Nine Dragon V2 to 12-26 |    2,246 |       0 |   2,246 |     0.46 |   20.8 |
 | Pine Hollow V3.1, 12-26 |        0 |     258 |     258 |     0.12 |    3.4 |
-| **clean rooms**         |    2,283 |   2,975 |   5,258 |     1.87 |   48.6 |
-| (not a clean room)      |      486 |      24 |     510 |     0.12 |      – |
+| **clean rooms**         |    2,283 |   2,975 |   5,258 |     1.84 |   48.6 |
+| (not a clean room)      |      486 |      24 |     510 |     0.15 |      – |
 
 Everything the clean rooms ran on the Mac mini since 11-25:
 
 | Clean room   | Fable $ | Opus $ | Codex $ | Total $ | Weeklies | Real h |
 |--------------|--------:|-------:|--------:|--------:|---------:|-------:|
 | nine-dragon  |     627 | 14,583 |   1,635 |  16,845 |     4.50 |  140.0 |
-| showcase     |   1,214 |    625 |   3,308 |   5,147 |     3.40 |   72.9 |
+| showcase     |   1,214 |    625 |   3,308 |   5,147 |     3.36 |   72.9 |
 | mossgate     |     533 |    598 |   1,187 |   2,317 |     1.93 |   38.0 |
 | sky-reach    |     211 |    104 |   1,205 |   1,521 |     0.93 |   33.3 |
 | brasscap     |   1,101 |    378 |       7 |   1,486 |     1.17 |   25.8 |
@@ -148,7 +145,7 @@ Everything the clean rooms ran on the Mac mini since 11-25:
 | nalati       |     301 |    152 |       0 |     453 |     0.33 |   12.9 |
 | signal-dunes |     244 |    111 |       0 |     355 |     0.27 |   15.9 |
 | driftwood    |     152 |     91 |       0 |     243 |     0.17 |    7.3 |
-| **total**    |   4,854 | 17,192 |   7,765 |  29,811 |    13.67 |  369.8 |
+| **total**    |   4,854 | 17,192 |   7,765 |  29,811 |    13.63 |  369.8 |
 
 ## Build
 
@@ -176,18 +173,18 @@ screenshots on that machine's disk.
 
 The machine columns are Fable $.
 
-| Clean room   |   macbook |  mac-mini | Fable $ | Opus $ | $ per kLOC |
+| Clean room   |  mac-mini |   macbook | Fable $ | Opus $ | $ per kLOC |
 |--------------|----------:|----------:|--------:|-------:|-----------:|
-| nalati       |     1,174 |       301 |   1,475 |  1,892 |       10.0 |
-| showcase     |         0 |     1,214 |   1,214 |    630 |        7.6 |
-| brasscap     |         0 |     1,101 |   1,101 |  3,137 |        3.9 |
-| driftwood    |       558 |       152 |     710 |  1,343 |        6.7 |
-| nine-dragon  |         0 |       627 |     627 | 15,476 |        2.1 |
-| mossgate     |         0 |       532 |     532 |    606 |        6.9 |
-| pine-hollow  |         0 |       471 |     471 |    551 |        6.6 |
-| signal-dunes |         0 |       244 |     244 |    111 |        1.7 |
-| sky-reach    |         0 |       211 |     211 |    104 |        1.5 |
-| **total**    |     1,732 |     4,854 |   6,586 | 23,849 |        4.6 |
+| nalati       |       301 |     1,174 |   1,475 |  1,892 |       10.0 |
+| showcase     |     1,214 |         0 |   1,214 |    630 |        7.6 |
+| brasscap     |     1,101 |         0 |   1,101 |  3,137 |        3.9 |
+| driftwood    |       152 |       558 |     710 |  1,343 |        6.7 |
+| nine-dragon  |       627 |         0 |     627 | 15,476 |        2.1 |
+| mossgate     |       532 |         0 |     532 |    606 |        6.9 |
+| pine-hollow  |       471 |         0 |     471 |    551 |        6.6 |
+| signal-dunes |       244 |         0 |     244 |    111 |        1.7 |
+| sky-reach    |       211 |         0 |     211 |    104 |        1.5 |
+| **total**    |     4,854 |     1,732 |   6,586 | 23,849 |        4.6 |
 
 ## Time
 
@@ -225,25 +222,25 @@ Both machines, from their own transcripts.
 
 Astra and Sol at list price, and each room's share of the Codex weekly
 meter, from `codex-usage.py`, both machines. 100% of a Codex week is
-about $1,513 at list. The clean rooms' 677% is most of the meter's 826%
-since 11-25: 135% went to Codex in other repos and 14% to use neither
+about $1,521 at list. The clean rooms' 673% is most of the meter's 826%
+since 11-25: 139% went to Codex in other repos and 14% to use neither
 machine saw (the web or a third device). The Showcase's V4 ran on the
-Mac mini on gpt-6.3-astra, 12-26 to 12-27: $2,717 and 1.29 weeks, its
+Mac mini on gpt-6.3-astra, 12-26 to 12-27: $2,717 and 1.25 weeks, its
 24 folders of blind playtests and critics included. Per machine, and
 the runs, are in [fable-usage.md](fable-usage.md).
 
 | Clean room   | Astra $ | Sol $ | Codex % | Codex Mtok | Agent h | Prompts |
 |--------------|--------:|------:|--------:|-----------:|--------:|--------:|
-| showcase     |   3,302 |     6 |  204.6% |    5,937.3 |   138.4 |     152 |
+| showcase     |   3,302 |     6 |  200.8% |    5,937.3 |   138.4 |     152 |
 | nine-dragon  |   1,518 |   121 |   86.3% |    3,353.1 |    87.8 |     104 |
-| signal-dunes |   1,371 |   238 |   85.5% |    4,231.8 |    65.6 |      76 |
-| brasscap     |   1,311 |     1 |   60.6% |    2,380.3 |    72.0 |      17 |
+| signal-dunes |   1,371 |   238 |   85.5% |    4,231.8 |    65.6 |      60 |
+| brasscap     |   1,325 |     1 |   61.0% |    2,395.0 |    72.5 |       0 |
 | sky-reach    |     948 |   257 |   69.7% |    3,600.2 |    61.2 |      62 |
 | mossgate     |     887 |   300 |  122.6% |    4,092.1 |    73.0 |      51 |
-| pine-hollow  |     422 |     0 |   32.9% |      708.6 |    18.0 |      35 |
-| nalati       |      23 |    44 |    6.5% |      358.5 |     6.8 |      15 |
+| pine-hollow  |     422 |     0 |   32.8% |      708.6 |    18.0 |      35 |
+| nalati       |      23 |    44 |    6.5% |      358.5 |     6.8 |       0 |
 | driftwood    |      58 |     2 |    8.0% |       67.2 |     4.6 |       0 |
-| **total**    |   9,840 |   969 |  676.6% |   24,729.0 |   527.3 |     512 |
+| **total**    |   9,854 |   969 |  673.2% |   24,743.7 |   527.8 |     464 |
 
 ## How it's counted
 

@@ -1,0 +1,428 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="freeform">
+<style>
+.cu { display: flex; flex-direction: column; gap: var(--cds-gap-lg); max-width: 1100px; }
+.cu-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; }
+.cu-lede { font-size: var(--cds-font-size-heading); margin: var(--cds-gap-sm) 0 0; line-height: 1.45; }
+.cu-lede b, .cu-text b { font-variant-numeric: tabular-nums; }
+.cu-sub { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: var(--cds-gap-xs) 0 0; }
+.cu-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--cds-gap-md); }
+.cu-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); }
+.cu-tile-label { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.cu-tile-value { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; margin: var(--cds-gap-xs) 0; }
+.cu-tile-foot { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+.cu h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+.cu-text { margin: 0 0 var(--cds-gap-md); color: var(--color-fg-muted); line-height: 1.45; }
+.cu-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-bottom: var(--cds-gap-sm); }
+.cu-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.cu-sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.cu-chart { position: relative; min-height: 220px; }
+.cu-chart svg { display: block; width: 100%; }
+.cu-chart text { font-size: var(--cds-font-size-caption); fill: var(--cds-text-secondary); font-variant-numeric: tabular-nums; }
+.cu-chart .cu-room { fill: var(--color-fg); }
+.cu-chart .cu-tag { fill: var(--cds-text-secondary); font-weight: var(--cds-font-weight-medium); }
+.cu-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-sm) var(--cds-pad-md); font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; white-space: nowrap; z-index: 2; }
+.cu-tip .cu-tip-head { font-weight: var(--cds-font-weight-medium); margin-bottom: 4px; }
+.cu-tip .cu-tip-row { color: var(--cds-text-secondary); }
+.cu-scroll { overflow-x: auto; }
+.cu-table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: var(--cds-font-size-caption); }
+.cu-table th, .cu-table td { padding: 6px 8px; text-align: right; border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+.cu-table th.cu-left, .cu-table td.cu-left { text-align: left; }
+.cu-table th { color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); }
+.cu-table td.cu-ver { color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); }
+.cu-table td.cu-strong { font-weight: var(--cds-font-weight-medium); }
+.cu-group { color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); }
+.cu details summary { cursor: pointer; font-weight: var(--cds-font-weight-medium); }
+.cu details ul { line-height: 1.5; color: var(--color-fg-muted); padding-left: 1.2em; }
+.cu-err { color: var(--color-bad); font-size: var(--cds-font-size-caption); }
+</style>
+<div class="cu">
+  <header id="top">
+    <h1 class="cu-title">Clean-room usage: Claude and Codex</h1>
+    <p class="cu-lede">Since 11-25, the nine clean rooms used <b data-draw="num" data-fmt="usd" data-source="totals" data-field="total_usd" data-row="0" class="dash-skeleton">—</b> at API list price: <b data-draw="num" data-fmt="usd" data-source="totals" data-field="claude_usd" data-row="0" class="dash-skeleton">—</b> of Claude and <b data-draw="num" data-fmt="usd" data-source="totals" data-field="codex_usd" data-row="0" class="dash-skeleton">—</b> of Codex. That is <b data-draw="num" data-fmt="wk" data-source="totals" data-field="all_weeks" data-row="0" class="dash-skeleton">—</b> weekly allowances (<b data-draw="num" data-fmt="wk" data-source="totals" data-field="claude_weeks" data-row="0" class="dash-skeleton">—</b> of Claude, <b data-draw="num" data-fmt="wk" data-source="totals" data-field="codex_weeks" data-row="0" class="dash-skeleton">—</b> of Codex), <b data-draw="num" data-fmt="int" data-source="totals" data-field="real_h" data-row="0" class="dash-skeleton">—</b> real hours and <b data-draw="num" data-fmt="int" data-source="totals" data-field="agent_h" data-row="0" class="dash-skeleton">—</b> agent hours.</p>
+    <p class="cu-sub">Mac mini and MacBook added up, saved 2026-12-28 14:40 UTC (Mac mini) and 14:50 UTC (MacBook). List price is what the API would charge, not what the subscriptions cost.</p>
+  </header>
+
+  <section class="cu-tiles" id="tiles">
+    <div class="cu-card" id="tile-total" data-embeddable>
+      <div class="cu-tile-label">Claude + Codex, list price</div>
+      <div class="cu-tile-value dash-skeleton" data-draw="num" data-fmt="usd" data-source="totals" data-field="total_usd" data-row="0">—</div>
+      <div class="cu-tile-foot">Claude <span data-draw="num" data-fmt="usd" data-source="totals" data-field="claude_usd" data-row="0">—</span> · Codex <span data-draw="num" data-fmt="usd" data-source="totals" data-field="codex_usd" data-row="0">—</span></div>
+    </div>
+    <div class="cu-card" id="tile-claude-weeks" data-embeddable>
+      <div class="cu-tile-label">Claude weeklies</div>
+      <div class="cu-tile-value dash-skeleton" data-draw="num" data-fmt="wk" data-source="totals" data-field="claude_weeks" data-row="0">—</div>
+      <div class="cu-tile-foot">measured on the accounts' meters · Fable's own limit <span data-draw="num" data-fmt="wk" data-source="totals" data-field="fable_weeks" data-row="0">—</span> times over</div>
+    </div>
+    <div class="cu-card" id="tile-codex-weeks" data-embeddable>
+      <div class="cu-tile-label">Codex weeklies</div>
+      <div class="cu-tile-value dash-skeleton" data-draw="num" data-fmt="wk" data-source="totals" data-field="codex_weeks" data-row="0">—</div>
+      <div class="cu-tile-foot">measured on the weekly meter · Astra <span data-draw="num" data-fmt="usd" data-source="totals" data-field="astra_usd" data-row="0">—</span> · Sol <span data-draw="num" data-fmt="usd" data-source="totals" data-field="sol_usd" data-row="0">—</span></div>
+    </div>
+    <div class="cu-card" id="tile-real-hours" data-embeddable>
+      <div class="cu-tile-label">Real hours</div>
+      <div class="cu-tile-value dash-skeleton" data-draw="num" data-fmt="int" data-source="totals" data-field="real_h" data-row="0">—</div>
+      <div class="cu-tile-foot">each room's time with anything running · <span data-draw="num" data-fmt="int" data-source="summary" data-field="real_h_once" data-row="0">—</span> counting rooms side by side once</div>
+    </div>
+    <div class="cu-card" id="tile-agent-hours" data-embeddable>
+      <div class="cu-tile-label">Agent hours</div>
+      <div class="cu-tile-value dash-skeleton" data-draw="num" data-fmt="int" data-source="totals" data-field="agent_h" data-row="0">—</div>
+      <div class="cu-tile-foot">Claude <span data-draw="num" data-fmt="int" data-source="totals" data-field="claude_agent_h" data-row="0">—</span> · Codex <span data-draw="num" data-fmt="int" data-source="totals" data-field="codex_agent_h" data-row="0">—</span></div>
+    </div>
+    <div class="cu-card" id="tile-versions" data-embeddable>
+      <div class="cu-tile-label">Rooms on V2 or later</div>
+      <div class="cu-tile-value"><span class="dash-skeleton" data-draw="num" data-fmt="int" data-source="versions" data-field="v2_plus" data-row="0">—</span> of <span data-draw="num" data-fmt="int" data-source="versions" data-field="rooms" data-row="0">—</span></div>
+      <div class="cu-tile-foot">V3 or later <span data-draw="num" data-fmt="int" data-source="versions" data-field="v3" data-row="0">—</span> · V2 <span data-draw="num" data-fmt="int" data-source="versions" data-field="v2" data-row="0">—</span> · V1 <span data-draw="num" data-fmt="int" data-source="versions" data-field="v1" data-row="0">—</span></div>
+    </div>
+  </section>
+
+  <section class="cu-card" id="three-bars" data-embeddable>
+    <h2>Each clean room in dollars, weeklies and hours</h2>
+    <p class="cu-text">Sorted by dollars. Each kind of bar has its own scale. 100% is one weekly allowance, Claude's and Codex's added.</p>
+    <div class="cu-legend">
+      <span><i class="cu-sw" data-series="4"></i>Claude + Codex $</span>
+      <span><i class="cu-sw" data-series="5"></i>Weekly % (Claude + Codex)</span>
+      <span><i class="cu-sw" data-series="6"></i>Real hours</span>
+      <span><i class="cu-sw" data-series="7"></i>Agent hours</span>
+    </div>
+    <div class="cu-chart" data-draw="three" data-source="rooms"></div>
+  </section>
+
+  <section class="cu-card" id="room-table" data-embeddable>
+    <h2>Cost per clean room, in dollars, weeklies and hours</h2>
+    <p class="cu-text">Sorted by dollars. Weeklies are shares of a weekly allowance at the size it had that week: Claude's all-models week, and Codex's. Real hours count a room's agents side by side once; agent hours count each.</p>
+    <div class="cu-scroll">
+      <table class="cu-table" data-source="rooms" data-row-key="room">
+        <thead>
+          <tr><th></th><th></th><th colspan="4" class="cu-group">List price</th><th colspan="3" class="cu-group">Weeklies</th><th colspan="2" class="cu-group">Hours</th></tr>
+          <tr><th data-field="version" class="cu-left">Ver</th><th data-field="room" class="cu-left">Room</th><th data-field="total_usd">Total</th><th data-field="claude_usd">Claude</th><th data-field="codex_usd">Codex</th><th data-field="fable_astra_usd">Fable + Astra</th><th data-field="all_weeks">Total</th><th data-field="claude_weeks">Claude</th><th data-field="codex_weeks">Codex</th><th data-field="real_h">Real</th><th data-field="agent_h">Agent</th></tr>
+        </thead>
+        <tbody data-draw="room-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="cu-card" id="spend-by-room" data-embeddable>
+    <h2>List-price spend per room, by model</h2>
+    <p class="cu-text">Both machines added up, sorted by dollars.</p>
+    <div class="cu-legend">
+      <span><i class="cu-sw" data-series="0"></i>Fable</span>
+      <span><i class="cu-sw" data-series="1"></i>Opus</span>
+      <span><i class="cu-sw" data-series="2"></i>Astra</span>
+      <span><i class="cu-sw" data-series="3"></i>Sol</span>
+    </div>
+    <div class="cu-chart" data-draw="spend" data-source="rooms"></div>
+  </section>
+
+  <section class="cu-card" id="codex-week-cost" data-embeddable>
+    <h2>What a Codex weekly costs, by room</h2>
+    <p class="cu-text">Each rise of the weekly meter is split among rooms by the Codex $ each spent since the last rise. Over everything, <b data-draw="num" data-fmt="usd" data-source="totals" data-field="usd_per_100" data-row="0">—</b> of list-price Codex fills a weekly, but by room it runs from <b data-draw="num" data-fmt="usd" data-source="per100_range" data-field="low" data-row="0">—</b> to <b data-draw="num" data-fmt="usd" data-source="per100_range" data-field="high" data-row="0">—</b>. Rooms on gpt-6.3-astra, such as Brasscap, Signal Dunes and Sky Reach, go more than twice as far on the meter as those on 6.2 at the same list price.</p>
+    <div class="cu-chart" data-draw="per100" data-source="rooms totals"></div>
+  </section>
+
+  <details id="notes">
+    <summary>How it's counted, and the meter's weeks</summary>
+    <ul>
+      <li>Each machine reads its own Claude Code transcripts and Codex rollouts and saves a snapshot; the scripts are in shard-showcase, docs/plans-jake/CLEANROOM-SAGA/support. Every message or response is counted once, priced at API list price.</li>
+      <li>Claude weeklies are measured too: the three accounts' meters are logged every hour, and 12 stretches where one meter climbed give the list price of a full week. That was <span data-draw="num" data-fmt="usd" data-source="summary" data-field="usd_per_opus" data-row="0">—</span> of Opus or <span data-draw="num" data-fmt="usd" data-source="summary" data-field="usd_per_fable" data-row="0">—</span> of Fable, and <span data-draw="num" data-fmt="usd" data-source="summary" data-field="usd_per_opus2x" data-row="0">—</span> of Opus since the holiday 2x (12-21). So a weekly since then holds nearly twice as much.</li>
+      <li>Fable has its own weekly limit inside that one: <span data-draw="num" data-fmt="usd" data-source="summary" data-field="usd_per_fable_week" data-row="0">—</span> fills it.</li>
+      <li>Real hours are when anything ran in a room, Claude or Codex, on either machine. A gap of over 10 minutes is idle.</li>
+      <li>Codex weeklies are measured: every rollout records the account's weekly meter. Both machines read the same meter and for 11 hours ran Codex at once, so each saves its timeline and the meter is shared once over both.</li>
+      <li>Version is each room's current one on showcase.wildshard.io.</li>
+      <li>Outside the clean rooms, Codex used <span data-draw="num" data-fmt="pct1" data-source="codex" data-field="week_pct" data-where="bucket=(not a clean room)">—</span> of a weekly in other repos, and <span data-draw="num" data-fmt="pct1" data-source="codex" data-field="week_pct" data-where="bucket=(not in rollouts)">—</span> rose with no spend either machine saw (the web or another device).</li>
+      <li>The meter's weekly windows overlap, so the weeklies are several meters' weeks added, not consecutive weeks of one account:</li>
+    </ul>
+    <div class="cu-scroll">
+      <table class="cu-table" data-source="weeks" data-row-key="window_start">
+        <thead><tr><th data-field="window_start" class="cu-left">Window start (UTC)</th><th data-field="resets_at">Resets (UTC)</th><th data-field="peak_pct">Peak</th></tr></thead>
+        <tbody data-draw="week-rows"></tbody>
+      </table>
+    </div>
+  </details>
+</div>
+
+<script>
+  window.CU = {
+    fmt: {
+      usd: d3.format('$,.0f'),
+      wk: d3.format(',.1f'),
+      h: (v) => d3.format(',.0f')(v) + ' h',
+      wk2: d3.format(',.2f'),
+      int: d3.format(',.0f'),
+      pct: (v) => d3.format(',.0f')(v) + '%',
+      pct1: (v) => d3.format(',.1f')(v) + '%',
+    },
+    series: [
+      { key: 'fable_usd', label: 'Fable' },
+      { key: 'opus_usd', label: 'Opus' },
+      { key: 'astra_usd', label: 'Astra' },
+      { key: 'sol_usd', label: 'Sol' },
+    ],
+  };
+  for (const sw of document.querySelectorAll('.cu-sw')) {
+    sw.style.background = dash.colors[+sw.dataset.series % dash.colors.length];
+  }
+
+  dash.calc('totals', {
+    inputs: ['rooms', 'codex'],
+    title: 'Totals, both machines',
+    description: 'Clean-room sums in dollars, weeklies and hours, and list-price Codex per weekly over every bucket.',
+    fn: (rooms, codex) => {
+      const sum = (k) => d3.sum(rooms, (r) => +r[k] || 0);
+      const allCodex = d3.sum(codex, (c) => +c.codex_usd || 0);
+      const seenPct = d3.sum(codex.filter((c) => c.bucket !== '(not in rollouts)'), (c) => +c.week_pct || 0);
+      return [{
+        total_usd: sum('total_usd'), claude_usd: sum('claude_usd'), codex_usd: sum('codex_usd'),
+        fable_usd: sum('fable_usd'), opus_usd: sum('opus_usd'), astra_usd: sum('astra_usd'), sol_usd: sum('sol_usd'),
+        fable_weeks: sum('fable_weeks'), claude_weeks: sum('claude_weeks'),
+        real_h: sum('real_h'), agent_h: sum('agent_h'), claude_agent_h: sum('claude_agent_h'), codex_agent_h: sum('codex_agent_h'),
+        codex_weeks: sum('codex_week_pct') / 100,
+        all_weeks: sum('claude_weeks') + sum('codex_week_pct') / 100,
+        fable_astra_usd: sum('fable_usd') + sum('astra_usd'),
+        usd_per_100: seenPct ? 100 * allCodex / seenPct : null,
+      }];
+    },
+  });
+
+  dash.calc('versions', {
+    inputs: ['rooms'],
+    title: 'Rooms by version',
+    description: 'How many clean rooms are on each version.',
+    fn: (rooms) => {
+      const n = (v) => rooms.filter((r) => r.version === v).length;
+      return [{ rooms: rooms.length, v1: n('V1'), v2: n('V2'), v3: rooms.filter((r) => /^V[3-9]/.test(r.version || '')).length,
+                v2_plus: rooms.filter((r) => r.version && r.version !== 'V1').length }];
+    },
+  });
+
+  dash.calc('per100_range', {
+    inputs: ['rooms'],
+    title: 'Codex weekly cost range',
+    description: 'Cheapest and dearest room in list-price Codex per weekly.',
+    fn: (rooms) => {
+      const r = rooms.filter((x) => x.codex_usd_per_100pct != null)
+        .sort((a, b) => a.codex_usd_per_100pct - b.codex_usd_per_100pct);
+      if (!r.length) return [];
+      return [{ low: r[0].codex_usd_per_100pct, low_room: r[0].room,
+                high: r[r.length - 1].codex_usd_per_100pct, high_room: r[r.length - 1].room }];
+    },
+  });
+
+  dash.draw('num', (el) => {
+    const d = dash.data(el.dataset.source);
+    if (d.status === 'loading') return;
+    el.classList.remove('dash-skeleton');
+    let row = null;
+    if (d.status === 'ok' && Array.isArray(d.data)) {
+      const w = el.dataset.where;
+      if (w) {
+        const i = w.indexOf('=');
+        const col = w.slice(0, i), val = w.slice(i + 1);
+        row = d.data.find((r) => String(r[col]) === val);
+      } else {
+        row = d.data[+(el.dataset.row || 0)];
+      }
+    }
+    const v = row ? row[el.dataset.field] : null;
+    el.textContent = v == null || v === '' ? '—' : CU.fmt[el.dataset.fmt || 'usd'](+v);
+  });
+</script>
+
+<script>
+  window.CU.tip = (box, html, event) => {
+    const r = box.node().parentNode.getBoundingClientRect();
+    const t = box.style('display', 'block');
+    t.selectAll('*').remove();
+    t.append('div').attr('class', 'cu-tip-head').text(html.head);
+    for (const line of html.rows) t.append('div').attr('class', 'cu-tip-row').text(line);
+    const tw = t.node().offsetWidth, th = t.node().offsetHeight;
+    let x = event.clientX - r.left + 12, y = event.clientY - r.top + 12;
+    if (x + tw > r.width) x = Math.max(0, event.clientX - r.left - tw - 12);
+    if (y + th > r.height) y = Math.max(0, r.height - th);
+    t.style('left', x + 'px').style('top', y + 'px');
+  };
+
+  // Row labels: the version tag at the far left, then the room, then the bars.
+  window.CU.labels = (svg, rows) => {
+    const probe = svg.append('text').attr('class', 'cu-room');
+    let tagW = 0, roomW = 0;
+    for (const r of rows) {
+      probe.text(r.version || ''); tagW = Math.max(tagW, probe.node().getComputedTextLength());
+      probe.text(r.room); roomW = Math.max(roomW, probe.node().getComputedTextLength());
+    }
+    probe.text('$0,000'); const right = probe.node().getComputedTextLength() + 12;
+    probe.remove();
+    tagW += tagW ? 10 : 0;
+    return { tagW, left: tagW + roomW + 10, right };
+  };
+
+  window.CU.rowLabels = (g, tagW, barH) => {
+    g.append('text').attr('class', 'cu-tag').attr('x', 0).attr('y', barH / 2).attr('dy', '0.35em').text((r) => r.version || '');
+    g.append('text').attr('class', 'cu-room').attr('x', tagW).attr('y', barH / 2).attr('dy', '0.35em').text((r) => r.room);
+  };
+
+  // Four bars under each other per room, each on its own scale; colors match the legend's swatches.
+  window.CU.three = [
+    { key: 'total_usd', color: 4, fmt: (v) => CU.fmt.usd(v) },
+    { key: 'weekly_pct', color: 5, fmt: (v) => CU.fmt.pct(v) },
+    { key: 'real_h', color: 6, fmt: (v) => CU.fmt.h(v) },
+    { key: 'agent_h', color: 7, fmt: (v) => CU.fmt.h(v) },
+  ];
+  // Every room list on the page runs in this order: most dollars first.
+  window.CU.order = (rows) => rows.slice().sort((a, b) => b.total_usd - a.total_usd);
+
+  dash.draw('three', {
+    mount(el) {
+      const svg = d3.select(el).append('svg').attr('role', 'img')
+        .attr('aria-label', 'For each clean room, four bars: list-price Claude plus Codex dollars, weekly percent of Claude plus Codex, real hours and agent hours.');
+      const tip = d3.select(el).append('div').attr('class', 'cu-tip').style('display', 'none');
+      return { svg, tip };
+    },
+    update(el, { svg, tip }) {
+      const d = dash.data('rooms');
+      svg.selectAll('*').remove();
+      if (d.status !== 'ok') {
+        if (d.status === 'error') svg.attr('height', 24).append('text').attr('y', 16).text('Couldn’t load the rooms.');
+        return;
+      }
+      const rows = CU.order(d.data);
+      const W = el.clientWidth || 600, barH = 12, inner = 3, gap = 16, top = 4;
+      const groupH = CU.three.length * barH + (CU.three.length - 1) * inner;
+      const { tagW, left, right } = CU.labels(svg, rows);
+      const H = top + rows.length * (groupH + gap);
+      svg.attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
+      const g = svg.selectAll('g.row').data(rows).join('g').attr('class', 'row')
+        .attr('transform', (r, i) => `translate(0,${top + i * (groupH + gap)})`);
+      CU.rowLabels(g, tagW, groupH);
+      CU.three.forEach((m, k) => {
+        const y = k * (barH + inner);
+        const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => +r[m.key]) || 1]).range([0, Math.max(40, W - left - right)]);
+        g.append('rect').attr('x', left).attr('y', y).attr('height', barH).attr('width', (r) => x(+r[m.key] || 0))
+          .style('fill', dash.colors[m.color % dash.colors.length]);
+        g.append('text').attr('x', (r) => left + x(+r[m.key] || 0) + 4).attr('y', y + barH / 2).attr('dy', '0.35em')
+          .text((r) => m.fmt(+r[m.key] || 0));
+      });
+      g.append('rect').attr('x', 0).attr('y', -gap / 2).attr('width', W).attr('height', groupH + gap).style('fill', 'transparent')
+        .on('pointermove', (ev, r) => CU.tip(tip, { head: `${r.version} ${r.room}`, rows: [
+          `Claude + Codex ${CU.fmt.usd(r.total_usd)}`,
+          `Weekly ${CU.fmt.pct(r.weekly_pct)}: Claude ${CU.fmt.pct(100 * r.claude_weeks)} + Codex ${CU.fmt.pct(r.codex_week_pct)}`,
+          `${CU.fmt.h(r.real_h)} real, ${CU.fmt.h(r.agent_h)} of agents` ] }, ev))
+        .on('pointerleave', () => tip.style('display', 'none'));
+    },
+  });
+
+  dash.draw('spend', {
+    mount(el) {
+      const svg = d3.select(el).append('svg').attr('role', 'img')
+        .attr('aria-label', 'Stacked horizontal bars: list-price Fable, Opus, Astra and Sol dollars per clean room, both machines, most expensive first.');
+      const tip = d3.select(el).append('div').attr('class', 'cu-tip').style('display', 'none');
+      return { svg, tip };
+    },
+    update(el, { svg, tip }) {
+      const d = dash.data('rooms');
+      svg.selectAll('*').remove();
+      if (d.status !== 'ok') {
+        if (d.status === 'error') svg.attr('height', 24).append('text').attr('y', 16).text('Couldn’t load the rooms.');
+        return;
+      }
+      const rows = CU.order(d.data);
+      const W = el.clientWidth || 600, barH = 20, gap = 10, top = 4;
+      const { tagW, left, right } = CU.labels(svg, rows);
+      const H = top + rows.length * (barH + gap);
+      svg.attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
+      const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.total_usd) || 1]).range([0, Math.max(40, W - left - right)]);
+      const g = svg.selectAll('g.row').data(rows).join('g').attr('class', 'row')
+        .attr('transform', (r, i) => `translate(0,${top + i * (barH + gap)})`);
+      CU.rowLabels(g, tagW, barH);
+      g.each(function (r) {
+        let acc = 0;
+        CU.series.forEach((s, k) => {
+          const v = +r[s.key] || 0;
+          d3.select(this).append('rect').attr('x', left + x(acc)).attr('y', 0).attr('height', barH)
+            .attr('width', Math.max(0, x(acc + v) - x(acc))).style('fill', dash.colors[k % dash.colors.length]);
+          acc += v;
+        });
+        d3.select(this).append('text').attr('x', left + x(acc) + 6).attr('y', barH / 2).attr('dy', '0.35em').text(CU.fmt.usd(acc));
+      });
+      g.append('rect').attr('x', 0).attr('y', -gap / 2).attr('width', W).attr('height', barH + gap).style('fill', 'transparent')
+        .on('pointermove', (ev, r) => CU.tip(tip, { head: `${r.version} ${r.room}: ${CU.fmt.usd(r.total_usd)}`,
+          rows: CU.series.map((s) => `${s.label} ${CU.fmt.usd(+r[s.key] || 0)}`) }, ev))
+        .on('pointerleave', () => tip.style('display', 'none'));
+    },
+  });
+
+  dash.draw('per100', {
+    mount(el) {
+      const svg = d3.select(el).append('svg').attr('role', 'img')
+        .attr('aria-label', 'Horizontal bars: list-price Codex dollars per weekly for each room, with a line at the overall figure.');
+      const tip = d3.select(el).append('div').attr('class', 'cu-tip').style('display', 'none');
+      return { svg, tip };
+    },
+    update(el, { svg, tip }) {
+      const d = dash.data('rooms'), t = dash.data('totals');
+      svg.selectAll('*').remove();
+      if (d.status !== 'ok') {
+        if (d.status === 'error') svg.attr('height', 24).append('text').attr('y', 16).text('Couldn’t load the rooms.');
+        return;
+      }
+      const rows = CU.order(d.data.filter((r) => r.codex_usd_per_100pct != null));
+      const all = t.status === 'ok' && t.data.length ? t.data[0].usd_per_100 : null;
+      const W = el.clientWidth || 600, barH = 20, gap = 10, top = 22;
+      const { tagW, left, right } = CU.labels(svg, rows);
+      const H = top + rows.length * (barH + gap);
+      svg.attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
+      const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.codex_usd_per_100pct) || 1]).range([0, Math.max(40, W - left - right)]);
+      const g = svg.selectAll('g.row').data(rows).join('g').attr('class', 'row')
+        .attr('transform', (r, i) => `translate(0,${top + i * (barH + gap)})`);
+      CU.rowLabels(g, tagW, barH);
+      g.append('rect').attr('x', left).attr('height', barH).attr('width', (r) => x(r.codex_usd_per_100pct)).style('fill', dash.colors[2 % dash.colors.length]);
+      g.append('text').attr('x', (r) => left + x(r.codex_usd_per_100pct) + 6).attr('y', barH / 2).attr('dy', '0.35em').text((r) => CU.fmt.usd(r.codex_usd_per_100pct));
+      if (all != null) {
+        const ax = left + x(all);
+        svg.append('line').attr('x1', ax).attr('x2', ax).attr('y1', top - 6).attr('y2', H).style('stroke', 'var(--cds-chart-reference)').style('stroke-dasharray', '4 3');
+        svg.append('text').attr('x', ax).attr('y', 12).attr('text-anchor', ax > W / 2 ? 'end' : 'start').text(`all Codex: ${CU.fmt.usd(all)}`);
+      }
+      g.append('rect').attr('x', 0).attr('y', -gap / 2).attr('width', W).attr('height', barH + gap).style('fill', 'transparent')
+        .on('pointermove', (ev, r) => CU.tip(tip, { head: `${r.version} ${r.room}`, rows: [
+          `Codex ${CU.fmt.usd(r.codex_usd)} = ${CU.fmt.wk2(r.codex_weeks)} weeklies`,
+          `${CU.fmt.usd(r.codex_usd_per_100pct)} per weekly` ] }, ev))
+        .on('pointerleave', () => tip.style('display', 'none'));
+    },
+  });
+</script>
+
+<script>
+  dash.draw('room-rows', (tbody) => {
+    const d = dash.data('rooms');
+    const tb = d3.select(tbody);
+    tb.selectAll('*').remove();
+    if (d.status !== 'ok') {
+      if (d.status === 'error') tb.append('tr').append('td').attr('colspan', 11).attr('class', 'cu-err').text('Couldn’t load the rooms.');
+      return;
+    }
+    const cols = [['version', (v) => v, 'cu-left cu-ver'], ['room', (v) => v, 'cu-left'], ['total_usd', CU.fmt.usd, 'cu-strong'],
+      ['claude_usd', CU.fmt.usd], ['codex_usd', CU.fmt.usd], ['fable_astra_usd', CU.fmt.usd], ['all_weeks', CU.fmt.wk2, 'cu-strong'], ['claude_weeks', CU.fmt.wk2], ['codex_weeks', CU.fmt.wk2], ['real_h', CU.fmt.int], ['agent_h', CU.fmt.int]];
+    const rows = CU.order(d.data);
+    for (const r of rows) {
+      const tr = tb.append('tr');
+      for (const [k, f, cls] of cols) tr.append('td').attr('class', cls || null).text(r[k] == null || r[k] === '' ? '—' : f(r[k]));
+    }
+  });
+
+  dash.draw('week-rows', (tbody) => {
+    const d = dash.data('weeks');
+    const tb = d3.select(tbody);
+    tb.selectAll('*').remove();
+    if (d.status !== 'ok') {
+      if (d.status === 'error') tb.append('tr').append('td').attr('colspan', 3).attr('class', 'cu-err').text('Couldn’t load the meter weeks.');
+      return;
+    }
+    const when = (s) => s.slice(5, 10) + ' ' + s.slice(11, 16);
+    for (const r of d.data) {
+      const tr = tb.append('tr').attr('data-key', encodeURIComponent(r.window_start));
+      tr.append('td').attr('class', 'cu-left').text(when(r.window_start));
+      tr.append('td').text(when(r.resets_at));
+      tr.append('td').text(CU.fmt.pct(r.peak_pct));
+    }
+  });
+</script>

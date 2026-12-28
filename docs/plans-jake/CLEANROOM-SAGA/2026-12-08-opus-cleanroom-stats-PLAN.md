@@ -2,13 +2,12 @@
 
 > Written by: Claude
 
-> **State:** in progress, 2026-12-28. The Mac mini was saved again
-> today (A81), the MacBook last on 12-25: the nine rooms stand at
-> $41,245, 18.6 weeklies (11.8 Claude, 6.8 Codex), 500 real hours and
-> 3,443 agent hours. Done: CS1, CS2, CS4, CS5, CS7. Open: CS3, the
-> Codex meter per model; CS6, the public dashboard
-> (`RfLNzqaWVdWbNm9rHdkcxK`) for signed-out visitors; and CS8, the
-> MacBook after 12-25 and both dashboards.
+> **State:** in progress, 2026-12-28. Both machines were saved again
+> today (A81): the nine rooms stand at $41,259, 18.6 weeklies (11.8
+> Claude, 6.7 Codex), 500 real hours and 3,444 agent hours. Both
+> dashboards were made anew on Jake's WildShard account. Done: CS1,
+> CS2, CS4, CS5, CS7, CS8. Open: CS3, the Codex meter per model; and
+> CS6, a public dashboard for signed-out visitors.
 >
 > Asks: A43, A47, A48, A52, A56, A67, A72, A74, A81.
 
@@ -21,4 +20,4 @@
 | CS5 | **The Mac mini after 12-17 19:05 UTC.** Its snapshot is older than the MacBook's, and agents on the MacBook don't touch the mini. It matters now: Nine Dragon's V2 made 1,284 commits from 12-18 to 12-20 (Opus 5.5 and Fable 5.2, sessions `01SqUR22QmSoWdgA5s5p2Reh` and `015pj4Rwen9BwQDvvoQp3KW9`) whose transcripts aren't on the MacBook, so they are probably the mini's (found 2026-12-22, A67). On the mini: `python3 -I cleanroom-stats.py --save`, commit its three files; then rebuild and re-upload the dashboard's data. | `stats/mac-mini*.csv` are saved after 12-17 and the dashboard's subtitle gives the new time. | done 2026-12-25 (A72): read over SSH from a temp folder, Jake's OK (*"can you run it on mac mini too over hc --skill or ssh ?"*); Nine Dragon's 12-18 to 12-20 and all it ran since are in. The dashboard's upload is CS7 |
 | CS6 | **The dashboard for signed-out visitors.** Jake wants it public (A56), but signed out it shows only "Sign in to Claude to see this content" (opened 2026-12-18 in a browser with no account): this artifact type keeps its page in a database that needs a sign-in. A plain HTML artifact with the numbers inside it would show. | a browser with no account sees the per-room numbers at a public link, or Jake says sign-in is fine. | open |
 | CS7 | **The dashboard's 12-25 numbers.** The public dashboard (`RfLNzqaWVdWbNm9rHdkcxK`) belongs to another claude.ai account than the MacBook session of A67 was signed in to ("not found"), so it still shows 12-18: Driftwood as V2 and no Nine Dragon V2. From a session on that account: `python3 -I cleanroom-usage-dashboard.py <dir>`, then upload the three JSON files. | the dashboard shows Driftwood at V3, Brasscap at V3.1 and the 12-25 totals. | done 2026-12-25 (A74): the account can be edited from the MacBook after all; this dashboard and Clean Room Stats (`4Q2cgSZtvm8uLR9BrNDkrt`) both show the 12-25 numbers, with weeklies, real hours and agent hours |
-| CS8 | **The MacBook after 12-25, and both dashboards.** A81 read the Mac mini alone. Nine Dragon's folder left the mini on 12-26 and its commits go on, so the MacBook has spend that isn't counted; its Codex prompts also need a save with the 12-28 rule. Save it there (the recipe in `cleanroom-stats.md`), then rebuild and upload both dashboards' data, which still show 12-25. | `stats/macbook*.csv` are saved after 12-28 and both dashboards show the same totals as `cleanroom-stats.md`. | open |
+| CS8 | **The MacBook after 12-25, and both dashboards.** A81 first read the Mac mini alone. | `stats/macbook*.csv` are saved after 12-28 and both dashboards show the same totals as `cleanroom-stats.md`. | done 2026-12-28: the MacBook read over SSH from a temp folder ($14 of new Codex in Brasscap, nothing in Nine Dragon). The old public pair is on an account this session can't edit, so Jake asked for new ones: `EkhvWE161B5NDW4pMxmRKy` (usage) and `4gPqEt3TfZMpEe5uT2wJCS` (stats), private until Jake shares them |
