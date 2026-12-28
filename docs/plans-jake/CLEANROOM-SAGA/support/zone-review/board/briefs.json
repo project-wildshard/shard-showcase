@@ -146,6 +146,68 @@
    "P": 7.0
   }
  },
+ "cleanroom-brasscap-r3": {
+  "round": 3,
+  "fix_first": [
+   "A clean start, frame counter off by default",
+   "Lens out of beasts, posts and the hero's hat",
+   "The mare balks at cliffs",
+   "The race start no longer dismounts",
+   "Wake up near the fight",
+   "Boss titles whole and faces in frame",
+   "No people or pages caught half ready",
+   "No offers in a chase, race or boss fight",
+   "Remake the chest, seam, portal and rope",
+   "Fair crowds, and a blade that knows its reach",
+   "One whole run on one build"
+  ],
+  "borrows": [
+   {
+    "title": "No wrong side to the mesa",
+    "criteria": [
+     "P1",
+     "P3"
+    ],
+    "source": "Driftwood R3"
+   },
+   {
+    "title": "One voice in a gunfight",
+    "criteria": [
+     "U3"
+    ],
+    "source": "Mossgate R3"
+   },
+   {
+    "title": "The way goes by the door",
+    "criteria": [
+     "W10"
+    ],
+    "source": "outside"
+   },
+   {
+    "title": "Eighteen true rumours",
+    "criteria": [
+     "W8"
+    ],
+    "source": "Pine Hollow R3"
+   },
+   {
+    "title": "The storm glass",
+    "criteria": [
+     "M11"
+    ],
+    "source": "Driftwood R3"
+   }
+  ],
+  "projected": {
+   "G": 7.5,
+   "W": 8.0,
+   "M": 7.5,
+   "A": 7.38,
+   "U": 7.2,
+   "P": 7.0
+  }
+ },
  "cleanroom-cratefall": {
   "round": 1,
   "fix_first": [
@@ -218,13 +280,13 @@
  "cleanroom-cratefall-r3": {
   "round": 3,
   "fix_first": [
-   "Lock-up Puzzle counts 4 of 3 and stays shut",
+   "Lock-up Puzzle counts presses and reads 4 of 3",
    "Scope lookouts block the weapon swap they ask for",
    "Two gate directions for the Gatecrasher",
    "Quest-log bars never fill",
    "Odell's nameplate floats over a bench",
    "Banners and labels cover panels, faces and the tracker",
-   "The Rock switchback and the stable corner trap you",
+   "The Rock switchback and the stable corner catch you",
    "85 health lost on a ride with no cause shown",
    "First camps trap the slow and cost the rest nothing",
    "Leftovers: Test course label, loose slab in the plaza",
@@ -241,6 +303,23 @@
     "source": "outside"
    },
    {
+    "title": "Nine people you would know by their shadow, and a town that acts",
+    "criteria": [
+     "A6",
+     "A7",
+     "P2"
+    ],
+    "source": "Driftwood R3, Brasscap R3, Signal Dunes R2"
+   },
+   {
+    "title": "Blows with the body behind them, and weapons worked by hand",
+    "criteria": [
+     "A3",
+     "P2"
+    ],
+    "source": "Brasscap R3, Driftwood R3"
+   },
+   {
     "title": "Six walls, and a landmark over each",
     "criteria": [
      "P3",
@@ -250,28 +329,11 @@
     "source": "Driftwood R3, Signal Dunes R2"
    },
    {
-    "title": "Nine people you would know by their shadow, and a town at work",
-    "criteria": [
-     "A6",
-     "A7",
-     "P2"
-    ],
-    "source": "Driftwood R3, Signal Dunes R2"
-   },
-   {
-    "title": "Blows with the body behind them, and a bow held in two hands",
-    "criteria": [
-     "A3",
-     "P2"
-    ],
-    "source": "Driftwood R3"
-   },
-   {
     "title": "Scrip you have to choose with, and gear that shows",
     "criteria": [
      "M5"
     ],
-    "source": "Driftwood R3, Mossgate R3"
+    "source": "Brasscap R3, Driftwood R3"
    }
   ],
   "projected": {
@@ -280,7 +342,73 @@
    "M": 7.25,
    "A": 7.13,
    "U": 7.2,
-   "P": 7.0
+   "P": 6.83
+  }
+ },
+ "cleanroom-cratefall-r4": {
+  "round": 4,
+  "fix_first": [
+   "Vault doorways drop you out of the world",
+   "Falls take six seconds of black to catch",
+   "Vault Warden stuck behind the chest platform",
+   "Camera goes inside solid things",
+   "Pike and practice sleds: a chosen target stays chosen",
+   "The fight goes on behind full-screen panels",
+   "Sandbags float and the hoverboard sinks into barrels",
+   "Courses pay and time the wrong thing",
+   "Death card prints a raw number",
+   "Phone text cut or covered, and no Jump with a bow",
+   "Human checks: listen to it, and play on a real iPhone"
+  ],
+  "borrows": [
+   {
+    "title": "One whole shift, at normal pay",
+    "criteria": [
+     "P5",
+     "W10",
+     "P7",
+     "M12"
+    ],
+    "source": "Pine Hollow R3, Driftwood R3, Brasscap R3, outside"
+   },
+   {
+    "title": "Every yard holds up when you turn round",
+    "criteria": [
+     "P3",
+     "P2"
+    ],
+    "source": "Signal Dunes R2, Driftwood R3"
+   },
+   {
+    "title": "A camera that stays with the fight",
+    "criteria": [
+     "G4",
+     "P4"
+    ],
+    "source": "outside, Driftwood R3"
+   },
+   {
+    "title": "Seven buttons and one line",
+    "criteria": [
+     "U3"
+    ],
+    "source": "Mossgate R3"
+   },
+   {
+    "title": "The town at work",
+    "criteria": [
+     "A7"
+    ],
+    "source": "Nine Dragon R2, Brasscap R3"
+   }
+  ],
+  "projected": {
+   "G": 7.67,
+   "W": 7.58,
+   "M": 7.58,
+   "A": 7.38,
+   "U": 7.6,
+   "P": 6.83
   }
  },
  "cleanroom-driftwood": {
@@ -434,26 +562,20 @@
  "cleanroom-driftwood-r3": {
   "round": 3,
   "fix_first": [
-   "The iPhone crash or reload, checked on a real phone",
-   "The marker that flips at stairs or won't let go after a riser",
-   "The marker through walls, Nana Koa's hut first",
-   "Port Barnacle's harbour and the whistled boat",
-   "The camera inside bosses",
-   "Old Hunger's flood phase, its tip and the food on a retry",
-   "The gang-up when boarding the Gull",
-   "The tide clock frozen at 0:16",
-   "Bosses that cancel a happening",
-   "Boss text overlaps in portrait",
-   "The hard-edged beacon and the old loading picture",
-   "Bare faces up close and the thin seabed",
-   "The wedge behind the camp hut",
-   "Levels that run ahead, and unexplained colours",
-   "Small dead ends: race arrow, sell row, log after the ending, mouse",
-   "One whole run on the build that ships"
+   "The game must stay up on an iPhone",
+   "The mark that flips on the stairs",
+   "Marks that point through walls",
+   "The boat in Port Barnacle's harbour",
+   "The lens inside a boss",
+   "Old Hunger's flood",
+   "The tide clock stuck at 0:16",
+   "Three misses in plain sight",
+   "Small snags",
+   "One whole run"
   ],
   "borrows": [
    {
-    "title": "Every big fight has its own camera, and bodies are solid",
+    "title": "Every fight stays in the picture",
     "criteria": [
      "P4",
      "G4",
@@ -462,44 +584,43 @@
     "source": "outside"
    },
    {
-    "title": "A marker you can follow with your eyes shut",
+    "title": "A mark you can walk to",
     "criteria": [
      "W10",
      "U9"
     ],
-    "source": "outside"
+    "source": "outside, with Pine Hollow R3"
    },
    {
-    "title": "One voice at a time on the screen",
+    "title": "One line at a time",
     "criteria": [
      "U3",
-     "U11",
-     "P2"
+     "U10",
+     "U11"
     ],
-    "source": "Mossgate R3"
+    "source": "Mossgate R3, with Brasscap R3"
    },
    {
-    "title": "Ring the bell at Halo Atoll, and something worth the money",
+    "title": "The Bilge Cup, and a purse worth filling",
     "criteria": [
      "W6",
      "M5"
     ],
-    "source": "Cratefall R3"
+    "source": "Brasscap R3, with Cratefall R3"
    },
    {
-    "title": "A port that keeps hours, and talk worth overhearing",
+    "title": "The port at work, and talk that is true",
     "criteria": [
      "M1",
-     "A7",
-     "W8"
+     "A7"
     ],
-    "source": "Signal Dunes R2"
+    "source": "Brasscap R3, with Pine Hollow R3"
    }
   ],
   "projected": {
    "G": 8.33,
-   "W": 8.17,
-   "M": 8.0,
+   "W": 8.08,
+   "M": 7.92,
    "A": 8.0,
    "U": 7.8,
    "P": 7.5
@@ -659,38 +780,38 @@
  "cleanroom-mossgate-r3": {
   "round": 3,
   "fix_first": [
-   "The fall into the Long Stair",
-   "The first packs swarm",
+   "The drop into the Long Stair",
    "Waking far from where you fell",
-   "Foes where they don't belong",
-   "Praise for a run that scored nothing",
-   "An arrow that gives up at walls",
-   "Small things that mislead"
+   "Packs that swarm",
+   "Foes that come uninvited",
+   "Praise for a zero",
+   "A route that goes quiet"
   ],
   "borrows": [
    {
-    "title": "A lens that keeps its subject",
+    "title": "The long climb, earned from first flame to last",
+    "criteria": [
+     "P7",
+     "M2",
+     "P5"
+    ],
+    "source": "Pine Hollow R3, with Brasscap R3"
+   },
+   {
+    "title": "A lens that keeps the fight in view",
     "criteria": [
      "G4",
      "M7",
      "P4"
     ],
-    "source": "Driftwood R3, with outside (Breath of the Wild)"
+    "source": "outside (Breath of the Wild), with Driftwood R3 and Brasscap R3"
    },
    {
-    "title": "A sky under the hills, and no blank wall",
+    "title": "Painted all the way round",
     "criteria": [
      "P3"
     ],
-    "source": "Driftwood R3"
-   },
-   {
-    "title": "One honest climb, from level 1 to Old Hush",
-    "criteria": [
-     "M2",
-     "P7"
-    ],
-    "source": "Driftwood R3, with Sky Reach R2 and Cratefall R3"
+    "source": "Driftwood R3, with Signal Dunes R2"
    },
    {
     "title": "Folk you'd know by their shadow",
@@ -704,7 +825,7 @@
     "criteria": [
      "A8"
     ],
-    "source": "Nalati R2"
+    "source": "Nalati R2, with Driftwood R3"
    }
   ],
   "projected": {
@@ -798,84 +919,82 @@
  "cleanroom-nalati-r2": {
   "round": 2,
   "fix_first": [
-   "The opening stalls at the mare",
-   "The prompt does something else",
-   "Farewell is last in the list",
-   "Taken on the run stalls",
-   "The camera ends up inside rock and spray",
-   "Places that hold a rider",
-   "The barrow chasm is a trick",
-   "Marks cover the strike button",
-   "The small map shows the surface underground",
-   "The drawn saddle bow is on the rider's back",
-   "The first wolf hunt drifts",
-   "The tracker misleads",
-   "Two bosses hide what matters"
+   "Mount means Mount",
+   "Taken on the run can be finished",
+   "Get down and camp steps always work",
+   "A quick press never starts a ride",
+   "The lens stays outside things",
+   "Nothing holds a rider",
+   "Nothing covers Strike",
+   "The barrow has its own map",
+   "The chasm warns you",
+   "A wounded wolf stays wounded",
+   "Two attackers at most",
+   "The bow is drawn from the saddle"
   ],
   "borrows": [
    {
-    "title": "Finished stone, and a lens that stays out of it",
+    "title": "Mountain stone and wayposts worth riding up to",
     "criteria": [
-     "P3",
-     "P4",
      "P1",
      "P2",
-     "G4",
+     "P3",
      "G2",
+     "G4",
      "G6"
     ],
-    "source": "Driftwood R3, and outside for the camera"
+    "source": "Driftwood R3, Brasscap R3"
    },
    {
-    "title": "Blows that land, and foes that bite",
+    "title": "Fights that bite, read and land",
     "criteria": [
      "A3",
-     "M7",
      "A5",
-     "A4",
      "A2",
-     "M6"
+     "M7"
     ],
-    "source": "Driftwood R3, with Cratefall R3"
+    "source": "Brasscap R3, Driftwood R3"
    },
    {
-    "title": "A quiet screen, a true little map and a voice on the wind",
+    "title": "A quiet screen that speaks once",
     "criteria": [
-     "U10",
      "U6",
      "U3",
      "U5",
-     "U11",
-     "M4"
+     "U9",
+     "U11"
     ],
-    "source": "Mossgate R3 and Driftwood R3, with Signal Dunes R2"
+    "source": "Mossgate R3, Pine Hollow R3, Driftwood R3"
    },
    {
-    "title": "People you would know from their shadow",
-    "criteria": [
-     "A7",
-     "A6",
-     "M1"
-    ],
-    "source": "Driftwood R3 and Signal Dunes R2"
-   },
-   {
-    "title": "A blade that grows with the rider",
+    "title": "Levels you can read and a purse worth filling",
     "criteria": [
      "M2",
+     "M4",
      "M5",
-     "M6"
+     "M6",
+     "U10"
     ],
-    "source": "Driftwood R3, with Mossgate R3 and Brasscap R2"
+    "source": "Brasscap R3, Pine Hollow R3"
+   },
+   {
+    "title": "A camp that works, and hands that give you the reins",
+    "criteria": [
+     "A6",
+     "A7",
+     "M1",
+     "W1"
+    ],
+    "source": "Driftwood R3, Brasscap R3, Pine Hollow R3"
    }
   ],
   "projected": {
    "G": 6.83,
    "W": 7.25,
    "M": 6.92,
-   "A": 7.0,
+   "A": 6.75,
    "U": 6.8,
-   "P": 6.83
+   "P": 6.67
   }
  },
  "cleanroom-nine-dragon": {
@@ -958,6 +1077,80 @@
    "A": 6.5,
    "U": 6.8,
    "P": 6.67
+  }
+ },
+ "cleanroom-nine-dragon-r2": {
+  "round": 2,
+  "fix_first": [
+   "The hollow train coach",
+   "The boarding ramp, and the way back",
+   "The workshop on show",
+   "The dead bow",
+   "Stand-ins in plain view",
+   "Blocked views",
+   "Say what to do",
+   "The bead table",
+   "The ten-man wave in mission 1",
+   "Contracts that take themselves",
+   "Falls, traps and stuck fights",
+   "Small things",
+   "One unbroken run",
+   "A person plays on a real iPhone",
+   "A person listens"
+  ],
+  "borrows": [
+   {
+    "title": "Streets that hold you",
+    "criteria": [
+     "P4",
+     "P3",
+     "W10"
+    ],
+    "source": "outside"
+   },
+   {
+    "title": "A quiet screen, and the street on the wire",
+    "criteria": [
+     "U3",
+     "U10",
+     "U6",
+     "M4"
+    ],
+    "source": "Mossgate R3, Signal Dunes R2"
+   },
+   {
+    "title": "The arc crossbow",
+    "criteria": [
+     "M9",
+     "M5"
+    ],
+    "source": "Brasscap R3, Signal Dunes R2"
+   },
+   {
+    "title": "The company cuts a street's light",
+    "criteria": [
+     "W11",
+     "M11"
+    ],
+    "source": "Driftwood R3, Cratefall R3"
+   },
+   {
+    "title": "The wash house opens its door",
+    "criteria": [
+     "W6",
+     "M5",
+     "M11"
+    ],
+    "source": "Cratefall R3, Brasscap R3"
+   }
+  ],
+  "projected": {
+   "G": 7.67,
+   "W": 7.75,
+   "M": 7.08,
+   "A": 7.0,
+   "U": 7.0,
+   "P": 7.0
   }
  },
  "cleanroom-pine-hollow": {
@@ -1119,6 +1312,76 @@
    "P": 6.5
   }
  },
+ "cleanroom-pine-hollow-r3": {
+  "round": 3,
+  "fix_first": [
+   "The hunters' card opens over the controls",
+   "The first hunt runs out of wolves",
+   "The wrong person answers",
+   "Rock and roof that tear into shards",
+   "Text on top of text",
+   "The rescue misses riders and fires in fights",
+   "The last raider hides",
+   "Raised guns hide the prey",
+   "The big moments play off screen",
+   "Falls and bodies that don't matter",
+   "The phone map hides its own pins",
+   "A person plays it on a real iPhone",
+   "A person listens to it"
+  ],
+  "borrows": [
+   {
+    "title": "Eight people worth a close-up",
+    "criteria": [
+     "A6",
+     "A7"
+    ],
+    "source": "Driftwood, Brasscap"
+   },
+   {
+    "title": "Quiet in the hand, full at the desk",
+    "criteria": [
+     "U3",
+     "U10",
+     "U5"
+    ],
+    "source": "Mossgate, Driftwood, Cratefall"
+   },
+   {
+    "title": "Bodies that carry the hit",
+    "criteria": [
+     "A2",
+     "A3"
+    ],
+    "source": "Brasscap, Driftwood"
+   },
+   {
+    "title": "Follow the lamps, and trust the ground",
+    "criteria": [
+     "W10",
+     "G4",
+     "P3"
+    ],
+    "source": "outside, Signal Dunes, Driftwood"
+   },
+   {
+    "title": "Every beast asks its own question",
+    "criteria": [
+     "W4",
+     "W6"
+    ],
+    "source": "Brasscap, Cratefall"
+   }
+  ],
+  "projected": {
+   "G": 7.5,
+   "W": 7.75,
+   "M": 7.33,
+   "A": 7.13,
+   "U": 7.1,
+   "P": 7.0
+  }
+ },
  "cleanroom-signal-dunes": {
   "round": 1,
   "fix_first": [
@@ -1197,66 +1460,66 @@
  "cleanroom-signal-dunes-r2": {
   "round": 2,
   "fix_first": [
-   "Camel sticks on Lastwater's walls and pots",
-   "Way marker flips and leads the wrong way",
-   "Crown climb throws the climber off and hides its prompt",
-   "Camera buries itself and bodies overlap",
-   "First road kills new couriers",
-   "Failed caravan vanishes with no result",
-   "Loose banks trap the courier and the watch-post drop maims",
-   "Talk prompt hidden, wrong service opens, givers behind walls",
-   "First lash lesson grabs a cliff ledge",
-   "Touch players get mouse-button hints"
+   "Camel sticks in Lastwater",
+   "Route mark changes its mind",
+   "Loose banks trap you",
+   "Crown prompt hides and the climb throws you",
+   "First road kills new players",
+   "Lens goes inside things",
+   "Lost caravan vanishes",
+   "Lash lesson catches the wrong ledge",
+   "Talk prompt is fussy",
+   "Mouse words on a phone"
   ],
   "borrows": [
    {
-    "title": "The desert gives way",
+    "title": "One unaided road, from the wreck to the credits",
+    "criteria": [
+     "P7"
+    ],
+    "source": "Pine Hollow R3"
+   },
+   {
+    "title": "A lens that stays out of the rock, in a world that gives way",
     "criteria": [
      "P4",
      "G4"
     ],
-    "source": "outside (Breath of the Wild), Cratefall R3 for props, Driftwood R3 for G4"
+    "source": "outside, Driftwood R3"
    },
    {
-    "title": "The mountain, felled without help",
-    "criteria": [
-     "P7"
-    ],
-    "source": "Driftwood R3"
-   },
-   {
-    "title": "The answering blow",
-    "criteria": [
-     "M7"
-    ],
-    "source": "Driftwood R3"
-   },
-   {
-    "title": "One line from crest to saddle",
+    "title": "Sand that carries you",
     "criteria": [
      "M8",
-     "A2"
+     "A2",
+     "W10"
     ],
-    "source": "Driftwood R3 and Sky Reach R2"
+    "source": "Driftwood R3, Sky Reach R2, Brasscap R3"
    },
    {
-    "title": "The wayfinder's glass",
+    "title": "Read it, answer it, and know who's ready for you",
     "criteria": [
-     "M2",
-     "U6",
-     "U3",
-     "W11"
+     "M7",
+     "M2"
     ],
-    "source": "Driftwood R3, Sky Reach R2 and Mossgate R3"
+    "source": "Driftwood R3, Cratefall R3, Sky Reach R2"
+   },
+   {
+    "title": "A quiet screen with a small round map",
+    "criteria": [
+     "U3",
+     "U6"
+    ],
+    "source": "Mossgate R3, Pine Hollow R3"
    }
   ],
   "projected": {
    "G": 7.5,
-   "W": 7.5,
+   "W": 7.42,
    "M": 7.25,
    "A": 7.38,
    "U": 7.4,
-   "P": 7.0
+   "P": 6.83
   }
  },
  "cleanroom-sky-reach": {
@@ -1346,63 +1609,65 @@
  "cleanroom-sky-reach-r2": {
   "round": 2,
   "fix_first": [
-   "The camera goes inside things",
-   "Places that hold the player",
-   "Edges and the first landing",
-   "The first sliver hunt has no target",
-   "Harrow is not finished unaided",
-   "Continue loses the crossbow and the calls",
-   "Continue may restore an older save",
-   "The end card vanishes",
-   "Oda's lecture and one broken line",
-   "A lost Lantern Tide shows nothing"
+   "Board wedges under the Orchard bridge",
+   "Ledge under Kitewick has no way back",
+   "Camera and hero go inside things",
+   "First sliver hunt stalls",
+   "Harrow and the collars unfinished unaided",
+   "First Kitewick arrival overshoots",
+   "Jump closes the ending card",
+   "Oda's lesson too long, and loops in the finale",
+   "First person loses hands and crossbow after Continue",
+   "Reach calls empty, and lost on restart",
+   "Broken line at the Kite Run pennant",
+   "Full quit may bring back an older save",
+   "One unbroken run from level 1 to the ending"
   ],
   "borrows": [
    {
-    "title": "Finish what a fall shows you",
+    "title": "Every ledge finished, and every fall a way home",
     "criteria": [
      "P3",
      "P2",
-     "W10"
+     "P4",
+     "W10",
+     "G4"
     ],
-    "source": "Driftwood R3"
+    "source": "outside bar (W10, P4), Driftwood R3, Brasscap R3"
    },
    {
-    "title": "Blows that land, foes that answer",
-    "criteria": [
-     "A3",
-     "A5",
-     "M7",
-     "P2"
-    ],
-    "source": "Driftwood R3"
-   },
-   {
-    "title": "The wind turns",
+    "title": "The Reach has weather: three airs on one clock",
     "criteria": [
      "M11",
      "W9"
     ],
-    "source": "Driftwood R3"
+    "source": "Driftwood R3, Pine Hollow R3"
    },
    {
-    "title": "Fliers with names, a town with jobs",
+    "title": "Blows that land",
+    "criteria": [
+     "M7",
+     "A3",
+     "A5"
+    ],
+    "source": "Brasscap R3, Driftwood R3"
+   },
+   {
+    "title": "Other riders, and a town at work",
     "criteria": [
      "M1",
-     "A7",
-     "W9",
-     "P2"
+     "A7"
     ],
-    "source": "Signal Dunes R2"
+    "source": "Pine Hollow R3, Brasscap R3"
    },
    {
-    "title": "One line at a time, and a full desk on the desktop",
+    "title": "One quiet slot on the phone, a full deck on the desk",
     "criteria": [
      "U3",
      "U5",
      "U11"
     ],
-    "source": "Mossgate R3 and Driftwood R3"
+    "source": "Mossgate R3, Cratefall R3, Driftwood R3"
    }
   ],
   "projected": {

@@ -37,3 +37,12 @@ seconds, so it is a nasty bug, not a lost save. That one fault is most of why po
 while UI is now the best.
 
 The board scripts had the MacBook's home folder written in. They find the repo from their own path now.
+
+## The borrow file, and the round closes
+
+Both writers projected the same total and the merger marked it down: two rows sit at a height no room has reached, and
+polish lands just short of 7 even if every line is built. It also settled what neither draft had: losing to the Titan
+should restart at the phase you reached, folded into a borrow about walking the whole game at normal pay. That one
+matters most, since nobody has yet shown the ending without boosted XP.
+
+What is left is small and listed under ZR39, most of it for the next build run or for Jake's ears and phone.

@@ -69,6 +69,12 @@
 > Codex 6.89; R1 6.14), eighth of nine and second for graphics (ZR31,
 > A78). Its review, brief and whole media library are in the room, and
 > the site shows them (showcase `896a5fa`); leftovers in ZR37.
+> 2026-12-27: Cratefall V4, R4 merged at 7.15 (Opus 7.23, Codex 7.05;
+> R3 7.02), third of nine, first for UI and last for polish (ZR38,
+> A80). Review, brief (projects 7.44) and the whole V4 library are in
+> the room (`fc388770`), and the site shows them (showcase `a03404d`);
+> leftovers in ZR39. Scores page, from this account:
+> https://claude.ai/artifact/6445bkWhCam9zTNsFGKEt2.
 
 Saga: [cleanroom saga](2026-11-26-opus-cleanroom-saga-master-PLAN.md),
 beside phase 1. Surveyed 2026-11-30 against this repo at `c2d1d85`.
@@ -203,7 +209,8 @@ merged `REVIEW.md`; briefs as `support/zone-review/briefs/<room>-r1/`
 | ZR31 | **Nine Dragon after its rebuild.** ZR30 left it out: its V1 city and story are deleted (room `6b5594c5`) and its R1 review and brief sit in the room's own archive, so a brief from them would describe a game that is gone. When the rebuild plays from start to ending: media, a blind review triple, `docs/REVIEW-R2.md`, then a blind brief triple for `docs/BORROW-R2.md`. | the room holds both files on origin main and the scores page shows its R2. | done 2026-12-26 (A78): R2 merged 6.79 at room `620d5cd5e`, `docs/REVIEW-R2.md` in the room (`dd5cf671`); catalogue, board and scores page rebuilt; `docs/BORROW-R2.md` (`5108b7cc`, projected 7.25); the library (191 stills in three views, 22 clips, the 30 s trailer) whole at room `64f5d5a5`, and showcase.wildshard.io serves V2 with it (showcase `896a5fa`) |
 | ZR32 | **Brasscap V3.1: media, R3, BORROW-R3.** Jake, 2026-12-25 (A73): *"Brasscap has a new v3.1 can you upadte the showcase website, can you record all the media again. Can you kick off review, write the new review & follow files etc ?"* and *"Score brasscap with codex & claude, i think we want to update the scoring system to use astra 6.3 medium & opus 5.6 high for scoring"* (D47). The room's V3.1 closed at `5244717b` (code last changed at `72e6d281`), 1190 commits past V2. (1) The showcase site's card says V3.1; its pin moves again when the media lands. (2) A media lane re-shoots the whole library, trailer included, with the room's own `tools/media/`, 2 browsers, ports 5471 and 5472. (3) A blind R3 triple at `5244717b` (Opus 5473, Codex 5474, merge 5475), `cleanroom-brasscap-r3/`, from prepared source trees without the room's reviews, judge notes or critic rounds; `docs/REVIEW-R3.md` in the room. (4) Catalogue, board and nine-room scores page rebuilt, the page sent as a file. (5) A blind brief triple by the same two models; `docs/BORROW-R3.md` in the room. | the room holds its V3.1 library, `docs/REVIEW-R3.md` and `docs/BORROW-R3.md` on origin main, the scores page shows Brasscap R3, and showcase.wildshard.io serves the new media under V3.1. | done 185bf4f6 (2026-12-25): media room `20758275`, its desktop stills shot again at `9eb29ab1` (the capture tool had drawn the hot bar's slots over each other); R3 7.21 (Opus 7.41, Codex 7.34; R2 6.82), second of nine, room `b8ac0a50`; `BORROW-R3.md` `f446d7ad`, projected 7.67; the site is pinned at `9eb29ab1` (showcase `fb955dd`); scores page rebuilt. Jake's pick, open in the brief: does the light move after the credits |
 | ZR33 | **Brasscap: small leftovers**, listed below. | each is done. | open |
-| ZR38 | **Cratefall V4: media, R4, BORROW-R4, the site.** Jake, 2026-12-27 (A80): *"I think there is a cratefall v4 in the showcase clean room we need to take new media off and review and also deploy to the showcase wbesite"*, *"And start the opus & codex review process for the v4 of showcase clean room"*, *"also write the new review , follow/borrow files etc"*. The room handed V4 over at `c4a1ff89` (R15; game code last changed at `96f78947`). All on the Mac mini. (1) The site serves the V4 game at once, with the zone held; its pin moves again when the library is whole. (2) Two media lanes re-shoot everything with the room's own `tools/media/`: stills on port 5515, clips and trailer on 5516 and 5517, 2 browsers each. (3) A blind R4 triple at `c4a1ff89` (Opus 5512, Codex 5513, merge 5514; D47's models), `cleanroom-cratefall-r4/`, from trees exported by an allow-list, so the room's reviews, plans and playtest marks are not in them; `docs/REVIEW-R4.md` in the room. (4) Catalogue, board and nine-room scores page rebuilt, the page sent as a file. (5) A blind brief triple; `docs/BORROW-R4.md` in the room. | the room holds its V4 library, `docs/REVIEW-R4.md` and `docs/BORROW-R4.md` on origin main, the scores page shows Cratefall R4, and showcase.wildshard.io serves the new media under V4. | open: lanes started 2026-12-27 |
+| ZR38 | **Cratefall V4: media, R4, BORROW-R4, the site.** Jake, 2026-12-27 (A80): *"I think there is a cratefall v4 in the showcase clean room we need to take new media off and review and also deploy to the showcase wbesite"*, *"And start the opus & codex review process for the v4 of showcase clean room"*, *"also write the new review , follow/borrow files etc"*. The room handed V4 over at `c4a1ff89` (R15; game code last changed at `96f78947`). All on the Mac mini. (1) The site serves the V4 game at once, with the zone held; its pin moves again when the library is whole. (2) Two media lanes re-shoot everything with the room's own `tools/media/`: stills on port 5515, clips and trailer on 5516 and 5517, 2 browsers each. (3) A blind R4 triple at `c4a1ff89` (Opus 5512, Codex 5513, merge 5514; D47's models), `cleanroom-cratefall-r4/`, from trees exported by an allow-list, so the room's reviews, plans and playtest marks are not in them; `docs/REVIEW-R4.md` in the room. (4) Catalogue, board and nine-room scores page rebuilt, the page sent as a file. (5) A blind brief triple; `docs/BORROW-R4.md` in the room. | the room holds its V4 library, `docs/REVIEW-R4.md` and `docs/BORROW-R4.md` on origin main, the scores page shows Cratefall R4, and showcase.wildshard.io serves the new media under V4. | done 2026-12-27: V4 playable on the site first (showcase `8975e65`), then with its media (room `e5df411d`, showcase `a03404d`); drafts `99ff962d`, merge and board `5564f6b4`; room `docs/REVIEW-R4.md` (`5448e549`) and `docs/BORROW-R4.md` (`fc388770`) |
+| ZR39 | **Cratefall V4: small leftovers** from ZR38, listed below. | each is done. | open |
 | ZR36 | **Pine Hollow: small leftovers** from ZR34, listed below. | each is done. | open |
 | ZR37 | **Nine Dragon: small leftovers** from ZR31, listed below. | each is done. | open |
 | ZR34 | **Pine Hollow V3.1: media, R3, the site.** Jake, 2026-12-26 (A77): *"Another agent did pinewood V3 you can pull the clean rooms to see it. that means we need media redone, we need do a full v3.1 review of it"*. The room's V3.1 closed at `ea372911` (game code last changed at `0b55fab`). (1) A media lane re-shoots the whole library, trailer included, with the room's own `tools/media/`, 2 browsers, ports 5481 and 5482. (2) A blind R3 triple at `ea372911` (Opus 5483, Codex 5484, merge 5485; D47's models), `cleanroom-pine-hollow-r3/`, from prepared source trees without the room's reviews, scorecard, plans or reports; `docs/REVIEW-R3.md` in the room. (3) Catalogue, board and nine-room scores page rebuilt, the page sent as a file. (4) The showcase site's card says V3.1 and its pin moves when the media lands. | the room holds its V3.1 library and `docs/REVIEW-R3.md` on origin main, the scores page shows Pine Hollow R3, and showcase.wildshard.io serves the new media under V3.1. | done 2026-12-26: R3 merged 6.94 (room `76b219b`), catalogue, board and scores page rebuilt, the V3.1 library in the room (`80e4013`: 198 stills in three views, 24 clips, the 30 s trailer), and the site serves it under V3.1 with the hold off (showcase `878e758`) |
@@ -273,6 +280,31 @@ ZR37, from Nine Dragon V2's review and media of 2026-12-26 (A78):
 - Jake's to do: play it on his iPhone 13; only a phone-sized window on the
   MacBook has been tried. And watch the retaken shot, then its frames go.
 - The room's own `README.md` still describes the old levels 1 to 6.
+
+ZR39, from Cratefall V4's review and media of 2026-12-27 (A80):
+
+- Jake's to do: watch the 30 s trailer with the sound on; nobody has
+  heard it. Then delete its frames, `tmp/v4-motion/frames` in the room
+  (1.4 GB).
+- Jake's to do: play it on his iPhone 13. U4 and P6 stay `?` until then.
+- Faults the shoot saw that `docs/BORROW-R4.md` does not name one by
+  one: short white dashes in the sky over the Crate Fields, day and
+  night; a robot killed at night flashes the whole screen grey; gold
+  coins float in two story films; the horse kicks up solid cream blobs;
+  Meteor Drive's flames cover Rook; a violet disc lies on the Slagworks
+  road at dusk; the wave count and the Warden's phase print over the
+  painted signs "COURT I" and "CERTIFICATION"; name labels print over
+  Rook's back. The next build run takes them.
+- The weakest pictures: the clip of the horse, `combat/crossbow-burst`
+  and the far row of the Titan's fist sheet.
+- The room's `tools/vfx/mech.js` hangs on V4 at the Warden's exam. Done
+  when its warden step takes health off a little at a time, as the
+  trailer's own script does.
+- The site (older than this round): a picture asked for while a deploy
+  spreads gets a 404 that the browser keeps for a year. Done when a
+  missing media file is never sent with the long cache header.
+- Jake's to say: whether Cratefall's home card swaps its title screen,
+  whose logo sits behind the card's own title, for the fountain square.
 - The scores page has a second address since the change of account; the
   old one shows round 1 for Nine Dragon.
 
