@@ -2,18 +2,18 @@
 import json
 import pathlib
 
-ROOT = pathlib.Path('/Users/raynos/projects/games/wildshard/shard-showcase')
-D = json.loads((ROOT / 'docs/plans-jake/CLEANROOM-SAGA/support/zone-review/board/data.json').read_text())
-LATEST = ['cleanroom-cratefall-r3', 'cleanroom-mossgate-r3', 'cleanroom-brasscap-r3',
+BOARD = pathlib.Path(__file__).resolve().parents[1]
+D = json.loads((BOARD / 'data.json').read_text())
+LATEST = ['cleanroom-cratefall-r4', 'cleanroom-mossgate-r3', 'cleanroom-brasscap-r3',
           'cleanroom-driftwood-r3', 'cleanroom-pine-hollow-r3', 'cleanroom-nalati-r2',
           'cleanroom-nine-dragon-r2', 'cleanroom-signal-dunes-r2', 'cleanroom-sky-reach-r2']
-NAME = {'cleanroom-cratefall-r3': ('Cratefall', 'R3'), 'cleanroom-mossgate-r3': ('Mossgate Hollow', 'R3'),
+NAME = {'cleanroom-cratefall-r4': ('Cratefall', 'R4'), 'cleanroom-mossgate-r3': ('Mossgate Hollow', 'R3'),
         'cleanroom-brasscap-r3': ('Brasscap Mesa', 'R3'), 'cleanroom-driftwood-r3': ('Driftwood Isle', 'R3'),
         'cleanroom-pine-hollow-r3': ('Pine Hollow', 'R3'), 'cleanroom-nalati-r2': ('Nalati', 'R2'),
         'cleanroom-nine-dragon-r2': ('Nine Dragon', 'R2'), 'cleanroom-signal-dunes-r2': ('Signal Dunes', 'R2'),
         'cleanroom-sky-reach-r2': ('Sky Reach', 'R2')}
 PREV = {'cleanroom-nine-dragon-r2': 6.14,
-        'cleanroom-cratefall-r3': 7.14, 'cleanroom-mossgate-r3': 7.07, 'cleanroom-brasscap-r3': 6.82,
+        'cleanroom-cratefall-r4': 7.02, 'cleanroom-mossgate-r3': 7.07, 'cleanroom-brasscap-r3': 6.82,
         'cleanroom-driftwood-r3': 6.68, 'cleanroom-pine-hollow-r3': 6.42,
         'cleanroom-signal-dunes-r2': 5.94, 'cleanroom-nalati-r2': 6.16,
         'cleanroom-sky-reach-r2': 5.84}

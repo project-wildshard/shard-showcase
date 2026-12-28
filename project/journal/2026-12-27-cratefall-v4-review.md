@@ -28,3 +28,12 @@ Codex and Opus each scored all 56 rows blind. They land close overall and split 
 the floor of the Training Vault's climb, a room the Opus reviewer skipped with a saved flag. The merger plays that room.
 
 The V4 pictures, clips and trailer are in the room at `e5df411d` and live on the showcase site.
+
+## Merged
+
+The merger played the Vault and settled the wide split Codex's way: there is a gap beside the floor in two of its
+doorways, and the restart spot of the climb room stands on the edge of one. The game puts you back in about six
+seconds, so it is a nasty bug, not a lost save. That one fault is most of why polish is the lowest of the nine rooms
+while UI is now the best.
+
+The board scripts had the MacBook's home folder written in. They find the repo from their own path now.

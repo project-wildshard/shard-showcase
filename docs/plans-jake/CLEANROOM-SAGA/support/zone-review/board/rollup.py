@@ -6,7 +6,7 @@ import json, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from rollup_hand import TAKES, OUTSIDE, ENGINE, CAT_NOTES
 
-ZR = pathlib.Path('/Users/raynos/projects/games/wildshard/shard-showcase/docs/plans-jake/CLEANROOM-SAGA/support/zone-review')
+ZR = pathlib.Path(__file__).resolve().parents[1]
 d = json.loads((ZR / 'board/data.json').read_text())
 
 
