@@ -225,6 +225,10 @@ in the room; none stops a player:
 - The Hopper Gun's card promises more damage a second (306) than a fight
   with it gives (183).
 - The six crank guns share one bag picture.
+- The crank gun came in after the stills and clips were shot, so the
+  media library shows it only in the 45 s trailer (found 2026-12-28).
+  Offered to Jake: a few stills and one clip, then on the site. Waits
+  for a yes.
 - Jake's to say: does the light move after the credits (it stays at
   sunset until then), and is the crank gun too strong or too weak.
 - Once Jake says so: delete the trailers' frames, `tmp/trailer45` in the
@@ -307,6 +311,9 @@ ZR39, from Cratefall V4's review and media of 2026-12-27 (A80):
   whose logo sits behind the card's own title, for the fountain square.
 - The scores page has a second address since the change of account; the
   old one shows round 1 for Nine Dragon.
+- The table in `support/media/README.md` still lists each other room's
+  first shoot; all eight have newer media. Done when its "Shot at"
+  commits and counts match each room's `docs/media/`.
 
 Later rounds (round 2 on toward best-in-class) start only on Jake's
 word, as new rows.
