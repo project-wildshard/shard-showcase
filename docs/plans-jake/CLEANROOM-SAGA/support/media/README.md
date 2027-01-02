@@ -6,17 +6,17 @@ One line per room whose `docs/media/` package has landed (CM10 of the
 [media plan](../../../../../project/archive/2026-11-30-opus-cleanroom-media-PLAN.md)). The
 spec is [PARITY.md](PARITY.md) and the shared kit is [kit/](kit/).
 
-| Room     | Shot at   | zone | gold | hud | cmbt | feat | clip | trl |
+| Room     | Media at  | zone | gold | hud | cmbt | feat | clip | trl |
 |----------|-----------|-----:|-----:|----:|-----:|-----:|-----:|----:|
 | Cratefall| `e5df411` |   58 |   25 |  39 |   37 |   49 |   26 |   3 |
-| Nalati   | `62b9bfe` |   44 |   17 |  21 |   25 |   21 |   15 |   4 |
-| Sky Reach| `7dfbbcf` |   53 |   18 |  19 |   31 |   23 |   21 |   4 |
-| PineHollw| `8f0c51c` |   47 |   16 |  18 |   27 |   20 |   17 |   4 |
-| Driftwood| `809b6b8` |   56 |   20 |  25 |   32 |   22 |   19 |   4 |
+| Nalati   | `0d90fa4` |   45 |   17 |  21 |   26 |   23 |   15 |   3 |
+| Sky Reach| `22604e8` |   55 |   20 |  20 |   32 |   24 |   20 |   3 |
+| PineHollw| `80e4013` |   56 |   19 |  22 |   34 |   67 |   24 |   3 |
+| Driftwood| `d11b1dd` |   66 |   20 |  25 |   39 |   44 |   24 |   4 |
 | NineDragn| `1104a5b` |   71 |   30 |  30 |   57 |   62 |   29 |   3 |
-| Mossgate | `6614527` |   50 |   18 |  26 |   34 |   23 |   17 |   4 |
-| SignalDun| `b970912` |   52 |   25 |  25 |   29 |   22 |   17 |   4 |
-| Brasscap | `f110873` |   48 |   19 |  18 |   31 |   20 |   16 |   4 |
+| Mossgate | `7631c87` |   50 |   18 |  26 |   34 |   23 |   17 |   3 |
+| SignalDun| `9df8bc2` |   52 |   25 |  25 |   29 |   22 |   16 |   3 |
+| Brasscap | `d6a6aa1` |   55 |   19 |  19 |   45 |   47 |   20 |   4 |
 
 - **Cratefall** (the Showcase room, the reference package):
   `~/projects/game-demos/showcase-zone-clean-room/docs/media/`,
@@ -29,31 +29,27 @@ spec is [PARITY.md](PARITY.md) and the shared kit is [kit/](kit/).
   trailer's web copy under a total made it soft.
 - **Nalati:** `~/projects/game-demos/nalati-clean-room/docs/media/`,
   <https://github.com/Raynos/nalati-clean-room/tree/main/docs/media>.
-  Media commits `029ef24`–`62b9bfe`; three views `d00a931`–`67c24b9`.
-  Its still counts are shots, each in portrait, landscape and desktop
-  (128 shots, 384 takes); clips and trailers are still from `d3f733e`.
-  About 99 MB.
+  All of it shot again on V2 (`ea626aa`), 2026-12-15: 132 stills in
+  three views and 15 clips. The 30 s trailer (master, web copy, loop) is
+  of 2026-12-18. About 145 MB.
 - **Sky Reach:**
   `~/projects/game-demos/sky-reach-clean-room/docs/media/`,
   <https://github.com/Raynos/sky-reach-clean-room/tree/main/docs/media>.
-  Media commits `ce44854`–`7dfbbcf`; three views `d9f83cd`–`6471a38`.
-  Its still counts are shots, each in portrait, landscape and desktop
-  (144 shots, 432 takes); clips and trailers are still from `2b9ea44`.
-  About 100 MB.
+  All of it shot again on V2 (`1d674b3`), 2026-12-17: 151 stills in
+  three views and 20 clips. The 30 s trailer (master, web copy, loop) is
+  of 2026-12-18. About 156 MB.
 - **Pine Hollow:**
   `~/projects/game-demos/pine-hollow-clean-room/docs/media/`,
   <https://github.com/Raynos/pine-hollow-clean-room/tree/main/docs/media>.
-  Media commits `fee2e86`–`3602db8`; three views `8f0c51c`–`e167901`.
-  Its still counts are shots, each in portrait, landscape and desktop
-  (128 shots, 384 takes); clips and trailers are still from `132ff9f`.
-  About 98 MB.
+  All of it shot again on V3.1 (`ea37291`), 2026-12-26: 198 stills in
+  three views, 24 clips and one 30 s trailer (master, web copy, loop).
+  About 340 MB, which still holds the old `v2` and `review-r*i` folders.
 - **Driftwood:**
   `~/projects/game-demos/driftwood-clean-room/docs/media/`,
   <https://github.com/Raynos/driftwood-clean-room/tree/main/docs/media>.
-  Media commits `6a84d13`–`8e44c79`; three views `809b6b8`–`1df6973`.
-  Its still counts are shots, each in portrait, landscape and desktop
-  (155 shots, 465 takes); clips and trailers are still from `42ac110`.
-  About 99 MB.
+  All of it shot again on V3 (`a7e9b133`), 2026-12-22: 194 stills in
+  three views, 24 clips and a 30 s trailer (master, web copy, loop), with
+  a 45 s cut as a web copy only. About 163 MB.
 - **Nine Dragon:**
   `~/projects/game-demos/nine-dragon-clean-room/docs/media/`,
   <https://github.com/Raynos/nine-dragon-clean-room/tree/main/docs/media>.
@@ -64,21 +60,20 @@ spec is [PARITY.md](PARITY.md) and the shared kit is [kit/](kit/).
 - **Mossgate:**
   `~/projects/game-demos/mossgate-clean-room/docs/media/`,
   <https://github.com/Raynos/mossgate-clean-room/tree/main/docs/media>.
-  Media commits `6fc90cb`–`3fa7f64`; three views `6614527`–`4891818`.
-  Its still counts are shots, each in portrait, landscape and desktop
-  (151 shots, 453 takes); clips and trailers are still from `cd66428`.
-  About 97 MB.
+  All of it shot again on `7d734bd`, 2026-12-07: 153 stills in three
+  views, two of them cast studies outside the table, and 17 clips. The
+  30 s trailer (master, web copy, loop) is of 2026-12-18. The folder is
+  about 252 MB.
 - **Signal Dunes:**
   `~/projects/game-demos/signal-dunes-clean-room/docs/media/`,
   <https://github.com/Raynos/signal-dunes-clean-room/tree/main/docs/media>.
-  Media commits `6ff9c57`–`5c25392`; three views `b970912`–`48708d7`.
-  Its still counts are shots, each in portrait, landscape and desktop
-  (153 shots, 459 takes); clips and trailers are still from `aa92536`.
-  About 85 MB.
+  All of it shot again on V2 (`6c24d35`), 2026-12-15: 153 stills in
+  three views and 16 clips. The 30 s trailer (master, web copy, loop) is
+  of 2026-12-18. About 137 MB.
 - **Brasscap:**
   `~/projects/game-demos/brasscap-clean-room/docs/media/`,
   <https://github.com/Raynos/brasscap-clean-room/tree/main/docs/media>.
-  Media commits `78d6c83`–`6bb9a5f`; three views `f110873`–`549e32a`.
-  Its still counts are shots, each in portrait, landscape and desktop
-  (136 shots, 408 takes); clips and trailers are still from `61b5ae6`.
-  About 89 MB.
+  All of it shot again on V3.1 (`5244717b`), 2026-12-25: 185 stills in
+  three views, 20 clips and a 30 s trailer (master, web copy, loop). A
+  45 s cut of 2026-12-26 is a web copy only, and the one place the crank
+  gun shows. About 123 MB.

@@ -64,22 +64,23 @@ tr.overall td{border-bottom:2px solid var(--ink)}
 
 <section class="band">
 <div class="wrap">
-<div class="tab">Zone review · round 0</div>
+<div class="tab">Zone review · 1 January 2027</div>
 <h1 id="headline">Thirteen zones scored on 56 criteria, with Cratefall and Brasscap rescored</h1>
-<p class="lede" id="lede">Each zone was reviewed twice, blind, by an Opus 5.5 and a Codex GPT 6.2 sol, and the two reviews were merged by a third Opus. Scores are out of 10; the round-1 floor is 7.</p>
+<p class="lede" id="lede">Each round was played and scored twice, blind, by an Opus and a Codex, and a third Opus merged the two. Scores are out of 10; the floor is 7. Every round stays as its own column; the figures below count only each zone's newest.</p>
 <div class="figs" id="figs"></div>
 <div class="notes">
-<div><h3>Across every zone</h3><ul>
-<li>No clean room reaches 7 in UI or in Polish, Cratefall included (6.8 and 6.5).</li>
-<li>Five clean rooms ship with no loading screen at all (U2 at 0).</li>
-<li>Fights put 3 to 9 attackers on the hero, against a bar of 2, and the camera ends up inside rock and walls in nearly every zone.</li>
-<li>Most clean rooms have no chat and no other adventurers: only Cratefall scores above 5 on M1, "feels alive like an MMO".</li>
-<li>No zone reaches 7 on six criteria: density (W9), roads and edges (W10), fair fights (M7), NPC animation (A7), a quiet HUD (U3) and physics (P4). Their cells point to an outside bar instead of a room.</li>
+<div><h3>Across the nine clean rooms, newest round</h3><ul>
+<li>No room reaches 7 in Polish; Pine Hollow is closest at 6.7. It is the one category nobody clears.</li>
+<li>Five rooms clear 7 in UI, led by Cratefall at 7.5. All nine clear 7 in world and content.</li>
+<li>No room reaches 7 on two criteria: roads and edges (W10) and physics and camera collision (P4). Their cells point to an outside bar instead of a room.</li>
+<li>Stability (P5) runs from 4 in Driftwood and Cratefall to 8 in Nine Dragon.</li>
+<li>Seven rooms reach 7 on "feels alive like an MMO" (M1), and none goes past it.</li>
 </ul></div>
 <div><h3>Read with care</h3><ul>
-<li>U4 (touch feel) and P6 (phone frame rate) are <b>?</b> for every zone until Jake plays them on a phone.</li>
-<li>None of the four engine zones plays under its own <code>wildshard dev</code>; all were scored on staging, whose zone cards are crossed (Nalati reads "Mossgate Hollow").</li>
-<li>Many reviewers lost servers and saves to outside kills and an engine release, so several bosses were reached with the zone's own debug starts or bots. Each review says where.</li>
+<li>U4 (touch feel) and P6 (phone frame rate) are <b>?</b> in every newest round until Jake plays them on a phone.</li>
+<li>Brasscap, Pine Hollow, Nine Dragon and Cratefall were last scored by Opus 5.6 with Codex GPT 6.3 Astra, the other rooms by an earlier Codex. Read gaps under 0.2 loosely.</li>
+<li>None of the four engine zones plays under its own <code>wildshard dev</code>; all were scored once, on staging.</li>
+<li>Many bosses were reached with a room's own debug starts or bots. Each review says where.</li>
 </ul></div>
 </div>
 </div>
@@ -115,7 +116,7 @@ const ink=v=>v==null?'':((v<2.5||v>=8.5)?'#fff':'#121212');
 const avg=a=>{const n=a.filter(x=>x!=null);return n.length?n.reduce((s,x)=>s+x,0)/n.length:null};
 const f1=v=>v==null?'?':(Math.round(v*10)/10).toFixed(1);
 const short=t=>String(t).split(/[:;(]/)[0];
-const label=z=>{const n={cratefall:'Cratefall R1','cratefall-r2':'Cratefall R2','cratefall-r3':'Cratefall R3','cratefall-r4':'Cratefall R4','signal-dunes':'Signal Dunes',nalati:'Nalati','sky-reach':'Sky Reach',driftwood:'Driftwood','pine-hollow':'Pine Hollow R1','pine-hollow-r2':'Pine Hollow R2','nine-dragon':'Nine Dragon R1','nine-dragon-r2':'Nine Dragon R2','nine-dragon-r3':'Nine Dragon R3',mossgate:'Mossgate R1','mossgate-r2':'Mossgate R2',brasscap:'Brasscap R1','brasscap-r2':'Brasscap R2'};const slug=z.folder.replace(/^(cleanroom|wildshard)-/,'');if(z.folder.startsWith('wildshard-'))return z.zone||slug;return n[slug]||z.zone||slug};
+const label=z=>{const slug=z.folder.replace(/^(cleanroom|wildshard)-/,'');if(z.folder.startsWith('wildshard-'))return z.zone||slug;const m=slug.match(/^(.*?)(?:-r(\d+))?$/);return m[1].split('-').map(w=>w[0].toUpperCase()+w.slice(1)).join(' ')+' R'+(m[2]||1)};
 document.getElementById('ramp').innerHTML=[...warm,...cool].map(c=>'<i style="background:'+c+'"></i>').join('');
 const panel=document.getElementById('panel'),detail=document.getElementById('detail');
 const narrow=()=>matchMedia('(max-width:1000px)').matches;
@@ -130,19 +131,20 @@ Promise.all([fetch('data.json').then(r=>r.json()),fetch('catalogue.json').then(r
     return {...z,name:label(z),ws:z.side==='wildshard',cat:cs,overall:avg(cats.map(c=>cs[c.id]))};
   }).sort((a,b)=>(b.overall??-1)-(a.overall??-1));
   const best={},solo={};Object.keys(crit).forEach(k=>{const v=zs.map(z=>z.scores?.[k]).filter(x=>x!=null);best[k]=v.length?Math.max(...v):null;solo[k]=v.filter(x=>x===best[k]).length===1});
-  const cells=zs.flatMap(z=>Object.keys(crit).map(k=>z.scores?.[k])).filter(x=>x!=null);
+  const rd=z=>+((z.folder.match(/-r(\d+)$/)||[])[1]||1),bs=z=>z.folder.replace(/-r\d+$/,''),now=zs.filter(z=>!zs.some(q=>bs(q)===bs(z)&&rd(q)>rd(z)));
+  const cells=now.flatMap(z=>Object.keys(crit).map(k=>z.scores?.[k])).filter(x=>x!=null);
   const atFloor=cells.filter(x=>x>=7).length;
-  const cr=zs.filter(z=>!z.ws),clear=cr.filter(z=>cats.every(c=>z.cat[c.id]!=null&&z.cat[c.id]>=7)).length;
+  const cr=now.filter(z=>!z.ws),clear=cr.filter(z=>cats.every(c=>z.cat[c.id]!=null&&z.cat[c.id]>=7)).length;
   const top=zs[0];
   if(top){
-    document.getElementById('headline').textContent=top.name+' leads at '+f1(top.overall)+'; '+clear+' of '+cr.length+' clean rooms already clear 7 in every category';
+    document.getElementById('headline').textContent=top.name+' leads at '+f1(top.overall)+'; '+clear+' of '+cr.length+' clean rooms clear 7 in every category';
   }
   document.getElementById('figs').innerHTML=[
-    [zs.length,'zones scored'],
+    [now.length,'zones, in '+zs.length+' rounds'],
     [top?f1(top.overall):'?','best overall ('+(top?esc(top.name):'')+')'],
-    [f1(avg(zs.map(z=>z.overall))),'mean overall score'],
+    [f1(avg(now.map(z=>z.overall))),'mean overall score'],
     [cells.length?Math.round(atFloor/cells.length*100)+'%':'?','of scores at 7 or more'],
-    [cells.length?zs.flatMap(z=>Object.keys(crit).map(k=>z.scores?.[k])).filter(x=>x==null).length:'?','scores left ?']
+    [cells.length?now.flatMap(z=>Object.keys(crit).map(k=>z.scores?.[k])).filter(x=>x==null).length:'?','scores left ?']
   ].map(([b,s])=>'<div><b>'+b+'</b><span>'+s+'</span></div>').join('');
   const td=(v,cls,attrs,mark)=>{const c=col(v);return '<td tabindex="0" class="c '+cls+(v==null?' na':'')+'" '+attrs+(c?' style="background:'+c+';color:'+ink(v)+'"':'')+'>'+(v==null?'?':(Number.isInteger(v)?v:f1(v)))+(mark?'<span class="best">▲</span>':'')+'</td>'};
   let h='<thead><tr><th></th>'+zs.map((z,i)=>'<th class="z'+(z.ws?' ws':'')+'" data-z="'+i+'" tabindex="0">'+esc(z.name)+(z.ws?' <small>engine</small>':'')+'</th>').join('')+'</tr></thead><tbody>';

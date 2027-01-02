@@ -7,13 +7,12 @@ Both sides from their merged reviews: the clean room at `08bc26a`
 ([review](../cleanroom-nalati-r2/REVIEW.md)), the engine zone at `c5e1658`
 ([review](../wildshard-nalati/REVIEW.md)). A lead is a gap of 1 or more.
 
-**The clean room wins clearly, 6.16 to 4.88, leading on 36
-criteria to the engine zone's 4.** The engine zone's wins are its camp
-NPCs in costume, a detailed loader where the clean room has none, a
-quieter HUD and a map with neighbours and fog. The clean room's world
-(7.08, the best W of any room after Cratefall) and its MMO systems are
-far ahead. Its brief should take the engine zone's loader and HUD rules
-and its NPC costume bar.
+**The clean room wins clearly, 6.26 to 4.88, leading on 41
+criteria to the engine zone's 2.** After its V2 build (round 2) the
+engine zone keeps two rows: its camp NPCs in costume (A6, 7 against 6)
+and its painted minimap (U6, 6 against 5). The clean room's world (7.17)
+is its one category over 7; its MMO systems are far ahead of the engine
+zone's. Its weak spots are polish (5.8), then animation and UI (6.0).
 
 ## By category
 

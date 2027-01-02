@@ -74,3 +74,15 @@ drop pictures. The limit that counts is the site's 25 MB a file.
 
 Left for Jake: hear the trailer, play it on a real iPhone, and say
 whether gangs should keep their district's level.
+
+## Sweeping up what had gone stale
+
+Jake asked what was left and to update everything. The board on this
+account was four weeks old, and its intro still said that no room
+reaches 7 in UI, when five do. It now counts each zone's newest round
+only and keeps the older ones as columns. The media index listed first
+shoots for seven rooms; it has today's libraries. Nalati's engine
+comparison quoted its first round.
+
+The other eight borrow files are the one thing left old on purpose:
+renewing them is a couple of dozen runs, so Jake picks.

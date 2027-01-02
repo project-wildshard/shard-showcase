@@ -13,13 +13,12 @@ level: non-combat activities (W7), exploring (W8) and the minimap (U6),
 where the engine zone's puzzles and sea-glass trail still hold up. The
 clean room's weak spots are its waypoint (W10, 5) and its stability on
 a real iPhone (P5, 4).''',
-    'nalati': '''**The clean room wins clearly, 6.16 to 4.88, leading on 36
-criteria to the engine zone's 4.** The engine zone's wins are its camp
-NPCs in costume, a detailed loader where the clean room has none, a
-quieter HUD and a map with neighbours and fog. The clean room's world
-(7.08, the best W of any room after Cratefall) and its MMO systems are
-far ahead. Its brief should take the engine zone's loader and HUD rules
-and its NPC costume bar.''',
+    'nalati': '''**The clean room wins clearly, 6.26 to 4.88, leading on 41
+criteria to the engine zone's 2.** After its V2 build (round 2) the
+engine zone keeps two rows: its camp NPCs in costume (A6, 7 against 6)
+and its painted minimap (U6, 6 against 5). The clean room's world (7.17)
+is its one category over 7; its MMO systems are far ahead of the engine
+zone's. Its weak spots are polish (5.8), then animation and UI (6.0).''',
     'nine-dragon': '''**The clean room wins on almost everything, 7.27 to 3.00.** After
 its V2.5 build (round 3) it leads on 52 criteria. The engine zone's
 review played very little of it: it does not play under `wildshard dev`

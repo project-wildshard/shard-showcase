@@ -80,7 +80,9 @@
 > (projects 7.49) and the whole new library are in the room
 > (`1104a5bf`), and the site shows them (showcase `8302bab`);
 > leftovers in ZR41. Scores page, from the account in use now:
-> https://claude.ai/artifact/JEQJTiC4mChC1tyiV7GcAT.
+> https://claude.ai/artifact/JEQJTiC4mChC1tyiV7GcAT; the board with
+> every round, same account, its intro rewritten:
+> https://claude.ai/artifact/Ck2ZtXLyRhUrKh2rXGvotG.
 
 Saga: [cleanroom saga](2026-11-26-opus-cleanroom-saga-master-PLAN.md),
 beside phase 1. Surveyed 2026-11-30 against this repo at `c2d1d85`.
@@ -220,7 +222,7 @@ merged `REVIEW.md`; briefs as `support/zone-review/briefs/<room>-r1/`
 | ZR41 | **Nine Dragon V2.5: small leftovers** from ZR40, listed below. | each is done. | open |
 | ZR39 | **Cratefall V4: small leftovers** from ZR38, listed below. | each is done. | open |
 | ZR36 | **Pine Hollow: small leftovers** from ZR34, listed below. | each is done. | open |
-| ZR37 | **Nine Dragon: small leftovers** from ZR31, listed below. | each is done. | open |
+| ZR37 | **Nine Dragon: small leftovers** from ZR31, listed below. | each is done. | moved to ZR41 on 2027-01-01: V2.5 replaced the game, trailer and pictures these were about; what may still hold is listed there |
 | ZR34 | **Pine Hollow V3.1: media, R3, the site.** Jake, 2026-12-26 (A77): *"Another agent did pinewood V3 you can pull the clean rooms to see it. that means we need media redone, we need do a full v3.1 review of it"*. The room's V3.1 closed at `ea372911` (game code last changed at `0b55fab`). (1) A media lane re-shoots the whole library, trailer included, with the room's own `tools/media/`, 2 browsers, ports 5481 and 5482. (2) A blind R3 triple at `ea372911` (Opus 5483, Codex 5484, merge 5485; D47's models), `cleanroom-pine-hollow-r3/`, from prepared source trees without the room's reviews, scorecard, plans or reports; `docs/REVIEW-R3.md` in the room. (3) Catalogue, board and nine-room scores page rebuilt, the page sent as a file. (4) The showcase site's card says V3.1 and its pin moves when the media lands. | the room holds its V3.1 library and `docs/REVIEW-R3.md` on origin main, the scores page shows Pine Hollow R3, and showcase.wildshard.io serves the new media under V3.1. | done 2026-12-26: R3 merged 6.94 (room `76b219b`), catalogue, board and scores page rebuilt, the V3.1 library in the room (`80e4013`: 198 stills in three views, 24 clips, the 30 s trailer), and the site serves it under V3.1 with the hold off (showcase `878e758`) |
 | ZR35 | **Every room's borrow file, again.** Jake, 2026-12-26 (A77): *"we also need another subagent update the borrow docs in all 9 cleanrooms based on all the current v3 reviews etc, the borrow does are stale right"*. After ZR34's catalogue: a blind brief triple per room by D47's models, Pine Hollow `BORROW-R3.md` new, the others' current `BORROW-R<n>.md` rewritten with Brasscap R3 and Pine Hollow R3 as sources. Nine Dragon is left out for now (Jake, 2026-12-26: *"you can leave nine dragon for now"*); its rebuilt city has no review yet (ZR31). | Cratefall's `BORROW-R3.md` is rewritten on origin main; then the other seven rooms' current files come from the catalogue with both new reviews in it. | done 2026-12-26: Cratefall first (room `23660bff`, one Opus writer on the 2026-12-25 catalogue, as Jake asked); landed 2026-12-26 on the new catalogue: Pine Hollow `200d361`, Driftwood `933c8428`, Brasscap `f4f58361`, Mossgate `115c785c`, Signal Dunes `bc7f998`, Sky Reach `397db06`, Nalati `7948f13`: all eight done, Nine Dragon left to its own V2 round (A78) |
 | ZR13 | **Empty the scratch.** `tmp/zone-review/` (8.3 GB on 2026-12-02) holds the captures the reviews cite as `O/` and `C/`. After ZR11's last re-review, delete the reviewers' folders, keeping only what a committed review still cites. | `tmp/zone-review/` is gone or under 1 GB and its `.keep` is removed. | done 2026-12-03, on Jake's word ("empty scratch folder please"): `tmp/zone-review/` deleted whole (11 GB), so the `O/` and `C/` shots the reviews cite are gone; the reviews' text and the rooms' `docs/media/` remain. |
@@ -319,9 +321,8 @@ ZR39, from Cratefall V4's review and media of 2026-12-27 (A80):
   whose logo sits behind the card's own title, for the fountain square.
 - The scores page has two addresses, one per account. The one from this
   round (`6445bk…`) still shows Nine Dragon at R2.
-- The table in `support/media/README.md` still lists each other room's
-  first shoot; all eight have newer media. Done when its "Shot at"
-  commits and counts match each room's `docs/media/`.
+- Done 2027-01-01: `support/media/README.md` lists every room's current
+  library.
 
 ZR41, from Nine Dragon V2.5's review and media of 2027-01-01 (A82):
 
@@ -344,6 +345,17 @@ ZR41, from Nine Dragon V2.5's review and media of 2027-01-01 (A82):
   takes them.
 - Seen once by a reviewer and not again: floor squares missing. A check
   for the next build run, not a known fault.
+- Carried from ZR37, seen on V2 and not checked on V2.5: a rising cut at
+  the Night Market's water post crashed the physics twice; a phone turned
+  with the street map open keeps the upright size; black blots on the
+  paving of the Chess Yard on desktop; the room's own `README.md` still
+  describes the old levels 1 to 6.
+- Carried from ZR37, in repo-kit: `leftovers-report.test.mjs` fails on a
+  very busy Mac. Done when it no longer depends on the machine's load.
+- The eight other rooms' borrow files are older than this review. Nine
+  Dragon now sets the best mark for side games (W7), exploring (W8), fair
+  fights (M7), movement (M8) and stability (P5), and Cratefall V4 for the
+  loading screen (U2) and quest log (U9). Renewing them waits on Jake.
 - Not in the library: the gun drone (no gang or mission sends it), the
   loader, four side stories with nothing to see, the first game's levels
   and, on purpose, the ending.
