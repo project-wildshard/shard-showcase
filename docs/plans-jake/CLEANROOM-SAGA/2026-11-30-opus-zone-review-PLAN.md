@@ -327,7 +327,7 @@ ZR39, from Cratefall V4's review and media of 2026-12-27 (A80):
 
 ZR41, from Nine Dragon V2.5's review and media of 2027-01-01 (A82):
 
-- Jake's to say: what he thinks of the 30 s trailer, sound on. It was
+- Jake's verdict on the 30 s trailer, sound on, is still to come. It was
   opened on the MacBook on 2027-01-01, and its frames are deleted. Its two
   rooftop shots, near 8 s and 12 s, are dark.
 - Jake's to do: play it on his iPhone 13. U4 and P6 stay `?` until then.
