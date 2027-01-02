@@ -50,3 +50,14 @@ them were scored by an older Codex.
 The scores page of 2026-12-26 belongs to the account in use today, so it
 is that address again; the one from the Cratefall round does not open
 from here.
+
+## The borrow file
+
+Twelve fixes and five borrows, projected at 7.49 with every category at
+7. Polish gets there with nothing to spare. Both writers wanted the same
+four things: a fight camera that stays low, climbs that show where they
+begin, districts that feel as dangerous as their sign says, and thieves
+one can catch.
+
+One borrow undoes a choice the builder made on purpose: most gangs take
+the hero's level. That is for Jake to weigh before anybody builds it.

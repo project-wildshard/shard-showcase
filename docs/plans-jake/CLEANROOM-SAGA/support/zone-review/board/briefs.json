@@ -1153,6 +1153,74 @@
    "P": 7.0
   }
  },
+ "cleanroom-nine-dragon-r3": {
+  "round": 3,
+  "fix_first": [
+   "Crossbow lesson refused at the counter",
+   "Bolts pass through men who have not noticed you",
+   "Missed jump drops you off the first mission",
+   "Arrow lies at the well and on Station Road",
+   "Stories and contracts start unasked",
+   "Room cameras leave the room",
+   "Wu's red handle is never named",
+   "Reload before the Rail King brings men back",
+   "Night Market is wrecked before the fall",
+   "Phone notices pile up and map legend is cut off",
+   "One save from level 1 to an ending, last Zhen beaten",
+   "Human checks: listen, and a real iPhone"
+  ],
+  "borrows": [
+   {
+    "title": "Keep the next blow in view",
+    "criteria": [
+     "P4",
+     "G4"
+    ],
+    "source": "outside, Driftwood"
+   },
+   {
+    "title": "Lives behind the shops",
+    "criteria": [
+     "P3",
+     "A6"
+    ],
+    "source": "Driftwood, Signal Dunes, Brasscap"
+   },
+   {
+    "title": "Show the foot of the climb",
+    "criteria": [
+     "W10",
+     "U9",
+     "U6"
+    ],
+    "source": "outside, Pine Hollow, Cratefall, Driftwood"
+   },
+   {
+    "title": "Levels that hold, a tune for each, and a true end",
+    "criteria": [
+     "M2",
+     "M10",
+     "P7"
+    ],
+    "source": "Cratefall, Brasscap, Pine Hollow, Mossgate"
+   },
+   {
+    "title": "Cut off the thief",
+    "criteria": [
+     "W11"
+    ],
+    "source": "Cratefall, Driftwood, Pine Hollow"
+   }
+  ],
+  "projected": {
+   "G": 7.83,
+   "W": 8.0,
+   "M": 7.58,
+   "A": 7.13,
+   "U": 7.4,
+   "P": 7.0
+  }
+ },
  "cleanroom-pine-hollow": {
   "round": 1,
   "fix_first": [
