@@ -13,7 +13,7 @@ spec is [PARITY.md](PARITY.md) and the shared kit is [kit/](kit/).
 | Sky Reach| `7dfbbcf` |   53 |   18 |  19 |   31 |   23 |   21 |   4 |
 | PineHollw| `8f0c51c` |   47 |   16 |  18 |   27 |   20 |   17 |   4 |
 | Driftwood| `809b6b8` |   56 |   20 |  25 |   32 |   22 |   19 |   4 |
-| NineDragn| `401dbe5` |   46 |   18 |  56 |   28 |   22 |   18 |   4 |
+| NineDragn| `1104a5b` |   71 |   30 |  30 |   57 |   62 |   29 |   3 |
 | Mossgate | `6614527` |   50 |   18 |  26 |   34 |   23 |   17 |   4 |
 | SignalDun| `b970912` |   52 |   25 |  25 |   29 |   22 |   17 |   4 |
 | Brasscap | `f110873` |   48 |   19 |  18 |   31 |   20 |   16 |   4 |
@@ -57,10 +57,10 @@ spec is [PARITY.md](PARITY.md) and the shared kit is [kit/](kit/).
 - **Nine Dragon:**
   `~/projects/game-demos/nine-dragon-clean-room/docs/media/`,
   <https://github.com/Raynos/nine-dragon-clean-room/tree/main/docs/media>.
-  Media commits `5941a89`–`344f9b5`; three views `6a309fb`–`5aba34b`.
-  Its still counts are shots, each in portrait, landscape and desktop
-  (136 shots, 408 takes); clips and trailers are still from `401dbe5`.
-  About 107 MB.
+  All of it shot again on V2.5 (`aca740f3`), 2027-01-01, media commits
+  `09897737`–`1104a5bf`: 250 stills in three views (one HUD shot in
+  touch views only), 29 clips and one 30 s trailer (master, web copy,
+  loop). About 180 MB.
 - **Mossgate:**
   `~/projects/game-demos/mossgate-clean-room/docs/media/`,
   <https://github.com/Raynos/mossgate-clean-room/tree/main/docs/media>.

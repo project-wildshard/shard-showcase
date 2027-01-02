@@ -61,3 +61,16 @@ one can catch.
 
 One borrow undoes a choice the builder made on purpose: most gangs take
 the hero's level. That is for Jake to weigh before anybody builds it.
+
+## The pictures are in, and the round closes
+
+250 stills in three views, 29 clips and a trailer, all from V2.5. The
+stills took one lane about four hours. Most of that went on the city
+getting in its own way: gangs, speech bubbles and passers-by walked into
+ordinary streets, so those are now shot from an emptied save.
+
+The room's library is about 180 MB. I raised its cap to 200 rather than
+drop pictures. The limit that counts is the site's 25 MB a file.
+
+Left for Jake: hear the trailer, play it on a real iPhone, and say
+whether gangs should keep their district's level.
