@@ -327,13 +327,16 @@ ZR39, from Cratefall V4's review and media of 2026-12-27 (A80):
 
 ZR41, from Nine Dragon V2.5's review and media of 2027-01-01 (A82):
 
-- Jake's to do: watch the 30 s trailer with the sound on; nobody has
-  heard it. Its two rooftop shots, near 8 s and 12 s, are dark. Then
-  delete its frames, `tmp/v25-motion/frames` in the room (1.8 GB).
+- Jake's to say: what he thinks of the 30 s trailer, sound on. It was
+  opened on the MacBook on 2027-01-01, and its frames are deleted. Its two
+  rooftop shots, near 8 s and 12 s, are dark.
 - Jake's to do: play it on his iPhone 13. U4 and P6 stay `?` until then.
-- Jake's to say, before anybody builds borrow 4: gangs that keep the
-  level printed for their district. Today most take the hero's level,
-  on purpose.
+- Done 2027-01-02 (A83, room `114bb1c6`): gangs keep the level printed
+  for their district, whoever comes. Jake: *"fix nine dragon so enemies
+  match the district level no the player level"*. Side stories are fought
+  at the story's level. Still at the hero's level: the three boss
+  rematches and sparring. District heads, street trouble and two street
+  events still move inside their own narrow band.
 - Faults the shoot saw that `docs/BORROW-R3.md` does not name one by
   one: boxes hang in the air by the wind pumps over the Four Towers,
   and roof plates and a sign over two far towers; bright hairlines along
@@ -357,8 +360,7 @@ ZR41, from Nine Dragon V2.5's review and media of 2027-01-01 (A82):
   loader, four side stories with nothing to see, the first game's levels
   and, on purpose, the ending.
 - The weakest pictures carry "Weak:" in their captions in the room.
-- Scratch to clear on Jake's word: the two reviewers' copies of the game
-  under `tmp/zone-review/nine-dragon-r3-cleanroom-*/src` (about 1.9 GB).
+- Done 2027-01-01: the two reviewers' copies of the game are deleted.
 
 Later rounds (round 2 on toward best-in-class) start only on Jake's
 word, as new rows.
