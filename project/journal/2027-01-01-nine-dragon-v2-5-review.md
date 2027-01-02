@@ -19,3 +19,16 @@ round again.
   to judge the whole city, ten districts at least.
 - Codex stopped at once the first time: a program started by hc does not
   see Homebrew's folder. The launch script sets its own path now.
+
+## Both drafts in, and the motion
+
+Opus and Codex each scored all 56 rows blind, and no row is more than two
+points apart. Opus is the kinder one nearly everywhere, most of all on
+polish: Codex lost its place after a reload and ran into collision faults
+that Opus did not meet. The merger plays those spots.
+
+Neither played the city from start to end. Both reached the later
+missions with start parameters, so the later rows rest on samples.
+
+The clips and the trailer are in the room: 29 clips, seven of them new,
+and two new shots in the trailer. Nobody has heard it yet.
