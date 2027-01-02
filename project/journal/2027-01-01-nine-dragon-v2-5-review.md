@@ -32,3 +32,21 @@ missions with start parameters, so the later rows rest on samples.
 
 The clips and the trailer are in the room: 29 clips, seven of them new,
 and two new shots in the trailer. Nobody has heard it yet.
+
+## Merged: 7.27, second of nine
+
+The merger played the nine rows that sat two points apart. Much of what
+Codex had against polish was not the game's fault: the reload had put it
+where it already stood. So polish lands at 6.5, and the whole at 7.27
+(R2: 6.79), ahead of Brasscap by a hair.
+
+What moved it is the camera (4 to 8), the noise on the screen, and bugs.
+What did not move is the way up: nobody can see it. Two new things are
+broken in a plain way, both about the crossbow.
+
+Read small gaps loosely. Five rooms sit between 7.1 and 7.6, and some of
+them were scored by an older Codex.
+
+The scores page of 2026-12-26 belongs to the account in use today, so it
+is that address again; the one from the Cratefall round does not open
+from here.
