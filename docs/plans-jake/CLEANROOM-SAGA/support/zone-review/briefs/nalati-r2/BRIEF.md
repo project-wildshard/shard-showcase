@@ -2,17 +2,18 @@
 
 > Written by: Claude (Opus 5.6, merger), 2026-12-26. Drafts by Claude
 > (Opus 5.6) and Codex (GPT 6.3 Astra), each blind.
+> Renewed 2027-01-01 against Nine Dragon R3 and Cratefall R4.
 
 | Field      | Value                                               |
 |------------|-----------------------------------------------------|
 | Room       | Nalati Grasslands (slug `nalati`)                   |
 | Review     | `cleanroom-nalati-r2/REVIEW.md`, 2026-12-15         |
 | Review SHA | `08bc26a5523cfcd8e3a98497c584637227e9974e`          |
-| Overall    | 6.26, eighth of the eight rooms with a current review |
+| Overall    | 6.26, last of the nine clean rooms                  |
 | Categories | P 5.83, A 6.00, U 6.00, M 6.25, G 6.33, W 7.17      |
 | Under 7    | P, A, U, M, G, weakest first; W is over             |
 
-**Since the review:** 13 commits, all docs, trailer media and media
+**Since the review:** 14 commits, all docs, trailer media and media
 tools. None touches the game, so no gap below is already fixed. The
 trailer's cleaner lance and duel hits were staged for its camera only.
 
@@ -150,8 +151,8 @@ barrow, the forge and the markers must look made by the same hand.
 - Memory while riding stays under the room's own 1,200 MB cap. It was
   at 1,177 at its last check, so new rock replaces old.
 
-**Source:** *Driftwood R3*, best in the catalogue on G2 (8), G4 (7) and
-P1 (8), and level best on P3 (7): a full turn in its port "has no bad
+**Source:** *Driftwood R3*, best in the catalogue on G4 (7) and P1 (8),
+and level best on G2 (8) and P3 (7): a full turn in its port "has no bad
 side", backs and undersides are real, and landmarks "anchor almost every
 horizon" (its review, G4 and P3; `docs/media/golden/port-barnacle-p.jpg`
 in its repo). *Brasscap R3*, level best on G6 (8), for weather and dust
@@ -160,7 +161,7 @@ R3 and Brasscap R3 sit at 6 on G4 and P3, so neither leads here.
 
 ### 2. Fights that bite, read and land
 
-Lifts A3 5 → 7, A5 6 → 7, A2 5 → 6, M7 5 → 6.
+Lifts A3 5 → 7, M7 5 → 7, A5 6 → 7, A2 5 → 6.
 
 **Build:**
 
@@ -181,9 +182,16 @@ saddle.
 - **Seen above the grass.** Grass still hides wolves until they commit.
   Then the stems part and head and shoulders show for at least half a
   second before the bite. A blow from off screen gets a mark at that
-  edge.
-- **Timing pays.** A well-timed dodge or guard opens the foe for a
-  counter, and a lance held at the right distance stops a charge.
+  edge, for the next foe to strike and no other.
+- **You can see when to press.** As a blow comes that can be turned, a
+  ring on that foe goes from red to blue and the Guard button lights. A
+  guard or dodge in that moment opens him, and the next press is a
+  counter with its own cut. A foe nearly down takes a finishing blow. It
+  works on foot with sabre and spear from the first fight, not from a
+  later level. A blow that can't be turned stays red: get clear. The
+  first foe to teach it stands alone and waits until you have done it.
+- **The lance has its own timing.** Held at the right distance, it stops
+  a charge.
 - **A flask is a choice.** It gives back about a third of your health,
   not all of it, with a short wait before the next.
 - **Weight on foot.** He plants the outside boot on a sharp turn, brakes
@@ -195,6 +203,9 @@ saddle.
 - Against the same pair at your level, compare three runs that only
   press Strike with three that time it. Timed play costs at least a
   quarter less health.
+- Over ten fights with mixed families, the ring goes blue before every
+  blow a guard can turn and before no other. A first-time player lands a
+  counter within the first three fights.
 - A level-3 rider who stands in a level-10 foe's blows falls.
 - Step through a mounted pass on each side. Every hit shows blade on
   body, and a clean miss hurts nobody.
@@ -208,10 +219,16 @@ saddle.
 target twelve frames into the cut" and through it nineteen later, then a
 stagger and a fallen body (`docs/media/clips/maul-quake.mp4` in its
 repo); and on A2 (7), a run that "has weight and changes with slope".
-*Driftwood R3*, best on A5 (8) and level best on M7 (7): wind-ups read
+*Nine Dragon R3*, best on M7 (8): "a ring that turns blue when to press,
+off-screen arrows, then Counter, Throw and Finish", and on a phone "the
+parry button lights with the cue" (`docs/media/clips/phone-wide.mp4` in
+its repo). Two of its faults to avoid: three warning arrows piling up
+behind you, and a parry lesson given in the middle of a fight.
+*Driftwood R3*, level best on A5 (8) and at 7 on M7: wind-ups read
 before the ground mark does, and timed play "did twice the damage of
-mashing". *Pine Hollow R3* (A5, 7) warns against letting the painted
-mark speak before the body.
+mashing". *Cratefall R4*, level best on A5 (8): even its smallest foes
+"flash, get thrown, fold their legs and break apart". *Pine Hollow R3*
+(A5, 7) warns against letting the painted mark speak before the body.
 
 ### 3. A quiet screen that speaks once
 
@@ -225,13 +242,17 @@ Lifts U6 5 → 7, U3 5 → 6, U5 6 → 7, U9 6 → 7, U11 6 → 7.
   horse moves off the rider.
 - **One place for news.** Loot, places, levels and new skills wait their
   turn in one slot at the edge, 2.5 s each. Speech has one line, low
-  down. While a foe is after you, lessons and chapter news wait.
+  down. When a quest starts, the giver's line, its title and the new
+  step come one after another, never together. While a foe is after you,
+  lessons and chapter news wait.
 - **An alarm takes the tracker.** When the flock is attacked, a horn
   sounds, a lamb breaks from the flock, and the clock and the count take
   the quest's line until it ends, won or lost. Then the quest comes
   back.
 - **A step you can act on.** The line names a person or a place you can
-  ride to, never "Here", and the journal says the same.
+  ride to, never "Here", and the journal says the same. In a fight it
+  shrinks to the step and the distance but stays. The journal counts the
+  chapters done and says what level the next one is meant for.
 - **A minimap that stays.** It is there in a fight, in the saddle and on
   every layout, and shows foes, people, the exit and a hollow mark for a
   place nearby you have not found.
@@ -246,16 +267,23 @@ Lifts U6 5 → 7, U3 5 → 6, U5 6 → 7, U9 6 → 7, U11 6 → 7.
 - In a flock attack, set off loot, speech and a new skill together,
   upright, sideways and on a desk. No two boxes overlap and nothing but
   prompts and hit numbers crosses the middle.
+- In any other fight the step and its distance can still be read, and the
+  journal shows the chapter count and the next one's level.
 - Win one attack and let one run out. The tracker shows the clock, then
   the result, then the old step.
 - The minimap is on screen on foot, mounted, in a fight and underground,
   on all three layouts.
 - Open and close three panels: no lesson comes back.
 
-**Source:** *Mossgate R3*, the only zone at 7 on U3: at rest "only the
+**Source:** *Mossgate R3*, level best on U3 (7): at rest "only the
 book, tracker, minimap and thumbs", health comes up in combat and an
 event can take the next-step slot (`docs/media/hud/exploring-p.jpg` in
-its repo). *Pine Hollow R3*, level best on U6 (7): people, enemies, a
+its repo). *Nine Dragon R3*, the other 7 on U3, "fades to almost
+nothing when you walk", but a speaker's line, a story title and the new
+tracker fill its middle for three seconds when a story starts: hence
+one after another. *Cratefall R4*, best on U9 (8): "in a fight the chip
+still gives the step and the distance", and its log "says what level it
+waits for". *Pine Hollow R3*, level best on U6 (7): people, enemies, a
 facing wedge and a guide line, and a different view underground; its own
 U3 (5) shows what happens when loot, chat and speech speak together.
 *Driftwood R3*, level best on U5 (8), for the desktop bar and the foe's
@@ -300,14 +328,14 @@ Lifts M2 5 → 7, M4 6 → 7, M5 6 → 7, M6 6 → 7, U10 4 → 6.
 - One reply sets a pin on the right spot and clears one call. The log
   still holds the line after a reload.
 
-**Source:** *Brasscap R3*, best on M5 (8): "money with somewhere to go",
-with an early goal and late treats, exact balances, and on U10 (7) a
-badge that "counts only lines meant for you". *Pine Hollow R3*, M2 (7),
-M5 (7) and M6 (7): levels 1 to 4 in 22 minutes, names coloured by level,
-and an early purchase that raised health at once. Its chat (U10, 5)
-opens itself in a fight, which is the thing to avoid. Brasscap's own M2
-note, 800 XP from a hand-in against 150 from fights, is why the kills'
-share is a check.
+**Source:** *Brasscap R3*, level best on M5 (8): "money with somewhere
+to go", with an early goal and late treats, exact balances, and on U10
+(7) a badge that "counts only lines meant for you". *Pine Hollow R3*, M2
+(7), M5 (7) and M6 (7): levels 1 to 4 in 22 minutes, names coloured by
+level, and an early purchase that raised health at once. Its chat (U10,
+5) opens itself in a fight, which is the thing to avoid. Brasscap's own
+M2 note, 800 XP from a hand-in against 150 from fights, is why the
+kills' share is a check.
 
 ### 5. A camp that works, and hands that give you the reins
 
@@ -330,6 +358,10 @@ Lifts A6 6 → 7, A7 5 → 6, M1 6 → 7, W1 6 → 7.
   kettle, playing the dombra. Hands touch the thing they work on. They
   turn to speak, then go back to it. Someone is always at the trading
   stall by day.
+- **The camp notices a fight.** When wolves come at the flock, people
+  drop what they hold: some take cover, one runs to help, the rest turn
+  to watch. Then they go back to work, and two of them have a line about
+  how you did, won or lost.
 - **Two riders with errands.** Named, with a level each, they pass
   between pasture and camp. One brings strays home. The other rides to
   the horn, fights beside you and leaves. What they say comes from what
@@ -340,6 +372,9 @@ Lifts A6 6 → 7, A7 5 → 6, M1 6 → 7, W1 6 → 7.
 - Watch the camp for 90 s without touching anything, by day and at dusk.
   Three people do visible work, one walks to another post, and no two
   stand in the same pose.
+- Start a flock attack and stand still. Everyone in sight of it reacts
+  within 3 s and is back at work within 30 s of its end. Win one and lose
+  one: the lines differ.
 - In silent close shots with the names hidden, a player who has met the
   four names all four.
 - From a fresh start the twelfth sheep shuts the gate, and the cheer and
@@ -351,8 +386,11 @@ Lifts A6 6 → 7, A7 5 → 6, M1 6 → 7, W1 6 → 7.
 a shadow" whose faces hold in close shots; and on A7 (7) and W1 (8),
 story talk that is acted and a first hand-in inside five minutes.
 *Brasscap R3*, level best on A7 and M1 (7): people who "lean, work,
-hammer" and named drifters on the roads. *Pine Hollow R3*, M1 (7): named
-hunters who ride to the horn and are already fighting when you arrive.
+hammer" and named drifters on the roads. *Nine Dragon R3*, level best on
+both too: people "duck when a fight starts, and talk about what you did"
+(`docs/media/clips/the-jian.mp4` in its repo). *Pine Hollow R3*, M1 (7):
+named hunters who ride to the horn and are already fighting when you
+arrive.
 
 ## Projected scores
 
@@ -362,21 +400,22 @@ After the fix-first list and all five borrows. Rows not named hold.
 |-------------|-----:|------:|--------------------------------------|
 | G Graphics  | 6.33 |  6.83 | G2, G6 6 → 7; G4 5 → 6               |
 | W World     | 7.17 |  7.25 | W1 6 → 7                             |
-| M MMO       | 6.25 |  6.92 | M2 5 → 7; M7 5 → 6;                  |
+| M MMO       | 6.25 |  7.00 | M2, M7 5 → 7;                        |
 |             |      |       | M1, M4, M5, M6, M9 6 → 7             |
 | A Animation | 6.00 |  6.75 | A3 5 → 7; A2, A7 5 → 6;              |
 |             |      |       | A5, A6 6 → 7                         |
 | U UI        | 6.00 |  6.80 | U6 5 → 7; U3 5 → 6; U10 4 → 6;       |
 |             |      |       | U5, U9, U11 6 → 7                    |
 | P Polish    | 5.83 |  6.67 | P1, P2, P5 6 → 7; P3, P4 5 → 6       |
-| **Overall** | 6.26 |  6.87 |                                      |
+| **Overall** | 6.26 |  6.88 |                                      |
 
 - **From the fix-first list alone:** P4 and P5 (1 to 6, 9), M9 (12) and
   part of G4, U6, U9, W1, M4 and M7.
 - **Held on purpose.** P4 and W10 stay at 6 because no zone has reached
-  7 on either. G4 and U3 stop at 6: one zone each has 7. M7 stops at 6,
-  since 7 is the best anywhere and the new difficulty needs a person to
-  tune it. A2 and A7 gain one point, not two. P7 stays at 7 until a
+  7 on either. G4 and U3 stop at 6: one zone has 7 on G4 and two on U3.
+  M7 stops at 7, one under the best: fixes 10 and 11 and borrow 2 answer
+  each gap the review names, but a person must still tune the
+  difficulty. A2 and A7 gain one point, not two. P7 stays at 7 until a
   reviewer sees the unbroken run.
 - U4 and P6 stay unscored until the game is played on a real phone.
 
@@ -444,7 +483,8 @@ review bears that out (M1, M2, M5 and M6 at 7).
 
 **Projection.** Opus had 7.05 and Codex 7.06. Both took A2, A7, G4 and
 M7 from 5 to 7, the best any zone has on each, and Codex took P4 to 7,
-which no zone has reached. Recomputed, it is 6.87.
+which no zone has reached. Recomputed, it was 6.87. The renewal takes M7
+from 6 to 7, now that one zone has 8 and borrow 2 has its cue: 6.88.
 
 ```json
 {"room": "Nalati", "slug": "nalati", "author": "merged",
@@ -465,17 +505,17 @@ which no zone has reached. Recomputed, it is 6.87.
               "criteria": ["P1", "P2", "P3", "G2", "G4", "G6"],
               "source": "Driftwood R3, Brasscap R3"},
              {"title": "Fights that bite, read and land",
-              "criteria": ["A3", "A5", "A2", "M7"],
-              "source": "Brasscap R3, Driftwood R3"},
+              "criteria": ["A3", "M7", "A5", "A2"],
+              "source": "Brasscap R3, Nine Dragon R3, Driftwood R3, Cratefall R4"},
              {"title": "A quiet screen that speaks once",
               "criteria": ["U6", "U3", "U5", "U9", "U11"],
-              "source": "Mossgate R3, Pine Hollow R3, Driftwood R3"},
+              "source": "Mossgate R3, Nine Dragon R3, Cratefall R4, Pine Hollow R3, Driftwood R3"},
              {"title": "Levels you can read and a purse worth filling",
               "criteria": ["M2", "M4", "M5", "M6", "U10"],
               "source": "Brasscap R3, Pine Hollow R3"},
              {"title": "A camp that works, and hands that give you the reins",
               "criteria": ["A6", "A7", "M1", "W1"],
-              "source": "Driftwood R3, Brasscap R3, Pine Hollow R3"}],
- "projected": {"G": 6.83, "W": 7.25, "M": 6.92, "A": 6.75, "U": 6.8,
+              "source": "Driftwood R3, Brasscap R3, Nine Dragon R3, Pine Hollow R3"}],
+ "projected": {"G": 6.83, "W": 7.25, "M": 7.0, "A": 6.75, "U": 6.8,
                "P": 6.67}}
 ```

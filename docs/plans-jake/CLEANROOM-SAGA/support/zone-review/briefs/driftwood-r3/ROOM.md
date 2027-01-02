@@ -1,8 +1,7 @@
 # Round 3: Driftwood Isle
 
-Score 7.56 (evidence in `docs/REVIEW-R3.md`). Aim: the rows below 8,
-polish (6.50) and UI (7.30) first. Keep the look, tide, Dry Deep, story
-and cast.
+Score 7.56 (evidence in `docs/REVIEW-R3.md`). Aim: rows below 8,
+polish and UI first. Keep the look, tide, Dry Deep, story and cast.
 
 ## Fix first (confirm each is still broken)
 
@@ -28,24 +27,23 @@ and cast.
 
 Phone: no place over 683,000 triangles; thumb buttons never move.
 
-1. **Every fight stays in the picture.** A camera arm that shortens
-   before walls, a lens per boss, two attackers at most, forty loose
-   props that tumble. Done: Kit visible in 97% of frames across nine
-   fights, every hit warned 0.5 s ahead.
-2. **A mark you can walk to.** Always the next reachable step, tide
-   included; painted shells, buoys and bubbles; a side-view minimap on
-   climbs. Done: a bot following only the mark finishes 13 quests.
+1. **Every fight stays in the picture.** Camera shortens before
+   walls; a lens per boss, two attackers maximum, forty tumbling props.
+   The next striker's ring turns blue for a perfect roll. Done: nine
+   fights, Kit visible in 97% of frames, hits warned 0.5 s ahead.
+2. **A mark you can walk to.** The next reachable step, tide included;
+   painted shells, buoys, bubbles; side-view climb minimap. Tapping the
+   line shows the way for 4 s. Done: a mark-only bot finishes 13 quests.
 3. **One line at a time.** Boss rule, happening, race or quest share one
    slot; one 2.5 s toast; quiet at rest; typed desktop chat. Done: 12
    moments, three layouts, nothing overlaps.
-4. **The Bilge Cup.** A dock pit by the Keel: five waves, rising water,
-   levels 6, 12, 20, medals. Three daily jobs with rules. 10,000 dollars
-   of visible wants: outfits, boat looks, camp. Done: 5,700 buys about
-   half.
-5. **The port at work.** Net mender to porter to crane, a lamplighter at
-   dusk, raid reactions, sixteen sailors, twelve rumours without pins.
-   Done: three jobs seen any daytime minute; a story-only run ends
-   with six finds.
+4. **The Bilge Cup.** Dock pit by the Keel: five waves, rising water,
+   levels 6, 12, 20, medals. Three daily jobs with rules. $10,000 of
+   visible wants: outfits, boat looks, camp. Done: $5,700 buys about half.
+5. **The port at work.** Net mender to porter to crane, dusk
+   lamplighter, raid reactions, sixteen sailors, twelve pinless rumours,
+   six leading to owners elsewhere; per-isle counts. Done: three jobs
+   visible any daytime minute; a story-only run finds six.
 
 ## Not this round
 
@@ -53,5 +51,5 @@ Slope footwork, bare close-up ground, empty seabed, sound mix.
 
 ## Projected
 
-Graphics 8.33, world 8.08, MMO 7.92, animation 8.00, UI 7.80, polish
-7.50. Overall 7.94.
+Graphics 8.33, world 8.17, MMO 7.92, animation 8.00, UI 7.90, polish
+7.50. Overall 7.97.

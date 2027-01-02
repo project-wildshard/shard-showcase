@@ -2,12 +2,13 @@
 
 > Written by: Claude (Opus 5.6, merger), 2026-12-26. Drafts by Claude
 > (Opus 5.6) and Codex (GPT 6.3 Astra), each blind.
+> Renewed 2027-01-01 against Nine Dragon R3 and Cratefall R4.
 
 - **Room:** Mossgate Hollow. **Round:** 3, a refresh against today's
   catalogue. It replaces the room's current brief.
 - **Review:** the merged round-3 review, made at
-  `ae09faebbeda30cb0ea820b91f81305dc0e18909`. Overall **6.94**, sixth of
-  the eight rooms with a current review. Two criteria are unscored
+  `ae09faebbeda30cb0ea820b91f81305dc0e18909`. Overall **6.94**, joint
+  sixth of the nine rooms with a current review. Two criteria are unscored
   (phone touch and phone frame rate).
 
 | Category                | Score | Criteria under 7       |
@@ -116,10 +117,16 @@ is gone since the review; what is left of it is in borrow 2.
   layout. No immortal hero, raised health, moved foes, jumps ahead or
   rebuilt save. A walking player may do it, with only the stick and
   buttons a person has. On the way, die once just after earning quest
-  credit, and close the game once with a hand-in waiting: credit, fires,
-  gear and the reward all come back, and the reward pays once. If it
-  stops anywhere, fix that and start again from the note. Then do it
-  once more on desktop.
+  credit: the credit stays. If it stops anywhere, fix that and start
+  again from the note. Then do it once more on desktop.
+- **Close the game at the worst moments.** Six times on the way, shut it
+  and press Continue: with a hand-in waiting, in the middle of a pack
+  fight, in the Sleeper King's fight, just after dying to him, halfway
+  up the stone giant, and in the talk before Old Hush. Each time the
+  hero wakes by the nearest burning fire, a short walk from the same
+  fight or talk, with level, experience, gear, fires and chapter step
+  kept. A reward pays once, and no boss or giant's floor already beaten
+  has to be fought again.
 - **A line for each chapter:** time, level in, level out, deaths, share
   of experience won by fighting. Put right any chapter that takes more
   than three deaths, stalls for over two minutes, or starts with the
@@ -143,7 +150,9 @@ is gone since the review; what is left of it is in borrow 2.
   turns yellow with a spark, and one short line says who has work.
 
 **Check:** both runs reach the end card and Keep playing with no page
-error, no fall through the land and no forced rescue. The table shows
+error, no fall through the land and no forced rescue. Six of six
+reopenings are back at the same fight or talk within a minute, with
+nothing lost and nothing paid twice. The table shows
 half the experience from foes and nobody a level short. At phone size,
 names at −5, −2, 0, +2 and +5 levels read as five colours, on pale
 ground and on green. Fennick's mark is grey at level 6 and yellow at 7
@@ -155,10 +164,17 @@ and no teleports, with one death", Continue restored a pending hand-in,
 and the end card led into free play
 (`cleanroom-pine-hollow-r3/REVIEW.md`, P7, `story3.log`, `resume.json`).
 Its M2 (7): two bots kept pace on the story alone "with no grinding".
+Nine Dragon R3 (P5, 8, the only 8) gives the reopenings: reloads in a
+roof fight, in a boss fight, after a death there and on a moving sledge
+"each came back to the same fight or prompt with XP kept"
+(`cleanroom-nine-dragon-r3/REVIEW.md`, P5). Its one slip, a reload in the
+talk before a boss that brought two beaten foes back, is why that moment
+is on the list.
 Brasscap R3 (M2, 7) puts the band on every place card and colours names
 by the gap. Both are weak where this goes further: Brasscap's first
 hand-in paid 800 XP against 150 from fights, and neither was seen
-turning a grey giver yellow.
+turning a grey giver yellow. Cratefall R4 (M2, 7) shows why the grey
+mark matters: "a grey job became a reason to level".
 
 ### 2. A lens that keeps the fight in view
 
@@ -176,6 +192,17 @@ turning a grey giver yellow.
   on the edge, on its own side, at least 0.6 seconds before the blow. It
   holds through the windup and keeps clear of the right thumb. It works
   on slopes and with helpers round the Cold Hearth.
+- **A mark that says what to do.** The red "!" over the next striker says
+  when, not how. Put one short word in its place, with the picture from
+  the button that answers it: *Roll* for a pounce or a slam, *Step
+  aside* for a charge, *Break it* (a held heavy) for a raised blade. A
+  thread of ember runs round the word and flares at the moment to press,
+  and that button glows with it. Answer in time and the word turns to
+  *Now* for as long as the foe stands open. Only one foe wears a word at
+  a time. It sits beside his head, never over his weapon or the hero.
+  Once you've answered a move five times the word goes and the ember
+  stays. Gate elites and the deep bosses say their rule in one line of
+  eight words or fewer, the first time each big move comes.
 - **Never inside the stone.** By a wall the view slides to the open side
   or lifts over before it comes closer, and returns without a jolt.
   Whatever still stands between you and the hero thins out in one clean
@@ -197,7 +224,10 @@ turning a grey giver yellow.
 portrait, landscape and desktop. The hero's whole body is in frame for
 95% of fight time and the striking foe for 90%; no wall covers half the
 picture for over half a second. Turn away from ten attacks in each phone
-layout: ten of ten warn in time to roll. Every scripted shot, begun from
+layout: ten of ten warn in time to roll. In all 24 films no two words
+show at once and none covers a weapon. For every kind of foe, pressing
+the named button as the ember flares escapes or opens him nine times in
+ten. Every scripted shot, begun from
 two opposite sides in all three layouts, shows its subject clear for its
 whole line. Push at 100 bank spots for two seconds each: the hero moves
 on, slides or stops, and never runs in place.
@@ -207,11 +237,16 @@ Wild, where nothing you walk on snags and "the camera pulls in rather
 than clipping through" (`CATALOGUE.md`, P4). For the shots, Driftwood R3
 (G4, 7, the only 7): cutscenes "frame faces and hands well, and the
 ending is composed shot by shot" (its
-`docs/media/features/story-the-supper-p.jpg`). For the warning, Brasscap
-R3 (M7, 7): a star at the muzzle, a ring on the floor and "a red wedge
-for a shot from behind". Driftwood (M7, 7) adds off-screen arrows and
-two attackers at most (`fair-difficulty.json`). Both have boss cameras
-that lose the fight; don't copy those.
+`docs/media/features/story-the-supper-p.jpg`). For the mark, Nine Dragon
+R3 (M7, 8, the only 8): "a ring that turns blue when to press,
+off-screen arrows", then the follow-up is named, and "bosses teach in
+short sentences". Its sign and the matching button light together (its
+`docs/media/combat/cleaver-p.jpg`). Its faults set the limits here:
+three warnings can pile up behind you, a high camera hides some tells,
+and its signs lie over weapons on a phone. For the warning from outside,
+Brasscap R3 (M7, 7): "a red wedge for a shot from behind". Driftwood
+(M7, 7) has two attackers at most (`fair-difficulty.json`). All three
+have cameras that lose the fight; don't copy those.
 
 ### 3. Painted all the way round
 
@@ -366,8 +401,11 @@ Build guards against.
 
 - **P4 and W10 stop at 6,** the best any zone has. The fall and the
   snags go, but a first pass at the lens won't be perfect.
-- **P5 at 7** needs fix 1 and a whole run with no fall, on top of the
-  rescue work already in.
+- **P5 at 7** needs fix 1, a whole run with no fall and the six
+  reopenings, on top of the rescue work already in.
+- **M7 stays at 7,** though the best room has 8: a named answer helps
+  only once the packs and the lens are right, and Old Hush is still long
+  for a hero with poor gear.
 - **P7 at 7** is one honest run. With both runs finished it could be 8,
   as in the source, and P would then reach 7.00.
 - The other rows hold. U4 and P6 stay unknown until a real phone.
@@ -444,10 +482,10 @@ Here P7 stops at 7 and P4 at 6, so P is 6.83 and the overall 7.19.
  "borrows": [
   {"title": "The long climb, earned from first flame to last",
    "criteria": ["P7", "M2", "P5"],
-   "source": "Pine Hollow R3, with Brasscap R3"},
+   "source": "Pine Hollow R3, with Nine Dragon R3, Brasscap R3 and Cratefall R4"},
   {"title": "A lens that keeps the fight in view",
    "criteria": ["G4", "M7", "P4"],
-   "source": "outside (Breath of the Wild), with Driftwood R3 and Brasscap R3"},
+   "source": "outside (Breath of the Wild), with Nine Dragon R3, Driftwood R3 and Brasscap R3"},
   {"title": "Painted all the way round",
    "criteria": ["P3"],
    "source": "Driftwood R3, with Signal Dunes R2"},

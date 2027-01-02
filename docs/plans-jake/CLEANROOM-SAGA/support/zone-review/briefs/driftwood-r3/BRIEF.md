@@ -3,6 +3,8 @@
 > Written by: Claude (Opus 5.6, merger), 2026-12-26. Drafts by Claude
 > (Opus 5.6) and Codex (GPT 6.3 Astra), each blind.
 
+Renewed 2027-01-01 against Nine Dragon R3 and Cratefall R4.
+
 - **Room:** Driftwood Isle (`driftwood`), round 3, refreshed. This
   replaces the room's earlier round-3 brief.
 - **Review:** `cleanroom-driftwood-r3/REVIEW.md`, at
@@ -151,6 +153,11 @@ good everywhere, and makes the places you fight in answer back.
   counted as one, and on the Grinning Gull the opening blows come one
   after another, so one dodge answers one warning. Kit's turn-to-face
   never picks a foe behind a wall or behind a nearer foe.
+- **The moment to roll is shown.** A thin ring closes on the foe whose
+  blow lands next and turns blue for as long as a roll would be perfect;
+  the roll button lights with it, in its place. With several blows on
+  the way only the next to land has the ring, and only one arc at the
+  edge is bright. A setting turns the ring off.
 - **Bodies keep apart.** No foe stands inside Kit at arm's length.
 - **Things that move when hit.** Forty loose things over eight fighting
   places (barrels, crates, buckets, pots, Rustjaw's cargo) tumble, float
@@ -161,6 +168,8 @@ good everywhere, and makes the places you fight in answer back.
 shapes. Kit is in view in at least 97 of 100 frames, and no frame is
 filled by a belly or a wall. Every hit Kit takes had its wind-up on
 screen, or an arrow at the edge, for at least 0.5 s before it landed.
+Roll on the blue twenty times, against a crab, a cutthroat and Rustjaw:
+at least eighteen are perfect, and two rings are never lit at once.
 One full turn of the camera at the camp awning, the wreck's rail, the
 Gull's mast and the Throne never shows the inside of anything. Hit any
 of the forty things and it moves.
@@ -168,14 +177,17 @@ of the forty things and it moves.
 **Source.** The outside bar for P4, where no zone passes 6: a spring arm
 that never ends up inside rock, then props and bodies that react, after
 Breath of the Wild (catalogue, P4). Two attackers at most, telegraphs
-and off-screen warnings are from the same page's combat bar. The newest
+and off-screen warnings are from the same page's combat bar. The ring
+that "turns blue when to press", and the button that lights with it, are
+Nine Dragon R3's, the only zone at 8 on M7. Its fault is turned round:
+three warning arrows can pile up behind the player. The other newest
 rooms show the need, not the answer: in Brasscap R3 a boss's "underside
 filled the whole frame" (P4 6), and Pine Hollow R3's camera "pushes into
 porch walls" (P4 6).
 
 ### 2. A mark you can walk to
 
-**Lifts:** W10 5 → 7, U9 6 → 7; helps W1, W7, M8, U6.
+**Lifts:** W10 5 → 7, U9 6 → 8; helps W1, W7, M8, U6.
 
 **Build.** Fixes 2 to 4 repair the worst places. This replaces the
 straight line that made them.
@@ -188,6 +200,13 @@ straight line that made them.
   clearly gone another way for 8 s. It never goes back and forth.
 - **The line sharpens as he nears:** a place, then a landing, then a
   person by name, always with metres that agree with the mark.
+- **Ask, and the way is shown.** A tap on the line (one key on a desk)
+  turns the view to the next leg and lays up to six marks along it for
+  4 s: shells on land, foam on the water, bubbles below it. They follow
+  the way Kit will really go, round walls and up stairs. At rest nothing
+  trails him.
+- **The log says how far along he is:** which of the thirteen main quests
+  this is, and the level the next one asks for if he is under it.
 - **A landmark at every way out.** From the gates and jetties of each
   home town, one tall thing on the way to the goal is in clear view: the
   lighthouse, a Crown Stone, Emberpeak, the great root.
@@ -207,14 +226,21 @@ thirteen main quests, at high water and at low. It reaches each goal in
 at most one and a half times the shortest way, and never makes less than
 1 m of progress in 5 s while walking. With the tracker hidden, the
 signs alone lead up the lookout stair, the lighthouse stair and a riser.
-Miss a race ring and find it again without opening the big map.
+Miss a race ring and find it again without opening the big map. Ask for
+the way at twenty places, the camp, the Port and both stairs among them:
+no mark lies inside something solid, and walking the marks gets there.
 
 **Source.** The outside bar for W10, where no zone passes 6: Wind
 Waker's landmark always in view and no snag on a waymarked route. The
 short line that sharpens from a place to a person is Pine Hollow R3 (U9
 7), and the small map that becomes a cut-away side view inside a tall
-place is its U6 (7). Its line, and Brasscap R3's, still run into walls
-(W10 6 in both), so only the wording and the side view are taken.
+place is its U6 (7). The way shown on request is Cratefall R4, the only
+zone at 8 on U9: one press turns the camera and stamps up to six marks
+for four seconds (`docs/media/hud/README.md`, "Route"), and 16 legs in a
+row never met a wall. Its log counts the main story and names the level
+it waits for. Pine Hollow's line, and Brasscap R3's, still run into
+walls (W10 6 in both), so only the wording and the side view are taken
+from there.
 
 ### 3. One line at a time
 
@@ -252,13 +278,14 @@ the crosshair. After 6 s at rest an upright screen shows at most four
 things besides the thumb buttons. In 15 minutes of play two toasts are
 never seen together and no hint comes twice.
 
-**Source.** Mossgate R3, the only zone at 7 on U3: at rest only book,
-tracker, map and thumbs, health only in a fight, and an event takes over
-the next-step slot (its `docs/media/hud/exploring-p.jpg`). Its faults
-are left behind: four large buttons with no threat near and loot lines
-three deep. The line that "becomes the rule of the fight" is Brasscap R3
-(U9 7). The single 2.5 s toast is the outside HUD bar. Pine Hollow R3 is
-the warning: chat that opens over the controls (U10 5).
+**Source.** Mossgate R3, one of two zones at 7 on U3 (the other is Nine
+Dragon R3, where notices still stack as a story starts): at rest only
+book, tracker, map and thumbs, health only in a fight, and an event
+takes over the next-step slot (its `docs/media/hud/exploring-p.jpg`).
+Its faults are left behind: four large buttons with no threat near and
+loot lines three deep. The line that "becomes the rule of the fight" is
+Brasscap R3 (U9 7). The single 2.5 s toast is the outside HUD bar. Pine
+Hollow R3 is the warning: chat that opens over the controls (U10 5).
 
 ### 4. The Bilge Cup, and a purse worth filling
 
@@ -305,7 +332,7 @@ little more than half of them.
 
 **Source.** Brasscap R3 on both halves: W6 8 (a gallery with medals and
 a three-wave raid with a clock and a shouted warning for each wave) and
-M5 8, the only zone there (hats that show, a $700 tune of your own, a
+M5 8, level with Cratefall R4 (hats that show, a $700 tune of your own, a
 list of wants for you and the town), with three jobs of the day and a
 railway car done up in five steps (M3 8). Its faults are turned round:
 its raid sends level 10 men at a level 20 player, and $7,000 is left at
@@ -316,7 +343,7 @@ rule.
 
 ### 5. The port at work, and talk that is true
 
-**Lifts:** M1 7 → 8, A7 7 → 8; helps W8, W7, M3, W11.
+**Lifts:** M1 7 → 8, A7 7 → 8, W8 7 → 8; helps W7, M3, W11.
 
 **Build.** The people are the best thing here to look at. They already
 have short work rounds; both reviewers stood in the port and never saw
@@ -346,6 +373,14 @@ somewhere.
   landmark and a sign, never a pin: a glint under a stone thumb when the
   sands are bare. The log keeps them as they were said. What they lead
   to is something to see and keep, not coins.
+- **One find opens the next.** Six of the twelve end in a thing with a
+  name on it: a locket, a carved oar, half a chart. Its owner lives on
+  another isle or in the Dry Deep, knows it at once, tells its story in
+  a line or two, and gives something Kit will use or the way to another
+  find. Two of these chains run three finds long.
+- **Each isle keeps its own count.** The Finds page lists what is left by
+  place, and says of each only how it is reached: up high, under water,
+  or when the sands are bare.
 - **The story walks past some.** Eight of the finds that exist lie
   within 25 m of the main way and in plain sight of it. A vista takes
   the camera for 4 s, sweeps a view with nothing in front of it, and a
@@ -357,17 +392,23 @@ goes from hand to hand. Noon, dusk, a raid and the day after the supper
 give four different pictures with chat hidden. Trade with a worker in
 the middle of a round: nothing is dropped and it goes on. No sailor's
 line comes twice in 30 minutes. A test player who does only the story
-ends with at least 6 finds, not 0.
+ends with at least 6 finds, not 0. Follow one chain from a rumour to its
+third find with no pin on the map. Every isle with a find left shows its
+count and how to reach it.
 
 **Source.** Brasscap R3: people who sweep, dance, hammer and talk as you
 pass, passengers who carry luggage, and a town that changes with the
 story (M1 7, A7 7; its `docs/media/features/town-held-p.jpg` and
 `town-home-p.jpg`). Pine Hollow R3: named hunters who are already
 fighting when you arrive (M1 7), and townsfolk's rumours that the
-journal keeps and that prove true (W8 7). Their faults are turned round:
+journal keeps and that prove true (W8 7). Nine Dragon R3, the only zone
+at 8 on W8: every district has its own count, a resident's photograph
+turned over pays and points at another door, and a ring on a pigeon
+names a man five districts up. Its count "gives no hint of where or how
+high to look", so this one does. Their faults are turned round:
 Brasscap's hotel guests sit through a raid and nobody mentions a lost
 one, its vendors wander off, and Pine Hollow pins a cache on the map as
-you near it. No zone passes 7 on these rows, so the amounts here are
+you near it. No zone passes 7 on M1 or A7, so the amounts here are
 higher than either source's.
 
 ## Projected scores
@@ -377,26 +418,28 @@ If the ten fixes and five borrows land and pass their checks:
 | Category      |  Now | Then | What changes                          |
 |---------------|-----:|-----:|---------------------------------------|
 | P: Polished   | 6.50 | 7.50 | P5 4 → 7, P4 6 → 7, P2 and P7 7 → 8   |
-| U: UI and HUD | 7.30 | 7.80 | U3, U9 6 → 7; U2, U10, U11 7 → 8      |
+| U: UI and HUD | 7.30 | 7.90 | U9 6 → 8, U3 6 → 7; U2, U10, U11 to 8 |
 | M: Fun MMO    | 7.67 | 7.92 | M1, M5 and M7 7 → 8                   |
-| W: World      | 7.83 | 8.08 | W10 5 → 7, W6 7 → 8                   |
+| W: World      | 7.83 | 8.17 | W10 5 → 7, W6 and W8 7 → 8            |
 | A: Animated   | 7.88 | 8.00 | A7 7 → 8                              |
 | G: Graphics   | 8.17 | 8.33 | G4 7 → 8                              |
-| **Overall**   | 7.56 | 7.94 | every category at 7.5 or more         |
+| **Overall**   | 7.56 | 7.97 | every category at 7.5 or more         |
 
 - **P5 rests on a real iPhone.** Without that proof it stays at 4, P is
-  7.00 and the whole is 7.86.
+  7.00 and the whole is 7.89.
 - **P7 at 8** has a precedent: one unbroken run from level 1, a death on
   the way and a restored hand-in earned Pine Hollow R3 its 8.
-- **M1, A7, M7 and G4 at 8 are the bold ones.** No zone has reached 8 on
-  any of them. If all four stay at 7 the whole is 7.86.
-- U3, U9, P4 and W10 are held at 7, the most any zone has reached or
-  more. M2, U6 and W8 are helped but held at 7. P6 and U4 stay `?`.
+- **M1, A7 and G4 at 8 are the bold ones.** No zone has reached 8 on any
+  of them. If all three stay at 7 the whole is 7.91.
+- **M7, U9 and W8 at 8** have one precedent each: Nine Dragon R3 on M7
+  and W8, Cratefall R4 on U9.
+- U3, P4 and W10 are held at 7, the most any zone has reached or more.
+  M2 and U6 are helped but held at 7. P6 and U4 stay `?`.
 
 ### What takes the room past 8
 
 The five borrows stop just short. The first three rows below carry it to
-8.02, and all seven to 8.08.
+8.05, and all five to 8.08.
 
 1. **P4 to 8.** Nothing in reach clips: feet never hang off a cliff, the
    boat never catches on a shallow, house fronts are solid.
@@ -407,11 +450,7 @@ The five borrows stop just short. The first three rows below carry it to
    a stop has a brace in it. It is the hero, on screen the whole time.
 4. **U3 to 8.** The quiet screen holds through a crowded boss fight on a
    phone, not only on a beach.
-5. **U9 to 8.** A new player finishes the first four quests without once
-   opening the map.
-6. **W8 to 8.** Players solve the rumours from their words alone, and
-   what they find is worth showing someone.
-7. **M2 to 8.** A player who does every side job on the way is no more
+5. **M2 to 8.** A player who does every side job on the way is no more
    than one level over at the lighthouse lamp.
 
 A steady frame rate measured on a real iPhone would also turn P6 from
@@ -471,7 +510,8 @@ joint ones. The differences are in what goes inside them.
   zone has passed 6.
 - **2, the mark:** Opus's route that knows the tide, with Codex's
   painted signs and side view. Opus's guide bird is dropped: signs and
-  a true mark do that job for less. U9 at 7, not Codex's 8, and U6 held.
+  a true mark do that job for less. U9 was held at 7, not Codex's 8; the
+  renewal's way on request takes it to 8. U6 held.
 - **3, one line:** nearly the same in both. The boss's rule moved here
   from Opus's borrow 1, since it shares the slot. U3 at 7, not Codex's
   8: the best zone is at 7.
@@ -482,8 +522,8 @@ joint ones. The differences are in what goes inside them.
   sail and a lantern. M2 held at 7, not Opus's 8.
 - **5, the port:** Codex's bundle passed from hand to hand and view from
   the landing, with Opus's lamplighter, sailors and rumours (twelve, not
-  fourteen). W8 held at 7, not Opus's 8: the best zones with rumours are
-  at 7.
+  fourteen). W8 was held at 7, not Opus's 8; the renewal's chains and
+  counts take it to 8.
 
 ```json
 {"room": "Driftwood Isle", "slug": "driftwood", "author": "merged",
@@ -500,10 +540,10 @@ joint ones. The differences are in what goes inside them.
                "One whole run"],
  "borrows": [{"title": "Every fight stays in the picture",
               "criteria": ["P4", "G4", "M7"],
-              "source": "outside"},
+              "source": "outside, with Nine Dragon R3"},
              {"title": "A mark you can walk to",
               "criteria": ["W10", "U9"],
-              "source": "outside, with Pine Hollow R3"},
+              "source": "outside, with Pine Hollow R3 and Cratefall R4"},
              {"title": "One line at a time",
               "criteria": ["U3", "U10", "U11"],
               "source": "Mossgate R3, with Brasscap R3"},
@@ -511,8 +551,8 @@ joint ones. The differences are in what goes inside them.
               "criteria": ["W6", "M5"],
               "source": "Brasscap R3, with Cratefall R3"},
              {"title": "The port at work, and talk that is true",
-              "criteria": ["M1", "A7"],
-              "source": "Brasscap R3, with Pine Hollow R3"}],
- "projected": {"G": 8.33, "W": 8.08, "M": 7.92, "A": 8.0, "U": 7.8,
+              "criteria": ["M1", "A7", "W8"],
+              "source": "Brasscap R3, with Pine Hollow R3 and Nine Dragon R3"}],
+ "projected": {"G": 8.33, "W": 8.17, "M": 7.92, "A": 8.0, "U": 7.9,
                "P": 7.5}}
 ```

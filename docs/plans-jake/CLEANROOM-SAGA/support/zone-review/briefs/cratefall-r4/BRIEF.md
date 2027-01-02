@@ -2,6 +2,7 @@
 
 > Written by: Claude (Opus 5.6, merger). Drafts by Claude (Opus 5.6)
 > and Codex (GPT 6.3 Astra), each blind.
+> Renewed 2027-01-01 against Nine Dragon R3.
 
 - **Room:** Cratefall, clean room. **Slug:** `cratefall`.
 - **Date:** 2026-12-27.
@@ -88,9 +89,9 @@ Worst first. Each has the check that shows it is fixed.
 *Lifts:* P5 4 → 7 and W10 5 → 6 (both with fixes 1 and 2), P7 7 → 8,
 M12 7 → 8. It also helps M2, M6 and W5, with no change claimed.
 
-**Build.** Nobody has shown the story finished at normal XP. Clear its road,
-take out the grind, make every loss cost one step, then prove it with one long
-walk.
+**Build.** At normal XP the story has been finished only on an earlier build,
+by a bot that reads the game's own data. Clear its road, take out the grind,
+make every loss cost one step, then prove it with one long walk.
 
 - **A clean road.** Close the gaps between walls and fences where Rook
   wedges, the trophy wall's turn and the Climb Yard's rim first. No guide
@@ -103,25 +104,35 @@ walk.
   last bench you reached. Losing to the Titan in the story starts the next
   try at the phase you had reached, with Rook at full health and the Titan at
   that phase's starting health. The harder after-hours Titan still runs whole.
+- **A reload costs no more than a loss.** Closing the game in the middle of a
+  fight brings Rook back to that same fight, ready to start it, with XP, pack
+  and cleared rooms kept. With the Titan it is the phase he had reached.
 - **The proof.** A walker starts from an empty save and plays all thirteen
   jobs to the completion card with only what a player has: the stick, the
   buttons, the guide marks and the signal masts. No extra XP, skips,
-  invulnerability, or edited or restored save.
+  invulnerability, or edited or restored save. Four times in each walk it
+  closes the game in mid-fight and opens it again: in a camp, at a band gate,
+  with the Warden and with the Titan.
 
 *Done:* two such walks in a row reach the completion card. In both there are
 no falls out of the world, no place holds the walker for more than 10 seconds,
-and no gap between main jobs needs more than 10 minutes of camps. Each logs
-level and time at every job. Separately, a run from all six outpost masts to
-their band gates never reverses or pushes into stone, and a loss in the
-Titan's second phase and one in its third each restart in that phase.
+and no gap between main jobs needs more than 10 minutes of camps. All eight
+reloads come back to the fight they left, with no job, XP or item lost. Each
+walk logs level and time at every job. Separately, a run from all six outpost
+masts to their band gates never reverses or pushes into stone, and a loss in
+the Titan's second phase and one in its third each restart in that phase.
 
 **Source.** Pine Hollow R3, P7 (8) and P5 (7): a fresh walker went from level
 1 to the ending "with no forged save, no skips and no teleports"
 (`cleanroom-pine-hollow-r3/REVIEW.md`, P7). Driftwood R3, M2 (7): "the main
 path keeps pace", "with no grind". Brasscap R3, W10 (6): "a missed jump on the
-train is put right", the shape for a loss that costs one step. The snag test
-is the catalogue's outside bar for W10. The Titan retry comes from this room's
-own review (gap 4); no source review describes a phase restart.
+train is put right", the shape for a loss that costs one step. Nine Dragon R3,
+P5 (8), the best of any zone: reloads in a roof fight, in a boss fight and
+after a death there "each came back to the same fight or prompt with XP kept"
+(`cleanroom-nine-dragon-r3/REVIEW.md`, P5); here only reloads between rooms
+and during jobs were seen. The snag test is the catalogue's outside bar for
+W10. The Titan retry comes from this room's own review (gap 4); no source
+review describes a phase restart.
 
 ### 2. Every yard holds up when you turn round
 
@@ -205,16 +216,24 @@ messages pile up over it.
   and how many are done; all six stay in the log. An event or a boss takes
   that line while it lasts, then gives it back.
 - **One message at a time.** Streaks, loot and notices wait their turn in one
-  slot and never cover an enemy's name or health.
+  slot and never cover an enemy's name or health. The worst moment is when
+  something starts: a speaker's line, a new job's title and the work line
+  come one after another, never together.
 
 *Done:* capture walking, a camp fight, a supply drop during the Grand Tour, a
 gate elite and the Titan, upright and sideways, with a sword, a pike, a bow
-and a rifle, and with a kit and Overdrive ready. No picture has more than
-seven round buttons, one work line or one message, and no two pieces overlap.
+and a rifle, and with a kit and Overdrive ready. Take one picture a second for
+the first five seconds after each job, event and boss starts. No picture has
+more than seven round buttons, one work line or one message, and no two pieces
+overlap.
 
-**Source.** Mossgate R3, U3 (7), the only zone at 7: "an event can take over
-the next-step slot"; its phone fights use "five to six icon-only thumb
-buttons" (`cleanroom-mossgate-r3/REVIEW.md`, U3 and U4).
+**Source.** The two zones at 7. Mossgate R3, U3: "an event can take over the
+next-step slot"; its phone fights use "five to six icon-only thumb buttons"
+(`cleanroom-mossgate-r3/REVIEW.md`, U3 and U4). Nine Dragon R3, U3 and U4:
+"seven buttons in a fight, icons only, nothing moves", so seven is enough for
+a full set of moves. Its one real fault is the trap to avoid: "notices stack
+at the moment something starts", for about three seconds
+(`cleanroom-nine-dragon-r3/REVIEW.md`, U3 and U4).
 
 ### 5. The town at work
 
@@ -227,7 +246,8 @@ doing a job, and talk is a short loop of the same gestures.
   Wren buckles a saddle, Voss tests a blade's balance, Tally stamps freight
   slips; others wheel a barrow of cogs, chalk numbers on crates, polish the
   clock's brass, pass boxes hand to hand or grease a crane. Each holds a real
-  tool and changes something you can see.
+  tool and changes something you can see. Speak to one and they answer from
+  the job, tool still in hand, not from the standing pose everyone shares.
 - **They notice.** At an alarm or a falling crate they freeze, look, then go
   back to work. After each main job two or three people wave or call to Rook.
 - **Faces that match the words.** Odell, Ines, Brask and Tally each get four
@@ -235,14 +255,16 @@ doing a job, and talk is a short loop of the same gestures.
   them, with a gesture from their own trade.
 
 *Done:* stand in the square for 30 seconds at noon: at least five people are
-working in at least four trades. Every outpost shows one. Set off an alarm:
+working in at least four trades. Every outpost shows one. Talk to all sixteen:
+none puts the job down or drops into the shared pose. Set off an alarm:
 all of them react and resume. In each main job's talk no gesture plays twice,
 and with the text hidden a viewer names the right look on at least 12 of the
 16 faces.
 
-**Source.** Nine Dragon R2, A7 (7): people "mend, carry, sort, serve, eat and
-lean on rails", and an audience "gets up as a door opens"
-(`cleanroom-nine-dragon-r2/REVIEW.md`, A7). Brasscap R3, A7 (7): people "lean,
+**Source.** Nine Dragon R3, A7 (7): people "cook, sweep, queue, sell, pray,
+eat noodles and turn to watch a fight or take cover from it", and a man with a
+pole on his shoulders "talks with it still there"
+(`cleanroom-nine-dragon-r3/REVIEW.md`, A7). Brasscap R3, A7 (7): people "lean,
 work, hammer, take off their hats and answer when their name is read"
 (`cleanroom-brasscap-r3/REVIEW.md`, A7).
 
@@ -286,7 +308,9 @@ Both drafts projected 7.47 with P at 7.00. This is lower on purpose:
 
 **P ends one point short of 7.** One more point on P3 or P4 closes it, so
 borrows 2 and 3 are where extra care pays. P5 at 7 and P7 at 8 rest on
-the two whole walks; without them they are 6 and 7, and P is 6.50.
+the two whole walks; without them they are 6 and 7, and P is 6.50. The one
+zone at 8 on P5 got there on hours of clean play in three runs, so 7 stands
+even with the reloads added.
 
 ## The Titan retry and the late XP curve
 
@@ -381,7 +405,7 @@ and shape.
  "borrows": [
   {"title": "One whole shift, at normal pay",
    "criteria": ["P5", "W10", "P7", "M12"],
-   "source": "Pine Hollow R3, Driftwood R3, Brasscap R3, outside"},
+   "source": "Pine Hollow R3, Driftwood R3, Brasscap R3, Nine Dragon R3, outside"},
   {"title": "Every yard holds up when you turn round",
    "criteria": ["P3", "P2"],
    "source": "Signal Dunes R2, Driftwood R3"},
@@ -390,10 +414,10 @@ and shape.
    "source": "outside, Driftwood R3"},
   {"title": "Seven buttons and one line",
    "criteria": ["U3"],
-   "source": "Mossgate R3"},
+   "source": "Mossgate R3, Nine Dragon R3"},
   {"title": "The town at work",
    "criteria": ["A7"],
-   "source": "Nine Dragon R2, Brasscap R3"}],
+   "source": "Nine Dragon R3, Brasscap R3"}],
  "projected": {"G": 7.67, "W": 7.58, "M": 7.58, "A": 7.38, "U": 7.6,
                "P": 6.83}}
 ```

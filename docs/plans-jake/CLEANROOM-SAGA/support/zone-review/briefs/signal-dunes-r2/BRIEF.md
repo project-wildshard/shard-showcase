@@ -2,20 +2,21 @@
 
 > Written by: Claude (Opus 5.6, merger), 2026-12-26. Drafts by Claude
 > (Opus 5.6) and Codex (GPT 6.3 Astra), each blind.
+> Renewed 2027-01-01 against Nine Dragon R3 and Cratefall R4.
 
 | Field      | Value                                                 |
 |------------|-------------------------------------------------------|
 | Room       | Signal Dunes (`signal-dunes`)                         |
 | Review SHA | `2cbb10ae537464a17e0d3399ecfb03529de80792`            |
-| Overall    | 7.10, third of the eight rooms with a current review  |
+| Overall    | 7.10, fifth of the nine rooms with a current review   |
 | Categories | P 6.50, M 7.00, U 7.20, A 7.25, G 7.33, W 7.33        |
 | Weakest    | P (the only one under 7), then M                      |
 | Under 7    | W10 5, P4 5; G4, M2, M7, M8, A2, U3, U6, P7 all 6     |
 | Unscored   | U4 and P6, until Jake plays it on a phone             |
 | Author     | merged                                                |
 
-**Since the review: nothing a player meets has changed.** The 13 commits
-up to `55e07af` touch only documents, the media library and the trailer
+**Since the review: nothing a player meets has changed.** The 14 commits
+up to `bc7f998` touch only documents, the media library and the trailer
 tools; no game file differs. `659ecb4` ("the slide on the slope, the
 Finback dodged") and `b6e7d5c` ("the slide stays on the sand") restage
 trailer shots. Every gap below is still open, and none was dropped.
@@ -152,7 +153,8 @@ was a bot's, with one targeting correction; nobody has done it by hand.
 - **The lens pulls in, never through.** When something comes between it
   and the courier it slides in or steps to the clearer shoulder, then
   eases back out when the way is open. Thin things (poles, feathers,
-  ropes, awnings) fade while they are in the way.
+  ropes, awnings) fade while they are in the way. A wall at its back
+  never tips it into a steep look down on the courier's head.
 - **Big foes get room.** Against golems, Mother Carrion, Rusk, the
   Cantor and the mountain's legs the lens stands further back and
   higher, so the courier's whole body and the foe's striking limb are
@@ -175,11 +177,11 @@ was a bot's, with one targeting correction; nobody has done it by hand.
 *Check:* fight locked on in six tight places (two among the ribs, two
 with golems, the Red Gate slot, the Hall of Wardens), turning the lens
 all the way round each way. Courier and target are both visible, not
-just centred, in 95 frames of 100, and the lens is inside something in
-none. Repeat on the crown climb and in every named person's first talk.
-Gallop through the market: at least ten props move and Patience never
-stops dead. Walk and ride all four roads both ways and see the next
-marker after every turn.
+just centred, in 95 frames of 100. The lens is inside something in none,
+and never tips itself more than 45 degrees down. Repeat on the crown
+climb and in every named person's first talk. Gallop through the market:
+at least ten props move and Patience never stops dead. Walk and ride all
+four roads both ways and see the next marker after every turn.
 
 **Source.** The outside bar for P4, where no zone passes 6: a spring arm
 that never ends up inside rock, then props and bodies that react, after
@@ -188,7 +190,10 @@ view (`CATALOGUE.md`, P4 and W10). For framing, Driftwood R3, G4 at 7
 and the only zone there: its landmarks "anchor almost every horizon" and
 its cutscenes "frame faces and hands well"
 (`cleanroom-driftwood-r3/REVIEW.md`, G4). Its lens still fails in the
-big fights, so the fight checks here are set above it.
+big fights, so the fight checks here are set above it. The rule on
+looking down answers a fault both newest reviews found: Nine Dragon R3's
+lens "climbs to a steep look-down" in fights, and Cratefall R4's "drops
+to a top-down view of shoulders" at corners (G4, 6 in both).
 
 ### 3. Sand that carries you
 
@@ -203,6 +208,11 @@ alone. Join them, so a player crosses the desert without stopping.
   up to about 15 m/s on the Razor, and a crest left at speed throws the
   courier at least 12 m. Landing on a down slope goes straight back into
   the slide.
+- **Height buys the next leg.** From three high places, the Razor one of
+  them, the way down offers a choice at speed: hold the low line and run
+  out long, or spend the speed on a second crest that throws you up to a
+  ledge or a view you can't reach on foot. Either way the ride covers at
+  least 100 m.
 - **Loose sand tells the truth.** Sand too steep to climb looks
   different: paler, and streaming. Pushing up it slows you, then turns
   into a slide you can steer, never a snap downhill.
@@ -224,15 +234,21 @@ alone. Join them, so a player crosses the desert without stopping.
 *Check:* from the Razor's crest through Threadneedle Arch to the Bone
 Road: run, surf, launch, land, whistle, ride. Five passes out of five
 have no stop over one second and no second press to keep the slide.
-Three laps of the Dry Run finish with no stall against a bank. The five
-highest vistas each have a way down costing at most a tenth of health.
+From each of the three high places, take both lines three times: the low
+one runs its 100 m, the high one lands on its ledge. Three laps of the
+Dry Run finish with no stall against a bank. The five highest vistas
+each have a way down costing at most a tenth of health.
 Stepped frames on gentle, middling and steep sand show both boots within
 a hand's width of the ground, and no standing frame in the middle of a
 slide.
 
-**Source.** For the chain, Driftwood R3, M8 at 8, the newest of the two
-best: run, sprint, jump, glide, climb and zipline "all chain", and its
-boat comes to a whistle
+**Source.** For height as fuel, Nine Dragon R3, M8 at 9, the catalogue's
+best: its moves are "quick and sure", and a player "learned to trade
+height for a second lift" (`cleanroom-nine-dragon-r3/REVIEW.md`, M8;
+`nine-dragon-clean-room/docs/media/clips/lantern-wind.mp4`). It has no
+mount of its own, so the chain and the whistle stay Driftwood R3's, M8
+at 8: run, sprint, jump, glide, climb and zipline "all chain", and its
+boat comes when called
 (`driftwood-clean-room/docs/media/clips/zipline.mp4`). The speed is Sky
 Reach R2's, also 8, a board at 15 to 16 m/s. For the body, Brasscap R3,
 A2 at 7, level with the catalogue's best: "the run has weight and
@@ -253,9 +269,16 @@ for doing it, and levels that speak.
   counts from its first windup until its blow, shot or wake has passed.
   At most two at any moment, and one until level 3. A waiting jackal
   circles outside its own leap, and a waiting ray banks visibly away.
-- **Timing beats mashing.** A dodge in the last moment opens the foe for
-  about two seconds, and it shows. A player who reads the warnings does
-  about twice the damage of one who only presses strike.
+- **The moment shows.** As a blow comes, a mark on the foe closes in and
+  changes colour when it is time to press. One word beside it names the
+  answer, such as dodge or jump, and that pad lights under the thumb.
+  When two warnings are up, the blow that lands first is bright and the
+  other is dim.
+- **Timing beats mashing.** A dodge in the last moment already slows time
+  for a blink. Make it pay: the foe stands open for about two seconds,
+  it shows, and one strong answer is offered, a heavy cut or a lash that
+  throws it down. A player who reads the warnings does about twice the
+  damage of one who only presses strike.
 - **Leaders who last.** At level, Rusk and the Cantor each take at least
   a minute. Pressing strike and nothing else loses to both.
 - **The strong stand at gates.** The level 8 strider becomes a named old
@@ -272,18 +295,26 @@ for doing it, and levels that speak.
 *Check:* record every strike in 30 mixed fights, five of them during a
 happening and one a wild pack pulled into a rescue. No instant has more
 than two strikes under way, shots in flight included, or more than one
-below level 3. Fight Rusk and the Cantor twice at level, once reading
-and once mashing, and note time, damage and result. Walk Lastwater at
-levels 1, 5 and 10: the marks change to match.
+below level 3. Press only when the mark changes, in 20 blows from five
+kinds of foe: at least 18 miss the courier and open the foe. In no frame
+are two marks bright. Fight Rusk and the Cantor twice at level, once
+reading and once mashing, and note time, damage and result. Walk
+Lastwater at levels 1, 5 and 10: the marks change to match.
 
-**Source.** Driftwood R3, M7 at 7, level with the catalogue's best:
+**Source.** Nine Dragon R3, M7 at 8, the catalogue's best and the only
+zone there: "a ring that turns blue when to press, off-screen arrows,
+then Counter, Throw and Finish"; on a phone the pad lights with the cue
+(`cleanroom-nine-dragon-r3/REVIEW.md`, M7 and U4;
+`nine-dragon-clean-room/docs/media/clips/phone-wide.mp4`). Its warnings
+can pile up three deep and nobody could confirm a cap, hence the one
+bright mark, and the cap and the pay stay Driftwood R3's, M7 at 7:
 "timed play did twice the damage of mashing against Rustjaw, and at most
 two foes attack at once" (`cleanroom-driftwood-r3/REVIEW.md`, M7). The
 softer start is Cratefall R3's, where the merge measured never more than
 one attacker at level 1; its warning, that a first band can lose all its
-bite, is why the cap here lifts at level 3. For the marks, Sky Reach R2,
-M2 at 7: its "!" givers "are gold or grey", where the Pine Hollow R3 and
-Brasscap R3 reviews could not confirm a grey one.
+bite, is why the cap here lifts at level 3. For the marks, Cratefall R4,
+M2 at 7: grey and yellow "!" givers show in town, and "a grey job became
+a reason to level" (`cleanroom-cratefall-r4/REVIEW.md`, M2).
 
 ### 5. A quiet screen with a small round map
 
@@ -299,6 +330,10 @@ a phone player has no small map at all.
   people, foes, the giver marks, one route line and a wedge for where
   you face. The compass moves into its rim. In the Undercroft it shows
   the level you are on. A tap opens the Chart.
+- **It answers "which side, which way, how high".** Standing at the town
+  wall you see both sides of it and the nearest gate. A goal off the map
+  sits as an arrow on the rim. Goal, event and shop differ in shape, not
+  only colour, and a mark well above or below you says so.
 - **Readable on bright sand, and when it matters.** Dark lines on pale
   ground, checked at noon on the flats. It stays up when the bow or
   rifle is drawn. Where more than four dots would overlap it shows one
@@ -311,32 +346,41 @@ a phone player has no small map at all.
   a mark on the left edge with the creature's sign, brighter as the
   strike nears. Words stay as an option for players who want captions.
 - **The middle belongs to the desert.** Between 30 and 70 % of the width
-  and 22 and 75 % of the height, only prompts, damage numbers, the
-  reticle and the waypoint are drawn.
+  and 22 and 75 % of the height, only prompts, the mark on a striking
+  foe, damage numbers, the reticle and the waypoint are drawn.
 - **Health comes and goes.** It appears with the first threat and fades
   five seconds after the last, unless you are hurt.
 - **One toast at a time,** 2.5 seconds each. Loot joins into one line.
-  In a fight everything but danger waits until it's over.
+  In a fight everything but danger waits until it's over. When a job or
+  an event begins, the speaker's line, its title and its new line in the
+  slot come one after another, never together.
 - **Thumbs stay put.** The controls keep their places, with at most
   seven pads in a fight.
 
 *Check:* capture every second of a rare fight in a sandstorm, a caravan
 rescue with another job tracked, the Cantor and the leg fight, in
 portrait and in landscape. No frame has more than the one slot, one
-target bar and one toast, and none has a caption in the middle. Health
-is gone from ten safe scenes out of ten. Starting outside the south
-wall, a player finds a real gate, then Nettle, from the small map alone.
+target bar and one toast, and none has a caption in the middle. Do the
+same for the five seconds after taking each of five jobs. Health is gone
+from ten safe scenes out of ten. Starting outside the south wall, a
+player finds a real gate, then Nettle, from the small map alone.
 
-**Source.** Mossgate R3, U3 at 7 and the only zone there: at rest just
-the menu, tracker, small map and thumbs, health only in combat, and "an
+**Source.** Mossgate R3, U3 at 7, level with the best: at rest just the
+menu, tracker, small map and thumbs, health only in combat, and "an
 event can take over the next-step slot"
 (`mossgate-clean-room/docs/media/hud/exploring-p.jpg`, `fight-p.jpg`).
+Nine Dragon R3, the other 7, "fades to almost nothing when you walk",
+but its notices "stack at the moment something starts", which the rule
+on beginnings answers (`cleanroom-nine-dragon-r3/REVIEW.md`, U3).
 The map is Pine Hollow R3's, U6 at 7, level with the best: roads, water,
 buildings, people, enemies, a facing wedge and the guide line, and a
-side view inside. The size, crowd, contrast and stay-up rules answer
-what the reviews held against the two newest maps: Pine Hollow's takes
-two fifths of the portrait width and knots up in town; Brasscap's is
-brown on brown and leaves the screen when a gun is drawn.
+side view inside. The goal arrows on the rim are Cratefall R4's, also 7
+(`cleanroom-cratefall-r4/REVIEW.md`, U6). The other rules answer what
+the reviews held against these maps: Pine Hollow's takes two fifths of
+the portrait width and knots up in town; Brasscap's is brown on brown
+and leaves the screen when a gun is drawn; Cratefall's can't show both
+sides of its town wall and its marks are near-identical diamonds; Nine
+Dragon's doesn't say whether a mark is on your street or a roof above.
 
 ## Projected scores
 
@@ -435,12 +479,13 @@ borrows. What differed, and what was kept:
    "criteria": ["P4", "G4"], "source": "outside, Driftwood R3"},
   {"title": "Sand that carries you",
    "criteria": ["M8", "A2", "W10"],
-   "source": "Driftwood R3, Sky Reach R2, Brasscap R3"},
+   "source": "Nine Dragon R3, Driftwood R3, Sky Reach R2, Brasscap R3"},
   {"title": "Read it, answer it, and know who's ready for you",
    "criteria": ["M7", "M2"],
-   "source": "Driftwood R3, Cratefall R3, Sky Reach R2"},
+   "source": "Nine Dragon R3, Driftwood R3, Cratefall R3 and R4"},
   {"title": "A quiet screen with a small round map",
-   "criteria": ["U3", "U6"], "source": "Mossgate R3, Pine Hollow R3"}],
+   "criteria": ["U3", "U6"],
+   "source": "Mossgate R3, Nine Dragon R3, Pine Hollow R3, Cratefall R4"}],
  "projected": {"G": 7.5, "W": 7.42, "M": 7.25, "A": 7.38, "U": 7.4,
                "P": 6.83}}
 ```

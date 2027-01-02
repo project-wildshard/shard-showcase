@@ -21,26 +21,26 @@ Riding memory under 1,200 MB.
 
 ## Borrow
 
-1. **Stone and wayposts.** Replace box cliffs with tilted, cracked rock,
-   backs included. Barrow rooms get their own materials, the forge real
-   tools, gates ribboned poles, not light columns. Done: 12 full turns
-   show no box or blank back.
+1. **Stone and wayposts.** Replace box cliffs with tilted, cracked rock.
+   Barrow rooms get their own materials, the forge real tools, gates
+   ribboned poles, not light columns. Done: 12 full turns show no box or
+   blank back.
 2. **Fights that bite.** Wind-up, contact pause, blade on body; each
-   family staggers and falls its own way. Grass parts half a second
-   before a bite. Flasks heal a third. Footwork has weight. Done:
-   timed play costs a quarter less health than mashing.
+   family falls its own way. Blue ring and lit Guard show when to
+   counter, from fight one. Grass parts before bites. Flasks heal a
+   third. Weighty footwork. Done: timed play costs a quarter less
+   health than mashing.
 3. **A quiet screen.** One news slot, one speech line; alarms take the
-   tracker. Minimap and desktop bar stay in fights and the saddle.
-   Lessons show once. Done: loot, speech and skill notices never overlap
-   in a flock attack.
+   tracker. Step, minimap and desktop bar stay in fights and saddle.
+   Lessons show once. Done: notices never overlap in a flock attack.
 4. **Levels and purse.** Names coloured by level gap, grey then gold
    givers, half of XP from kills to level 10. Goals at 30, 90 and 300
    tenge. Two-tap trade; badged call log with useful replies. Done: Boar
    Spear bought by minute 15.
 5. **A working camp.** Four distinct faces and gestures. Marat hands
    you the rein; the twelfth sheep shuts the gate, to cheers. Six people
-   work; two named riders run errands. Done: 90 idle seconds show three
-   jobs.
+   work and react to fights; two named riders run errands. Done: 90 idle
+   seconds show three jobs.
 
 Finish: one unbroken level-1-to-ending save.
 
@@ -50,5 +50,5 @@ Loading screen, rare outlines, kokpar, level cap.
 
 ## Projected
 
-Graphics 6.83, world 7.25, MMO 6.92, animation 6.75, UI 6.80, polish
-6.67. Overall 6.87.
+Graphics 6.83, world 7.25, MMO 7.00, animation 6.75, UI 6.80, polish
+6.67. Overall 6.88.

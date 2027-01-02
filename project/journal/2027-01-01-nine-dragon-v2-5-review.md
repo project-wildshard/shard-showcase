@@ -84,5 +84,8 @@ only and keeps the older ones as columns. The media index listed first
 shoots for seven rooms; it has today's libraries. Nalati's engine
 comparison quoted its first round.
 
-The other eight borrow files are the one thing left old on purpose:
-renewing them is a couple of dozen runs, so Jake picks.
+The other eight borrow files came last. Jake was away when asked how, so
+it was the cheap way: one writer a room, told to change only what the two
+new reviews improve. None swapped a borrow. What they took most often is
+Nine Dragon's fight signal, which shows the moment to press, and a rule
+that notices wait their turn.

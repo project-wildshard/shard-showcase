@@ -2,6 +2,7 @@
 
 > Written by: Claude (Opus 5.6, merger), 2026-12-26. Drafts by Claude
 > (Opus 5.6) and Codex (GPT 6.3 Astra), each blind.
+> Renewed 2027-01-01 against Nine Dragon R3 and Cratefall R4.
 
 ## Header
 
@@ -10,7 +11,7 @@
   `e932bcdd7b436c6e29734798d21321c2eae600ac`.
 - **Round:** 2, a refresh. It replaces the room's current brief, because
   two of the zones it borrows from have been rebuilt and re-reviewed.
-- **Overall 6.82**, seventh of the eight rooms with a current review.
+- **Overall 6.82**, eighth of the nine rooms with a current review.
 
 | Category  |  Now | Rows under 7                               |
 |-----------|-----:|--------------------------------------------|
@@ -21,7 +22,7 @@
 | Graphics  | 7.17 | G4 at 6                                    |
 | World     | 7.25 | W10 at 5, W9 at 6                          |
 
-- **Already fixed since the review:** nothing. The eleven commits after
+- **Already fixed since the review:** nothing. The twelve commits after
   that SHA are documents, media and trailer tooling; the game's source,
   public files and page are unchanged. Every gap below still stands.
 - **Aim:** MMO, animation and UI to 7 or more, and polish as close to 7
@@ -226,8 +227,8 @@ and a visible tide clock all change what you see and can reach"; see
 `docs/media/clips/the-tide-comes-in.mp4` in its repo. Pine Hollow R3's
 M11 (7) shows a fixed sun does not bar a 7: "Showers build, pass and
 leave wet ground behind", beside deeds and contracts to return for; see
-`docs/media/features/rain-p.jpg` in its repo. For pace, Brasscap R3 and
-Driftwood R3 share the best W9 (8).
+`docs/media/features/rain-p.jpg` in its repo. For pace, Brasscap R3,
+Driftwood R3 and Nine Dragon R3 share the best W9 (8).
 
 ### 3. Blows that land
 
@@ -245,10 +246,18 @@ hides the hero, big foes barely react and deaths are quick fades.
   counter, with a small camera kick along the blow. A paper-cut flash at
   the contact point, no wider than the foe, replaces the full-screen
   bloom.
-- **The counter counts.** A sidestep past a charge, or a dodge in its
-  last fifth of a second, opens one short fan counter: rear foot
-  planted, ribs snapped open on contact. The fan's third swing is a
-  finisher that comes only on rhythm.
+- **One sign says what to do, and when.** A small paper pinwheel stands
+  over each foe about to strike, and over nobody else. It has three
+  shapes for the three answers: turn it with the fan, step across, get
+  clear. For the last 0.4 seconds before contact it snaps open and goes
+  cyan: answer now. The edge arrow for a foe off screen has the same
+  shape and the same snap, and the soonest blow is drawn largest.
+- **The counter counts.** Turning a blow or stepping across it while the
+  sign is cyan opens one short fan counter: rear foot planted, ribs
+  snapped open on contact. An early answer still saves you but opens
+  nothing. After the counter an ordinary foe reels for a second and you
+  choose: finish him, or gust him away, over the edge if one is near.
+  The fan's third swing is a finisher that comes only on rhythm.
 - **Bodies answer.** A ram digs in and buckles, a raider spills wind and
   folds a wing, a sentinel comes apart in blocks, Harrow braces behind
   his fan and staggers. Ordinary foes have a light flinch, a heavy
@@ -263,16 +272,23 @@ hides the hero, big foes barely react and deaths are quick fades.
 *Done when:* stepped frame by frame, one hit from each weapon shows
 gather, contact, pause, reaction and recovery, and the flash never hides
 the hero. In two equal 20-second openings with the same gear, well-timed
-counters take about twice the health that repeated taps do. Shown the
-eight wind-ups in black with no floor marks, a viewer names at least
-seven.
+counters take about twice the health that repeated taps do. Of 30 right
+answers given on cyan, across the three shapes and on touch controls, at
+least 28 do what the sign promised, and none given before it opens a
+counter. Shown the eight wind-ups in black with no floor marks, a viewer
+names at least seven.
 
 **Source.** Brasscap R3's A3 (8, joint best): "The blade is on the
 target twelve frames into the cut and through it nineteen frames later
 ... hits stop the frame for a moment, and beaten men drop, kneel or
-fold"; see `docs/media/clips/maul-quake.mp4` in its repo. Driftwood R3's
-M7 (7, joint best), "Timed play did twice the damage of mashing", and
-A5 (8, best), "Wind-ups read before the ground marker does"; see
+fold"; see `docs/media/clips/maul-quake.mp4` in its repo. The sign and
+the choice follow Nine Dragon R3's M7 (8, the only zone there): "a ring
+that turns blue when to press, off-screen arrows, then Counter, Throw
+and Finish"; see `docs/media/combat/parry-p.jpg` in its repo. Its
+faults, warning arrows piling up and cue text carrying small motions,
+set the largest-first arrow and keep the body's warning below. Driftwood
+R3's M7 (7), "Timed play did twice the damage of mashing", and A5 (8,
+joint best), "Wind-ups read before the ground marker does"; see
 `docs/media/clips/sword-fight.mp4` in its repo.
 
 ### 4. Other riders, and a town at work
@@ -335,7 +351,9 @@ cloth and brass.
   out of time gives it back. A happening that runs out says there, in
   one line, what was lost.
 - **One notice at a time**, one line, 2.5 seconds. Loot of the same kind
-  adds up in one line, and the history stays in the Reach.
+  adds up in one line, and the history stays in the Reach. The start of
+  a job is the hard moment: the speaker's last line, the job's title and
+  the new next step take turns, and none covers a face.
 - **At rest**, after 6 quiet seconds, the phone shows only the minimap,
   the slot, the travel buttons and one kite tab with an unread dot that
   opens the five menus. Health fades once a fight is over and settled.
@@ -345,26 +363,32 @@ cloth and brass.
   third. Each clears on use and is remembered through death and
   Continue. One help page keeps them all.
 - **A real desktop layout.** A chat pane at the lower left with Calls,
-  Journey and Battle tabs that fades when idle; a row of buff and
-  board-fitting icons with time left; cooldown sweeps on the bar; and a
-  tracker for the main step and two chosen extras. No text is under 14
-  pixels at 1440 by 900.
+  Journey and Battle tabs that fades when idle and while you aim; a row
+  of buff and board-fitting icons with time left; cooldown sweeps on the
+  bar; and a tracker for the main step and two chosen extras. No text is
+  under 14 pixels at 1440 by 900.
 
 *Done when:* fifteen recorded minutes in portrait, with a Tide, a reward
-in the middle of it, a fall and two retries, never show more than one
-slot line and one notice. No hint appears twice, and at rest the middle
-of the screen holds only prompts and the waypoint. The same holds on its
-side. On the desktop, one busy fight shows chat, buffs, target, bar, map
-and tracker with nothing overlapping.
+in the middle of it, a side story taken as it runs, a fall and two
+retries, never show more than one slot line and one notice. No hint
+appears twice, and at rest the middle of the screen holds only prompts
+and the waypoint. The same holds on its side. On the desktop, one busy
+fight shows chat, buffs, target, bar, map and tracker with nothing
+overlapping.
 
-**Source.** Mossgate R3's U3 (7, the only zone there): "At rest only the
+**Source.** Mossgate R3's U3 (7, joint best): "At rest only the
 book, tracker, minimap and thumbs ... an event can take over the
-next-step slot"; its loot lines three deep are the failure to test
-against. For the desk, Cratefall R3's U5 (8, joint best): "a chat window
-with tabs, the tracker on the right"; and Driftwood R3's U5 (8), "Panels
-open as windows, not blown-up phone sheets"; see
-`docs/media/hud/exploring-d.jpg` in Driftwood's repo. For hints,
-Driftwood R3's U11 (7, joint best): "once at the moment of use".
+next-step slot"; its loot lines three deep are one failure to test
+against. Nine Dragon R3's U3 (7, joint best) "fades to almost nothing
+when you walk"; see `docs/media/hud/walking-p.jpg` in its repo. Its
+"Notices stack at the moment something starts" is the other failure. For
+the desk, Driftwood R3's U5 (8, joint best): "hotbar with key labels and
+cooldowns, target frame, XP bar, square map, tracker, party list and
+chat. Panels open as windows, not blown-up phone sheets"; see
+`docs/media/hud/exploring-d.jpg` in its repo. Cratefall R4's U5 (7) is
+the warning: very small text, and older chat that "competes with
+aiming". For hints, Driftwood R3's U11 (7, joint best): "once at the
+moment of use".
 
 ## Projected scores
 
@@ -400,7 +424,8 @@ Only the rows a fix or a borrow touches. The rest stay as reviewed.
 | **Overall** | 6.82 | 7.19 |
 
 Polish stops short of 7, as it does in every zone reviewed so far. P4
-and W10 are held at 6 because no zone has passed 6 in either. P7 is held
+and W10 are held at 6 because no zone has passed 6 in either. M7 is held
+at 7, though one zone now has 8, until a hand beats Harrow. P7 is held
 at 7: fix 13 is proof of the game, not a change to it. If that run holds
 up and a review raises P7 to 8, polish is 7.00 and the overall 7.21. The
 two-point rises, P3 and M11, are the likeliest to fall short. U4 and P6
@@ -494,13 +519,13 @@ to 8 on a recorded run. Neither was kept, so polish is 6.83 here against
     "source": "Driftwood R3, Pine Hollow R3"},
    {"title": "Blows that land",
     "criteria": ["M7", "A3", "A5"],
-    "source": "Brasscap R3, Driftwood R3"},
+    "source": "Nine Dragon R3, Brasscap R3, Driftwood R3"},
    {"title": "Other riders, and a town at work",
     "criteria": ["M1", "A7"],
     "source": "Pine Hollow R3, Brasscap R3"},
    {"title": "One quiet slot on the phone, a full deck on the desk",
     "criteria": ["U3", "U5", "U11"],
-    "source": "Mossgate R3, Cratefall R3, Driftwood R3"}],
+    "source": "Mossgate R3, Nine Dragon R3, Driftwood R3"}],
  "projected": {"G": 7.33, "W": 7.42, "M": 7.08, "A": 7.25, "U": 7.2,
                "P": 6.83}}
 ```

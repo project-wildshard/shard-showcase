@@ -2,12 +2,13 @@
 
 > Written by: Claude (Opus 5.6, merger), 2026-12-26. Drafts by Claude
 > (Opus 5.6) and Codex (GPT 6.3 Astra), each blind.
+> Renewed 2027-01-01 against Nine Dragon R3 and Cratefall R4.
 
 - **Room:** Brasscap Mesa (`brasscap`).
 - **Reviewed at:** `5244717b24a7ae473d43e263707be811fadf1738`. This is a
   refresh: the room has not been reviewed again, but the catalogue has
   changed. It replaces the brief of 2026-12-25.
-- **Overall:** 7.21, second of the eight rooms with a current review.
+- **Overall:** 7.21, third of the nine clean rooms.
   U4 and P6 are unscored; both need a real iPhone.
 
 | Category  | Score | Rows under 7     |
@@ -256,15 +257,17 @@ Set off a dodge warning while aiming at the Queen's coil and while
 backing along Hobb's burning planks: you can read one instruction, see
 the whole target and its tell, and see the job return afterwards.
 
-**Source.** Mossgate R3, the only zone at 7 on U3: "At rest only the
-book, tracker, minimap and thumbs; HP and the large tracker fade in
-quiet legs and HP comes up in combat; an event can take over the
+**Source.** Mossgate R3, joint best on U3 (7): "At rest only the book,
+tracker, minimap and thumbs; HP and the large tracker fade in quiet
+legs and HP comes up in combat; an event can take over the
 next-step slot." In a fight: `docs/media/hud/fight-p.jpg` in its
 library, one health bar, one quest line, one map, and the foe's plate
 over the foe. Its loot lines "stack three deep", which is why the
-waiting order is spelled out. The newest rooms are no help here:
-Driftwood R3 has 6, and Pine Hollow R3 has 5 because "text piles up at
-the moments that matter".
+waiting order is spelled out. Nine Dragon R3 (7) "fades to almost
+nothing when you walk", but its "notices stack at the moment something
+starts", so it adds nothing to the build. Driftwood R3 and Cratefall R4
+have 6, and Pine Hollow R3 has 5 because "text piles up at the moments
+that matter".
 
 ### 3. The way goes by the door
 
@@ -281,6 +284,14 @@ porch and for the ladder under the wharf. Make the mark know the way.
   the Long Drop, 60 m". When you pass it, it moves on once. It never
   flips back and forth, and never stands behind a wall you cannot pass.
   It turns to the person only when the approach is clear.
+- **It names the climb.** Where the way goes up or down, the mark stands
+  at the foot of it and the line says the move: climb, jump, ladder,
+  lift, wire. The distance is counted along the way, so it only falls
+  while you go right, and a hop on the spot does not change it.
+- **Ask, and the ground answers.** One press on the goal line, or a key
+  on a desk, turns the view to the next turn and stamps up to six
+  hoofprints along the way there for four seconds. Nothing trails you
+  the rest of the time.
 - **Everywhere, and with a gun drawn.** It works indoors, in the butte
   and from the water, and in first person a clear arrow stays at the
   edge. The small map draws the same way. On horseback it avoids ladders
@@ -304,13 +315,21 @@ Ada in under 60 seconds and from Ada to Fitch in under 60. It reaches
 every main goal and every shop from ten starting points each, never
 stopped for more than three seconds, and no mark changes its mind twice
 in ten seconds. Miss one turn on purpose on each of four routes, both
-ways: the next cue brings you back. Two people new to the game find
-Fitch without asking.
+ways: the next cue brings you back. Ask at sixteen turns in a row, in
+town, in the butte and by the river: no print leads into a wall. Two
+people new to the game find Fitch without asking.
 
-**Source.** The outside bar, because no room does W10 well (best 6): the
-catalogue's Wind Waker rule of a landmark always in view, a railed
+**Source.** Cratefall R4 for the press and the prints. Its W10 is 5, for
+two doorways that drop you out of the world, but this part held: it
+"turns you to the next leg and draws it on the ground: 16 legs in a row
+round the western courses never met a wall". See
+`docs/media/hud/route-p.jpg` in its library: up to six marks, four
+seconds. The rest is the outside bar, as no room does W10 well (best 6):
+the catalogue's Wind Waker rule of a landmark always in view, a railed
 lethal edge, no snag on a marked route, and level bands that rise with
-distance. The newest reviews show what to avoid. Pine Hollow R3 (W10 6):
+distance. Other reviews show what to avoid. Nine Dragon R3 (W10 6): the
+arrow "ends under a shelf 2.3 m up, nothing says it is a jump, and the
+distance flickers between 4 and 16 m as you hop". Pine Hollow R3 (W10 6):
 the guide line "cut through logs a horse cannot jump", and a marker "led
 into a wall". Driftwood R3 (W10 5): the mark flipped about once a second
 at a stair for over 80 seconds. Mossgate R3 shows one part done well:
@@ -331,13 +350,19 @@ something to say, and give the walk something at its end.
   spurs to bed."
 - **The journal keeps it** in the speaker's words until the chest is
   opened. The map does not pin it, however near you stand; it gets its
-  mark only when you have opened it.
+  mark only when you have opened it. The page is in three parts, tops,
+  canyon and underground, each with its count ("2 of 6"), so you always
+  know how high to look.
 - **A sign on the spot.** Within 25 m of each, something you can see if
   you know to look: heel scars on the third bedstead, a boot on a post,
   a cairn, a scrape in the paint.
 - **A thing, not only money.** Each of the eighteen holds something to
   wear, use or keep, and a line on whose it was: engraved spurs and a
   pay slip with a name, a gun fitting, a hat, a tonic recipe.
+- **One find opens another.** Six of the eighteen things say something
+  themselves: the name on the pay slip is a man who still works the
+  pumps, and he knows the next place. At least three of the six lead to
+  another layer. What they say goes in the journal like any rumour.
 - **Pay by the country.** Every chest pays at least a third of what a
   bounty pays in its band. The records page counts rumours proved.
 
@@ -345,16 +370,20 @@ something to say, and give the walk something at its end.
 in each of the three layers, by words and signs alone, after closing and
 reopening the journal, each in under six minutes. The lid opens, the
 thing is in the bags, and the count goes up once, also after a reload
-and when the chest was opened before the rumour was heard. In the first
+and when the chest was opened before the rumour was heard. Each of the
+six things leads to its next chest with no other help. In the first
 hour, away from the main story, a player hears at least two. A list of
 all 31 shows none under a third of its bounty.
 
-**Source.** Pine Hollow R3 (W8 7, joint best): "Townsfolk tell rumours,
-the journal keeps them, and they are true: the lodge hint led to the
-Smuggler's Crate, 40 silver and a recipe", with 24 caches, six to a
-realm. Its fault is turned round here: walking near a cache there "pins
-it on the map, which takes the search out of the hint". Driftwood R3 (W8
-7) is counted on one page, but its story path never crosses a find.
+**Source.** Pine Hollow R3 (W8 7) for the rumours: "Townsfolk tell
+rumours, the journal keeps them, and they are true: the lodge hint led
+to the Smuggler's Crate, 40 silver and a recipe", with 24 caches, six to
+a realm. Its fault is turned round here: walking near a cache there "pins
+it on the map, which takes the search out of the hint". Nine Dragon R3
+(W8 8, the best) for the chain and the counts: "Every district counts its
+viewpoints and hidden things", and turning over a resident's photograph
+"paid twelve coins and pointed at another door". Its fault is turned
+round too: "The count gives no hint of where or how high to look."
 
 ### 5. The storm glass
 
@@ -401,8 +430,9 @@ sits on the small map, and a happening gives three minutes to dig four
 spots before the sea returns
 (`docs/media/features/low-tide-treasure-p.jpg` in its library). Pine
 Hollow R3 (M11 7) has showers but, like this room, a sun that never
-moves. Cratefall R3 (M11 8) was weighed and left: its weather "mostly
-changes mood rather than play".
+moves. Cratefall R4 (M11 8, joint best) was weighed and left: its storm
+"gives the same roads another purpose", as the dust does here, but much
+of its return list "is a tally to fill".
 
 ## Projected scores
 
@@ -528,9 +558,9 @@ Codex's 7 over Opus's 8.
   {"title": "One voice in a gunfight",
    "criteria": ["U3"], "source": "Mossgate R3"},
   {"title": "The way goes by the door",
-   "criteria": ["W10"], "source": "outside"},
+   "criteria": ["W10"], "source": "outside, Cratefall R4"},
   {"title": "Eighteen true rumours",
-   "criteria": ["W8"], "source": "Pine Hollow R3"},
+   "criteria": ["W8"], "source": "Pine Hollow R3, Nine Dragon R3"},
   {"title": "The storm glass",
    "criteria": ["M11"], "source": "Driftwood R3"}],
  "projected": {"G": 7.50, "W": 8.00, "M": 7.50, "A": 7.38, "U": 7.20,

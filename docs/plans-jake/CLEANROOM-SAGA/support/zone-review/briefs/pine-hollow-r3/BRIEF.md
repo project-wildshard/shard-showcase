@@ -2,6 +2,7 @@
 
 > Written by: Claude (Opus 5.6, merger), 2026-12-26. Drafts by Claude
 > (Opus 5.6) and Codex (GPT 6.3 Astra), each blind.
+> Renewed 2027-01-01 against Nine Dragon R3 and Cratefall R4.
 
 ## Header
 
@@ -10,7 +11,7 @@
 - **Review:** `cleanroom-pine-hollow-r3/REVIEW.md`, made at
   `ea3729114d32900f6cf36821f3b985b0ec39e7e5`. No game code
   has changed in the room since, so every finding still holds.
-- **Overall 6.94**, fifth of the eight rooms with a current review.
+- **Overall 6.94**, sixth of the nine rooms, level with Mossgate.
 
 | Category  |  Now | Rows under 7                                |
 |-----------|-----:|---------------------------------------------|
@@ -227,7 +228,8 @@ gestures and lip movement" (`docs/media/clips/homecoming.mp4`).
   slot under the quest line, one at a time, 2.5 seconds each, the most
   important first. In a fight only danger and quest counts show; the
   rest waits until 3 seconds after the last blow. Three or more drops
-  become one line. Details stay in a history the hunter can open.
+  become one line. When someone speaks as a quest opens, its title waits
+  for the line to end. Details stay in a history the hunter can open.
 - **A happening borrows the quest line** for its countdown and waves and
   gives it back when it ends. A boss's rule takes the same place.
 - **The middle belongs to the forest.** Between 30 and 70 % of the width
@@ -235,8 +237,10 @@ gestures and lip movement" (`docs/media/clips/homecoming.mp4`).
   marker and one prompt. Subtitles have a strip of their own below it.
 - **Seven thumb buttons in a fight,** not eleven: fire, sights, reload,
   dodge, tonic, swap and crouch. Jump and dodge share a button, and the
-  four-gun strip folds into swap while a gun is drawn. Buttons may hide;
-  none ever moves.
+  four-gun strip folds into swap while a gun is drawn. Fire is at least
+  90 px across and the rest at least 56, icons only. Dodge lights up
+  while a blow it can beat is on its way, so the thumb learns from the
+  button and not from a line of text. Buttons may hide; none ever moves.
 
 *At the desk, a full interface at 1440 by 900:*
 
@@ -258,7 +262,8 @@ gestures and lip movement" (`docs/media/clips/homecoming.mp4`).
 - *Done when:* a picture every 2 seconds for 15 minutes in each layout,
   through a hunt, a horn, a shop and a boss, shows the middle clear in
   95 of 100 and never more than one news line. A phone fight shows seven
-  buttons. In one desk happening with two hunters, one picture shows
+  buttons, and two thumbs beat a legend and two wolves without a wrong
+  press. In one desk happening with two hunters, one picture shows
   target, belt, status row, hunters and talk with none overlapping, and
   the hunters' list empties when they leave. A newcomer at the desk can
   say, without opening a panel, what they are fighting, what is on them
@@ -268,14 +273,18 @@ gestures and lip movement" (`docs/media/clips/homecoming.mp4`).
 horn badge, the news line and the desk layout are open; round 2 asked
 for all three.
 
-**Source:** Quiet: Mossgate (U3, 7, the only room there): health comes
-up in combat and "an event can take over the next-step slot"
-(`docs/media/hud/exploring-p.jpg`); its loot lines stacked three deep,
-so that is the failure to test for. Chat: Driftwood (U10, 7), "one icon
-with a badge". Desk: Driftwood (U5, 8), key bar with cooldowns, target,
-crew and XP (`docs/media/hud/target-frame-d.jpg`); its text is small at
-1440 by 900, hence the 14 px. Cratefall (U5, 8) for the bar and chat
-together (`docs/media/hud/fighting-d.jpg`).
+**Source:** Quiet: Nine Dragon (U3, 7): it "fades to almost nothing when
+you walk", and a phone fight has seven icon buttons, attack 92 px and
+the rest 56 to 60, with the parry button lit by the cue; an elite and
+two guards fell to two thumbs (`docs/media/hud/fight-p.jpg`). Its
+speaker's line, new-story title and tracker still pile up for three
+seconds, so that is the failure to test for. Mossgate (U3, 7): "an event
+can take over the next-step slot" (`docs/media/hud/exploring-p.jpg`).
+Chat: Driftwood (U10, 7), "one icon with a badge". Desk: Driftwood (U5,
+8), key bar with cooldowns, target, crew and XP
+(`docs/media/hud/target-frame-d.jpg`); its text is small at 1440 by 900,
+hence the 14 px. Signal Dunes (U5, 8) for a full bar, target and log
+with nothing overlapping.
 
 ### 3. Bodies that carry the hit
 
@@ -329,7 +338,8 @@ fold". Driftwood (A5, 8): "Wind-ups read before the ground marker does"
 
 ### 4. Follow the lamps, and trust the ground
 
-**Lifts:** W10 6 → 7, G4 6 → 7, P3 6 → 7. Aims at P4 7; not counted.
+**Lifts:** W10 6 → 7, G4 6 → 7, P3 6 → 7, U9 7 → 8. Aims at P4 7; not
+counted.
 
 **Build.** Three promises: the line leads you there, the lens stays out
 of things, and nothing is unfinished when you turn round.
@@ -340,6 +350,11 @@ of things, and nothing is unfinished when you turn round.
   the root it takes the way back up. If the way needs a lift, cart or
   ladder, it leads there and says so. After a missed turn it draws
   itself again.
+- **The quest line says how.** It names the next crossing, "Up by the
+  Whisper Lift", and at the foot of a ledge or a ladder it says jump or
+  climb. A tap on it turns the view down the next stretch. The
+  distance is measured along the walk, holds still when the hunter does,
+  and never goes blank up close.
 - **The next lamp shows before the last one is gone.** A lamp, a cut
   blaze or a rail end, all along every main road.
 - **Banks tell the truth.** Every bank beside a road or quest place is
@@ -360,7 +375,9 @@ of things, and nothing is unfinished when you turn round.
 - *Done when:* a bot that only follows the line makes every main-quest
   trip on foot, and every outdoor one on the horse, five times out and
   back, missing one turn each time, with no stop over 3 seconds, no
-  diagonal jumping and no rescue. In 20 minutes of play sampled twice a
+  diagonal jumping and no rescue. On those trips the distance never rises
+  while the bot keeps to the line, and every lift, ladder, cart and jump
+  is named before it is reached. In 20 minutes of play sampled twice a
   second the lens is never inside anything, and the hunter is more than
   half hidden in under 2 % of pictures. Each of the eight places passes
   a six-way turn at eye height with nothing torn, bare or black. The
@@ -369,7 +386,12 @@ of things, and nothing is unfinished when you turn round.
 **State:** part done. Bots walk the whole story without a teleport; the
 line, banks, lens and edges are open. Round 2 asked for all four.
 
-**Source:** No room passes 6 on W10 or P4, so this is the outside bar.
+**Source:** No room passes 6 on W10 or P4, so this is the outside bar,
+with one part from a room. Cratefall's Route (U9, 8) turns the hero to
+the next leg and draws it on the ground: "16 legs in a row" never met a
+wall (`docs/media/hud/route-p.jpg`). The failure to test for is Nine
+Dragon's: an arrow that ends under a 2.3 m shelf with no word about
+jumping, and a distance that flickers between 4 and 16 m.
 Wind Waker: a landmark always in view, roads that lead. Breath of the
 Wild: "nothing you walk on snags, and the camera pulls in rather than
 clipping through". The six-way turn is from Signal Dunes (P3, 7), whose
@@ -397,6 +419,10 @@ back off and shoot. One question in each band:
 | 13–15  | Stalker  | Moves only when you     | Keep it in sight, or |
 |        |          | look away               | your back to a wall  |
 
+- **One sign for every answer.** While the answer is open, the beast's
+  amber seams burn white and one clear note sounds. The sign is the same
+  on all five, so a hunter who has learned the boar can read the
+  stalker. Orange on the ground still means move.
 - The answer ends or halves the fight. Plain shooting still works, only
   slower. The journal gains a small sketch the first time the hunter
   finds one out.
@@ -415,16 +441,21 @@ back off and shoot. One question in each band:
 - *Done when:* five questions, three rares and two job rules are in
   play. A bot that uses the answer wins each fight in at least 30 % less
   time than one that only backs off and shoots. A player asked after two
-  hours names three beasts and what beats them. No two defence or escort
-  jobs share the same line of instructions.
+  hours names three beasts and what beats them, and with the sound off
+  says when the answer is open in nine of ten clips. No two defence or
+  escort jobs share the same line of instructions.
 
 **State:** open, and new this round. Boss counters are done and good;
 round 2 left ordinary beasts and wave rules out.
 
 **Source:** Brasscap (W4, 8): foes that rush, lob, bless each other or
 ride out of range and close again (`docs/media/combat/mine-crew-d.jpg`).
-Cratefall (W6, 8): "Each activity has its own rule", with an escort
-among them (`docs/media/features/field-escort-d.jpg`).
+Nine Dragon (M7, 8, the only room there) for the one sign: "a ring that
+turns blue when to press", the same for every foe, blue to answer and
+orange to dodge.
+Cratefall (W6, 8): seven kinds played by hand that "feel different", one
+of which can be failed, and an escort in its library
+(`docs/media/features/field-escort-d.jpg`).
 
 ## Projected scores
 
@@ -438,6 +469,7 @@ After the fixes and all five borrows. Rows not listed stay put.
 | A7  |   6 |     7 | Borrow 1: acted talk, plaza jobs            |
 | U3  |   5 |     7 | Fixes 1 and 5, borrow 2                     |
 | U5  |   5 |     7 | Borrow 2: the desk layout                   |
+| U9  |   7 |     8 | Fixes 2, 3 and 7, borrow 4: the quest line  |
 | U10 |   5 |     7 | Fix 1, borrow 2                             |
 | P2  |   6 |     7 | Fix 4: nothing torn                         |
 | P3  |   6 |     7 | Borrow 4: eight places finished             |
@@ -454,14 +486,15 @@ After the fixes and all five borrows. Rows not listed stay put.
 | World       | 7.42 |  7.75 |
 | MMO         | 7.25 |  7.33 |
 | Animation   | 6.50 |  7.13 |
-| UI          | 6.50 |  7.10 |
+| UI          | 6.50 |  7.20 |
 | Polish      | 6.67 |  7.00 |
-| **Overall** | 6.94 |  7.30 |
+| **Overall** | 6.94 |  7.32 |
 
 - **Polish has no slack:** it needs both P2 and P3. P4 is left at 6
   because no room has passed 6. If fixes 6 and 10 and the lens all hold,
   it reaches 7 and polish 7.17.
-- Animation and UI can each lose one of these points and still reach 7.
+- Animation can lose one of these points and still reach 7; UI can lose
+  two.
 - W10 at 7 would be the first in any room. If it stays at 6, World is
   7.67.
 - W6 is the softest of the World rises: two rules change, and the
@@ -537,7 +570,8 @@ After the fixes and all five borrows. Rows not listed stay put.
   line at the lodge was cut: the room already has a timed-target
   gallery.
 
-**Projection.** Opus 7.30, Codex 7.25. Recomputed here row by row: 7.30.
+**Projection.** Opus 7.30, Codex 7.25. Recomputed here row by row: 7.30,
+and 7.32 since the renewal counts U9.
 
 ```json
 {"room": "Pine Hollow", "slug": "pine-hollow", "author": "merged",
@@ -562,16 +596,16 @@ After the fixes and all five borrows. Rows not listed stay put.
    "source": "Driftwood, Brasscap"},
   {"title": "Quiet in the hand, full at the desk",
    "criteria": ["U3", "U10", "U5"],
-   "source": "Mossgate, Driftwood, Cratefall"},
+   "source": "Nine Dragon, Mossgate, Driftwood, Signal Dunes"},
   {"title": "Bodies that carry the hit",
    "criteria": ["A2", "A3"],
    "source": "Brasscap, Driftwood"},
   {"title": "Follow the lamps, and trust the ground",
-   "criteria": ["W10", "G4", "P3"],
-   "source": "outside, Signal Dunes, Driftwood"},
+   "criteria": ["W10", "G4", "P3", "U9"],
+   "source": "outside, Cratefall, Signal Dunes, Driftwood"},
   {"title": "Every beast asks its own question",
    "criteria": ["W4", "W6"],
-   "source": "Brasscap, Cratefall"}],
- "projected": {"G": 7.5, "W": 7.75, "M": 7.33, "A": 7.13, "U": 7.1,
+   "source": "Brasscap, Nine Dragon, Cratefall"}],
+ "projected": {"G": 7.5, "W": 7.75, "M": 7.33, "A": 7.13, "U": 7.2,
                "P": 7.0}}
 ```

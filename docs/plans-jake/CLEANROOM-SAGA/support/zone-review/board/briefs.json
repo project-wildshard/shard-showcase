@@ -182,14 +182,14 @@
     "criteria": [
      "W10"
     ],
-    "source": "outside"
+    "source": "outside, Cratefall R4"
    },
    {
     "title": "Eighteen true rumours",
     "criteria": [
      "W8"
     ],
-    "source": "Pine Hollow R3"
+    "source": "Pine Hollow R3, Nine Dragon R3"
    },
    {
     "title": "The storm glass",
@@ -369,7 +369,7 @@
      "P7",
      "M12"
     ],
-    "source": "Pine Hollow R3, Driftwood R3, Brasscap R3, outside"
+    "source": "Pine Hollow R3, Driftwood R3, Brasscap R3, Nine Dragon R3, outside"
    },
    {
     "title": "Every yard holds up when you turn round",
@@ -392,14 +392,14 @@
     "criteria": [
      "U3"
     ],
-    "source": "Mossgate R3"
+    "source": "Mossgate R3, Nine Dragon R3"
    },
    {
     "title": "The town at work",
     "criteria": [
      "A7"
     ],
-    "source": "Nine Dragon R2, Brasscap R3"
+    "source": "Nine Dragon R3, Brasscap R3"
    }
   ],
   "projected": {
@@ -581,7 +581,7 @@
      "G4",
      "M7"
     ],
-    "source": "outside"
+    "source": "outside, with Nine Dragon R3"
    },
    {
     "title": "A mark you can walk to",
@@ -589,7 +589,7 @@
      "W10",
      "U9"
     ],
-    "source": "outside, with Pine Hollow R3"
+    "source": "outside, with Pine Hollow R3 and Cratefall R4"
    },
    {
     "title": "One line at a time",
@@ -612,17 +612,18 @@
     "title": "The port at work, and talk that is true",
     "criteria": [
      "M1",
-     "A7"
+     "A7",
+     "W8"
     ],
-    "source": "Brasscap R3, with Pine Hollow R3"
+    "source": "Brasscap R3, with Pine Hollow R3 and Nine Dragon R3"
    }
   ],
   "projected": {
    "G": 8.33,
-   "W": 8.08,
+   "W": 8.17,
    "M": 7.92,
    "A": 8.0,
-   "U": 7.8,
+   "U": 7.9,
    "P": 7.5
   }
  },
@@ -795,7 +796,7 @@
      "M2",
      "P5"
     ],
-    "source": "Pine Hollow R3, with Brasscap R3"
+    "source": "Pine Hollow R3, with Nine Dragon R3, Brasscap R3 and Cratefall R4"
    },
    {
     "title": "A lens that keeps the fight in view",
@@ -804,7 +805,7 @@
      "M7",
      "P4"
     ],
-    "source": "outside (Breath of the Wild), with Driftwood R3 and Brasscap R3"
+    "source": "outside (Breath of the Wild), with Nine Dragon R3, Driftwood R3 and Brasscap R3"
    },
    {
     "title": "Painted all the way round",
@@ -949,11 +950,11 @@
     "title": "Fights that bite, read and land",
     "criteria": [
      "A3",
+     "M7",
      "A5",
-     "A2",
-     "M7"
+     "A2"
     ],
-    "source": "Brasscap R3, Driftwood R3"
+    "source": "Brasscap R3, Nine Dragon R3, Driftwood R3, Cratefall R4"
    },
    {
     "title": "A quiet screen that speaks once",
@@ -964,7 +965,7 @@
      "U9",
      "U11"
     ],
-    "source": "Mossgate R3, Pine Hollow R3, Driftwood R3"
+    "source": "Mossgate R3, Nine Dragon R3, Cratefall R4, Pine Hollow R3, Driftwood R3"
    },
    {
     "title": "Levels you can read and a purse worth filling",
@@ -985,13 +986,13 @@
      "M1",
      "W1"
     ],
-    "source": "Driftwood R3, Brasscap R3, Pine Hollow R3"
+    "source": "Driftwood R3, Brasscap R3, Nine Dragon R3, Pine Hollow R3"
    }
   ],
   "projected": {
    "G": 6.83,
    "W": 7.25,
-   "M": 6.92,
+   "M": 7.0,
    "A": 6.75,
    "U": 6.8,
    "P": 6.67
@@ -1413,7 +1414,7 @@
      "U10",
      "U5"
     ],
-    "source": "Mossgate, Driftwood, Cratefall"
+    "source": "Nine Dragon, Mossgate, Driftwood, Signal Dunes"
    },
    {
     "title": "Bodies that carry the hit",
@@ -1428,9 +1429,10 @@
     "criteria": [
      "W10",
      "G4",
-     "P3"
+     "P3",
+     "U9"
     ],
-    "source": "outside, Signal Dunes, Driftwood"
+    "source": "outside, Cratefall, Signal Dunes, Driftwood"
    },
    {
     "title": "Every beast asks its own question",
@@ -1438,7 +1440,7 @@
      "W4",
      "W6"
     ],
-    "source": "Brasscap, Cratefall"
+    "source": "Brasscap, Nine Dragon, Cratefall"
    }
   ],
   "projected": {
@@ -1446,7 +1448,7 @@
    "W": 7.75,
    "M": 7.33,
    "A": 7.13,
-   "U": 7.1,
+   "U": 7.2,
    "P": 7.0
   }
  },
@@ -1562,7 +1564,7 @@
      "A2",
      "W10"
     ],
-    "source": "Driftwood R3, Sky Reach R2, Brasscap R3"
+    "source": "Nine Dragon R3, Driftwood R3, Sky Reach R2, Brasscap R3"
    },
    {
     "title": "Read it, answer it, and know who's ready for you",
@@ -1570,7 +1572,7 @@
      "M7",
      "M2"
     ],
-    "source": "Driftwood R3, Cratefall R3, Sky Reach R2"
+    "source": "Nine Dragon R3, Driftwood R3, Cratefall R3 and R4"
    },
    {
     "title": "A quiet screen with a small round map",
@@ -1578,7 +1580,7 @@
      "U3",
      "U6"
     ],
-    "source": "Mossgate R3, Pine Hollow R3"
+    "source": "Mossgate R3, Nine Dragon R3, Pine Hollow R3, Cratefall R4"
    }
   ],
   "projected": {
@@ -1718,7 +1720,7 @@
      "A3",
      "A5"
     ],
-    "source": "Brasscap R3, Driftwood R3"
+    "source": "Nine Dragon R3, Brasscap R3, Driftwood R3"
    },
    {
     "title": "Other riders, and a town at work",
@@ -1735,7 +1737,7 @@
      "U5",
      "U11"
     ],
-    "source": "Mossgate R3, Cratefall R3, Driftwood R3"
+    "source": "Mossgate R3, Nine Dragon R3, Driftwood R3"
    }
   ],
   "projected": {
